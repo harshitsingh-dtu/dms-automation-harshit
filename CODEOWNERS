@@ -1,0 +1,8 @@
+# These owners will be the default owners for everything in
+# this repo. Unless a later match takes precedence,
+# @osttra/devops-team GitHub team will be requested for review 
+# when someone opens a pull request.
+
+*       @osttra/devops-team
+*       jaswinder.kumar@osttra.com
+*       yossi.hai@osttra.com
