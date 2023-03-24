@@ -7,9 +7,10 @@ import org.junit.runner.RunWith;
 import org.openqa.selenium.WebDriver;
 
 @RunWith(CucumberSerenityRunner.class)
-@CucumberOptions(features = "src/test/resources/features/UserManagementEditDetailsValiation.feature",
+@CucumberOptions(features = "src/test/resources/features/",
         plugin = "pretty",
-        glue = "stepDefinations")
+        glue = "stepDefinations",
+tags = "@smoke")
 public class UserManagementRunner extends PageObject {
     @Managed
     WebDriver driver;

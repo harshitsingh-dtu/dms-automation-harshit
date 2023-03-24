@@ -1,139 +1,139 @@
 package stepDefinations.CurrencyStep;
 
-import PageObjects.CurrencygroupPageObject;
-import PageObjects.CurrencygroupUpdatePageObject;
+import PageObjects.Currency.CurrencygroupPageObject;
+import PageObjects.Currency.CurrencygroupUpdatePageObject;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
 
+import java.util.List;
+
 public class CurrencygroupUpdateWorkflowStep extends PageObject {
     CurrencygroupPageObject currencygroupPageObject;
     CurrencygroupUpdatePageObject currencygroupUpdatePageObject;
-    @When("^User searches for the currency group$")
-    public void user_searches_for_the_currency_group() throws Throwable {
-        currencygroupPageObject.searchCurrencygroup();
+    @When("User searches for the currency group")
+    public void user_searches_for_the_currency_group(List<String> currency_group) {
+        currencygroupPageObject.searchCurrencygroup(currency_group);
     }
 
-    @Then("^User will search for the currency and select them$")
-    public void user_will_search_for_the_currency_and_select_them() throws Throwable {
-        currencygroupUpdatePageObject.search_for_the_currency_and_select_them();
+    @Then("User will search for the currency and select them")
+    public void user_will_search_for_the_currency_and_select_them(List<String> selectcurrencyList){
+        currencygroupUpdatePageObject.search_for_the_currency_and_select_them(selectcurrencyList);
     }
 
-    @And("^User will search for the currency and select them for the updated screen$")
-    public void user_will_search_for_the_currency_and_select_them_for_the_updated_screen() throws Throwable {
-        currencygroupUpdatePageObject.updated_search_for_the_currency_and_select_them();
+    @And("User will search for the currency and select them for the updated screen")
+    public void user_will_search_for_the_currency_and_select_them_for_the_updated_screen(List<String> updated_currencyList){
+        currencygroupUpdatePageObject.updated_search_for_the_currency_and_select_them(updated_currencyList);
     }
 
-    @And("^User will search for the currency pair and select them for the updated screen$")
-    public void user_will_search_for_the_currency_pair_and_select_them_for_the_updated_screen() throws Throwable {
-        currencygroupUpdatePageObject.update_search_for_the_currency_pair_and_select_them();
+    @And("User will search for the currency pair and select them for the updated screen")
+    public void user_will_search_for_the_currency_pair_and_select_them_for_the_updated_screen(List<String> updatedcurrencyList){
+        currencygroupUpdatePageObject.update_search_for_the_currency_pair_and_select_them(updatedcurrencyList);
     }
 
-    @And("^User reaches the update screen$")
-    public void user_reaches_the_update_screen() throws Throwable {
+    @And("User reaches the update screen")
+    public void user_reaches_the_update_screen(){
         currencygroupPageObject.navigateToCurrencygroupUpdatescreen();
     }
 
-    @And("^User will remove the currency after searching them$")
-    public void user_will_remove_the_currency_after_searching_them() throws Throwable {
-        currencygroupUpdatePageObject.remove_the_currency_after_searching_them();
+    @And("User will remove the currency after searching them")
+    public void user_will_remove_the_currency_after_searching_them(List<String> remove_currencyList){
+        currencygroupUpdatePageObject.remove_the_currency_after_searching_them(remove_currencyList);
     }
 
-    @And("^User will submit the changes$")
-    public void user_will_submit_the_changes() throws Throwable {
+    @And("User will submit the changes")
+    public void user_will_submit_the_changes(){
         currencygroupUpdatePageObject.submitChanges();
     }
-    @Then("^User will change the currency group name$")
-    public void user_will_change_the_currency_group_name() throws Throwable {
+    @Then("User will change the currency group name")
+    public void user_will_change_the_currency_group_name(){
         currencygroupUpdatePageObject.change_the_currency_group_name();
     }
 
-    @And("^User will change the organization$")
-    public void user_will_change_the_organization() throws Throwable {
+    @And("User will change the organization")
+    public void user_will_change_the_organization() {
         currencygroupUpdatePageObject.change_the_organization();
     }
-    @Given("^User is one the currency group update screen$")
-    public void user_is_one_the_currency_group_update_screen() throws Throwable {
+    @Given("User is one the currency group update screen")
+    public void user_is_one_the_currency_group_update_screen(List<String> currency_group) {
         currencygroupPageObject.navigateToCurrencyscreen();
-        currencygroupPageObject.searchCurrencygroup();
+        currencygroupPageObject.searchCurrencygroup(currency_group);
         currencygroupPageObject.navigateToCurrencygroupUpdatescreen();
     }
 
-    @Given("^User is one the currency Pair group update screen$")
-    public void user_is_one_the_currency_pair_group_update_screen() throws Throwable {
+    @Given("User is one the currency Pair group update screen")
+    public void user_is_one_the_currency_pair_group_update_screen(){
         currencygroupPageObject.navigateToCurrencyscreen();
         currencygroupPageObject.navigatetoCurrencyPairgroupscreen();
         currencygroupPageObject.searchCurrencyPairgroup();
         currencygroupPageObject.navigateToCurrencygroupUpdatescreen();
-
     }
-
-    @Then("^Verify if the user is able to search for currencies using the predictive search$")
-    public void verify_if_the_user_is_able_to_search_for_currencies_using_the_predictive_search() throws Throwable {
+    @Then("Verify if the user is able to search for currencies using the predictive search")
+    public void verify_if_the_user_is_able_to_search_for_currencies_using_the_predictive_search(){
         currencygroupUpdatePageObject.checkifsearchcurrency();
     }
 
-    @Then("^user is able to search for currency pairs using predictive search bar$")
-    public void user_is_able_to_search_for_currency_pairs_using_predictive_search_bar() throws Throwable {
+    @Then("user is able to search for currency pairs using predictive search bar")
+    public void user_is_able_to_search_for_currency_pairs_using_predictive_search_bar(){
         currencygroupUpdatePageObject.checkifsearchcurrencyPair();
     }
 
-    @And("^User is able to select currency in the currencies tab$")
-    public void user_is_able_to_select_currency_in_the_currencies_tab() throws Throwable {
-        currencygroupUpdatePageObject.search_for_the_currency_and_select_them();
+    @And("User is able to select currency in the currencies tab")
+    public void user_is_able_to_select_currency_in_the_currencies_tab(List<String> selectcurrencyList){
+        currencygroupUpdatePageObject.search_for_the_currency_and_select_them(selectcurrencyList);
     }
 
-    @And("^User is able to deselect currencies$")
-    public void user_is_able_to_deselect_currencies() throws Throwable {
-        currencygroupUpdatePageObject.remove_the_currency_after_searching_them();
+    @And("User is able to deselect currencies")
+    public void user_is_able_to_deselect_currencies(List<String> remove_currencyList){
+        currencygroupUpdatePageObject.remove_the_currency_after_searching_them(remove_currencyList);
     }
 
-    @And("^Verify if the User is able to deselect all the currencies at the same time using 'Remove All'$")
-    public void verify_if_the_user_is_able_to_deselect_all_the_currencies_at_the_same_time_using_remove_all() throws Throwable {
+    @And("Verify if the User is able to deselect all the currencies at the same time using 'Remove All'")
+    public void verify_if_the_user_is_able_to_deselect_all_the_currencies_at_the_same_time_using_remove_all() {
         currencygroupUpdatePageObject.removeallcurrency();
     }
 
-    @And("^User is able to save the changes$")
-    public void user_is_able_to_save_the_changes() throws Throwable {
+    @And("User is able to save the changes")
+    public void user_is_able_to_save_the_changes(){
         currencygroupUpdatePageObject.submitChanges();
     }
 
-    @And("^User is able to select currency in the currency Pair tab$")
-    public void user_is_able_to_select_currency_in_the_currency_pair_tab() throws Throwable {
-        currencygroupUpdatePageObject.search_for_the_currency_pair_and_select_them();
+    @And("User is able to select currency in the currency Pair tab")
+    public void user_is_able_to_select_currency_in_the_currency_pair_tab(List<String> selectcurrencyList) {
+        currencygroupUpdatePageObject.search_for_the_currency_pair_and_select_them(selectcurrencyList);
     }
 
-    @And("^User is able to deselect currency Pair$")
-    public void user_is_able_to_deselect_currency_pair() throws Throwable {
-        currencygroupUpdatePageObject.remove_the_currency_pair_after_searching_them();
+    @And("User is able to deselect currency Pair")
+    public void user_is_able_to_deselect_currency_pair(List<String> removecurrencyList) {
+        currencygroupUpdatePageObject.remove_the_currency_pair_after_searching_them(removecurrencyList);
     }
 
-    @And("^User is able to deselect all the currency pair at the same time using 'Remove All'$")
-    public void user_is_able_to_deselect_all_the_currency_pair_at_the_same_time_using_remove_all() throws Throwable {
+    @And("User is able to deselect all the currency pair at the same time using 'Remove All'")
+    public void user_is_able_to_deselect_all_the_currency_pair_at_the_same_time_using_remove_all(){
         currencygroupUpdatePageObject.removeallcurrency();
     }
 
-    @Given("^User is on the Currency pair screen$")
-    public void user_is_on_the_currency_pair_screen() throws Throwable {
+    @Given("User is on the Currency pair screen")
+    public void user_is_on_the_currency_pair_screen(){
         currencygroupPageObject.navigateToCurrencyscreen();
         currencygroupPageObject.navigatetoCurrencyPairgroupscreen();
     }
 
-    @When("^User searches for the currency pair group$")
-    public void user_searches_for_the_currency_pair_group() throws Throwable {
+    @When("User searches for the currency pair group")
+    public void user_searches_for_the_currency_pair_group(){
         currencygroupPageObject.searchCurrencyPairgroup();
     }
 
-    @Then("^User will search for the currency pair and select them$")
-    public void user_will_search_for_the_currency_pair_and_select_them() throws Throwable {
-        currencygroupUpdatePageObject.search_for_the_currency_pair_and_select_them();
+    @Then("User will search for the currency pair and select them")
+    public void user_will_search_for_the_currency_pair_and_select_them(List<String> selectcurrencyList){
+        currencygroupUpdatePageObject.search_for_the_currency_pair_and_select_them(selectcurrencyList);
     }
 
-    @And("^User will remove the currency pair after searching them$")
-    public void user_will_remove_the_currency_pair_after_searching_them() throws Throwable {
-        currencygroupUpdatePageObject.remove_the_currency_pair_after_searching_them();
+    @And("User will remove the currency pair after searching them")
+    public void user_will_remove_the_currency_pair_after_searching_them(List<String> removecurrencyList){
+        currencygroupUpdatePageObject.remove_the_currency_pair_after_searching_them(removecurrencyList);
     }
 
 

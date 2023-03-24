@@ -1,0 +1,87 @@
+package PageObjects.Currency;
+
+import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.extern.slf4j.Slf4j;
+import net.serenitybdd.core.annotations.findby.FindBy;
+import net.serenitybdd.core.pages.PageObject;
+import net.serenitybdd.core.pages.WebElementFacade;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.interactions.Actions;
+
+import java.time.Duration;
+import java.util.List;
+import java.util.WeakHashMap;
+@Slf4j
+@Data
+public class CurrencygroupCreateNewPageObject extends PageObject {
+    Actions act=new Actions(getDriver());
+    @FindBy(xpath = "//button[text()='+ Create New Group']")
+    private WebElementFacade createnewgrp_btn;
+    @FindBy(xpath ="//input[@placeholder='Enter currencies group name']")
+    private WebElementFacade groupname;
+    @FindBy(xpath = "//input[@placeholder='Select Organisation']")
+    private WebElementFacade organizationName;
+    @FindBy(xpath = "//label[@for='group']")
+    private WebElementFacade currencygrp_radio;
+    @FindBy(xpath = "//input[@value='currencyPair']")
+    private WebElementFacade currencypairgrp_radio;
+    @FindBy(xpath ="//input[@placeholder='Search by currencies group name']")
+    private WebElementFacade search;
+
+    String groupnametxt="auto_test";
+    public void clickcreatenewgrp_btn(){
+        try {
+            createnewgrp_btn.waitUntilClickable();
+            createnewgrp_btn.click();
+            act.pause(Duration.ofSeconds(5)).build().perform();
+        }catch (Exception e){
+            log.error("Not able to redirect to create new group screen");
+        }
+
+    }
+    public void typesgrpname(List<String> currencygroupname){
+        try {
+            groupname.waitUntilVisible();
+            groupname.clear();
+            act.moveToElement(groupname).click().sendKeys(currencygroupname.get(1)+java.time.LocalTime.now()).build().perform();
+        }catch (Exception e){
+            log.error("Not able to type in the group name");
+        }
+    }
+    public void typesgrpnamecurrencypair(){
+
+        groupname.waitUntilVisible();
+        groupname.clear();
+        groupname.type(groupnametxt);
+    }
+
+    public void typesorganizationname(List<String> currencyorganizationname){
+        try {
+            organizationName.clear();
+            act.moveToElement(organizationName).click().sendKeys(currencyorganizationname.get(1),Keys.ARROW_DOWN,Keys.RETURN).pause(Duration.ofSeconds(3)).build().perform();
+        }catch (Exception e){
+            log.error("Not able to typpe in the organization name");
+        }
+    }
+    public void selectcurrencygrp(){
+        currencygrp_radio.waitUntilClickable();
+        currencygrp_radio.click();
+    }
+    public void selectcurrencypairgrp(){
+        currencypairgrp_radio.waitUntilClickable();
+        currencypairgrp_radio.click();
+    }
+    public void searchCurrencygroup(List<String> currencygroupname){
+        try {
+            search.waitUntilVisible();
+            search.type(currencygroupname.get(1));
+            act.pause(Duration.ofSeconds(3)).build().perform();
+        }
+        catch (Exception e){
+            log.error("Not able to search for the currency group");
+        }
+
+    }
+}

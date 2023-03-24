@@ -1,0 +1,25 @@
+package stepDefinations.GeneralFeatures;
+
+import PageObjects.Document.NotificationPageObject;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import net.serenitybdd.core.pages.PageObject;
+public class NotificationValidationPageStep extends PageObject {
+    NotificationPageObject notificationPageObject;
+    @Given("User will go to landing screen")
+    public void user_will_go_to_landing_screen() {
+    }
+    @Then("User will click on notifications icon")
+    public void user_will_click_on_notifications_icon() {
+        notificationPageObject.clickNotificationIcon();
+    }
+    @Then("User will be click on selected or view all notifications")
+    public void user_will_be_click_on_selected_or_view_all_notifications() {
+        notificationPageObject.clickAllNotification();
+    }
+    @Then("User is able to verify the notification status")
+    public void user_is_able_to_verify_the_notification_status() {
+        notificationPageObject.checkAllNotification();
+    }
+
+}
