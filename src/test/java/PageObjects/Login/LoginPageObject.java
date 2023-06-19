@@ -11,14 +11,19 @@ import org.junit.Assert;
 import org.openqa.selenium.interactions.Actions;
 import java.awt.*;
 import java.awt.event.KeyEvent;
+import java.sql.Connection;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.sql.ResultSet;
+
 @Slf4j
 @Data
 public class LoginPageObject extends PageObject {
+
     Robot robot = new Robot();
     ConfigFileReader configfileReader=new ConfigFileReader();
+    Connection connection;
     private String Email;
     private String Password;
     OrgManagementPageObject orgManagementPageObject;
@@ -47,7 +52,7 @@ public class LoginPageObject extends PageObject {
             log.info("Types in the username");
         }catch (Exception e){
             Assert.fail("Not able to type username");
-            log.error("Not able to type username : {}",e);
+            log.error("Not able to type username "+e);
         }
     }
     public void typePassword(List<String> Password){
@@ -135,4 +140,84 @@ public void backbutton(){
             Assert.fail();
         }
 }
+public String lei_id(String lei_status){
+    String lei_id;
+    ResultSet rs = null;
+    String statement="select id from lei_org_type where status=?";
+        try {
+            rs=configfileReader.connectDatabase("osttra_dms_organisation",statement,lei_status);
+            while (rs.next()){
+                lei_id = rs.getString("id");
+                if (lei_id!=null){
+                    log.info(lei_id);
+                    return lei_id;
+                }
+                else {
+                    log.error("Required entry not present in database");
+                    Assert.fail();
+                }
+            }
+        }catch (Exception e){
+            log.error("Required entry not present in database");
+        }
+        return null;
+}
+public String user_id(String status){
+        String user_id;
+        ResultSet rs;
+        try {
+            String lei_org_type_id=lei_id(status);
+            rs=configfileReader.connectDatabase("osttra_dms_user","select user_id from user_lei_org_type where lei_org_type_id=?",lei_org_type_id);
+            while (rs.next()){
+                user_id = rs.getString("user_id");
+                if (user_id!=null){
+                    log.info(user_id);
+                    return user_id;
+                }
+                else {
+                    log.error("Required entry not present in database");
+                    Assert.fail();
+                }
+            }
+        }catch (Exception e){
+            log.error("Required entry not present in database");
+        }
+        return null;
+}
+public String email_id(String status){
+        String email_id = null;
+        ResultSet rs;
+        try {
+            String user_id=user_id(status);
+            rs=configfileReader.connectDatabase("osttra_dms_user","select email_id from dms_user where user_id=?",user_id);
+           while (rs.next()){
+               email_id=rs.getString("email_id");
+               if (email_id.isEmpty()){
+                   log.error("Required entry not present in database");
+                   Assert.fail();
+               }
+               else {
+                   log.info(email_id);
+               }
+           }
+        }catch (Exception e){
+            //
+        }
+    return email_id;
+}
+public void loginusingdatabasecredentials(String status){
+        String user_email=email_id(status);
+        if (user_email==null){
+            log.error("blah");
+            Assert.fail();
+        }
+    open();
+    typeInto(username,user_email);
+    log.info("Types in the username");
+    pass.sendKeys("dummy_pass");
+    log.info("types in the password");
+    clicksubmit();
+
+}
+
 }

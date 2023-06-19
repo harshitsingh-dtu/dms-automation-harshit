@@ -1,8 +1,9 @@
 package stepDefinations.ProductGroup;
 
-import PageObjects.Document.DocumentPageObject;
+import PageObjects.Documents.DocumentPageObject;
 import PageObjects.ProductGroup.ProductGroupCreatePageObject;
 import PageObjects.ProductGroup.ProductGroupValidationPageObject;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -20,32 +21,32 @@ public class ProductGroupCreateWorkflowPageStep extends PageObject {
     @Given("^User is on the Dashboard page and navigate to Product Group$")
     public void user_is_on_the_dashboard_page_and_navigate_to_product_group() {
         documentPageObject.clickMenuButton();
-        act.pause(Duration.ofSeconds(5)).build().perform();
+        act.pause(Duration.ofSeconds(2)).build().perform();
         productGroupValidationPageObject.clickProductGroupTab();
     }
     @When("^User clicks on Create Product Group$")
     public void user_clicks_on_create_product_group() {
         productGroupCreatePageObject.clickCreateProductGroup();
     }
-    @And("^Enters the new (.*)$")
-    public void enters_the_new_product_group_name(String productgroupname) {
-        productGroupCreatePageObject.productGroupName(productgroupname);
+    @And("^Enters the new Product group name$")
+    public void enters_the_new_product_group_name(DataTable table) {
+        productGroupCreatePageObject.productGroupName(table);
     }
-    @And("^Select the (.*)$")
-    public void select_the_organisation(String organizationname) {
-        productGroupCreatePageObject.Organisation(organizationname);
+    @And("^Select the Organisation Name$")
+    public void select_the_organisation(DataTable table) {
+        productGroupCreatePageObject.Organisation(table);
     }
-    @Then("^Select (.*) asset class in Auth Products$")
-    public void select_asset_class_in_auth_products(String AssetClass) {
-        productGroupCreatePageObject.AssetClass(AssetClass);
+    @Then("^Select asset class in Auth Products$")
+    public void select_asset_class_in_auth_products(DataTable table) {
+        productGroupCreatePageObject.AssetClass(table);
     }
-    @Then("^Select (.*) product family in Auth Products$")
-    public void select_product_family_in_auth_products(String ProductFamily) {
-        productGroupCreatePageObject.ProductFamily(ProductFamily);
+    @Then("^Select product family in Auth Products$")
+    public void select_product_family_in_auth_products(DataTable table) {
+        productGroupCreatePageObject.ProductFamily(table);
     }
-    @And("^Select (.*) in Auth Product$")
-    public void select_product_in_auth_product(String Product) {
-        productGroupCreatePageObject.Product(Product);
+    @And("^Select product in Auth Product$")
+    public void select_product_in_auth_product(DataTable table) {
+        productGroupCreatePageObject.Product(table);
     }
     @Then("^Click on Add Product Line$")
     public void click_on_add_product_line() {

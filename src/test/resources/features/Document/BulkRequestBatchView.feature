@@ -1,23 +1,23 @@
-@smoke
+@smoke @document
 Feature: Bulk Request Batch View workflow Validations
   Scenario: Validating Bulk Request Batch elements
     Given User is able to reach the Bulk Request Batch screen
     Then user is able to search using Batch id
     |batch id|
-    |BATCH-970547-L|
+    |BATCH-857282-J|
     * user can set filter by selecting document initiator
     |document initiator|
-    |CITIGROUP INC.-PB |
+    |OSTTRA-PB |
     * user can set filter by selecting document action
     |document action|
-    |REMOVE PRODUCTS|
+    |REMOVE CURRENCY|
     * all the columns related to batch information is visible on screen
 
   Scenario:Batch status is visible corresponding to the batch id searched
     Given User is able to reach the Bulk Request Batch screen
     When user will search the batch id and set the filters
       |batch id|document initiator|document action|
-      |BATCH-970547-L|CITIGROUP INC.-PB |REMOVE PRODUCTS|
+      |BATCH-857282-J|OSTTRA-PB|REMOVE CURRENCY|
     Then user can see the batch status
 
   Scenario: Verify Batch status change to completed from submitted

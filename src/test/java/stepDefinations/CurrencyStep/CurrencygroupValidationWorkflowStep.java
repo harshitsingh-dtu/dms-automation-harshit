@@ -6,6 +6,7 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import net.serenitybdd.core.pages.PageObject;
+import org.junit.Assert;
 
 import java.util.List;
 
@@ -60,5 +61,9 @@ public class CurrencygroupValidationWorkflowStep extends PageObject {
     @And("Delete button is visible to the User")
     public void delete_button_is_visible_to_the_user() {
         currencygroupPageObject.checkifdeletebtn();
+    }
+    @And("^Update button is visible to the user$")
+    public void update_button_is_visible_to_the_user() {
+        Assert.assertTrue(currencygroupPageObject.getUpdate_btn().isVisible());
     }
 }

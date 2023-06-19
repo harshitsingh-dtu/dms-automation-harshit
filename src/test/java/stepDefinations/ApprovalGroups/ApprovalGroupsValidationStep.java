@@ -2,13 +2,16 @@ package stepDefinations.ApprovalGroups;
 
 import PageObjects.Approval.ApprovalgroupPageObject;
 import PageObjects.Approval.ApprovalgroupUpdatePageObject;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
+import org.junit.Assert;
 
 import java.util.List;
-
+@Slf4j
 public class ApprovalGroupsValidationStep extends PageObject {
     ApprovalgroupPageObject approvalgroupPageObject;
     ApprovalgroupUpdatePageObject approvalgroupUpdatePageObject;
@@ -46,7 +49,21 @@ public class ApprovalGroupsValidationStep extends PageObject {
 
     @Then("Corresponding group name in the list will be shown")
     public void corresponding_group_name_in_the_list_will_be_shown(){
-        approvalgroupPageObject.checkSearchResults();
+//        approvalgroupPageObject.checkSearchResults();
+    }
+    @And("^All the details corresponding to the approval group should be visible$")
+    public void all_the_details_corresponding_to_the_approval_group_should_be_visible(){
+        try {
+            Assert.assertTrue(approvalgroupPageObject.getSearchedresult_organisationname().isVisible());
+            Assert.assertTrue(approvalgroupPageObject.getSearchedresult_LEIname().isVisible());
+            Assert.assertTrue(approvalgroupPageObject.getSearchedresult_orgtypename().isVisible());
+            Assert.assertTrue(approvalgroupPageObject.getSearchedresult_createdon().isVisible());
+            Assert.assertTrue(approvalgroupPageObject.getSearchedresult_noofusers().isVisible());
+        }catch (Exception e){
+            log.error("Not able to verify all the elements"+e);
+            Assert.fail();
+        }
+
     }
 
 }

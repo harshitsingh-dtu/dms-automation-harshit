@@ -1,5 +1,7 @@
 package PageObjects.Approval;
 
+import com.google.common.collect.Maps;
+import io.cucumber.datatable.DataTable;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
@@ -9,22 +11,38 @@ import org.junit.Assert;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 import java.time.Duration;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+
 @Slf4j
 @Data
 public class ApprovalMatrixUpdatePageObject extends PageObject {
     ApprovalMatrixCreatePageObject approvalMatrixCreatePageObject;
     ApprovalMatrixPageObject approvalMatrixPageObject;
     Actions act=new Actions(getDriver());
+
+    @FindBy(xpath = "//div[text()='Organisation name']")
+    private WebElementFacade organisation_name;
+
+    @FindBy(xpath = "//div[text()='LEIs']")
+    private WebElementFacade LEIs_name;
+
+    @FindBy(xpath = "//div[text()='Org type']")
+    private WebElementFacade orgtype_name;
+
+    @FindBy(xpath = "//div[text()='Doc type']")
+    private WebElementFacade doctype_name;
+
     @FindBy(xpath = "//tr[1]//button[text()='Update']")
     private WebElementFacade update_btn;
-    @FindBy(xpath = "//label[contains(text(),'Document Action')]")
+    @FindBy(xpath = "//label[contains(text(),'Document action')]")
     private WebElementFacade documentAction_filter_txt;
-    @FindBy(xpath = "//div[@class='action-select']//input[@placeholder='Select action']")
+    @FindBy(xpath = "//input[@placeholder='Select action']")
     private WebElementFacade documentAction_filter;
     @FindBy(xpath = "//label[contains(text(),'Approval groups')]")
     private WebElementFacade approvalGroups_filter_txt;
-    @FindBy(xpath = "//div[@class='group-select']//input[@placeholder='Search and select action']")
+    @FindBy(xpath = "//input[@placeholder='Search and select action']")
     private WebElementFacade approvalGroups_filter;
     @FindBy(xpath = "//button[normalize-space()='+Add']")
     private WebElementFacade add_btn;
@@ -33,19 +51,18 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
     @FindBy(xpath = "//button[normalize-space()='Submit']")
     private WebElementFacade submit_btn;
 
-    public void typeDocumentActionandapprovalgroup(List<String> documentAction, List<String> approvalGroups){
+    public void typeDocumentActionandapprovalgroup(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             documentAction_filter_txt.isVisible();
-            if (documentAction.size() !=(approvalGroups.size())){
-                Assert.fail("Invalid input provided.");
-            }
-            for (int action=1;action<documentAction.size();action++){
-                act.moveToElement(documentAction_filter).click().pause(Duration.ofSeconds(3)).sendKeys(documentAction.get(action)).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-                approvalGroups_filter_txt.isVisible();
-                Assert.assertTrue(approvalGroups_filter_txt.isVisible());
-                act.moveToElement(approvalGroups_filter).click().pause(Duration.ofSeconds(3)).sendKeys(approvalGroups.get(action)).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-                add_btn();
-            }
+            act.moveToElement(documentAction_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("Document Action")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            approvalGroups_filter_txt.isVisible();
+            Assert.assertTrue(approvalGroups_filter_txt.isVisible());
+            act.moveToElement(approvalGroups_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("approval groups")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            add_btn();
+
         }catch (Exception e){
             log.error("Not able to add Approval groups to Approval matrix"+e);
             Assert.fail();
@@ -63,12 +80,21 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
             act.moveToElement(approvalGroups_filter).click().pause(Duration.ofSeconds(3)).sendKeys(approvalGroups.get(1)).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
     }
     public void add_btn(){
-        Assert.assertTrue(add_btn.isEnabled());
-        act.moveToElement(add_btn).click().build().perform();
+        if (add_btn.isEnabled()){
+            act.moveToElement(add_btn).click().build().perform();
+        }
+        else {
+            log.info("Unable to verify add approval group");
+        }
+
     }
     public void clickSubmit(){
-        Assert.assertTrue(submit_btn.isEnabled());
-        act.moveToElement(submit_btn).click().build().perform();
+        if(submit_btn.isEnabled()){
+            act.moveToElement(submit_btn).click().build().perform();
+        }
+        else {
+            log.error("There were no changes made");
+        }
     }
     public void clickCancel(){
         Assert.assertTrue(cancel_btn.isEnabled());

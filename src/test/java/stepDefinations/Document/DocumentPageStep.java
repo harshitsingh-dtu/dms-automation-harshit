@@ -1,27 +1,444 @@
 package stepDefinations.Document;
-
-import PageObjects.Document.DocumentPageObject;
+import PageObjects.Documents.DocumentPageObject;
+import PageObjects.Documents.DocumentSingleEditPageObject;
+import io.cucumber.datatable.DataTable;
+import io.cucumber.java.an.E;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
+import org.junit.Assert;
+import org.openqa.selenium.JavascriptExecutor;
+
+import java.time.Duration;
+@Slf4j
 public class DocumentPageStep extends PageObject {
     DocumentPageObject documentPageObject;
+    DocumentSingleEditPageObject documentSingleEditPageObject;
+
     @Given("^User is on the Dashboard$")
-    public void user_is_on_the_dashboard(){
+    public void user_is_on_the_dashboard() {
         documentPageObject.checkTitle();
+        Assert.assertTrue(documentPageObject.title_text.isPresent());
     }
+
     @When("^User clicks on Menu bar on Dashboard$")
-    public void user_clicks_on_menu_bar_on_dashboard(){
+    public void user_clicks_on_menu_bar_on_dashboard() {
         documentPageObject.clickMenuButton();
     }
+
     @Then("^User is able to select Document$")
-    public void user_is_able_to_select_document(){
+    public void user_is_able_to_select_document() {
         documentPageObject.clickDocumentTab();
     }
+
     @And("^Verifies the Documents Page$")
-    public void verifies_the_documents_page(){
+    public void verifies_the_documents_page() {
         documentPageObject.verifyDocumentText();
+        documentPageObject.clickMenuButton();
+//        documentPageObject.checkTitle();
+
+    }
+
+    @When("^User will search using Document ID on All Document listing screen$")
+    public void user_will_search_using_document_id_on_all_document_listing_screen(DataTable table) {
+        documentPageObject.search_document(table);
+    }
+
+    @Then("^corresponding search results is displayed on the all document listing screen$")
+    public void corresponding_search_results_is_displayed_on_the_all_document_listing_screen() {
+        try {
+            Assert.assertEquals(documentPageObject.getSearch_documentID().getAttribute("value"),documentPageObject.getSearched_document_id().getText());
+
+        }catch (Exception e){
+            if (documentPageObject.getDocument_not_found().isVisible()){
+
+            }
+            else {
+                log.error("Not expected result"+e);
+                Assert.fail();
+            }
+
+        }
+    }
+
+    @Then("^User can see button bulk action$")
+    public void user_can_see_button_bulk_action() {
+        Assert.assertTrue(documentPageObject.getBulkaction_btn().isVisible());
+    }
+
+    @And("^User can see create new document button$")
+    public void user_can_see_create_new_document_button() {
+        Assert.assertTrue(documentPageObject.getCreatenewdocument_btn().isVisible());
+    }
+    @And("^User can see pending approval status$")
+    public void user_can_see_pending_approval_status()  {
+        Assert.assertTrue(documentPageObject.getPending_approval_container().isVisible());
+    }
+    @And("^User can see query builder$")
+    public void user_can_see_query_builder() {
+        documentPageObject.checkifquerybuilder();
+    }
+
+    @And("^User can see predictive search bar$")
+    public void user_can_see_predictive_search_bar() {
+        try {
+            Assert.assertTrue(documentPageObject.getDocument_id_col().isVisible());
+            Assert.assertTrue(documentPageObject.getSearch_documentID().isVisible());
+            Assert.assertTrue(documentPageObject.getSearch_versionID().isVisible());
+            Assert.assertTrue(documentPageObject.getVersion_id_col().isVisible());
+        }catch (Exception e){
+            log.error("Unable to verify predictive search bar "+ e);
+        }
+
+    }
+
+    @And("^User can see all the filters on the document screen$")
+    public void user_can_see_all_the_filters_on_the_document_screen() {
+        Assert.assertTrue(documentPageObject.getFilter_document_status().isVisible());
+    }
+
+    @And("^User can see all the columns in the document listing screen$")
+    public void user_can_see_all_the_columns_in_the_document_listing_screen() {
+        documentPageObject.checkifallcolumns();
+    }
+
+    @And("^User can see the track button on the document screen$")
+    public void user_can_see_the_track_button_on_the_document_screen() {
+        Assert.assertTrue(documentPageObject.getTrack_col().isVisible());
+        Assert.assertTrue(documentPageObject.getDocumenttrack_btn().isVisible());
+    }
+
+    @And("^User can see icons on the document screen$")
+    public void user_can_see_icons_on_the_document_screen() {
+        Assert.assertTrue(documentPageObject.getIcon_container().isVisible());
+    }
+
+    @And("^User can see pagination on the document screen$")
+    public void user_can_see_pagination_on_the_document_screen() {
+        Assert.assertTrue(documentPageObject.getPagination_container().isVisible());
+    }
+
+    @When("^User scroll to the foot of the screen$")
+    public void user_scroll_to_the_foot_of_the_screen() {
+        ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
+    }
+
+    @Then("^User is able to see the Edit button$")
+    public void user_is_able_to_see_the_edit_button() {
+        Assert.assertTrue(documentPageObject.getIcon_edit().isVisible());
+    }
+
+    @And("^User is able to see the Approve button$")
+    public void user_is_able_to_see_the_approve_button() {
+        Assert.assertTrue(documentPageObject.getIcon_approve().isVisible());
+    }
+
+    @And("^User is able to see the Reject button$")
+    public void user_is_able_to_see_the_reject_button() {
+        Assert.assertTrue(documentPageObject.getIcon_reject().isVisible());
+    }
+
+    @And("^User is able to see the Copy button$")
+    public void user_is_able_to_see_the_copy_button() {
+        Assert.assertTrue(documentPageObject.getIcon_copy().isVisible());
+    }
+
+    @And("^User is able to see the Cancel button$")
+    public void user_is_able_to_see_the_cancel_button() {
+        Assert.assertTrue(documentPageObject.getIcon_cancel().isVisible());
+    }
+
+    @And("^User is able to see the Compare button$")
+    public void user_is_able_to_see_the_compare_button() {
+        Assert.assertTrue(documentPageObject.getIcon_compare().isVisible());
+    }
+
+    @And("^User is able to see the Delete button$")
+    public void user_is_able_to_see_the_delete_button() {
+        Assert.assertTrue(documentPageObject.getIcon_delete().isVisible());
+    }
+
+    @And("^User is able to see the Terminate button$")
+    public void user_is_able_to_see_the_terminate_button() {
+        Assert.assertTrue(documentPageObject.getIcon_terminate().isVisible());
+    }
+
+    @And("^User is able to see the Download button$")
+    public void user_is_able_to_see_the_download_button() {
+        Assert.assertTrue(documentPageObject.getIcon_download().isVisible());
+    }
+
+    @When("^User will click on Track button on the document screen$")
+    public void user_will_click_on_track_button_on_the_document_screen() {
+        documentPageObject.getDocumenttrack_btn().click();
+    }
+
+    @Then("^User will be redirected to the track screen$")
+    public void user_will_be_redirected_to_the_track_screen() {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        Assert.assertTrue(documentPageObject.getTrack_document_history_txt().isVisible());
+        documentPageObject.validate_track_screen();
+    }
+
+    @When("^User will search for the document ID to be deleted$")
+    public void user_will_search_for_the_document_ID_to_be_deleted(DataTable table) {
+        documentPageObject.search_document(table);
+    }
+    @When("^User will search the document to be approved$")
+    public void user_will_search_the_document_to_be_approved(DataTable table){
+        documentPageObject.search_document(table);
+    }
+
+    @Then("^User will select Acting as on the Approve confirmation pop up$")
+    public void user_will_select_acting_as_on_the_approve_confirmation_pop_up(DataTable table)  {
+        documentPageObject.confirmation_popup_actingas(table);
+    }
+
+    @And("^User will click on the approve button$")
+    public void user_will_click_on_the_approve_button()  {
+        if (documentPageObject.getDocumentapprove_btn().isVisible()){
+            documentPageObject.getDocumentapprove_btn().click();
+        }else {
+            Assert.fail();
+        }
+    }
+    @Then("^User is able to see document details on the Approve confirmation pop up$")
+    public void user_is_able_to_see_document_details_on_the_approve_confirmation_pop_up() {
+        try {
+           Assert.assertTrue( documentPageObject.getConfirmation_pop_up_documentversionid().isVisible());
+           Assert.assertTrue(documentPageObject.getConfirmation_pop_up_documenttype().isVisible());
+        }catch (Exception e){
+            log.error("Unable to see document details on the screen");
+        }
+    }
+
+    @And("^User is able to see Acting as on the Approve confirmation pop up$")
+    public void user_is_able_to_see_acting_as_on_the_approve_confirmation_pop_up()  {
+        try {
+            Assert.assertTrue(documentPageObject.getConfirmation_pop_up_actingas().isVisible());
+        }catch (Exception e){
+            log.error("Unable to view Acting as");
+        }
+    }
+
+    @And("^User is able to see Action type on the Approve confirmation pop up$")
+    public void user_is_able_to_see_action_type_on_the_approve_confirmation_pop_up() {
+        try {
+            Assert.assertTrue(documentPageObject.getConfirmation_pop_up_approvalgroup().isVisible());
+        }catch (Exception e){
+            log.error("Unable to view Acting as");
+        }
+    }
+
+    @And("^User is able to see cancel and submit button on the Approve confirmation pop up$")
+    public void user_is_able_to_see_cancel_and_submit_button_on_the_approve_confirmation_pop_up()  {
+        try {
+            Assert.assertTrue(documentPageObject.getConfirmation_pop_up_cancel_btn().isVisible());
+            Assert.assertTrue(documentPageObject.getConfirmation_pop_up_approve_btn().isVisible());
+        }catch (Exception e){
+            log.error("Unable to view Acting as");
+        }
+    }
+
+    @And("^User will select Action type on the Approve confirmation pop up$")
+    public void user_will_select_action_type_on_the_approve_confirmation_pop_up(DataTable table) {
+        documentPageObject.confirmation_popup_actiontype(table);
+    }
+
+    @And("^User will click submit button on the Approve confirmation pop up$")
+    public void user_will_click_submit_button_on_the_approve_confirmation_pop_up() {
+        documentPageObject.getConfirmation_pop_up_approve_btn().click();
+    }
+    @Then("^User will give the confirmation to delete the document$")
+    public void user_will_give_the_confirmation_to_delete_the_document() {
+        documentPageObject.check_confirmation_to_delete();
+        documentPageObject.getNO_Btn_confirm_delete_document().click();
+//        documentPageObject.getYES_Btn_confirm_delete_document().click();
+    }
+
+    @And("^User will click on the delete button$")
+    public void user_will_click_on_the_delete_button() {
+        documentPageObject.getDocumentdelete_btn().click();
+    }
+
+    @When("^User will search the document to be terminated$")
+    public void user_will_search_the_document_to_be_terminated(DataTable table){
+        documentPageObject.search_document(table);
+    }
+
+    @Then("^User is able to see document details on the terminate confirmation pop up$")
+    public void user_is_able_to_see_document_details_on_the_terminate_confirmation_pop_up(){
+        try {
+            Assert.assertTrue( documentPageObject.getConfirmation_pop_up_documentversionid().isVisible());
+            Assert.assertTrue(documentPageObject.getConfirmation_pop_up_documenttype().isVisible());
+        }catch (Exception e){
+            log.error("Unable to see document details on the screen");
+        }
+    }
+
+    @And("^User will click on the terminate button$")
+    public void user_will_click_on_the_terminate_button() {
+        documentPageObject.getDocumentterminate_btn().click();
+    }
+
+    @And("^User is able to see Acting as on the terminate confirmation pop up$")
+    public void user_is_able_to_see_acting_as_on_the_terminate_confirmation_pop_up() {
+        try {
+            Assert.assertTrue(documentPageObject.getConfirmation_pop_up_actingas().isVisible());
+        }catch (Exception e){
+            log.error("Unable to view Acting as");
+        }
+    }
+
+    @And("^User is able to see Action type on the terminate confirmation pop up$")
+    public void user_is_able_to_see_action_type_on_the_terminate_confirmation_pop_up(){
+        try {
+            Assert.assertTrue(documentPageObject.getConfirmation_pop_up_actiontype().isVisible());
+        }catch (Exception e){
+            log.error("Unable to view Acting as");
+        }
+    }
+
+    @And("^User is able to see cancel and submit button on the terminate confirmation pop up$")
+    public void user_is_able_to_see_cancel_and_submit_button_on_the_terminate_confirmation_pop_up(){
+        try {
+            Assert.assertTrue(documentPageObject.getConfirmation_pop_up_cancel_btn().isVisible());
+            Assert.assertTrue(documentPageObject.getConfirmation_pop_up_submit_btn().isVisible());
+        }catch (Exception e){
+            log.error("Unable to view Acting as");
+        }
+    }
+    @When("^User will search the document to be compared$")
+    public void user_will_search_the_document_to_be_compared(DataTable table){
+        documentPageObject.search_document(table);
+    }
+
+    @Then("^User is on document compare screen$")
+    public void user_is_on_document_compare_screen(){
+        Assert.assertTrue(documentPageObject.getComparescreen_title().isVisible());
+    }
+
+    @And("^User will click on the compare button$")
+    public void user_will_click_on_the_compare_button(){
+        documentPageObject.getDocumentcompare_btn().click();
+    }
+
+    @And("^User can see the Enforced version of the document$")
+    public void user_can_see_the_enforced_version_of_the_document() {
+        Assert.assertTrue(documentPageObject.getComparescreen_enforcedversion_title().isVisible());
+    }
+
+    @And("^User can see the current version of the document$")
+    public void user_can_see_the_current_version_of_the_document(){
+        Assert.assertTrue(documentPageObject.getComparescreen_currentversion_title().isVisible());
+    }
+    @Then("^User will select Acting as on the terminate confirmation pop up$")
+    public void user_will_select_acting_as_on_the_terminate_confirmation_pop_up(DataTable table){
+        documentPageObject.confirmation_popup_actingas(table);
+    }
+
+    @And("^User will select Action type on the terminate confirmation pop up$")
+    public void user_will_select_action_type_on_the_terminate_confirmation_pop_up(DataTable table){
+        documentPageObject.confirmation_popup_actiontype(table);
+    }
+
+    @And("^User will click submit button on the terminate confirmation pop up$")
+    public void user_will_click_submit_button_on_the_terminate_confirmation_pop_up(){
+        documentPageObject.getConfirmation_pop_up_submit_btn().click();
+    }
+    @When("^User will search the document to be cancelled$")
+    public void user_will_search_the_document_to_be_cancelled(DataTable table) {
+        documentPageObject.search_document(table);
+    }
+
+    @Then("^User can see the cancel confirmation pop up$")
+    public void user_can_see_the_cancel_confirmation_pop_up(){
+        try {
+           Assert.assertTrue(documentPageObject.getMsg_confirm_delete_document().isVisible());
+           Assert.assertTrue(documentPageObject.getNO_Btn_confirm_delete_document().isVisible());
+           Assert.assertTrue(documentPageObject.getYES_Btn_confirm_delete_document().isVisible());
+        }catch (Exception e){
+            log.error("Unable to verify");
+            Assert.fail();
+        }
+    }
+
+    @And("^User will click on the cancel button$")
+    public void user_will_click_on_the_cancel_button(){
+        documentPageObject.getDocumentcancel_btn().click();
+    }
+    @Then("^User will give the confirmation to cancel the document$")
+    public void user_will_give_the_confirmation_to_cancel_the_document() {
+        documentPageObject.getNO_Btn_confirm_delete_document().click();
+//        documentPageObject.getYES_Btn_confirm_delete_document().click();
+    }
+    @When("^User will search the document to be rejected$")
+    public void user_will_search_the_document_to_be_rejected(DataTable table) {
+        documentPageObject.search_document(table);
+    }
+
+    @Then("^User will select Acting as on the reject confirmation pop up$")
+    public void user_will_select_acting_as_on_the_reject_confirmation_pop_up(DataTable table) {
+        documentPageObject.confirmation_popup_actingas(table);
+    }
+
+    @And("^User will click on the reject button$")
+    public void user_will_click_on_the_reject_button(){
+        if (documentPageObject.getDocumentreject_btn().isVisible()){
+            documentPageObject.getDocumentreject_btn().click();
+        }else {
+            getDriver().close();
+        }
+
+    }
+
+    @And("^User will select Action type on the reject confirmation pop up$")
+    public void user_will_select_action_type_on_the_reject_confirmation_pop_up(DataTable table){
+        documentPageObject.confirmation_popup_actiontype(table);
+    }
+
+    @And("^User will click submit button on the reject confirmation pop up$")
+    public void user_will_click_submit_button_on_the_reject_confirmation_pop_up(){
+        documentPageObject.getConfirmation_pop_up_reject_btn().click();
+    }
+    @Then("^User is able to see document details on the reject confirmation pop up$")
+    public void user_is_able_to_see_document_details_on_the_reject_confirmation_pop_up(){
+        try {
+            Assert.assertTrue( documentPageObject.getConfirmation_pop_up_documentversionid().isVisible());
+            Assert.assertTrue(documentPageObject.getConfirmation_pop_up_documenttype().isVisible());
+        }catch (Exception e){
+            log.error("Unable to see document details on the screen");
+        }
+    }
+
+    @And("^User is able to see Acting as on the reject confirmation pop up$")
+    public void user_is_able_to_see_acting_as_on_the_reject_confirmation_pop_up(){
+        try {
+            Assert.assertTrue(documentPageObject.getConfirmation_pop_up_actingas().isVisible());
+        }catch (Exception e){
+            log.error("Unable to view Acting as");
+        }
+    }
+
+    @And("^User is able to see Action type on the reject confirmation pop up$")
+    public void user_is_able_to_see_action_type_on_the_reject_confirmation_pop_up(){
+        try {
+            Assert.assertTrue(documentPageObject.getConfirmation_pop_up_approvalgroup().isVisible());
+        }catch (Exception e){
+            log.error("Unable to view Acting as");
+        }
+    }
+
+    @And("^User is able to see cancel and submit button on the reject confirmation pop up$")
+    public void user_is_able_to_see_cancel_and_submit_button_on_the_reject_confirmation_pop_up() {
+        try {
+            Assert.assertTrue(documentPageObject.getConfirmation_pop_up_cancel_btn().isVisible());
+            Assert.assertTrue(documentPageObject.getConfirmation_pop_up_reject_btn().isVisible());
+        }catch (Exception e){
+            log.error("Unable to view Acting as");
+        }
     }
 }

@@ -2,6 +2,7 @@ package PageObjects.ProductGroup;
 
 import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;
+import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
@@ -16,9 +17,9 @@ import java.util.List;
 import java.util.Map;
 
 @Slf4j
+@Data
 public class ProductGroupUpdatePageObject extends PageObject {
     Actions act=new Actions(getDriver());
-    String productgroupname="Demo123";
     String AssetClass="FX";
     String ProductFamily="Vanilla Options";
     String Product="Swap";
@@ -36,21 +37,14 @@ public class ProductGroupUpdatePageObject extends PageObject {
     private WebElementFacade AddProductLine_btn;
     @FindBy(xpath = "//button[text()='Submit']")
     private WebElementFacade Submit_btn;
-    public WebElementFacade getProductGroupSearch_bar() { return productGroupSearch_bar; }
-    public WebElementFacade getProductGroupUpdate_btn() { return productGroupUpdate_btn; }
-    public WebElementFacade getSelectAssetClass() { return SelectAssetClass; }
-    public WebElementFacade getSelectProductFamily() { return SelectProductFamily; }
-    public WebElementFacade getSelectProduct() { return SelectProduct; }
-    public WebElementFacade getAddProductLine_btn() { return AddProductLine_btn; }
-    public WebElementFacade getSubmit_btn() { return Submit_btn; }
-    public void clickProductGroupSearch_bar(DataTable productgroup){
-        List<Map<String, String>> data = productgroup.asMaps(String.class, String.class);
+    public void clickProductGroupSearch_bar(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
-            Assert.assertTrue(productGroupSearch_bar.isVisible());
-            act.moveToElement(productGroupSearch_bar).click().pause(Duration.ofSeconds(2)).sendKeys(dataTable.get("product group")).pause(Duration.ofSeconds(2)).build().perform();
-            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            productGroupSearch_bar.waitUntilVisible().click();
+            productGroupSearch_bar.clear();
+            typeInto(productGroupSearch_bar,dataTable.get("Product group"));
         }catch (Exception e){
             log.error("Unable to click search bar-->"+e);
             Assert.fail();
@@ -65,23 +59,48 @@ public class ProductGroupUpdatePageObject extends PageObject {
             Assert.fail();
         }
     }
-    public void clickUpdateProductGroup_AddProductLine(){
+    public void clickUpdateProductGroup_AddAssetClass(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
             SelectAssetClass.click();
-            act.moveToElement(SelectAssetClass).click().pause(Duration.ofSeconds(2)).sendKeys(AssetClass).pause(Duration.ofSeconds(2)).build().perform();
+            act.moveToElement(SelectAssetClass).click().sendKeys(dataTable.get("Asset Class")).pause(Duration.ofSeconds(2)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-            SelectProductFamily.click();
-            act.moveToElement(SelectProductFamily).click().pause(Duration.ofSeconds(2)).sendKeys(ProductFamily).pause(Duration.ofSeconds(2)).build().perform();
-            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-            SelectProductFamily.click();
-            act.moveToElement(SelectProduct).click().pause(Duration.ofSeconds(2)).sendKeys(Product).pause(Duration.ofSeconds(2)).build().perform();
-            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-            Assert.assertTrue( AddProductLine_btn.isVisible());
-            AddProductLine_btn.waitUntilClickable().click();
         }catch (Exception e){
-            log.error("Unable to add product line-->"+e);
+            log.error("Unable to add Asset Class-->"+e);
             Assert.fail();
         }
+    }
+    public void clickUpdateProductGroup_AddProductFamily(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            SelectProductFamily.click();
+            act.moveToElement(SelectProductFamily).click().sendKeys(dataTable.get("Product Family")).pause(Duration.ofSeconds(2)).build().perform();
+            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        }catch (Exception e){
+            log.error("Unable to add Product Family-->"+e);
+            Assert.fail();
+        }
+    }
+    public void clickUpdateProductGroup_AddProduct(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            SelectProduct.click();
+            act.moveToElement(SelectProduct).click().sendKeys(dataTable.get("Product")).pause(Duration.ofSeconds(2)).build().perform();
+            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        }catch (Exception e){
+            log.error("Unable to add Product-->"+e);
+            Assert.fail();
+        }
+    }
+    public void addProductLine_btn(){
+        Assert.assertTrue( AddProductLine_btn.isVisible());
+        AddProductLine_btn.waitUntilClickable().click();
     }
     public void submit_btn(){
         Submit_btn.waitUntilClickable().click();

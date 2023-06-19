@@ -1,5 +1,8 @@
 package PageObjects.ProductGroup;
 
+import com.google.common.collect.Maps;
+import io.cucumber.datatable.DataTable;
+import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
@@ -8,7 +11,12 @@ import org.junit.Assert;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 import java.time.Duration;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 @Slf4j
+@Data
 public class ProductGroupCreatePageObject extends PageObject {
     Actions act=new Actions(getDriver());
     @FindBy(xpath = "//*[text()='+ Create Product Group']")
@@ -27,60 +35,68 @@ public class ProductGroupCreatePageObject extends PageObject {
     private WebElementFacade AddProductLine_btn;
     @FindBy(xpath = "//button[text()='Submit']")
     private WebElementFacade Submit_btn;
-    public WebElementFacade getCreateProductGroup() { return createProductGroup; }
-    public WebElementFacade getProductGroupName() { return productGroupName; }
-    public WebElementFacade getOrganisation() { return organisation; }
-    public WebElementFacade getSelectAssetClass() { return SelectAssetClass; }
-    public WebElementFacade getSelectProductFamily() { return SelectProductFamily; }
-    public WebElementFacade getSelectProduct() { return SelectProduct; }
-    public WebElementFacade getAddProductLine_btn() { return AddProductLine_btn; }
-    public WebElementFacade getSubmit_btn() { return Submit_btn; }
     public void clickCreateProductGroup(){
         Assert.assertTrue( createProductGroup.isVisible());
         createProductGroup.waitUntilClickable().click();
     }
-    public void productGroupName(String productgroupname){
+    public void productGroupName(DataTable productgroupname){
+        List<Map<String, String>> data = productgroupname.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            productGroupName.sendKeys(productgroupname);
+            productGroupName.waitUntilVisible();
+            act.moveToElement(productGroupName).click().sendKeys(dataTable.get("Product Group Name")).pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.error("Unable to input product name-->"+e);
             Assert.fail();
         }
     }
-    public void Organisation(String organizationname){
+    public void Organisation(DataTable organizationname){
+        List<Map<String, String>> data = organizationname.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
             organisation.click();
-            act.moveToElement(organisation).click().pause(Duration.ofSeconds(2)).sendKeys(organizationname).pause(Duration.ofSeconds(2)).build().perform();
+            act.moveToElement(organisation).click().sendKeys(dataTable.get("Organisation Name")).pause(Duration.ofSeconds(2)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.error("Unable to input organisation-->"+e);
             Assert.fail();
         }
     }
-    public void AssetClass(String assetClass){
+    public void AssetClass(DataTable assetClass){
+        List<Map<String, String>> data = assetClass.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
             SelectAssetClass.click();
-            act.moveToElement(SelectAssetClass).click().pause(Duration.ofSeconds(2)).sendKeys(assetClass).pause(Duration.ofSeconds(2)).build().perform();
+            act.moveToElement(SelectAssetClass).click().sendKeys(dataTable.get("Asset Class")).pause(Duration.ofSeconds(2)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.error("Unable to input Asset class-->"+e);
             Assert.fail();
         }
     }
-    public void ProductFamily(String ProductFamily){
+    public void ProductFamily(DataTable ProductFamily){
+        List<Map<String, String>> data = ProductFamily.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
             SelectProductFamily.click();
-            act.moveToElement(SelectProductFamily).click().pause(Duration.ofSeconds(5)).sendKeys(ProductFamily).pause(Duration.ofSeconds(5)).build().perform();
+            act.moveToElement(SelectProductFamily).click().sendKeys(dataTable.get("Product Family")).pause(Duration.ofSeconds(5)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.error("Unable to input product family-->"+e);
             Assert.fail();
         }
     }
-    public void Product(String Product){
+    public void Product(DataTable Product){
+        List<Map<String, String>> data = Product.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
             SelectProduct.click();
-            act.moveToElement(SelectProduct).click().pause(Duration.ofSeconds(5)).sendKeys(Product).pause(Duration.ofSeconds(5)).build().perform();
+            act.moveToElement(SelectProduct).click().sendKeys(dataTable.get("Product")).pause(Duration.ofSeconds(5)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.error("Unable to select Product-->"+e);

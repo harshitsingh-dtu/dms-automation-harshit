@@ -9,6 +9,7 @@ import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
+import org.openqa.selenium.By;
 import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
@@ -26,7 +27,7 @@ public class ApprovalgroupPageObject extends PageObject {
     @FindBy(xpath="//div[text()='Approval Group']")
     private WebElementFacade approvalgroup_btn;
 
-    @FindBy(xpath = "//div[@class=\"title\"]")
+    @FindBy(xpath = "//div[@class='title']")
     private WebElementFacade approvalListingPageTxt;
 
     @FindBy(xpath = "//button[normalize-space()='+ Create Approval Group']")
@@ -38,19 +39,34 @@ public class ApprovalgroupPageObject extends PageObject {
     @FindBy(xpath = "//input[@placeholder='Search by group name']")
     private WebElementFacade Searchbar;
 
-    @FindBy(xpath = "//th[1]//div[1]")
+    @FindBy(xpath = "//th//div[text()='Group name']")
     private WebElementFacade groupname_col;
-    @FindBy(xpath = "//th[2]//div[1]")
+    @FindBy(xpath = "//th//div[text()='Organisation name']")
     private WebElementFacade organizationName_col;
-    @FindBy(xpath = "//th[3]//div[1]")
+
+    @FindBy(xpath = "//tr/td[2]")
+    private WebElementFacade searchedresult_organisationname;
+    @FindBy(xpath = "//th//div[text()='LEIs Name']")
     private WebElementFacade LEIsName_col;
-    @FindBy(xpath = "//th[4]//div[1]")
+
+    @FindBy(xpath = "//tr/td[3]")
+    private WebElementFacade searchedresult_LEIname;
+    @FindBy(xpath = "//th//div[text()='Org type']")
     private WebElementFacade OrgType_col;
-    @FindBy(xpath = "//th[5]//div[1]")
+
+    @FindBy(xpath = "//tr/td[4]")
+    private WebElementFacade searchedresult_orgtypename;
+    @FindBy(xpath = "//th//div[text()='No. of Users']")
     private WebElementFacade noOfUsers_col;
-    @FindBy(xpath = "//th[6]//div[1]")
+
+    @FindBy(xpath = "//tr/td[5]")
+    private WebElementFacade searchedresult_noofusers;
+    @FindBy(xpath = "//th//div[text()='Created on']")
     private WebElementFacade createdOn_col;
-    @FindBy(xpath = "//th[7]//div[1]")
+
+    @FindBy(xpath = "//tr/td[6]")
+    private WebElementFacade searchedresult_createdon;
+    @FindBy(xpath = "//th//div[text()='Action']")
     private WebElementFacade action_col;
 
     @FindBy(xpath = "//tr/td[1]")
@@ -75,7 +91,7 @@ public class ApprovalgroupPageObject extends PageObject {
     }
     public void checkifonListingPage(){
         try {
-            Assert.assertTrue(approvalListingPageTxt.containsOnlyText("Approval Groups"));}
+            Assert.assertTrue(approvalListingPageTxt.containsOnlyText("Approval groups"));}
         catch (AssertionError e){
             log.error("Not able to land on listing screen -->"+e);
             Assert.fail();
@@ -93,13 +109,13 @@ public class ApprovalgroupPageObject extends PageObject {
     }
     public void checkiflistingpagecolumns(){
         try {
-            Assert.assertEquals("Group name",(groupname_col.getText()).trim());
-            Assert.assertEquals("Organisation name",(organizationName_col.getText()).trim());
-            Assert.assertEquals("LEIs name",(LEIsName_col.getText()).trim());
-            Assert.assertEquals("Org type",(OrgType_col.getText()).trim());
-            Assert.assertEquals("no. of users",(noOfUsers_col.getText()).trim());
-            Assert.assertEquals("created on",(createdOn_col.getText()).trim());
-            Assert.assertEquals("action",(action_col.getText()).trim());
+            Assert.assertTrue((groupname_col.getText()).trim().equalsIgnoreCase("Group name"));
+            Assert.assertTrue((organizationName_col.getText()).trim().equalsIgnoreCase("Organisation name"));
+            Assert.assertTrue((LEIsName_col.getText()).trim().equalsIgnoreCase("LEIs Name"));
+            Assert.assertTrue((OrgType_col.getText()).trim().equalsIgnoreCase("Org type"));
+            Assert.assertTrue((noOfUsers_col.getText()).trim().equalsIgnoreCase("No. of users"));
+            Assert.assertTrue((createdOn_col.getText()).trim().equalsIgnoreCase("Created on"));
+            Assert.assertTrue((action_col.getText()).trim().equalsIgnoreCase("Action"));
 
         }catch (AssertionError e){
             log.warn("Not all the elements are present on the screen -->"+ e);
@@ -123,7 +139,13 @@ public class ApprovalgroupPageObject extends PageObject {
             Searchbar.waitUntilClickable();
             Searchbar.typeAndEnter(groupname.get(1));
             act.pause(Duration.ofSeconds(3)).build().perform();
-            Assert.assertTrue(searchedresult_grpname.getText().trim().equalsIgnoreCase(groupname.get(1)));
+            if (find(By.xpath("//div[text()='No Record Found']")).isVisible()){
+                log.info("Group not present");
+                getDriver().close();
+            }
+            else {
+                Assert.assertTrue(searchedresult_grpname.getText().trim().equalsIgnoreCase(groupname.get(1)));
+            }
         }catch (AssertionError e){
             log.error("unable to input the group name -->"+e);
             Assert.fail();

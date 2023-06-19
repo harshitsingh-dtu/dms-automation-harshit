@@ -2,7 +2,9 @@ package stepDefinations.ProductGroup;
 
 import PageObjects.ProductGroup.ProductGroupCreatePageObject;
 import PageObjects.ProductGroup.ProductGroupDeletePageObject;
+import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
 
 public class DeleteProductGroupPageStep extends PageObject {

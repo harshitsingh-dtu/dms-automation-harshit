@@ -1,0 +1,423 @@
+package PageObjects.Documents;
+
+import com.google.common.collect.Maps;
+import io.cucumber.datatable.DataTable;
+import lombok.Data;
+import lombok.extern.slf4j.Slf4j;
+import net.serenitybdd.core.annotations.findby.FindBy;
+import net.serenitybdd.core.pages.PageObject;
+import net.serenitybdd.core.pages.WebElementFacade;
+import org.junit.Assert;
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
+
+import java.time.Duration;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+@Slf4j
+@Data
+public class DocumentCreateNewPageObject extends PageObject {
+    Actions act=new Actions(getDriver());
+    @FindBy(xpath = "//*[text()='+Create new document']")
+    private WebElementFacade createNewDocument;
+    @FindBy(xpath = "//*[@placeholder='Select Doc type']")
+    private WebElementFacade selectDocType;
+    @FindBy(xpath = "//*[@placeholder='Select Orgtype']")
+    private WebElementFacade selectActingAs;
+    @FindBy(xpath = "//*[@id='react-select-2-placeholder']")
+    private WebElementFacade selectPB1;
+    @FindBy(xpath = "//*[@id='react-select-3-placeholder' or text()='Select Client - 1']")
+    private WebElementFacade selectClient1;
+    @FindBy(xpath = "//*[@id='react-select-4-placeholder']")
+    private WebElementFacade selectPB2;
+    @FindBy(xpath = "//*[@id='react-select-5-placeholder']")
+    private WebElementFacade selectClient2;
+    @FindBy(xpath = "//button[text()='Next']")
+    private WebElementFacade next_btn;
+    @FindBy(xpath = "//button[text()=\"Approval workflow\"]")
+    private WebElementFacade approvalWorkflow_btn;
+    @FindBy(xpath = "//button[text()=\"Save as Draft\"]")
+    private WebElementFacade saveAsDraft_btn;
+    @FindBy(xpath = "//div[@class=\"drag-box  \"][text()='Prime Broker - 1']")
+    private WebElementFacade PB1_participant;
+    @FindBy(xpath = "(//*[text()='Client - 1'])[2]")
+    private WebElementFacade Client1_participant;
+    @FindBy(xpath = "(//*[text()='Prime Broker - 2'])[2]")
+    private WebElementFacade PB2_participant;
+    @FindBy(xpath = "(//*[text()='Client - 2'])[2]")
+    private WebElementFacade Client2_participant;
+    @FindBy(xpath = "(//div//*[text()='Drag and Drop here the participant'])[1]")
+    private WebElementFacade approvalSeq1;
+    @FindBy(xpath = "//tbody/tr[1]/td[4]/div[1]/div[1]")
+    private WebElementFacade approvalSeq2;
+    @FindBy(xpath = "//tbody/tr[1]/td[4]/div[1]/div[1]")
+    private WebElementFacade approvalSeq3;
+    @FindBy(xpath = "//tbody/tr[1]/td[5]/div[1]/div[1]")
+    private WebElementFacade approvalSeq4;
+    @FindBy(xpath = "//button[text()=\"Enforcement rule\"]")
+    private WebElementFacade approvalEnforcement_btn;
+    @FindBy(xpath = "//*[contains(@id, 'Immediate1')]")
+    private WebElementFacade enforcenew;
+    @FindBy(xpath = "//*[contains(@id, 'Immediate2')]")
+    private WebElementFacade enforceammendment;
+    @FindBy(xpath = "//*[contains(@id, 'Immediate3')]")
+    private WebElementFacade enforcetermination;
+    @FindBy(xpath = "//button[text()=\"Legal term\"]")
+    private WebElementFacade legalTerms_btn;
+    @FindBy(xpath = "//*[contains(@role, 'textbox')]")
+    private WebElementFacade textboxLegalTerms;
+    @FindBy(xpath = "//button[text()=\"Auth scope\"]")
+    private WebElementFacade AuthScope_tab;
+    @FindBy(xpath = "//input[@placeholder='Select Product Group']")
+    private WebElementFacade AuthProducts_group;
+    @FindBy(xpath = "//button[text()='+ Add currencies']")
+    private WebElementFacade authCurrencies;
+    @FindBy(xpath = "//*[@placeholder='Currencies Group']")
+    private WebElementFacade currenciesGroup;
+    @FindBy(xpath = "//input[@placeholder='Value']")
+    private WebElementFacade authTenorValue;
+    @FindBy(xpath = "//*[@placeholder='Select Tenor']")
+    private WebElementFacade authSelectTenor;
+    @FindBy(xpath = "//button[text()=\"Add Auth Line\"]")
+    private WebElementFacade addAuthLine;
+    @FindBy(xpath = "//button[text()=\"Limit scope\"]")
+    private WebElementFacade LimitScope_tab;
+    @FindBy(xpath = "//div[text()='Calculation Type']//following-sibling::div//child::input")
+    private WebElementFacade calculationType_tab;
+    @FindBy(xpath = "//*[@placeholder='Limit value']")
+    private WebElementFacade limitValue_tab;
+    @FindBy(xpath = "//div[text()='Netting Type']//following-sibling::div//child::input")
+    private WebElementFacade nettingType_tab;
+    @FindBy(xpath = "//div[text()='Delta']//following-sibling::div//child::input")
+    private WebElementFacade delta_tab;
+    @FindBy(xpath = "//div[text()='Product family']//following-sibling::div//child::input")
+    private WebElementFacade productFamily_tab;
+    @FindBy(xpath = "//div[text()='Exclude CLS from calculation']//following-sibling::div//child::input")
+    private WebElementFacade excludeCLS_tab;
+    @FindBy(xpath = "//button[text()=\"Add Limit\"]")
+    private WebElementFacade addLimit_btn;
+    @FindBy(xpath = "//button[text()=\"Preview & Submit\"]")
+    private WebElementFacade previewAndSubmit_tab;
+    @FindBy(xpath = "//button[text()=\"Submit\"]")
+    private WebElementFacade submit_btn;
+
+//    @FindBy(xpath = "//button[text()='Submit for approval']")
+    @FindBy(xpath = "//button[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='submit for approval']")
+    private  WebElementFacade submitforapproval_btn;
+    private String DropDown = "//p[text()='@placeholder@']";
+    public void clickNewDocument(){
+        Assert.assertTrue(createNewDocument.isVisible());
+        createNewDocument.waitUntilClickable().click();
+    }
+    public void user_select_document_type(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            selectDocType.waitUntilVisible();
+            typeInto(selectDocType,dataTable.get("Document Type"));
+            String DocType = DropDown.replace("@placeholder@",dataTable.get("Document Type"));
+            getDriver().findElement(By.xpath(DocType)).click();
+        }catch (Exception e){
+            log.info("Unable to select Document type-->"+e);
+            Assert.fail();
+        }
+    }
+    public void user_select_acting_as(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            selectActingAs.waitUntilVisible();
+            typeInto(selectActingAs,dataTable.get("Acting As"));
+            String ActAs = DropDown.replace("@placeholder@",dataTable.get("Acting As"));
+            getDriver().findElement(By.xpath(ActAs)).click();
+        }catch (Exception e){
+            log.info("Unable to select Acting As-->"+e);
+            Assert.fail();
+        }
+    }
+    public void clickSelectPartiesAsPB1(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            selectPB1.waitUntilVisible();
+            act.moveToElement(selectPB1).click().sendKeys(dataTable.get("Prime Broker 1")).pause(Duration.ofSeconds(2)).build().perform();
+            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        }catch (Exception e){
+            log.info("Unable to select Parties as PB1"+e);
+            Assert.fail();
+        }
+    }
+    public void clickSelectPartiesAsClient1(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            selectClient1.waitUntilVisible();
+            act.moveToElement(selectClient1).click().sendKeys(dataTable.get("Clients 1")).pause(Duration.ofSeconds(2)).build().perform();
+            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        }catch (Exception e){
+            log.info("Unable to select Parties as Client1-->"+e);
+            Assert.fail();
+        }
+    }
+    public void clickSelectPartiesAsPB2(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            selectPB2.waitUntilVisible();
+            act.moveToElement(selectPB2).click().sendKeys(dataTable.get("Prime Broker 2")).pause(Duration.ofSeconds(2)).build().perform();
+            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        }catch (Exception e){
+            log.info("Unable to select Parties as PB2-->"+e);
+            Assert.fail();
+        }
+    }
+    public void clickSelectPartiesAsClient2(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            selectClient2.waitUntilVisible();
+            act.moveToElement(selectClient2).click().sendKeys(dataTable.get("Clients 2")).pause(Duration.ofSeconds(2)).build().perform();
+            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        }catch (Exception e){
+            log.info("Unable to select Parties as Client2-->"+e);
+            Assert.fail();
+        }
+    }
+    public void clickNextbtn(){
+        next_btn.waitUntilClickable().click();
+    }
+    public void dragAndDrop(WebElement from, WebElement to) {
+        JavascriptExecutor js = (JavascriptExecutor) getDriver();
+        js.executeScript("function createEvent(typeOfEvent) {\n" + "var event =document.createEvent(\"CustomEvent\");\n"
+                + "event.initCustomEvent(typeOfEvent,true, true, null);\n" + "event.dataTransfer = {\n" + "data: {},\n"
+                + "setData: function (key, value) {\n" + "this.data[key] = value;\n" + "},\n"
+                + "getData: function (key) {\n" + "return this.data[key];\n" + "}\n" + "};\n" + "return event;\n"
+                + "}\n" + "\n" + "function dispatchEvent(element, event,transferData) {\n"
+                + "if (transferData !== undefined) {\n" + "event.dataTransfer = transferData;\n" + "}\n"
+                + "if (element.dispatchEvent) {\n" + "element.dispatchEvent(event);\n"
+                + "} else if (element.fireEvent) {\n" + "element.fireEvent(\"on\" + event.type, event);\n" + "}\n"
+                + "}\n" + "\n" + "function simulateHTML5DragAndDrop(element, destination) {\n"
+                + "var dragStartEvent =createEvent('dragstart');\n" + "dispatchEvent(element, dragStartEvent);\n"
+                + "var dropEvent = createEvent('drop');\n"
+                + "dispatchEvent(destination, dropEvent,dragStartEvent.dataTransfer);\n"
+                + "var dragEndEvent = createEvent('dragend');\n"
+                + "dispatchEvent(element, dragEndEvent,dropEvent.dataTransfer);\n" + "}\n" + "\n"
+                + "var source = arguments[0];\n" + "var destination = arguments[1];\n"
+                + "simulateHTML5DragAndDrop(source,destination);", from, to);
+    }
+    public void clickSelectApprovalWorkflow(){
+        try{
+            approvalWorkflow_btn.waitUntilPresent();
+            dragAndDrop(PB1_participant, approvalSeq1);
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            saveAsDraft_btn.waitUntilVisible().click();
+            next_btn.waitUntilVisible().click();
+        }catch (Exception e){
+            if (submitforapproval_btn.isVisible()){
+                submitforapproval_btn.click();
+            }
+           else {
+                log.info("Unable to select Approval Workflow-->"+e);
+                Assert.fail();
+            }
+
+        }
+    }
+    public void clickSelectEnforcementRules(){
+        try{
+//            approvalEnforcement_btn.waitUntilVisible().click();
+            enforcenew.waitUntilClickable().click();
+            enforceammendment.waitUntilClickable().click();
+            enforcetermination.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            saveAsDraft_btn.waitUntilVisible().click();
+            next_btn.waitUntilVisible().click();
+        }catch (Exception e){
+            if (submitforapproval_btn.isVisible()){
+                submitforapproval_btn.click();
+            }
+            else {
+            log.info("Unable to select Enforcement Rule-->"+e);
+            Assert.fail();}
+        }
+    }
+    public void clickSelectLegalTerms(DataTable LegalTerms){
+        List<Map<String, String>> data = LegalTerms.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            withAction().pause(Duration.ofSeconds(7)).build().perform();
+//            legalTerms_btn.waitUntilVisible().click();
+            textboxLegalTerms.waitUntilVisible().click();
+            textboxLegalTerms.clear();
+            typeInto(textboxLegalTerms,dataTable.get("Legal Terms"));
+            next_btn.waitUntilVisible().click();
+        }catch (Exception e){
+            if (submitforapproval_btn.isVisible()){
+                submitforapproval_btn.click();
+            }
+            else {
+            log.error("Unable to input Legal Terms-->"+e);
+            Assert.fail();
+        }}
+    }
+    public void clickSelectAuthScope(){
+        try{
+            AuthScope_tab.waitUntilVisible().click();
+        }catch (Exception e){
+            log.error("Unable to click Auth Scope-->"+e);
+            Assert.fail();
+        }
+    }
+    public void clickSelectAuthProductGroup(DataTable AuthProductGroup){
+        List<Map<String, String>> data = AuthProductGroup.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            withAction().moveToElement(AuthProducts_group).click().sendKeys(dataTable.get("Auth Product Group")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        }catch (Exception e){
+            log.error("Unable to click Auth Scope-->"+e);
+            Assert.fail();
+        }
+    }
+    public void clickSelectCurrenciesGroup(DataTable CurrenciesGroup){
+        List<Map<String, String>> data = CurrenciesGroup.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            authCurrencies.waitUntilVisible().click();
+            currenciesGroup.waitUntilVisible().click();
+            withAction().moveToElement(currenciesGroup).click().sendKeys(dataTable.get("Currencies Group")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().moveToElement(submit_btn).click().build().perform();
+        }catch (Exception e){
+            log.error("Unable to select Currency Group-->"+e);
+            Assert.fail();
+        }
+    }
+    public void clickSelectAuthTenorvalue(DataTable AuthValue){
+        List<Map<String, String>> data = AuthValue.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            withAction().moveToElement(authTenorValue).click().sendKeys(dataTable.get("Auth Value")).pause(Duration.ofSeconds(3)).build().perform();
+        }catch (Exception e){
+            log.error("Unable to select Auth Value-->"+e);
+            Assert.fail();
+        }
+    }
+    public void clickSelectAuthTenor(DataTable AuthTenor){
+        List<Map<String, String>> data = AuthTenor.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            authSelectTenor.waitUntilVisible().click();
+            typeInto(authSelectTenor,dataTable.get("Auth Tenor"));
+            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        }catch (Exception e){
+            log.error("Unable to select Auth Tenor-->"+e);
+            Assert.fail();
+        }
+    }
+    public void clickAuthLineandNext(){
+        try{
+            addAuthLine.waitUntilVisible().click();
+            next_btn.waitUntilVisible().click();
+        }catch (Exception e){
+            log.error("Unable to add auth line and click next-->"+e);
+            Assert.fail();
+        }
+    }
+    public void clickSelectLimitScope(){
+        try{
+            LimitScope_tab.waitUntilVisible().click();
+        }catch (Exception e){
+            log.error("Unable to input Limit Scope-->"+e);
+            Assert.fail();
+        }
+    }
+    public void clickSelectCalculationType(DataTable CalculationType){
+        List<Map<String, String>> data = CalculationType.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            calculationType_tab.click();
+            withAction().moveToElement(calculationType_tab).sendKeys(dataTable.get("Calculation Type")).pause(Duration.ofSeconds(5)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(5)).build().perform();
+        }catch (Exception e){
+            log.error("Unable to input Calculation Type-->"+e);
+            Assert.fail();
+        }
+    }
+    public void clickSelectLimitValue(DataTable LimitValue){
+        List<Map<String, String>> data = LimitValue.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            limitValue_tab.waitUntilVisible().click();
+            typeInto(limitValue_tab,dataTable.get("Limit Value"));
+        }catch (Exception e){
+            log.error("Unable to input Limit Value-->"+e);
+            Assert.fail();
+        }
+    }
+    public void clickSelectNettingType(DataTable NettingType){
+        List<Map<String, String>> data = NettingType.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            withAction().moveToElement(nettingType_tab).click().sendKeys(dataTable.get("Netting Type")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        }catch (Exception e){
+            log.error("Unable to input Netting Type-->"+e);
+            Assert.fail();
+        }
+    }
+    public void clickSelectDelta(DataTable Delta){
+        List<Map<String, String>> data = Delta.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            withAction().moveToElement(delta_tab).click().sendKeys(dataTable.get("Delta")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        }catch (Exception e){
+            log.error("Unable to input Delta-->"+e);
+            Assert.fail();
+        }
+    }
+    public void clickSelectProductFamily(DataTable ProductFamily){
+        List<Map<String, String>> data = ProductFamily.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            withAction().moveToElement(productFamily_tab).click().sendKeys(dataTable.get("Product Family")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        }catch (Exception e){
+            log.error("Unable to input Product Family-->"+e);
+            Assert.fail();
+        }
+    }
+    public void clickSelectExcludeCLS(DataTable ExcludeCLS){
+        List<Map<String, String>> data = ExcludeCLS.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            withAction().moveToElement(excludeCLS_tab).click().sendKeys(dataTable.get("Exclude CLS")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            addLimit_btn.waitUntilVisible().click();
+            next_btn.waitUntilVisible().click();
+        }catch (Exception e){
+            log.error("Unable to input Exclude CLS-->"+e);
+            Assert.fail();
+        }
+    }
+    public void clickPreviewAndSubmit(){
+        previewAndSubmit_tab.waitUntilVisible().click();
+        submitforapproval_btn.waitUntilVisible().click();
+    }
+}

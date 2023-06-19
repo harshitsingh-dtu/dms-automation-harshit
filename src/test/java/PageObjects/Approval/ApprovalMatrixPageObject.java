@@ -81,7 +81,7 @@ public class ApprovalMatrixPageObject extends PageObject {
         Assert.assertTrue(orgType_col.isVisible());
         Assert.assertEquals("Org type",orgType_col.getText().trim());
         Assert.assertTrue(LEIsName_col.isVisible());
-        Assert.assertEquals("LEIs name",LEIsName_col.getText().trim());
+        Assert.assertEquals("LEIs Name",LEIsName_col.getText().trim());
         Assert.assertTrue(createdOn_col.isVisible());
         Assert.assertEquals("Created on",createdOn_col.getText().trim());
         Assert.assertTrue(action_col.isVisible());

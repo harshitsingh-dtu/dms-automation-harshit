@@ -7,6 +7,7 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.junit.Assert;
 
 import java.util.List;
 
@@ -16,12 +17,16 @@ public class UserManagementEditDetailsValidationStep {
     @Given("User is on User Management Edit Details screen")
     public void user_is_on_user_management_edit_details_screen(List<String> users){
         userManagementPageObject.navigateToUserManagement();
-//        userManagementPageObject.searchUser(users);
+        userManagementPageObject.searchUser(users);
         userManagementPageObject.clickEditDeatils_btn();
     }
     @Then("User will see all the information")
     public void user_will_see_all_the_information()  {
         userManagementEditDetailsPageObject.userInformation();
+    }
+    @Then("^User can see Active in Active toggle button$")
+    public void user_can_see_active_in_active_toggle_button(){
+        Assert.assertTrue(userManagementEditDetailsPageObject.getActive_btn().isVisible());
     }
     @Then("User should get a list of LEI's")
     public void user_should_get_a_list_of_leis(){
@@ -37,8 +42,26 @@ public class UserManagementEditDetailsValidationStep {
     public void user_will_search_for_the_org_type(DataTable table){
         userManagementEditDetailsPageObject.setSearch_addedOrgType(table);
     }
+    @Then("^User will search for LEI org type and remove it on the user management service edit screen$")
+    public void user_will_search_for_lei_org_type_and_remove_it_on_the_user_management_service_edit_screen(DataTable table)  {
+        userManagementEditDetailsPageObject.remove_LEIOrgtype(table);
+    }
     @Then("User should observe no changes")
     public void user_should_observe_no_changes(){
 
+    }
+    @Then("^User is able to see role mapping dropdown$")
+    public void user_is_able_to_see_role_mapping_dropdown(){
+
+    }
+
+    @And("^User is able to assign a role$")
+    public void user_is_able_to_assign_a_role(DataTable table) {
+        userManagementEditDetailsPageObject.roleMapping(table);
+    }
+
+    @And("^User is able to remove a role$")
+    public void user_is_able_to_remove_a_role(DataTable table) {
+        userManagementEditDetailsPageObject.remove_roleMapping(table);
     }
 }

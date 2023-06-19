@@ -16,9 +16,12 @@ public class ProductGroupUpdatePageStep extends PageObject {
     public void clicks_on_update_button() {
         productGroupUpdatePageObject.clickProductGroupUpdate_btn();
     }
-    @Then("User update the product line to update the group")
-    public void user_update_the_product_line_to_update_the_group() {
-        productGroupUpdatePageObject.clickUpdateProductGroup_AddProductLine();
+    @Then("User update the asset class, product family, product to update the group")
+    public void user_add_asset_class_product_family_and_product(DataTable table) {
+        productGroupUpdatePageObject.clickUpdateProductGroup_AddAssetClass(table);
+        productGroupUpdatePageObject.clickUpdateProductGroup_AddProductFamily(table);
+        productGroupUpdatePageObject.clickUpdateProductGroup_AddProduct(table);
+        productGroupUpdatePageObject.addProductLine_btn();
     }
     @Then("Clicks on Submit Button")
     public void clicks_on_submit_button() {

@@ -8,7 +8,10 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
+import org.junit.Assert;
+@Slf4j
 public class ApprovalgroupsCreateStep extends PageObject {
     ApprovalgroupPageObject approvalgroupPageObject;
     ApprovalgroupUpdatePageObject approvalgroupUpdatePageObject;
@@ -26,14 +29,34 @@ public class ApprovalgroupsCreateStep extends PageObject {
         approvalgroupCreatePageObject.user_fills_the_leis(table);
         approvalgroupCreatePageObject.user_fills_the_org_type(table);
     }
+    @Then("^User is able to see filters of group name, organisation name, LEI, org type and next button$")
+    public void user_is_able_to_see_filters_of_group_name_organisation_name_lei_org_type_and_next_button()  {
+        try {
+            Assert.assertTrue(approvalgroupCreatePageObject.getGroupname_box().isVisible());
+            Assert.assertTrue(approvalgroupCreatePageObject.getOrganizationname_box().isVisible());
+            Assert.assertTrue(approvalgroupCreatePageObject.getLeiname_box().isVisible());
+            Assert.assertTrue(approvalgroupCreatePageObject.getOrgtype_box().isVisible());
+            Assert.assertTrue(approvalgroupCreatePageObject.getNext_btn().isVisible());
+            Assert.assertTrue(approvalgroupCreatePageObject.getCancel_btn().isVisible());
+
+        }catch (Exception e){
+            log.error("Elements are missing"+e);
+            Assert.fail();
+        }
+    }
 
     @Then("user is redirected to second screen for new approval screen")
     public void user_is_redirected_to_second_screen_for_new_approval_screen()  {
+        if (approvalgroupCreatePageObject.getAlert_approval_group_exists().isVisible()){
+            log.info("Approval group already present");
+            Assert.fail();
+        }
         approvalgroupUpdatePageObject.checkifonupdatescreen();
     }
 
     @And("clicks on next")
     public void clicks_on_next() {
         approvalgroupCreatePageObject.clicks_on_next();
+
     }
 }

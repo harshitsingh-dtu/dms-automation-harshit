@@ -32,7 +32,7 @@ public class CurrencygroupPageObject extends PageObject {
     @FindBy(xpath ="//div//p[text()='Currencies-pair group']")
     private WebElementFacade currencyPairgrp_text;
 
-    @FindBy(xpath ="//button[text()='Currencies pair']")
+    @FindBy(xpath ="//button[text()='Currencies-pair group']")
     private WebElementFacade currencyPairgrp_tab;
 
     @FindBy(xpath ="//input[@placeholder='Search by currencies group name']")
@@ -71,9 +71,6 @@ public class CurrencygroupPageObject extends PageObject {
     @FindBy(xpath = "//td//div[text()='No Record Found']")
     private WebElementFacade noRecordFound_txt;
 
-    String currencyGroup="auto_test";
-    String currencypairgroup="test";
-
     public  void navigateToCurrencyscreen(){
         try {
             Assert.assertTrue(navigation_btn.isVisible());
@@ -103,8 +100,10 @@ public class CurrencygroupPageObject extends PageObject {
             currencyPairgrp_tab.click();
             currencyPairgrp_text.waitUntilVisible();
             Assert.assertEquals("Currencies-pair group",currencyPairgrp_text.getText().trim());
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
         }catch (Exception e){
             log.warn("Not able to check whether on the currency-pair group screen");
+            getDriver().close();
         }
 
     }
@@ -113,15 +112,16 @@ public class CurrencygroupPageObject extends PageObject {
         search.waitUntilVisible();
         search.type(currency_group.get(1));
     }
-    public void searchCurrencyPairgroup(){
+    public void searchCurrencyPairgroup(List<String> name){
 
         search.waitUntilVisible();
-        search.type(currencypairgroup);
+        search.type(name.get(1));
     }
 
     public void navigateToCurrencygroupUpdatescreen(){
        // update_btn.waitUntilClickable();
         update_btn.click();
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
     }
     public void checkifCreatenewbtn(){
         Assert.assertTrue(createnewgroup_btn.isVisible());
@@ -158,13 +158,14 @@ public class CurrencygroupPageObject extends PageObject {
     public void searchAndDeleteCurrencyGroup(List<String> currency_group){
         try {
             searchCurrencygroup(currency_group);
-            searchedCurrency.waitUntilVisible();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
             String txt=searchedCurrency.getText();
-            if (txt.equalsIgnoreCase(currencyGroup)){
+            if (txt.equalsIgnoreCase(currency_group.get(1).trim())){
                 delete_btn.waitUntilClickable();
                 delete_btn.click();
-                act.pause(Duration.ofSeconds(2)).build().perform();
+                withAction().pause(Duration.ofSeconds(5)).build().perform();
             }
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
         }catch (Exception e){
             log.warn("Not able to delete the existing currency");
         }

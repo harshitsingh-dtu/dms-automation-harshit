@@ -2,6 +2,7 @@ package stepDefinations.CurrencyStep;
 
 import PageObjects.Currency.CurrencygroupCreateNewPageObject;
 import PageObjects.Currency.CurrencygroupPageObject;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -24,7 +25,7 @@ public class CurrencygroupCreateStep extends PageObject {
     }
 
     @And("User types the organization name")
-    public void user_types_the_organization_name(List<String> organizationname){
+    public void user_types_the_organization_name(DataTable organizationname){
         currencygroupCreateNewPageObject.typesorganizationname(organizationname);
 
     }
@@ -35,6 +36,13 @@ public class CurrencygroupCreateStep extends PageObject {
 
     @And("User will search for the new created currency group")
     public void user_will_search_for_the_new_created_currency_group(List<String> currencygroupname){
+//        currencygroupPageObject.navigatetoCurrencyPairgroupscreen();
+        currencygroupCreateNewPageObject.searchCurrencygroup(currencygroupname);
+    }
+
+    @And("User will search for the new created currency group pair")
+    public void user_will_search_for_the_new_created_currency_group_pair(List<String> currencygroupname){
+        currencygroupPageObject.navigatetoCurrencyPairgroupscreen();
         currencygroupCreateNewPageObject.searchCurrencygroup(currencygroupname);
     }
     @Then("User will go to currency pair group listing screen")
@@ -49,9 +57,9 @@ public class CurrencygroupCreateStep extends PageObject {
     }
 
     @And("User types the currency pair group name")
-    public void user_types_the_currency_pair_group_name(){
-        currencygroupCreateNewPageObject.typesgrpnamecurrencypair();
-        currencygroupCreateNewPageObject.selectcurrencypairgrp();
+    public void user_types_the_currency_pair_group_name(List<String> groupname){
+        currencygroupCreateNewPageObject.typesgrpname(groupname);
+//        currencygroupCreateNewPageObject.selectcurrencypairgrp();
 
     }
 }

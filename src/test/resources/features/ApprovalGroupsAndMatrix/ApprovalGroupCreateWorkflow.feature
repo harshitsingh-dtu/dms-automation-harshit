@@ -1,14 +1,28 @@
 @DMS-112
 @smoke
+@approvalgroup
 Feature: Workflow for Create new Approval group
+
+  @TC-1394
+  Scenario: Verify information on Create new Approval group screen
+    Given User is on create new approval group screen
+    Then User is able to see filters of group name, organisation name, LEI, org type and next button
+    And User fills the group name,organization name,LEI's,org type
+      | group name     | organization name                             | LEI's                                         | org type |
+      | test_auto_june_16th | ALEKHYA PROPERTY DEVELOPMENTS PRIVATE LIMITED | ALEKHYA PROPERTY DEVELOPMENTS PRIVATE LIMITED | PB       |
+
+
   Scenario: User is able to create new approval group
     Given User is on create new approval group screen
     When User fills the group name,organization name,LEI's,org type
-      |group name| organization name| LEI's| org type|
-      |test_auto |JPMORGAN CHASE & CO.|JPMORGAN CHASE & CO.|PB|
+      | group name     | organization name    | LEI's                   | org type |
+      | test_auto_june_16th | JPMORGAN CHASE & CO. | JPMorgan Evergreen Fund | PB       |
     Then clicks on next
     And user is redirected to second screen for new approval screen
     And User will search for the users to be added and add them
     |users|
     |shashank.singhvi@ihsmarkit.com|
     And  User will submit the changes after adding users to the approval group
+
+
+

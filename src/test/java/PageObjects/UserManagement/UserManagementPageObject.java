@@ -1,8 +1,10 @@
 package PageObjects.UserManagement;
 
 import Utilities.ConfigFileReader;
+import com.beust.ah.A;
 import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;
+import io.cucumber.java.an.E;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
@@ -14,6 +16,8 @@ import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 import java.util.HashMap;
@@ -30,21 +34,39 @@ public class UserManagementPageObject extends PageObject {
     @FindBy(xpath="//div[@class='flex space-between flex-gap']//img[@alt='menu-drag-icon']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade navigation_btn;
 
-    @FindBy(xpath="(//div[normalize-space()='Users management'])[1]")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    @FindBy(xpath="//div[text()='Users management']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade usermanagement_btn;
 
-    @FindBy(xpath = "//th[1]")
+    @FindBy(xpath = "//th//div[text()=\"User's name\"]")
     private WebElementFacade usernameColumn;
-    @FindBy(xpath = "//th[2]")
+
+    @FindBy(xpath = "//tr[1]//td[1]")
+    private WebElementFacade searched_usernameColumn;
+    @FindBy(xpath = "//th//div[text()='Email id']")
     private WebElementFacade emailidColumn;
-    @FindBy(xpath = "//th[3]")
+
+    @FindBy(xpath = "//tr[1]//td[2]")
+    private WebElementFacade searched_emailidColumn;
+    @FindBy(xpath = "//th//div[text()='Mobile no']")
     private WebElementFacade mobilenoColumn;
-    @FindBy(xpath = "//th[4]")
+
+    @FindBy(xpath = "//tr[1]//td[3]")
+    private WebElementFacade searched_mobilenoColumn;
+    @FindBy(xpath = "//th//div[text()='Organisation Id']")
     private WebElementFacade organizationidColumn;
-    @FindBy(xpath = "//th[5]")
+
+    @FindBy(xpath = "//tr[1]//td[4]")
+    private WebElementFacade searched_organizationidColumn;
+    @FindBy(xpath = "//th//div[text()='Status']")
     private WebElementFacade statusColumn;
-    @FindBy(xpath = "//th[6]")
+    @FindBy(xpath = "//th//div[text()='Action']")
     private WebElementFacade actionColumn;
+
+    @FindBy(xpath = "//button[text()='Update']")
+    private WebElementFacade update_button;
+
+    @FindBy(xpath = "//button[text()='View']")
+    private WebElementFacade view_button;
 
     @FindBy(xpath="//input[@placeholder='Search by Name & Email id']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade search_added_Users;
@@ -64,7 +86,7 @@ public class UserManagementPageObject extends PageObject {
     @FindBy(xpath="//input[@placeholder='All Status']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade filter_status;
 
-    @FindBy(xpath="//tr[1]//button[text()='Edit']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    @FindBy(xpath="//tr[1]//button[text()='Update']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade editDetails_btn;
 
     @FindBy(xpath="//tr[1]//label[@class='MuiFormControlLabel-root MuiFormControlLabel-labelPlacementEnd toggle-switch css-1jaw3da']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
@@ -72,6 +94,13 @@ public class UserManagementPageObject extends PageObject {
 
     @FindBy(xpath = "//div[text()='No Record Found']")
     private WebElementFacade norecordfound_txt;
+
+    @FindBy(xpath = "//button[text()='Add']")
+    private WebElementFacade new_user_add_btn;
+
+    @FindBy(xpath = "//div[@role='alert']//div[text()='User already exists in DMS']")
+    private WebElementFacade userExists_alert;
+
 
 
 
@@ -111,7 +140,8 @@ public class UserManagementPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             Assert.assertTrue(filter_organization.isVisible());
-            act.moveToElement(filter_organization).click().sendKeys(dataTable.get("organization")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().moveToElement(filter_organization).click().sendKeys(dataTable.get("organization")).build().perform();
+            withAction().pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){log.error("Not able to set the organization filter"+e);
         Assert.fail();}
     }
@@ -155,7 +185,8 @@ public class UserManagementPageObject extends PageObject {
     public void clickEditDeatils_btn() {
         try {
             editDetails_btn.waitUntilClickable();
-            editDetails_btn.click();}
+            editDetails_btn.click();
+        withAction().pause(Duration.ofSeconds(30)).build().perform();}
         catch (Exception e){log.error("Not able to reach Edit screen -->"+e);
         Assert.fail();}
     }
@@ -178,16 +209,69 @@ public class UserManagementPageObject extends PageObject {
                 search_added_Users.waitUntilVisible();
                 search_added_Users.clear();
                 typeInto(search_added_Users,users.get(user));
+                act.pause(Duration.ofSeconds(3)).build().perform();
                 searched_added_Users.waitUntilVisible();
+                log.info(searched_added_Users.getText().trim());
                 if (users.get(user).equalsIgnoreCase(searched_added_Users.getText().trim())){
                     log.info("User found");
                 }
                 else {
                     Assert.assertNotEquals(users.get(user),searched_added_Users.getText().trim());
                     log.error("Not able to search for the users");
+//                    getDriver().quit();
                     Assert.fail();
                 }
             }
+    }
+    public void check_searched_columns(){
+        try {
+            Assert.assertTrue(searched_usernameColumn.isVisible());
+            Assert.assertTrue(searched_emailidColumn.isVisible());
+            Assert.assertTrue(searched_mobilenoColumn.isVisible());
+            Assert.assertTrue(searched_organizationidColumn.isVisible());
+            Assert.assertTrue(status_btn.isVisible());
+
+            if (update_button.isVisible()){
+                log.info("All elements present");
+            } else if (view_button.isVisible()) {
+                log.info("View button present, not update button");
+            }
+            else {
+                log.error("Not all elements are present");
+                Assert.fail();
+            }
+        }catch (Exception e){
+            log.error("element not present"+e);
+            Assert.fail();
+        }
+    }
+    public void change_toggle_status(){
+        try {
+            if (status_btn.isEnabled()){
+                status_btn.click();
+            }
+        }catch (Exception e){
+            log.error("Unable to change toggle button status"+e);
+            Assert.fail();
+        }
+    }
+
+    public void search_new_users_and_add(List<String> users){
+        try {
+            search_newUsers.waitUntilVisible();
+            search_newUsers.click();
+            typeInto(search_newUsers,users.get(1));
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            new_user_add_btn.click();
+
+            if (userExists_alert.isVisible()){
+                log.info("User already present");
+            }
+
+        }catch (Exception e){
+            log.error("Unable to verify add new User functionality");
+            Assert.fail();
+        }
     }
 
 

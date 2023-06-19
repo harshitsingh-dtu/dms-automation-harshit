@@ -1,0 +1,19 @@
+@DMS-990
+
+Feature: Workflow for Bulk Edit Terminate Validation
+
+  Scenario: User is able to bulk terminate the documents
+    Given User is on Document Page
+    Then User clicks on Bulk Action button
+    And User selects Terminate from Bulk Action menu
+    Then User will select acting as LEIs for terminate
+      | Acting as      |
+      | CITIGROUP INC. |
+    And User will select action type for terminate
+      | Approval Group |
+      | CITI_PB_risk   |
+    Then User clicks on Next button
+    Then User selects all documents that needs to be terminated
+    And User clicks on Terminate button
+    Then User will be redirected to Lite users alert page
+    And click on submit button

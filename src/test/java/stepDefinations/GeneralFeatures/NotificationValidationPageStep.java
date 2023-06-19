@@ -1,6 +1,6 @@
 package stepDefinations.GeneralFeatures;
 
-import PageObjects.Document.NotificationPageObject;
+import PageObjects.Notifications.NotificationPageObject;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import net.serenitybdd.core.pages.PageObject;

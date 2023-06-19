@@ -26,6 +26,10 @@ public class ApprovalgroupsUpdateStep extends PageObject {
     public void user_will_search_for_the_users_to_be_added_and_add_them(List<String> users) {
         approvalgroupUpdatePageObject.searchandAddUsers(users);
     }
+    @Then("^User will search for the users to be removed and remove them$")
+    public void user_will_search_for_the_users_to_be_removed_and_remove_them(List<String> users){
+        approvalgroupUpdatePageObject.searchandRemoveUsers(users);
+    }
 
     @And("User will submit the changes after adding users to the approval group")
     public void user_will_submit_the_changes_after_adding_users_to_the_approval_group()  {

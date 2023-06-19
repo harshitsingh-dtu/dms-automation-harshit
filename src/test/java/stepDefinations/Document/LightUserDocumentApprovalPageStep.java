@@ -1,10 +1,14 @@
 package stepDefinations.Document;
 
-import PageObjects.Document.DocumentCreateNewPageObject;
-import PageObjects.Document.DocumentPageObject;
+import PageObjects.Documents.DocumentCreateNewPageObject;
+import PageObjects.Documents.DocumentPageObject;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import net.serenitybdd.core.pages.PageObject;
+import java.util.List;
+
+
 public class LightUserDocumentApprovalPageStep extends PageObject {
     DocumentPageObject documentPageObject;
     DocumentCreateNewPageObject documentCreateNewPageObject;
@@ -15,10 +19,13 @@ public class LightUserDocumentApprovalPageStep extends PageObject {
         documentCreateNewPageObject.clickNewDocument();
     }
     @Then("User is able to create a Document with Lite User as Participants")
-    public void user_is_able_to_create_a_document_with_lite_user_as_participants() {
-//        documentCreateNewPageObject.clickSelectDocType();
-//        documentCreateNewPageObject.clickSelectActingAs();
-        documentCreateNewPageObject.clickSelectParties();
+    public void user_is_able_to_create_a_document_with_lite_user_as_participants(DataTable table) {
+        documentCreateNewPageObject.user_select_document_type(table);
+        documentCreateNewPageObject.user_select_acting_as(table);
+        documentCreateNewPageObject.clickSelectPartiesAsPB1(table);
+        documentCreateNewPageObject.clickSelectPartiesAsClient1(table);
+        documentCreateNewPageObject.clickSelectPartiesAsPB2(table);
+        documentCreateNewPageObject.clickSelectPartiesAsClient2(table);
         documentCreateNewPageObject.clickNextbtn();
     }
     @Then("User is able to approve the document with approval workflow with Lite User")

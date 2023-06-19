@@ -11,6 +11,7 @@ import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.apache.commons.math3.analysis.function.Exp;
 import org.junit.Assert;
+import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 
@@ -25,11 +26,6 @@ import java.util.logging.Logger;
 public class ApprovalMatrixCreatePageObject extends PageObject {
 
     Actions act=new Actions(getDriver());
-
-    String organization="ORG 10";
-    String LEI="ORG 10";
-    String orgtype="EB";
-    String doctype="4 Way";
 
     @FindBy(xpath = "//*[contains(text(),'Create new approval matrix')]")
     private WebElementFacade createnewapprovalmatrix_txt;
@@ -75,7 +71,7 @@ public class ApprovalMatrixCreatePageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             Assert.assertTrue(LEI_filter_txt.isVisible());
-            act.moveToElement(LEI_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("LEI filter")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            act.moveToElement(LEI_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("LEI filter")).pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.error("Unable to input in the lei filter-->"+e);
             Assert.fail();
@@ -120,6 +116,20 @@ public class ApprovalMatrixCreatePageObject extends PageObject {
     public void click_next_btn(){
         next_btn.waitUntilClickable();
         next_btn.click();
+    }
+    public void remove_approval_group(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            String document_action=dataTable.get("Document Action");
+            String group=dataTable.get("approval groups");
+            withAction().moveToElement(find(By.xpath("//td[text()='"+document_action+"']//parent::tr//child::td[2]//div//div//child::span[text()='"+group+"']//following-sibling::div"))).click().pause(Duration.ofSeconds(4)).build().perform();
+        }catch (Exception e){
+            log.error("Unable to remove approval groups"+e);
+            Assert.fail();
+        }
     }
 
 

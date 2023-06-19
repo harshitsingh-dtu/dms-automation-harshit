@@ -1,5 +1,7 @@
 package PageObjects.Currency;
 
+import com.google.common.collect.Maps;
+import io.cucumber.datatable.DataTable;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
@@ -11,7 +13,9 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.WeakHashMap;
 @Slf4j
 @Data
@@ -35,7 +39,7 @@ public class CurrencygroupCreateNewPageObject extends PageObject {
         try {
             createnewgrp_btn.waitUntilClickable();
             createnewgrp_btn.click();
-            act.pause(Duration.ofSeconds(5)).build().perform();
+            withAction().pause(Duration.ofSeconds(10)).build().perform();
         }catch (Exception e){
             log.error("Not able to redirect to create new group screen");
         }
@@ -45,7 +49,8 @@ public class CurrencygroupCreateNewPageObject extends PageObject {
         try {
             groupname.waitUntilVisible();
             groupname.clear();
-            act.moveToElement(groupname).click().sendKeys(currencygroupname.get(1)+java.time.LocalTime.now()).build().perform();
+            act.moveToElement(groupname).click().sendKeys(currencygroupname.get(1)).build().perform();
+//            +java.time.LocalTime.now()
         }catch (Exception e){
             log.error("Not able to type in the group name");
         }
@@ -57,10 +62,14 @@ public class CurrencygroupCreateNewPageObject extends PageObject {
         groupname.type(groupnametxt);
     }
 
-    public void typesorganizationname(List<String> currencyorganizationname){
+    public void typesorganizationname(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+
         try {
             organizationName.clear();
-            act.moveToElement(organizationName).click().sendKeys(currencyorganizationname.get(1),Keys.ARROW_DOWN,Keys.RETURN).pause(Duration.ofSeconds(3)).build().perform();
+            act.moveToElement(organizationName).click().sendKeys(dataTable.get("organization name"),Keys.ARROW_DOWN,Keys.ARROW_DOWN,Keys.RETURN).pause(Duration.ofSeconds(7)).build().perform();
         }catch (Exception e){
             log.error("Not able to typpe in the organization name");
         }

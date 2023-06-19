@@ -2,12 +2,14 @@ package stepDefinations.CurrencyStep;
 
 import PageObjects.Currency.CurrencygroupPageObject;
 import PageObjects.Currency.CurrencygroupUpdatePageObject;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
 
+import java.time.Duration;
 import java.util.List;
 
 public class CurrencygroupUpdateWorkflowStep extends PageObject {
@@ -20,7 +22,7 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
 
     @Then("User will search for the currency and select them")
     public void user_will_search_for_the_currency_and_select_them(List<String> selectcurrencyList){
-        currencygroupUpdatePageObject.search_for_the_currency_and_select_them(selectcurrencyList);
+        currencygroupUpdatePageObject.updated_search_for_the_currency_and_select_them(selectcurrencyList);
     }
 
     @And("User will search for the currency and select them for the updated screen")
@@ -48,13 +50,13 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
         currencygroupUpdatePageObject.submitChanges();
     }
     @Then("User will change the currency group name")
-    public void user_will_change_the_currency_group_name(){
-        currencygroupUpdatePageObject.change_the_currency_group_name();
+    public void user_will_change_the_currency_group_name(DataTable table){
+        currencygroupUpdatePageObject.change_the_currency_group_name(table);
     }
 
     @And("User will change the organization")
-    public void user_will_change_the_organization() {
-        currencygroupUpdatePageObject.change_the_organization();
+    public void user_will_change_the_organization(DataTable table) {
+        currencygroupUpdatePageObject.change_the_organization(table);
     }
     @Given("User is one the currency group update screen")
     public void user_is_one_the_currency_group_update_screen(List<String> currency_group) {
@@ -64,20 +66,20 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
     }
 
     @Given("User is one the currency Pair group update screen")
-    public void user_is_one_the_currency_pair_group_update_screen(){
+    public void user_is_one_the_currency_pair_group_update_screen(List<String> name){
         currencygroupPageObject.navigateToCurrencyscreen();
         currencygroupPageObject.navigatetoCurrencyPairgroupscreen();
-        currencygroupPageObject.searchCurrencyPairgroup();
+        currencygroupPageObject.searchCurrencyPairgroup(name);
         currencygroupPageObject.navigateToCurrencygroupUpdatescreen();
     }
     @Then("Verify if the user is able to search for currencies using the predictive search")
-    public void verify_if_the_user_is_able_to_search_for_currencies_using_the_predictive_search(){
-        currencygroupUpdatePageObject.checkifsearchcurrency();
+    public void verify_if_the_user_is_able_to_search_for_currencies_using_the_predictive_search(List<String> currency){
+        currencygroupUpdatePageObject.checkifsearchcurrency(currency);
     }
 
     @Then("user is able to search for currency pairs using predictive search bar")
-    public void user_is_able_to_search_for_currency_pairs_using_predictive_search_bar(){
-        currencygroupUpdatePageObject.checkifsearchcurrencyPair();
+    public void user_is_able_to_search_for_currency_pairs_using_predictive_search_bar(List<String> currency){
+        currencygroupUpdatePageObject.checkifsearchcurrencyPair(currency);
     }
 
     @And("User is able to select currency in the currencies tab")
@@ -118,12 +120,13 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
     @Given("User is on the Currency pair screen")
     public void user_is_on_the_currency_pair_screen(){
         currencygroupPageObject.navigateToCurrencyscreen();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         currencygroupPageObject.navigatetoCurrencyPairgroupscreen();
     }
 
     @When("User searches for the currency pair group")
-    public void user_searches_for_the_currency_pair_group(){
-        currencygroupPageObject.searchCurrencyPairgroup();
+    public void user_searches_for_the_currency_pair_group(List<String> name){
+        currencygroupPageObject.searchCurrencyPairgroup(name);
     }
 
     @Then("User will search for the currency pair and select them")

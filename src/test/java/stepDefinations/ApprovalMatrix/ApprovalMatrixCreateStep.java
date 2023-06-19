@@ -7,6 +7,7 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import net.serenitybdd.core.pages.PageObject;
+import org.junit.Assert;
 
 public class ApprovalMatrixCreateStep extends PageObject {
     ApprovalMatrixCreatePageObject approvalMatrixCreatePageObject;
@@ -16,6 +17,7 @@ public class ApprovalMatrixCreateStep extends PageObject {
         approvalMatrixPageObject.navigateToApprovalMatrixListingScreen();
         approvalMatrixPageObject.checkifcreateApprovalMatrixbtn();
         approvalMatrixPageObject.clickcreatebtn();
+        Assert.assertTrue(approvalMatrixCreatePageObject.getCreatenewapprovalmatrix_txt().isVisible());
     }
 
     @Then("user can see and able to fill organization filter,LEI filter,org type filter,doc type filter in all the fields")
@@ -43,5 +45,9 @@ public class ApprovalMatrixCreateStep extends PageObject {
     public void user_can_see_and_click_the_submit_button_on_the_create_approval_matrix_screen()  {
         approvalMatrixCreatePageObject.checkifsubmitbtn();
         approvalMatrixCreatePageObject.click_next_btn();
+    }
+    @Then("^User will search for the approval group to be removed from approval matrix and remove it$")
+    public void user_will_search_for_the_approval_group_to_be_removed_from_approval_matrix_and_remove_it(DataTable table) {
+        approvalMatrixCreatePageObject.remove_approval_group(table);
     }
 }

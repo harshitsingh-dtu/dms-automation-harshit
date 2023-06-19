@@ -1,8 +1,10 @@
 package stepDefinations.DocumentTemplateStep;
 
-import PageObjects.Document.DocumentTemplateUpdatePageObject;
+import PageObjects.DocumentTemplate.DocumentTemplateUpdatePageObject;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
 
 public class DocumentTemplateUpdateStep extends PageObject {
@@ -12,8 +14,8 @@ public class DocumentTemplateUpdateStep extends PageObject {
     }
 
     @And("^User will search for the document template$")
-    public void user_will_search_for_the_document_template() throws Throwable {
-        documentTemplateUpdatePageObject.searchdocument();
+    public void user_will_search_for_the_document_template(DataTable table) {
+        documentTemplateUpdatePageObject.searchdocument(table);
     }
 
     @And("^User will reach the document template update screen$")

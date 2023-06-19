@@ -1,13 +1,20 @@
 package stepDefinations.Document;
 
-import PageObjects.Document.DocumentCreateNewPageObject;
-import PageObjects.Document.DocumentPageObject;
-import PageObjects.Document.DocumentScreenPageObject;
+import PageObjects.Documents.DocumentCreateNewPageObject;
+import PageObjects.Documents.DocumentPageObject;
+import PageObjects.Documents.DocumentScreenPageObject;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
+import lombok.Getter;
+import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
+
+import java.util.List;
+
 @Slf4j
+@Getter
+@Setter
 public class DocumentScreenValidationsPageStep extends PageObject {
     DocumentPageObject documentPageObject;
     DocumentCreateNewPageObject documentCreateNewPageObject;
@@ -22,10 +29,8 @@ public class DocumentScreenValidationsPageStep extends PageObject {
         documentCreateNewPageObject.clickNewDocument();
     }
     @Then("User is able to type into all the fields")
-    public void user_is_able_to_type_into_all_the_fields(String DocumentType, String ActingAs) {
-        documentCreateNewPageObject.clickSelectDocType(DocumentType);
-        documentCreateNewPageObject.clickSelectActingAs(ActingAs);
-        documentCreateNewPageObject.clickSelectParties();
+    public void user_is_able_to_type_into_all_the_fields(List<String> PrimeBroker1, List<String> PrimeBroker2, List<String> Client1, List<String> Client2) {
+//        documentCreateNewPageObject.clickSelectParties(PrimeBroker1, PrimeBroker2, Client1, Client2);
         documentScreenPageObject.clickDiscardButton();
     }
 

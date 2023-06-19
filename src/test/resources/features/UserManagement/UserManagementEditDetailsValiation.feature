@@ -1,31 +1,124 @@
 @DMS-1 @DMS-12 @DMS-278
 @smoke
+@usermanagement
 Feature: Validation of User Management Edit Details Screen Elements
-  Scenario: User Information should be visible on the screen
+
+  @TC-1371
+  Scenario: User Information should be visible on the Edit screen
     Given User is on User Management Edit Details screen
     |users|
-    |anita|
+    |test user10|
     Then User will see all the information
 
-    @smoke
+
+    @TC-1372 @TC-1376 @TC-1380
+      Scenario: Verify Edit button of User management service
+      Given User is on the User onboarding screen
+      When User will search for the User
+        |User|
+        |test user10|
+      And User will reach on the Edit Details screen
+      Then User can see role mapping,LEI,Org type actions
+
+      @TC-1378
+      Scenario: verify active button on user service Edit screen
+        Given User is on User Management Edit Details screen
+          |users|
+          |test user10|
+        Then User can see Active in Active toggle button
+
+
+@TC-1377
     Scenario: User should be able to see all the LEI's
       Given User is on User Management Edit Details screen
         |users|
-        |anita|
+        |test user7|
       When User will search lei on the screen Org LEI
         |Org LEI|
         |CITIGROUP INC.|
       And User will search org type on the screen Org type
         |Org type|
-        |PB|
+        |Client|
       Then User should get a list of LEI's
-#  Examples:
-#  |Org LEI||Org type|
-#  |CITIGROUP INC.||PB|
 
-#
-#      Scenario: user should be able to cancel the changes
-#        Given User is on User Management Edit Details screen
-#        When User will perform actions
-#        And User will click on the cancel button
-#        Then User should observe no changes
+
+  Scenario: User will be able to Edit Details of a LEI
+    Given User is on the User onboarding screen
+    When User will set the organization,status,roles filters
+      |organization|status|
+      |CITIGROUP INC.|Active|
+    And User will search for the User
+      |User|
+      |test user7|
+    And User will reach on the Edit Details screen
+    Then User will perform role mapping,LEI,Org type actions
+      |role mapping|LEI|Org type|
+      |ORG_USER|CITIGROUP INC.|EB|
+    And user will submit the changes
+
+
+@TC-1373 @TC-1374 @TC-1381
+  Scenario: Verify role mapping dropdown on user management service edit screen
+    Given User is on the User onboarding screen
+    When User will set the organization,status,roles filters
+      |organization|status|roles|
+      |JPMORGAN CHASE & CO|Active|DOCUMENT_APPROVER|
+    And User will search for the User
+      |User|
+      |test user1|
+    And User will reach on the Edit Details screen
+    Then User is able to see role mapping dropdown
+    And User is able to assign a role
+    |role mapping|
+    |ORG_USER|
+    And User is able to remove a role
+      |role mapping|
+      |Document approver|
+
+
+  @TC-1373 @TC-1374 @TC-1381
+  Scenario: Verify remove role mapping dropdown on user management service edit screen
+    Given User is on the User onboarding screen
+    When User will set the organization,status,roles filters
+      |organization|status|roles|
+      |JPMORGAN CHASE & CO|Active|ORG_USER|
+    And User will search for the User
+      |User|
+      |test user1|
+    And User will reach on the Edit Details screen
+    Then User is able to see role mapping dropdown
+    And User is able to remove a role
+      |role mapping|
+      |ORG_USER|
+
+@TC-1377
+  Scenario: verify LEI/Org type mapping on user management service Edit screen
+  Given User is on the User onboarding screen
+  When User will set the organization,status,roles filters
+    |organization|status|roles|
+    |CITIGROUP INC.|Active|DOCUMENT_APPROVER|
+  And User will search for the User
+    |User|
+    |test user7|
+  And User will reach on the Edit Details screen
+  Then User checks LEIs and Orgtype dropdowns
+  And User is able to select LEI from LEIs dropdown
+    |LEI|
+    |CITIGROUP INC.|
+  And User is able to select Org type from Org type dropdown
+    |Org type|
+    |PB|
+  And User is able to add the LEI Org type combination
+  And Submit the update user service
+
+
+  @TC-1382
+  Scenario: verify edit/remove for LEI/Org Type on user management service Edit screen
+    Given User is on User Management Edit Details screen
+      |users|
+      |test user7|
+    Then User will search for LEI org type and remove it on the user management service edit screen
+      |Org LEI|Org type|
+      |CITIC Capital China Partners III, L.P.|PB|
+    And Submit the update user service
+

@@ -1,6 +1,6 @@
 package stepDefinations.DocumentTemplateStep;
 
-import PageObjects.Document.DocumentTemplatePageObject;
+import PageObjects.DocumentTemplate.DocumentTemplatePageObject;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import net.serenitybdd.core.pages.PageObject;

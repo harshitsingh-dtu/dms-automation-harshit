@@ -1,7 +1,7 @@
-@496
+@DMS-496
+@smoke @document
 Feature: Workflow for Lite User Approval Validation
 
-  @smoke
   Scenario: User is able to create a Document with Lite User
     Given User is on the Dashboard page and navigate to Create Document Page
     Then User is able to create a Document with Lite User as Participants
@@ -10,7 +10,6 @@ Feature: Workflow for Lite User Approval Validation
     Then User preview and submit the Document
     And Now user will enter email in email pop up for lite user.
 
-  @smoke
   Scenario: User is able to approve the Document with Lite User
     Given User is on the Dashboard
     Then User will fetch the link from Email

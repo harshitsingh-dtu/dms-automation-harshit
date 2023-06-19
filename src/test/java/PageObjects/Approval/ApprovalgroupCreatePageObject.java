@@ -36,6 +36,12 @@ public class ApprovalgroupCreatePageObject extends PageObject {
     @FindBy(xpath = "//input[@placeholder='Enter group name']")
     private WebElementFacade groupname_box;
 
+    @FindBy(xpath = "//button[text()='Cancel']")
+    private WebElementFacade cancel_btn;
+
+    @FindBy(xpath = "//div[text()='Group name already exists.']")
+    private WebElementFacade alert_approval_group_exists;
+
     public void clickcreatenew_btn(){
         try {createnew_btn.waitUntilClickable();
             createnew_btn.click();}
@@ -47,17 +53,19 @@ public class ApprovalgroupCreatePageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {groupname_box.waitUntilClickable();
-            groupname_box.type(dataTable.get("group name")+java.time.LocalTime.now());}
+            groupname_box.type(dataTable.get("group name"));
+//            groupname_box.type(dataTable.get("group name")+java.time.LocalTime.now());
+            }
         catch (Exception e){log.error("user is unable to input the group name -->"+e);
         Assert.fail();}
     }
-    public void user_fills_the_organization_name(DataTable organizationname){
-        List<Map<String, String>> data = organizationname.asMaps(String.class, String.class);
+    public void user_fills_the_organization_name(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {organizationname_box.waitUntilClickable();
-            act.moveToElement(organizationname_box).click().sendKeys(dataTable.get("organization name")).pause(Duration.ofSeconds(2)).build().perform();
-            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();}
+            act.moveToElement(organizationname_box).click().sendKeys(dataTable.get("organization name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
+            }
         catch (Exception e){
             log.error("Unable to fill in the organization name -->"+e);
             Assert.fail();
@@ -68,7 +76,7 @@ public class ApprovalgroupCreatePageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {leiname_box.waitUntilClickable();
-            act.moveToElement(leiname_box).click().pause(Duration.ofSeconds(2)).sendKeys(dataTable.get("LEI's"),Keys.RETURN).build().perform();}
+            act.moveToElement(leiname_box).click().pause(Duration.ofSeconds(2)).sendKeys(dataTable.get("LEI's"),Keys.DOWN,Keys.RETURN).build().perform();}
         catch (Exception e){
             log.warn("Unable to fill in the LEI name -->"+e);
             Assert.fail();
@@ -79,7 +87,7 @@ public class ApprovalgroupCreatePageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {orgtype_box.waitUntilClickable();
-            act.moveToElement(orgtype_box).click().pause(Duration.ofSeconds(2)).sendKeys(dataTable.get("org type"),Keys.RETURN).build().perform();}
+            act.moveToElement(orgtype_box).click().pause(Duration.ofSeconds(2)).sendKeys(dataTable.get("org type"),Keys.DOWN,Keys.RETURN).build().perform();}
         catch (Exception e){
             log.warn("Unable to fill in the Org type -->"+e);
             Assert.fail();
@@ -87,10 +95,12 @@ public class ApprovalgroupCreatePageObject extends PageObject {
     }
     public void clicks_on_next(){
         try {next_btn.waitUntilClickable();
-            next_btn.click();}
+            next_btn.click();
+        }
         catch (Exception e){
             log.error("Unable to move to the next screen -->"+e);
             Assert.fail();
         }
     }
+
 }

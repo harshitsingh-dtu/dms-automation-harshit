@@ -9,6 +9,7 @@ import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.assertj.core.api.AssertFactory;
 import org.junit.Assert;
+import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 
@@ -18,7 +19,7 @@ import java.util.List;
 @Data
 public class ApprovalgroupUpdatePageObject extends PageObject {
     Actions act=new Actions(getDriver());
-    @FindBy(xpath = "//div[@class='header'][text()='Update approval Group']")
+    @FindBy(xpath = "//div[@class='header'][text()='Update approval group']")
     private WebElementFacade updateapprocalgrp_txt;
 
     @FindBy(xpath = "//input[@placeholder='Search by Email id']")
@@ -27,6 +28,9 @@ public class ApprovalgroupUpdatePageObject extends PageObject {
 
     @FindBy(xpath = "//button[normalize-space()='Add']")
     private WebElementFacade useradd_btn;
+
+    @FindBy(xpath = "//tr//div[@class='cross-icon ']")
+    private WebElementFacade user_remove_btn;
 
     @FindBy(xpath = "//button[normalize-space()='Submit']")
     private WebElementFacade submit_btn;
@@ -45,17 +49,20 @@ public class ApprovalgroupUpdatePageObject extends PageObject {
 
     public void searchandAddUsers(List<String> users){
         try {
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
             for (int user=1;user<users.size();user++){
                 searchUser.waitUntilClickable();
                 searchUser.clear();
                 searchUser.click();
-                searchUser.sendKeys(users.get(user), Keys.RETURN);
+                searchUser.sendKeys(users.get(user));
 
                 if (useradd_btn.isPresent()){
                     useradd_btn.click();
                 }
                 else {
                     Assert.assertTrue(norecordsfoundtxt.isVisible());
+                    log.info("User not present");
+                    getDriver().close();
                 }
 
             }
@@ -64,6 +71,27 @@ public class ApprovalgroupUpdatePageObject extends PageObject {
             Assert.fail();
         }
 
+    }
+    public void searchandRemoveUsers(List<String> users){
+        try {
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            for (int user=1;user<users.size();user++){
+
+//                find(By.xpath("//tr//td[text()='"+users.get(user)+"']")).isVisible();
+                if (find(By.xpath("//tr//td[text()='"+users.get(user)+"']")).isVisible()){
+                    find(By.xpath("//td[text()='"+users.get(user)+"']//parent::tr//child::td//div[@class='cross-icon ']")).click();
+                    withAction().pause(Duration.ofSeconds(3)).build().perform();
+                    //td[text()='app user']//parent::tr//child::td//div[@class='cross-icon ']
+                }
+                else {
+                    log.info("User not present");
+                }
+
+            }
+        }catch (Exception e){
+            log.error("Unable to remove user"+e);
+            Assert.fail();
+        }
     }
 
     public void submitchanges()  {

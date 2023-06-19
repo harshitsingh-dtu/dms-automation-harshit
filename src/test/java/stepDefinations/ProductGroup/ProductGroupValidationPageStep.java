@@ -2,7 +2,9 @@ package stepDefinations.ProductGroup;
 
 import PageObjects.ProductGroup.ProductGroupValidationPageObject;
 import io.cucumber.java.en.And;
+import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import net.thucydides.core.pages.PageObject;
 
 public class ProductGroupValidationPageStep extends PageObject {

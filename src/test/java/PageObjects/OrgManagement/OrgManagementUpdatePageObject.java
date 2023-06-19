@@ -93,6 +93,9 @@ public class OrgManagementUpdatePageObject extends PageObject {
     @FindBy(xpath = "//td[5]//div[@class='enable-switch ']")
     private WebElementFacade Clienttoggle_btn;
 
+    @FindBy(xpath = "//button[text()='Yes']")
+    private WebElementFacade confirmation_popup_yes;
+
     public void checkifonupdatescreen(){
         try{
             Assert.assertTrue(organizationinformation_txt.isVisible());
@@ -171,7 +174,15 @@ public class OrgManagementUpdatePageObject extends PageObject {
     public void changePBtoggle(){
         try {
             PBtoggle_btn.waitUntilVisible();
-            PBtoggle_btn.click();
+            if (PBtoggle_btn.getText().trim().equalsIgnoreCase("Online")){
+                PBtoggle_btn.click();
+                act.pause(Duration.ofSeconds(3)).moveToElement(confirmation_popup_yes).click().build().perform();
+                clicksubmit_btn();
+            }
+            else {
+                PBtoggle_btn.click();
+            }
+
         }catch (Exception e){
             log.error("Not able to interact with toggle button"+e);
             Assert.fail();
@@ -181,7 +192,14 @@ public class OrgManagementUpdatePageObject extends PageObject {
     public void changeEBtoggle(){
         try{
            EBtoggle_btn.waitUntilVisible();
-            EBtoggle_btn.click();
+            if (EBtoggle_btn.getText().trim().equalsIgnoreCase("Online")){
+                EBtoggle_btn.click();
+                act.pause(Duration.ofSeconds(3)).moveToElement(confirmation_popup_yes).click().build().perform();
+                clicksubmit_btn();
+            }
+            else {
+                EBtoggle_btn.click();
+            }
         }catch (Exception e){
             log.error("Not able to interact with toggle button"+e);
             Assert.fail();
@@ -190,7 +208,14 @@ public class OrgManagementUpdatePageObject extends PageObject {
     public void changeClienttoggle(){
         try {
             Clienttoggle_btn.waitUntilVisible();
-            Clienttoggle_btn.click();
+            if (Clienttoggle_btn.getText().trim().equalsIgnoreCase("Online")){
+                Clienttoggle_btn.click();
+                act.pause(Duration.ofSeconds(3)).moveToElement(confirmation_popup_yes).click().build().perform();
+                clicksubmit_btn();
+            }
+            else {
+                Clienttoggle_btn.click();
+            }
         }catch (Exception e){
             log.error("Not able to interact with toggle button"+e);
             Assert.fail();
@@ -228,19 +253,31 @@ public class OrgManagementUpdatePageObject extends PageObject {
                     PBtoggle_btn.waitUntilVisible();
                     if (PBtoggle_btn.getText().trim().equalsIgnoreCase("Online")){
                         PBtoggle_btn.click();
+                        act.pause(Duration.ofSeconds(3)).moveToElement(confirmation_popup_yes).click().build().perform();
+                        clicksubmit_btn();
+                        break;
                     }
+                    cancelbtn.click();
                     break;
                 case "EB":
                     EBtoggle_btn.waitUntilVisible();
                     if (EBtoggle_btn.getText().trim().equalsIgnoreCase("Online")){
                         EBtoggle_btn.click();
+                        act.pause(Duration.ofSeconds(3)).moveToElement(confirmation_popup_yes).click().build().perform();
+                        clicksubmit_btn();
+                        break;
                     }
+                    cancelbtn.click();
                     break;
                 case "Client":
                     Clienttoggle_btn.waitUntilVisible();
                     if (Clienttoggle_btn.getText().trim().equalsIgnoreCase("Online")){
                         Clienttoggle_btn.click();
+                        act.pause(Duration.ofSeconds(3)).moveToElement(confirmation_popup_yes).click().build().perform();
+                        clicksubmit_btn();
+                        break;
                     }
+                    cancelbtn.click();
                     break;
             }
 
@@ -261,21 +298,30 @@ public class OrgManagementUpdatePageObject extends PageObject {
                     act.moveToElement(PBtoggle_btn).build().perform();
                     if (PBtoggle_btn.getText()=="Lite"){
                         PBtoggle_btn.click();
+                        clicksubmit_btn();
+                        break;
                     }
+                    cancelbtn.click();
                     break;
                 case "EB":
                     EBtoggle_btn.waitUntilVisible();
                     act.moveToElement(EBtoggle_btn).build().perform();
                     if (EBtoggle_btn.getText()=="Lite"){
                         EBtoggle_btn.click();
+                        clicksubmit_btn();
+                        break;
                     }
+                    cancelbtn.click();
                     break;
                 case "Client":
                     Clienttoggle_btn.waitUntilVisible();
                     act.moveToElement(Clienttoggle_btn).build().perform();
                     if (Clienttoggle_btn.getText()=="Lite"){
                         Clienttoggle_btn.click();
+                        clicksubmit_btn();
+                        break;
                     }
+                    cancelbtn.click();
                     break;
             }
 

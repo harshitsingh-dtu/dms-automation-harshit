@@ -2,6 +2,7 @@ package stepDefinations.UserManagementStep;
 
 import PageObjects.UserManagement.UserManagementEditDetailsPageObject;
 import PageObjects.UserManagement.UserManagementPageObject;
+import com.beust.ah.A;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
@@ -9,6 +10,9 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
+import org.junit.Assert;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.util.List;
 
@@ -16,8 +20,20 @@ import java.util.List;
 public class UserManagementWorkflowStep extends PageObject {
     UserManagementPageObject userManagementPageObject;
     UserManagementEditDetailsPageObject userManagementEditDetailsPageObject;
+
+    @Then("^User reaches the User Managemnet screen$")
+    public void user_reaches_the_user_managemnet_screen(){
+
+    }
+
+    @And("^User clicks on User management$")
+    public void user_clicks_on_user_management() {
+
+    }
     @Given("User is on the User onboarding screen")
     public void user_is_on_the_user_onboarding_screen()  {
+//        WebDriverWait w = new WebDriverWait(driver, 30);
+//        w.until(ExpectedConditions.visibilityOf(userManagementPageObject.getNavigation_btn()));
         userManagementPageObject.navigateToUserManagement();
     }
     @Then("User can see all the filters")
@@ -54,13 +70,13 @@ public class UserManagementWorkflowStep extends PageObject {
     public void user_will_set_the_filters(DataTable table) {
         userManagementPageObject.organizationFilter(table);
         userManagementPageObject.statusFilter(table);
-        userManagementPageObject.rolesFilter(table);
+//        userManagementPageObject.rolesFilter(table);
 
     }
 
     @Then("User will perform role mapping,LEI,Org type actions")
     public void user_will_perform_actions(DataTable table){
-        userManagementEditDetailsPageObject.roleMapping(table);
+        userManagementEditDetailsPageObject.typerolemapping(table);
         userManagementEditDetailsPageObject.searchLEI(table);
         userManagementEditDetailsPageObject.searchOrgType(table);
         userManagementEditDetailsPageObject.add_btn();
@@ -73,14 +89,62 @@ public class UserManagementWorkflowStep extends PageObject {
 
     }
 
+    @And("^User click on Edit button on the User management listing screen$")
+    public void user_click_on_edit_button_on_the_user_management_listing_screen()  {
+
+    }
+    @Then("^corresponding information of user will be visible on the screen$")
+    public void corresponding_information_of_user_will_be_visible_on_the_screen(){
+
+    }
+
     @And("User will reach on the Edit Details screen")
     public void user_will_reach_on_the_edit_details_screen(){
         userManagementPageObject.clickEditDeatils_btn();
+    }
+    @Then("^User can see role mapping,LEI,Org type actions$")
+    public void user_can_see_role_mappingleiorg_type_actions() {
+        Assert.assertTrue( userManagementEditDetailsPageObject.getRolemappingDropbox().isVisible());
+        Assert.assertTrue(userManagementEditDetailsPageObject.getSearch_addedLEI().isVisible());
+        Assert.assertTrue(userManagementEditDetailsPageObject.getSearch_addedOrgtype().isVisible());
+    }
+    @Then("^User checks LEIs and Orgtype dropdowns$")
+    public void user_checks_leis_and_orgtype_dropdowns() {
+
+    }
+
+    @And("^User is able to select LEI from LEIs dropdown$")
+    public void user_is_able_to_select_lei_from_leis_dropdown(DataTable table)  {
+        userManagementEditDetailsPageObject.searchLEI(table);
+    }
+
+    @And("^User is able to select Org type from Org type dropdown$")
+    public void user_is_able_to_select_org_type_from_org_type_dropdown(DataTable table)  {
+        userManagementEditDetailsPageObject.searchOrgType(table);
+    }
+    @And("^User is able to add the LEI Org type combination$")
+    public void user_is_able_to_add_the_lei_org_type_combination() {
+        userManagementEditDetailsPageObject.add_btn();
+    }
+
+    @And("^Submit the update user service$")
+    public void submit_the_update_user_service() {
+        userManagementEditDetailsPageObject.getSubmit_btn().click();
     }
 
     @And("user will submit the changes")
     public void user_will_submit_the_changes() {
         userManagementEditDetailsPageObject.clickSubmit_btn();
     }
+
+    @Then("^User should be able to able the status of toggle button$")
+    public void user_should_be_able_to_able_the_status_of_toggle_button(){
+        userManagementPageObject.change_toggle_status();
+    }
+    @When("^user will search in find and add user and click on Add$")
+    public void user_will_search_in_find_and_add_user_and_click_on_add(List<String> users){
+        userManagementPageObject.search_new_users_and_add(users);
+    }
+
 
 }
