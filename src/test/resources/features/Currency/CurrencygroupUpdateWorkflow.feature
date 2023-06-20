@@ -96,7 +96,7 @@ Feature: Workflow of Currency group update screen
     And User reaches the update screen
     Then User will change the currency group name
       |group name|
-      |auto_test_13|
+      |auto_test_18|
     And User will submit the changes
 
   Scenario: User is able to update the currency pair group
@@ -121,7 +121,7 @@ Feature: Workflow of Currency group update screen
     When User go to create new group screen
     And User types the group name
       | group name    |
-      |test_auto_16|
+      |test_auto_17|
     And User types the organization name
       |organisation name|
       |citigroup|
@@ -133,7 +133,7 @@ Feature: Workflow of Currency group update screen
     And User will submit the changes
     And User will search for the new created currency group
       | group name  |
-      |test_auto_16|
+      |test_auto_17|
 
 
   Scenario: User is able to create new currency pair group
@@ -141,7 +141,7 @@ Feature: Workflow of Currency group update screen
     When User go to create new group screen
     And User types the currency pair group name
       | group name         |
-      | test_auto_pair_16 |
+      | test_auto_pair_17 |
     And User types the organization name
       |organisation name|
       |citigroup|
@@ -153,5 +153,5 @@ Feature: Workflow of Currency group update screen
     And User will submit the changes
     And User will search for the new created currency  pair group
       | group name      |
-      | test_auto_pair_16 |
+      | test_auto_pair_17 |
 

@@ -91,6 +91,7 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
     public void clickSubmit(){
         if(submit_btn.isEnabled()){
             act.moveToElement(submit_btn).click().build().perform();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
         }
         else {
             log.error("There were no changes made");

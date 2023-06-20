@@ -6,7 +6,7 @@ Feature: Workflow for Creating New Product Group
     When User clicks on Create Product Group
     And Enters the new Product group name
       | Product Group Name |
-      | TestDemoTemp190623  |
+      | TestDemoTemp2006  |
     And Select the Organisation Name
       | Organisation Name |
       | All               |

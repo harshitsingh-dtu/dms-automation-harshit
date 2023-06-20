@@ -1,6 +1,7 @@
 @DMS-113 @DMS-386
   @smoke
 @approvalmatrix
+@approvalgroup
 Feature: Workflows for create screen of Approval matrix
 
   @TC-1411
@@ -21,11 +22,11 @@ Feature: Workflows for create screen of Approval matrix
       Given User is on the create approval matrix screen
       Then user can see and able to fill organization filter,LEI filter,org type filter,doc type filter in all the fields
         | organization filter | LEI filter   | org type filter | doc type filter |
-        | CITIGROUP INC.   | CITIGROUP INC.| PB    | 4 Way           |
+        | CITIGROUP INC.   | CITIGROUP INC.| Client  | 4 Way           |
         And User can see and click the submit button on the create approval matrix screen
       Then user will select document action and approval groups
         | Document Action    | approval groups |
-        | Terminate Document | testmay|
+        | Terminate Document | citigroupclient|
         And user will submit
 
 

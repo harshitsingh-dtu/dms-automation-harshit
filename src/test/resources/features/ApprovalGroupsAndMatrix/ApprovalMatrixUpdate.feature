@@ -7,7 +7,7 @@ Feature: Approval matrix update workflow
     Given user is on approval matrix listing screen
     When user seaches for a approval matrix
     |approval matrix|
-    |anand |
+    | CITIGROUP INC.  |
     Then user clicks on the update button
     And user reaches on the update screen of the approval matrix
 
@@ -26,11 +26,11 @@ Feature: Approval matrix update workflow
       Given user is on approval matrix listing screen
       When user seaches for a approval matrix
         | approval matrix |
-        |ALEKHYA PROPERTY DEVELOPMENTS PRIVATE LIMITED |
+        | CITIGROUP INC. |
       And user clicks on the update button
       Then user will select document action and approval groups
         | Document Action    | approval groups |
-        | TERMINATE DOCUMENT | abcd|
+        | NEW DOCUMENT | citigroupclient|
       And user will submit
 
 
@@ -38,9 +38,9 @@ Feature: Approval matrix update workflow
     Given user is on approval matrix listing screen
     When user seaches for a approval matrix
       | approval matrix |
-      |ALEKHYA PROPERTY DEVELOPMENTS PRIVATE LIMITED|
+      |citigroup|
     And user clicks on the update button
     Then User will search for the approval group to be removed from approval matrix and remove it
       |Document Action|approval groups|
-      |NEW DOCUMENT|abcd|
+      |NEW DOCUMENT|citigroupclient|
     And user will submit

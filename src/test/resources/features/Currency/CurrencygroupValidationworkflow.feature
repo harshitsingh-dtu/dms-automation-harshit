@@ -1,5 +1,5 @@
 @DMS-14
-  @currencyvalidation
+  @currency
   @smoke
 Feature: Workflow of Currency group elements Validation
 

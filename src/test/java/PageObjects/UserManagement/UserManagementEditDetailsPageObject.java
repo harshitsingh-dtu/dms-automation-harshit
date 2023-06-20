@@ -224,6 +224,7 @@ catch (Exception e){
         try {
             submit_btn.waitUntilClickable();
             submit_btn.click();
+            withAction().pause(Duration.ofSeconds(6)).build().perform();
         }catch (Exception e){
             Assert.fail("Unable to click on submit button"+e);
         }

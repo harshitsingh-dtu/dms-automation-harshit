@@ -5,7 +5,7 @@ Feature: Workflow for Updating Product Group
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on search for the product group to update
       | Product group |
-      |TestDemoTemp190623 |
+      |TestDemoTemp2006 |
     And Clicks on update button
     Then User update the asset class, product family, product to update the group
       | Asset Class | Product Family  | Product |
@@ -16,7 +16,7 @@ Feature: Workflow for Updating Product Group
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on search for the product group to add
       | Product group |
-      |TestDemoTemp190623 |
+      |TestDemoTemp2006|
     And Clicks on update button
     Then User Add Asset Class, Product Family, Product to the product group
       | Asset Class | Product Family | Product |

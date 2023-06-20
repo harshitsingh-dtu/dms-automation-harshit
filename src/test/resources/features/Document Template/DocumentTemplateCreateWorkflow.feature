@@ -7,7 +7,7 @@ Feature: Document template create new template workflows
     Then User will be redirected to create screen after clicking create New template button
     And User input details to create a new Document Template
       | Template Name      | Organisation          | Doc Type |
-      | TestDemoTemp190623 | ATLANTIC EQUITIES LLP | 4 way    |
+      | TestDemoTemp2006 | ATLANTIC EQUITIES LLP | 4 way    |
     And User will click next and gets redirected to other create screen
     When User will click on the Approval Workflow tab
     Then User will use drag and drop option required for approval sequence and click next
@@ -23,7 +23,7 @@ Feature: Document template create new template workflows
     And User will be redirected to create screen after clicking create New template button
     And User input details to create a new Document Template
       | Template Name  | Organisation          | Doc Type |
-      | TestDemo190623 | ATLANTIC EQUITIES LLP | 4 way    |
+      | TestDemo2006 | ATLANTIC EQUITIES LLP | 4 way    |
     And User will click next and gets redirected to other create screen
     When User will click on the Approval Workflow tab
     Then User will use drag and drop option required for approval sequence and click next

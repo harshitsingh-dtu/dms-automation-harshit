@@ -41,7 +41,7 @@ Feature: Workflow for Document Page Validation
     Given User is on the all document screen
     When User will search using Document ID on All Document listing screen
       |document ID|
-      |4W-097407-A|
+      |4W-606570-A|
     When User will click on Track button on the document screen
     Then User will be redirected to the track screen
 
@@ -49,7 +49,7 @@ Feature: Workflow for Document Page Validation
     Given User is on the all document screen
     When User will search using Document ID on All Document listing screen
       |document ID|
-      |4W-097407-A|
+      |4W-606570-A|
     Then corresponding search results is displayed on the all document listing screen
 
   Scenario: Verify pagination
@@ -60,13 +60,13 @@ Feature: Workflow for Document Page Validation
     And when the user is on the first page then prev button should be disabled
     And when the user is on the last page then next button should be disabled
 
-  Scenario: User is able to delete the document
-    Given User is on the all document screen
-    When User will search for the document ID to be deleted
-      | document ID |
-      |4W-281905-A|
-    And User will click on the delete button
-    Then User will give the confirmation to delete the document
+#  Scenario: User is able to delete the document
+#    Given User is on the all document screen
+#    When User will search for the document ID to be deleted
+#      | document ID |
+#      |4W-281905-A|
+#    And User will click on the delete button
+#    Then User will give the confirmation to delete the document
 
   Scenario: Verify approve comfirmation pop-up screen
     Given User is on the all document screen

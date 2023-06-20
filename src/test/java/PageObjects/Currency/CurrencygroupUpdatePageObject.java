@@ -168,7 +168,8 @@ public class CurrencygroupUpdatePageObject extends PageObject {
 
     public void submitChanges(){
         submit_btn.waitUntilClickable();
-        withAction().moveToElement(submit_btn).click().pause(Duration.ofSeconds(6)).build().perform();
+        withAction().moveToElement(submit_btn).click().build().perform();
+             withAction().pause(Duration.ofSeconds(6)).build().perform();
     }
 
     public void cancelChanges(){
