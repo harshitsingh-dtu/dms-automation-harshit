@@ -13,8 +13,8 @@ Feature: Workflow for Create New Document
       | Document Type | Acting As |
       | 4 Way         | PB        |
     When User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
-      | Prime Broker 1 | Clients 1           | Prime Broker 2 | Clients 2              |
-      | citigroup        | 3243575 CANADA INC. | osttra     | 1355 STORM PARKWAY LLC |
+      | Prime Broker 1 | Clients 1    | Prime Broker 2 | Clients 2  |
+      | OSTTRA         | ANAND BHAWAN | CITIGROUP      | DIAGEO PLC |
     Then User clicks on Next button
     Then User select participants in Approval workflow
     Then User select rules in Enforcement rule

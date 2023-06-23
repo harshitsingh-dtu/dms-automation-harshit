@@ -82,8 +82,8 @@ Feature: Workflow of Currency group update screen
       |MRO|
     And User will remove the currency after searching them
       |remove currency list|
-      |cmp|
-      |LVL|
+      |SIT|
+      |MRO|
 
     And User will submit the changes
 
@@ -121,7 +121,7 @@ Feature: Workflow of Currency group update screen
     When User go to create new group screen
     And User types the group name
       | group name    |
-      |test_auto_17|
+      |test_auto_23|
     And User types the organization name
       |organisation name|
       |citigroup|
@@ -133,7 +133,7 @@ Feature: Workflow of Currency group update screen
     And User will submit the changes
     And User will search for the new created currency group
       | group name  |
-      |test_auto_17|
+      |test_auto_23|
 
 
   Scenario: User is able to create new currency pair group
@@ -141,7 +141,7 @@ Feature: Workflow of Currency group update screen
     When User go to create new group screen
     And User types the currency pair group name
       | group name         |
-      | test_auto_pair_17 |
+      | test_auto_pair_23 |
     And User types the organization name
       |organisation name|
       |citigroup|
@@ -153,5 +153,5 @@ Feature: Workflow of Currency group update screen
     And User will submit the changes
     And User will search for the new created currency  pair group
       | group name      |
-      | test_auto_pair_17 |
+      | test_auto_pair_23 |
 

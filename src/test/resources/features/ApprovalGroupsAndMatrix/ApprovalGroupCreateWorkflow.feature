@@ -9,14 +9,14 @@ Feature: Workflow for Create new Approval group
     Then User is able to see filters of group name, organisation name, LEI, org type and next button
     And User fills the group name,organization name,LEI's,org type
       | group name     | organization name                             | LEI's                                         | org type |
-      | test_auto_june_20th | ALEKHYA PROPERTY DEVELOPMENTS PRIVATE LIMITED | ALEKHYA PROPERTY DEVELOPMENTS PRIVATE LIMITED | PB       |
+      | test_auto_june_23th | ALEKHYA PROPERTY DEVELOPMENTS PRIVATE LIMITED | ALEKHYA PROPERTY DEVELOPMENTS PRIVATE LIMITED | PB       |
 
 
   Scenario: User is able to create new approval group
     Given User is on create new approval group screen
     When User fills the group name,organization name,LEI's,org type
       | group name     | organization name    | LEI's                   | org type |
-      | test_auto_june_20th | JPMORGAN CHASE & CO. | JPMorgan Evergreen Fund | PB       |
+      | test_auto_june_23th | JPMORGAN CHASE & CO. | JPMorgan Evergreen Fund | PB       |
     Then clicks on next
     And user is redirected to second screen for new approval screen
     And User will search for the users to be added and add them

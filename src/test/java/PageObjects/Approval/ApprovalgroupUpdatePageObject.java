@@ -53,8 +53,9 @@ public class ApprovalgroupUpdatePageObject extends PageObject {
             for (int user=1;user<users.size();user++){
                 searchUser.waitUntilClickable();
                 searchUser.clear();
-                searchUser.click();
-                searchUser.sendKeys(users.get(user));
+                withAction().moveToElement(searchUser).click().sendKeys(users.get(user)).pause(Duration.ofSeconds(4)).build().perform();
+//                searchUser.click();
+//                searchUser.sendKeys(users.get(user));
 
                 if (useradd_btn.isPresent()){
                     useradd_btn.click();
@@ -96,8 +97,7 @@ public class ApprovalgroupUpdatePageObject extends PageObject {
 
     public void submitchanges()  {
         try {
-            submit_btn.waitUntilClickable();
-            submit_btn.click();
+            withAction().moveToElement(submit_btn).click().pause(Duration.ofSeconds(5)).build().perform();
         }catch (Exception e){
             log.error("Unable to submit the changes-->"+e);
             Assert.fail();

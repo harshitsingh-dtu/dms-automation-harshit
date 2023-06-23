@@ -46,8 +46,15 @@ Feature: Workflow of Currency group elements Validation
     And User is able to deselect currencies
       |remove currency list|
       |ZWD|
-    And Verify if the User is able to deselect all the currencies at the same time using 'Remove All'
     And User is able to save the changes
+
+    Scenario: User is able to remove all the currencies
+      Given User is one the currency group update screen
+        |search currency group|
+        |auto_test_11|
+      And Verify if the User is able to deselect all the currencies at the same time using 'Remove All'
+
+
 
 
   Scenario: Verify the currency Pair group functionality
@@ -65,7 +72,6 @@ Feature: Workflow of Currency group elements Validation
     And User is able to deselect currency Pair
       |currency list|
       |AUD-RUB|
-    And User is able to deselect all the currency pair at the same time using 'Remove All'
     And User is able to save the changes
 
 @TC-1340

@@ -17,7 +17,6 @@ public class QueryBuilderColumnsStep extends PageObject {
     public void user_enter_the_required_column_to_be_selected(DataTable table) {
         queryBuilderColumnsPageObject.selectSearchBar();
         queryBuilderColumnsPageObject.columnText_search(table);
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     @And("User verifies the same column in the document screen")
     public void user_verifies_the_same_column_in_the_document_screen(DataTable table) {

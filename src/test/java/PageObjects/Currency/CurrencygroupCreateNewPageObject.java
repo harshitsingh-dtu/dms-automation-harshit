@@ -69,7 +69,7 @@ public class CurrencygroupCreateNewPageObject extends PageObject {
 
         try {
             organizationName.clear();
-            act.moveToElement(organizationName).click().sendKeys(dataTable.get("organization name"),Keys.ARROW_DOWN,Keys.ARROW_DOWN,Keys.RETURN).pause(Duration.ofSeconds(7)).build().perform();
+            act.moveToElement(organizationName).click().sendKeys(dataTable.get("organization name")).pause(Duration.ofSeconds(4)).sendKeys(Keys.ARROW_DOWN,Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.error("Not able to typpe in the organization name");
         }

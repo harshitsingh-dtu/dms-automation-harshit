@@ -180,6 +180,7 @@ public class UserManagementPageObject extends PageObject {
 
         }catch (AssertionError e){
             log.error("Edit button not visible"+e);
+
         }
     }
     public void clickEditDeatils_btn() {

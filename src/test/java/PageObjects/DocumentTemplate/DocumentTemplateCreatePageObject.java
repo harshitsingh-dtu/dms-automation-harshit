@@ -11,7 +11,6 @@ import org.junit.Assert;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
@@ -20,7 +19,6 @@ import java.util.Map;
 @Slf4j
 @Data
 public class DocumentTemplateCreatePageObject extends PageObject {
-    Actions act=new Actions(getDriver());
     @FindBy(xpath = "//button[text()='+ Create New Template']")
     private WebElementFacade create_btn;
     @FindBy(xpath = "//button[text()='Next']")
@@ -45,13 +43,13 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     private WebElementFacade PB2_participant;
     @FindBy(xpath = "//*[text()='Client  - 2']")
     private WebElementFacade Client2_participant;
-    @FindBy(xpath = "(//div//*[text()='Drag & drop here organisation with approval group'])[1]")
+    @FindBy(xpath = "(//div[text()='Drag and Drop here the participant'])[1]")
     private WebElementFacade approvalSeq1;
-    @FindBy(xpath = "(//div//*[text()='Drag & drop here organisation with approval group'])[2]")
+    @FindBy(xpath = "(//div[text()='Drag and Drop here the participant'])[2]")
     private WebElementFacade approvalSeq2;
-    @FindBy(xpath = "(//div//*[text()='Drag & drop here organisation with approval group'])[3]")
+    @FindBy(xpath = "(//div[text()='Drag and Drop here the participant'])[3]")
     private WebElementFacade approvalSeq3;
-    @FindBy(xpath = "(//div//*[text()='Drag & drop here organisation with approval group'])[4]")
+    @FindBy(xpath = "(//div[text()='Drag and Drop here the participant'])[4]")
     private WebElementFacade approvalSeq4;
     @FindBy(xpath = "//button[text()=\"Enforcement rule\"]")
     private WebElementFacade enforcementRules_btn;
@@ -70,12 +68,11 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     @FindBy(xpath = "//button[text()=\"Save as Draft\"]")
     private WebElementFacade saveAsDraft_btn;
     public void clickCreatebtn(){
-        create_btn.isVisible();
-        create_btn.click();
+        create_btn.waitUntilVisible().click();
     }
     public void checkifOnCreateTemplatescreen() {
         try {
-            act.pause(Duration.ofSeconds(4)).build().perform();
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
             createnewtemplate_txt.isVisible();
         } catch (Exception e) {
             log.info("Unable to input termination type-->" + e);
@@ -88,7 +85,7 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             templateName.waitUntilVisible();
-            act.moveToElement(templateName).click().sendKeys(dataTable.get("Template Name")).pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(templateName).click().sendKeys(dataTable.get("Template Name")).pause(Duration.ofSeconds(2)).build().perform();
         } catch (Exception e) {
             log.info("Unable to input into Template Name-->" + e);
             Assert.fail();
@@ -100,8 +97,8 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             organisation.waitUntilVisible();
-            act.moveToElement(organisation).click().sendKeys(dataTable.get("Organisation")).pause(Duration.ofSeconds(2)).build().perform();
-            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().moveToElement(organisation).click().sendKeys(dataTable.get("Organisation")).pause(Duration.ofSeconds(2)).build().perform();
+            withAction().sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         } catch (Exception e) {
             log.info("Unable to input Organisation Name-->" + e);
             Assert.fail();
@@ -113,19 +110,18 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             doctype.waitUntilVisible();
-            act.moveToElement(doctype).click().sendKeys(dataTable.get("Doc Type")).pause(Duration.ofSeconds(2)).build().perform();
-            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().moveToElement(doctype).click().sendKeys(dataTable.get("Doc Type")).pause(Duration.ofSeconds(2)).build().perform();
+            withAction().sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         } catch (Exception e) {
             log.info("Unable to input Doc Type-->" + e);
             Assert.fail();
         }
     }
     public void clickTemplateNextbtn(){
-        next_btn.waitUntilVisible();
-        next_btn.click();
+        next_btn.waitUntilVisible().click();
     }
     public void clickApprovalWorkflow_btn(){
-        approvalWorkflow_btn.click();
+        approvalWorkflow_btn.waitUntilPresent();
     }
     public void dragAndDrop(WebElement from, WebElement to) {
         JavascriptExecutor js = (JavascriptExecutor) getDriver();
@@ -184,28 +180,24 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         }
     }
     public void clickNext_btn(){
-        next_btn.isVisible();
-        next_btn.click();
-        act.pause(Duration.ofSeconds(7)).build().perform();
+        next_btn.waitUntilVisible().click();
     }
     public void typeintoLegalTerms(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            act.moveToElement(legalTermsTextBox).click().sendKeys(dataTable.get("Legal Terms")).pause(Duration.ofSeconds(2)).build().perform();
+            legalTermsTextBox.waitUntilVisible().click();
+            typeInto(legalTermsTextBox,dataTable.get("Legal Terms"));
         }catch (Exception e){
             log.info("unable to input Legal Terms-->"+e);
             Assert.fail();
         }
     }
     public void clickSubmit_btn(){
-        submit_btn.isVisible();
-        submit_btn.click();
+        submit_btn.waitUntilVisible().click();
     }
-
     public void clickSaveAsDraftbtn() {
-        saveAsDraft_btn.isVisible();
-        saveAsDraft_btn.click();
+        saveAsDraft_btn.waitUntilVisible().click();
     }
 }

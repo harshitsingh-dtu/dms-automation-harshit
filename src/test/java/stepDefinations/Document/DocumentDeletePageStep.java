@@ -18,8 +18,8 @@ public class DocumentDeletePageStep extends PageObject {
     }
     @Then("User is able to verify the status of document after deleting")
     public void user_is_able_to_verify_the_status_of_document_after_deleting(DataTable table) {
-//        documentDeletePageObject.searchDocument(table);
-//        documentDeletePageObject.verifyDeletedDocument();
+        documentDeletePageObject.searchDocument(table);
+        documentDeletePageObject.verifyDeletedDocument();
     }
 
 }

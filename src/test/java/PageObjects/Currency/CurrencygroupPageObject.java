@@ -111,6 +111,7 @@ public class CurrencygroupPageObject extends PageObject {
     public void searchCurrencygroup(List<String> currency_group){
         search.waitUntilVisible();
         search.type(currency_group.get(1));
+        withAction().pause(Duration.ofSeconds(6)).build().perform();
     }
     public void searchCurrencyPairgroup(List<String> name){
 

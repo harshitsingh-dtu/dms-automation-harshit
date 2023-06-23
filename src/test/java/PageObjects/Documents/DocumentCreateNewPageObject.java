@@ -106,7 +106,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     @FindBy(xpath = "//button[text()=\"Submit\"]")
     private WebElementFacade submit_btn;
 
-//    @FindBy(xpath = "//button[text()='Submit for approval']")
+    //    @FindBy(xpath = "//button[text()='Submit for approval']")
     @FindBy(xpath = "//button[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='submit for approval']")
     private  WebElementFacade submitforapproval_btn;
     private String DropDown = "//p[text()='@placeholder@']";
@@ -220,14 +220,12 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             approvalWorkflow_btn.waitUntilPresent();
             dragAndDrop(PB1_participant, approvalSeq1);
-            withAction().pause(Duration.ofSeconds(5)).build().perform();
-            saveAsDraft_btn.waitUntilVisible().click();
             next_btn.waitUntilVisible().click();
         }catch (Exception e){
             if (submitforapproval_btn.isVisible()){
                 submitforapproval_btn.click();
             }
-           else {
+            else {
                 log.info("Unable to select Approval Workflow-->"+e);
                 Assert.fail();
             }
@@ -236,20 +234,18 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
     public void clickSelectEnforcementRules(){
         try{
-//            approvalEnforcement_btn.waitUntilVisible().click();
+            approvalEnforcement_btn.waitUntilVisible();
             enforcenew.waitUntilClickable().click();
             enforceammendment.waitUntilClickable().click();
             enforcetermination.waitUntilClickable().click();
-            withAction().pause(Duration.ofSeconds(5)).build().perform();
-            saveAsDraft_btn.waitUntilVisible().click();
             next_btn.waitUntilVisible().click();
         }catch (Exception e){
             if (submitforapproval_btn.isVisible()){
                 submitforapproval_btn.click();
             }
             else {
-            log.info("Unable to select Enforcement Rule-->"+e);
-            Assert.fail();}
+                log.info("Unable to select Enforcement Rule-->"+e);
+                Assert.fail();}
         }
     }
     public void clickSelectLegalTerms(DataTable LegalTerms){
@@ -257,10 +253,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         Map<String, String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
-            withAction().pause(Duration.ofSeconds(7)).build().perform();
-//            legalTerms_btn.waitUntilVisible().click();
             textboxLegalTerms.waitUntilVisible().click();
-            textboxLegalTerms.clear();
             typeInto(textboxLegalTerms,dataTable.get("Legal Terms"));
             next_btn.waitUntilVisible().click();
         }catch (Exception e){
@@ -268,13 +261,13 @@ public class DocumentCreateNewPageObject extends PageObject {
                 submitforapproval_btn.click();
             }
             else {
-            log.error("Unable to input Legal Terms-->"+e);
-            Assert.fail();
-        }}
+                log.error("Unable to input Legal Terms-->"+e);
+                Assert.fail();
+            }}
     }
     public void clickSelectAuthScope(){
         try{
-            AuthScope_tab.waitUntilVisible().click();
+            AuthScope_tab.waitUntilVisible();
         }catch (Exception e){
             log.error("Unable to click Auth Scope-->"+e);
             Assert.fail();
@@ -340,7 +333,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
     public void clickSelectLimitScope(){
         try{
-            LimitScope_tab.waitUntilVisible().click();
+            LimitScope_tab.waitUntilVisible();
         }catch (Exception e){
             log.error("Unable to input Limit Scope-->"+e);
             Assert.fail();
@@ -417,7 +410,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
     }
     public void clickPreviewAndSubmit(){
-        previewAndSubmit_tab.waitUntilVisible().click();
+        previewAndSubmit_tab.waitUntilVisible();
         submitforapproval_btn.waitUntilVisible().click();
     }
 }

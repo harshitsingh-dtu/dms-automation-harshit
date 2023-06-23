@@ -1,7 +1,7 @@
-@15 @117 @652
+@DMS-15 @DMS-117 @DMS-652
+@smoke
 Feature: Workflow for Product Group Validation
 
-  @smoke
   Scenario: User is able to navigate to Product Group Page
     Given User is on the Dashboard
     When User clicks on Menu bar on Dashboard

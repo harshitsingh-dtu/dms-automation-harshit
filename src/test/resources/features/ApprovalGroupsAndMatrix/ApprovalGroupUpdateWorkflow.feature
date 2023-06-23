@@ -9,7 +9,8 @@ Feature: Workflow for Approval group update
 
   @TC-1391
   Scenario: Verify Add user functionality
-  Given User will search for group name and reaches the update screen
+    Given User is on Approval group screen
+  And User will search for group name and reaches the update screen
     |group name|
     |test_auto_1234|
   Then User will search for the users to be added and add them
@@ -19,7 +20,8 @@ Feature: Workflow for Approval group update
 
   @TC-1392 @TC-1397
     Scenario: Verify remove user functionality
-    Given User will search for group name and reaches the update screen
+    Given User is on Approval group screen
+    And User will search for group name and reaches the update screen
       |group name|
       |test_auto_1234|
     Then User will search for the users to be removed and remove them

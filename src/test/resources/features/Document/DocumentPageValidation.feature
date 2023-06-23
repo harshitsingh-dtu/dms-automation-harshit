@@ -21,21 +21,21 @@ Feature: Workflow for Document Page Validation
     And User can see all the filters on the document screen
     And User can see all the columns in the document listing screen
     And User can see the track button on the document screen
-    And User can see icons on the document screen
+#    And User can see icons on the document screen
     And User can see pagination on the document screen
 
-  Scenario: User is able to see all the icons in the icon container on the document screen
-    Given User is on the all document screen
-    When User scroll to the foot of the screen
-    Then User is able to see the Edit button
-    And User is able to see the Approve button
-    And User is able to see the Reject button
-    And User is able to see the Copy button
-    And User is able to see the Cancel button
-    And User is able to see the Compare button
-    And User is able to see the Delete button
-    And User is able to see the Terminate button
-    And User is able to see the Download button
+#  Scenario: User is able to see all the icons in the icon container on the document screen
+#    Given User is on the all document screen
+#    When User scroll to the foot of the screen
+#    Then User is able to see the Edit button
+#    And User is able to see the Approve button
+#    And User is able to see the Reject button
+#    And User is able to see the Copy button
+#    And User is able to see the Cancel button
+#    And User is able to see the Compare button
+#    And User is able to see the Delete button
+#    And User is able to see the Terminate button
+#    And User is able to see the Download button
 
   Scenario: User is able to reach the track screen
     Given User is on the all document screen

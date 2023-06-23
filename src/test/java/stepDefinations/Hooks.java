@@ -47,13 +47,15 @@ public class Hooks extends PageObject {
 
         open();
 //        List<Cookie> cookies = CookieReader.readCookie();
-
-//        getDriver().manage().deleteAllCookies();
+//
+////        getDriver().manage().deleteAllCookies();
 //        for (Cookie cookie : cookies) {
 //            getDriver().manage().addCookie(cookie);
 //        }
         act.pause(Duration.ofSeconds(3)).build().perform();
 //        getDriver().navigate().refresh();
+
+
         typeInto(username,configfileReader.getDataFromConfigFile("username"));
         $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
         $(submit).click();

@@ -40,7 +40,7 @@ public class UserManagementEditDetailsPageObject extends PageObject {
     @FindBy(xpath ="//div[@class='enable-switch ']")
     private WebElementFacade  active_btn;
 
-    @FindBy(xpath ="//input[@id='mui-8']")
+    @FindBy(xpath ="//input[@placeholder='Select Role']")
     private WebElementFacade  roleMapping;
 
     @FindBy(xpath ="//button[normalize-space()='Cancel']")

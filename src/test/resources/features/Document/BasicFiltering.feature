@@ -8,10 +8,10 @@ Feature: Workflow for Basic filtering of Document page
     And User can see the status filter
     And User can see Document actions filter
 
-    Scenario: User is able to set Allowed currency filter on the document screen
-      Given User is on the all document screen
-      Then User can see Allowed currency filter
-      And User is able to type into Allowed currency filter
+  Scenario: User is able to set Allowed currency filter on the document screen
+    Given User is on the all document screen
+    Then User can see Allowed currency filter
+    And User is able to type into Allowed currency filter
   Scenario: User is able to set Document type filter on the document screen
     Given User is on the all document screen
     Then User can see Document type filter

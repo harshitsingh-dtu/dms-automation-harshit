@@ -44,18 +44,17 @@ public class DocumentTrackPageObject extends PageObject {
         }
     }
     public void verify_TrackStatus() {
-        System.out.println("passed");
-//        try {
-////            if (track_status.waitUntilPresent().isVisible()){
-//                Serenity.reportThat("Document status is " + track_status.getText(),
-//                        () -> Assert.assertTrue(track_status.isVisible()));
-//            }
-//            else {
-//                Assert.assertTrue(notFound_text.getText().trim().equalsIgnoreCase("no record found"));
-//            }
-//        }catch (Exception e) {
-//            log.error("Unable to verify Track status-->" + e);
-//            Assert.fail();
-//        }
+        try {
+            if (track_status.waitUntilPresent().isVisible()){
+                Serenity.reportThat("Document status is " + track_status.getText(),
+                        () -> Assert.assertTrue(track_status.isVisible()));
+            }
+            else {
+                Assert.assertTrue(notFound_text.getText().trim().equalsIgnoreCase("no record found"));
+            }
+        }catch (Exception e) {
+            log.error("Unable to verify Track status-->" + e);
+            Assert.fail();
+        }
     }
 }

@@ -25,7 +25,6 @@ public class DocumentTemplatePageObject extends PageObject {
             log.error("Unable to click document template tab -->"+e);
             Assert.fail();
         }
-
     }
     public void verifyDocumentTemplateText(){
         Assert.assertTrue(document_template_text.isVisible());

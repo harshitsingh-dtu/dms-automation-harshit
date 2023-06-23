@@ -15,7 +15,6 @@ public class ApprovalgroupsUpdateStep extends PageObject {
 
     @Given("User will search for group name and reaches the update screen")
     public void user_will_search_for_group_name_and_reaches_the_update_screen(List<String> groupname)  {
-        approvalgroupPageObject.navigateToApprovalgrpScreen();
         approvalgroupPageObject.checkSearchBar(groupname);
         approvalgroupPageObject.checkandclickupdatebtn();
         approvalgroupUpdatePageObject.checkifonupdatescreen();
