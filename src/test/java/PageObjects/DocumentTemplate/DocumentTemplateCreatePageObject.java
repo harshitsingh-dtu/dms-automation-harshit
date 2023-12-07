@@ -1,0 +1,214 @@
+package PageObjects.DocumentTemplate;
+
+import com.google.common.collect.Maps;
+import io.cucumber.datatable.DataTable;
+import lombok.Data;
+import lombok.extern.slf4j.Slf4j;
+import net.serenitybdd.core.annotations.findby.FindBy;
+import net.serenitybdd.core.pages.PageObject;
+import net.serenitybdd.core.pages.WebElementFacade;
+import org.junit.Assert;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
+import java.time.Duration;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+@Slf4j
+@Data
+public class DocumentTemplateCreatePageObject extends PageObject {
+    @FindBy(xpath = "//button[text()='+ Create New Template']")
+    private WebElementFacade create_btn;
+    @FindBy(xpath = "//button[text()='Next']")
+    private WebElementFacade next_btn;
+    @FindBy(xpath = "//button[text()='Cancel']")
+    private WebElementFacade cancel_btn;
+    @FindBy(xpath = "//*[text()='Create new document template']")
+    private WebElementFacade createnewtemplate_txt;
+    @FindBy(xpath = "//input[@placeholder=\"Enter template name\"]")
+    private WebElementFacade templateName;
+    @FindBy(xpath = "//input[@placeholder=\"Select Organisation\"]")
+    private WebElementFacade organisation;
+    @FindBy(xpath = "//input[@placeholder=\"Select Doc Type\"]")
+    private WebElementFacade doctype;
+    @FindBy(xpath = "//button[text()=\"Approval workflow\"]")
+    private WebElementFacade approvalWorkflow_btn;
+    @FindBy(xpath = "//*[text()='Prime Broker (PB) - 1']")
+    private WebElementFacade PB1_participant;
+    @FindBy(xpath = "//*[text()='Client  - 1']")
+    private WebElementFacade Client1_participant;
+    @FindBy(xpath = "//*[text()='Prime Broker (PB) - 2']")
+    private WebElementFacade PB2_participant;
+    @FindBy(xpath = "//*[text()='Client  - 2']")
+    private WebElementFacade Client2_participant;
+    @FindBy(xpath = "(//div[text()='Drag and Drop here the participant'])[1]")
+    private WebElementFacade approvalSeq1;
+    @FindBy(xpath = "(//div[text()='Drag and Drop here the participant'])[2]")
+    private WebElementFacade approvalSeq2;
+    @FindBy(xpath = "(//div[text()='Drag and Drop here the participant'])[3]")
+    private WebElementFacade approvalSeq3;
+    @FindBy(xpath = "(//div[text()='Drag and Drop here the participant'])[4]")
+    private WebElementFacade approvalSeq4;
+    @FindBy(xpath = "//button[text()=\"Enforcement rule\"]")
+    private WebElementFacade enforcementRules_btn;
+    @FindBy(xpath = "//div[@class='rule-container'][1]//div[@class='radio-input']//label[text()='Immediate']")
+    private WebElementFacade fornewdocument_immediate;
+    @FindBy(xpath = "//div[@class='rule-container'][2]//div[@class='radio-input']//label[text()='Immediate']")
+    private WebElementFacade foramendment_immediate;
+    @FindBy(xpath = "//div[@class='rule-container'][3]//div[@class='radio-input']//label[text()='Immediate']")
+    private WebElementFacade fortermination_immediate;
+    @FindBy(xpath = "//input[@placeholder='Duration']")
+    private WebElementFacade duration_schedule;
+    @FindBy(xpath = "//*[@id=\"editor-container\"]/div/div[2]/div[2]/div")
+    private WebElementFacade legalTermsTextBox;
+    @FindBy(xpath = "//button[text()=\"Submit\"]")
+    private WebElementFacade submit_btn;
+    @FindBy(xpath = "//button[text()=\"Save as Draft\"]")
+    private WebElementFacade saveAsDraft_btn;
+    public void clickCreatebtn(){
+        create_btn.waitUntilVisible().click();
+    }
+    public void checkifOnCreateTemplatescreen() {
+        try {
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
+            createnewtemplate_txt.isVisible();
+        } catch (Exception e) {
+            log.info("Unable to input termination type-->" + e);
+            Assert.fail();
+        }
+    }
+    public void selectTemplateName(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            templateName.waitUntilVisible();
+            withAction().moveToElement(templateName).click().sendKeys(dataTable.get("Template Name")+randomStringGenerator()).pause(Duration.ofSeconds(2)).build().perform();
+        } catch (Exception e) {
+            log.info("Unable to input into Template Name-->" + e);
+            Assert.fail();
+        }
+    }
+
+    public StringBuilder randomStringGenerator()
+    {
+        String AlphaNumericStr = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvxyz0123456789";
+        StringBuilder s = new StringBuilder();
+        for (int i=0; i<5; i++) {
+            int ch = (int)(AlphaNumericStr.length() * Math.random());
+            s.append(AlphaNumericStr.charAt(ch));
+        }
+        return s;
+    }
+    public void selectOrganisationName(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            organisation.waitUntilVisible();
+            withAction().moveToElement(organisation).click().sendKeys(dataTable.get("Organisation")).pause(Duration.ofSeconds(2)).build().perform();
+            withAction().sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        } catch (Exception e) {
+            log.info("Unable to input Organisation Name-->" + e);
+            Assert.fail();
+        }
+    }
+    public void selectDocType(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            doctype.waitUntilVisible();
+            withAction().moveToElement(doctype).click().sendKeys(dataTable.get("Doc Type")).pause(Duration.ofSeconds(2)).build().perform();
+            withAction().sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        } catch (Exception e) {
+            log.info("Unable to input Doc Type-->" + e);
+            Assert.fail();
+        }
+    }
+    public void clickTemplateNextbtn(){
+        next_btn.waitUntilVisible().click();
+    }
+    public void clickApprovalWorkflow_btn(){
+        approvalWorkflow_btn.waitUntilPresent();
+    }
+    public void dragAndDrop(WebElement from, WebElement to) {
+        JavascriptExecutor js = (JavascriptExecutor) getDriver();
+        js.executeScript("function createEvent(typeOfEvent) {\n" + "var event =document.createEvent(\"CustomEvent\");\n"
+                + "event.initCustomEvent(typeOfEvent,true, true, null);\n" + "event.dataTransfer = {\n" + "data: {},\n"
+                + "setData: function (key, value) {\n" + "this.data[key] = value;\n" + "},\n"
+                + "getData: function (key) {\n" + "return this.data[key];\n" + "}\n" + "};\n" + "return event;\n"
+                + "}\n" + "\n" + "function dispatchEvent(element, event,transferData) {\n"
+                + "if (transferData !== undefined) {\n" + "event.dataTransfer = transferData;\n" + "}\n"
+                + "if (element.dispatchEvent) {\n" + "element.dispatchEvent(event);\n"
+                + "} else if (element.fireEvent) {\n" + "element.fireEvent(\"on\" + event.type, event);\n" + "}\n"
+                + "}\n" + "\n" + "function simulateHTML5DragAndDrop(element, destination) {\n"
+                + "var dragStartEvent =createEvent('dragstart');\n" + "dispatchEvent(element, dragStartEvent);\n"
+                + "var dropEvent = createEvent('drop');\n"
+                + "dispatchEvent(destination, dropEvent,dragStartEvent.dataTransfer);\n"
+                + "var dragEndEvent = createEvent('dragend');\n"
+                + "dispatchEvent(element, dragEndEvent,dropEvent.dataTransfer);\n" + "}\n" + "\n"
+                + "var source = arguments[0];\n" + "var destination = arguments[1];\n"
+                + "simulateHTML5DragAndDrop(source,destination);", from, to);
+    }
+    public void selectApprovalWorkflow() {
+        try{
+            approvalWorkflow_btn.waitUntilPresent();
+            dragAndDrop(PB1_participant, approvalSeq1);
+            next_btn.waitUntilVisible().click();
+        }catch (Exception e){
+            log.info("unable to Select approval Workflow-->"+e);
+            Assert.fail();
+        }
+    }
+    public void clickEnforcementRules_btn(){
+        enforcementRules_btn.click();
+    }
+    public void typeinto_fornewdocument(){
+        try{
+            fornewdocument_immediate.waitUntilClickable().click();
+        }catch (Exception e){
+            log.info("Unable to input termination type-->"+e);
+            Assert.fail();
+        }
+    }
+    public void typeinto_forammendment(){
+        try{
+            foramendment_immediate.waitUntilClickable().click();
+        }catch (Exception e){
+            log.info("Unable to input ammendment type-->"+e);
+            Assert.fail();
+        }
+    }
+    public void typeinto_fortermination(){
+        try {
+            fortermination_immediate.waitUntilClickable().click();
+        }catch (Exception e){
+            log.info("Unable to input termination type-->"+e);
+            Assert.fail();
+        }
+    }
+    public void clickNext_btn(){
+        next_btn.waitUntilVisible().click();
+    }
+    public void typeintoLegalTerms(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            legalTermsTextBox.waitUntilVisible().click();
+            typeInto(legalTermsTextBox,dataTable.get("Legal Terms"));
+        }catch (Exception e){
+            log.info("unable to input Legal Terms-->"+e);
+            Assert.fail();
+        }
+    }
+    public void clickSubmit_btn(){
+        submit_btn.waitUntilVisible().click();
+    }
+    public void clickSaveAsDraftbtn() {
+        saveAsDraft_btn.waitUntilVisible().click();
+    }
+}

@@ -1,0 +1,107 @@
+package stepDefinations.Document;
+
+import PageObjects.Documents.DocumentCreateNewPageObject;
+import PageObjects.Documents.DocumentPageObject;
+import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import net.serenitybdd.core.pages.PageObject;
+
+public class DocumentCreateNewPageStep extends PageObject {
+    DocumentCreateNewPageObject documentCreateNewPageObject;
+    DocumentPageObject documentPageObject;
+    @Given("User is on Document Page")
+    public void user_is_on_document_page() {
+        documentPageObject.clickMenuButton();
+        documentPageObject.clickDocumentTab();
+    }
+    @Then("User clicks on Create New Document")
+    public void user_clicks_on_create_new_document() {
+        documentCreateNewPageObject.clickNewDocument();
+    }
+    @Then("User select document type,acting as")
+    public void user_select_document_typeacting_as(DataTable table) {
+        documentCreateNewPageObject.user_select_document_type(table);
+        documentCreateNewPageObject.user_select_acting_as(table);
+    }
+    @When("User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2")
+    public void user_select_parties_as_prime_broker1_client1_prime_broker2_and_client2(DataTable table) {
+        documentCreateNewPageObject.clickSelectPartiesAsPB1(table);
+        documentCreateNewPageObject.clickSelectPartiesAsClient1(table);
+        documentCreateNewPageObject.clickSelectPartiesAsPB2(table);
+        documentCreateNewPageObject.clickSelectPartiesAsClient2(table);
+    }
+    @Then("User clicks on Next button")
+    public void user_clicks_on_next_button() {
+        documentCreateNewPageObject.clickNextbtn();
+    }
+    @Then("User select participants in Approval workflow")
+    public void user_select_participants_in_approval_workflow() {
+        documentCreateNewPageObject.clickSelectApprovalWorkflow();
+    }
+    @Then("User select rules in Enforcement rule")
+    public void user_select_rules_in_enforcement_rule() {
+        documentCreateNewPageObject.clickSelectEnforcementRules();
+    }
+    @Then("User enters terms in Legal Terms")
+    public void user_enters_terms_in_legal_terms(DataTable table) {
+        documentCreateNewPageObject.clickSelectLegalTerms(table);
+    }
+    @Then("User add Auth line in Auth Scope")
+    public void user_add_auth_line_in_auth_scope() {
+        documentCreateNewPageObject.clickSelectAuthScope();
+    }
+    @Then("User will select Auth Product Group")
+    public void user_will_select_auth_product_group(DataTable table) {
+        documentCreateNewPageObject.clickSelectAuthProductGroup(table);
+    }
+    @Then("User will add Currencies")
+    public void user_will_add_currencies(DataTable table) {
+        documentCreateNewPageObject.clickSelectCurrenciesGroup(table);
+    }
+    @Then("User will input Auth Tenor value")
+    public void user_will_input_auth_tenor_value(DataTable table) {
+        documentCreateNewPageObject.clickSelectAuthTenorvalue(table);
+    }
+    @Then("User will select tenor in Auth Tenor")
+    public void user_select_tenor_in_auth_tenor(DataTable table) {
+        documentCreateNewPageObject.clickSelectAuthTenor(table);
+    }
+    @Then("User will click on Add Auth Line and click Next")
+    public void user_will_click_on_add_auth_line_and_click_next() {
+        documentCreateNewPageObject.clickAuthLineandNext();
+    }
+    @Then("User select limits in Limit Scope")
+    public void user_select_limits_in_limit_scope() {
+        documentCreateNewPageObject.clickSelectLimitScope();
+    }
+    @Then("User will input Calculation Type")
+    public void user_will_input_calculation_type(DataTable table) {
+        documentCreateNewPageObject.clickSelectCalculationType(table);
+    }
+    @Then("User will input Limit Value")
+    public void user_will_input_limit_value(DataTable table) {
+        documentCreateNewPageObject.clickSelectLimitValue(table);
+    }
+    @Then("User will input Netting Type")
+    public void user_will_input_netting_type(DataTable table) {
+        documentCreateNewPageObject.clickSelectNettingType(table);
+    }
+    @Then("User will input Delta")
+    public void user_will_input_delta(DataTable table) {
+        documentCreateNewPageObject.clickSelectDelta(table);
+    }
+    @Then("User will input Product family")
+    public void user_will_input_product_family(DataTable table) {
+        documentCreateNewPageObject.clickSelectProductFamily(table);
+    }
+    @Then("User will input Exclude CLS from calculation")
+    public void user_will_input_exclude_cls_from_calculation(DataTable table) {
+        documentCreateNewPageObject.clickSelectExcludeCLS(table);
+    }
+    @Then("User Final Preview & Submit the Document")
+    public void user_final_preview_submit_the_document() {
+        documentCreateNewPageObject.clickPreviewAndSubmit();
+    }
+}

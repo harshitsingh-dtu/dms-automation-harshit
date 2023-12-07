@@ -1,0 +1,135 @@
+package PageObjects.Approval;
+
+import com.google.common.collect.Maps;
+import io.cucumber.datatable.DataTable;
+import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.extern.slf4j.Slf4j;
+import net.serenitybdd.core.annotations.findby.FindBy;
+import net.serenitybdd.core.pages.PageObject;
+import net.serenitybdd.core.pages.WebElementFacade;
+import org.junit.Assert;
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.interactions.Actions;
+
+import java.time.Duration;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.logging.Logger;
+
+@Slf4j
+@Data
+public class ApprovalMatrixCreatePageObject extends PageObject {
+
+    Actions act=new Actions(getDriver());
+
+    @FindBy(xpath = "//*[contains(text(),'Create new approval matrix')]")
+    private WebElementFacade createnewapprovalmatrix_txt;
+    @FindBy(xpath = "//*[contains(text(),'Organisation*')]")
+    private WebElementFacade organization_filter_txt;
+    @FindBy(xpath = "//input[@placeholder='Select Organisation']")
+    private WebElementFacade organization_filter;
+    @FindBy(xpath = "//*[contains(text(),'LEIs*')]")
+    private WebElementFacade LEI_filter_txt;
+    @FindBy(xpath = "//div[text()='Select Leis']")
+    private WebElementFacade LEI_filter;
+    @FindBy(xpath = "//*[contains(text(),'Org type*')]")
+    private WebElementFacade orgtype_filter_txt;
+    @FindBy(xpath = "//input[@placeholder=\"Select Org Type\"]")
+    private WebElementFacade orgtype_filter;
+    @FindBy(xpath = "//*[contains(text(),'Doc type*')]")
+    private WebElementFacade doctype_filter_txt;
+    @FindBy(xpath = "//input[@placeholder='Select Doc Type']")
+    private WebElementFacade doctype_filter;
+    @FindBy(xpath = "//button[normalize-space()='Next']")
+    private WebElementFacade next_btn;
+    @FindBy(xpath = "//button[normalize-space()='Cancel']")
+    private WebElementFacade cancel_btn;
+
+
+
+    public void checkiforganizationfilter_and_type(DataTable organizationfilter){
+        List<Map<String, String>> data = organizationfilter.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            Assert.assertTrue(organization_filter_txt.isVisible());
+            act.moveToElement(organization_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("organization filter")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        }catch (Exception e){
+            log.error("unable to input in the organization filter-->"+e);
+            Assert.fail();
+        }
+
+            }
+    public void checkifLEIsfilter_and_type(DataTable leifilter){
+        List<Map<String, String>> data = leifilter.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            Assert.assertTrue(LEI_filter_txt.isVisible());
+            act.moveToElement(LEI_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("LEI filter")).pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        }catch (Exception e){
+            log.error("Unable to input in the lei filter-->"+e);
+            Assert.fail();
+        }
+
+
+    }
+    public void checkifOrgtypefilter_and_type(DataTable orgtypefilter){
+        List<Map<String, String>> data = orgtypefilter.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            Assert.assertTrue(orgtype_filter_txt.isVisible());
+            act.moveToElement(orgtype_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("org type filter")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        }catch (Exception e){
+            log.error("Unable to input in the org type filter-->"+e);
+            Assert.fail();
+        }
+
+
+    }
+    public void checkifDoctypefilter_and_type(DataTable doctypefilter){
+        List<Map<String, String>> data = doctypefilter.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            Assert.assertTrue(doctype_filter_txt.isVisible());
+            act.moveToElement(doctype_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("doc type filter")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        }catch (Exception e){
+         log.error("unable to input in the doc type filter-->"+e);
+            Assert.fail();
+        }
+
+
+    }
+    public void checkifcancalbtn(){
+        Assert.assertTrue(cancel_btn.isVisible());
+    }
+    public void checkifsubmitbtn(){
+        Assert.assertTrue(next_btn.isVisible());
+    }
+    public void click_next_btn(){
+        next_btn.waitUntilClickable();
+        next_btn.click();
+    }
+    public void remove_approval_group(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            String document_action=dataTable.get("Document Action");
+            String group=dataTable.get("approval groups");
+            withAction().moveToElement(find(By.xpath("//td[text()='"+document_action+"']//parent::tr//child::td[2]//div//div//child::span[text()='"+group+"']//following-sibling::div"))).click().pause(Duration.ofSeconds(4)).build().perform();
+        }catch (Exception e){
+            log.error("Unable to remove approval groups"+e);
+            Assert.fail();
+        }
+    }
+
+
+}
