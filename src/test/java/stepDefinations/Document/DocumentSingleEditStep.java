@@ -1,0 +1,274 @@
+package stepDefinations.Document;
+
+import PageObjects.Documents.DocumentCreateNewPageObject;
+import PageObjects.Documents.DocumentPageObject;
+import PageObjects.Documents.DocumentSingleEditPageObject;
+import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.And;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import lombok.extern.slf4j.Slf4j;
+import org.junit.Assert;
+
+import java.util.List;
+@Slf4j
+public class DocumentSingleEditStep {
+    DocumentPageObject documentPageObject;
+    DocumentSingleEditPageObject documentSingleEditPageObject;
+    DocumentCreateNewPageObject documentCreateNewPageObject;
+    @Given("^User is on the all document screen$")
+    public void user_is_on_the_all_document_screen(){
+            documentPageObject.clickMenuButton();
+        documentPageObject.clickDocumentTab();
+        documentPageObject.verifyDocumentText();
+    }
+    @When("^User set the filter expect in approval$")
+    public void user_set_the_filter_expect_inapproval(DataTable table) {
+        documentPageObject.check_if_filterStatus_and_type(table);
+    }
+    @When("^User set the filter for which edit button should be visible$")
+    public void user_set_the_filter_for_which_edit_button_should_be_visible(DataTable table){
+        Assert.assertTrue(documentPageObject.getDocumentstatus_col().isVisible());
+        documentPageObject.check_if_filterStatus_and_type(table);
+    }
+
+    @Then("^Edit button should be visible for all the documents on the screen$")
+    public void edit_button_should_be_visible_for_all_the_documents_on_the_screen()  {
+        documentSingleEditPageObject.check_edit_button_on_the_alldocument_screen();
+    }
+    @When("^User will set the filter as draft$")
+    public void user_will_set_the_filter_as_draft(DataTable table) {
+        documentPageObject.check_if_filterStatus_and_type(table);
+
+    }
+    @And("^Search for document and click on edit button on the all document screen$")
+    public void search_for_document_and_click_on_edit_button_on_the_all_document_screen(DataTable table) {
+        documentPageObject.search_document(table);
+        documentSingleEditPageObject.check_edit_button();
+        if (documentPageObject.getDocumentedit_btn().isVisible()){
+            documentPageObject.getDocumentedit_btn().click();
+        }
+        else {
+            log.info("Document not present");
+        }
+
+    }
+    @And("^Search for document version and click on edit button on the all document screen$")
+    public void search_for_document_version_and_click_on_edit_button_on_the_all_document_screen(DataTable table) {
+        documentPageObject.search_document_using_versionid(table);
+        documentSingleEditPageObject.check_edit_button();
+        if (documentPageObject.getDocumentedit_btn().isVisible()){
+            documentPageObject.getDocumentedit_btn().click();
+        }
+        else {
+            log.info("Document not present");
+        }
+
+    }
+    @And("^Search for document on the all document screen$")
+    public void search_for_document_on_the_all_document_screen(DataTable table) {
+        documentPageObject.search_document(table);
+    }
+    @Then("^Edit popup window should appear$")
+    public void edit_popup_window_should_appear()  {
+        documentSingleEditPageObject.check_editScreen_columns();
+    }
+    @Then("^Verify User reaches on edit pop up window$")
+    public void verify_user_reaches_on_edit_pop_up_window(){
+        Assert.assertTrue(documentSingleEditPageObject.getEdit_title_edit_popup().isVisible());
+    }
+
+    @And("^Current version ID is visible$")
+    public void current_version_id_is_visible()  {
+        Assert.assertTrue(documentSingleEditPageObject.getCurrenctversionID_text().isVisible());
+        Assert.assertTrue(documentSingleEditPageObject.getCurrenctversionID_value().isVisible());
+    }
+
+    @And("^Document type is visible$")
+    public void document_type_is_visible()  {
+        Assert.assertTrue(documentSingleEditPageObject.getDocumenttype_text().isVisible());
+        Assert.assertTrue(documentSingleEditPageObject.getDocumenttype_value().isVisible());
+    }
+
+    @And("^Cancel button should be visible$")
+    public void cancel_button_should_be_visible(){
+        Assert.assertTrue(documentSingleEditPageObject.getCancel_edit_popup().isVisible());
+    }
+
+    @And("^Submit button should be visible$")
+    public void submit_button_should_be_visible(){
+        Assert.assertTrue(documentSingleEditPageObject.getSubmit_edit_popup().isVisible());
+    }
+    @Then("Edit pop up window asking acting as and action type dropdowns should be visible")
+    public void edit_pop_up_window_asking_acting_as_and_action_type_dropdowns_should_be_visible()  {
+        documentSingleEditPageObject.edit_pop_up_screen();
+    }
+
+    @When("^user will set filter as Enforced$")
+    public void user_will_set_filter_as_enforced(DataTable table)  {
+        documentPageObject.check_if_filterStatus_and_type(table);
+    }
+    @Then("^Edit button should be visible on the all document screen$")
+    public void edit_button_should_be_visible_on_the_all_document_screen(){
+        documentSingleEditPageObject.check_edit_button();
+    }
+    @When("^User set the filter on the all document screen$")
+    public void user_set_the_filter_on_the_all_document_screen(DataTable table){
+        documentPageObject.check_if_filterStatus_and_type(table);
+    }
+
+    @And("^User select Acting as in the edit pop up screen$")
+    public void user_select_acting_as_in_the_edit_pop_up_screen(List<String> actingAs) {
+        documentSingleEditPageObject.select_Actingas(actingAs);
+    }
+
+    @And("^User select Action type in the edit pop up screen$")
+    public void user_select_action_type_in_the_edit_pop_up_screen(List<String> actiontype) {
+        documentSingleEditPageObject.select_Actiontype(actiontype);
+    }
+    @And("^Get the old version and click on the submit button, and check the new version created on the edit screen for the document$")
+    public void get_the_old_version_and_click_on_the_submit_button_and_check_the_new_version_created_on_the_edit_screen_for_the_document(){
+        documentSingleEditPageObject.compare_the_version_and_submit_edit_popup();
+    }
+
+    @And("^click on the submit button on the edit pop up screen$")
+    public void click_on_the_submit_button_on_the_edit_pop_up_screen()  {
+        documentSingleEditPageObject.compare_the_version_and_submit_edit_popup();
+    }
+    @When("^user will set filter as rejected$")
+    public void user_will_set_filter_as_rejected(DataTable table){
+        documentPageObject.check_if_filterStatus_and_type(table);
+    }
+
+    @When("^user will set filter as in approval$")
+    public void user_will_set_filter_as_in_approval(DataTable table) {
+        documentPageObject.check_if_filterStatus_and_type(table);
+    }
+    @Then("^Edit button should not be visible for all the documents on the screen$")
+    public void edit_button_should_not_be_visible_for_all_the_documents_on_the_screen() {
+        documentSingleEditPageObject.check_edit_button_not_visible();
+    }
+
+    @When("^user will set filter as approved$")
+    public void user_will_set_filter_as_approved(DataTable table) {
+        documentPageObject.check_if_filterStatus_and_type(table);
+    }
+
+    @When("^user will set filter as expired$")
+    public void user_will_set_filter_as_expired(DataTable table) {
+        documentPageObject.check_if_filterStatus_and_type(table);
+    }
+
+    @When("^user will set filter as terminated$")
+    public void user_will_set_filter_as_terminated(DataTable table) {
+        documentPageObject.check_if_filterStatus_and_type(table);
+    }
+    @When("^user will set filter as deleted$")
+    public void user_will_set_filter_as_deleted(DataTable table) {
+        documentPageObject.check_if_filterStatus_and_type(table);
+    }
+
+    @When("^user will set filter as cancelled$")
+    public void user_will_set_filter_as_cancelled(DataTable table) {
+        documentPageObject.check_if_filterStatus_and_type(table);
+    }
+
+    @Then("^All the tabs expect approval workflow and preview will be disabled$")
+    public void all_the_tabs_expect_approval_workflow_and_preview_will_be_disabled(){
+        Assert.assertTrue(documentSingleEditPageObject.getTab_approvalworkflow().isEnabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_enforcementrules().isDisabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_legalterms().isDisabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_authscope().isDisabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_limiscope().isDisabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_previewandsubmit().isEnabled());
+    }
+
+    @Then("^All the tabs expect enforcement rules and preview will be disabled$")
+    public void all_the_tabs_expect_enforcement_rules_and_preview_will_be_disabled(){
+        Assert.assertTrue(documentSingleEditPageObject.getTab_approvalworkflow().isDisabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_enforcementrules().isEnabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_legalterms().isDisabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_authscope().isDisabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_limiscope().isDisabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_previewandsubmit().isEnabled());
+    }
+
+    @Then("^All the tabs expect legal terms and preview will be disabled$")
+    public void all_the_tabs_expect_legal_terms_and_preview_will_be_disabled() {
+        Assert.assertTrue(documentSingleEditPageObject.getTab_approvalworkflow().isDisabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_enforcementrules().isDisabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_legalterms().isEnabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_authscope().isDisabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_limiscope().isDisabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_previewandsubmit().isEnabled());
+    }
+
+    @Then("^All the tabs expect Limit scope and preview will be disabled$")
+    public void all_the_tabs_expect_limit_scope_and_preview_will_be_disabled(){
+        Assert.assertTrue(documentSingleEditPageObject.getTab_approvalworkflow().isDisabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_enforcementrules().isDisabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_legalterms().isDisabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_authscope().isDisabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_limiscope().isEnabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_previewandsubmit().isEnabled());
+    }
+
+    @Then("^All the tabs expect Auth scope and preview will be disabled$")
+    public void all_the_tabs_expect_auth_scope_and_preview_will_be_disabled() {
+        Assert.assertTrue(documentSingleEditPageObject.getTab_approvalworkflow().isDisabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_enforcementrules().isDisabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_legalterms().isDisabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_authscope().isEnabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_limiscope().isDisabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_previewandsubmit().isEnabled());
+    }
+    @Then("^All the tabs will be enabled on the edit screen$")
+    public void all_the_tabs_will_be_enabled_on_the_edit_screen()  {
+        Assert.assertTrue(documentSingleEditPageObject.getTab_approvalworkflow().isEnabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_enforcementrules().isEnabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_legalterms().isEnabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_authscope().isEnabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_limiscope().isEnabled());
+        Assert.assertTrue(documentSingleEditPageObject.getTab_previewandsubmit().isEnabled());
+    }
+
+    @Then("^User performs approval workflow for the Single edit document and submit$")
+    public void user_performs_approval_workflow_for_the_single_edit_document_and_submit(){
+        documentSingleEditPageObject.getTab_approvalworkflow().click();
+        documentCreateNewPageObject.clickSelectApprovalWorkflow();
+    }
+
+    @Then("^User performs Enforcement rules for the Single edit document and submit$")
+    public void user_performs_enforcement_rules_for_the_single_edit_document_and_submit() {
+        documentSingleEditPageObject.getTab_enforcementrules().click();
+        documentCreateNewPageObject.clickSelectEnforcementRules();
+    }
+
+    @Then("^User performs legal terms for the Single edit document and submit$")
+    public void user_performs_legal_terms_for_the_single_edit_document_and_submit(DataTable table) {
+        documentSingleEditPageObject.getTab_legalterms().waitUntilClickable().click();
+        documentCreateNewPageObject.clickSelectLegalTerms(table);
+    }
+
+    @Then("^User performs remove currency for the Auth scope in the Single edit document and submit$")
+    public void user_performs_remove_currency_for_the_auth_scope_in_the_single_edit_document_and_submit() {
+        documentSingleEditPageObject.getTab_authscope().click();
+
+    }
+    @Then("^User performs add currency for the Auth scope in the Single edit document and submit$")
+    public void user_performs_add_currency_for_the_auth_scope_in_the_single_edit_document_and_submit() {
+        documentSingleEditPageObject.getTab_authscope().click();
+    }
+
+    @Then("^User performs remove products for the Limit scope in the Single edit document and submit$")
+    public void user_performs_remove_products_for_the_limit_scope_in_the_single_edit_document_and_submit() {
+        documentSingleEditPageObject.getTab_limiscope().click();
+    }
+
+    @Then("^User performs add products for the Limit scope in the Single edit document and submit$")
+    public void user_performs_add_products_for_the_limit_scope_in_the_single_edit_document_and_submit() {
+        documentSingleEditPageObject.getTab_limiscope().click();
+    }
+
+}

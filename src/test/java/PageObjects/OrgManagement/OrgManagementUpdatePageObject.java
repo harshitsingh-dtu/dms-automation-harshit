@@ -1,0 +1,332 @@
+package PageObjects.OrgManagement;
+
+import com.google.common.collect.Maps;
+import io.cucumber.datatable.DataTable;
+import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.extern.slf4j.Slf4j;
+import net.serenitybdd.core.annotations.findby.FindBy;
+import net.serenitybdd.core.pages.PageObject;
+import net.serenitybdd.core.pages.WebElementFacade;
+import org.junit.Assert;
+import org.openqa.selenium.interactions.Actions;
+
+import java.time.Duration;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+@Slf4j
+@Data
+public class OrgManagementUpdatePageObject extends PageObject {
+    Actions act=new Actions(getDriver());
+    String[] organizationinfo = {"Organisation id", "Organisation name", "Active users","Total users","Address"};
+
+    @FindBy(xpath="//body[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[2]/div[2]/table[1]/tbody[1]/tr[1]/td[4]/button[1]")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    private WebElementFacade update_btn;
+
+    @FindBy(xpath="//div[@class='content-label']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    private WebElementFacade organizationinformation_txt;
+
+    @FindBy(xpath="//div[@class='lei-label']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    private WebElementFacade leiorgtypestatus_txt;
+
+    @FindBy(xpath="//input[@placeholder='Search by LEIs ID or name']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    private WebElementFacade searchbar;
+
+    @FindBy(xpath="//div[@class='info-head'][text()='Organisation id']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    private WebElementFacade orgnaizationid_col;
+
+    @FindBy(xpath = "//div[@class='info-head'][text()='Organisation id']//following-sibling::div[@class='info-label']")
+    private WebElementFacade organizationid;
+
+
+    @FindBy(xpath="//div[@class='info-head'][text()='Organisation name']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    private WebElementFacade organizationname_col;
+
+    @FindBy(xpath="//div[@class='info-head'][text()='Organisation name']//following-sibling::div[@class='info-label']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    private WebElementFacade organizationname;
+
+    @FindBy(xpath="//div[@class='info-head'][text()='Active users']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    private WebElementFacade activeusers_col;
+
+    @FindBy(xpath="//div[@class='info-head'][text()='Active users']//following-sibling::div[@class='info-label']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    private WebElementFacade activeusers;
+
+    @FindBy(xpath="//div[@class='info-head'][text()='Total users']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    private WebElementFacade totalusers_col;
+
+    @FindBy(xpath="//div[@class='info-head'][text()='Total users']//following-sibling::div[@class='info-label']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    private WebElementFacade totalusers;
+
+    @FindBy(xpath="//div[@class='info-head'][text()='Address']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    private WebElementFacade address_col;
+
+    @FindBy(xpath="//div[@class='info-head'][text()='Address']//following-sibling::div[@class='info-label']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    private WebElementFacade address;
+
+    @FindBy(xpath="//button[normalize-space()='Cancel']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    private WebElementFacade cancelbtn;
+
+    @FindBy(xpath="//button[normalize-space()='Submit']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    private WebElementFacade submitbtn;
+
+    @FindBy(xpath="//div[@class='enable-switch ']//span")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    private WebElementFacade togglebtn;
+
+    @FindBy(xpath = "//th[text()='LEI ID']")
+    private WebElementFacade leiid_col;
+
+    @FindBy(xpath = "//th[text()='Name']")
+    private WebElementFacade name_col;
+
+    @FindBy(xpath = "//th[text()='Org type Status']")
+    private WebElementFacade orgtypestatus_col;
+
+    @FindBy(xpath = "//td[3]//div[@class='enable-switch ']")
+    private WebElementFacade PBtoggle_btn;
+
+    @FindBy(xpath = "//td[4]//div[@class='enable-switch ']")
+    private WebElementFacade EBtoggle_btn;
+
+    @FindBy(xpath = "//td[5]//div[@class='enable-switch ']")
+    private WebElementFacade Clienttoggle_btn;
+
+    @FindBy(xpath = "//button[text()='Yes']")
+    private WebElementFacade confirmation_popup_yes;
+
+    public void checkifonupdatescreen(){
+        try{
+            Assert.assertTrue(organizationinformation_txt.isVisible());
+
+        }catch (AssertionError e){
+            log.error("Not able to reach the update screen"+e);
+            Assert.fail();
+        }
+    }
+    public void checkifuserinfocol(){
+        try {
+            organizationname_col.shouldBePresent();
+            organizationid.shouldBePresent();
+            orgnaizationid_col.shouldBePresent();
+            organizationname.shouldBePresent();
+            activeusers_col.shouldBePresent();
+            activeusers.shouldBePresent();
+            totalusers_col.shouldBePresent();
+            totalusers.shouldBePresent();
+            address_col.shouldBePresent();
+            address.shouldBePresent();
+        }catch (Exception e){
+            log.error("Not all the column information is visible on the screen"+e);
+            Assert.fail();
+        }
+
+    }
+
+    public void checkifsearchbar(){
+        try {
+            searchbar.shouldBePresent();
+
+        }catch (Exception e){
+            log.error("Search bar not visible on the screen"+e);
+            Assert.fail();
+        }
+    }
+    public void checkifLEIorgtypestatustable(){
+        try {
+            leiid_col.isVisible();
+            name_col.isVisible();
+            orgtypestatus_col.isVisible();
+        }catch (Exception e){
+            log.error("Not able to see the Org status table"+e);
+            Assert.fail();
+        }
+
+    }
+    public void checkifcancelbtn(){
+        cancelbtn.shouldBePresent();
+    }
+    public void checkifsubmitbtn(){
+        submitbtn.isVisible();
+    }
+    public void clicksubmit_btn(){
+        try {
+            submitbtn.waitUntilClickable();
+            submitbtn.click();
+        }catch (Exception e){
+            log.error("Not able to interact with submit button"+e);
+            Assert.fail();
+        }
+    }
+    public void searchleiOnUpdatescreen(List<String> lei){
+        try {
+            searchbar.waitUntilClickable();
+            searchbar.click();
+            searchbar.type(lei.get(1));
+            act.pause(Duration.ofSeconds(2)).build().perform();
+        }catch (Exception e){
+            log.error("Not able to interact with search bar"+e);
+            Assert.fail();
+        }
+
+    }
+    public void changePBtoggle(){
+        try {
+            PBtoggle_btn.waitUntilVisible();
+            if (PBtoggle_btn.getText().trim().equalsIgnoreCase("Online")){
+                PBtoggle_btn.click();
+                act.pause(Duration.ofSeconds(3)).moveToElement(confirmation_popup_yes).click().build().perform();
+                clicksubmit_btn();
+            }
+            else {
+                PBtoggle_btn.click();
+            }
+
+        }catch (Exception e){
+            log.error("Not able to interact with toggle button"+e);
+            Assert.fail();
+        }
+
+    }
+    public void changeEBtoggle(){
+        try{
+           EBtoggle_btn.waitUntilVisible();
+            if (EBtoggle_btn.getText().trim().equalsIgnoreCase("Online")){
+                EBtoggle_btn.click();
+                act.pause(Duration.ofSeconds(3)).moveToElement(confirmation_popup_yes).click().build().perform();
+                clicksubmit_btn();
+            }
+            else {
+                EBtoggle_btn.click();
+            }
+        }catch (Exception e){
+            log.error("Not able to interact with toggle button"+e);
+            Assert.fail();
+        }
+    }
+    public void changeClienttoggle(){
+        try {
+            Clienttoggle_btn.waitUntilVisible();
+            if (Clienttoggle_btn.getText().trim().equalsIgnoreCase("Online")){
+                Clienttoggle_btn.click();
+                act.pause(Duration.ofSeconds(3)).moveToElement(confirmation_popup_yes).click().build().perform();
+                clicksubmit_btn();
+            }
+            else {
+                Clienttoggle_btn.click();
+            }
+        }catch (Exception e){
+            log.error("Not able to interact with toggle button"+e);
+            Assert.fail();
+        }
+
+    }
+    public void changetogglestatus(List<String> orgtype){
+        try {
+            switch (orgtype.get(1)){
+                case "PB":
+                    PBtoggle_btn.waitUntilVisible();
+                    PBtoggle_btn.click();
+                    break;
+                case "EB":
+                    EBtoggle_btn.waitUntilVisible();
+                    EBtoggle_btn.click();
+                    break;
+                case "Client":
+                    Clienttoggle_btn.waitUntilVisible();
+                    Clienttoggle_btn.click();
+                    break;
+            }
+        }catch (Exception e){
+            log.error("Not able to interact with toggle button"+e);
+            Assert.fail();
+        }
+    }
+    public void changetoggle_onlinetolite(DataTable orgtype){
+        List<Map<String, String>> data = orgtype.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            switch (dataTable.get("Org type")){
+                case "PB":
+                    PBtoggle_btn.waitUntilVisible();
+                    if (PBtoggle_btn.getText().trim().equalsIgnoreCase("Online")){
+                        PBtoggle_btn.click();
+                        act.pause(Duration.ofSeconds(3)).moveToElement(confirmation_popup_yes).click().build().perform();
+                        clicksubmit_btn();
+                        break;
+                    }
+                    cancelbtn.click();
+                    break;
+                case "EB":
+                    EBtoggle_btn.waitUntilVisible();
+                    if (EBtoggle_btn.getText().trim().equalsIgnoreCase("Online")){
+                        EBtoggle_btn.click();
+                        act.pause(Duration.ofSeconds(3)).moveToElement(confirmation_popup_yes).click().build().perform();
+                        clicksubmit_btn();
+                        break;
+                    }
+                    cancelbtn.click();
+                    break;
+                case "Client":
+                    Clienttoggle_btn.waitUntilVisible();
+                    if (Clienttoggle_btn.getText().trim().equalsIgnoreCase("Online")){
+                        Clienttoggle_btn.click();
+                        act.pause(Duration.ofSeconds(3)).moveToElement(confirmation_popup_yes).click().build().perform();
+                        clicksubmit_btn();
+                        break;
+                    }
+                    cancelbtn.click();
+                    break;
+            }
+
+        }catch (Exception e){
+            log.error("Can't change the status -->"+e);
+            Assert.fail();
+        }
+    }
+    public void changetoggle_litetoonline(DataTable orgtype){
+        List<Map<String, String>> data = orgtype.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        String status;
+        try {
+            switch (dataTable.get("Org type")){
+                case "PB":
+                    PBtoggle_btn.waitUntilVisible();
+                    act.moveToElement(PBtoggle_btn).build().perform();
+                    if (PBtoggle_btn.getText()=="Lite"){
+                        PBtoggle_btn.click();
+                        clicksubmit_btn();
+                        break;
+                    }
+                    cancelbtn.click();
+                    break;
+                case "EB":
+                    EBtoggle_btn.waitUntilVisible();
+                    act.moveToElement(EBtoggle_btn).build().perform();
+                    if (EBtoggle_btn.getText()=="Lite"){
+                        EBtoggle_btn.click();
+                        clicksubmit_btn();
+                        break;
+                    }
+                    cancelbtn.click();
+                    break;
+                case "Client":
+                    Clienttoggle_btn.waitUntilVisible();
+                    act.moveToElement(Clienttoggle_btn).build().perform();
+                    if (Clienttoggle_btn.getText()=="Lite"){
+                        Clienttoggle_btn.click();
+                        clicksubmit_btn();
+                        break;
+                    }
+                    cancelbtn.click();
+                    break;
+            }
+
+        }catch (Exception e){
+
+        }
+    }
+}

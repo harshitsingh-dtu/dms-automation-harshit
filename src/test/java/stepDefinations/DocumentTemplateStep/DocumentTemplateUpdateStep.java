@@ -1,0 +1,35 @@
+package stepDefinations.DocumentTemplateStep;
+
+import PageObjects.DocumentTemplate.DocumentTemplateUpdatePageObject;
+import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.And;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import net.serenitybdd.core.pages.PageObject;
+
+public class DocumentTemplateUpdateStep extends PageObject {
+    DocumentTemplateUpdatePageObject documentTemplateUpdatePageObject;
+    @Then("^User can see all the elements on the screen$")
+    public void user_can_see_all_the_elements_on_the_screen() throws Throwable {
+    }
+
+    @And("^User will search for the document template$")
+    public void user_will_search_for_the_document_template(DataTable table) {
+        documentTemplateUpdatePageObject.searchdocument(table);
+    }
+
+    @And("^User will reach the document template update screen$")
+    public void user_will_reach_the_document_template_update_screen() throws Throwable {
+        documentTemplateUpdatePageObject.clickupdate_btn();
+    }
+    @Then("^User will see all the elements of the enforcement rules$")
+    public void user_will_see_all_the_elements_of_the_enforcement_rules() throws Throwable {
+        documentTemplateUpdatePageObject.checkEnforcementRulesForNewDocument();
+        documentTemplateUpdatePageObject.checkEnforcementRulesForAmendment();
+        documentTemplateUpdatePageObject.checkEnforcementRulesFortermination();
+    }
+    @And("^click submit for document template$")
+    public void click_submit_for_document_template() throws Throwable {
+        documentTemplateUpdatePageObject.clickSubmit_btn();
+    }
+}

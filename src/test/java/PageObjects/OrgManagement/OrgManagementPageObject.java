@@ -1,0 +1,229 @@
+package PageObjects.OrgManagement;
+
+import lombok.Data;
+import lombok.extern.slf4j.Slf4j;
+import net.serenitybdd.core.annotations.findby.FindBy;
+import net.serenitybdd.core.pages.PageObject;
+import net.serenitybdd.core.pages.WebElementFacade;
+import net.thucydides.core.annotations.WhenPageOpens;
+import org.junit.Assert;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedCondition;
+
+import java.time.Duration;
+import java.util.List;
+
+@Slf4j
+@Data
+public class OrgManagementPageObject extends PageObject {
+    @WhenPageOpens
+    public boolean waitForPageOpen() {
+        return waitForCondition().withTimeout(Duration.ofSeconds(30)).pollingEvery(Duration.ofSeconds(500)).ignoring(Exception.class).until((ExpectedCondition<Boolean>) input -> evaluateJavascript("return typeof jQuery === 'undefined' || $.active == 0;").equals(true));
+    }
+    Actions act=new Actions(getDriver());
+    String predictiveSearchBarText="JPMORGAN CHASE & CO.";
+
+
+    @FindBy(xpath="//div[@class='flex space-between flex-gap']//img[@alt='menu-drag-icon']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    private WebElementFacade navigation_btn;
+
+    @FindBy(xpath="//div[normalize-space()='Organisations']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    private WebElementFacade organization_btn;
+
+    @FindBy(xpath="//div[@class='title'][text()='Organisation onboarding']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    private WebElementFacade organization_text;
+
+
+    @FindBy(xpath="//button[text()='Update']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    private WebElementFacade update_btn;
+
+    @FindBy(xpath="//input[@placeholder='Search by LEI ID or organisation name']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    private WebElementFacade searchbar_listingPage;
+
+    @FindBy(xpath ="//body[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[2]/div[2]/table[1]/thead[1]/tr[1]/th['+i+']/div[1]")
+    private WebElementFacade commonxpathTableheaders;
+
+    @FindBy(xpath = "//th/div[text()='LEI ID']")
+    private WebElementFacade LEIID_col;
+
+    @FindBy(xpath = "//th/div[text()='Name of Organisations']")
+    private WebElementFacade nameoforganization_col;
+
+    @FindBy(xpath = "//th/div[text()='Address']")
+    private WebElementFacade address_col;
+
+    @FindBy(xpath = "//th/div[text()='Action']")
+    private WebElementFacade action_col;
+
+    @FindBy(xpath = "//tr[1]/td[1]")
+    private WebElementFacade searchedLEIID;
+
+    @FindBy(xpath = "//tr[1]/td[2]")
+    private WebElementFacade searchednameofOrganization;
+
+    @FindBy(xpath = "//tr[1]/td[3]")
+    private WebElementFacade searched_address;
+
+    @FindBy(xpath = "//div[text()='No Record Found']")
+    private WebElementFacade norecordfound_txt;
+
+    @FindBy(xpath = "//div[@class='paginator']")
+    private WebElementFacade pagination_container;
+
+    @FindBy(xpath = "//div[@class='paginator']//span[text()='Showing page ']")
+    private WebElementFacade showing_page;
+
+    @FindBy(xpath = "//input[@class='page-number']")
+    private WebElementFacade showing_page_page_number;
+
+    @FindBy(xpath = "//div[@class='paginator']//span[@class='total-page']")
+    private WebElementFacade showing_page_total_page;
+
+    @FindBy(xpath = "//span[text()=' Records per page ']")
+    private WebElementFacade records_per_page;
+
+    @FindBy(xpath = "//select[@class='page-row-size']")
+    private WebElementFacade records_per_page_value;
+
+    @FindBy(xpath = "//span[text()='Current record count : ']")
+    private WebElementFacade current_record_page;
+
+    @FindBy(xpath = "//span[@class='page-size-num']")
+    private WebElementFacade current_record_page_value;
+
+    @FindBy(xpath ="//div[@class='btn-container']//button[1]")
+    private WebElementFacade previous_page_button;
+
+    @FindBy(xpath ="//div[@class='btn-container']//button[2]")
+    private WebElementFacade next_page_button;
+
+    public void navigateToOrganizationScreen(){
+        try {
+            navigation_btn.isVisible();
+            navigation_btn.waitUntilClickable();
+            navigation_btn.click();
+            organization_btn.waitUntilClickable();
+            organization_btn.click();
+        }catch (Exception e){
+            log.error("Not able to navigate to Organization screen"+e);
+            Assert.fail();
+        }
+    }
+
+    public void typeInPredictiveSearchBar(List<String> lei){
+        try {
+            Assert.assertTrue(searchbar_listingPage.isVisible());
+            searchbar_listingPage.typeAndEnter(lei.get(1));
+            act.pause(Duration.ofSeconds(3)).build().perform();
+            if (norecordfound_txt.isVisible()){
+                log.info("No entry found corresponding to the searched entity");
+            }
+        }catch (Exception e){
+            log.error("Not able to interact with predictive search bar"+e);
+            Assert.fail();
+        }
+
+    }
+    public void checkPredictiveSearchBarVisible(){
+
+        try {
+            Assert.assertTrue(searchbar_listingPage.isVisible());
+        }catch (AssertionError e){
+            log.error("predictive search bar not visible");
+        }
+    }
+
+    public void checkifonOrganizationscreen(){
+        try {
+            waitForPageOpen();
+            Assert.assertTrue(organization_text.isVisible());
+            Assert.assertTrue(organization_text.getText().trim().equalsIgnoreCase("Organisation onboarding"));}
+        catch (AssertionError e){
+            log.error("Not able to reach organization screen");
+        }
+    }
+    public void checkAllelementsonOrganizationscreen(){
+        try {
+            Assert.assertTrue(LEIID_col.isVisible());
+            Assert.assertTrue(nameoforganization_col.isVisible());
+            Assert.assertTrue(address_col.isVisible());
+            Assert.assertTrue(action_col.isVisible());}
+        catch (AssertionError e){
+            log.error("Not all the columns are visible");
+            Assert.fail();
+        }
+    }
+
+    public void checkAllinformationregardinglei(){
+        try {
+            Assert.assertTrue(searchedLEIID.isVisible());
+            Assert.assertTrue(searchednameofOrganization.isVisible());
+            Assert.assertTrue(searched_address.isVisible());
+            Assert.assertTrue(update_btn.isVisible());
+        }catch (AssertionError e){
+            if (norecordfound_txt.isVisible()){
+                log.info("No enrty corresponding to the input found");
+            }
+            else {
+                log.error("Error while validating the LEI information"+e);
+                Assert.fail();
+            }
+
+        }
+
+    }
+    public void checkUpdatebtn(){
+        try {
+            Assert.assertTrue(update_btn.isVisible());
+        }catch (AssertionError e){
+            log.error("Not able to interact with update button");
+            Assert.fail();
+        }
+
+    }
+    public void clickupdate_btn(){
+        try {
+            update_btn.waitUntilClickable();
+            update_btn.click();
+        }catch (Exception e){
+            log.error("Not able to interact with update button"+e);
+            Assert.fail();
+        }
+        }
+
+        public void check_previous_page_btn(){
+        try {
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", pagination_container);
+            Assert.assertTrue(previous_page_button.isVisible());
+            if (showing_page_page_number.getAttribute("value").equals("1")){
+                Assert.assertFalse(previous_page_button.isEnabled());
+//                Assert.assertTrue(next_page_button.isEnabled());
+            }
+            else {
+                Assert.assertTrue(previous_page_button.isEnabled());
+            }
+        }catch (Exception e){
+            log.error("Unable to verify whether previous page button is enabled or not"+e);
+            Assert.fail();
+        }
+
+        }
+        public void check_next_page_btn(){
+        try {
+            Assert.assertTrue(next_page_button.isVisible());
+            String last_page=showing_page_total_page.getText();
+            last_page=last_page.substring(last_page.length()-1);
+            showing_page_page_number.clear();
+            typeInto(showing_page_page_number,last_page);
+            act.pause(Duration.ofSeconds(5)).build().perform();
+            Assert.assertTrue(next_page_button.isDisabled());
+//            Assert.assertTrue(previous_page_button.isEnabled());
+        }catch (AssertionError e){
+            log.error("Unable to verify whether next page button is visible or not");
+        }
+        }
+}
+
+
+

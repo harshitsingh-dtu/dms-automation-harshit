@@ -1,0 +1,172 @@
+package PageObjects.Documents;
+
+import lombok.Data;
+import lombok.extern.slf4j.Slf4j;
+import net.serenitybdd.core.annotations.findby.FindBy;
+import net.serenitybdd.core.pages.PageObject;
+import net.serenitybdd.core.pages.WebElementFacade;
+import net.thucydides.core.annotations.WhenPageOpens;
+import org.junit.Assert;
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.support.ui.ExpectedCondition;
+
+import java.time.Duration;
+import java.util.List;
+
+@Data
+@Slf4j
+public class DocumentSingleEditPageObject extends PageObject {
+    @FindBy(xpath = "//div[@class='info-container']")
+    private WebElementFacade editScreen_infocontainer;
+    @FindBy(xpath = "//div/label[text()='Acting as']")
+    private WebElementFacade actingas_text_edit_pop_up;
+
+    @FindBy(xpath = "//div[text()='No Record Found']")
+    private WebElementFacade noRecordFound_txt;
+    @FindBy(xpath = "//div[contains(@class,'select-acting-as')]//input")
+    private WebElementFacade actingAs_input;
+
+    @FindBy(xpath = "//p[text()='Edit']")
+    private WebElementFacade edit_text;
+
+    @FindBy(xpath = "//img[@alt='Edit']")
+    private WebElementFacade documentedit_btn;
+
+    @FindBy(xpath = "//div[@class='details']//label[text()='Current Version ID']")
+    private WebElementFacade currenctversionID_text;
+    @FindBy(xpath = "//div[@class='details']//label[text()='Type']")
+    private WebElementFacade documenttype_text;
+
+    @FindBy(xpath = "//h2/div[@class='details']/div[1]/span")
+    private WebElementFacade currenctversionID_value;
+    @FindBy(xpath = "//h2/div[@class='details']/div[3]/span")
+    private WebElementFacade documenttype_value;
+
+    @FindBy(xpath = "//div[@class=\"acting-content dif\"]//input")
+    private WebElementFacade actiontype_input;
+    @FindBy(xpath = "//div/label[text()='Action type']")
+    private WebElementFacade actiontype_text_edit_pop_up;
+
+    @FindBy(xpath = "//div/h2/p[text()='Edit']")
+    private WebElementFacade edit_title_edit_popup;
+
+    @FindBy(xpath = "//button[text()='Cancel']")
+    private WebElementFacade cancel_edit_popup;
+    @FindBy(xpath = "//button[text()='Submit']")
+    private WebElementFacade submit_edit_popup;
+
+    @FindBy(xpath = "//button[text()='Approval workflow']")
+    private WebElementFacade tab_approvalworkflow;
+    @FindBy(xpath = "//button[text()='Enforcement rule']")
+    private WebElementFacade tab_enforcementrules;
+    @FindBy(xpath = "//button[text()='Legal term']")
+    private WebElementFacade tab_legalterms;
+    @FindBy(xpath = "//button[text()='Limit scope']")
+    private WebElementFacade tab_limiscope;
+    @FindBy(xpath = "//button[text()='Auth scope']")
+    private WebElementFacade tab_authscope;
+    @FindBy(xpath = "//button[text()='Preview & Submit']")
+    private WebElementFacade tab_previewandsubmit;
+
+
+    @WhenPageOpens
+    public boolean waitForPageOpen() {
+        return waitForCondition().withTimeout(Duration.ofSeconds(30)).pollingEvery(Duration.ofSeconds(500)).ignoring(Exception.class).until((ExpectedCondition<Boolean>) input -> evaluateJavascript("return typeof jQuery === 'undefined' || $.active == 0;").equals(true));
+    }
+    public void check_edit_button_on_the_alldocument_screen(){
+        try {
+            for (int row=1;row<11;row++){
+                boolean present= findBy("//tr[\"+row+\"]//img[@alt='Edit']").isVisible();
+                if (present){
+                    log.info("element found");
+                }else {
+                    log.info("element not found");
+                    getDriver().findElement(By.xpath("//div[text()='No Record Found']"));
+                    log.info("No entry for the filter specified");
+                    break;
+                }
+            }
+        }catch (Exception e){
+            log.error("Unable to verify edit button functionality");
+            Assert.fail();
+        }
+
+    }
+
+    public void check_edit_button(){
+        try {
+            documentedit_btn.isVisible();
+        }catch (Exception e){
+            noRecordFound_txt.isVisible();
+            log.info("No entry for the filter specified");
+            getDriver().close();
+        }
+    }
+    public void check_edit_button_not_visible(){
+        try {
+            if (!documentedit_btn.isVisible()){
+                log.info("test passed");
+            }
+        }catch (Exception e){
+            log.error("Unable to verify the functionality");
+        }
+    }
+    public void check_editScreen_columns(){
+        try {
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            Assert.assertTrue(editScreen_infocontainer.isVisible());
+        }catch (Exception e){
+            log.error("Enable to verify if columns are present "+e);
+            Assert.fail();
+        }
+    }
+    public void edit_pop_up_screen(){
+        try {
+            edit_title_edit_popup.waitUntilVisible();
+            Assert.assertTrue(actingas_text_edit_pop_up.isVisible());
+            Assert.assertTrue(actiontype_text_edit_pop_up.isVisible());
+        }catch (Exception e){
+            log.error("Enable to verify the components of Edit pop up screen");
+            Assert.fail();
+        }
+    }
+    public void select_Actingas(List<String> actingas) {
+        try{
+            withAction().moveToElement(actingAs_input).click().pause(Duration.ofSeconds(2)).sendKeys(actingas.get(1), Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
+        }catch (Exception e){
+            log.error("Unable to select Acting As"+e);
+            Assert.fail();
+        }
+    }
+    public void select_Actiontype(List<String> actiontype){
+        try {
+            withAction().moveToElement(actiontype_input).click().pause(Duration.ofSeconds(2)).sendKeys(actiontype.get(1),Keys.ARROW_DOWN,Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
+        }catch (Exception e){
+            log.error("Unable to select Action type"+e);
+            Assert.fail();
+        }
+    }
+    public void compare_the_version_and_submit_edit_popup(){
+        try{
+            String old_version=find(By.xpath("//div/label[text()='Current Version ID']//following::span")).getText();
+            getDriver().findElement(By.xpath("//button[text()='Submit']")).click();
+            waitForPageOpen();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            String new_version=find(By.xpath("//div[@class='content-label']")).getText();
+            new_version=new_version.substring(new_version.length()-3);
+            if (new_version.equals(old_version)){
+                log.error("New version is not created");
+                Assert.fail();
+            }
+            else {
+                log.info("New Verison is created");
+            }
+        }catch (Exception e){
+            log.error("Unable to redrect and compare the version"+e);
+            Assert.fail();
+        }
+
+
+    }
+}

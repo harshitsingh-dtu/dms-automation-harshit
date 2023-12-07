@@ -1,0 +1,64 @@
+package stepDefinations.ProductGroup;
+
+import PageObjects.Documents.DocumentPageObject;
+import PageObjects.ProductGroup.ProductGroupCreatePageObject;
+import PageObjects.ProductGroup.ProductGroupValidationPageObject;
+import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.And;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import net.serenitybdd.core.pages.PageObject;
+import org.openqa.selenium.interactions.Actions;
+
+import java.time.Duration;
+
+public class ProductGroupCreateWorkflowPageStep extends PageObject {
+    Actions act=new Actions(getDriver());
+    DocumentPageObject documentPageObject;
+    ProductGroupValidationPageObject productGroupValidationPageObject;
+    ProductGroupCreatePageObject productGroupCreatePageObject;
+    @Given("^User is on the Dashboard page and navigate to Product Group$")
+    public void user_is_on_the_dashboard_page_and_navigate_to_product_group() {
+        documentPageObject.clickMenuButton();
+        act.pause(Duration.ofSeconds(2)).build().perform();
+        productGroupValidationPageObject.clickProductGroupTab();
+    }
+    @When("^User clicks on Create Product Group$")
+    public void user_clicks_on_create_product_group() {
+        productGroupCreatePageObject.clickCreateProductGroup();
+    }
+    @And("^Enters the new Product group name$")
+    public void enters_the_new_product_group_name(DataTable table) {
+        productGroupCreatePageObject.productGroupName(table);
+    }
+    @And("^Select the Organisation Name$")
+    public void select_the_organisation(DataTable table) {
+        productGroupCreatePageObject.Organisation(table);
+    }
+    @Then("^Select asset class in Auth Products$")
+    public void select_asset_class_in_auth_products(DataTable table) {
+        productGroupCreatePageObject.AssetClass(table);
+    }
+    @Then("^Select product family in Auth Products$")
+    public void select_product_family_in_auth_products(DataTable table) {
+        productGroupCreatePageObject.ProductFamily(table);
+    }
+    @And("^Select product in Auth Product$")
+    public void select_product_in_auth_product(DataTable table) {
+        productGroupCreatePageObject.Product(table);
+    }
+    @Then("^Click on Add Product Line$")
+    public void click_on_add_product_line() {
+        productGroupCreatePageObject.AddProductLine();
+    }
+    @And("^Click on Submit$")
+    public void click_on_submit() {
+        productGroupCreatePageObject.Submit_btn();
+    }
+    @And("^verifies the Product Group$")
+    public void verifies_the_product_group() {
+        productGroupCreatePageObject.ProductGroupText();
+    }
+
+}

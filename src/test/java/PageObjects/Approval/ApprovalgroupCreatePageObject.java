@@ -1,0 +1,106 @@
+package PageObjects.Approval;
+
+import Utilities.ConfigFileReader;
+import com.google.common.collect.Maps;
+import io.cucumber.datatable.DataTable;
+import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.extern.slf4j.Slf4j;
+import net.serenitybdd.core.annotations.findby.FindBy;
+import net.serenitybdd.core.pages.PageObject;
+import net.serenitybdd.core.pages.WebElementFacade;
+import org.junit.Assert;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.interactions.Actions;
+import java.time.Duration;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.NoSuchElementException;
+@Slf4j
+@Data
+public class ApprovalgroupCreatePageObject extends PageObject {
+    Actions act=new Actions(getDriver());
+    ConfigFileReader configFileReader=new ConfigFileReader();
+    @FindBy(xpath = "//button[text()='+ Create Approval Group']")
+    private WebElementFacade createnew_btn;
+    @FindBy(xpath = "//button[text()='Next']")
+    private WebElementFacade next_btn;
+    @FindBy(xpath = "//input[@placeholder='Select Organisation']")
+    private WebElementFacade organizationname_box;
+    @FindBy(xpath = "//input[@placeholder='Select Org Type']")
+    private WebElementFacade orgtype_box;
+    @FindBy(xpath = "//div[text()='Select Leis']    ")
+    private WebElementFacade leiname_box;
+    @FindBy(xpath = "//input[@placeholder='Enter group name']")
+    private WebElementFacade groupname_box;
+
+    @FindBy(xpath = "//button[text()='Cancel']")
+    private WebElementFacade cancel_btn;
+
+    @FindBy(xpath = "//div[text()='Group name already exists.']")
+    private WebElementFacade alert_approval_group_exists;
+
+    public void clickcreatenew_btn(){
+        try {createnew_btn.waitUntilClickable();
+            createnew_btn.click();}
+        catch (NoSuchElementException e){log.error("Create new button not found -->"+e);
+            Assert.fail();}
+    }
+    public void user_fills_the_group_name(DataTable groupname){
+        List<Map<String, String>> data = groupname.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {groupname_box.waitUntilClickable();
+            groupname_box.type(dataTable.get("group name"));
+//            groupname_box.type(dataTable.get("group name")+java.time.LocalTime.now());
+            }
+        catch (Exception e){log.error("user is unable to input the group name -->"+e);
+        Assert.fail();}
+    }
+    public void user_fills_the_organization_name(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {organizationname_box.waitUntilClickable();
+            act.moveToElement(organizationname_box).click().sendKeys(dataTable.get("organization name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
+            }
+        catch (Exception e){
+            log.error("Unable to fill in the organization name -->"+e);
+            Assert.fail();
+            }
+    }
+    public void user_fills_the_leis(DataTable leis) {
+        List<Map<String, String>> data = leis.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {leiname_box.waitUntilClickable();
+            act.moveToElement(leiname_box).click().pause(Duration.ofSeconds(2)).sendKeys(dataTable.get("LEI's"),Keys.DOWN,Keys.RETURN).build().perform();}
+        catch (Exception e){
+            log.warn("Unable to fill in the LEI name -->"+e);
+            Assert.fail();
+        }
+    }
+    public void user_fills_the_org_type(DataTable orgtype){
+        List<Map<String, String>> data = orgtype.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {orgtype_box.waitUntilClickable();
+            act.moveToElement(orgtype_box).click().pause(Duration.ofSeconds(2)).sendKeys(dataTable.get("org type"),Keys.DOWN,Keys.RETURN).build().perform();}
+        catch (Exception e){
+            log.warn("Unable to fill in the Org type -->"+e);
+            Assert.fail();
+        }
+    }
+    public void clicks_on_next(){
+        try {next_btn.waitUntilClickable();
+            next_btn.click();
+        }
+        catch (Exception e){
+            log.error("Unable to move to the next screen -->"+e);
+            Assert.fail();
+        }
+    }
+
+}
