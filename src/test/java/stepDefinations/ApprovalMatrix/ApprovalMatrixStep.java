@@ -25,8 +25,8 @@ public class ApprovalMatrixStep extends PageObject {
         approvalMatrixPageObject.checkifsearchbar();
     }
 
-    @And("user will be able to see organization name, Legal Entity name, org type, doc type, created on, action")
-    public void user_will_be_able_to_see_organization_name_legal_enity_name_org_type_doc_type_created_on_action() {
+    @And("user will be able to see organization name, LEIs name, org type, doc type, created on, action")
+    public void user_will_be_able_to_see_organization_name_leis_name_org_type_doc_type_created_on_action() {
         approvalMatrixPageObject.checkifAllcolumns();
     }
 

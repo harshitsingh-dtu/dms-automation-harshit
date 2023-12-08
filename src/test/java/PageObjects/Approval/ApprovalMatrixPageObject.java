@@ -30,7 +30,7 @@ public class ApprovalMatrixPageObject extends PageObject {
     @FindBy(xpath = "//th[1]")
     private WebElementFacade organizationName_col;
     @FindBy(xpath = "//th[2]")
-    private WebElementFacade legalEnityName_col;
+    private WebElementFacade LEIsName_col;
     @FindBy(xpath = "//th[3]")
     private WebElementFacade orgType_col;
     @FindBy(xpath = "//th[4]")
@@ -79,8 +79,8 @@ public class ApprovalMatrixPageObject extends PageObject {
         Assert.assertEquals("Organisation name",organizationName_col.getText().trim());
         Assert.assertTrue(orgType_col.isVisible());
         Assert.assertEquals("Org type",orgType_col.getText().trim());
-        Assert.assertTrue(legalEnityName_col.isVisible());
-        Assert.assertEquals("LEIs Name",legalEnityName_col.getText().trim());
+        Assert.assertTrue(LEIsName_col.isVisible());
+        Assert.assertEquals("LEIs Name",LEIsName_col.getText().trim());
         Assert.assertTrue(createdOn_col.isVisible());
         Assert.assertEquals("Created on",createdOn_col.getText().trim());
         Assert.assertTrue(action_col.isVisible());
