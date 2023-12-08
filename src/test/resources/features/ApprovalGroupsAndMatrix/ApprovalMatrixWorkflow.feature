@@ -10,7 +10,7 @@ Feature: Validation workflows for Approval matrix listing page
     Given user is on approval matrix listing screen
     Then user will be able to see create approval matrix button
     And user will be able to see search bar
-    And user will be able to see organization name, LEIs name, org type, doc type, created on, action
+    And user will be able to see organization name, Legal Entity name, org type, doc type, created on, action
     And user will be able to see update button
 
       @TC-1407

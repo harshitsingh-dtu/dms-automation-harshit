@@ -28,8 +28,8 @@ public class ApprovalGroupsValidationStep extends PageObject {
     public void create_approval_button_is_visible_to_the_user() {
         approvalgroupPageObject.checkifcreateapprovalbtn();
     }
-    @Then("User should be able to see  Group name Organisation Name, LEIS Name, Org Type, Number of Users, Created on and Action columns in the table")
-    public void user_should_be_able_to_see_group_name_organisation_name_leis_name_org_type_number_of_users_created_on_and_action_columns_in_the_table() throws Throwable {
+    @Then("User should be able to see  Group name Organisation Name, Legal entity Name, Org Type, Number of Users, Created on and Action columns in the table")
+    public void user_should_be_able_to_see_group_name_organisation_name_legal_entity_name_org_type_number_of_users_created_on_and_action_columns_in_the_table() throws Throwable {
         approvalgroupPageObject.checkiflistingpagecolumns();
     }
     @When("User clicks on update button")

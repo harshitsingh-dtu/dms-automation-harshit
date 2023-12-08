@@ -25,7 +25,7 @@ Feature: Workflow for Approval Groups Validation
   @TC-1385
   Scenario:verify that all the information in approval group table is correct
     Given User is on Approval group screen
-    Then User should be able to see  Group name Organisation Name, LEIS Name, Org Type, Number of Users, Created on and Action columns in the table
+    Then User should be able to see  Group name Organisation Name, Legal Enity Name, Org Type, Number of Users, Created on and Action columns in the table
 
     @TC-1386
       Scenario: Verify details of listed user
