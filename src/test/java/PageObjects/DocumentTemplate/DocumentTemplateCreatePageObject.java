@@ -92,7 +92,7 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         }
     }
 
-    public StringBuilder randomStringGenerator()
+    public static StringBuilder randomStringGenerator()
     {
         String AlphaNumericStr = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvxyz0123456789";
         StringBuilder s = new StringBuilder();

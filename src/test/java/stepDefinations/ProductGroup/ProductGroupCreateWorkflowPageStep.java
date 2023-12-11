@@ -23,6 +23,7 @@ public class ProductGroupCreateWorkflowPageStep extends PageObject {
         documentPageObject.clickMenuButton();
         act.pause(Duration.ofSeconds(2)).build().perform();
         productGroupValidationPageObject.clickProductGroupTab();
+        act.pause(Duration.ofSeconds(5)).build().perform();
     }
     @When("^User clicks on Create Product Group$")
     public void user_clicks_on_create_product_group() {
@@ -59,6 +60,11 @@ public class ProductGroupCreateWorkflowPageStep extends PageObject {
     @And("^verifies the Product Group$")
     public void verifies_the_product_group() {
         productGroupCreatePageObject.ProductGroupText();
+    }
+    @And("^verifies the Product Group created notification pop up$")
+    public void verifies_the_product_group_notification() {
+        act.pause(Duration.ofSeconds(2)).build().perform();
+        productGroupCreatePageObject.ProductGroupNotificationPopUp();
     }
 
 }
