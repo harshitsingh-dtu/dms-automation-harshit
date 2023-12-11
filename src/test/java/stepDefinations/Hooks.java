@@ -23,6 +23,7 @@ import javax.mail.internet.MimeBodyPart;
 import javax.mail.internet.MimeMessage;
 import javax.mail.internet.MimeMultipart;
 import java.io.IOException;
+import java.time.Duration;
 import java.util.List;
 import java.util.Properties;
 
@@ -52,17 +53,18 @@ public class Hooks extends PageObject {
 
 @FindBy(xpath = "//input[@placeholder='Enter Email']")
 private WebElementFacade mail;
-    @Before("~@BrowserLaunch")
+    @Before("not @BrowserLaunch")
     public void beforeHook() throws IOException {
+        System.out.println("other than browser launch block");
         open();
         List<Cookie> cookies = CookieReader.readCookie();
 
-//        getDriver().manage().deleteAllCookies();
-//        for (Cookie cookie : cookies) {
-//            getDriver().manage().addCookie(cookie);
-//        }
-//        act.pause(Duration.ofSeconds(3)).build().perform();
-//        getDriver().navigate().refresh();
+        getDriver().manage().deleteAllCookies();
+        for (Cookie cookie : cookies) {
+            getDriver().manage().addCookie(cookie);
+        }
+        act.pause(Duration.ofSeconds(3)).build().perform();
+        getDriver().navigate().refresh();
 
         typeInto(username,configfileReader.getDataFromConfigFile("username"));
         $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
@@ -73,6 +75,14 @@ private WebElementFacade mail;
     @Before("@BrowserLaunch")
     public void beforeHookBrowserLaunch() throws IOException {
         open();
+        List<Cookie> cookies = CookieReader.readCookie();
+
+        getDriver().manage().deleteAllCookies();
+        for (Cookie cookie : cookies) {
+            getDriver().manage().addCookie(cookie);
+        }
+        act.pause(Duration.ofSeconds(3)).build().perform();
+        getDriver().navigate().refresh();
         typeInto(username,configfileReader.getDataFromConfigFile("username"));
     }
     // code to send an email

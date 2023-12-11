@@ -1,5 +1,6 @@
 package PageObjects.ProductGroup;
 
+import PageObjects.DocumentTemplate.DocumentTemplateCreatePageObject;
 import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;
 import lombok.Data;
@@ -35,17 +36,20 @@ public class ProductGroupCreatePageObject extends PageObject {
     private WebElementFacade AddProductLine_btn;
     @FindBy(xpath = "//button[text()='Submit']")
     private WebElementFacade Submit_btn;
+    @FindBy(xpath = "//div[contains(text(),'Product Group created successfully')]")
+    private WebElementFacade Notification_popUp;
     public void clickCreateProductGroup(){
         Assert.assertTrue( createProductGroup.isVisible());
         createProductGroup.waitUntilClickable().click();
     }
     public void productGroupName(DataTable productgroupname){
+       StringBuilder random =  DocumentTemplateCreatePageObject.randomStringGenerator();
         List<Map<String, String>> data = productgroupname.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             productGroupName.waitUntilVisible();
-            act.moveToElement(productGroupName).click().sendKeys(dataTable.get("Product Group Name")).pause(Duration.ofSeconds(2)).build().perform();
+            act.moveToElement(productGroupName).click().sendKeys(dataTable.get("Product Group Name")+random).pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.error("Unable to input product name-->"+e);
             Assert.fail();
@@ -112,5 +116,8 @@ public class ProductGroupCreatePageObject extends PageObject {
     }
     public void ProductGroupText(){
         Assert.assertTrue( createProductGroup.isVisible());
+    }
+    public void ProductGroupNotificationPopUp(){
+        Assert.assertTrue( Notification_popUp.isVisible());
     }
 }
