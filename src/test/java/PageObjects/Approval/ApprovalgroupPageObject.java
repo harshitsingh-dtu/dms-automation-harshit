@@ -43,7 +43,7 @@ public class ApprovalgroupPageObject extends PageObject {
 
     @FindBy(xpath = "//tr/td[2]")
     private WebElementFacade searchedresult_organisationname;
-    @FindBy(xpath = "//th//div[text()='LEIs Name']")
+    @FindBy(xpath = "//th//div[text()='Legal Entity Name']")
     private WebElementFacade LEIsName_col;
 
     @FindBy(xpath = "//tr/td[3]")
@@ -105,7 +105,7 @@ public class ApprovalgroupPageObject extends PageObject {
         try {
             Assert.assertTrue((groupname_col.getText()).trim().equalsIgnoreCase("Group name"));
             Assert.assertTrue((organizationName_col.getText()).trim().equalsIgnoreCase("Organisation name"));
-            Assert.assertTrue((LEIsName_col.getText()).trim().equalsIgnoreCase("LEIs Name"));
+            Assert.assertTrue((LEIsName_col.getText()).trim().equalsIgnoreCase("Legal Entity Name"));
             Assert.assertTrue((OrgType_col.getText()).trim().equalsIgnoreCase("Org type"));
             Assert.assertTrue((noOfUsers_col.getText()).trim().equalsIgnoreCase("No. of users"));
             Assert.assertTrue((createdOn_col.getText()).trim().equalsIgnoreCase("Created on"));
