@@ -7,19 +7,13 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
-import org.openqa.selenium.interactions.Actions;
-
-import java.time.Duration;
 
 public class DocumentCreateNewPageStep extends PageObject {
     DocumentCreateNewPageObject documentCreateNewPageObject;
     DocumentPageObject documentPageObject;
-    Actions act=new Actions(getDriver());
-
     @Given("User is on Document Page")
     public void user_is_on_document_page() {
         documentPageObject.clickMenuButton();
-        act.pause(Duration.ofSeconds(10)).build().perform();
         documentPageObject.clickDocumentTab();
     }
     @Then("User clicks on Create New Document")
