@@ -2,11 +2,88 @@
 @documentdummy
 Feature: Document template create new template workflows
 
-Scenario:User is able to create a template
+Scenario:User creates a template and validates Expand All button
+Given User is on the Dashboard page and navigate to Product Group
+When User clicks on Create Product Group
+And Enters the new Product group name
+    | Product Group Name   |
+    | Test_Automation_PG   |
+And Select the Organisation Name
+    | Organisation Name |
+    | All               |
+Then Select asset class in Auth Products
+    | Asset Class |
+    | FX          |
+Then Select product family in Auth Products
+    | Product Family |
+    | Cash           |
+And Select product in Auth Product
+    | Product |
+    | Spot    |
+Then Click on Add Product Line
+Then Select asset class in Auth Products
+    | Asset Class |
+    | FX          |
+Then Select product family in Auth Products
+    | Product Family |
+    | Cash           |
+And Select product in Auth Product
+    | Product |
+    | Future|
+Then Click on Add Product Line
+And Clicks on ExpandAll button
+And User validates product lines are expanded
+And User validates CollapseAll button
+
+Scenario:User Validates if all rows are deleted then there should be no "Expand All" option
+    Given User is on the Dashboard page and navigate to Product Group
+    When User clicks on Create Product Group
+    And Enters the new Product group name
+        | Product Group Name        |
+        | Test_Automation_Empty     |
+    And Select the Organisation Name
+        | Organisation Name |
+        | All               |
+    Then Select asset class in Auth Products
+        | Asset Class |
+        | FX          |
+    Then Select product family in Auth Products
+        | Product Family |
+        | Cash           |
+    And Select product in Auth Product
+        | Product |
+        | Spot    |
+    Then Click on Add Product Line
+    And User validates ExpandAll button
+    And User clicks on Delete icon
+    And User validates ExpandAll button should not be there
+
+Scenario:User opens an existing PG and validates Expand/Collapse All button
+    Given User is on the Dashboard page and navigate to Product Group
+    When User clicks on search for the product group to update
+        | Product group       |
+        | TestPG              |
+    And Clicks on update button
+    And Clicks on ExpandAll button
+    And User validates product lines are expanded
+    And User validates CollapseAll button
+
+Scenario:User updates an existing PG and validates Expand/Collapse All button
 Given User is on the Dashboard page and navigate to Product Group
 When User clicks on search for the product group to update
     | Product group       |
-    | TestDemoTemp0802    |
+    | TestAutomation0802  |
 And Clicks on update button
-#And User click on Expand all button  -To be written
-#    And USer should be able to see all the expanded
+Then Select asset class in Auth Products
+    | Asset Class |
+    | FX          |
+Then Select product family in Auth Products
+    | Product Family |
+    | Cash           |
+And Select product in Auth Product
+    | Product |
+    | Future    |
+Then Click on Add Product Line
+And Clicks on ExpandAll button
+And User validates product lines are expanded
+And User validates CollapseAll button

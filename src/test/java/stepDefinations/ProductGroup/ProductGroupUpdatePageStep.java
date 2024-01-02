@@ -2,6 +2,7 @@ package stepDefinations.ProductGroup;
 
 import PageObjects.ProductGroup.ProductGroupUpdatePageObject;
 import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
@@ -26,5 +27,26 @@ public class ProductGroupUpdatePageStep extends PageObject {
     @Then("Clicks on Submit Button")
     public void clicks_on_submit_button() {
         productGroupUpdatePageObject.submit_btn();
+    }
+
+    @Then("Clicks on ExpandAll button")
+    public void clicks_on_expandAll_button() {
+        productGroupUpdatePageObject.expandAll_btn();
+    }
+    @Then("User validates CollapseAll button")
+    public void Validates_CollapseAll_button() {
+        productGroupUpdatePageObject.collapseAll_btn();
+    }
+    @Then("User validates ExpandAll button")
+    public void Validates_ExpandAll_button() {
+        productGroupUpdatePageObject.expandAll_btn_Visible();
+    }
+    @And("User validates ExpandAll button should not be there")
+    public void Validates_No_ExpandAll_button() {
+        productGroupUpdatePageObject.no_expandAll_btn_Visible();
+    }
+    @And("User clicks on Delete icon")
+    public void Delete_button() {
+        productGroupUpdatePageObject.deleteIcon();
     }
 }

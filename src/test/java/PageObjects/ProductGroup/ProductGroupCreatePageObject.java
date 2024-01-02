@@ -38,6 +38,11 @@ public class ProductGroupCreatePageObject extends PageObject {
     private WebElementFacade Submit_btn;
     @FindBy(xpath = "//div[contains(text(),'Product Group created successfully')]")
     private WebElementFacade Notification_popUp;
+    @FindBy(xpath = "//div[contains(text(),'No attributes available')]")
+    private WebElementFacade FXCashFuture;
+    @FindBy(xpath = "//div[contains(text(),'Settlement Type')]")
+    private WebElementFacade FXCashSpot;
+
     public void clickCreateProductGroup(){
         Assert.assertTrue( createProductGroup.isVisible());
         createProductGroup.waitUntilClickable().click();
@@ -119,5 +124,9 @@ public class ProductGroupCreatePageObject extends PageObject {
     }
     public void ProductGroupNotificationPopUp(){
         Assert.assertTrue( Notification_popUp.isVisible());
+    }
+    public void ProductLinesExpanded(){
+        Assert.assertTrue( FXCashFuture.isVisible());
+        Assert.assertTrue( FXCashSpot.isVisible());
     }
 }

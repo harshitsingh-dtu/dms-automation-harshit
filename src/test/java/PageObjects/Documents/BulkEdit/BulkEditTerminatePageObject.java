@@ -105,4 +105,5 @@ public class BulkEditTerminatePageObject extends PageObject {
             log.info("Unable to click Confirm Button" + e);
         }
     }
+
 }

@@ -57,15 +57,16 @@ private WebElementFacade mail;
     public void beforeHook() throws IOException {
         System.out.println("other than browser launch block");
         open();
+        act.pause(Duration.ofSeconds(8)).build().perform();
         List<Cookie> cookies = CookieReader.readCookie();
-
         getDriver().manage().deleteAllCookies();
-        for (Cookie cookie : cookies) {
-            getDriver().manage().addCookie(cookie);
-        }
-        act.pause(Duration.ofSeconds(3)).build().perform();
+//        for (Cookie cookie : cookies) {
+//            getDriver().manage().addCookie(cookie);
+//        }
+        act.pause(Duration.ofSeconds(5)).build().perform();
+        System.out.println("before refresh");
         getDriver().navigate().refresh();
-
+        System.out.println("after refresh");
         typeInto(username,configfileReader.getDataFromConfigFile("username"));
         $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
         $(submit).click();
