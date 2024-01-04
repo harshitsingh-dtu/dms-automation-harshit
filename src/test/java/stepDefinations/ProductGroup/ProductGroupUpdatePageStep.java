@@ -37,6 +37,10 @@ public class ProductGroupUpdatePageStep extends PageObject {
     public void Validates_CollapseAll_button() {
         productGroupUpdatePageObject.collapseAll_btn();
     }
+    @Then("User validates CollapseAll button should not be there")
+    public void Validates_no_CollapseAll_button() {
+        productGroupUpdatePageObject.no_collapseAll_btn();
+    }
     @Then("User validates ExpandAll button")
     public void Validates_ExpandAll_button() {
         productGroupUpdatePageObject.expandAll_btn_Visible();

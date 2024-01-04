@@ -118,6 +118,9 @@ public class ProductGroupUpdatePageObject extends PageObject {
     public void collapseAll_btn(){
         Assert.assertTrue( CollapseAll_btn.isVisible());
     }
+    public void no_collapseAll_btn(){
+        Assert.assertFalse( CollapseAll_btn.isVisible());
+    }
     public void expandAll_btn_Visible(){
         Assert.assertTrue( ExpandAll_btn.isVisible());
     }

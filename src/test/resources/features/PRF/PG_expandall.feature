@@ -1,6 +1,6 @@
 @PRF
 @documentdummy
-Feature: Document template create new template workflows
+Feature: Expand All Functionality in Product Group - this script should run after DMS-1750
 
 Scenario:User creates a template and validates Expand All button
 Given User is on the Dashboard page and navigate to Product Group
