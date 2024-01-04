@@ -60,6 +60,10 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_will_add_currencies(DataTable table) {
         documentCreateNewPageObject.clickSelectCurrenciesGroup(table);
     }
+    @Then("User adds Currencies")
+    public void user_add_currencies() {
+        documentCreateNewPageObject.clickonCurrencies();
+    }
     @Then("User will input Auth Tenor value")
     public void user_will_input_auth_tenor_value(DataTable table) {
         documentCreateNewPageObject.clickSelectAuthTenorvalue(table);
@@ -71,6 +75,10 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User will click on Add Auth Line and click Next")
     public void user_will_click_on_add_auth_line_and_click_next() {
         documentCreateNewPageObject.clickAuthLineandNext();
+    }
+    @Then("User clicks on Add Auth Line")
+    public void user_clicks_on_add_auth_line() {
+        documentCreateNewPageObject.clickAuthLine();
     }
     @Then("User select limits in Limit Scope")
     public void user_select_limits_in_limit_scope() {
