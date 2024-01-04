@@ -1,5 +1,5 @@
 @PRF
-@documentdummy
+@AuthScope_ExpandAll
 Feature: Expand All Functionality in Auth Scope - This Script should run after PG_expandAll
 
 Scenario: User creates a new document and verifies Expand/Collapse All functiionality for Auth scope
