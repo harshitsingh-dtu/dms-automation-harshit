@@ -77,17 +77,16 @@ public class ApprovalMatrixPageObject extends PageObject {
     public void checkifAllcolumns(){
         Assert.assertTrue(organizationName_col.isVisible());
         Assert.assertEquals("Organisation name",organizationName_col.getText().trim());
-        Assert.assertTrue(orgType_col.isVisible());
-        Assert.assertEquals("Org type",orgType_col.getText().trim());
         Assert.assertTrue(LEIsName_col.isVisible());
         Assert.assertEquals("Legal Entity Name",LEIsName_col.getText().trim());
+        Assert.assertTrue(orgType_col.isVisible());
+        Assert.assertEquals("Org type",orgType_col.getText().trim());
+        Assert.assertTrue(docType_col.isVisible());
+        Assert.assertEquals("Doc type",docType_col.getText().trim());
         Assert.assertTrue(createdOn_col.isVisible());
         Assert.assertEquals("Created on",createdOn_col.getText().trim());
         Assert.assertTrue(action_col.isVisible());
         Assert.assertEquals("Action",action_col.getText().trim());
-        Assert.assertTrue(docType_col.isVisible());
-        Assert.assertEquals("Doc type",docType_col.getText().trim());
-
     }
     public void checkifsearchbar(){
         Assert.assertTrue(searchBar.isVisible());
