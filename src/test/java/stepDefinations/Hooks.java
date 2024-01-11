@@ -53,39 +53,19 @@ public class Hooks extends PageObject {
 
 @FindBy(xpath = "//input[@placeholder='Enter Email']")
 private WebElementFacade mail;
-    @Before("not @BrowserLaunch")
-    public void beforeHook() throws IOException {
-        System.out.println("other than browser launch block");
-        open();
-        act.pause(Duration.ofSeconds(8)).build().perform();
-        List<Cookie> cookies = CookieReader.readCookie();
-        getDriver().manage().deleteAllCookies();
-//        for (Cookie cookie : cookies) {
-//            getDriver().manage().addCookie(cookie);
-//        }
-        act.pause(Duration.ofSeconds(5)).build().perform();
-        System.out.println("before refresh");
-        getDriver().navigate().refresh();
-        System.out.println("after refresh");
-        typeInto(username,configfileReader.getDataFromConfigFile("username"));
-        $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
-        $(submit).click();
-        log.info("User is able to log into the website");
-    }
-
-    @Before("@BrowserLaunch")
+    @Before
     public void beforeHookBrowserLaunch() throws IOException {
         open();
         List<Cookie> cookies = CookieReader.readCookie();
-
         getDriver().manage().deleteAllCookies();
         for (Cookie cookie : cookies) {
             getDriver().manage().addCookie(cookie);
         }
-        act.pause(Duration.ofSeconds(3)).build().perform();
+        act.pause(Duration.ofSeconds(10)).build().perform();
         getDriver().navigate().refresh();
-        typeInto(username,configfileReader.getDataFromConfigFile("username"));
+//        typeInto(username,configfileReader.getDataFromConfigFile("username"));
     }
+
     // code to send an email
 //    @After
 //    public void afterHook() throws IOException {
