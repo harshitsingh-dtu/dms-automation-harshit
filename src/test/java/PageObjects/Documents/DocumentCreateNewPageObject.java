@@ -105,6 +105,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade previewAndSubmit_tab;
     @FindBy(xpath = "//button[text()=\"Submit\"]")
     private WebElementFacade submit_btn;
+    @FindBy(xpath = "//span[text()='AED']")
+    private WebElementFacade add_AED;
 
     //    @FindBy(xpath = "//button[text()='Submit for approval']")
     @FindBy(xpath = "//button[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='submit for approval']")
@@ -298,6 +300,15 @@ public class DocumentCreateNewPageObject extends PageObject {
             Assert.fail();
         }
     }
+    public void clickonCurrencies(){
+        try{
+            authCurrencies.waitUntilVisible().click();
+            add_AED.click();
+        }catch (Exception e){
+            log.error("Unable to select Currency Group-->"+e);
+            Assert.fail();
+        }
+    }
     public void clickSelectAuthTenorvalue(DataTable AuthValue){
         List<Map<String, String>> data = AuthValue.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -326,6 +337,14 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             addAuthLine.waitUntilVisible().click();
             next_btn.waitUntilVisible().click();
+        }catch (Exception e){
+            log.error("Unable to add auth line and click next-->"+e);
+            Assert.fail();
+        }
+    }
+    public void clickAuthLine(){
+        try{
+            addAuthLine.waitUntilVisible().click();
         }catch (Exception e){
             log.error("Unable to add auth line and click next-->"+e);
             Assert.fail();

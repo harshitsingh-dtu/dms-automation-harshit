@@ -37,6 +37,13 @@ public class ProductGroupUpdatePageObject extends PageObject {
     private WebElementFacade AddProductLine_btn;
     @FindBy(xpath = "//button[text()='Submit']")
     private WebElementFacade Submit_btn;
+    @FindBy(xpath = "//div[text()='Expand All']")
+    private WebElementFacade ExpandAll_btn;
+    @FindBy(xpath = "//div[text()='Collapse All']")
+    private WebElementFacade CollapseAll_btn;
+    @FindBy(xpath = "//img[@title='Delete']")
+    private WebElementFacade Delete_icon;
+
     public void clickProductGroupSearch_bar(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -104,5 +111,23 @@ public class ProductGroupUpdatePageObject extends PageObject {
     }
     public void submit_btn(){
         Submit_btn.waitUntilClickable().click();
+    }
+    public void expandAll_btn(){
+        ExpandAll_btn.waitUntilClickable().click();
+    }
+    public void collapseAll_btn(){
+        Assert.assertTrue( CollapseAll_btn.isVisible());
+    }
+    public void no_collapseAll_btn(){
+        Assert.assertFalse( CollapseAll_btn.isVisible());
+    }
+    public void expandAll_btn_Visible(){
+        Assert.assertTrue( ExpandAll_btn.isVisible());
+    }
+    public void no_expandAll_btn_Visible(){
+        Assert.assertFalse(ExpandAll_btn.isVisible());
+    }
+    public void deleteIcon(){
+        Delete_icon.waitUntilClickable().click();
     }
 }

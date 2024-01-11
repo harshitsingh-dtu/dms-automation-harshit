@@ -66,5 +66,10 @@ public class ProductGroupCreateWorkflowPageStep extends PageObject {
         act.pause(Duration.ofSeconds(2)).build().perform();
         productGroupCreatePageObject.ProductGroupNotificationPopUp();
     }
+    @And("^User validates product lines are expanded$")
+    public void verifies_the_product_lines_expanded() {
+        act.pause(Duration.ofSeconds(2)).build().perform();
+        productGroupCreatePageObject.ProductLinesExpanded();
+    }
 
 }
