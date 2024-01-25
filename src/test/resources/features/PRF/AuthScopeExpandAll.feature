@@ -8,9 +8,9 @@ Scenario: User creates a new document and verifies Expand/Collapse All functiion
     Then User select document type,acting as
         | Document Type | Acting As |
         | 4 Way         | PB        |
-    When User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
-        | Prime Broker 1 | Clients 1    | Prime Broker 2 | Clients 2  |
-        |CITIGROUP INC. |Acuitas Group Holdings LLC |  OSTTRA    | Birla group holdings |
+    When User select unique parties as Client1,PrimeBroker2
+        | Clients 1    | Prime Broker 2 |
+        |Acuitas Group Holdings LLC |  CHECKOUT PAYMENTS GROUP LIMITED    |
     Then User clicks on Next button
     Then User clicks on Next button
     Then User clicks on Next button

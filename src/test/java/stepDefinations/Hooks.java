@@ -56,13 +56,14 @@ private WebElementFacade mail;
     @Before
     public void beforeHookBrowserLaunch() throws IOException {
         open();
-        List<Cookie> cookies = CookieReader.readCookie();
-        getDriver().manage().deleteAllCookies();
-        for (Cookie cookie : cookies) {
-            getDriver().manage().addCookie(cookie);
-        }
-        act.pause(Duration.ofSeconds(10)).build().perform();
-        getDriver().navigate().refresh();
+//        List<Cookie> cookies = CookieReader.readCookie();
+//        getDriver().manage().deleteAllCookies();
+//        for (Cookie cookie : cookies) {
+//            getDriver().manage().addCookie(cookie);
+//        }
+        act.pause(Duration.ofSeconds(5)).build().perform();
+//        getDriver().navigate().refresh();
+//        act.pause(Duration.ofSeconds(18)).build().perform();
 //        typeInto(username,configfileReader.getDataFromConfigFile("username"));
     }
 

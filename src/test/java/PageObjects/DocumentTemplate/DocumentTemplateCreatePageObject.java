@@ -67,6 +67,9 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     private WebElementFacade submit_btn;
     @FindBy(xpath = "//button[text()=\"Save as Draft\"]")
     private WebElementFacade saveAsDraft_btn;
+    @FindBy(xpath = "//*[@id=\"editor-container\"]/div/div[2]/div[2]/div/p")
+    private WebElementFacade documentTermText;
+
     public void clickCreatebtn(){
         create_btn.waitUntilVisible().click();
     }
@@ -200,6 +203,17 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         try {
             legalTermsTextBox.waitUntilVisible().click();
             typeInto(legalTermsTextBox,dataTable.get("Legal Terms"));
+        }catch (Exception e){
+            log.info("unable to input Legal Terms-->"+e);
+            Assert.fail();
+        }
+    }
+    public void validateDocumentTerms() {
+        try {
+            legalTermsTextBox.waitUntilVisible().click();
+            String inputText = documentTermText.getText();
+            Assert.assertEquals("Test text for Document Term",inputText);
+            next_btn.waitUntilVisible().click();
         }catch (Exception e){
             log.info("unable to input Legal Terms-->"+e);
             Assert.fail();
