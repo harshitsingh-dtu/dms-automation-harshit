@@ -20,9 +20,18 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_clicks_on_create_new_document() {
         documentCreateNewPageObject.clickNewDocument();
     }
+    @Then("User clicks on edit icon")
+    public void user_click_on_edit_icon() {
+        documentCreateNewPageObject.clickEditDocument();
+    }
+
     @Then("User select document type,acting as")
     public void user_select_document_typeacting_as(DataTable table) {
         documentCreateNewPageObject.user_select_document_type(table);
+        documentCreateNewPageObject.user_select_acting_as(table);
+    }
+    @Then("User select acting as")
+    public void user_select_acting_as(DataTable table) {
         documentCreateNewPageObject.user_select_acting_as(table);
     }
     @When("User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2")
@@ -32,9 +41,20 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.clickSelectPartiesAsPB2(table);
         documentCreateNewPageObject.clickSelectPartiesAsClient2(table);
     }
+    @When("User select unique parties as Client1,PrimeBroker2")
+    public void user_select_parties_as_prime_broker1_client1(DataTable table) {
+        documentCreateNewPageObject.generateRandomPB1();
+        documentCreateNewPageObject.clickSelectPartiesAsClient1(table);
+        documentCreateNewPageObject.clickSelectPartiesAsPB2(table);
+        documentCreateNewPageObject.generateRandomClient2();
+    }
     @Then("User clicks on Next button")
     public void user_clicks_on_next_button() {
         documentCreateNewPageObject.clickNextbtn();
+    }
+    @Then("User clicks on Cancel button")
+    public void user_clicks_on_cancel_button() {
+        documentCreateNewPageObject.clickCancelbtn();
     }
     @Then("User select participants in Approval workflow")
     public void user_select_participants_in_approval_workflow() {
@@ -80,6 +100,10 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_clicks_on_add_auth_line() {
         documentCreateNewPageObject.clickAuthLine();
     }
+    @Then("User validates Auth Scope data")
+    public void user_validate_AuthScope() {
+        documentCreateNewPageObject.validateAuthScope();
+    }
     @Then("User select limits in Limit Scope")
     public void user_select_limits_in_limit_scope() {
         documentCreateNewPageObject.clickSelectLimitScope();
@@ -112,6 +136,38 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_final_preview_submit_the_document() {
         documentCreateNewPageObject.clickPreviewAndSubmit();
     }
+
+    @Then("User clicks on Preview & Submit tab")
+    public void user_clicks_on_preview_submit_tab() {
+        documentCreateNewPageObject.clickPreviewAndSubmitTab();
+    }
+
+    @Then("User clicks on Limit Scope")
+    public void user_clicks_on_Limit_Scope() {
+        documentCreateNewPageObject.clickLimitScope();
+    }
+
+    @Then("User validates the Copy icon and clicks on it")
+    public void user_validates_and_clicks_on_Copy_icon() {
+        documentCreateNewPageObject.clickCopyIcon();
+    }
+    @Then("User validates participants in Approval workflow")
+    public void user_validates_participants_in_approval_workflow() {
+        documentCreateNewPageObject.validateApprovalWorkflow();
+        documentCreateNewPageObject.clickNextbtn();
+    }
+    @Then("User validates participants in Limit Scope")
+    public void user_validates_participants_in_Limit_workflow() {
+        documentCreateNewPageObject.validateLimitScope();
+        documentCreateNewPageObject.clickNextbtn();
+    }
+    @Then("User validate the \"Notification recipient email ID\" text")
+    public void user_validates_Notification_Email_text() {
+        documentCreateNewPageObject.validateEmailText();
+    }
+    @Then("User waits for 1 minute, refreshes the page and validates the status")
+    public void user_refresh_and_Validate() {
+        documentCreateNewPageObject.refresh_and_validate();
 
     @Then("Verify renaming of Legal term to document terms")
     public void Verify_renaming_of_Legal_term_to_document_terms() {

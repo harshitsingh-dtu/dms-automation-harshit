@@ -62,6 +62,10 @@ public class DocumentTemplateCreateStep extends PageObject {
     public void user_will_fill_the_required_legal_terms(DataTable table) {
         documentTemplateCreatePageObject.typeintoLegalTerms(table);
     }
+    @And("^User validates the Document terms$")
+    public void user_validates_Document_terms() {
+        documentTemplateCreatePageObject.validateDocumentTerms();
+    }
     @And("^Click submit for document template$")
     public void click_submit_for_document_template() {
         documentTemplateCreatePageObject.clickSubmit_btn();

@@ -25,7 +25,8 @@ public class DocumentPageObject extends PageObject {
     Actions act=new Actions(getDriver());
     @FindBy(xpath = "//div[text()='Documents']")
     public WebElementFacade title_text;
-    @FindBy(xpath = "(//*[@class=\"pointer\"])[1]")
+//    @FindBy(xpath = "(//*[@class=\"pointer\"])[1]")
+    @FindBy(xpath = "//div[@class='flex align-center justify-center pointer sidebar-icon']")
     private WebElementFacade menu_btn;
     @FindBy(xpath = "//div[normalize-space()='Document']")
     private WebElementFacade document_tab;

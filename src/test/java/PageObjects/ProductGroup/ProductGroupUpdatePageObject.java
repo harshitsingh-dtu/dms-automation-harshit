@@ -8,6 +8,7 @@ import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 
@@ -52,6 +53,7 @@ public class ProductGroupUpdatePageObject extends PageObject {
             productGroupSearch_bar.waitUntilVisible().click();
             productGroupSearch_bar.clear();
             typeInto(productGroupSearch_bar,dataTable.get("Product group"));
+            act.pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.error("Unable to click search bar-->"+e);
             Assert.fail();
@@ -113,6 +115,8 @@ public class ProductGroupUpdatePageObject extends PageObject {
         Submit_btn.waitUntilClickable().click();
     }
     public void expandAll_btn(){
+        ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
+        act.pause(Duration.ofSeconds(1)).build().perform();
         ExpandAll_btn.waitUntilClickable().click();
     }
     public void collapseAll_btn(){

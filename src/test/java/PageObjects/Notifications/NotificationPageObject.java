@@ -55,4 +55,8 @@ public class NotificationPageObject extends PageObject {
         Assert.assertTrue(emailRequired.isVisible());
 
     }
+
+    public void waitTime(int dur){
+        act.pause(Duration.ofSeconds(dur)).build().perform();
+    }
 }

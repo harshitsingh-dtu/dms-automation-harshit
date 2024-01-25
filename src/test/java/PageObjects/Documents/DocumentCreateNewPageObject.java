@@ -18,6 +18,7 @@ import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 
 @Slf4j
 @Data
@@ -25,6 +26,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     Actions act=new Actions(getDriver());
     @FindBy(xpath = "//*[text()='+Create new document']")
     private WebElementFacade createNewDocument;
+    @FindBy(xpath = "(//button[@aria-label='Edit'])[1]")
+    private WebElementFacade editDocument;
     @FindBy(xpath = "//*[@placeholder='Select Doc type']")
     private WebElementFacade selectDocType;
     @FindBy(xpath = "//*[@placeholder='Select Orgtype']")
@@ -43,6 +46,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade approvalWorkflow_btn;
     @FindBy(xpath = "//button[text()=\"Save as Draft\"]")
     private WebElementFacade saveAsDraft_btn;
+    @FindBy(xpath = "//div[@class=\"drag-box  \"][text()='Initiator']")
+    private WebElementFacade Initiator;
     @FindBy(xpath = "//div[@class=\"drag-box  \"][text()='Prime Broker - 1']")
     private WebElementFacade PB1_participant;
     @FindBy(xpath = "(//*[text()='Client - 1'])[2]")
@@ -107,12 +112,35 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade submit_btn;
     @FindBy(xpath = "//span[text()='AED']")
     private WebElementFacade add_AED;
+    @FindBy(xpath = "//button[text()=\"Yes\"]")
+    private WebElementFacade button_Yes;
+    @FindBy(xpath = "(//button[@aria-label='Copy'])[1]")
+    private WebElementFacade copy_icon;
+    @FindBy(xpath = "//div[@class='chip-label']")
+    private WebElementFacade PB_value;
+    @FindBy(xpath = "//tr[@class='MuiTableRow-root css-1gqug66']")
+    private WebElementFacade AuthScoperow;
+    @FindBy(xpath = "//tr[@class='MuiTableRow-root css-1gqug66']/td[1]")
+    private WebElementFacade Auth_cal_type;
+    @FindBy(xpath = "//tr[@class='MuiTableRow-root css-1gqug66']/td[2]/span")
+    private WebElementFacade Auth_Limit_Val;
+    @FindBy(xpath = "(//div[@class='add-email'])[1]")
+    private WebElementFacade lite_email_text;
+    @FindBy(xpath = "//button[normalize-space()='Cancel']")
+    private WebElementFacade cancel_btn;
+    @FindBy(xpath = "//table[@class='doc-table']//tbody//tr//td[3]//span")
+    private WebElementFacade status;
+    @FindBy(xpath = "//div[@class='title'][1]/span")
+    private WebElementFacade AuthLines01;
+    @FindBy(xpath = "//div[@class='title'][2]/span")
+    private WebElementFacade AuthLines02;
     @FindBy(xpath = "//button[text()=\"Document Terms\"]")
     private WebElementFacade DocumentTerms;
     @FindBy(xpath = "//*[@id=\"mui-p-42121-T-3\"]")
     private WebElementFacade DocumentTermstab;
-	@FindBy(xpath = "//button[@aria-label=\"Copy\"]")
+  	@FindBy(xpath = "//button[@aria-label=\"Copy\"]")
     private WebElementFacade copyicon;
+
 
     //    @FindBy(xpath = "//button[text()='Submit for approval']")
     @FindBy(xpath = "//button[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='submit for approval']")
@@ -122,6 +150,12 @@ public class DocumentCreateNewPageObject extends PageObject {
         Assert.assertTrue(createNewDocument.isVisible());
         createNewDocument.waitUntilClickable().click();
     }
+
+    public void clickEditDocument(){
+        Assert.assertTrue(editDocument.isVisible());
+        editDocument.waitUntilClickable().click();
+    }
+
     public void user_select_document_type(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -202,8 +236,45 @@ public class DocumentCreateNewPageObject extends PageObject {
             Assert.fail();
         }
     }
+    public void generateRandomPB1(){
+        try{
+            Random rand = new Random();
+            // Generate random integers in range 0 to 999
+            int random = rand.nextInt(5);
+            selectPB1.waitUntilVisible();
+            act.moveToElement(selectPB1).click().pause(Duration.ofSeconds(2)).build().perform();
+            for(int i=0;i<=random;i++) {
+                act.sendKeys(Keys.ARROW_DOWN).build().perform();
+            }
+            act.sendKeys(Keys.RETURN).build().perform();
+        }catch (Exception e){
+            log.info("Unable to select Parties as PB2-->"+e);
+            Assert.fail();
+        }
+    }
+    public void generateRandomClient2(){
+        try{
+            Random rand = new Random();
+            // Generate random integers in range 0 to 999
+            int random = rand.nextInt(28);
+            selectClient2.waitUntilVisible();
+            act.moveToElement(selectClient2).click().pause(Duration.ofSeconds(2)).build().perform();
+            for(int i=0;i<=random;i++) {
+                act.sendKeys(Keys.ARROW_DOWN).build().perform();
+            }
+            act.sendKeys(Keys.RETURN).build().perform();
+        }catch (Exception e){
+            log.info("Unable to select Parties as Client2-->"+e);
+            Assert.fail();
+        }
+    }
     public void clickNextbtn(){
         next_btn.waitUntilClickable().click();
+        act.pause(Duration.ofSeconds(2)).build().perform();
+    }
+    public void clickCancelbtn(){
+        Assert.assertTrue(cancel_btn.isEnabled());
+        act.moveToElement(cancel_btn).click().build().perform();
     }
     public void dragAndDrop(WebElement from, WebElement to) {
         JavascriptExecutor js = (JavascriptExecutor) getDriver();
@@ -245,8 +316,10 @@ public class DocumentCreateNewPageObject extends PageObject {
             approvalEnforcement_btn.waitUntilVisible();
             enforcenew.waitUntilClickable().click();
             enforceammendment.waitUntilClickable().click();
+            ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
             enforcetermination.waitUntilClickable().click();
             next_btn.waitUntilVisible().click();
+            act.pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             if (submitforapproval_btn.isVisible()){
                 submitforapproval_btn.click();
@@ -292,6 +365,18 @@ public class DocumentCreateNewPageObject extends PageObject {
             Assert.fail();
         }
     }
+
+    public void validateAuthScope(){
+        try{
+            String Auth01 = AuthLines01.getText();
+            Assert.assertEquals("FX Cash Spot",Auth01);
+            String Auth02 = AuthLines02.getText();
+            Assert.assertEquals("FX Cash Future",Auth01);
+            }catch (Exception e){
+            log.error("Unable to click Auth Scope-->"+e);
+            Assert.fail();
+        }
+    }
     public void clickSelectCurrenciesGroup(DataTable CurrenciesGroup){
         List<Map<String, String>> data = CurrenciesGroup.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -310,6 +395,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             authCurrencies.waitUntilVisible().click();
             add_AED.click();
+            submit_btn.click();
         }catch (Exception e){
             log.error("Unable to select Currency Group-->"+e);
             Assert.fail();
@@ -332,6 +418,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
             authSelectTenor.waitUntilVisible().click();
+            act.pause(Duration.ofSeconds(1)).build().perform();
             typeInto(authSelectTenor,dataTable.get("Auth Tenor"));
             act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
@@ -437,7 +524,54 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void clickPreviewAndSubmit(){
         previewAndSubmit_tab.waitUntilVisible();
         submitforapproval_btn.waitUntilVisible().click();
+        act.pause(Duration.ofSeconds(3)).build().perform();
     }
+    public void clickPreviewAndSubmitTab(){
+        previewAndSubmit_tab.waitUntilVisible();
+        previewAndSubmit_tab.waitUntilVisible().click();
+    }
+    public void clickLimitScope(){
+        LimitScope_tab.waitUntilVisible().click();
+        button_Yes.waitUntilVisible().click();
+    }
+    public void clickCopyIcon(){
+        copy_icon.waitUntilVisible().click();
+    }
+    public void validateApprovalWorkflow(){
+        try{
+            String text = PB_value.getText();
+            Assert.assertEquals("Initiator",text);
+        }catch (Exception e){
+                log.info("Approval Workflow value validation failed--> "+e);
+                Assert.fail();
+        }
+    }
+  
+    public void validateLimitScope(){
+        try{
+            ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
+            Assert.assertTrue(AuthScoperow.isVisible());
+            Assert.assertEquals("NOP",Auth_cal_type.getText());
+            Assert.assertEquals("$ 2",Auth_Limit_Val.getText());
+
+        }catch (Exception e){
+            log.info("Approval Workflow value validation failed--> "+e);
+            Assert.fail();
+        }
+    }
+    public void validateEmailText(){
+        act.pause(Duration.ofSeconds(2)).build().perform();
+        String lite_text = lite_email_text.getText();
+        Assert.assertEquals("+ Notification recipient email ID",lite_text);
+    }
+    public void refresh_and_validate(){
+        act.pause(Duration.ofSeconds(70)).build().perform();
+        getDriver().navigate().refresh();
+        act.pause(Duration.ofSeconds(5)).build().perform();
+        String doc_status = status.getText();
+        Assert.assertEquals("Enforced",doc_status);
+    }
+
     public void CheckDocumentTerms(){
         DocumentTerms.waitUntilVisible();
         Assert.assertTrue(DocumentTerms.isVisible());
@@ -449,4 +583,5 @@ public class DocumentCreateNewPageObject extends PageObject {
         DocumentTermstab.waitUntilVisible();
         Assert.assertTrue(DocumentTermstab.isVisible());
     }
+
 }
