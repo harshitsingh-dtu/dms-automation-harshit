@@ -136,6 +136,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_final_preview_submit_the_document() {
         documentCreateNewPageObject.clickPreviewAndSubmit();
     }
+
     @Then("User clicks on Preview & Submit tab")
     public void user_clicks_on_preview_submit_tab() {
         documentCreateNewPageObject.clickPreviewAndSubmitTab();
@@ -167,5 +168,25 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User waits for 1 minute, refreshes the page and validates the status")
     public void user_refresh_and_Validate() {
         documentCreateNewPageObject.refresh_and_validate();
+
+    @Then("Verify renaming of Legal term to document terms")
+    public void Verify_renaming_of_Legal_term_to_document_terms() {
+        documentCreateNewPageObject.CheckDocumentTerms();
+    }
+    @When("User on Final Preview & Submit tab of Document")
+    public void user_on_final_preview_submit_tab_of_document() {
+        documentCreateNewPageObject.PreviewAndSubmit();
+    }
+    @Then("Verify renaming of Legal term to document terms on final submit & preview")
+    public void Verify_renaming_of_Legal_term_to_document_terms_on_final_submit_and_preview() {
+        documentCreateNewPageObject.CheckDocumentTerms();
+    }
+    @When("User select acting as")
+    public void user_select_acting_as(DataTable table) {
+        documentCreateNewPageObject.user_select_acting_as(table);
+    }
+    @When("^User click on copy icon$")
+    public void user_click_on_copy_icon() {
+        documentCreateNewPageObject.getCopyicon().click();
     }
 }

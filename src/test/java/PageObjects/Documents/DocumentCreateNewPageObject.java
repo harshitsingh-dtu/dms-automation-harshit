@@ -134,6 +134,13 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade AuthLines01;
     @FindBy(xpath = "//div[@class='title'][2]/span")
     private WebElementFacade AuthLines02;
+    @FindBy(xpath = "//button[text()=\"Document Terms\"]")
+    private WebElementFacade DocumentTerms;
+    @FindBy(xpath = "//*[@id=\"mui-p-42121-T-3\"]")
+    private WebElementFacade DocumentTermstab;
+  	@FindBy(xpath = "//button[@aria-label=\"Copy\"]")
+    private WebElementFacade copyicon;
+
 
     //    @FindBy(xpath = "//button[text()='Submit for approval']")
     @FindBy(xpath = "//button[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='submit for approval']")
@@ -539,6 +546,7 @@ public class DocumentCreateNewPageObject extends PageObject {
                 Assert.fail();
         }
     }
+  
     public void validateLimitScope(){
         try{
             ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
@@ -562,6 +570,18 @@ public class DocumentCreateNewPageObject extends PageObject {
         act.pause(Duration.ofSeconds(5)).build().perform();
         String doc_status = status.getText();
         Assert.assertEquals("Enforced",doc_status);
+    }
+
+    public void CheckDocumentTerms(){
+        DocumentTerms.waitUntilVisible();
+        Assert.assertTrue(DocumentTerms.isVisible());
+    }
+    public void PreviewAndSubmit() {
+        previewAndSubmit_tab.waitUntilVisible().click();
+    }
+    public void CheckDocumentTermsTab() {
+        DocumentTermstab.waitUntilVisible();
+        Assert.assertTrue(DocumentTermstab.isVisible());
     }
 
 }
