@@ -168,7 +168,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User waits for 1 minute, refreshes the page and validates the status")
     public void user_refresh_and_Validate() {
         documentCreateNewPageObject.refresh_and_validate();
-
+    }
     @Then("Verify renaming of Legal term to document terms")
     public void Verify_renaming_of_Legal_term_to_document_terms() {
         documentCreateNewPageObject.CheckDocumentTerms();
@@ -180,10 +180,6 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("Verify renaming of Legal term to document terms on final submit & preview")
     public void Verify_renaming_of_Legal_term_to_document_terms_on_final_submit_and_preview() {
         documentCreateNewPageObject.CheckDocumentTerms();
-    }
-    @When("User select acting as")
-    public void user_select_acting_as(DataTable table) {
-        documentCreateNewPageObject.user_select_acting_as(table);
     }
     @When("^User click on copy icon$")
     public void user_click_on_copy_icon() {
