@@ -1,4 +1,5 @@
-
+@PRF
+@ProfileDetails
 Feature: Validation of Profile Details features/functionality
   Scenario: Verify User is able to update their Profile Details & successful notification
     Given User has logged in using the credentials

@@ -1,6 +1,6 @@
 @PRF
-@DMS_1750 @MR
-Feature: Bug- Validate Product Group created Successfully notification.
+@MR @ProductGroup
+Feature: Bug- Validate Product Group created Successfully notification @DMS_1750
 
 Scenario: Product Group created Successfully message is getting displayed - this is creating data for PGExpandAll
   Given User is on the Dashboard page and navigate to Product Group

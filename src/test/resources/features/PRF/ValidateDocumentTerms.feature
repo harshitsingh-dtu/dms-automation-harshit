@@ -1,7 +1,7 @@
 @PRF
-@Renaming
+@DocumentTerms
 
-Feature: Renaming of 'Legal Term' changed to 'Document Terms'
+Feature: Renaming of 'Legal Term' changed to 'Document Terms' : DMS-1384
   Scenario: Validate renaming on while 4 Ways Document creation.
 
     Given User is on Document Page

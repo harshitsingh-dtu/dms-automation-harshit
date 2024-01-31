@@ -53,4 +53,9 @@ public class ProductGroupUpdatePageStep extends PageObject {
     public void Delete_button() {
         productGroupUpdatePageObject.deleteIcon();
     }
+
+    @And("User validates warning message")
+    public void warning_message() {
+        productGroupUpdatePageObject.warningText();
+    }
 }
