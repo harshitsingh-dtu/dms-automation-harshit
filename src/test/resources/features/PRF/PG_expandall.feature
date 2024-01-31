@@ -38,7 +38,7 @@ Scenario:User creates a template and validates Expand All button
     And verifies the Product Group created notification pop up
     And verifies the Product Group
 
-Scenario:User Validates if all rows are deleted then there should be no "Expand All" option
+Scenario:User Validates if all rows are tried to be deleted then there should get warning message
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on Create Product Group
     And Enters the new Product group name
@@ -59,9 +59,9 @@ Scenario:User Validates if all rows are deleted then there should be no "Expand 
     Then Click on Add Product Line
     And User validates ExpandAll button
     And User clicks on Delete icon
-    And User validates ExpandAll button should not be there
+    And User validates warning message
 
-Scenario:User opens an existing PG and validates Expand/Collapse All button  //Failing
+Scenario:User opens an existing PG and validates Expand/Collapse All button
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on search for the product group to update
         | Product group       |

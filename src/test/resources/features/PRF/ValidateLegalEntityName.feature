@@ -1,7 +1,7 @@
 @PRF
-@Renaming
+@LegalEntityName
 
-Feature: Renaming of 'LEI Name' changed to 'Legal Entity Name'
+Feature: Renaming of 'LEI Name' changed to 'Legal Entity Name' : DMS-1420
   Scenario: Validate renaming on document column on
 
     Given User has logged in using the credentials

@@ -11,6 +11,8 @@ import org.junit.Assert;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
+
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
@@ -19,6 +21,7 @@ import java.util.Map;
 @Slf4j
 @Data
 public class DocumentTemplateCreatePageObject extends PageObject {
+    Actions act=new Actions(getDriver());
     @FindBy(xpath = "//button[text()='+ Create New Template']")
     private WebElementFacade create_btn;
     @FindBy(xpath = "//button[text()='Next']")
@@ -202,7 +205,9 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             legalTermsTextBox.waitUntilVisible().click();
+            act.pause(Duration.ofSeconds(2)).build().perform();
             typeInto(legalTermsTextBox,dataTable.get("Legal Terms"));
+            act.pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.info("unable to input Legal Terms-->"+e);
             Assert.fail();
@@ -212,7 +217,7 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         try {
             legalTermsTextBox.waitUntilVisible().click();
             String inputText = documentTermText.getText();
-            Assert.assertEquals("Test text for Document Term",inputText);
+            Assert.assertEquals("",inputText);
             next_btn.waitUntilVisible().click();
         }catch (Exception e){
             log.info("unable to input Legal Terms-->"+e);

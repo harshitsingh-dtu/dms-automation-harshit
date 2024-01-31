@@ -263,6 +263,7 @@ public class DocumentCreateNewPageObject extends PageObject {
                 act.sendKeys(Keys.ARROW_DOWN).build().perform();
             }
             act.sendKeys(Keys.RETURN).build().perform();
+            act.pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.info("Unable to select Parties as Client2-->"+e);
             Assert.fail();
@@ -270,7 +271,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
     public void clickNextbtn(){
         next_btn.waitUntilClickable().click();
-        act.pause(Duration.ofSeconds(2)).build().perform();
+        act.pause(Duration.ofSeconds(4)).build().perform();
     }
     public void clickCancelbtn(){
         Assert.assertTrue(cancel_btn.isEnabled());
@@ -319,7 +320,7 @@ public class DocumentCreateNewPageObject extends PageObject {
             ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
             enforcetermination.waitUntilClickable().click();
             next_btn.waitUntilVisible().click();
-            act.pause(Duration.ofSeconds(2)).build().perform();
+            act.pause(Duration.ofSeconds(5)).build().perform();
         }catch (Exception e){
             if (submitforapproval_btn.isVisible()){
                 submitforapproval_btn.click();
@@ -368,10 +369,11 @@ public class DocumentCreateNewPageObject extends PageObject {
 
     public void validateAuthScope(){
         try{
+            act.pause(Duration.ofSeconds(2)).build().perform();
             String Auth01 = AuthLines01.getText();
-            Assert.assertEquals("FX Cash Spot",Auth01);
-            String Auth02 = AuthLines02.getText();
             Assert.assertEquals("FX Cash Future",Auth01);
+            String Auth02 = AuthLines02.getText();
+            Assert.assertEquals("FX Cash Spot",Auth02);
             }catch (Exception e){
             log.error("Unable to click Auth Scope-->"+e);
             Assert.fail();
@@ -457,7 +459,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
             calculationType_tab.click();
-            withAction().moveToElement(calculationType_tab).sendKeys(dataTable.get("Calculation Type")).pause(Duration.ofSeconds(5)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(5)).build().perform();
+            withAction().moveToElement(calculationType_tab).sendKeys(dataTable.get("Calculation Type")).pause(Duration.ofSeconds(3)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(5)).build().perform();
         }catch (Exception e){
             log.error("Unable to input Calculation Type-->"+e);
             Assert.fail();
@@ -565,7 +567,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         Assert.assertEquals("+ Notification recipient email ID",lite_text);
     }
     public void refresh_and_validate(){
-        act.pause(Duration.ofSeconds(70)).build().perform();
+        act.pause(Duration.ofSeconds(35)).build().perform();
         getDriver().navigate().refresh();
         act.pause(Duration.ofSeconds(5)).build().perform();
         String doc_status = status.getText();

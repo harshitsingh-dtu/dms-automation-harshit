@@ -1,6 +1,6 @@
 @PRF
-@DMS_1418
-Feature: Email text is been updated for Lite Users.
+@EmailText
+Feature: Email text is been updated for Lite Users : DMS-1418
 
 Scenario: Validate the text change for lite user for new Document
   Given User is on Document Page
@@ -17,7 +17,7 @@ Scenario: Validate the text change for lite user for new Document
   Then User select rules in Enforcement rule
   Then User clicks on Preview & Submit tab
   Then User Final Preview & Submit the Document
-  Then User waits for 1 minute, refreshes the page and validates the status
+  Then User waits for some time, refreshes the page and validates the status
 
   Scenario: Validate the text change for lite user for a copied Document
     Given User is on Document Page

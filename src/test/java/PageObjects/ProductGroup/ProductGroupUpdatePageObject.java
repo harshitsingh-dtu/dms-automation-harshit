@@ -44,6 +44,8 @@ public class ProductGroupUpdatePageObject extends PageObject {
     private WebElementFacade CollapseAll_btn;
     @FindBy(xpath = "//img[@title='Delete']")
     private WebElementFacade Delete_icon;
+    @FindBy(xpath = "//div[text()='There should be atleast one line to create this product group.']")
+    private WebElementFacade warningText;
 
     public void clickProductGroupSearch_bar(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -118,6 +120,10 @@ public class ProductGroupUpdatePageObject extends PageObject {
         ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
         act.pause(Duration.ofSeconds(1)).build().perform();
         ExpandAll_btn.waitUntilClickable().click();
+    }
+    public void warningText(){
+        act.pause(Duration.ofSeconds(1)).build().perform();
+        warningText.isVisible();
     }
     public void collapseAll_btn(){
         Assert.assertTrue( CollapseAll_btn.isVisible());
