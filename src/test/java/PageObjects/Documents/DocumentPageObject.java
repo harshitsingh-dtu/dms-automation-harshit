@@ -182,7 +182,18 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade track_screen_close_btn;
     @FindBy(xpath = "//div[@role='alert']//div[text()='Workflow does not exist for this document version']")
     private WebElementFacade track_screen_notfound_alert;
-
+    @FindBy(xpath = "//div[text()='Proprietary and Confidential']")
+    private WebElementFacade bottomtext;
+    @FindBy(xpath = "//div[text()='Overview']")
+    private WebElementFacade overview;
+    @FindBy(xpath = "//div[@class=\"environment flex qa\"]")
+    private WebElementFacade enviroment;
+    @FindBy(xpath = "//span[@class=\"help-text\"]")
+    private WebElementFacade help;
+    @FindBy(xpath = "//li[text()='About OSTTRA']")
+    private WebElementFacade aboutosttra;
+    @FindBy(xpath = "//a[text()='read more']")
+    private WebElementFacade aboutpage;
 
     public void checkTitle(){
         try {
@@ -325,6 +336,10 @@ public class DocumentPageObject extends PageObject {
         }catch (Exception e){
 
         }
+    }
+    public void openaboutosttra(){
+        help.waitUntilVisible().click();
+        aboutosttra.waitUntilVisible().click();
     }
 
 }
