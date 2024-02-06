@@ -23,7 +23,7 @@ import java.util.Map;
 @Data
 public class DocumentCreateNewPageObject extends PageObject {
     Actions act=new Actions(getDriver());
-    @FindBy(xpath = "//*[text()='+Create new document']")
+    @FindBy(xpath="//button[normalize-space()='+ Create new document']")
     private WebElementFacade createNewDocument;
     @FindBy(xpath = "//*[@placeholder='Select Doc type']")
     private WebElementFacade selectDocType;
@@ -69,7 +69,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade enforcetermination;
     @FindBy(xpath = "//button[text()=\"Legal term\"]")
     private WebElementFacade legalTerms_btn;
-    @FindBy(xpath = "//*[contains(@role, 'textbox')]")
+    @FindBy(xpath = "//*[@id='editor-container']/div/div[2]/div[2]/div")
     private WebElementFacade textboxLegalTerms;
     @FindBy(xpath = "//button[text()=\"Auth scope\"]")
     private WebElementFacade AuthScope_tab;
@@ -105,6 +105,47 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade previewAndSubmit_tab;
     @FindBy(xpath = "//button[text()=\"Submit\"]")
     private WebElementFacade submit_btn;
+
+    @FindBy ( xpath ="(//button[@class='MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium MuiAutocomplete-popupIndicator css-uge3vf'])[3]")
+    private WebElementFacade select_temp_dropdown;
+
+    @FindBy(xpath = "//input[@placeholder='Select Template']")
+    private WebElementFacade select_temp_input_box;
+
+    @FindBy(xpath = " //div[text()='Template Preview']")
+    private WebElementFacade temp_preview;
+
+    @FindBy(xpath = " //p[text()='Approval Workflow']")
+    private WebElementFacade approval_workflow;
+    @FindBy(xpath = " //p[text()='Enforcement Rule']")
+    private WebElementFacade enforcement_rule;
+    @FindBy(xpath = " //p[text()='Legal Term']")
+    private WebElementFacade legal_term;
+
+    @FindBy(xpath = "//div[@class='header-name']")
+    private WebElementFacade edit_document;
+
+    @FindBy(xpath = "//button[@class='add-cur-btn']")
+    private WebElementFacade add_currency_btn;
+
+    @FindBy(xpath ="//div[@class='currency-card']//input")
+    private WebElementFacade searchSelectCurrency;
+    @FindBy(xpath ="//div[@class='card ']")
+    private WebElementFacade searchedCurrency;
+
+    @FindBy(xpath = "//div[text()='No Data']")
+    private WebElementFacade currency_nodata;
+
+    @FindBy(xpath ="//div[contains(@class,'filter')]//input[contains(@placeholder,'Search currencies')]")
+    private WebElementFacade searchRemoveCurrency;
+    @FindBy(xpath ="//div[contains(@class,'card card-select')]")
+    private WebElementFacade searchedRemoveCurrency;
+    @FindBy(xpath = "//div[@role='alert']//div[text()='Document workflow updated successfully']")
+    private WebElementFacade checkNotification_documentDraft;
+    @FindBy(xpath = "//div//button[text()='Save as Draft']")
+    private WebElementFacade saveDraft_Button;
+
+
 
     //    @FindBy(xpath = "//button[text()='Submit for approval']")
     @FindBy(xpath = "//button[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='submit for approval']")
@@ -253,17 +294,32 @@ public class DocumentCreateNewPageObject extends PageObject {
         Map<String, String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
-            textboxLegalTerms.waitUntilVisible().click();
-            typeInto(textboxLegalTerms,dataTable.get("Legal Terms"));
-            next_btn.waitUntilVisible().click();
-        }catch (Exception e){
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            if(textboxLegalTerms.isVisible()) {
+                textboxLegalTerms.click();
+                textboxLegalTerms.clear();
+            }
+            withAction().moveToElement(textboxLegalTerms).click().sendKeys(dataTable.get("Legal Terms")).build().perform();
+            // typeInto(textboxLegalTerms,dataTable.get("Legal Terms"));
+
             if (submitforapproval_btn.isVisible()){
                 submitforapproval_btn.click();
+            } else if (next_btn.isVisible()) {
+                next_btn.click();
             }
-            else {
-                log.error("Unable to input Legal Terms-->"+e);
-                Assert.fail();
-            }}
+
+        }catch (Exception e){
+            log.error("Unable to input Legal Terms-->"+e);
+            Assert.fail();
+//            if (submitforapproval_btn.isVisible()){
+//                submitforapproval_btn.click();
+//            }
+//            else {
+//                log.error("Unable to input Legal Terms-->"+e);
+//                Assert.fail();
+//            }
+
+        }
     }
     public void clickSelectAuthScope(){
         try{
@@ -413,4 +469,121 @@ public class DocumentCreateNewPageObject extends PageObject {
         previewAndSubmit_tab.waitUntilVisible();
         submitforapproval_btn.waitUntilVisible().click();
     }
-}
+    // Started from hare
+    public void templatesDropdown(){
+        select_temp_dropdown.waitUntilVisible();
+        try {
+            select_temp_dropdown.isVisible();
+            select_temp_dropdown.isClickable();
+        }
+        catch (Exception e){
+            log.error("Drop down is not Visible-->"+e);
+            Assert.fail();
+        }
+    }
+
+    public void SelectTemplates(DataTable Templates){
+        List<Map<String, String>> data = Templates.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            select_temp_input_box.isVisible();
+            withAction().moveToElement(select_temp_input_box).click().sendKeys(dataTable.get("Templates")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+
+        }catch (Exception e){
+            log.error("Template is not in list-->"+e);
+            Assert.fail();
+        }
+    }
+    public void verify_temp_preview(){
+        temp_preview.isVisible();
+    }
+    public void verify_prefilled_data()
+    {
+        try{
+            approval_workflow.waitUntilVisible();
+            approval_workflow.click();
+        }catch (Exception e){
+            log.error("Unable to open Approval workflow -->"+e);
+            Assert.fail();
+        }
+        try{
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            enforcement_rule.waitUntilVisible();
+            enforcement_rule.click();
+        }catch (Exception e){
+            log.error("Unable to open Approval workflow -->"+e);
+            Assert.fail();
+        }
+
+        try{
+            legal_term.waitUntilVisible();
+            legal_term.click();
+        }catch (Exception e){
+            log.error("Unable to open Approval workflow -->"+e);
+            Assert.fail();
+        }
+    }
+
+    public void Validate_Add_currency_from_AuthScope(List<String> updated_currencyList) {
+        try {
+            AuthScope_tab.waitUntilVisible();
+            AuthScope_tab.click();
+        } catch (Exception e) {
+            log.error("Unable to click AuthScope-->" + e);
+            Assert.fail();
+        }
+
+        try {
+            add_currency_btn.waitUntilVisible();
+            add_currency_btn.click();
+        } catch (Exception e) {
+            log.error("Unable to click add currency button-->" + e);
+            Assert.fail();
+        }
+
+        for (int begin=1;begin<updated_currencyList.size();begin++){
+            searchSelectCurrency.waitUntilVisible();
+            searchSelectCurrency.clear();
+            searchSelectCurrency.type(updated_currencyList.get(begin));
+            if (searchedCurrency.isVisible()){
+                searchedCurrency.click();
+            }
+            else {
+                Assert.assertTrue(currency_nodata.isVisible());
+            }
+        }
+    }
+
+    public void Validate_Remove_currency_from_AuthScope(List<String> remove_currencyList){
+
+        for (int begin=1;begin<remove_currencyList.size();begin++){
+            searchRemoveCurrency.waitUntilVisible();
+            searchRemoveCurrency.clear();
+            searchRemoveCurrency.type(remove_currencyList.get(begin));
+            if (searchedRemoveCurrency.isVisible()){
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
+                searchedRemoveCurrency.click();
+            } else if (currency_nodata.isVisible()) {
+                continue;
+            }
+        }
+
+
+    }
+    public void checkNotificationfornewdocumentdraft(){
+        try {
+            approvalWorkflow_btn.waitUntilPresent();
+            dragAndDrop(PB1_participant, approvalSeq1);
+            saveDraft_Button.waitUntilVisible();
+            saveDraft_Button.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            Assert.assertEquals("Document workflow updated successfully", checkNotification_documentDraft.getText().trim());
+            log.info("Get the notification for new document draft");
+        }
+         catch (Exception e){
+                log.error("Unable to get the notification for new document draft");
+                Assert.fail();
+            }
+        }}
+

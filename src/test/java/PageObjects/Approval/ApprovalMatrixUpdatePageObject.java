@@ -76,8 +76,8 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
     }
 
     public void typeApprovalgroups(List<String> approvalGroups){
-            Assert.assertTrue(approvalGroups_filter_txt.isVisible());
-            act.moveToElement(approvalGroups_filter).click().pause(Duration.ofSeconds(3)).sendKeys(approvalGroups.get(1)).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        Assert.assertTrue(approvalGroups_filter_txt.isVisible());
+        act.moveToElement(approvalGroups_filter).click().pause(Duration.ofSeconds(3)).sendKeys(approvalGroups.get(1)).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
     }
     public void add_btn(){
         if (add_btn.isEnabled()){

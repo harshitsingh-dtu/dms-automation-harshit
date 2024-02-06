@@ -15,7 +15,10 @@ import java.util.Map;
 @Slf4j
 @Data
 public class DocumentDeletePageObject extends PageObject {
-    @FindBy(xpath = "//th[normalize-space()='Version ID']//input[@placeholder='Search']")
+    //@FindBy(xpath = "//th[normalize-space()='Version ID']//input[@placeholder='Search']")
+    //private WebElementFacade document_id;
+
+    @FindBy(xpath="//th[normalize-space()='Document Version ID']//input[@placeholder='Search']")
     private WebElementFacade document_id;
     @FindBy(xpath = "//button[@aria-label='Delete']//img[@alt='Delete']")
     private WebElementFacade delete_btn;

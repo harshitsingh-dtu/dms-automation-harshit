@@ -22,7 +22,7 @@ public class ApprovalgroupUpdatePageObject extends PageObject {
     @FindBy(xpath = "//div[@class='header'][text()='Update approval group']")
     private WebElementFacade updateapprocalgrp_txt;
 
-    @FindBy(xpath = "//input[@placeholder='Search by Email id']")
+    @FindBy(xpath = "//input[@placeholder='Search by email id']")
     private WebElementFacade searchUser;
     String[] userstoAdd={"shashank.singhvi@ihsmarkit.com"};
 
@@ -39,11 +39,13 @@ public class ApprovalgroupUpdatePageObject extends PageObject {
 
     public void checkifonupdatescreen(){
         try {
+
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
             updateapprocalgrp_txt.waitUntilVisible();
             Assert.assertTrue(updateapprocalgrp_txt.isVisible());}
         catch (AssertionError e){
-          log.error("Unable to verify whether on the update screen -->"+e);
-          Assert.fail();
+            log.error("Unable to verify whether on the update screen -->"+e);
+            Assert.fail();
         }
     }
 

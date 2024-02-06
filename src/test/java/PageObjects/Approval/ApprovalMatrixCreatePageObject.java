@@ -64,7 +64,7 @@ public class ApprovalMatrixCreatePageObject extends PageObject {
             Assert.fail();
         }
 
-            }
+    }
     public void checkifLEIsfilter_and_type(DataTable leifilter){
         List<Map<String, String>> data = leifilter.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -101,7 +101,7 @@ public class ApprovalMatrixCreatePageObject extends PageObject {
             Assert.assertTrue(doctype_filter_txt.isVisible());
             act.moveToElement(doctype_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("doc type filter")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
-         log.error("unable to input in the doc type filter-->"+e);
+            log.error("unable to input in the doc type filter-->"+e);
             Assert.fail();
         }
 

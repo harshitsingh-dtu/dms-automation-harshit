@@ -1,5 +1,6 @@
 package stepDefinations.Document;
 
+import PageObjects.Documents.DocumentPageObject;
 import PageObjects.Documents.DocumentTrackPageObject;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
@@ -8,8 +9,13 @@ import net.serenitybdd.core.pages.PageObject;
 
 public class DocumentTrackPageStep extends PageObject {
     DocumentTrackPageObject documentTrackPageObject;
+    DocumentPageObject documentPageObject;
     @Given("User will go to Document screen")
-    public void user_will_go_to_document_screen() {
+    public void user_will_go_to_document_screen()
+    {
+        documentPageObject.clickMenuButton();
+        documentPageObject.clickDocumentTab();
+        documentPageObject.verifyDocumentText();
     }
     @Then("User will search the document to be track")
     public void user_will_search_the_document_to_be_track(DataTable table) {
@@ -24,4 +30,3 @@ public class DocumentTrackPageStep extends PageObject {
         documentTrackPageObject.verify_TrackStatus();
     }
 }
-

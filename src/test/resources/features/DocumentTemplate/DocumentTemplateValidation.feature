@@ -1,4 +1,5 @@
 @DMS-378 @DMS-555 @document @smoke
+@dmsphase1
 Feature: Workflow for Document Template Page Validation
 
   Scenario: User is able to navigate to Document Template Page

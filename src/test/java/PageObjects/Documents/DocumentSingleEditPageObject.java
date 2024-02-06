@@ -14,6 +14,8 @@ import org.openqa.selenium.support.ui.ExpectedCondition;
 import java.time.Duration;
 import java.util.List;
 
+import static java.time.Duration.*;
+
 @Data
 @Slf4j
 public class DocumentSingleEditPageObject extends PageObject {
@@ -40,6 +42,7 @@ public class DocumentSingleEditPageObject extends PageObject {
 
     @FindBy(xpath = "//h2/div[@class='details']/div[1]/span")
     private WebElementFacade currenctversionID_value;
+
     @FindBy(xpath = "//h2/div[@class='details']/div[3]/span")
     private WebElementFacade documenttype_value;
 
@@ -53,6 +56,7 @@ public class DocumentSingleEditPageObject extends PageObject {
 
     @FindBy(xpath = "//button[text()='Cancel']")
     private WebElementFacade cancel_edit_popup;
+
     @FindBy(xpath = "//button[text()='Submit']")
     private WebElementFacade submit_edit_popup;
 
@@ -70,10 +74,10 @@ public class DocumentSingleEditPageObject extends PageObject {
     private WebElementFacade tab_previewandsubmit;
 
 
-    @WhenPageOpens
-    public boolean waitForPageOpen() {
-        return waitForCondition().withTimeout(Duration.ofSeconds(30)).pollingEvery(Duration.ofSeconds(500)).ignoring(Exception.class).until((ExpectedCondition<Boolean>) input -> evaluateJavascript("return typeof jQuery === 'undefined' || $.active == 0;").equals(true));
-    }
+//    @WhenPageOpens
+//    public boolean waitForPageOpen() {
+//        return waitForCondition().withTimeout(Duration.ofSeconds(30)).pollingEvery(Duration.ofSeconds(500)).ignoring(Exception.class).until((ExpectedCondition<Boolean>) input -> evaluateJavascript("return typeof jQuery === 'undefined' || $.active == 0;").equals(true));
+//    }
     public void check_edit_button_on_the_alldocument_screen(){
         try {
             for (int row=1;row<11;row++){
@@ -114,7 +118,7 @@ public class DocumentSingleEditPageObject extends PageObject {
     }
     public void check_editScreen_columns(){
         try {
-            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            withAction().pause(ofSeconds(3)).build().perform();
             Assert.assertTrue(editScreen_infocontainer.isVisible());
         }catch (Exception e){
             log.error("Enable to verify if columns are present "+e);
@@ -133,7 +137,7 @@ public class DocumentSingleEditPageObject extends PageObject {
     }
     public void select_Actingas(List<String> actingas) {
         try{
-            withAction().moveToElement(actingAs_input).click().pause(Duration.ofSeconds(2)).sendKeys(actingas.get(1), Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(actingAs_input).click().pause(ofSeconds(2)).sendKeys(actingas.get(1), Keys.ENTER).pause(ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.error("Unable to select Acting As"+e);
             Assert.fail();
@@ -141,7 +145,7 @@ public class DocumentSingleEditPageObject extends PageObject {
     }
     public void select_Actiontype(List<String> actiontype){
         try {
-            withAction().moveToElement(actiontype_input).click().pause(Duration.ofSeconds(2)).sendKeys(actiontype.get(1),Keys.ARROW_DOWN,Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(actiontype_input).click().pause(ofSeconds(2)).sendKeys(actiontype.get(1),Keys.ARROW_DOWN,Keys.ENTER).pause(ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.error("Unable to select Action type"+e);
             Assert.fail();
@@ -151,8 +155,8 @@ public class DocumentSingleEditPageObject extends PageObject {
         try{
             String old_version=find(By.xpath("//div/label[text()='Current Version ID']//following::span")).getText();
             getDriver().findElement(By.xpath("//button[text()='Submit']")).click();
-            waitForPageOpen();
-            withAction().pause(Duration.ofSeconds(5)).build().perform();
+//            waitForPageOpen();
+            withAction().pause(ofSeconds(5)).build().perform();
             String new_version=find(By.xpath("//div[@class='content-label']")).getText();
             new_version=new_version.substring(new_version.length()-3);
             if (new_version.equals(old_version)){
@@ -166,7 +170,17 @@ public class DocumentSingleEditPageObject extends PageObject {
             log.error("Unable to redrect and compare the version"+e);
             Assert.fail();
         }
-
-
+//
+//        public void user_click_on_submit_button_on_edit_popup() {
+//        try {
+//           Assert.assertTrue(submit_edit_popup.isVisible());
+//           submit_edit_popup.waitUntilClickable().click();
+//        }
+//       catch (Exception e){
+//           log.error("Unable to click on Submit "+e);
+//           Assert.fail();
+//       }
+//        }
+//
     }
 }

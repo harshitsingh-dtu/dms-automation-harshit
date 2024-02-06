@@ -28,9 +28,10 @@ public class ApprovalGroupsValidationStep extends PageObject {
     public void create_approval_button_is_visible_to_the_user() {
         approvalgroupPageObject.checkifcreateapprovalbtn();
     }
-    @Then("User should be able to see  Group name Organisation Name, LEIS Name, Org Type, Number of Users, Created on and Action columns in the table")
-    public void user_should_be_able_to_see_group_name_organisation_name_leis_name_org_type_number_of_users_created_on_and_action_columns_in_the_table() throws Throwable {
-        approvalgroupPageObject.checkiflistingpagecolumns();
+
+    @Then("User should be able to see headers of approval Group table")
+    public void user_should_be_able_to_see_headers_of_approval_group_table() throws Throwable {
+        approvalgroupPageObject.checkiflistingpageHeaders();
     }
     @When("User clicks on update button")
     public void user_clicks_on_update_button()  {
@@ -49,7 +50,7 @@ public class ApprovalGroupsValidationStep extends PageObject {
 
     @Then("Corresponding group name in the list will be shown")
     public void corresponding_group_name_in_the_list_will_be_shown(){
-//        approvalgroupPageObject.checkSearchResults();
+        approvalgroupPageObject.checkSearchResults();
     }
     @And("^All the details corresponding to the approval group should be visible$")
     public void all_the_details_corresponding_to_the_approval_group_should_be_visible(){

@@ -21,14 +21,14 @@ public class UserManagementWorkflowStep extends PageObject {
     UserManagementPageObject userManagementPageObject;
     UserManagementEditDetailsPageObject userManagementEditDetailsPageObject;
 
-    @Then("^User reaches the User Managemnet screen$")
-    public void user_reaches_the_user_managemnet_screen(){
-
+    @Then("^User reaches the User Management screen$")
+    public void user_reaches_the_user_management_screen(){
+        userManagementPageObject.userManagementscreen();
     }
 
     @And("^User clicks on User management$")
     public void user_clicks_on_user_management() {
-
+        userManagementPageObject.navigateToUserManagement();
     }
     @Given("User is on the User onboarding screen")
     public void user_is_on_the_user_onboarding_screen()  {
@@ -70,13 +70,14 @@ public class UserManagementWorkflowStep extends PageObject {
     public void user_will_set_the_filters(DataTable table) {
         userManagementPageObject.organizationFilter(table);
         userManagementPageObject.statusFilter(table);
-//        userManagementPageObject.rolesFilter(table);
+        userManagementPageObject.rolesFilter(table);
 
     }
 
-    @Then("User will perform role mapping,LEI,Org type actions")
+    @Then("User will perform role mapping,Doc type,LEI,Org type actions")
     public void user_will_perform_actions(DataTable table){
         userManagementEditDetailsPageObject.typerolemapping(table);
+        userManagementEditDetailsPageObject.doctype(table);
         userManagementEditDetailsPageObject.searchLEI(table);
         userManagementEditDetailsPageObject.searchOrgType(table);
         userManagementEditDetailsPageObject.add_btn();
@@ -95,7 +96,7 @@ public class UserManagementWorkflowStep extends PageObject {
     }
     @Then("^corresponding information of user will be visible on the screen$")
     public void corresponding_information_of_user_will_be_visible_on_the_screen(){
-
+        userManagementPageObject.checkInfovisible();
     }
 
     @And("User will reach on the Edit Details screen")
@@ -107,10 +108,19 @@ public class UserManagementWorkflowStep extends PageObject {
         Assert.assertTrue( userManagementEditDetailsPageObject.getRolemappingDropbox().isVisible());
         Assert.assertTrue(userManagementEditDetailsPageObject.getSearch_addedLEI().isVisible());
         Assert.assertTrue(userManagementEditDetailsPageObject.getSearch_addedOrgtype().isVisible());
+        log.info("All three are visible");
     }
-    @Then("^User checks LEIs and Orgtype dropdowns$")
+    @Then("^User checks LEIs,Doc Type and Orgtype dropdowns")
     public void user_checks_leis_and_orgtype_dropdowns() {
+        Assert.assertTrue(userManagementEditDetailsPageObject.getDoctype().isVisible());
+        Assert.assertTrue(userManagementEditDetailsPageObject.getSearch_LEI().isVisible());
+        Assert.assertTrue(userManagementEditDetailsPageObject.getSearch_orgType().isVisible());
 
+    }
+
+    @And("^User is able to select Doc type from Doc type dropdown$")
+    public void user_is_able_to_select_doctype_from_doc_type_dropdown(DataTable table){
+        userManagementEditDetailsPageObject.doctype(table);
     }
 
     @And("^User is able to select LEI from LEIs dropdown$")

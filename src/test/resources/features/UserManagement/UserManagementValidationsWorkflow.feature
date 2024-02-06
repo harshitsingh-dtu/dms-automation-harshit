@@ -1,14 +1,14 @@
 @DMS-1 @DMS-12 @DMS-278
 @smoke
-  @usermanagement
+@usermanagement
+@dmsphase1
 Feature: User Management validation workflows for listing screen
 
   @TC-1364
   Scenario: Verify User landing page
     Given User has logged in
-    When User clicks on Menu bar on Dashboard
-    And User clicks on User management
-    Then User reaches the User Managemnet screen
+    When User clicks on User management
+    Then User reaches the User Management screen
 
   @TC-1365
   Scenario: User is able to see all fields on listing screen
@@ -26,7 +26,7 @@ Feature: User Management validation workflows for listing screen
     Given User is on the User onboarding screen
     When User will search for the User
       |User|
-      |test user1|
+      |test user10|
     Then corresponding information of user will be visible on the screen
 
 
@@ -47,9 +47,9 @@ Feature: User Management validation workflows for listing screen
       |test user1|
     Then User should be able to able the status of toggle button
 
-    @TC-1351
-    Scenario: Verify add new user functionality on user management screen
-      Given User is on the User onboarding screen
-      When user will search in find and add user and click on Add
+  @TC-1351
+  Scenario: Verify add new user functionality on user management screen
+    Given User is on the User onboarding screen
+    When user will search in find and add user and click on Add
       |user|
-      |@osttra.com|
+      |shivani.jadon@osttra.com|

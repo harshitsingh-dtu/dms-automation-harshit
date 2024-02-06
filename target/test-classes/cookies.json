@@ -1,0 +1,55 @@
+[
+  {
+    "domain": ".traianaops.luminatesec.com",
+    "expirationDate": 1707157313.061441,
+    "hostOnly": false,
+    "httpOnly": true,
+    "name": "ACCEZZIOCOOKIE-LEGACY",
+    "path": "/",
+    "sameSite": null,
+    "secure": true,
+    "session": false,
+    "storeId": null,
+    "value": "d061919b-4cc1-4dd8-a670-1294c212f17f"
+  },
+  {
+    "domain": ".traianaops.luminatesec.com",
+    "expirationDate": 1707157313.06138,
+    "hostOnly": false,
+    "httpOnly": true,
+    "name": "ACCEZZIOCOOKIE",
+    "path": "/",
+    "sameSite": "no_restriction",
+    "secure": true,
+    "session": false,
+    "storeId": null,
+    "value": "d061919b-4cc1-4dd8-a670-1294c212f17f"
+  },
+
+  {
+    "domain": ".traianaops.luminatesec.com",
+    "expirationDate": 1738736513.061163,
+    "hostOnly": false,
+    "httpOnly": true,
+    "name": "LUMINATELOGININFO",
+    "path": "/",
+    "sameSite": "no_restriction",
+    "secure": true,
+    "session": false,
+    "storeId": null,
+    "value": "X1zYRHcbz4D6m-Lya0esoSnYupB0EwybAG_grebkWoCxMzXii7NchQl21VgyJ0CFN3thbLDG_GXQ9U37I6d1uH5MJJ1PDLyf6Ne3vNNoLI5o7PKz9ZEFWR1Vg_jdSwzPC0oUPyQpQimn_Q_irsfPofcsVkWByX9ipIrKJs-I3irtBCDyCLDJ9EK8eQ3agS-ANFiQgL0="
+  },
+  {
+    "domain": ".traianaops.luminatesec.com",
+    "expirationDate": 1738736513.06131,
+    "hostOnly": false,
+    "httpOnly": true,
+    "name": "LUMINATELOGININFO-LEGACY",
+    "path": "/",
+    "sameSite": null,
+    "secure": true,
+    "session": false,
+    "storeId": null,
+    "value": "X1zYRHcbz4D6m-Lya0esoSnYupB0EwybAG_grebkWoCxMzXii7NchQl21VgyJ0CFN3thbLDG_GXQ9U37I6d1uH5MJJ1PDLyf6Ne3vNNoLI5o7PKz9ZEFWR1Vg_jdSwzPC0oUPyQpQimn_Q_irsfPofcsVkWByX9ipIrKJs-I3irtBCDyCLDJ9EK8eQ3agS-ANFiQgL0="
+  }
+]

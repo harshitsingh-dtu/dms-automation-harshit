@@ -1,4 +1,7 @@
-@approvalgroup @DMS-112 @smoke
+@approvalgroup
+@DMS-112
+@smoke
+@dmsphase1
 Feature: Workflow for Approval group update
 
   @TC-1389
@@ -10,21 +13,21 @@ Feature: Workflow for Approval group update
   @TC-1391
   Scenario: Verify Add user functionality
     Given User is on Approval group screen
-  And User will search for group name and reaches the update screen
-    |group name|
-    |test_auto_1234|
-  Then User will search for the users to be added and add them
-    |users|
-    |gydmfbsjoh@bear.com|
-  And User will submit the changes after adding users to the approval group
+    And User will search for group name and reaches the update screen
+      |group name|
+      |test_auto_1234|
+    Then User will search for the users to be added and add them
+      |users|
+      |gydmfbsjoh@bear.com|
+    And User will submit the changes after adding users to the approval group
 
   @TC-1392 @TC-1397
-    Scenario: Verify remove user functionality
+  Scenario: Verify remove user functionality
     Given User is on Approval group screen
     And User will search for group name and reaches the update screen
       |group name|
       |test_auto_1234|
     Then User will search for the users to be removed and remove them
       |users|
-      |shashank.singhvi@ihsmarkit.com|
+      |surbhi.gupta3@osttra.com|
     And User will submit the changes after adding users to the approval group

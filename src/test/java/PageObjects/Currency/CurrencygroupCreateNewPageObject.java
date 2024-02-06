@@ -33,6 +33,8 @@ public class CurrencygroupCreateNewPageObject extends PageObject {
     private WebElementFacade currencypairgrp_radio;
     @FindBy(xpath ="//input[@placeholder='Search by currencies group name']")
     private WebElementFacade search;
+    @FindBy(xpath ="//button[text()='Currencies-pair group']")
+    private WebElementFacade currencyPairgrptab;
 
     String groupnametxt="auto_test";
     public void clickcreatenewgrp_btn(){
@@ -49,6 +51,7 @@ public class CurrencygroupCreateNewPageObject extends PageObject {
         try {
             groupname.waitUntilVisible();
             groupname.clear();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             act.moveToElement(groupname).click().sendKeys(currencygroupname.get(1)).build().perform();
 //            +java.time.LocalTime.now()
         }catch (Exception e){
@@ -69,7 +72,7 @@ public class CurrencygroupCreateNewPageObject extends PageObject {
 
         try {
             organizationName.clear();
-            act.moveToElement(organizationName).click().sendKeys(dataTable.get("organization name")).pause(Duration.ofSeconds(4)).sendKeys(Keys.ARROW_DOWN,Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            act.moveToElement(organizationName).click().sendKeys(dataTable.get("organisation name")).pause(Duration.ofSeconds(4)).sendKeys(Keys.ARROW_DOWN,Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.error("Not able to typpe in the organization name");
         }
@@ -82,11 +85,22 @@ public class CurrencygroupCreateNewPageObject extends PageObject {
         currencypairgrp_radio.waitUntilClickable();
         currencypairgrp_radio.click();
     }
+
+    public void navigatetocurrencypairtab(){
+        try{
+            currencyPairgrptab.waitUntilClickable();
+            currencyPairgrptab.click();
+        }
+
+        catch (Exception e){
+            log.error("Not able to switch on currency pair tab");
+        }
+    }
     public void searchCurrencygroup(List<String> currencygroupname){
         try {
             search.waitUntilVisible();
             search.type(currencygroupname.get(1));
-            act.pause(Duration.ofSeconds(3)).build().perform();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
         }
         catch (Exception e){
             log.error("Not able to search for the currency group");

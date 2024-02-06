@@ -52,7 +52,7 @@ public class UserManagementPageObject extends PageObject {
 
     @FindBy(xpath = "//tr[1]//td[3]")
     private WebElementFacade searched_mobilenoColumn;
-    @FindBy(xpath = "//th//div[text()='Organisation Id']")
+    @FindBy(xpath = "//th//div[text()='Name of organisations']")
     private WebElementFacade organizationidColumn;
 
     @FindBy(xpath = "//tr[1]//td[4]")
@@ -68,13 +68,13 @@ public class UserManagementPageObject extends PageObject {
     @FindBy(xpath = "//button[text()='View']")
     private WebElementFacade view_button;
 
-    @FindBy(xpath="//input[@placeholder='Search by Name & Email id']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    @FindBy(xpath="//div[@class='search-add-container ']//input")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade search_added_Users;
 
-    @FindBy(xpath="//tr[1]//td[1]")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    @FindBy(xpath="//tbody//tr//td[1]")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade searched_added_Users;
 
-    @FindBy(xpath = "//input[@placeholder='Search by Email id']")
+    @FindBy(xpath = "//input[@placeholder='Search by email id']")
     private WebElementFacade search_newUsers;
 
     @FindBy(xpath="//input[@placeholder='All Organisations']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
@@ -86,10 +86,10 @@ public class UserManagementPageObject extends PageObject {
     @FindBy(xpath="//input[@placeholder='All Status']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade filter_status;
 
-    @FindBy(xpath="//tr[1]//button[text()='Update']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    @FindBy(xpath="//tr//td//button[text()='Update']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade editDetails_btn;
 
-    @FindBy(xpath="//tr[1]//label[@class='MuiFormControlLabel-root MuiFormControlLabel-labelPlacementEnd toggle-switch css-1jaw3da']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    @FindBy(xpath="//td//div//label")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade status_btn;
 
     @FindBy(xpath = "//div[text()='No Record Found']")
@@ -101,6 +101,12 @@ public class UserManagementPageObject extends PageObject {
     @FindBy(xpath = "//div[@role='alert']//div[text()='User already exists in DMS']")
     private WebElementFacade userExists_alert;
 
+    @FindBy(xpath ="//div[@class='user-onboarding-heading']")
+    private WebElementFacade userManagement;
+
+    @FindBy(xpath ="//tbody//td//button")
+    private WebElementFacade button;
+
 
 
 
@@ -109,27 +115,55 @@ public class UserManagementPageObject extends PageObject {
             navigation_btn.waitUntilVisible();
             navigation_btn.click();
             act.moveToElement(usermanagement_btn).click().pause(Duration.ofSeconds(3)).build().perform();
+            log.info("Clicked on user management button");
         }catch (Exception e){
             log.error("Not able to type username -->"+e);
             Assert.fail();
         }
     }
+    public void checkInfovisible(){
+
+        if(button.isVisible()) {
+            log.info("Info of user is visible");
+        }
+        else {
+            log.info("Info of user is not visible");
+        }
+    }
+    public void userManagementscreen(){
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertEquals("User Management",userManagement.getText().trim());
+        log.info("User is on the user management screen");
+    }
     public void checkiffilters(){
         try {
             Assert.assertTrue(filter_organization.isVisible());
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
             Assert.assertTrue(filter_roles.isVisible());
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
             Assert.assertTrue(filter_status.isVisible());
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            log.info("All the filters are visible");
+
         }catch (AssertionError e){
             log.error("All the filters are not visible on the screen"+e);}
     }
     public void checkifallcolumns(){
         try {
             Assert.assertEquals("User's name",usernameColumn.getText().trim());
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             Assert.assertEquals("Email id",emailidColumn.getText().trim());
-            Assert.assertEquals("Mobile no ",mobilenoColumn.getText().trim());
-            Assert.assertEquals("Organisation Id",organizationidColumn.getText().trim());
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            Assert.assertEquals("Mobile no",mobilenoColumn.getText().trim());
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            Assert.assertEquals("Name of organisations",organizationidColumn.getText().trim());
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             Assert.assertEquals("Status",statusColumn.getText().trim());
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             Assert.assertEquals("Action",actionColumn.getText().trim());
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            log.info("All the Columns are visible");
+
         }catch (AssertionError e){
             log.error("Not all the columns are visible on the screen"+e);
         }
@@ -142,8 +176,9 @@ public class UserManagementPageObject extends PageObject {
             Assert.assertTrue(filter_organization.isVisible());
             withAction().moveToElement(filter_organization).click().sendKeys(dataTable.get("organization")).build().perform();
             withAction().pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
         }catch (Exception e){log.error("Not able to set the organization filter"+e);
-        Assert.fail();}
+            Assert.fail();}
     }
     public void statusFilter(DataTable status){
         List<Map<String, String>> data = status.asMaps(String.class, String.class);
@@ -151,9 +186,11 @@ public class UserManagementPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             Assert.assertTrue(filter_status.isVisible());
-            act.moveToElement(filter_status).click().sendKeys(dataTable.get("status")).pause(Duration.ofSeconds(2)).sendKeys(Keys.RETURN).build().perform();}
+            act.moveToElement(filter_status).click().sendKeys(dataTable.get("status")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+        }
         catch (Exception e){log.error("Not able to set the status filter"+e);
-        Assert.fail();}
+            Assert.fail();}
     }
 
     public void rolesFilter(DataTable roles){
@@ -162,14 +199,18 @@ public class UserManagementPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             Assert.assertTrue(filter_roles.isVisible());
-            act.moveToElement(filter_roles).click().sendKeys(dataTable.get("roles")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();}
+            act.moveToElement(filter_roles).click().sendKeys(dataTable.get("roles")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+        }
         catch (Exception e){log.error("Not able to set the roles filter"+e);
-        Assert.fail();}
+            Assert.fail();}
 
     }
     public void checkifstatus_btn(){
         try {
             Assert.assertTrue(status_btn.isVisible());
+            log.info("Status button is visible");
+
         }catch (AssertionError e){
             log.error("Status button not visible"+ e);
         }
@@ -177,6 +218,7 @@ public class UserManagementPageObject extends PageObject {
     public void checkifEditbtn(){
         try {
             Assert.assertTrue(editDetails_btn.isVisible());
+            log.info("Edit Button is visible");
 
         }catch (AssertionError e){
             log.error("Edit button not visible"+e);
@@ -187,13 +229,15 @@ public class UserManagementPageObject extends PageObject {
         try {
             editDetails_btn.waitUntilClickable();
             editDetails_btn.click();
-        withAction().pause(Duration.ofSeconds(30)).build().perform();}
+            withAction().pause(Duration.ofSeconds(5)).build().perform();}
         catch (Exception e){log.error("Not able to reach Edit screen -->"+e);
-        Assert.fail();}
+            Assert.fail();}
     }
     public void checkSearch_forExisting(){
         try {
             Assert.assertTrue(search_added_Users.isVisible());
+            log.info("Search for existing user is visible");
+
         }catch (AssertionError e){
             log.error("search bar for added users not visible"+e);
         }
@@ -201,28 +245,30 @@ public class UserManagementPageObject extends PageObject {
     public void checkSearch_fornew(){
         try {
             Assert.assertTrue(search_newUsers.isVisible());
+            log.info("Search for new user is visible");
+
         }catch (AssertionError e){
             log.error("search bar for new users not visible"+e);
         }
     }
     public void searchUser(List<String> users){
-            for (int user=1;user<users.size();user++){
-                search_added_Users.waitUntilVisible();
-                search_added_Users.clear();
-                typeInto(search_added_Users,users.get(user));
-                act.pause(Duration.ofSeconds(3)).build().perform();
-                searched_added_Users.waitUntilVisible();
-                log.info(searched_added_Users.getText().trim());
-                if (users.get(user).equalsIgnoreCase(searched_added_Users.getText().trim())){
-                    log.info("User found");
-                }
-                else {
-                    Assert.assertNotEquals(users.get(user),searched_added_Users.getText().trim());
-                    log.error("Not able to search for the users");
-//                    getDriver().quit();
-                    Assert.fail();
-                }
+        for (int user=1;user<users.size();user++){
+            search_added_Users.waitUntilVisible();
+            search_added_Users.clear();
+            typeInto(search_added_Users,users.get(user));
+            act.pause(Duration.ofSeconds(3)).build().perform();
+            searched_added_Users.waitUntilVisible();
+            log.info(searched_added_Users.getText().trim());
+            if (users.get(user).equalsIgnoreCase(searched_added_Users.getText().trim())){
+                log.info("User found");
             }
+            else {
+                Assert.assertNotEquals(users.get(user),searched_added_Users.getText().trim());
+                log.error("Not able to search for the users");
+//                    getDriver().quit();
+                Assert.fail();
+            }
+        }
     }
     public void check_searched_columns(){
         try {
@@ -250,6 +296,7 @@ public class UserManagementPageObject extends PageObject {
         try {
             if (status_btn.isEnabled()){
                 status_btn.click();
+                log.info("Changed the status of Status button");
             }
         }catch (Exception e){
             log.error("Unable to change toggle button status"+e);

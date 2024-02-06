@@ -35,7 +35,10 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     private WebElementFacade doctype;
     @FindBy(xpath = "//button[text()=\"Approval workflow\"]")
     private WebElementFacade approvalWorkflow_btn;
-    @FindBy(xpath = "//*[text()='Prime Broker (PB) - 1']")
+    //@FindBy(xpath = "//*[text()='Prime Broker (PB) - 1']")
+    // private WebElementFacade PB1_participant;
+
+    @FindBy(xpath="//div[contains(text(),'Prime Broker - 1')]")
     private WebElementFacade PB1_participant;
     @FindBy(xpath = "//*[text()='Client  - 1']")
     private WebElementFacade Client1_participant;
@@ -187,6 +190,7 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
             legalTermsTextBox.waitUntilVisible().click();
             typeInto(legalTermsTextBox,dataTable.get("Legal Terms"));
         }catch (Exception e){

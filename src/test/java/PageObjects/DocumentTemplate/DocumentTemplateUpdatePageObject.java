@@ -26,8 +26,13 @@ public class DocumentTemplateUpdatePageObject extends PageObject {
     private WebElementFacade next_btn;
     @FindBy(xpath = "//button[text()=\"Submit\"]")
     private WebElementFacade submit_btn;
-    @FindBy(xpath = "//input[@placeholder=\"Search by Template name\"]")
+    // @FindBy(xpath = "//input[@placeholder=\"Search by Template name\"]")
+    // private WebElementFacade searchbydocumentname;
+
+
+    @FindBy(xpath="//input[@placeholder='Search by template name']")
     private WebElementFacade searchbydocumentname;
+
     @FindBy(xpath = "//button[text()=\"Approval workflow\"]")
     private WebElementFacade approvalWorkflow_btn;
     @FindBy(xpath = "//button[text()=\"Enforcement rule\"]")
@@ -147,4 +152,3 @@ public class DocumentTemplateUpdatePageObject extends PageObject {
         submit_btn.click();
     }
 }
-

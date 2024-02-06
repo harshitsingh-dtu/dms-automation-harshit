@@ -1,5 +1,6 @@
 @DMS-14
   @currency
+@dmsphase1
   @smoke
 Feature: Workflow of Currency group elements Validation
 
@@ -30,11 +31,11 @@ Feature: Workflow of Currency group elements Validation
     And Delete button is visible to the User
     And Update button is visible to the user
 
-
+@TC-1342
   Scenario: verify the currency group functionality
     Given User is one the currency group update screen
     |search currency group|
-    |auto_test_11|
+    |auto_test_18|
     Then Verify if the user is able to search for currencies using the predictive search
       |currency list|
       |AUD|
@@ -48,19 +49,20 @@ Feature: Workflow of Currency group elements Validation
       |ZWD|
     And User is able to save the changes
 
+    @TC-1342
     Scenario: User is able to remove all the currencies
       Given User is one the currency group update screen
         |search currency group|
-        |auto_test_11|
+        |123_tst|
       And Verify if the User is able to deselect all the currencies at the same time using 'Remove All'
 
 
 
-
+@TC-1340
   Scenario: Verify the currency Pair group functionality
     Given User is one the currency Pair group update screen
       | search currency group |
-      | auto_test_pair__|
+      |auto_test_pair_16thjune|
     Then user is able to search for currency pairs using predictive search bar
       |currency list|
       |AUD-TRY|

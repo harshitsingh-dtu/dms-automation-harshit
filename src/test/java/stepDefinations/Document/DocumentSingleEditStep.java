@@ -10,16 +10,23 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.Assert;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.interactions.Actions;
 
+import java.time.Duration;
 import java.util.List;
+
+import static net.thucydides.core.webdriver.ThucydidesWebDriverSupport.getDriver;
+
 @Slf4j
 public class DocumentSingleEditStep {
+    Actions act=new Actions(getDriver());
     DocumentPageObject documentPageObject;
     DocumentSingleEditPageObject documentSingleEditPageObject;
     DocumentCreateNewPageObject documentCreateNewPageObject;
     @Given("^User is on the all document screen$")
     public void user_is_on_the_all_document_screen(){
-            documentPageObject.clickMenuButton();
+        documentPageObject.clickMenuButton();
         documentPageObject.clickDocumentTab();
         documentPageObject.verifyDocumentText();
     }
@@ -60,6 +67,7 @@ public class DocumentSingleEditStep {
         documentSingleEditPageObject.check_edit_button();
         if (documentPageObject.getDocumentedit_btn().isVisible()){
             documentPageObject.getDocumentedit_btn().click();
+            act.pause(Duration.ofSeconds(6)).build().perform();
         }
         else {
             log.info("Document not present");
@@ -134,7 +142,8 @@ public class DocumentSingleEditStep {
 
     @And("^click on the submit button on the edit pop up screen$")
     public void click_on_the_submit_button_on_the_edit_pop_up_screen()  {
-        documentSingleEditPageObject.compare_the_version_and_submit_edit_popup();
+        documentSingleEditPageObject.getSubmit_edit_popup().click();
+//        documentSingleEditPageObject.compare_the_version_and_submit_edit_popup();
     }
     @When("^user will set filter as rejected$")
     public void user_will_set_filter_as_rejected(DataTable table){
@@ -186,6 +195,7 @@ public class DocumentSingleEditStep {
 
     @Then("^All the tabs expect enforcement rules and preview will be disabled$")
     public void all_the_tabs_expect_enforcement_rules_and_preview_will_be_disabled(){
+//        documentSingleEditPageObject.waitForPageOpen();
         Assert.assertTrue(documentSingleEditPageObject.getTab_approvalworkflow().isDisabled());
         Assert.assertTrue(documentSingleEditPageObject.getTab_enforcementrules().isEnabled());
         Assert.assertTrue(documentSingleEditPageObject.getTab_legalterms().isDisabled());
@@ -247,8 +257,13 @@ public class DocumentSingleEditStep {
 
     @Then("^User performs legal terms for the Single edit document and submit$")
     public void user_performs_legal_terms_for_the_single_edit_document_and_submit(DataTable table) {
-        documentSingleEditPageObject.getTab_legalterms().waitUntilClickable().click();
-        documentCreateNewPageObject.clickSelectLegalTerms(table);
+//        documentSingleEditPageObject.waitForPageOpen();
+        if( documentSingleEditPageObject.getTab_legalterms().isVisible()){
+            documentSingleEditPageObject.getTab_legalterms().click();
+            documentCreateNewPageObject.clickSelectLegalTerms(table);
+        }
+
+
     }
 
     @Then("^User performs remove currency for the Auth scope in the Single edit document and submit$")

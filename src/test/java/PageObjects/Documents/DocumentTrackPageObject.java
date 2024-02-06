@@ -15,7 +15,10 @@ import java.util.Map;
 @Slf4j
 @Data
 public class DocumentTrackPageObject extends PageObject {
-    @FindBy(xpath = "//th[normalize-space()='Version ID']//input[@placeholder='Search']")
+    //@FindBy(xpath = "//th[normalize-space()='Version ID']//input[@placeholder='Search']")
+    //private WebElementFacade document_id;
+
+    @FindBy(xpath="//th[normalize-space()='Document Version ID']//input[@placeholder='Search']")
     private WebElementFacade document_id;
     @FindBy(xpath = "//div[normalize-space()='Track']")
     private WebElementFacade track_text;
@@ -46,8 +49,7 @@ public class DocumentTrackPageObject extends PageObject {
     public void verify_TrackStatus() {
         try {
             if (track_status.waitUntilPresent().isVisible()){
-                Serenity.reportThat("Document status is " + track_status.getText(),
-                        () -> Assert.assertTrue(track_status.isVisible()));
+                Assert.assertTrue(track_status.isVisible());
             }
             else {
                 Assert.assertTrue(notFound_text.getText().trim().equalsIgnoreCase("no record found"));

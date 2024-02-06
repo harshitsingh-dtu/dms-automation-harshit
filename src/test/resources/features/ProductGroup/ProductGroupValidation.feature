@@ -1,5 +1,6 @@
 @DMS-15 @DMS-117 @DMS-652
 @smoke
+@dmsphase1
 Feature: Workflow for Product Group Validation
 
   Scenario: User is able to navigate to Product Group Page
