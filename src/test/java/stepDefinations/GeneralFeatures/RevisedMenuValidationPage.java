@@ -29,9 +29,23 @@ public class RevisedMenuValidationPage extends PageObject {
     public void User_is_on_about_osttra_page() {
         documentPageObject.openaboutosttra();
     }
+    @When("User click on help dropdown")
+    public void User_click_on_help_dropdown() {
+        documentPageObject.click_help();
+    }
+
     @Then("Validate about osttra page")
     public void Validate_about_osttra_page() {
         String about = documentPageObject.getAboutpage().getText();
-        Assert.assertEquals("read more]",about);
+        String aboutterms = documentPageObject.getAboutpageterms().getText();
+        String aboutsupport = documentPageObject.getAboutpagesupport().getText();
+        Assert.assertEquals("read more",about);
+        Assert.assertEquals("Terms of Use",aboutterms);
+        Assert.assertEquals("Customer support",aboutsupport);
+    }
+    @Then("Validate about osttra option")
+    public void Validate_about_osttra_option() {
+        String aboutosttra = documentPageObject.getAboutosttra().getText();
+        Assert.assertEquals("About OSTTRA", aboutosttra);
     }
 }
