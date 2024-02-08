@@ -206,6 +206,7 @@ public class DocumentPageObject extends PageObject {
     public void clickMenuButton(){
         try {
             menu_btn.waitUntilVisible().click();
+            act.pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e) {
             log.error("Unable to click Menu button-->" + e);
             Assert.fail();

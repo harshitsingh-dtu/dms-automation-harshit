@@ -181,7 +181,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("Verify renaming of Legal term to document terms on final submit & preview")
     public void Verify_renaming_of_Legal_term_to_document_terms_on_final_submit_and_preview() {
-        documentCreateNewPageObject.CheckDocumentTerms();
+        documentCreateNewPageObject.CheckDocumentTermsTab();
     }
     @When("^User click on copy icon$")
     public void user_click_on_copy_icon() {
