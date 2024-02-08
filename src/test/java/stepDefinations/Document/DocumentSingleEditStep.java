@@ -123,6 +123,11 @@ public class DocumentSingleEditStep {
         documentSingleEditPageObject.select_Actingas(actingAs);
     }
 
+    @And("user clicks on Document Edit icon")
+    public void user_clicks_on_Edit_icon() {
+        documentSingleEditPageObject.click_edit_icon();
+    }
+
     @And("^User select Action type in the edit pop up screen$")
     public void user_select_action_type_in_the_edit_pop_up_screen(List<String> actiontype) {
         documentSingleEditPageObject.select_Actiontype(actiontype);

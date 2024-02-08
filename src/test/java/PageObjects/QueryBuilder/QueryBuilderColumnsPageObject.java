@@ -9,6 +9,7 @@ import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
@@ -41,7 +42,9 @@ public class QueryBuilderColumnsPageObject extends PageObject {
                 search_bar.sendKeys(datarow.get(0));
                 Actions act=new Actions(getDriver());
                 act.pause(Duration.ofSeconds(3)).build().perform();
-                checkbox_search.click();
+                if(!checkbox_search.isSelected()){
+                    checkbox_search.click();
+                }
                 search_bar.clear();
             } catch (Exception e) {
                 log.error("Unable to add Column-->" + e);
@@ -56,7 +59,9 @@ public class QueryBuilderColumnsPageObject extends PageObject {
 
             try {
                 System.out.println(datarow.get(0));
-                Assert.assertTrue(find(By.xpath("th[text()='"+datarow.get(0)+"']")).isVisible());
+                WebElementFacade element = find(By.xpath("//th[text()='"+datarow.get(0)+"']"));
+                ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView();", element);
+                Assert.assertTrue(element.isVisible());
         } catch (Exception e) {
             log.error("Unable to verify Column-->" + e);
             Assert.fail();

@@ -68,7 +68,8 @@ public class DocumentSingleEditPageObject extends PageObject {
     private WebElementFacade tab_authscope;
     @FindBy(xpath = "//button[text()='Preview & Submit']")
     private WebElementFacade tab_previewandsubmit;
-
+    @FindBy(xpath = "//button[@aria-label='Edit']")
+    private WebElementFacade editIcon;
 
     @WhenPageOpens
     public boolean waitForPageOpen() {
@@ -168,5 +169,8 @@ public class DocumentSingleEditPageObject extends PageObject {
         }
 
 
+    }
+    public void click_edit_icon(){
+        editIcon.waitUntilVisible().click();
     }
 }

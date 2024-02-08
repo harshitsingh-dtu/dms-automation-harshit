@@ -136,7 +136,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade AuthLines02;
     @FindBy(xpath = "//button[text()=\"Document Terms\"]")
     private WebElementFacade DocumentTerms;
-    @FindBy(xpath = "//*[@id=\"mui-p-42121-T-3\"]")
+    @FindBy(xpath = "(//button[text()=\"Document Terms\"])[2]")
     private WebElementFacade DocumentTermstab;
   	@FindBy(xpath = "//button[@aria-label=\"Copy\"]")
     private WebElementFacade copyicon;
