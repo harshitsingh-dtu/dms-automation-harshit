@@ -46,20 +46,21 @@ public class DocumentPageObject extends PageObject {
     @FindBy(xpath = "//input[@placeholder='Search with document & version ID']")
     private WebElementFacade search_documentandversionid;
 
-    @FindBy(xpath = "//tr/th[text()='Document Version ID']//input")
+    @FindBy(xpath = "//tr/th[text()='Document ID']//input")
     private WebElementFacade search_documentID;
     @FindBy (xpath = "//tr/th[text()='Document Version ID']//input")
     private WebElementFacade search_versionID;
-    @FindBy(xpath = "//input[@placeholder='Status']")
-    private WebElementFacade filter_status;
-    @FindBy(xpath = "//input[@placeholder='Allowed currency']")
+    //  @FindBy(xpath = "//input[@placeholder='Status']")
+//  private WebElementFacade filter_status;
+    @FindBy(xpath = "//tr/th[text()='Allowed Currencies']//input")
     private WebElementFacade filter_allowedcurrency;
-    @FindBy(xpath = "//input[@placeholder='Document type']")
+    @FindBy(xpath = "//tr/th[text()='Document Type']//input")
     private WebElementFacade filter_documenttype;
-    @FindBy(xpath = "//input[@placeholder='Document initiator']")
+    @FindBy(xpath = "//tr/th[text()='Initiator']//input")
     private WebElementFacade filter_documentinitiator;
-
-    @FindBy(xpath = "//input[@placeholder='Document actions']")
+    @FindBy(xpath = "//tr/th[text()='Document Status']//input")
+    private WebElementFacade filter_document_status;
+    @FindBy(xpath = "//tr/th[text()='Document Action']//input")
     private WebElementFacade filter_documentactions;
     @FindBy(xpath = "//tr/th[text()='Document ID']")
     private WebElementFacade document_id_col;
@@ -72,8 +73,8 @@ public class DocumentPageObject extends PageObject {
     @FindBy(xpath = "//tr/th[text()='Document Status']")
     private WebElementFacade documentstatus_col;
 
-    @FindBy(xpath = "//tr/th[text()='Document Status']//input")
-    private WebElementFacade filter_document_status;
+    //    @FindBy(xpath = "//tr/th[text()='Document Status']//input")
+//    private WebElementFacade filter_document_status;
     @FindBy(xpath = "//tr/th[text()='Track']")
     private WebElementFacade track_col;
     @FindBy(xpath = "//tr/th[text()='Action']")
@@ -121,44 +122,44 @@ public class DocumentPageObject extends PageObject {
 
     @FindBy(xpath = "//div//label[text()='Document History']")
     private WebElementFacade track_document_history_txt;
-    @FindBy(xpath = "//img[@alt='compare']")
-    private WebElementFacade document_compare;
+    //    @FindBy(xpath = "//img[@alt='compare']")
+//    private WebElementFacade document_compare;
     @FindBy(xpath = "//img[@alt='copy']")
     private WebElementFacade document_copy;
-    @FindBy(xpath = "//img[@alt='teminate']")
-    private WebElementFacade document_teminate;
-    @FindBy(xpath = "//img[@alt='approve']")
-    private WebElementFacade document_approve;
-    @FindBy(xpath = "//img[@alt='reject]")
-    private WebElementFacade document_reject;
-    @FindBy(xpath = "//img[@alt='cancel']")
-    private WebElementFacade document_cancel;
-    @FindBy(xpath = "//img[@alt='download']")
-    private WebElementFacade document_download;
+//    @FindBy(xpath = "//img[@alt='teminate']")
+//    private WebElementFacade document_teminate;
+//    @FindBy(xpath = "//img[@alt='approve']")
+//    private WebElementFacade document_approve;
+//    @FindBy(xpath = "//img[@alt='reject]")
+//    private WebElementFacade document_reject;
+//    @FindBy(xpath = "//img[@alt='cancel']")
+//    private WebElementFacade document_cancel;
+//    @FindBy(xpath = "//img[@alt='download']")
+//    private WebElementFacade document_download;
 
     @FindBy(xpath = "//div[@class='paginate-wrapper']")
     private WebElementFacade pagination_container;
 
     @FindBy(xpath = "//div[@class='icon-wrapper']")
     private WebElementFacade icon_container;
-    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Edit\"]")
-    private WebElementFacade icon_edit;
-    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Approve\"]")
-    private WebElementFacade icon_approve;
-    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Reject\"]")
-    private WebElementFacade icon_reject;
-    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Copy\"]")
-    private WebElementFacade icon_copy;
-    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Cancel\"]")
-    private WebElementFacade icon_cancel;
-    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Compare\"]")
-    private WebElementFacade icon_compare;
-    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Delete\"]")
-    private WebElementFacade icon_delete;
-    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Terminate\"]")
-    private WebElementFacade icon_terminate;
-    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Download\"]")
-    private WebElementFacade icon_download;
+//    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Edit\"]")
+//    private WebElementFacade icon_edit;
+//    @FindBy(xpath = "//img[@alt='Approve']")
+//    private WebElementFacade icon_approve;
+//    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Reject\"]")
+//    private WebElementFacade icon_reject;
+//    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Copy\"]")
+//    private WebElementFacade icon_copy;
+//    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Cancel\"]")
+//    private WebElementFacade icon_cancel;
+//    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Compare\"]")
+//    private WebElementFacade icon_compare;
+//    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Delete\"]")
+//    private WebElementFacade icon_delete;
+//    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Terminate\"]")
+//    private WebElementFacade icon_terminate;
+//    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Download\"]")
+//    private WebElementFacade icon_download;
 
     @FindBy(xpath = "//div[text()='Confirmation']")
     private WebElementFacade msg_confirm_delete_document;
@@ -183,30 +184,24 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade track_screen_notfound_alert;
     @FindBy(xpath="//div[@class='flex space-between flex-gap']//img[@alt='menu-drag-icon']")
     private WebElementFacade navigation_btn;
-    @FindBy(xpath="//img[@alt='Approve']")
-    private WebElementFacade approval_icon;
-    @FindBy(xpath="//input[@placeholder='Select']")
-    private WebElementFacade select_approvalGroup;
-    @FindBy(xpath="//div//button[text()='Approve']")
-    private WebElementFacade approve_btn;
-    @FindBy(xpath="//img[@alt='Reject']")
-    private WebElementFacade reject_icon;
-    @FindBy(xpath="//div//button[text()='Reject']")
-    private WebElementFacade reject_btn;
-    @FindBy(xpath="//img[@alt='Cancel']")
-    private WebElementFacade cancel_icon;
-    @FindBy(xpath="//div//button[text()='Yes']")
-    private WebElementFacade yes_button;
-    @FindBy(xpath="//div[@role='alert']//div[text()='Document Version Updated']")
-    private WebElementFacade checkNotification_cancelButton;
-    @FindBy(xpath="//img[@alt='Terminate']")
-    private WebElementFacade terminate_icon;
-    @FindBy(xpath="//div[@class=' css-b62m3t-container']//div[text()='Select']")
-    private WebElementFacade select_ActingAs;
+    //    @FindBy(xpath="//input[@placeholder='Select']")
+//    private WebElementFacade select_approvalGroup;
+//    @FindBy(xpath="//div//button[text()='Approve']")
+//    private WebElementFacade approve_btn;
+//    @FindBy(xpath="//img[@alt='Reject']")
+//    private WebElementFacade reject_icon;
+//    @FindBy(xpath="//div//button[text()='Reject']")
+//    private WebElementFacade reject_btn;
+//    @FindBy(xpath="//img[@alt='Cancel']")
+//    private WebElementFacade cancel_icon;
+//    @FindBy(xpath="//div//button[text()='Yes']")
+//    private WebElementFacade yes_button;
+//    @FindBy(xpath="//img[@alt='Terminate']")
+//    private WebElementFacade terminate_icon;
+//    @FindBy(xpath="//div[@class=' css-b62m3t-container']//div[text()='Select']")
+//    private WebElementFacade select_ActingAs;
     @FindBy(xpath="//div//button[text()='Submit']")
     private WebElementFacade submit_button;
-    @FindBy(xpath="//div[@role='alert']")
-    private WebElementFacade check_Notifications;
 
 
 
@@ -239,15 +234,19 @@ public class DocumentPageObject extends PageObject {
         }
     }
     public void verifyDocumentText(){
-        Assert.assertTrue(document_text.isVisible());
+        Serenity.reportThat("Document page is visible and verified with Document Text",
+                () -> Assert.assertTrue(document_text.isVisible()));
         withAction().pause(Duration.ofSeconds(3)).build().perform();
+        log.info("User is navigated to document page");
     }
     public void checkifBasicfilters(){
         try {
+            Assert.assertTrue(search_documentID.isVisible());
+            Assert.assertTrue(search_versionID.isVisible());
             Assert.assertTrue(filter_allowedcurrency.isVisible());
             Assert.assertTrue(filter_documenttype.isVisible());
             Assert.assertTrue(filter_documentinitiator.isVisible());
-            Assert.assertTrue(filter_status.isVisible());
+            Assert.assertTrue(filter_document_status.isVisible());
             Assert.assertTrue(filter_documentactions.isVisible());
         }catch (AssertionError e){
             log.error("Filters are missing"+e);
@@ -258,6 +257,7 @@ public class DocumentPageObject extends PageObject {
     public void checkifquerybuilder(){
         try {
             Assert.assertTrue(querybuilder_container.isVisible());
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
         }catch (AssertionError e){
             log.error("Query builder has some elements missing"+e);
             Assert.fail();
@@ -270,7 +270,7 @@ public class DocumentPageObject extends PageObject {
             Assert.assertTrue(documentstatus_col.isVisible());
             Assert.assertTrue(track_col.isVisible());
             Assert.assertTrue(action_col.isVisible());
-
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
         }catch (AssertionError e){
             log.error("Unable to verify all the elements");
             Assert.fail();
@@ -281,6 +281,7 @@ public class DocumentPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
             withAction().moveToElement(filter_document_status).click().pause(Duration.ofSeconds(2)).sendKeys(dataTable.get("filter"),Keys.ARROW_DOWN,Keys.ENTER).build().perform();
             withAction().pause(Duration.ofSeconds(5)).build().perform();
         }catch (Exception e){
@@ -314,8 +315,8 @@ public class DocumentPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            withAction().moveToElement(search_versionID).click().sendKeys(dataTable.get("document ID")).build().perform();
-            withAction().pause(Duration.ofSeconds(10)).build().perform();
+            withAction().moveToElement(search_versionID).click().sendKeys(dataTable.get("document version ID")).build().perform();
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
         }catch (Exception e){
             log.error("Unable to search the document ID"+e);
             Assert.fail();
@@ -326,8 +327,17 @@ public class DocumentPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            confirmation_pop_up_actingas.clear();
-            withAction().moveToElement(confirmation_pop_up_actingas).click().sendKeys(dataTable.get("acting as"),Keys.ARROW_DOWN,Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            confirmation_pop_up_actingas.click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            withAction().moveToElement(confirmation_pop_up_actingas).doubleClick().sendKeys(Keys.BACK_SPACE).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(confirmation_pop_up_actingas).click().sendKeys(dataTable.get("acting as"),Keys.ARROW_DOWN,Keys.ENTER).pause(Duration.ofSeconds(3)).build().perform();
+//            withAction().pause(Duration.ofSeconds(1)).build().perform();
+//            if (submit_button.isVisible()) {
+//                submit_button.click();
+//            }
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
         }catch (Exception e){
             log.error("Unable to select acting as");
             Assert.fail();
@@ -339,8 +349,16 @@ public class DocumentPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            confirmation_pop_up_approvalgroup.clear();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            confirmation_pop_up_approvalgroup.click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(confirmation_pop_up_approvalgroup).doubleClick().sendKeys(Keys.BACK_SPACE).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             withAction().moveToElement(confirmation_pop_up_approvalgroup).click().sendKeys(dataTable.get("Approval group")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            confirmation_pop_up_approve_btn.click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            log.info("Clicked on approve button");
         }catch (Exception e){
             log.error("Unable to select Approval Group");
             Assert.fail();
@@ -368,61 +386,47 @@ public class DocumentPageObject extends PageObject {
 //                Assert.assertTrue(find(By.xpath("//div//span[text()='Doc-Version ']")).isVisible());
             }
             Assert.assertTrue(track_screen_close_btn.isVisible());
-        }catch (Exception e){
-
-        }
-    }
-    public void clickApproval_btn(){
-        try{
-            approval_icon.waitUntilVisible();
-            approval_icon.waitUntilClickable().click();
-            log.info("Clicked on approval icon");
-        }
-        catch (Exception e){
-            log.error("Unable to click on approval icon" +e);
-            Assert.fail();
-        }
-    }
-    public void selectApprovalgroup_approve(DataTable table){
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try {
-//            Assert.assertTrue(select_approvalGroup.isVisible());
-//            select_approvalGroup.clear();
-//            withAction().moveToElement(select_approvalGroup).click().sendKeys(dataTable.get("Approval Group")).build().perform();
-//            withAction().pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
-            approve_btn.click();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-            log.info("Clicked on approve button");
-        }
-        catch (Exception e) {
-            log.error("Not able to set the approval group" +e);
+            log.info("Validated the track screen successfully");
+        }catch (Exception e){
+            log.error("Unable to validate the track screen" +e);
             Assert.fail();
         }
     }
-    public void clickrejecticon(){
-        try {
-            reject_icon.waitUntilVisible();
-            reject_icon.waitUntilClickable().click();
-            log.info("Clicked on reject icon");
-        }
-        catch (Exception e){
-            log.error("Unable to click on reject icon" +e);
-            Assert.fail();
-        }
-    }
+
+//    public void selectApprovalgroup_approve(DataTable table){
+//        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+//        Map<String,String> dataTable_map= data.get(0);
+//        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+//        try {
+//            Assert.assertTrue(select_approvalGroup.isVisible());
+//            select_approvalGroup.waitUntilClickable().click();
+//            select_approvalGroup.clear();
+//            withAction().pause(Duration.ofSeconds(2)).build().perform();
+//            withAction().moveToElement(select_approvalGroup).sendKeys(dataTable.get("Approval Group")).build().perform();
+//            withAction().pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+//
+//        }
+//        catch (Exception e) {
+//            log.error("Not able to set the approval group" +e);
+//            Assert.fail();
+//        }
+//    }
+
     public void selectapprovalgroup_reject(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-//            Assert.assertTrue(select_approvalGroup.isVisible());
-//            withAction().moveToElement(select_approvalGroup).click().sendKeys(dataTable.get("Approval Group")).build().perform();
-//            withAction().pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            confirmation_pop_up_approvalgroup.click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(confirmation_pop_up_approvalgroup).doubleClick().sendKeys(Keys.BACK_SPACE).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(confirmation_pop_up_approvalgroup).click().sendKeys(dataTable.get("Approval group")).build().perform();
+            withAction().pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            reject_btn.click();
+            confirmation_pop_up_reject_btn.click();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             log.info("Clicked on reject button");
         }
@@ -431,88 +435,21 @@ public class DocumentPageObject extends PageObject {
             Assert.fail();
         }
     }
-    public void clickcancelicon(){
-        try{
-            cancel_icon.waitUntilVisible();
-            cancel_icon.waitUntilClickable().click();
-            log.info("Clicked on cancel icon");
-            yes_button.waitUntilVisible();
-            yes_button.waitUntilClickable().click();
-            log.info("Clicked on Yes Button");
-        }
-        catch (Exception e){
-            log.error("Unable to click on cancel icon" +e);
-            Assert.fail();
-        }
-    }
-    public void checkNotification_canceldocument(){
-        try{
-            checkNotification_cancelButton.waitUntilVisible();
-            Assert.assertEquals("Document Version Updated",checkNotification_cancelButton.getText().trim());
-            log.info("Get the notification for cancelling the document");
-        }
-        catch (Exception e){
-            log.error("Unable to get the notification for cancelling the document" +e);
-            Assert.fail();
-        }
-    }
-    public void clickterminateicon(){
-        try{
-            terminate_icon.waitUntilVisible();
-            terminate_icon.waitUntilClickable().click();
-            log.info("Clicked on terminate icon");
-        }
-        catch (Exception e){
-            log.error("Unable to click on terminate icon");
-            Assert.fail();
-        }
-    }
-    public void selectActingas(DataTable table){
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try {
-            Assert.assertTrue(select_ActingAs.isVisible());
-            withAction().moveToElement(select_ActingAs).click().sendKeys(dataTable.get("Acting as")).build().perform();
-            withAction().pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
-            submit_button.click();
-            withAction().pause(Duration.ofSeconds(3)).build().perform();
-        }
-        catch (Exception e) {
-            log.error("Not able to set Acting as" +e);
-            Assert.fail();
-        }
-    }
-    public void checkNotificationforApprove(){
-        try{
-            Assert.assertTrue(check_Notifications.isVisible());
-            log.info("Get the notification for approve document");
-        }
-        catch (Exception e){
-            log.error("Unable to get the notification for approve document" +e);
-            Assert.fail();
-        }
-    }
-    public void checkNotificationforReject(){
-        try{
-            Assert.assertTrue(check_Notifications.isVisible());
-            log.info("Get the notification for reject document");
-        }
-        catch (Exception e){
-            log.error("Unable to get the notification for reject document" +e);
-            Assert.fail();
-        }
-    }
-    public void checkNotificationforTerminate(){
-        try{
-            Assert.assertTrue(check_Notifications.isVisible());
-            log.info("Get the notification for terminate the document");
-        }
-        catch (Exception e){
-            log.error("Unable to get the notification for terminate the document" +e);
-            Assert.fail();
-        }
-    }
+
+//    public void selectActingas(DataTable table){
+//        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+//        Map<String,String> dataTable_map= data.get(0);
+//        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+//        try {
+//            Assert.assertTrue(select_ActingAs.isVisible());
+//            withAction().moveToElement(select_ActingAs).click().sendKeys(dataTable.get("Acting as")).build().perform();
+//            withAction().pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+//
+//        }
+//        catch (Exception e) {
+//            log.error("Not able to set Acting as" +e);
+//            Assert.fail();
+//        }
+//    }
 
 }

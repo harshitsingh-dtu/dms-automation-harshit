@@ -18,9 +18,3 @@ Feature: Workflow for Bulk Edit Terminate Validation
     And User clicks on Terminate button
     Then User will be redirected to Lite users alert page
     And click on submit button
-
-
-
-#    Then User will select approval group LEIs for terminate
-#      | Approval group     |
-#      | CITIGROUP INC. |

@@ -8,7 +8,7 @@ Feature: Workflow for Bulk Action Edit remove product validation
     And User selects Approve from BulkAction menu
     And User clicks on editButton
 
-  @-->*
+
   Scenario: Verify back button and its popup
     Then User will select doc type for edit
       | Doc Type |
@@ -34,7 +34,7 @@ Feature: Workflow for Bulk Action Edit remove product validation
     And verify back button
     And verify Confirmation popup
 
-  @-->*
+
   Scenario: Verify select product
     Then User will select doc type for edit
       | Doc Type |
@@ -58,7 +58,7 @@ Feature: Workflow for Bulk Action Edit remove product validation
       |Future|
     And Verify remove product line button
 
-  @-->*
+
   Scenario: Verify submit for approval button
     Then User will select doc type for edit
       | Doc Type |
@@ -83,7 +83,7 @@ Feature: Workflow for Bulk Action Edit remove product validation
     And Verify remove product line button
     And Verify submit for approval button for remove product
 
-    @-->*
+
   Scenario: Verify cancel button
     Then User will select doc type for edit
       | Doc Type |

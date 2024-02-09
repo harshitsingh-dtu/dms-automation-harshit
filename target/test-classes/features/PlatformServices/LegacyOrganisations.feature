@@ -60,16 +60,15 @@ Feature: Validation of Legacy organisations functionality for platform services
     And User is able to see Parent org information on the legal organisations view details screen
     And User is able to see legacy users information on the legal organisations view details screen
 
-
   Scenario: Verify map parent functionality on the legal organisations listing screen
     Given Verifies the Legacy Organisations Page
     When User types into search using Legacy organisation name on the legal organisations listing screen
       |search|
-      |Absolute|
+      |0230-00-UA100577PB|
     And User clicks on map parent button on the legal organisations listing screen
     And User types into Search Parent Org Legal Entity on the next screen
       | Search Parent Org / Legal Entity |
-      |citigroup|
+      |PARETURN ABSOLUTE CREDIT|
     And User clicks on search button
     And User will click on select as parent button
     Then User will give confirmation for selecting parent

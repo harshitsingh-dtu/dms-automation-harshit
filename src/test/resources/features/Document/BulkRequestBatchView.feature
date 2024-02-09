@@ -21,7 +21,7 @@ Feature: Bulk Request Batch View workflow Validations
       |BATCH-857282-J|OSTTRA-PB|REMOVE CURRENCY|
     Then user can see the batch status
 
-  @incomplete
+
   Scenario: Verify Batch status change to completed from submitted
     Given User is able to reach the Bulk Request Batch screen
     Then user is able to search using Batch id

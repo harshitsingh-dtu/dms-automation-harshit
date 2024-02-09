@@ -85,23 +85,25 @@ public class NotificationValidationPageStep extends PageObject {
     }
     @Then("User is able to check the notification for new document draft")
     public void User_is_able_to_check_the_notification_for_new_document_draft(){
-        documentCreateNewPageObject.checkNotificationfornewdocumentdraft();
+        notificationPageObject.checkNotificationfornewdocumentdraft();
     }
     @Then("^User will click on approval button$")
     public void User_will_click_on_approval_button(){
-        documentPageObject.clickApproval_btn();
+//        notificationPageObject.clickApproval_btn();
+        withAction().moveToElement(notificationPageObject.getDocumentapprove_btn()).click().build().perform();
     }
     @And("^User will select the approval group and click approve$")
     public void User_will_select_the_approval_group_and_click_approve(DataTable table){
-        documentPageObject.selectApprovalgroup_approve(table);
+        documentPageObject.confirmation_popup_Approval_Group(table);
     }
     @Then("^User will check the notification for document approval$")
     public void User_will_check_the_notification_for_document_approval(){
-        documentPageObject.checkNotificationforApprove();
+        notificationPageObject.checkNotificationforApprove();
     }
     @Then("^User will click on reject icon$")
     public void User_will_click_on_reject_icon(){
-        documentPageObject.clickrejecticon();
+//        notificationPageObject.clickrejecticon();
+        withAction().moveToElement(notificationPageObject.getDocumentreject_btn()).click().build().perform();
     }
     @And("^User will select the approval group and click reject$")
     public void User_will_select_the_approval_group_and_click_reject(DataTable table){
@@ -109,31 +111,32 @@ public class NotificationValidationPageStep extends PageObject {
     }
     @Then("^User will check the notification for document rejected$")
     public void User_will_check_the_notification_for_document_rejected(){
-        documentPageObject.checkNotificationforReject();
+        notificationPageObject.checkNotificationforReject();
     }
     @Then("^User will click on cancel icon and select yes$")
     public void User_will_click_on_cance_icon_an_select_yes(){
-        documentPageObject.clickcancelicon();
+        notificationPageObject.clickcancelicon();
     }
     @Then("^User will check the notification for document cancelled$")
     public void User_will_check_the_notification_for_document_cancelled(){
-        documentPageObject.checkNotification_canceldocument();
+        notificationPageObject.checkNotification_canceldocument();
     }
     @Then("^User will click on terminate icon$")
     public void User_will_click_on_terminate_icon(){
-        documentPageObject.clickterminateicon();
+//        notificationPageObject.clickterminateicon();
+        withAction().moveToElement(notificationPageObject.getDocumentterminate_btn()).click().build().perform();
     }
     @Then("^User will select acting as and click submit$")
     public void User_will_select_acting_as_and_click_submit(DataTable table){
-        documentPageObject.selectActingas(table);
+        documentPageObject.confirmation_popup_actingas(table);
     }
     @Then("^User will check the notification for document terminated$")
     public void User_will_check_the_notification_for_document_terminated(){
-        documentPageObject.checkNotificationforTerminate();
+        notificationPageObject.checkNotificationforTerminate();
 
     }
     @And("^Search for document version$")
     public void Search_for_document_version(DataTable table){
-        documentPageObject.search_document(table);
+        documentPageObject.search_document_using_versionid(table);
     }
 }

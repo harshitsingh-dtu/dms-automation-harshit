@@ -23,8 +23,8 @@ Feature: Validating workflow for Single Edit Documents
       |filter|
       |Draft|
     And Search for document and click on edit button on the all document screen
-      | document ID |
-      |4W-675352-A-089|
+      |document ID|
+      |4W-675352-A|
     Then Edit popup window should appear
 
 
@@ -63,12 +63,12 @@ Feature: Validating workflow for Single Edit Documents
       |citic|
     And User select Action type in the edit pop up screen
       |action type|
-      |EDIT APPROVAL WORKFLOW|
+      |EDIT LEGAL TERMS|
     And Get the old version and click on the submit button, and check the new version created on the edit screen for the document
 
 
   @TC-164
-  Scenario: Verify edit button is visible for Rejected documents
+  Scenario: Verify edit button not visible for Rejected documents
 
     Given User is on the all document screen
     When user will set filter as rejected
@@ -146,27 +146,6 @@ Feature: Validating workflow for Single Edit Documents
     Then Edit button should not be visible for all the documents on the screen
 
 
-
-
-#    @TC-164 @Bug_DMS-1362
-#    Scenario: Verify edit button not visible for Deleted
-#
-#      Given User is on the all document screen
-#      When user will set filter as deleted
-#      |filter|
-#      |deleted|
-#      And Search for document on the all document screen
-#      |document ID|
-#      |DOC-4W-632706-A|
-#      Then Edit button should not be visible for all the documents on the screen
-
-
-
-
-
-
-
-
   @TC-164
   Scenario: Verify edit button not visible for Cancelled
 
@@ -198,17 +177,11 @@ Feature: Validating workflow for Single Edit Documents
       |4W-675352-A|
     Then Verify User reaches on edit pop up window
     And Current version ID is visible
-#      And Document type is visible
+#   And Document type is visible
     And Edit pop up window asking acting as and action type dropdowns should be visible
     And Cancel button should be visible
     And Submit button should be visible
 
-
-
-
-
-#  DMS-1246 bug search document/version ID
-#  DMS-1158 bug search user
 
   @TC-162
   Scenario: Verify edit of approval workflow
@@ -335,7 +308,7 @@ Feature: Validating workflow for Single Edit Documents
       |filter|
       |draft|
     And Search for document version and click on edit button on the all document screen
-      |document ID|
+      |document version ID|
       |4W-009957-A-001|
     Then All the tabs will be enabled on the edit screen
 
@@ -352,10 +325,10 @@ Feature: Validating workflow for Single Edit Documents
       |enforced|
     And Search for document and click on edit button on the all document screen
       |document ID|
-      |4W-675352-A|
+      |4W-036389-A|
     And User select Acting as in the edit pop up screen
       | acting as |
-      | citigroup |
+      | CITIC |
     And User select Action type in the edit pop up screen
       |action type|
       |EDIT APPROVAL WORKFLOW|
@@ -372,7 +345,7 @@ Feature: Validating workflow for Single Edit Documents
       |filter|
       |draft|
     And Search for document version and click on edit button on the all document screen
-      |document ID|
+      |document version ID|
       |4W-009957-A-001|
     Then User performs approval workflow for the Single edit document and submit
 
@@ -408,7 +381,7 @@ Feature: Validating workflow for Single Edit Documents
       |filter|
       |Draft |
     And Search for document version and click on edit button on the all document screen
-      |document ID|
+      |document version ID|
       |4W-009957-A-001|
     Then User performs Enforcement rules for the Single edit document and submit
 
@@ -425,10 +398,10 @@ Feature: Validating workflow for Single Edit Documents
       |enforced|
     And Search for document and click on edit button on the all document screen
       |document ID|
-      |4W-675352-A|
+      |4W-036389-A|
     And User select Acting as in the edit pop up screen
       | acting as |
-      | citigroup |
+      | citic |
     And User select Action type in the edit pop up screen
       |action type|
       |EDIT LEGAL TERMS|
@@ -437,9 +410,6 @@ Feature: Validating workflow for Single Edit Documents
       |Legal Terms|
       |Sample text|
 
-
-
-  @--#
   Scenario: Verify the legal terms for the Single Edit Document - Draft filter
 
     Given User is on the all document screen
@@ -447,11 +417,8 @@ Feature: Validating workflow for Single Edit Documents
       |filter|
       |draft |
     And Search for document version and click on edit button on the all document screen
-      |document ID|
-      |4W-009957-A-001|
-#      Then User performs legal terms for the Single edit document and submit
-#        | Legal Terms      |
-#        | Sample test text |
+      |document version ID|
+      |4W-427133-A-001|
     Then User performs legal terms for the Single edit document and submit
       |Legal Terms|
       |Sample text|
@@ -476,11 +443,11 @@ Feature: Validating workflow for Single Edit Documents
       |action type|
       |REMOVE CURRENCY|
     And click on the submit button on the edit pop up screen
-    Then User performs remove currency for the Auth scope in the Single edit document and submit
-
-
-
-
+    Then performs remove currency for the Auth scope in the Single edit document and submit
+      |currency list|
+      |NOK|
+      |NZD|
+  @working
   Scenario: Verify the add currency for the Auth scope in the Single Edit Document
 
     Given User is on the all document screen
@@ -497,12 +464,12 @@ Feature: Validating workflow for Single Edit Documents
       |action type|
       |REMOVE CURRENCY|
     And click on the submit button on the edit pop up screen
-    Then User performs add currency for the Auth scope in the Single edit document and submit
-
-
-
-
-
+    Then add currency for the Auth scope in the Single edit document and submit
+      |currency list|
+      |JPY|
+      |NOK|
+      |NZD|
+  @working
   Scenario: Verify the remove currency for the Auth scope in the Single Edit Document - Draft filter
 
     Given User is on the all document screen
@@ -510,26 +477,26 @@ Feature: Validating workflow for Single Edit Documents
       |filter|
       |draft |
     And Search for document version and click on edit button on the all document screen
-      |document ID|
+      |document version ID|
       |4W-009957-A-001|
     Then User performs remove currency for the Auth scope in the Single edit document and submit
-
-
-
-
+      |currency list|
+      |NOK|
+      |NZD|
 
   Scenario: Verify the add currency for the Auth scope in the Single Edit Document - Draft filter
-
     Given User is on the all document screen
     When User set the filter on the all document screen
       |filter|
       |draft |
     And Search for document version and click on edit button on the all document screen
-      |document ID|
-      |4W-009957-A-001|
+      |document version ID|
+      |4W-675352-A-149|
     Then User performs add currency for the Auth scope in the Single edit document and submit
-
-
+      |currency list|
+      |JPY|
+      |NOK|
+      |NZD|
 
   @TC_169
   Scenario: Verify the remove products for the Limit scope in the Single Edit Document
@@ -552,7 +519,6 @@ Feature: Validating workflow for Single Edit Documents
 
 
 
-
   Scenario: Verify the add products for the Limit scope in the Single Edit Document
     Given User is on the all document screen
     When User set the filter on the all document screen
@@ -571,6 +537,34 @@ Feature: Validating workflow for Single Edit Documents
     Then User performs add products for the Limit scope in the Single edit document and submit
 
 
+  Scenario: Verify the add products for the Limit scope in the Single Edit Document- Draft filter
+    Given User is on the all document screen
+    When User set the filter on the all document screen
+      |filter|
+      |Draft |
+    And Search for document version and click on edit button on the all document screen
+      |document version ID|
+      |4W-942169-A-001|
+#    Then User performs add products for the Limit scope in the Single edit document and submit
+    And Click on auth scope
+    Then Select asset class in Auth Products
+      | Asset Class |
+      | FX          |
+    Then Select product family in Auth Products
+      | Product Family |
+      | Cash           |
+    And Select product in Auth Product
+      | Product |
+      | Spot    |
+    And Click on + Add currencies
+    And Select currency group and click submit
+      |Currency group|
+      |auto_test_16thjune|
+#    pending
+    And Add Auth tenor
+      |Auth Tenor|
+      |Spot-only|
+    And User will click on Add Auth Line and click Next
 
   Scenario: Verify the remove products for the Limit scope in the Single Edit Document- Draft filter
     Given User is on the all document screen
@@ -578,20 +572,9 @@ Feature: Validating workflow for Single Edit Documents
       |filter|
       |Draft |
     And Search for document version and click on edit button on the all document screen
-      |document ID|
-      |4W-009957-A-001|
+      |document version ID|
+      |4W-942169-A-001|
     Then User performs remove products for the Limit scope in the Single edit document and submit
-
-
-  Scenario: Verify the add products for the Limit scope in the Single Edit Document- Draft filter
-    Given User is on the all document screen
-    When User set the filter on the all document screen
-      |filter|
-      |Draft |
-    And Search for document version and click on edit button on the all document screen
-      |document ID|
-      |4W-009957-A-001|
-    Then User performs add products for the Limit scope in the Single edit document and submit
 
 
 

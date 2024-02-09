@@ -16,7 +16,7 @@ Feature: Validation of Legal Entities functionality for platform services
     And User is able to see view details button on the legal entity listing screen
 
 
-  Scenario: User is able to use searczh functionality
+  Scenario: User is able to use search functionality
     Given User redirects to the Legal Entity screen
     When user types into the search functionality by LEI ID or Legal Entity name
       |LEI ID|
@@ -29,13 +29,17 @@ Feature: Validation of Legal Entities functionality for platform services
       |filter|
       |child|
     Then User will get corresponding result to legal entity filter
+      |filter|
+      |Child|
 
   Scenario: User is able to use the Parent org filter
     Given User redirects to the Legal Entity screen
     When User types into Parent org filter
       |filter|
-      |osttra india services|
+      |SSR MINING INC.|
     Then User will get corresponding result to parent org filter
+      |filter|
+      |SSR MINING INC.|
 
   Scenario: User is able to click on the view details button on the legal entity listing screen
     Given User redirects to the Legal Entity screen

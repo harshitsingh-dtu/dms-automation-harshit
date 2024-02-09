@@ -37,6 +37,8 @@ public class DocumentTemplateUpdatePageObject extends PageObject {
     private WebElementFacade approvalWorkflow_btn;
     @FindBy(xpath = "//button[text()=\"Enforcement rule\"]")
     private WebElementFacade enforcementRules_btn;
+    @FindBy(xpath = "//button[text()='Legal term']")
+    private WebElementFacade LegalTerm_btn;
     @FindBy(xpath = "//*[contains(text(),'For new document')]")
     private WebElementFacade fornewdocument_txt;
     @FindBy(xpath = "//div[@class='rule-container'][1]//div[@class='radio-input']//label[text()='Immediate']")
@@ -61,6 +63,8 @@ public class DocumentTemplateUpdatePageObject extends PageObject {
     private WebElementFacade duration_schedule;
     @FindBy(xpath = "//*[@id=\"editor-container\"]/div/div[2]/div[2]/div")
     private WebElementFacade legalTermsTextBox;
+    @FindBy(xpath = "//div[@class='select-container']//div[text()='Document template information']")
+    private WebElementFacade documentTemplateInfo;
     public void clickupdate_btn(){
         update_btn.isVisible();
         update_btn.click();
@@ -150,5 +154,24 @@ public class DocumentTemplateUpdatePageObject extends PageObject {
     public void clickSubmit_btn(){
         submit_btn.isVisible();
         submit_btn.click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        log.info("Successfully clicked on submit button");
+    }
+
+    public void validate_DocumentTemplateUpdateScreen(){
+        try{
+            documentTemplateInfo.waitUntilVisible();
+            Assert.assertTrue(documentTemplateInfo.isVisible());
+            Assert.assertEquals("Document template information",documentTemplateInfo.getText().trim());
+            Assert.assertTrue(approvalWorkflow_btn.isVisible());
+            Assert.assertTrue(enforcementRules_btn.isVisible());
+            Assert.assertTrue(LegalTerm_btn.isVisible());
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            log.info("Successfully validated the template update screen");
+        }
+        catch (Exception e){
+            log.error("Unable to validate the template update screen" +e);
+            Assert.fail();
+        }
     }
 }

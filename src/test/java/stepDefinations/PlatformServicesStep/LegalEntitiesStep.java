@@ -70,15 +70,18 @@ public class LegalEntitiesStep extends PageObject {
         legalEntitiesPageObject.type_filterLegalEntityType(table);
     }
     @Then("User will get corresponding result to legal entity filter")
-    public void user_will_get_corresponding_result_to_legal_entity_filter() {
-
+    public void user_will_get_corresponding_result_to_legal_entity_filter(DataTable table) {
+        Assert.assertTrue(legalEntitiesPageObject.getLegalEntityTypeResult().isVisible());
+        legalEntitiesPageObject.legal_entity_filter_result(table);
     }
     @When("User types into Parent org filter")
     public void user_types_into_parent_org_filter(DataTable table) {
         legalEntitiesPageObject.type_filterParentOrg(table);
     }
     @Then("User will get corresponding result to parent org filter")
-    public void user_will_get_corresponding_result_to_parent_org_filter() {
+    public void user_will_get_corresponding_result_to_parent_org_filter(DataTable table) {
+        Assert.assertTrue(legalEntitiesPageObject.getParentOrgResult().isVisible());
+        legalEntitiesPageObject.parent_org_filter_result(table);
     }
     @Then("User will click view details button on the legal entity listing screen")
     public void user_will_click_view_details_button_on_the_legal_entity_listing_screen() {

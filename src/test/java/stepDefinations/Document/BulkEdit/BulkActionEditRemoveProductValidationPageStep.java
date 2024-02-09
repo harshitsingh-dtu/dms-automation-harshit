@@ -22,8 +22,8 @@ public class BulkActionEditRemoveProductValidationPageStep extends PageObject
     }
     @Then("Verify remove product line button")
     public void verify_remove_product_line_button() {
-       Assert.assertTrue(bulkActionEditRemoveproductPageObject.getRemove_product_line_btn().isVisible());
-       bulkActionEditRemoveproductPageObject.Verify_remove_product_line_btn();
+        Assert.assertTrue(bulkActionEditRemoveproductPageObject.getRemove_product_line_btn().isVisible());
+        bulkActionEditRemoveproductPageObject.Verify_remove_product_line_btn();
     }
     @Then("Verify submit for approval button for remove product")
     public void verify_submit_for_approval_button_for_remove_product()

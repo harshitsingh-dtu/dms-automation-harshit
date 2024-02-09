@@ -27,11 +27,11 @@ Feature: Validation for Query Builder
     And User will be redirected to Add Edit query screen
     When User gives the query name on Add Edit screen
       |query name|
-      |auto_test_13th|
+      |auto_test___|
     And User clicks on Add query block
     And User selects the field operator and value
       |field|operator|value|
-      |Document ID|= |4W-814284-A|
+      |Document ID|= |4W-007510-A|
     Then User clicks on Apply
 
   Scenario: Verify User is able to create a query and save it
@@ -40,11 +40,11 @@ Feature: Validation for Query Builder
     And User will be redirected to Add Edit query screen
     When User gives the query name on Add Edit screen
       |query name|
-      |auto_test1234|
+      |auto_test1235554|
     And User clicks on Add query block
     And User selects the field operator and value
       |field|operator|value|
-      |Document ID|= |4W-814284-A|
+      |Document ID|= |4W-007510-A|
     Then User clicks on save and apply
 
   Scenario: Verify User is able to remove a query block
@@ -53,10 +53,10 @@ Feature: Validation for Query Builder
     And User will be redirected to Add Edit query screen
     When User will select a existing query from Add Edit screen
       |query block|
-      |testing|
+      |auto_test123|
     And User will be able to remove a query block
       |field|
-      |Document Type|
+      |Document id|
 
   Scenario: Verify user is able to apply existing query
     Given User is on the all document screen
@@ -64,7 +64,7 @@ Feature: Validation for Query Builder
     And User will be redirected to Add Edit query screen
     When User will select a existing query from select query dropdown on document screen
       |query block|
-      |testing|
+      |auto_test123|
     Then User clicks on Apply
 
   Scenario: Verify error when not given query name
@@ -74,7 +74,7 @@ Feature: Validation for Query Builder
     And User clicks on Add query block
     And User selects the field operator and value
       |field|operator|value|
-      |Document ID|= |4W-767755-A|
+      |Document ID|= |4W-007510-A|
     Then User clicks on save and apply
     And User gets an error on the Add Edit screen
 
@@ -99,6 +99,6 @@ Feature: Validation for Query Builder
     And User clicks on Add query block
     And User performs multiple Add query block
       |field|operator|value|condition|
-      |Document ID|= |4W-814284-A|AND|
-      |Document ID|= |4W-235389-A|null|
+      |Document ID|= |4W-241962-A |AND|
+      |Document ID|= |4W-675352-A|null|
     Then User clicks on save and apply

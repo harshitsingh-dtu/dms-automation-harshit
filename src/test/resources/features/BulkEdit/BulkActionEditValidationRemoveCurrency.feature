@@ -130,9 +130,3 @@ Feature: Workflow for Bulk Action Edit remove currency validation
     And Verify next button and click
     And verify back button
     And verify Confirmation popup
-
-#    And Verify user able to select product family
-#    And Verify user able to select product
-#    And user is able to click on remove product line
-#    And Verify submit for approval button
-

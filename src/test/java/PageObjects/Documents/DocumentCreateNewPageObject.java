@@ -140,10 +140,13 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade searchRemoveCurrency;
     @FindBy(xpath ="//div[contains(@class,'card card-select')]")
     private WebElementFacade searchedRemoveCurrency;
-    @FindBy(xpath = "//div[@role='alert']//div[text()='Document workflow updated successfully']")
-    private WebElementFacade checkNotification_documentDraft;
-    @FindBy(xpath = "//div//button[text()='Save as Draft']")
-    private WebElementFacade saveDraft_Button;
+    @FindBy(xpath ="//div[@class='doc-create-content']//div[text()='Create new document']")
+    private WebElementFacade createNewDocumentText;
+    @FindBy(xpath ="//h2//span[text()='Lite users alert']")
+    private WebElementFacade liteUserAlertPopup;
+    @FindBy(xpath ="//input[@placeholder='Enter email 1']")
+    private WebElementFacade enterEmail1_input;
+
 
 
 
@@ -154,6 +157,19 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void clickNewDocument(){
         Assert.assertTrue(createNewDocument.isVisible());
         createNewDocument.waitUntilClickable().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        log.info("Clicked on Create New Document");
+    }
+    public void validate_createdocumentscreen(){
+        try{
+            createNewDocumentText.waitUntilVisible();
+            Assert.assertEquals("Create new document", createNewDocumentText.getText().trim());
+            log.info("Validated create new document screen");
+        }
+        catch (Exception e){
+            log.error("Unable to validate create new document screen" +e);
+            Assert.fail();
+        }
     }
     public void user_select_document_type(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -237,6 +253,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
     public void clickNextbtn(){
         next_btn.waitUntilClickable().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     public void dragAndDrop(WebElement from, WebElement to) {
         JavascriptExecutor js = (JavascriptExecutor) getDriver();
@@ -262,9 +279,11 @@ public class DocumentCreateNewPageObject extends PageObject {
             approvalWorkflow_btn.waitUntilPresent();
             dragAndDrop(PB1_participant, approvalSeq1);
             next_btn.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
         }catch (Exception e){
             if (submitforapproval_btn.isVisible()){
                 submitforapproval_btn.click();
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
             }
             else {
                 log.info("Unable to select Approval Workflow-->"+e);
@@ -280,6 +299,7 @@ public class DocumentCreateNewPageObject extends PageObject {
             enforceammendment.waitUntilClickable().click();
             enforcetermination.waitUntilClickable().click();
             next_btn.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(6)).build().perform();
         }catch (Exception e){
             if (submitforapproval_btn.isVisible()){
                 submitforapproval_btn.click();
@@ -294,18 +314,22 @@ public class DocumentCreateNewPageObject extends PageObject {
         Map<String, String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
-            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
             if(textboxLegalTerms.isVisible()) {
                 textboxLegalTerms.click();
-                textboxLegalTerms.clear();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                withAction().moveToElement(textboxLegalTerms).doubleClick().sendKeys(Keys.BACK_SPACE).build().perform();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
             }
             withAction().moveToElement(textboxLegalTerms).click().sendKeys(dataTable.get("Legal Terms")).build().perform();
-            // typeInto(textboxLegalTerms,dataTable.get("Legal Terms"));
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
 
             if (submitforapproval_btn.isVisible()){
                 submitforapproval_btn.click();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
             } else if (next_btn.isVisible()) {
                 next_btn.click();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
             }
 
         }catch (Exception e){
@@ -324,6 +348,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void clickSelectAuthScope(){
         try{
             AuthScope_tab.waitUntilVisible();
+            AuthScope_tab.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
         }catch (Exception e){
             log.error("Unable to click Auth Scope-->"+e);
             Assert.fail();
@@ -335,6 +361,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
             withAction().moveToElement(AuthProducts_group).click().sendKeys(dataTable.get("Auth Product Group")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
         }catch (Exception e){
             log.error("Unable to click Auth Scope-->"+e);
             Assert.fail();
@@ -348,6 +375,7 @@ public class DocumentCreateNewPageObject extends PageObject {
             authCurrencies.waitUntilVisible().click();
             currenciesGroup.waitUntilVisible().click();
             withAction().moveToElement(currenciesGroup).click().sendKeys(dataTable.get("Currencies Group")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
             withAction().moveToElement(submit_btn).click().build().perform();
         }catch (Exception e){
             log.error("Unable to select Currency Group-->"+e);
@@ -360,6 +388,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
             withAction().moveToElement(authTenorValue).click().sendKeys(dataTable.get("Auth Value")).pause(Duration.ofSeconds(3)).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.error("Unable to select Auth Value-->"+e);
             Assert.fail();
@@ -382,6 +411,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             addAuthLine.waitUntilVisible().click();
             next_btn.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(20)).build().perform();
         }catch (Exception e){
             log.error("Unable to add auth line and click next-->"+e);
             Assert.fail();
@@ -460,14 +490,17 @@ public class DocumentCreateNewPageObject extends PageObject {
             withAction().moveToElement(excludeCLS_tab).click().sendKeys(dataTable.get("Exclude CLS")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             addLimit_btn.waitUntilVisible().click();
             next_btn.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(10)).build().perform();
         }catch (Exception e){
             log.error("Unable to input Exclude CLS-->"+e);
             Assert.fail();
         }
     }
     public void clickPreviewAndSubmit(){
-        previewAndSubmit_tab.waitUntilVisible();
+        previewAndSubmit_tab.waitUntilVisible().click();
         submitforapproval_btn.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(6)).build().perform();
+        log.info("Submitted the document successfully");
     }
     // Started from hare
     public void templatesDropdown(){
@@ -489,6 +522,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             select_temp_input_box.isVisible();
             withAction().moveToElement(select_temp_input_box).click().sendKeys(dataTable.get("Templates")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            log.info("Template selected successfully");
 
         }catch (Exception e){
             log.error("Template is not in list-->"+e);
@@ -497,12 +531,14 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
     public void verify_temp_preview(){
         temp_preview.isVisible();
+        log.info("Template preview is visible");
     }
     public void verify_prefilled_data()
     {
         try{
             approval_workflow.waitUntilVisible();
             approval_workflow.click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.error("Unable to open Approval workflow -->"+e);
             Assert.fail();
@@ -511,6 +547,7 @@ public class DocumentCreateNewPageObject extends PageObject {
             withAction().pause(Duration.ofSeconds(3)).build().perform();
             enforcement_rule.waitUntilVisible();
             enforcement_rule.click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.error("Unable to open Approval workflow -->"+e);
             Assert.fail();
@@ -519,6 +556,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             legal_term.waitUntilVisible();
             legal_term.click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.error("Unable to open Approval workflow -->"+e);
             Assert.fail();
@@ -548,6 +586,7 @@ public class DocumentCreateNewPageObject extends PageObject {
             searchSelectCurrency.type(updated_currencyList.get(begin));
             if (searchedCurrency.isVisible()){
                 searchedCurrency.click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
             }
             else {
                 Assert.assertTrue(currency_nodata.isVisible());
@@ -564,26 +603,30 @@ public class DocumentCreateNewPageObject extends PageObject {
             if (searchedRemoveCurrency.isVisible()){
                 withAction().pause(Duration.ofSeconds(3)).build().perform();
                 searchedRemoveCurrency.click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
             } else if (currency_nodata.isVisible()) {
                 continue;
             }
         }
-
-
     }
-    public void checkNotificationfornewdocumentdraft(){
-        try {
-            approvalWorkflow_btn.waitUntilPresent();
-            dragAndDrop(PB1_participant, approvalSeq1);
-            saveDraft_Button.waitUntilVisible();
-            saveDraft_Button.waitUntilClickable().click();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            Assert.assertEquals("Document workflow updated successfully", checkNotification_documentDraft.getText().trim());
-            log.info("Get the notification for new document draft");
+
+    public void validate_EmailPopup(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            liteUserAlertPopup.waitUntilVisible();
+            Assert.assertTrue(liteUserAlertPopup.isVisible());
+            withAction().moveToElement(enterEmail1_input).click().sendKeys(dataTable.get("Enter Email 1")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            submit_btn.click();
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
+            log.info("Document created successfully with lite user");
         }
-         catch (Exception e){
-                log.error("Unable to get the notification for new document draft");
-                Assert.fail();
-            }
-        }}
+        catch (Exception e){
+            log.error("Unable to create document with lite user" +e);
+            Assert.fail();
+        }
+    }
+
+}
 

@@ -112,7 +112,7 @@ public class UserManagementPageObject extends PageObject {
 
     public void navigateToUserManagement() {
         try {
-            navigation_btn.waitUntilVisible();
+            navigation_btn.waitUntilClickable();
             navigation_btn.click();
             act.moveToElement(usermanagement_btn).click().pause(Duration.ofSeconds(3)).build().perform();
             log.info("Clicked on user management button");
@@ -174,7 +174,7 @@ public class UserManagementPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             Assert.assertTrue(filter_organization.isVisible());
-            withAction().moveToElement(filter_organization).click().sendKeys(dataTable.get("organization")).build().perform();
+            withAction().moveToElement(filter_organization).click().sendKeys(dataTable.get("organisation")).build().perform();
             withAction().pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(3)).build().perform();
         }catch (Exception e){log.error("Not able to set the organization filter"+e);

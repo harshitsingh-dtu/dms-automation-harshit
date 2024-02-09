@@ -2,11 +2,12 @@ Feature: Authentication and authorization of the login screen
   Scenario: verify valid login
     Given user types in the email id
       |email id|
-      |abheek.babel@ihsmarkit.com|
+      |app_svc_user@osttra.com|
     And user types in the password and submit
       |password|
-      |Dummy@123456|
+      |dummy_pass|
     Then user profile is visible on the screen after successful login
+
 
   Scenario:verify invalid login with wrong email
     Given user types in the wrong email id
@@ -17,10 +18,11 @@ Feature: Authentication and authorization of the login screen
       |dummy_pass|
     Then User not found alert should be visible
 
+
   Scenario: verify invalid login with wrong password
     Given user types in the email id
       |email id|
-      |gydmfbsjoh@bear.com|
+      |harsh.kaushik@osttra.com|
     And user types in the wrong password and submit
       |password|
       |dummy_passss|
@@ -61,15 +63,3 @@ Feature: Authentication and authorization of the login screen
       |password|
       |dummy_pass|
     Then Verify if user is able to login after pressing enter key
-
-
-#
-#  @smoke
-#Scenario: Verify user is able to login
-#  Given urn
-#    And login
-#    And redirect
-#    When  create button c,lick
-#    And details
-#    Then redirect screen
-#    And informatiob

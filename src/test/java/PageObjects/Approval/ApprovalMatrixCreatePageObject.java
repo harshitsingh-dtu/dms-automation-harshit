@@ -58,7 +58,7 @@ public class ApprovalMatrixCreatePageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             Assert.assertTrue(organization_filter_txt.isVisible());
-            act.moveToElement(organization_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("organization filter")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            act.moveToElement(organization_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("organisation name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.error("unable to input in the organization filter-->"+e);
             Assert.fail();

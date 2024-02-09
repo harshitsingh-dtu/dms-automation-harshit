@@ -31,7 +31,13 @@ public class ApprovalGroupsValidationStep extends PageObject {
 
     @Then("User should be able to see headers of approval Group table")
     public void user_should_be_able_to_see_headers_of_approval_group_table() throws Throwable {
-        approvalgroupPageObject.checkiflistingpageHeaders();
+        Assert.assertTrue(approvalgroupPageObject.getGroupname_col().isVisible());
+        Assert.assertTrue(approvalgroupPageObject.getOrganizationName_col().isVisible());
+        Assert.assertTrue(approvalgroupPageObject.getLEIsName_col().isVisible());
+        Assert.assertTrue(approvalgroupPageObject.getOrgType_col().isVisible());
+        Assert.assertTrue(approvalgroupPageObject.getNoOfUsers_col().isVisible());
+        Assert.assertTrue(approvalgroupPageObject.getCreatedOn_col().isVisible());
+        Assert.assertTrue(approvalgroupPageObject.getAction_col().isVisible());
     }
     @When("User clicks on update button")
     public void user_clicks_on_update_button()  {

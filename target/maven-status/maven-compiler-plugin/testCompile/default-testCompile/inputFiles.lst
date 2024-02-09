@@ -32,6 +32,7 @@ C:\projects\Ostra_DMS\src\test\java\stepDefinations\PlatformServicesStep\LegacyU
 C:\projects\Ostra_DMS\src\test\java\PageObjects\Documents\DocumentPageObject.java
 C:\projects\Ostra_DMS\src\test\java\PageObjects\UserManagement\UserManagementEditDetailsPageObject.java
 C:\projects\Ostra_DMS\src\test\java\PageObjects\DocumentTemplate\DocumentTemplateUpdatePageObject.java
+C:\projects\Ostra_DMS\src\test\java\PageObjects\Documents\BasicFilteringPageObject.java
 C:\projects\Ostra_DMS\src\test\java\stepDefinations\OrgManagementStep\OrgManagementValidationWorkflowStep.java
 C:\projects\Ostra_DMS\src\test\java\stepDefinations\PlatformServicesStep\PlatformUsersStep.java
 C:\projects\Ostra_DMS\src\test\java\PageObjects\ProductGroup\ProductGroupUpdatePageObject.java

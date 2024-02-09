@@ -1,7 +1,7 @@
 @DMS-990
 @dmsphase1
 @bulkedit
-@TC--->#
+
 Feature: Workflow for Bulk Edit Reject Validation
 
   Scenario: User is able to bulk approve the documents
@@ -22,12 +22,7 @@ Feature: Workflow for Bulk Edit Reject Validation
     And click on Reject button
 
 
-#     Then User will select doc type for terminate
-#      | Doc Type |
-#      | 4 way   |
-#    Then User will select acting as LEIs for terminate
-#      | Acting as      |
-#        | OSTTRA |
+
 
 
 

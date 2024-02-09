@@ -36,6 +36,8 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
 
     @FindBy(xpath = "//tr[1]//button[text()='Update']")
     private WebElementFacade update_btn;
+    @FindBy(xpath = "//div[text()='Update approval matrix']")
+    private WebElementFacade Update_approval_matrix_header_text;
     @FindBy(xpath = "//label[contains(text(),'Document action')]")
     private WebElementFacade documentAction_filter_txt;
     @FindBy(xpath = "//input[@placeholder='Select action']")
@@ -61,6 +63,7 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
             approvalGroups_filter_txt.isVisible();
             Assert.assertTrue(approvalGroups_filter_txt.isVisible());
             act.moveToElement(approvalGroups_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("approval groups")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
             add_btn();
 
         }catch (Exception e){

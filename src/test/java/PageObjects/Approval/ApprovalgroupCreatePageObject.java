@@ -66,10 +66,10 @@ public class ApprovalgroupCreatePageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {organizationname_box.waitUntilClickable();
-            act.moveToElement(organizationname_box).click().sendKeys(dataTable.get("organization name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(organizationname_box).click().sendKeys(dataTable.get("organisation name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
         }
         catch (Exception e){
-            log.error("Unable to fill in the organization name -->"+e);
+            log.error("Unable to fill in the organisation name -->"+e);
             Assert.fail();
         }
     }

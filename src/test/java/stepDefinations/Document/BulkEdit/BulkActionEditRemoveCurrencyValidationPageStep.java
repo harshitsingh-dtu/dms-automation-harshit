@@ -59,11 +59,12 @@ public class BulkActionEditRemoveCurrencyValidationPageStep extends PageObject
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertTrue(bulkActionEditRemoveCurrencyPageObject.getDocument_id().isVisible());
         Assert.assertTrue(bulkActionEditRemoveCurrencyPageObject.getDocument_Version_id().isVisible());
+        Assert.assertTrue(bulkActionEditRemoveCurrencyPageObject.getDocument_status().isVisible());
     }
     @Then("Verify search functionality by Document ID")
     public void verify_search_functionality_by_document_id(DataTable table) {
         bulkActionEditRemoveCurrencyPageObject.varify_search_functionality_for_doc_id(table);
-            }
+    }
     @Then("Verify search functionality by Document Version ID")
     public void verify_search_functionality_by_document_version_id(DataTable table) {
         bulkActionEditRemoveCurrencyPageObject.varify_search_functionality_for_doc_version_id(table);
@@ -104,8 +105,8 @@ public class BulkActionEditRemoveCurrencyValidationPageStep extends PageObject
     @Then("verify back button")
     public void verify_back_button()
     {
-       Assert.assertTrue(bulkActionEditRemoveCurrencyPageObject.getBack_btn().isVisible());
-       bulkActionEditRemoveCurrencyPageObject.Click_back_button();
+        Assert.assertTrue(bulkActionEditRemoveCurrencyPageObject.getBack_btn().isVisible());
+        bulkActionEditRemoveCurrencyPageObject.Click_back_button();
     }
     @Then("verify Confirmation popup")
     public void verify_Confirmation_popup()

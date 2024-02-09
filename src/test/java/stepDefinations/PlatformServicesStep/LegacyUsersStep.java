@@ -117,9 +117,11 @@ public class LegacyUsersStep extends PageObject {
     }
 
     @And("user is able to Search for legacy user and set status on the legal users listing screen")
-    public void type_Search_for_legacy_user_and_set_status_on_the_legal_users_listing_screen(DataTable datatable){
-        legalUsersPageObject.SearchforLegacyuser(datatable);
-        legalUsersPageObject.SetStatusforlegacyusers(datatable);
+    public void type_Search_for_legacy_user_and_set_status_on_the_legal_users_listing_screen(DataTable table){
+        legalUsersPageObject.Statusforlegacyusers(table);
+        legalUsersPageObject.SearchforLegacyuser(table);
+
+
     }
 
     @When("User click on Create map in Platform button on the legal users listing screen")
@@ -132,6 +134,25 @@ public class LegacyUsersStep extends PageObject {
         legalUsersPageObject.Clickoncreatenewuserinplatformonuserdoesnotexistinplatformpopup();
     }
 
+    @When("Check if popup is present stop else add Legacy user")
+    public void check_if_popup_is_present_stop_else_add_legacy_user()
+    {
+        legalUsersPageObject.check_popup_is_present_or_not();
+    }
+    @When("User is on create new Platform Users")
+    public void user_is_on_create_new_platform_users()
+    {
+        Assert.assertTrue(legalUsersPageObject.getCeate_new_platform_user_page_header_text().isVisible());
+    }
+
+    @When("Fill data to create new Platform User")
+    public void fill_data_to_create_new_platform_user(DataTable table)
+    {
+        legalUsersPageObject.insert_email(table);
+        legalUsersPageObject.insert_first_name(table);
+        legalUsersPageObject.insert_last_name(table);
+        legalUsersPageObject.insert_parent_org_name(table);
+    }
     @Then("user enter parent org on Create new platform user screen")
     public void Enterparentorg(DataTable datatable){
         platformUsersPageObject.typeParentOrg(datatable);

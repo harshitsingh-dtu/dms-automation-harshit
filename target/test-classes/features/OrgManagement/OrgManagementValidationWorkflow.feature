@@ -1,4 +1,3 @@
-@DMS-13
 @dmsphase1
 @smoke @orgmanagement
 Feature: Workflow of Organization Management Validation

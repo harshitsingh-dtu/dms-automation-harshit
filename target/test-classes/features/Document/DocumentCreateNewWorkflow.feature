@@ -6,7 +6,7 @@ Feature: Workflow for Create New Document
   Scenario: Create Document screen has all the elements
     Given User is on Document Page
     Then User clicks on Create New Document
-    #Then User will be able to see all the elements on the Create New Document screen
+    Then User will be able to see all the elements on the Create New Document screen
 
   Scenario: User is able to create a new document and is approved
     Given User is on Document Page
@@ -15,21 +15,21 @@ Feature: Workflow for Create New Document
       | Document Type | Acting As |
       | 4 Way         | PB        |
     When User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
-      | Prime Broker 1 | Clients 1                       | Prime Broker 2      | Clients 2            |
-      |anand bhawan |1355 STORM PARKWAY LLC|AWC Process Solutions Ltd.|osttra|
+      | Prime Broker 1 | Clients 1  | Prime Broker 2 | Clients 2 |
+      |CITIGROUP INC.|AWC Process Solutions Ltd.|OSTTRA|APPLE SURAIDO FITTINGS PRIVATE LIMITED|
     Then User clicks on Next button
     Then User select participants in Approval workflow
     Then User select rules in Enforcement rule
     Then User enters terms in Legal Terms
       | Legal Terms      |
-      | Sample test text |
+      | Sample test |
     Then User add Auth line in Auth Scope
     * User will select Auth Product Group
       | Auth Product Group |
-      |TestDemoTemp0802|
+      |Sample_test1|
     * User will add Currencies
       | Currencies Group |
-      |qa currency group|
+      |sample_currency2|
     * User will input Auth Tenor value
       | Auth Value |
       | 3          |
@@ -58,7 +58,6 @@ Feature: Workflow for Create New Document
       | No          |
     Then User Final Preview & Submit the Document
 
-  @TC-195 @TC-1429 @TC-1234 @TC-1234 @TC-1234 @TC-1234
 
   Scenario: Verify User is able to search Document templates while creating a new document
     Given User is on Document Page
@@ -68,11 +67,11 @@ Feature: Workflow for Create New Document
       | 4 Way         | PB        |
     When User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
       | Prime Broker 1 | Clients 1                       | Prime Broker 2      | Clients 2            |
-      |Acuitas Group Holdings LLC |1355 STORM PARKWAY LLC|CITIGROUP INC.|osttra|
+      |ANAND BHAWAN |OSTTRA|CITIC Capital China Partners III, L.P.|3243575 CANADA INC.|
     When Verify Document templates dropdown
     When Verify user is able to select Templates
       |Templates|
-      |Atuto_Test_Temp|
+      |Automation_12_qa|
 
   Scenario: Verify User is able to preview Document templates  while creating a new document
     Given User is on Document Page
@@ -82,7 +81,7 @@ Feature: Workflow for Create New Document
       | 4 Way         | PB        |
     When User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
       | Prime Broker 1 | Clients 1                       | Prime Broker 2      | Clients 2            |
-      |Acuitas Group Holdings LLC |1355 STORM PARKWAY LLC|CITIGROUP INC.|osttra|
+      |Acuitas Group Holdings LLC |1355 STORM PARKWAY LLC|CITIC Capital China Partners III, L.P.|OSTTRA|
     When Verify Document templates dropdown
     When Verify user is able to select Templates
       |Templates|
@@ -98,7 +97,7 @@ Feature: Workflow for Create New Document
       | 4 Way         | PB        |
     When User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
       | Prime Broker 1 | Clients 1                       | Prime Broker 2      | Clients 2            |
-      |Acuitas Group Holdings LLC |1355 STORM PARKWAY LLC|CITIGROUP INC.|osttra|
+      |CITIC Capital China Partners III, L.P.|1355 STORM PARKWAY LLC|JPMorgan Evergreen Fund |Acuitas Group Holdings LLC|
     When Verify Document templates dropdown
     When Verify user is able to select Templates
       |Templates|
@@ -106,19 +105,17 @@ Feature: Workflow for Create New Document
     When Verify user is able to see Template Preview
     When Verify ApprovalWorkflow , Enforcement Rule , Legal Term Text and dropdown button are visible of templates
     When verify prefilled data
-#    Then User clicks on Next button
-#    Then Verify user is on Edit Document page
 
-#Change parties combination should be unique
+
   Scenario: Verify reset currency changes in auth scope
     Given User is on Document Page
     Then User clicks on Create New Document
     Then User select document type,acting as
       | Document Type | Acting As |
-      | 4 Way         | Client      |
+      | 4 Way         | PB      |
     When User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
       | Prime Broker 1 | Clients 1                       | Prime Broker 2      | Clients 2 |
-      |osttra|BANK OF AMERICA CORPORATION|CIMPRESS PUBLIC LIMITED COMPANY |ASTARCAPITAL LTD|
+      |JPMorgan Evergreen Fund|AWC Process Solutions Ltd.|Acuitas Group Holdings LLC|ANAND BHAWAN|
     Then User clicks on Next button
     Then User add Auth line in Auth Scope
     Then Verify user able to add currency
@@ -126,9 +123,9 @@ Feature: Workflow for Create New Document
       |AED|
       |BHD|
       |BIF|
+      |CMP|
     Then Verify user able to remove currency
       |remove currency list|
       |BHD|
       |BIF|
     And User will submit the changes
-    And User clicks on Next button

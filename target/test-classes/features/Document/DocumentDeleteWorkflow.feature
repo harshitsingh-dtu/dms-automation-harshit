@@ -3,10 +3,9 @@
 @dmsphase1
 Feature: Workflow for Delete Document
 
-
   Scenario: User is able to delete a Document
     Given User will go to Document screen
     And User will search the document to be deleted
       | Document Version ID |
-      |4W-055221-A-001|
+      |4W-408535-A-001|
     Then User will be click on delete icon from action column for the document

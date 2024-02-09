@@ -49,7 +49,9 @@ public class DocumentTrackPageObject extends PageObject {
     public void verify_TrackStatus() {
         try {
             if (track_status.waitUntilPresent().isVisible()){
-                Assert.assertTrue(track_status.isVisible());
+                Serenity.reportThat("Document status is " + track_status.getText(),
+                        () -> Assert.assertTrue(track_status.isVisible()));
+                log.info("Successfully able to track the status");
             }
             else {
                 Assert.assertTrue(notFound_text.getText().trim().equalsIgnoreCase("no record found"));

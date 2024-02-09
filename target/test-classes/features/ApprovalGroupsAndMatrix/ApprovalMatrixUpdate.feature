@@ -4,7 +4,7 @@
 @dmsphase1
 Feature: Approval matrix update workflow
 
-  @TC-1409 @Bug/DMS-1377*
+  @TC-1409 @Bug/DMS-1377
   Scenario: Update screen validations
     Given user is on approval matrix listing screen
     When user seaches for a approval matrix
@@ -13,7 +13,7 @@ Feature: Approval matrix update workflow
     Then user clicks on the update button
     And user reaches on the update screen of the approval matrix
 
-  @TC-1413*
+  @TC-1413
   Scenario: verify information on update/edit approval matrix page
     Given user is on approval matrix listing screen
     When user seaches for a approval matrix
@@ -24,7 +24,7 @@ Feature: Approval matrix update workflow
     And User will see document action dropdown
     And User will see approval groups dropdown
 
-  @TC-1421*
+  @TC-1421
   Scenario: user is able to update approval matrix
     Given user is on approval matrix listing screen
     When user seaches for a approval matrix
@@ -36,7 +36,7 @@ Feature: Approval matrix update workflow
       | EDIT LIMIT DECREASE| Osttra Client|
     And user will submit
 
-  @TC-0000*Befor_test_add_approval_groups_in_Document_Action*
+
   Scenario: User can remove approval groups from approval matrix
     Given user is on approval matrix listing screen
     When user seaches for a approval matrix

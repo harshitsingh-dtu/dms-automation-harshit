@@ -48,8 +48,9 @@ Feature: Validation of Platform Users functionality for platform services
     Given User redirects to the Platform users screen
     And User will click on create platform user button platform users screen
     When User will Enter User Email ID Create new platform users Screen
+#      Creating random mail using random string
       | User email ID |
-      | test1299974673@gmail.com              |
+      | 123@gmail.com|
     And Click on Submit Button Create new platform users Screen
     Then User Will able to see user Details and Legacy details connected Section
     And User will Enter First name, Last name, Contact number and Parent org in the user details Section on Create new platform users Screen

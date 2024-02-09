@@ -15,7 +15,7 @@ Feature: Document template update workflows
     Given User will go to Document template screen
     And User will search for the document template
       | Document Name    |
-      |TestDemoTemp0805|
+      |TestSampleTemp__Feb1st|
     And User will reach the document template update screen
     When User will click on the Approval Workflow tab
     Then User will use drag and drop option required for approval sequence and click next
@@ -24,5 +24,5 @@ Feature: Document template update workflows
     And User will fill the required enforcement rules and click next
     And User will fill the required legal terms
       | Legal Terms              |
-      | Test text for Legal Ter |
+      | Test for Legal Term |
     And click submit for document template

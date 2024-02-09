@@ -122,9 +122,11 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     }
     public void clickTemplateNextbtn(){
         next_btn.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     public void clickApprovalWorkflow_btn(){
         approvalWorkflow_btn.waitUntilPresent();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     public void dragAndDrop(WebElement from, WebElement to) {
         JavascriptExecutor js = (JavascriptExecutor) getDriver();
@@ -149,7 +151,9 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         try{
             approvalWorkflow_btn.waitUntilPresent();
             dragAndDrop(PB1_participant, approvalSeq1);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             next_btn.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.info("unable to Select approval Workflow-->"+e);
             Assert.fail();
@@ -177,6 +181,7 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     public void typeinto_fortermination(){
         try {
             fortermination_immediate.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
         }catch (Exception e){
             log.info("Unable to input termination type-->"+e);
             Assert.fail();
@@ -184,15 +189,18 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     }
     public void clickNext_btn(){
         next_btn.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(6)).build().perform();
     }
     public void typeintoLegalTerms(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            withAction().pause(Duration.ofSeconds(6)).build().perform();
             legalTermsTextBox.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             typeInto(legalTermsTextBox,dataTable.get("Legal Terms"));
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
         }catch (Exception e){
             log.info("unable to input Legal Terms-->"+e);
             Assert.fail();
@@ -200,8 +208,12 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     }
     public void clickSubmit_btn(){
         submit_btn.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        log.info("Clicked on submit for new document template");
     }
     public void clickSaveAsDraftbtn() {
         saveAsDraft_btn.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        log.info("Clicked on Save as draft");
     }
 }

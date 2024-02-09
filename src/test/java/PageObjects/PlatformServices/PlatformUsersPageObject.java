@@ -7,6 +7,7 @@ import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
+import org.apache.commons.lang3.RandomStringUtils;
 import org.junit.Assert;
 import org.openqa.selenium.Keys;
 
@@ -202,10 +203,11 @@ public class PlatformUsersPageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        String s = RandomStringUtils.randomAlphabetic(3);
         try {
             withAction().pause(Duration.ofSeconds(3)).build().perform();
             Assert.assertEquals(Create_new_plateform_user_text.getText(), "Create new platform users");
-            withAction().moveToElement(typeuseremailID).click().sendKeys(dataTable.get("User email ID")).pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(typeuseremailID).click().sendKeys(s+dataTable.get("User email ID")).pause(Duration.ofSeconds(2)).build().perform();
         } catch (Exception e) {
             log.error("unable tp type User Email Id" + e);
             Assert.fail();
@@ -260,7 +262,7 @@ public class PlatformUsersPageObject extends PageObject {
             typeParantOrgname.waitUntilVisible().clear();
             withAction().moveToElement(typeParantOrgname).click().sendKeys(dataTable.get("Parent Org")).pause(Duration.ofSeconds(2)).build().perform();
             withAction().sendKeys(Keys.ARROW_DOWN,Keys.ENTER).build().perform();
-            withAction().pause(Duration.ofSeconds(4)).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
         } catch (Exception e) {
             log.error("unable to type Parent Org " + e);
             Assert.fail();
@@ -271,14 +273,14 @@ public class PlatformUsersPageObject extends PageObject {
         try{
             Assert.assertTrue(SubmitButton_for_Createnewplatformuser.isVisible());
             SubmitButton_for_Createnewplatformuser.waitUntilVisible().click();
-            withAction().pause(Duration.ofSeconds(4)).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             if(successpopup_for_Createnewplatformuser.isVisible()) {
 //                Assert.assertEquals(successpopup_for_Createnewplatformuser.getText(), "success");
                 NoButton_of_Doyouwanttocreateanotheruserinplatform.click();
             }else {
                 log.info("new platform user is not created successfully");
             }
-            withAction().pause(Duration.ofSeconds(4)).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
         }catch (AssertionError e){
             log.error("New Platform user is not created");
             Assert.fail();
@@ -303,4 +305,3 @@ public class PlatformUsersPageObject extends PageObject {
 
 
 }
-

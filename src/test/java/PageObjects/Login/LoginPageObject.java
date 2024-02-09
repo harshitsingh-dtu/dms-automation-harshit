@@ -252,7 +252,7 @@ public class LoginPageObject extends PageObject {
         try {
             typeInto(username,email.get(1));
             log.info("Types in the username");
-//          submit.click();
+            submit.click();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             String Resetlinktext=resetLinkPopup.getText().trim();
             if (Resetlinktext.equalsIgnoreCase("A password reset link has been sent to your email. Please check your inbox.")){
@@ -280,11 +280,3 @@ public class LoginPageObject extends PageObject {
     }
 
 }
-
-
-
-
-
-
-
-

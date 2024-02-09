@@ -71,8 +71,11 @@ public class CurrencygroupCreateNewPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
 
         try {
-            organizationName.clear();
-            act.moveToElement(organizationName).click().sendKeys(dataTable.get("organisation name")).pause(Duration.ofSeconds(4)).sendKeys(Keys.ARROW_DOWN,Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            organizationName.waitUntilClickable().clear();
+//            withAction().moveToElement(organizationName).click().sendKeys(dataTable.get("organisation name")).pause(Duration.ofSeconds(4)).sendKeys(Keys.ARROW_DOWN,Keys.ARROW_DOWN,Keys.ENTER).build().perform();
+            withAction().moveToElement(organizationName).click().sendKeys(dataTable.get("organisation name")).pause(Duration.ofSeconds(4)).build().perform();
+            withAction().sendKeys(Keys.ARROW_DOWN,Keys.ARROW_DOWN,Keys.ENTER).build().perform();
         }catch (Exception e){
             log.error("Not able to typpe in the organization name");
         }

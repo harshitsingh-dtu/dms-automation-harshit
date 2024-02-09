@@ -40,6 +40,8 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
     private WebElementFacade document_Version_id;
     @FindBy(xpath = "(//input[@placeholder='Search'])[2]")
     private WebElementFacade search_document_version_id;
+    @FindBy(xpath = "//th[text()='Document Status']")
+    private WebElementFacade document_status;
     @FindBy(xpath = "//div[@class='link']")
     private WebElementFacade searched_document_version_id;
     @FindBy(xpath = "(//input[@type='checkbox'])[2]")
@@ -132,24 +134,24 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
 
-      try {
-          withAction().pause(Duration.ofSeconds(2)).build().perform();
-          search_document_id.waitUntilVisible();
-          search_document_id.type(dataTable.get("Document ID"));
-          withAction().pause(Duration.ofSeconds(2)).build().perform();
-          Assert.assertTrue(searched_document_id.isVisible());
-          Assert.assertEquals(searched_document_id.getText(),dataTable.get("Document ID"));
-          withAction().pause(Duration.ofSeconds(2)).build().perform();
-          search_document_id.clear();
+        try {
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            search_document_id.waitUntilVisible();
+            search_document_id.type(dataTable.get("Document ID"));
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            Assert.assertTrue(searched_document_id.isVisible());
+            Assert.assertEquals(searched_document_id.getText(),dataTable.get("Document ID"));
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            search_document_id.clear();
 
 
 
 
-      }
-      catch (Exception e){
-          log.info("Search functionality is not working for Document ID" + e);
-          Assert.fail();
-      }
+        }
+        catch (Exception e){
+            log.info("Search functionality is not working for Document ID" + e);
+            Assert.fail();
+        }
 
     }
 
@@ -197,7 +199,7 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
             log.info("unable to select Document by ID" + e);
             Assert.fail();
         }
-        }
+    }
     public void Validate_Add_currency(List<String> updated_currencyList) {
 
         for (int begin=1;begin<updated_currencyList.size();begin++){
@@ -255,5 +257,4 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
 
 
 }
-
 

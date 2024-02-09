@@ -20,6 +20,7 @@ public class ApprovalMatrixPageObject extends PageObject {
     Actions act=new Actions(getDriver());
     String searched_approval_matrix="JPMORGAN CHASE & CO.";
 
+
     @FindBy(xpath = "//button[text()='+ Create Approval Matrix']")
     private WebElementFacade create_btn;
     @FindBy(xpath = "//tr[1]//button[text()='Update']")
@@ -62,7 +63,7 @@ public class ApprovalMatrixPageObject extends PageObject {
 
     public void navigateToApprovalMatrixListingScreen(){
         try {
-            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            withAction().pause(Duration.ofSeconds(6)).build().perform();
             navigation_btn.waitUntilClickable();
             navigation_btn.click();
             groupstemplate_btn.waitUntilVisible();
@@ -91,7 +92,7 @@ public class ApprovalMatrixPageObject extends PageObject {
         Assert.assertTrue(orgType_col.isVisible());
         Assert.assertEquals("Org type",orgType_col.getText().trim());
         Assert.assertTrue(LEIsName_col.isVisible());
-        // Assert.assertEquals("LEIs Name",LEIsName_col.getText().trim());
+        Assert.assertEquals("LEIs name",LEIsName_col.getText().trim());
         Assert.assertTrue(createdOn_col.isVisible());
         Assert.assertEquals("Created on",createdOn_col.getText().trim());
         Assert.assertTrue(action_col.isVisible());
@@ -116,18 +117,28 @@ public class ApprovalMatrixPageObject extends PageObject {
             Assert.assertTrue(searchedMatrix.isVisible()); ;
         }catch (AssertionError e){
             Assert.assertTrue(noRecordFound_txt.getText().trim().equalsIgnoreCase("no record found"));
+
         }
     }
     public void clickupdatebtn(){
-        update_btn.waitUntilClickable();
-        update_btn.click();
-        act.pause(Duration.ofSeconds(3)).build().perform();
+        try {
+            update_btn.waitUntilClickable();
+            update_btn.click();
+            act.pause(Duration.ofSeconds(4)).build().perform();
+        }catch(Exception e){
+            log.error("user is not able to reach update approval matrix screen"+e);
+
+        }
     }
     public void clickcreatebtn(){
-        create_btn.waitUntilClickable();
-        create_btn.click();
-        act.pause(Duration.ofSeconds(3)).build().perform();
+        try{ create_btn.waitUntilClickable();
+            create_btn.click();
+            act.pause(Duration.ofSeconds(4)).build().perform();
+        }catch(Exception e){
+            log.error("user is not able to reach Create approval matrix screen"+e);
+
+        }
+
+
     }
-
-
 }

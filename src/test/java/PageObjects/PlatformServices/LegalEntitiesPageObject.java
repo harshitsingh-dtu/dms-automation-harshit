@@ -77,6 +77,12 @@ public class LegalEntitiesPageObject extends PageObject {
     @FindBy(xpath = "//tr//th//div[text()='Parent LEI ID']")
     private WebElementFacade viewscreen_parentorg_column_action;
 
+    //2/7/24
+    @FindBy(xpath = "//td[text()='Child']")
+    private WebElementFacade legalEntityTypeResult;
+    @FindBy(xpath = "(//td)[5]")
+    private WebElementFacade parentOrgResult;
+
 
 
 
@@ -130,7 +136,7 @@ public class LegalEntitiesPageObject extends PageObject {
             List<Map<String, String>> data = table.asMaps(String.class, String.class);
             Map<String, String> dataTable_map = data.get(0);
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-            withAction().moveToElement(filter_parentOrgs).click().sendKeys(dataTable.get("filter")).pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().moveToElement(filter_parentOrgs).click().sendKeys(dataTable.get("filter")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.error("Unable to set the filter");
         }
@@ -160,6 +166,24 @@ public class LegalEntitiesPageObject extends PageObject {
             log.error("Element not found"+e);
             Assert.fail();
         }
+    }
+
+    //2/7/2024
+    public void legal_entity_filter_result(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+
+        Assert.assertEquals(dataTable.get("filter"),legalEntityTypeResult.getText());
+    }
+    public void parent_org_filter_result(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+
+        legalEntityTypeResult.waitUntilClickable().click();
+        parentOrgResult.isVisible();
+        Assert.assertEquals(dataTable.get("filter"),parentOrgResult.getText());
     }
 
 }

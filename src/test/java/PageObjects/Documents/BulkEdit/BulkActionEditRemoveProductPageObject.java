@@ -39,6 +39,7 @@ public class BulkActionEditRemoveProductPageObject extends PageObject
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             select_product_grp.waitUntilVisible();
             withAction().moveToElement(select_product_grp).click().sendKeys(dataTable.get("product family")).pause(Duration.ofSeconds(2)).build().perform();
             withAction().sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
@@ -68,14 +69,14 @@ public class BulkActionEditRemoveProductPageObject extends PageObject
     }
 
     public void Verify_remove_product_line_btn(){
-       try {
-           remove_product_line_btn.isClickable();
-           remove_product_line_btn.click();
-       }
-       catch (Exception e){
-           log.info("unable to click on remove product line button" + e);
-           Assert.fail();
-       }
+        try {
+            remove_product_line_btn.isClickable();
+            remove_product_line_btn.click();
+        }
+        catch (Exception e){
+            log.info("unable to click on remove product line button" + e);
+            Assert.fail();
+        }
     }
 
     public void Click_submit_for_approval_button(){

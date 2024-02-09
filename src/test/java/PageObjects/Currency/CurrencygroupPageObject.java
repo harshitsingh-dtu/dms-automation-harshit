@@ -82,11 +82,14 @@ public class CurrencygroupPageObject extends PageObject {
             currencygrp_btn.click();
         }catch (Exception e){
             log.error("Not able to navigate to the currency screen");
+            Assert.fail();
         }
 
     }
     public void checkifonCurrencygrpscreen(){
         try {
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            currencygrp_text.waitUntilVisible();
             Assert.assertEquals("Currencies groups",currencygrp_text.getText().trim());
         }catch (AssertionError e){
             log.warn("Not able to check whether on the currency screen");

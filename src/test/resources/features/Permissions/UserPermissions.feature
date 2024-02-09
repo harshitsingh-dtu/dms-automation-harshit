@@ -82,6 +82,7 @@ Feature: Validate the User permissions
       |User|
       |Vijay Sharma|
       |Shiva Sharma|
+
   Scenario:verify if user is granted with permission EDIT_ALL(including ADMIN role),then he is able to edit users of all org (Except it's own user)
     And User will search for the User
       |User|

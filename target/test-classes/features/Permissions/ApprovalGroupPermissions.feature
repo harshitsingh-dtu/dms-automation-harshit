@@ -27,7 +27,7 @@ then User will only be able to create Approval groups of it's own lei
   When User is on create new approval group screen
   When User fills the group name,organization name,doc type,LEI's,org type
     | group name | organization name   | doc type | LEI's          | org type |
-    | qa_jan_test_auto  | CITIGROUP INC.      | 4 Way    | CITIGROUP INC. | PB       |
+    | qa_jan_test_auto_2222 | CITIGROUP INC.      | 4 Way    | CITIGROUP INC. | PB       |
   Then User organisation name is same as selected organisation name
   And clicks on next
   And user is redirected to second screen for new approval screen

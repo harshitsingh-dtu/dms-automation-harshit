@@ -49,8 +49,8 @@ Feature: Validation of User Management Edit Details Screen Elements
       |organization|status|roles|
       |CITIGROUP INC.|Active|4W_ORG_VIEWONLY_USER|
     And User will search for the User
-      |User|
-      |Njdibfm Cvudifs|
+      | User        |
+      | test user10 |
     And User will reach on the Edit Details screen
     Then User will perform role mapping,Doc type,LEI,Org type actions
       |role mapping|Doc Type|LEI|Org type|
@@ -62,8 +62,8 @@ Feature: Validation of User Management Edit Details Screen Elements
   Scenario: Verify role mapping dropdown on user management service edit screen
     Given User is on the User onboarding screen
     When User will set the organization,status,roles filters
-      |organization|status|roles|
-      |JPMORGAN CHASE & CO|Active|4W_DOCUMENT_APPROVER|
+      | organisation        | status | roles                |
+      | JPMORGAN CHASE & CO | Active | 4W_DOCUMENT_APPROVER |
     And User will search for the User
       |User|
       |test user1|
@@ -74,18 +74,19 @@ Feature: Validation of User Management Edit Details Screen Elements
       |4W_ORG_USER|
     And User is able to remove a role
       |role mapping|
-      |4W_APPROVAL_MANAGER|
+      |4W_ORG_USER|
+
 
 
   @TC-1373 @TC-1374 @TC-1381
   Scenario: Verify remove role mapping dropdown on user management service edit screen
     Given User is on the User onboarding screen
     When User will set the organization,status,roles filters
-      |organization|status|roles|
-      |JPMORGAN CHASE & CO|Active|4W_ORG_USER|
+      | organisation        | status | roles       |
+      | JPMORGAN CHASE & CO | Active | 4W_ORG_USER |
     And User will search for the User
-      |User|
-      |test user2|
+      | User       |
+      | test user1 |
     And User will reach on the Edit Details screen
     Then User is able to see role mapping dropdown
     And User is able to remove a role
@@ -96,8 +97,8 @@ Feature: Validation of User Management Edit Details Screen Elements
   Scenario: verify LEI/Org type mapping on user management service Edit screen
     Given User is on the User onboarding screen
     When User will set the organization,status,roles filters
-      |organization|status|roles|
-      |CITIGROUP INC.|Active|4W_DOCUMENT_APPROVER|
+      | organisation   | status | roles                |
+      | CITIGROUP INC. | Active | 4W_DOCUMENT_APPROVER |
     And User will search for the User
       |User|
       |test user7|
@@ -122,6 +123,6 @@ Feature: Validation of User Management Edit Details Screen Elements
       |users|
       |test user7|
     Then User will search for LEI org type and remove it on the user management service edit screen
-      |Org LEI|Org type|
-      |CITIGROUP INC.|client|
+      | Org LEI        | Org type |
+      | CITIGROUP INC. | PB        |
     And Submit the update user service

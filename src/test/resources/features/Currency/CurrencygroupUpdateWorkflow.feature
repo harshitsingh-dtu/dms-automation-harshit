@@ -14,7 +14,7 @@ Feature: Workflow of Currency group update screen
       |group name|
       |auto_test_july_7th|
     And User types the organization name
-      |organization name|
+      |organisation name|
       |citigroup|
     And User will search for the currency and select them
       |currency list|
@@ -48,7 +48,7 @@ Feature: Workflow of Currency group update screen
       |group name|
       |auto_test_pair_july_7th|
     And User types the organization name
-      |organization name|
+      |organisation name|
       |citigroup|
     And User will search for the currency pair and select them
       |currency list|
@@ -70,7 +70,7 @@ Feature: Workflow of Currency group update screen
       |BRL-GBP|
     And User will submit the changes
 
-  @CurrencyUpdateValidationWorkflow
+
   Scenario: User is able to update the currency group
     Given User is on the Currency screen
     When User searches for the currency group
@@ -89,7 +89,7 @@ Feature: Workflow of Currency group update screen
 
     And User will submit the changes
 
-  @CurrencyUpdateValidationWorkflow
+
   Scenario: User is able to update the currency group information
     Given User is on the Currency screen
     When User searches for the currency group
@@ -98,7 +98,7 @@ Feature: Workflow of Currency group update screen
     And User reaches the update screen
     Then User will change the currency group name
       |group name|
-      |AutoTest 11111|
+      |AutoTest 1111124|
     And User will submit the changes
 
   Scenario: User is able to update the currency pair group
@@ -155,14 +155,14 @@ Feature: Workflow of Currency group update screen
     And User will submit the changes
     And User will search for the new created currency  pair group
       | group name      |
-      | test_auto_pair_jan13th|
+      | test_auto_pair_jan25th |
 
   @TC-1343
   Scenario: User is able to delete existing currency group
     Given User is on the Currency screen
     When User searches for the currency group
       |search currency group|
-      |abc|
+      |AutoT|
     Then User is able to delete the existing currency group
 
   @TC-1343
@@ -170,5 +170,5 @@ Feature: Workflow of Currency group update screen
     Given User is on the Currency pair screen
     When User searches for the currency pair group
       |group name|
-      |auto121|
+      |auto123|
     Then User is able to delete the existing currency pair group
