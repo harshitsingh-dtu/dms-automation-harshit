@@ -194,6 +194,10 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade aboutosttra;
     @FindBy(xpath = "//a[text()='read more']")
     private WebElementFacade aboutpage;
+    @FindBy(xpath = "//a[text()='Terms of Use']")
+    private WebElementFacade aboutpageterms;
+    @FindBy(xpath = "//p[text()='Customer support']")
+    private WebElementFacade aboutpagesupport;
 
     public void checkTitle(){
         try {
@@ -340,6 +344,9 @@ public class DocumentPageObject extends PageObject {
     public void openaboutosttra(){
         help.waitUntilVisible().click();
         aboutosttra.waitUntilVisible().click();
+    }
+    public void click_help() {
+        help.waitUntilVisible().click();
     }
 
 }
