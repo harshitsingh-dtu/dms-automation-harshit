@@ -1,4 +1,3 @@
-@PRF
 @MR @ProductGroup
 Feature: Bug- Validate Product Group created Successfully notification @DMS_1750
 

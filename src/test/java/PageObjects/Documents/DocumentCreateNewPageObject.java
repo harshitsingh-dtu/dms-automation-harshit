@@ -90,6 +90,10 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade authSelectTenor;
     @FindBy(xpath = "//button[text()=\"Add Auth Line\"]")
     private WebElementFacade addAuthLine;
+    @FindBy(xpath = "//*[@data-testid='ArrowForwardIosSharpIcon']")
+    private List<WebElementFacade> ExpandAuthLine;
+    @FindBy(xpath = "//div[contains(text(),'No attributes available')]")
+    private WebElementFacade FXCashFuture;
     @FindBy(xpath = "//button[text()=\"Limit scope\"]")
     private WebElementFacade LimitScope_tab;
     @FindBy(xpath = "//div[text()='Calculation Type']//following-sibling::div//child::input")
@@ -140,7 +144,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade DocumentTermstab;
   	@FindBy(xpath = "//button[@aria-label=\"Copy\"]")
     private WebElementFacade copyicon;
-
+      @FindBy(xpath = "(//*[text()=\"Document Terms\"])")
+      private List<WebElementFacade> DocTermsList ;
 
     //    @FindBy(xpath = "//button[text()='Submit for approval']")
     @FindBy(xpath = "//button[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='submit for approval']")
@@ -268,6 +273,10 @@ public class DocumentCreateNewPageObject extends PageObject {
             log.info("Unable to select Parties as Client2-->"+e);
             Assert.fail();
         }
+    }
+    public void validateDocType(){
+        selectDocType.waitUntilVisible();
+        Assert.assertEquals("4 Way",selectDocType.getText());
     }
     public void clickNextbtn(){
         next_btn.waitUntilClickable().click();
@@ -413,6 +422,22 @@ public class DocumentCreateNewPageObject extends PageObject {
             log.error("Unable to select Auth Value-->"+e);
             Assert.fail();
         }
+    }
+    public void clickOnAuthScopeTab(){
+        AuthScope_tab.waitUntilVisible().click();
+    }
+    public void clickOnExpandIcon(){
+        ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
+        act.pause(Duration.ofSeconds(1)).build().perform();
+        ExpandAuthLine.get(0).click();
+        ExpandAuthLine.get(1).click();
+    }
+    public void clickOnOneExpandIcon(){
+        ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
+        act.pause(Duration.ofSeconds(1)).build().perform();
+        ExpandAuthLine.get(0).click();
+        act.pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue( FXCashFuture.isVisible());
     }
     public void clickSelectAuthTenor(DataTable AuthTenor){
         List<Map<String, String>> data = AuthTenor.asMaps(String.class, String.class);
@@ -577,6 +602,13 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void CheckDocumentTerms(){
         DocumentTerms.waitUntilVisible();
         Assert.assertTrue(DocumentTerms.isVisible());
+    }
+    public void CheckDocumentTermsComparison(){
+        act.pause(Duration.ofSeconds(1)).build().perform();
+        ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView();", DocTermsList.get(0));
+        act.pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(DocTermsList.get(0).isVisible());
+        Assert.assertTrue(DocTermsList.get(1).isVisible());
     }
     public void PreviewAndSubmit() {
         previewAndSubmit_tab.waitUntilVisible().click();

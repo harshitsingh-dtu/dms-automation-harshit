@@ -1,4 +1,4 @@
- @DMS-112
+@DMS-112
 @approvalgroup
  @smoke
 Feature: Workflow for Approval Groups Validation

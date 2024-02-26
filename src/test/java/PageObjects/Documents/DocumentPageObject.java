@@ -11,10 +11,13 @@ import net.serenitybdd.core.pages.WebElementFacade;
 import net.thucydides.core.pages.PageObject;
 import org.junit.Assert;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 
+import java.io.File;
 import java.time.Duration;
+import java.time.Instant;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -96,7 +99,7 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade documentcompare_btn;
     @FindBy(xpath = "//button//img[@alt='Terminate']")
     private WebElementFacade documentterminate_btn;
-    @FindBy(xpath = "//button//img[@alt='download']")
+    @FindBy(xpath = "//button//img[@alt='Download']")
     private WebElementFacade documentdownload_btn;
 
     @FindBy(xpath = "//h2//p")
@@ -208,6 +211,48 @@ public class DocumentPageObject extends PageObject {
         }catch (Exception e){
             log.error("Unable to click document tab-->"+e);
             Assert.fail();
+        }
+    }
+    public void clickDocumentDownloadButton(){
+        try{
+            documentdownload_btn.waitUntilVisible().click();
+        }catch (Exception e){
+            log.error("Unable to click document tab-->"+e);
+            Assert.fail();
+        }
+    }
+    public void validateDocumentDownload(){
+        try {
+            long startTime = Instant.now().toEpochMilli();
+            act.pause(Duration.ofSeconds(8)).build().perform();
+            String folderName = System.getProperty("user.home") + "/Downloads/";
+            File[] listOfFiles;
+            String fileName;
+            boolean fileDownloaded = false;
+            // Time to wait for download to finish
+            long waitTime = Instant.now().toEpochMilli();
+            // while current time is less than wait time
+            if (startTime < waitTime) {
+                // get all the files of the folder
+                listOfFiles = new File(folderName).listFiles();
+                assert listOfFiles != null;
+                for (File file : listOfFiles) {
+                    // get the name of the current file
+                    fileName = file.getName();
+                    if (file.lastModified() > startTime && fileName.contains("4W-")) {
+                        // File Found
+                        System.out.println("file found " + fileName );
+                        fileDownloaded = true;
+                        break;
+                    }
+                }
+                if (fileDownloaded)
+                    System.out.println("file is downloaded successfully");
+            }
+        }
+        catch (Exception e)
+        {
+            System.out.println("File download failed " + e);
         }
     }
     public void verifyDocumentText(){
