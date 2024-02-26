@@ -43,6 +43,23 @@ Feature: Renaming of 'Legal Term' changed to 'Document Terms' : DMS-1384
     And User will reach the document template update screen
     Then Verify renaming of Legal term to document terms
 
+  Scenario: Validate renaming while comparing Draft Document.
+    Given User is on Document Page
+    When User set the filter on the all document screen
+      |filter|
+      |draft |
+    And User will click on the compare button
+    Then User is on document compare screen
+    Then Verify renaming of Legal term to document terms in document comparison
+
+Scenario: Validate renaming while downloading an Enforced Document.
+  Given User is on Document Page
+  When User set the filter on the all document screen
+    |filter|
+    |Enforced |
+  And User clicks on the download button
+  And User validates the file is downloaded
+
 
 
 

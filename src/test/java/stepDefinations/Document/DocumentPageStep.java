@@ -1,6 +1,7 @@
 package stepDefinations.Document;
 import PageObjects.Documents.DocumentPageObject;
 import PageObjects.Documents.DocumentSingleEditPageObject;
+import PageObjects.GeneralFeatures.HeaderSectionObject;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.an.E;
 import io.cucumber.java.en.And;
@@ -320,7 +321,14 @@ public class DocumentPageStep extends PageObject {
     public void user_is_on_document_compare_screen(){
         Assert.assertTrue(documentPageObject.getComparescreen_title().isVisible());
     }
-
+    @Then("^User clicks on the download button$")
+    public void user_click_on_Download_button(){
+        documentPageObject.clickDocumentDownloadButton();
+    }
+    @Then("^User validates the file is downloaded$")
+    public void user_validates_download(){
+        documentPageObject.validateDocumentDownload();
+    }
     @And("^User will click on the compare button$")
     public void user_will_click_on_the_compare_button(){
         documentPageObject.getDocumentcompare_btn().click();

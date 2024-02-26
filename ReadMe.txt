@@ -9,7 +9,7 @@ Below are the minimum requirements to make this framework up & running:
     a) clean
     b) compile
     c) verify
-
+5) Firstly, run the scripts with Tag @MR followed by @PRF because the scripts with @MR tag are creating data for some scripts in @PRF.
 
 Note:
 1) In Order to run on specific environment add the following in the vm arguments of the configuration:

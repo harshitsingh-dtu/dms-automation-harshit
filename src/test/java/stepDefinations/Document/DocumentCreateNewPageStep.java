@@ -32,6 +32,10 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.user_select_document_type(table);
         documentCreateNewPageObject.user_select_acting_as(table);
     }
+    @Then("User validates document type")
+    public void user_validate_doc_type() {
+        documentCreateNewPageObject.validateDocType();
+    }
     @Then("User select acting as")
     public void user_select_acting_as(DataTable table) {
         documentCreateNewPageObject.user_select_acting_as(table);
@@ -89,6 +93,18 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User will input Auth Tenor value")
     public void user_will_input_auth_tenor_value(DataTable table) {
         documentCreateNewPageObject.clickSelectAuthTenorvalue(table);
+    }
+    @Then("User clicks on Auth Scope Tab")
+    public void user_click_on_Auth_Scope() {
+        documentCreateNewPageObject.clickOnAuthScopeTab();
+    }
+    @Then("User clicks on Expand Icon")
+    public void user_click_Expand_Icon() {
+        documentCreateNewPageObject.clickOnExpandIcon();
+    }
+    @Then("User clicks on one Expand Icon and validates it")
+    public void user_click_one_Expand_Icon() {
+        documentCreateNewPageObject.clickOnOneExpandIcon();
     }
     @Then("User will select tenor in Auth Tenor")
     public void user_select_tenor_in_auth_tenor(DataTable table) {
@@ -174,6 +190,10 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("Verify renaming of Legal term to document terms")
     public void Verify_renaming_of_Legal_term_to_document_terms() {
         documentCreateNewPageObject.CheckDocumentTerms();
+    }
+    @Then("Verify renaming of Legal term to document terms in document comparison")
+    public void Verify_renaming_to_document_terms_comparison() {
+        documentCreateNewPageObject.CheckDocumentTermsComparison();
     }
     @When("User on Final Preview & Submit tab of Document")
     public void user_on_final_preview_submit_tab_of_document() {
