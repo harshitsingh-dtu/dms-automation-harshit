@@ -20,7 +20,7 @@ Feature: Workflow for Approval Groups Validation
     Given User is on Approval group screen
     When User searches for group name in the search bar
       |group name|
-      |test_auto_1234|
+      | Approval_group_test_auto_|
     Then Corresponding group name in the list will be shown
 
   @TC-1385
@@ -33,7 +33,7 @@ Feature: Workflow for Approval Groups Validation
     Given User is on Approval group screen
     When User searches for group name in the search bar
       |group name|
-      |test_auto_1234|
+      | Approval_group_test_auto_|
     Then Corresponding group name in the list will be shown
     And All the details corresponding to the approval group should be visible
 

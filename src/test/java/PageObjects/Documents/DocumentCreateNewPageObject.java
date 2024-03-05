@@ -18,6 +18,7 @@ import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 
 @Slf4j
 @Data
@@ -626,6 +627,60 @@ public class DocumentCreateNewPageObject extends PageObject {
             log.error("Unable to create document with lite user" +e);
             Assert.fail();
         }
+    }
+    public void randomEnterPrimeBroker2() {
+        try {
+            Random random = new Random();
+            int randNumber = Math.abs(random.nextInt(10));
+            log.info("randomNumber"  +  randNumber);
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            withAction().moveToElement(selectPB2).click().build().perform();
+            for (int i = 1; i < randNumber; i++) {
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                withAction().sendKeys(Keys.ARROW_DOWN).build().perform();
+            }
+            withAction().sendKeys(Keys.RETURN).build().perform();
+        }catch (Exception e){
+            log.error(" Unable to Select Client 1 " +e);
+            Assert.fail();
+        }
+
+    }
+    public void randomEnterClient1() {
+        try {
+            Random random = new Random();
+            int randNumber = Math.abs(random.nextInt(10));
+            log.info("randomNumber"  +  randNumber);
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            withAction().moveToElement(selectClient1).click().build().perform();
+            for (int i = 1; i < randNumber; i++) {
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                withAction().sendKeys(Keys.ARROW_DOWN).build().perform();
+            }
+            withAction().sendKeys(Keys.RETURN).build().perform();
+        }catch (Exception e){
+            log.error(" Unable to Select Client 1 " +e);
+            Assert.fail();
+        }
+
+    }
+    public void randomEnterClient2() {
+        try {
+            Random random = new Random();
+            int randNumber = Math.abs(random.nextInt(10));
+            log.info("randomNumber"  +  randNumber);
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            withAction().moveToElement(selectClient2).click().build().perform();
+            for (int i = 1; i < randNumber; i++) {
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                withAction().sendKeys(Keys.ARROW_DOWN).build().perform();
+            }
+            withAction().sendKeys(Keys.RETURN).build().perform();
+        }catch (Exception e){
+            log.error(" Unable to Select Client 1 " +e);
+            Assert.fail();
+        }
+
     }
 
 }

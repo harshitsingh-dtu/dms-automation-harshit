@@ -28,7 +28,7 @@ Feature: Workflow for Basic filtering of Document page
     Then User can see Document initiator filter
     And User is able to type into Document initiator filter
       |filter |
-      |ANAND BHAWAN |
+      |OSTTRA|
 
   Scenario: User is able to set status filter on the document screen
     Given User is on the all document screen

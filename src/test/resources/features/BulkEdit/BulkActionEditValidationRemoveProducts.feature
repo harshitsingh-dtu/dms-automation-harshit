@@ -5,7 +5,7 @@ Feature: Workflow for Bulk Action Edit remove product validation
 
     Given User is on DocumentPage
     Then User clicks on BulkAction button
-    And User selects Approve from BulkAction menu
+    And User selects edit button
     And User clicks on editButton
 
 
@@ -15,14 +15,14 @@ Feature: Workflow for Bulk Action Edit remove product validation
       | 4 way   |
     Then User will select acting as LEIs for edit
       | Acting as      |
-      | 254900SLCV8KI86BHL86 (PB) |
+      |254900SLCV8KI86BHL86 (PB)|
     And User will select action type for edit
       | Action type |
       | REMOVE PRODUCT|
     Then User clicks on NextButton
     And Select document to remove currency
       |Document ID|
-      |	4W-920622-A|
+      |4W-920622-A|
     And Verify next button and click
     And Verify select product family
     |product family|
@@ -41,14 +41,14 @@ Feature: Workflow for Bulk Action Edit remove product validation
       | 4 way   |
     Then User will select acting as LEIs for edit
       | Acting as      |
-      | 254900SLCV8KI86BHL86 (PB) |
+      |254900SLCV8KI86BHL86 (PB)|
     And User will select action type for edit
       | Action type |
       | REMOVE PRODUCT|
     Then User clicks on NextButton
     And Select document to remove currency
       |Document ID|
-      |	4W-920622-A|
+      |4W-920622-A|
     And Verify next button and click
     And Verify select product family
       |product family|
@@ -65,14 +65,14 @@ Feature: Workflow for Bulk Action Edit remove product validation
       | 4 way   |
     Then User will select acting as LEIs for edit
       | Acting as      |
-      | 254900SLCV8KI86BHL86 (PB) |
+      |254900SLCV8KI86BHL86 (PB)|
     And User will select action type for edit
       | Action type |
       | REMOVE PRODUCT|
     Then User clicks on NextButton
     And Select document to remove currency
       |Document ID|
-      |	4W-920622-A|
+      |4W-920622-A|
     And Verify next button and click
     And Verify select product family
       |product family|
@@ -90,7 +90,7 @@ Feature: Workflow for Bulk Action Edit remove product validation
       | 4 way   |
     Then User will select acting as LEIs for edit
       | Acting as      |
-      | 254900SLCV8KI86BHL86 (PB) |
+      |254900SLCV8KI86BHL86 (PB)|
     And User will select action type for edit
       | Action type |
       | REMOVE PRODUCT|

@@ -174,7 +174,6 @@ public class OrgManagementUpdatePageObject extends PageObject {
     public void changePBtoggle(){
         try {
             if (PBtoggle_btn.isVisible()) {
-                log.info("bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb");
                 withAction().moveToElement(PBtoggle_btn).click().pause(Duration.ofSeconds(4)).build().perform();
             }
             if (confirmation_popup_yes.isVisible()) {
@@ -190,7 +189,6 @@ public class OrgManagementUpdatePageObject extends PageObject {
     public void changeEBtoggle(){
         try{
             if (EBtoggle_btn.isVisible()) {
-                log.info("bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb");
                 withAction().moveToElement(EBtoggle_btn).click().pause(Duration.ofSeconds(4)).build().perform();
             }
             if (confirmation_popup_yes.isVisible()) {
@@ -203,9 +201,7 @@ public class OrgManagementUpdatePageObject extends PageObject {
     }
     public void changeClienttoggle(){
         try {
-            if (Clienttoggle_btn.isVisible()) {
-                log.info("bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb");
-                withAction().moveToElement(Clienttoggle_btn).click().pause(Duration.ofSeconds(4)).build().perform();
+            if (Clienttoggle_btn.isVisible()) {withAction().moveToElement(Clienttoggle_btn).click().pause(Duration.ofSeconds(4)).build().perform();
             }
             if (confirmation_popup_yes.isVisible()) {
                 act.pause(Duration.ofSeconds(3)).moveToElement(confirmation_popup_yes).click().build().perform();

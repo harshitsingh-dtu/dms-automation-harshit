@@ -70,7 +70,7 @@ public class ProfileDetailsPageObject extends PageObject {
     @FindBy(xpath = "//div//h3[text()='Mapped legal entities & org type']")
     private WebElementFacade MappedLegalEntity;
 
-    @FindBy(xpath = "//div[@class='detail-entities pf-border']")
+    @FindBy(xpath = "//div[@class='detail-entities ']")
     private WebElementFacade LegalEntityList;
 
     @FindBy(xpath = "//header[@class='header']")

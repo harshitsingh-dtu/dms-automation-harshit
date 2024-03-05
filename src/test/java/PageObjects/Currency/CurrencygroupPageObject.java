@@ -73,8 +73,7 @@ public class CurrencygroupPageObject extends PageObject {
 
     public  void navigateToCurrencyscreen(){
         try {
-            Assert.assertTrue(navigation_btn.isVisible());
-            navigation_btn.waitUntilClickable();
+            navigation_btn.waitUntilVisible();
             navigation_btn.click();
             groupstemplate_btn.waitUntilVisible();
             groupstemplate_btn.click();

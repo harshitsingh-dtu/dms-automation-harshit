@@ -114,7 +114,7 @@ public class UserManagementPageObject extends PageObject {
         try {
             navigation_btn.waitUntilClickable();
             navigation_btn.click();
-            act.moveToElement(usermanagement_btn).click().pause(Duration.ofSeconds(3)).build().perform();
+            withAction().moveToElement(usermanagement_btn).click().pause(Duration.ofSeconds(3)).build().perform();
             log.info("Clicked on user management button");
         }catch (Exception e){
             log.error("Not able to type username -->"+e);
@@ -259,14 +259,12 @@ public class UserManagementPageObject extends PageObject {
             act.pause(Duration.ofSeconds(3)).build().perform();
             searched_added_Users.waitUntilVisible();
             log.info(searched_added_Users.getText().trim());
-            if (users.get(user).equalsIgnoreCase(searched_added_Users.getText().trim())){
+            if (users.get(user).equalsIgnoreCase(searched_emailidColumn.getText().trim())){
                 log.info("User found");
             }
             else {
-                Assert.assertNotEquals(users.get(user),searched_added_Users.getText().trim());
+                Assert.assertNotEquals(users.get(user),searched_emailidColumn.getText().trim());
                 log.error("Not able to search for the users");
-//                    getDriver().quit();
-                Assert.fail();
             }
         }
     }

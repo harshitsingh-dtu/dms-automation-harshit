@@ -13,6 +13,7 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -52,7 +53,7 @@ public class CurrencygroupCreateNewPageObject extends PageObject {
             groupname.waitUntilVisible();
             groupname.clear();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-            act.moveToElement(groupname).click().sendKeys(currencygroupname.get(1)).build().perform();
+            withAction().moveToElement(groupname).click().sendKeys(currencygroupname.get(1)+ LocalDate.now()).build().perform();
 //            +java.time.LocalTime.now()
         }catch (Exception e){
             log.error("Not able to type in the group name");
@@ -102,7 +103,7 @@ public class CurrencygroupCreateNewPageObject extends PageObject {
     public void searchCurrencygroup(List<String> currencygroupname){
         try {
             search.waitUntilVisible();
-            search.type(currencygroupname.get(1));
+            search.type(currencygroupname.get(1)+LocalDate.now());
             withAction().pause(Duration.ofSeconds(3)).build().perform();
         }
         catch (Exception e){

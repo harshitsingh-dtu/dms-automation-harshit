@@ -15,8 +15,8 @@ Feature: Workflow for Create New Document
       | Document Type | Acting As |
       | 4 Way         | PB        |
     When User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
-      | Prime Broker 1 | Clients 1  | Prime Broker 2 | Clients 2 |
-      |CITIGROUP INC.|AWC Process Solutions Ltd.|OSTTRA|APPLE SURAIDO FITTINGS PRIVATE LIMITED|
+      | Prime Broker 1 |
+      |osttra|
     Then User clicks on Next button
     Then User select participants in Approval workflow
     Then User select rules in Enforcement rule
@@ -66,12 +66,12 @@ Feature: Workflow for Create New Document
       | Document Type | Acting As |
       | 4 Way         | PB        |
     When User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
-      | Prime Broker 1 | Clients 1                       | Prime Broker 2      | Clients 2            |
-      |ANAND BHAWAN |OSTTRA|CITIC Capital China Partners III, L.P.|3243575 CANADA INC.|
+      | Prime Broker 1 |
+      |osttra|
     When Verify Document templates dropdown
     When Verify user is able to select Templates
       |Templates|
-      |Automation_12_qa|
+      |Autotest|
 
   Scenario: Verify User is able to preview Document templates  while creating a new document
     Given User is on Document Page
@@ -80,12 +80,12 @@ Feature: Workflow for Create New Document
       | Document Type | Acting As |
       | 4 Way         | PB        |
     When User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
-      | Prime Broker 1 | Clients 1                       | Prime Broker 2      | Clients 2            |
-      |Acuitas Group Holdings LLC |1355 STORM PARKWAY LLC|CITIC Capital China Partners III, L.P.|OSTTRA|
+      | Prime Broker 1 |
+      |osttra|
     When Verify Document templates dropdown
     When Verify user is able to select Templates
       |Templates|
-      |Atuto_Test_Temp|
+      |Autotest|
     When Verify user is able to see Template Preview
     When Verify ApprovalWorkflow , Enforcement Rule , Legal Term Text and dropdown button are visible of templates
 
@@ -96,12 +96,12 @@ Feature: Workflow for Create New Document
       | Document Type | Acting As |
       | 4 Way         | PB        |
     When User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
-      | Prime Broker 1 | Clients 1                       | Prime Broker 2      | Clients 2            |
-      |CITIC Capital China Partners III, L.P.|1355 STORM PARKWAY LLC|JPMorgan Evergreen Fund |Acuitas Group Holdings LLC|
+      | Prime Broker 1 |
+      |osttra|
     When Verify Document templates dropdown
     When Verify user is able to select Templates
       |Templates|
-      |Atuto_Test_Temp|
+      |Autotest|
     When Verify user is able to see Template Preview
     When Verify ApprovalWorkflow , Enforcement Rule , Legal Term Text and dropdown button are visible of templates
     When verify prefilled data
@@ -114,8 +114,8 @@ Feature: Workflow for Create New Document
       | Document Type | Acting As |
       | 4 Way         | PB      |
     When User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
-      | Prime Broker 1 | Clients 1                       | Prime Broker 2      | Clients 2 |
-      |JPMorgan Evergreen Fund|AWC Process Solutions Ltd.|Acuitas Group Holdings LLC|ANAND BHAWAN|
+      | Prime Broker 1 |
+      |osttra|
     Then User clicks on Next button
     Then User add Auth line in Auth Scope
     Then Verify user able to add currency

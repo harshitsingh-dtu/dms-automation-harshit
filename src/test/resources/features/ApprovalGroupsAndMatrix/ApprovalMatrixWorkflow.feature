@@ -27,7 +27,7 @@ Feature: Validation workflows for Approval matrix listing page
 
   Scenario: create approval matrix button functionality
     Given user is on approval matrix listing screen
-    Then check if create approval button is visible
+    Then user will be able to see create approval matrix button
     And when clicked, user redirects to the create screen
 
   @TC-1418

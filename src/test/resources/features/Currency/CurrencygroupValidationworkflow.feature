@@ -35,7 +35,7 @@ Feature: Workflow of Currency group elements Validation
   Scenario: verify the currency group functionality
     Given User is one the currency group update screen
     |search currency group|
-    |auto_test_18|
+    |auto_test_|
     Then Verify if the user is able to search for currencies using the predictive search
       |currency list|
       |AUD|
@@ -53,7 +53,7 @@ Feature: Workflow of Currency group elements Validation
     Scenario: User is able to remove all the currencies
       Given User is one the currency group update screen
         |search currency group|
-        |123_tst|
+        |auto_test_|
       And Verify if the User is able to deselect all the currencies at the same time using 'Remove All'
 
 
@@ -62,7 +62,7 @@ Feature: Workflow of Currency group elements Validation
   Scenario: Verify the currency Pair group functionality
     Given User is one the currency Pair group update screen
       | search currency group |
-      |auto_test_pair_16thjune|
+      |auto_test_pair_|
     Then user is able to search for currency pairs using predictive search bar
       |currency list|
       |AUD-TRY|

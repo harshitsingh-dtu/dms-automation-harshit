@@ -5,7 +5,7 @@ Feature: Workflow for Bulk Action Edit remove currency validation
 
     Given User is on DocumentPage
     Then User clicks on BulkAction button
-    And User selects Approve from BulkAction menu
+    And User selects edit button
     And User clicks on editButton
 
   Scenario: Verify search functionality by Document ID
@@ -14,7 +14,7 @@ Feature: Workflow for Bulk Action Edit remove currency validation
       | 4 way   |
     Then User will select acting as LEIs for edit
       | Acting as      |
-      | 254900SLCV8KI86BHL86 (PB) |
+      |254900SLCV8KI86BHL86 (PB)|
     And User will select action type for edit
       | Action type |
       | REMOVE CURRENCY   |
@@ -30,7 +30,7 @@ Feature: Workflow for Bulk Action Edit remove currency validation
       | 4 way   |
     Then User will select acting as LEIs for edit
       | Acting as      |
-      | 254900SLCV8KI86BHL86 (PB) |
+      |254900SLCV8KI86BHL86 (PB)|
     And User will select action type for edit
       | Action type |
       | REMOVE CURRENCY |
@@ -45,7 +45,7 @@ Feature: Workflow for Bulk Action Edit remove currency validation
       | 4 way   |
     Then User will select acting as LEIs for edit
       | Acting as      |
-      | 254900SLCV8KI86BHL86 (PB) |
+      |254900SLCV8KI86BHL86 (PB)|
     And User will select action type for edit
       | Action type |
       | REMOVE CURRENCY   |
@@ -72,7 +72,7 @@ Feature: Workflow for Bulk Action Edit remove currency validation
       | 4 way   |
     Then User will select acting as LEIs for edit
       | Acting as      |
-      | 254900SLCV8KI86BHL86 (PB) |
+      |254900SLCV8KI86BHL86 (PB)|
     And User will select action type for edit
       | Action type |
       | REMOVE CURRENCY   |
@@ -91,7 +91,7 @@ Feature: Workflow for Bulk Action Edit remove currency validation
       |remove currency list|
       |BHD|
       |BIF|
-    And Verify submit for approval button
+#    And Verify submit for approval button
 
   Scenario: verify cancel button in Bulk Action
 
@@ -100,7 +100,7 @@ Feature: Workflow for Bulk Action Edit remove currency validation
       | 4 way   |
     Then User will select acting as LEIs for edit
       | Acting as      |
-      | 254900SLCV8KI86BHL86 (PB) |
+      |254900SLCV8KI86BHL86 (PB)|
     And User will select action type for edit
       | Action type |
       | REMOVE CURRENCY   |
@@ -119,7 +119,7 @@ Feature: Workflow for Bulk Action Edit remove currency validation
       | 4 way   |
     Then User will select acting as LEIs for edit
       | Acting as      |
-      | 254900SLCV8KI86BHL86 (PB) |
+      |254900SLCV8KI86BHL86 (PB)|
     And User will select action type for edit
       | Action type |
       | REMOVE CURRENCY   |

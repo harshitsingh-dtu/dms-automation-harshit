@@ -1,6 +1,6 @@
 @DMS-990
 @dmsphase1
-@bulkedit
+@smoke
 
 Feature: Workflow for Bulk Edit Reject Validation
 
@@ -13,10 +13,10 @@ Feature: Workflow for Bulk Edit Reject Validation
       | 4 way   |
     Then User will select acting as LEIs for reject
       | Acting as      |
-      |anand bhawan|
+      |254900SLCV8KI86BHL86 (PB)|
     And User will select approval group for reject
       | Approval Group |
-      |test__approval@group|
+      |Osttra PB|
     Then User clicks on Next button
     Then User selects all documents that needs to be rejected
     And click on Reject button

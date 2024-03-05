@@ -12,6 +12,7 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import java.time.Duration;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -88,7 +89,7 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             templateName.waitUntilVisible();
-            withAction().moveToElement(templateName).click().sendKeys(dataTable.get("Template Name")).pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(templateName).click().sendKeys(dataTable.get("Template Name")+ LocalDate.now()).pause(Duration.ofSeconds(2)).build().perform();
         } catch (Exception e) {
             log.info("Unable to input into Template Name-->" + e);
             Assert.fail();

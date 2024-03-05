@@ -57,7 +57,7 @@ public class UserManagementEditDetailsValidationStep {
 
     @And("^User is able to assign a role$")
     public void user_is_able_to_assign_a_role(DataTable table) {
-        userManagementEditDetailsPageObject.roleMapping(table);
+        userManagementEditDetailsPageObject.typerolemapping(table);
     }
 
     @And("^User is able to remove a role$")

@@ -21,6 +21,8 @@ public class BulkEditApprovePageObject extends PageObject {
     private WebElementFacade bulkAction_btn;
     @FindBy(xpath = "//*[text()=' Approve']")
     private WebElementFacade bulkEditApprove_btn;
+    @FindBy(xpath = "//li[text()='Edit']")
+    private WebElementFacade bulk_action_edit_btn;
     @FindBy(xpath = "//input[@placeholder='Select Doc Type']")
     private WebElementFacade Doctype_Action;
     @FindBy(xpath = "//input[@class= 'lp-copy-sel__input']")
@@ -43,6 +45,13 @@ public class BulkEditApprovePageObject extends PageObject {
     public void clickBulkEditApproveAction(){
         try{
             bulkEditApprove_btn.click();
+        }catch (Exception e){
+            log.info("Unable to click Bulk Edit Approve Action" + e);
+        }
+    }
+    public void clickBulkEdit_edit_btn(){
+        try{
+            bulk_action_edit_btn.click();
         }catch (Exception e){
             log.info("Unable to click Bulk Edit Approve Action" + e);
         }

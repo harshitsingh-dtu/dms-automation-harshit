@@ -26,8 +26,8 @@ then User will only be able to create Approval groups of it's own lei
     |Dummy@123456|
   When User is on create new approval group screen
   When User fills the group name,organization name,doc type,LEI's,org type
-    | group name | organization name   | doc type | LEI's          | org type |
-    | qa_jan_test_auto_2222 | CITIGROUP INC.      | 4 Way    | CITIGROUP INC. | PB       |
+    | group name | organisation name   | doc type | LEI's          | org type |
+    | aproval_group_permission | CITIGROUP INC.      | 4 Way    | CITIGROUP INC. | PB       |
   Then User organisation name is same as selected organisation name
   And clicks on next
   And user is redirected to second screen for new approval screen
@@ -81,13 +81,13 @@ then User will only be able to create Approval groups of it's own lei
     When User is on Approval group screen
     Then User will search for group name and reaches the update screen
       |group name|
-      |test_auto_1234|
+      |aproval_group_permission|
 
   Scenario: verify EDIT_ALL permission. If EDIT_ALL permission is granted,
   then User will be able to Edit Approval groups for all LEIs
     And User will search for the User
       |User|
-      |app user|
+      |mahesh.shelke@osttra.com|
     And User will reach on the Edit Details screen
     When User will select VIEW_ALL roles for Org
       |roles|
@@ -98,14 +98,13 @@ then User will only be able to create Approval groups of it's own lei
     And User will logout of the application
     When user types in the email id
       |email id|
-      |app_svc_user@osttra.com|
+      |mahesh.shelke@osttra.com|
     And user types in the password and submit
       |password|
-      |dummy_pass|
+      |Dummy@1234|
     When User is on Approval group screen
-    Then User will search for group name and reaches the update screen
-      |group name|
-      |test_auto_1234|
+    Then User will search for LEI and reaches the update screen
+
 
   Scenario: verify VIEW_OWN permission. If VIEW_OWN permission is granted,
   then User will only be able to view Approval groups of it's own lei
@@ -126,6 +125,7 @@ then User will only be able to create Approval groups of it's own lei
       |password|
       |Dummy@123456|
     When User is on Approval group screen
+    #    logic change
     And User searches for group name in the search bar and checks Organisation is same as User
       |19_jan_auto|
       |test_approval_group|
@@ -150,3 +150,4 @@ then User will only be able to create Approval groups of it's own lei
       |password|
       |dummy_pass|
     When User is on Approval group screen
+    #    logic change

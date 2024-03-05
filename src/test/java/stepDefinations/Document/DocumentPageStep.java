@@ -23,7 +23,7 @@ public class DocumentPageStep extends PageObject {
     @Given("^User is on the Dashboard$")
     public void user_is_on_the_dashboard() {
 //        documentPageObject.checkTitle()
-        withAction().pause(Duration.ofSeconds(8)).build().perform();
+        withAction().pause(Duration.ofSeconds(12)).build().perform();
         Assert.assertTrue(documentPageObject.title_text.isVisible());
     }
 

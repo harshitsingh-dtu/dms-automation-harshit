@@ -62,30 +62,7 @@ private WebElementFacade mail;
         $(submit).click();
         log.info("User is able to log into the website");
 
-
-
     }
-    @Before("@bulkedit")
-    public void beforeHook_bulkedit() throws IOException {
 
-        open();
-        List<Cookie> cookies = CookieReader.readCookie();
-
-        getDriver().manage().deleteAllCookies();
-        for (Cookie cookie : cookies) {
-            getDriver().manage().addCookie(cookie);
-        }
-        act.pause(Duration.ofSeconds(3)).build().perform();
-        getDriver().navigate().refresh();
-
-
-        typeInto(username,configfileReader.getDataFromConfigFile("usernamebulkedit"));
-        $(pass).sendKeys(configfileReader.getDataFromConfigFile("passwordbulkedit"));
-        $(submit).click();
-        log.info("User is able to log into the website");
-
-
-
-    }
 
 }

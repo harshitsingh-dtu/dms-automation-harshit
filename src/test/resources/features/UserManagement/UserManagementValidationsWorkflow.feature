@@ -26,7 +26,7 @@ Feature: User Management validation workflows for listing screen
     Given User is on the User onboarding screen
     When User will search for the User
       |User|
-      |test user10|
+      |test|
     Then corresponding information of user will be visible on the screen
 
 
@@ -44,7 +44,7 @@ Feature: User Management validation workflows for listing screen
     Given User is on the User onboarding screen
     When User will search for the User
       |User|
-      |test user1|
+      |test|
     Then User should be able to able the status of toggle button
 
   @TC-1351

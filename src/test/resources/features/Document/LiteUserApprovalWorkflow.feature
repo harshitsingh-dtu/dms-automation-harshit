@@ -7,7 +7,7 @@ Feature: Workflow for Lite User Approval Validation
     Given User is on the Dashboard page and navigate to Create Document Page
     Then User is able to create a Document with Lite User as Participants
       | Document Type | Acting As | Prime Broker 1 | Clients 1                       | Prime Broker 2        | Clients 2            |
-      | 4 Way         | Client        |AURIOLUS FINVEST PRIVATE LIMITED|ANAND BHAWAN|Acuitas Group Holdings LLC|ALEKHYA PROPERTY DEVELOPMENTS PRIVATE LIMITED|
+      | 4 Way         | Client        |checkout|datavail|apple|osttra|
     Then User is able to approve the document with approval workflow with Lite User
     Then User is able to fill the enforcement rules
     Then User preview and submit the Document
