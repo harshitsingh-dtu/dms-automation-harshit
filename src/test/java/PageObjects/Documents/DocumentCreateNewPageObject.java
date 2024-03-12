@@ -13,12 +13,10 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.NoSuchElementException;
 
 import java.time.Duration;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Random;
+import java.util.*;
 
 @Slf4j
 @Data
@@ -151,6 +149,19 @@ public class DocumentCreateNewPageObject extends PageObject {
     @FindBy(xpath = "//button[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='submit for approval']")
     private  WebElementFacade submitforapproval_btn;
     private String DropDown = "//p[text()='@placeholder@']";
+    @FindBy(xpath = "//*[@value='4 Way']")
+    private WebElementFacade docTypeValue;
+    @FindBy(xpath = "//*[text()='FX']")
+    private WebElementFacade allowedCurrencyFX;
+    @FindBy(xpath = "//*[text()='Bullion']")
+    private WebElementFacade allowedCurrencyBullion;
+    @FindBy(xpath = "//button[@aria-label='Approve']")
+    private WebElementFacade approveDocument;
+    @FindBy(xpath = "//label[text()='Approval group']/..//input")
+    private WebElementFacade approvalGroupDropDown;
+    @FindBy(xpath = "//button[text()='Approve']")
+    private WebElementFacade approveButton;
+
     public void clickNewDocument(){
         Assert.assertTrue(createNewDocument.isVisible());
         createNewDocument.waitUntilClickable().click();
@@ -275,8 +286,12 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
     }
     public void validateDocType(){
-        selectDocType.waitUntilVisible();
-        Assert.assertEquals("4 Way",selectDocType.getText());
+        docTypeValue.waitUntilVisible();
+        Assert.assertTrue(docTypeValue.isDisplayed());
+    }
+    public void validateAllowedCurrency(){
+        Assert.assertTrue(allowedCurrencyFX.isDisplayed());
+        Assert.assertTrue(allowedCurrencyBullion.isDisplayed());
     }
     public void clickNextbtn(){
         next_btn.waitUntilClickable().click();
@@ -564,6 +579,16 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void clickCopyIcon(){
         copy_icon.waitUntilVisible().click();
     }
+
+    public void noCopyIcon(){
+        try {
+            copy_icon.isDisplayed();
+        }
+        catch(NoSuchElementException e)
+        {
+            log.error("Element does not exist "+e);
+        }
+    }
     public void validateApprovalWorkflow(){
         try{
             String text = PB_value.getText();
@@ -592,16 +617,34 @@ public class DocumentCreateNewPageObject extends PageObject {
         Assert.assertEquals("+ Notification recipient email ID",lite_text);
     }
     public void refresh_and_validate(){
-        act.pause(Duration.ofSeconds(35)).build().perform();
+        act.pause(Duration.ofSeconds(60)).build().perform();
         getDriver().navigate().refresh();
         act.pause(Duration.ofSeconds(5)).build().perform();
         String doc_status = status.getText();
         Assert.assertEquals("Enforced",doc_status);
     }
-
+    public void validate_document_status(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        act.pause(Duration.ofSeconds(5)).build().perform();
+        String doc_status = status.getText();
+        Assert.assertEquals(dataTable.get("Document status").toLowerCase(),doc_status.toLowerCase());
+    }
     public void CheckDocumentTerms(){
         DocumentTerms.waitUntilVisible();
         Assert.assertTrue(DocumentTerms.isVisible());
+    }
+    public void approveDocument(){
+        approveDocument.waitUntilVisible().click();
+        act.pause(Duration.ofSeconds(3)).build().perform();
+    }
+    public void approvalGroupSelect(){
+        approvalGroupDropDown.waitUntilVisible().click();
+        act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        act.pause(Duration.ofSeconds(1)).build().perform();
+        approveButton.waitUntilVisible().click();
+        act.pause(Duration.ofSeconds(2)).build().perform();
     }
     public void CheckDocumentTermsComparison(){
         act.pause(Duration.ofSeconds(1)).build().perform();

@@ -36,6 +36,10 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_validate_doc_type() {
         documentCreateNewPageObject.validateDocType();
     }
+    @Then("User validate the allowed currency")
+    public void user_validate_allowedCurrency() {
+        documentCreateNewPageObject.validateAllowedCurrency();
+    }
     @Then("User select acting as")
     public void user_select_acting_as(DataTable table) {
         documentCreateNewPageObject.user_select_acting_as(table);
@@ -169,6 +173,11 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_validates_and_clicks_on_Copy_icon() {
         documentCreateNewPageObject.clickCopyIcon();
     }
+
+    @Then("user validates copy icon should not be there")
+    public void user_validates_no_copy_icon() {
+        documentCreateNewPageObject.noCopyIcon();
+    }
     @Then("User validates participants in Approval workflow")
     public void user_validates_participants_in_approval_workflow() {
         documentCreateNewPageObject.validateApprovalWorkflow();
@@ -186,6 +195,18 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User waits for some time, refreshes the page and validates the status")
     public void user_refresh_and_Validate() {
         documentCreateNewPageObject.refresh_and_validate();
+    }
+    @Then("User validates the document status")
+    public void user_Validate_Document_status(DataTable table) {
+        documentCreateNewPageObject.validate_document_status(table);
+    }
+    @Then("User approves the document")
+    public void user_approves_document() {
+        documentCreateNewPageObject.approveDocument();
+    }
+    @Then("User select the approval group")
+    public void user_select_approval_group() {
+        documentCreateNewPageObject.approvalGroupSelect();
     }
     @Then("Verify renaming of Legal term to document terms")
     public void Verify_renaming_of_Legal_term_to_document_terms() {

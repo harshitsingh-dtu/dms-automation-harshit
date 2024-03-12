@@ -29,6 +29,13 @@ public class ApprovalgroupsCreateStep extends PageObject {
         approvalgroupCreatePageObject.user_fills_the_leis(table);
         approvalgroupCreatePageObject.user_fills_the_org_type(table);
     }
+    @When("User generates unique the group name,organization name,LEI's,org type")
+    public void user_enters_the_data(DataTable table){
+        approvalgroupCreatePageObject.user_generates_the_group_name(table);
+        approvalgroupCreatePageObject.user_fills_the_organization_name(table);
+        approvalgroupCreatePageObject.user_fills_the_leis(table);
+        approvalgroupCreatePageObject.user_fills_the_org_type(table);
+    }
     @Then("^User is able to see filters of group name, organisation name, LEI, org type and next button$")
     public void user_is_able_to_see_filters_of_group_name_organisation_name_lei_org_type_and_next_button()  {
         try {
@@ -52,6 +59,10 @@ public class ApprovalgroupsCreateStep extends PageObject {
             Assert.fail();
         }
         approvalgroupUpdatePageObject.checkifonupdatescreen();
+    }
+    @When("User validates for the Approval group name")
+    public void user_validates_approval_group(DataTable table){
+        approvalgroupCreatePageObject.validates_group_name(table);
     }
 
     @And("clicks on next")

@@ -15,6 +15,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static PageObjects.Approval.ApprovalgroupCreatePageObject.randomStr;
+
 @Slf4j
 @Data
 public class ApprovalMatrixUpdatePageObject extends PageObject {
@@ -60,9 +62,11 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
             act.moveToElement(documentAction_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("Document Action")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             approvalGroups_filter_txt.isVisible();
             Assert.assertTrue(approvalGroups_filter_txt.isVisible());
-            act.moveToElement(approvalGroups_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("approval groups")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            act.moveToElement(approvalGroups_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("approval groups")+randomStr).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             add_btn();
-
+            act.pause(Duration.ofSeconds(1)).build().perform();
+            submit_btn.waitUntilVisible().click();
+            act.pause(Duration.ofSeconds(3)).build().perform();
         }catch (Exception e){
             log.error("Not able to add Approval groups to Approval matrix"+e);
             Assert.fail();

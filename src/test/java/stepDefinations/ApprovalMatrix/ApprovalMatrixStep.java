@@ -16,6 +16,11 @@ public class ApprovalMatrixStep extends PageObject {
     public void user_is_on_approval_matrix_listing_screen(){
         approvalMatrixPageObject.navigateToApprovalMatrixListingScreen();
     }
+
+    @Given("user opens approval matrix screen")
+    public void user_opens_approval_matrix_screen(){
+        approvalMatrixPageObject.OpenApprovalMatrixScreen();
+    }
     @Then("user will be able to see create approval matrix button")
     public void user_will_be_able_to_see_create_approval_matrix_button(){
         approvalMatrixPageObject.checkifcreateApprovalMatrixbtn();

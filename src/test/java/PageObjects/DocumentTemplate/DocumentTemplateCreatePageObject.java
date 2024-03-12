@@ -10,6 +10,7 @@ import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 
@@ -38,13 +39,13 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     private WebElementFacade doctype;
     @FindBy(xpath = "//button[text()=\"Approval workflow\"]")
     private WebElementFacade approvalWorkflow_btn;
-    @FindBy(xpath = "//*[text()='Prime Broker (PB) - 1']")
+    @FindBy(xpath = "//div[@class='drag-box  ' and text()='Prime Broker - 1']")
     private WebElementFacade PB1_participant;
-    @FindBy(xpath = "//*[text()='Client  - 1']")
+    @FindBy(xpath = "//div[@class='drag-box  ' and text()='Client - 1']")
     private WebElementFacade Client1_participant;
-    @FindBy(xpath = "//*[text()='Prime Broker (PB) - 2']")
+    @FindBy(xpath = "//div[@class='drag-box  ' and text()='Prime Broker - 2']")
     private WebElementFacade PB2_participant;
-    @FindBy(xpath = "//*[text()='Client  - 2']")
+    @FindBy(xpath = "//div[@class='drag-box  ' and text()='Client - 2']")
     private WebElementFacade Client2_participant;
     @FindBy(xpath = "(//div[text()='Drag and Drop here the participant'])[1]")
     private WebElementFacade approvalSeq1;
@@ -169,8 +170,45 @@ public class DocumentTemplateCreatePageObject extends PageObject {
             Assert.fail();
         }
     }
+    public void createApprovalWorkflow(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            approvalWorkflow_btn.waitUntilPresent();
+            switch (dataTable.get("Participants")) {
+                case "PB1":
+                    dragAndDrop(PB1_participant, approvalSeq1);
+                    break;
+                case "PB2":
+                    dragAndDrop(PB2_participant, approvalSeq1);
+                    break;
+                case "Client1":
+                    dragAndDrop(Client1_participant, approvalSeq1);
+                    break;
+                case "Client2":
+                    dragAndDrop(Client2_participant, approvalSeq1);
+                    break;
+            }
+            act.pause(Duration.ofSeconds(3)).build().perform();
+            next_btn.waitUntilVisible().click();
+        }catch (Exception e){
+            log.info("unable to Select approval Workflow-->"+e);
+            Assert.fail();
+        }
+    }
     public void clickEnforcementRules_btn(){
         enforcementRules_btn.click();
+    }
+
+    public void validate_enforcement_data(){
+        try {
+            duration_schedule.isDisplayed();
+        }
+        catch (NoSuchElementException e)
+        {
+            log.error("Element does not exist "+e);
+        }
     }
     public void typeinto_fornewdocument(){
         try{
@@ -218,7 +256,7 @@ public class DocumentTemplateCreatePageObject extends PageObject {
             legalTermsTextBox.waitUntilVisible().click();
             String inputText = documentTermText.getText();
             Assert.assertEquals("",inputText);
-            next_btn.waitUntilVisible().click();
+            next_btn.waitUntilClickable().click();
         }catch (Exception e){
             log.info("unable to input Legal Terms-->"+e);
             Assert.fail();

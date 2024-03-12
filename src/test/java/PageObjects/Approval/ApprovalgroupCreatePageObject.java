@@ -1,5 +1,6 @@
 package PageObjects.Approval;
 
+import PageObjects.DocumentTemplate.DocumentTemplateCreatePageObject;
 import Utilities.ConfigFileReader;
 import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;
@@ -35,13 +36,17 @@ public class ApprovalgroupCreatePageObject extends PageObject {
     private WebElementFacade leiname_box;
     @FindBy(xpath = "//input[@placeholder='Enter group name']")
     private WebElementFacade groupname_box;
-
+    @FindBy(xpath = "//input[@placeholder='Search by group name']")
+    private WebElementFacade Searchbar;
+    @FindBy(xpath = "//table/tbody//td[1]")
+    private WebElementFacade approvalGroupName;
     @FindBy(xpath = "//button[text()='Cancel']")
     private WebElementFacade cancel_btn;
 
     @FindBy(xpath = "//div[text()='Group name already exists.']")
     private WebElementFacade alert_approval_group_exists;
 
+    static StringBuilder randomStr;
     public void clickcreatenew_btn(){
         try {createnew_btn.waitUntilClickable();
             createnew_btn.click();}
@@ -58,6 +63,30 @@ public class ApprovalgroupCreatePageObject extends PageObject {
             }
         catch (Exception e){log.error("user is unable to input the group name -->"+e);
         Assert.fail();}
+    }
+    public void user_generates_the_group_name(DataTable groupname){
+        List<Map<String, String>> data = groupname.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        randomStr =  DocumentTemplateCreatePageObject.randomStringGenerator();
+        try {groupname_box.waitUntilClickable();
+            groupname_box.type(dataTable.get("group name")+randomStr);
+        }
+        catch (Exception e){log.error("user is unable to input the group name -->"+e);
+            Assert.fail();}
+    }
+    public void validates_group_name(DataTable groupname){
+        act.pause(Duration.ofSeconds(5)).build().perform();
+        List<Map<String, String>> data = groupname.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {Searchbar.waitUntilClickable();
+            Searchbar.type(dataTable.get("group name")+randomStr);
+            act.pause(Duration.ofSeconds(3)).build().perform();
+            Assert.assertEquals(dataTable.get("group name")+randomStr,approvalGroupName.getText());
+        }
+        catch (Exception e){log.error("user is unable to input the group name -->"+e);
+            Assert.fail();}
     }
     public void user_fills_the_organization_name(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
