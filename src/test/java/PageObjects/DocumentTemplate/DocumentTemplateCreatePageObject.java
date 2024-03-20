@@ -190,7 +190,6 @@ public class DocumentTemplateCreatePageObject extends PageObject {
                     dragAndDrop(Client2_participant, approvalSeq1);
                     break;
             }
-            act.pause(Duration.ofSeconds(3)).build().perform();
             next_btn.waitUntilVisible().click();
         }catch (Exception e){
             log.info("unable to Select approval Workflow-->"+e);

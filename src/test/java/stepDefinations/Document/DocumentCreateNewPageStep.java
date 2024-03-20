@@ -7,8 +7,10 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
+import org.junit.Assert;
 
 import java.time.Duration;
+import java.util.List;
 
 public class DocumentCreateNewPageStep extends PageObject {
     DocumentCreateNewPageObject documentCreateNewPageObject;
@@ -35,10 +37,13 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User validates document type")
     public void user_validate_doc_type() {
         documentCreateNewPageObject.validateDocType();
+        Assert.assertTrue(documentCreateNewPageObject.getDocTypeValue().isDisplayed());
     }
     @Then("User validate the allowed currency")
     public void user_validate_allowedCurrency() {
         documentCreateNewPageObject.validateAllowedCurrency();
+        Assert.assertTrue(documentCreateNewPageObject.getAllowedCurrencyFX().isDisplayed());
+        Assert.assertTrue(documentCreateNewPageObject.getAllowedCurrencyBullion().isDisplayed());
     }
     @Then("User select acting as")
     public void user_select_acting_as(DataTable table) {
@@ -197,8 +202,9 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.refresh_and_validate();
     }
     @Then("User validates the document status")
-    public void user_Validate_Document_status(DataTable table) {
-        documentCreateNewPageObject.validate_document_status(table);
+    public void user_Validate_Document_status(List<String> docStatus) {
+        documentCreateNewPageObject.validate_document_status();
+        Assert.assertEquals(docStatus.get(1),documentCreateNewPageObject.getStatus().getText().toLowerCase());
     }
     @Then("User approves the document")
     public void user_approves_document() {

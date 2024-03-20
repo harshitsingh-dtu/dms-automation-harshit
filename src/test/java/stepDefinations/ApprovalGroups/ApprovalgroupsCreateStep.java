@@ -11,6 +11,9 @@ import io.cucumber.java.en.When;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
+
+import java.util.List;
+
 @Slf4j
 public class ApprovalgroupsCreateStep extends PageObject {
     ApprovalgroupPageObject approvalgroupPageObject;
@@ -61,8 +64,9 @@ public class ApprovalgroupsCreateStep extends PageObject {
         approvalgroupUpdatePageObject.checkifonupdatescreen();
     }
     @When("User validates for the Approval group name")
-    public void user_validates_approval_group(DataTable table){
-        approvalgroupCreatePageObject.validates_group_name(table);
+    public void user_validates_approval_group(List<String> approvalGroup){
+       String expected = approvalgroupCreatePageObject.validates_group_name(approvalGroup);
+        Assert.assertEquals(expected,approvalgroupCreatePageObject.getApprovalGroupName().getText());
     }
 
     @And("clicks on next")

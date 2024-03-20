@@ -332,9 +332,7 @@ public class DocumentPageStep extends PageObject {
     }
     @And("^User will click on the compare button$")
     public void user_will_click_on_the_compare_button(){
-        Actions act=new Actions(getDriver());
-        act.pause(Duration.ofSeconds(4)).build().perform();
-        documentPageObject.getDocumentcompare_btn().click();
+        documentPageObject.getDocumentcompare_btn().waitUntilVisible().click();
     }
 
     @And("^User can see the Enforced version of the document$")

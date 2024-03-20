@@ -13,7 +13,7 @@ Scenario: User creates an empty approval group and add it to the approval matrix
         |group name|
         |Empty|
     Then user opens approval matrix screen
-    When user seaches for a approval matrix
+    When user searches for a approval matrix
         |approval matrix|
         | ATLANTIC EQUITIES LLP  |
     Then User validates the org type and clicks on Update button
@@ -41,7 +41,7 @@ Scenario: User creates an approval group with Users and add it to the approval m
         |group name|
         |Automation|
     Then user opens approval matrix screen
-    When user seaches for a approval matrix
+    When user searches for a approval matrix
         |approval matrix|
         |CITIC Capital China Partners III, L.P.  |
     Then User validates the org type and clicks on Update button

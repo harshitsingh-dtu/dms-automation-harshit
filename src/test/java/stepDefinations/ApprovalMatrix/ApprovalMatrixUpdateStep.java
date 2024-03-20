@@ -29,15 +29,15 @@ public class ApprovalMatrixUpdateStep extends PageObject {
 
     @When("^user validates the update approval matrix screen$")
     public void user_validate_Update_Approval_matrix()  {
-        approvalMatrixPageObject.checkUpdateApprovalMatrixScreen();
+        Assert.assertTrue(approvalMatrixPageObject.getUpdateApprovalMatrix().isVisible());
     }
     @When("^user validates the approval matrix screen$")
     public void user_validate_Approval_matrix()  {
-        approvalMatrixPageObject.checkApprovalMatrixScreen();
+        Assert.assertTrue(approvalMatrixPageObject.getApprovalMatrixScreen().isVisible());
     }
     @When("^user validates the Approval group warning message$")
     public void user_validate_approvalGroupWarningMessage()  {
-        approvalMatrixPageObject.checkApprovalGroupWarningMessage();
+        Assert.assertTrue(approvalMatrixPageObject.getApprovalGroupWarningMessage().isVisible());
     }
     @Then("^User will see approval matrix information$")
     public void user_will_see_approval_matrix_information() {

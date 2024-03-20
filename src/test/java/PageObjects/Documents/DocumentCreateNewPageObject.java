@@ -287,11 +287,9 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
     public void validateDocType(){
         docTypeValue.waitUntilVisible();
-        Assert.assertTrue(docTypeValue.isDisplayed());
     }
     public void validateAllowedCurrency(){
-        Assert.assertTrue(allowedCurrencyFX.isDisplayed());
-        Assert.assertTrue(allowedCurrencyBullion.isDisplayed());
+        allowedCurrencyFX.waitUntilVisible();
     }
     public void clickNextbtn(){
         next_btn.waitUntilClickable().click();
@@ -623,13 +621,8 @@ public class DocumentCreateNewPageObject extends PageObject {
         String doc_status = status.getText();
         Assert.assertEquals("Enforced",doc_status);
     }
-    public void validate_document_status(DataTable table){
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        act.pause(Duration.ofSeconds(5)).build().perform();
-        String doc_status = status.getText();
-        Assert.assertEquals(dataTable.get("Document status").toLowerCase(),doc_status.toLowerCase());
+    public void validate_document_status(){
+        status.waitUntilVisible();
     }
     public void CheckDocumentTerms(){
         DocumentTerms.waitUntilVisible();
@@ -637,14 +630,11 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
     public void approveDocument(){
         approveDocument.waitUntilVisible().click();
-        act.pause(Duration.ofSeconds(3)).build().perform();
     }
     public void approvalGroupSelect(){
         approvalGroupDropDown.waitUntilVisible().click();
         act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-        act.pause(Duration.ofSeconds(1)).build().perform();
         approveButton.waitUntilVisible().click();
-        act.pause(Duration.ofSeconds(2)).build().perform();
     }
     public void CheckDocumentTermsComparison(){
         act.pause(Duration.ofSeconds(1)).build().perform();

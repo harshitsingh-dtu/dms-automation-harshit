@@ -11,6 +11,8 @@ import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
+import net.serenitybdd.screenplay.ui.Button;
+import net.serenitybdd.screenplay.ui.PageElement;
 import org.junit.Assert;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
@@ -42,7 +44,8 @@ public class ApprovalgroupCreatePageObject extends PageObject {
     private WebElementFacade approvalGroupName;
     @FindBy(xpath = "//button[text()='Cancel']")
     private WebElementFacade cancel_btn;
-
+    @FindBy(xpath = "//div[text()='Approval groups']")
+    private WebElementFacade approvalGroupPage;
     @FindBy(xpath = "//div[text()='Group name already exists.']")
     private WebElementFacade alert_approval_group_exists;
 
@@ -75,18 +78,11 @@ public class ApprovalgroupCreatePageObject extends PageObject {
         catch (Exception e){log.error("user is unable to input the group name -->"+e);
             Assert.fail();}
     }
-    public void validates_group_name(DataTable groupname){
-        act.pause(Duration.ofSeconds(5)).build().perform();
-        List<Map<String, String>> data = groupname.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try {Searchbar.waitUntilClickable();
-            Searchbar.type(dataTable.get("group name")+randomStr);
-            act.pause(Duration.ofSeconds(3)).build().perform();
-            Assert.assertEquals(dataTable.get("group name")+randomStr,approvalGroupName.getText());
-        }
-        catch (Exception e){log.error("user is unable to input the group name -->"+e);
-            Assert.fail();}
+    public String validates_group_name(List<String> approvalgroup){
+        approvalGroupPage.waitUntilVisible();
+        Searchbar.waitUntilClickable().type(approvalgroup.get(1)+randomStr);
+        approvalGroupName.waitUntilVisible();
+        return(approvalgroup.get(1)+randomStr);
     }
     public void user_fills_the_organization_name(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
