@@ -1,6 +1,6 @@
 @DMS-113 @DMS-386
 @smoke @approvalmatrix
-@dmsphase1
+@document_type=4-way
 Feature: Validation workflows for Approval matrix listing page
 
 
@@ -20,8 +20,8 @@ Feature: Validation workflows for Approval matrix listing page
   Scenario: validating the search functionality
     Given user is on approval matrix listing screen
     When user seaches for a approval matrix
-      |approval matrix     |
-      |ANAND BHAWAN|
+      |approval matrix|
+      |osttra|
     Then corresponding search is shown on the listing page
 
 

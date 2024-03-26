@@ -1,6 +1,6 @@
 @DMS-14
   @currency
-@dmsphase1
+@document_type=4-way
   @smoke
 Feature: Workflow of Currency group elements Validation
 

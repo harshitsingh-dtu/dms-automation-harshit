@@ -1,6 +1,6 @@
 @DMS-378 @DMS-555
 @smoke @document
-@dmsphase1
+@document_type=4-way
 Feature: Document template update workflows
 
   Scenario:validate document template update screen

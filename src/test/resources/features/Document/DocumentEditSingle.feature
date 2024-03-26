@@ -1,7 +1,7 @@
 @DMS-495
 @smoke @document
 @singleedit
-@dmsphase1
+@dmsphase1 @document_type=4-way
 Feature: Validating workflow for Single Edit Documents
 
 

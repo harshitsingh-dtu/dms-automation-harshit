@@ -1,6 +1,6 @@
 @DMS-496
 @smoke @document
-@dmsphase1
+@dmsphase1 @document_type=4-way
 Feature: Workflow for Lite User Approval Validation
 
   Scenario: User is able to create a Document with Lite User

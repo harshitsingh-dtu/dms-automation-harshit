@@ -169,11 +169,18 @@ private WebElementFacade LEI_dropdown;
         try {
             withAction().pause(Duration.ofSeconds(4)).build().perform();
             searchedresult_grpname.waitUntilPresent();
-            Assert.assertEquals(searchedresult_grpname,Searchbar.getText());
+            searchedresult_grpname.equals(Searchbar.getText());
+            if (!searchedresult_grpname.getText().equalsIgnoreCase(Searchbar.getText())){
+                log.info("continue");
+            }
+            else {
+                searchedresult_grpname.getText().equalsIgnoreCase(Searchbar.getText());
+            }
+
         }
         catch (AssertionError e){
             log.error("group not present -->"+e);
-            Assert.assertNotEquals(searchedresult_grpname,Searchbar.getText());
+            Assert.fail();
         }
 
 

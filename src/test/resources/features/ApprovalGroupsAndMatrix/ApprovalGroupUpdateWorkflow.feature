@@ -1,7 +1,7 @@
 @approvalgroup
 @DMS-112
 @smoke
-@dmsphase1
+@document_type=4-way
 Feature: Workflow for Approval group update
 
   @TC-1389
@@ -18,7 +18,7 @@ Feature: Workflow for Approval group update
       |Approval_group_auto_test_|
     Then User will search for the users to be added and add them
       |users|
-      |shivani.jadon@osttra.com|
+      |app_svc_user@osttra.com|
     And User will submit the changes after adding users to the approval group
 
   @TC-1392 @TC-1397
@@ -29,5 +29,5 @@ Feature: Workflow for Approval group update
       |Approval_group_auto_test_|
     Then User will search for the users to be removed and remove them
       |users|
-      |shivani.jadon@osttra.com|
+      |app_svc_user@osttra.com|
     And User will submit the changes after adding users to the approval group

@@ -1,5 +1,5 @@
 @smoke
-@dmsphase1
+@dmsphase1 @document_type=4-way
 Feature: Validate the Organisation permissions
   Background: User will reach Admin User's User management screen
     Given User is on the Dashboard

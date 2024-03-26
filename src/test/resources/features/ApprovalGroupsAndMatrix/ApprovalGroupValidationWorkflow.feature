@@ -1,7 +1,7 @@
 @DMS-112
 @approvalgroup
 @smoke
-@dmsphase1
+@document_type=4-way
 Feature: Workflow for Approval Groups Validation
 
   @TC-1331 @TC-1384

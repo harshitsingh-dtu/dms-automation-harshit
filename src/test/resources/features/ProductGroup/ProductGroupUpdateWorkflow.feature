@@ -1,6 +1,6 @@
 @DMS-15 @DMS-117 @DMS-652
 @smoke
-@dmsphase1
+@document_type=4-way
 Feature: Workflow for Updating Product Group
   Scenario: User is able to update an existing Product Group
     Given User is on the Dashboard page and navigate to Product Group

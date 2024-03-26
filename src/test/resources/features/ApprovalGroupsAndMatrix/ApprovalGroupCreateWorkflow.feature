@@ -1,4 +1,4 @@
-@dmsphase1
+@document_type=4-way
 @story=DMS-112
 @smoke
 @approvalgroup
@@ -17,10 +17,10 @@ Feature: Workflow for Create new Approval group
     Given User is on create new approval group screen
     When User fills the group name,organization name,doc type,LEI's,org type
       | group name | organisation name   | doc type | LEI's          | org type |
-      |Approval_group_auto_test_| CITIGROUP INC.      | 4 Way    | CITIGROUP INC. | PB       |
+      |Approval_group_auto_test_| osttra      | 4 Way    | osttra | PB       |
     Then clicks on next
     And user is redirected to second screen for new approval screen
     And User will search for the users to be added and add them
       |user|
-      |hbsfui.tboefst@citi.com|
+      |haim.levy@osttra.com|
     And  User will submit the changes after adding users to the approval group

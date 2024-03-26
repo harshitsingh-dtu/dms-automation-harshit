@@ -1,7 +1,7 @@
 @DMS-1 @DMS-12 @DMS-278
 @smoke
 @usermanagement
-@dmsphase1
+@document_type=4-way
 Feature: User Management validation workflows for listing screen
 
   @TC-1364
@@ -52,4 +52,4 @@ Feature: User Management validation workflows for listing screen
     Given User is on the User onboarding screen
     When user will search in find and add user and click on Add
       |user|
-      |shivani.jadon@osttra.com|
+      |@osttra.com|

@@ -1,5 +1,6 @@
 @smoke
-@dmsphase1
+@document_type=4-way
+
 Feature: Validation of Platform Users functionality for platform services
 
   Background: user reaches platform user screen

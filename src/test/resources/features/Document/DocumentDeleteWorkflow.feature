@@ -1,6 +1,6 @@
 @DMS-376 @DMS-698 @DMS-809 @Document
 @smoke
-@dmsphase1
+@dmsphase1 @document_type=4-way
 Feature: Workflow for Delete Document
 
   Scenario: User is able to delete a Document

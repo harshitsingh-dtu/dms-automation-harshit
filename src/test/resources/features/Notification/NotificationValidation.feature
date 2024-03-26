@@ -1,9 +1,9 @@
 @smoke
-@dmsphase1
+@document_type=4-way
 @notifications
 Feature: Workflow for Notification Validations
 
-
+  @smoke
   Scenario: User is able to check for notifications
     Given User will go to landing screen
     Then User will click on notifications icon
@@ -45,6 +45,7 @@ Feature: Workflow for Notification Validations
     And User will submit the changes
     Then User will check the notification for update currency group
 
+  @smoke
   Scenario: User is able to verify notification for create product group
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on Create Product Group
@@ -67,6 +68,7 @@ Feature: Workflow for Notification Validations
     And Click on Submit
     Then User will check the notification for create product group
 
+  @smoke
   Scenario: User is able to verify notification for update product group
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on search for the product group to update
@@ -79,6 +81,7 @@ Feature: Workflow for Notification Validations
     And Clicks on Submit Button
     Then User will check the notification for update product group
 
+  @smoke
   Scenario:User is able verify notification for document template
     Given User will go to Document template screen
     Then User will be redirected to create screen after clicking create New template button
@@ -90,6 +93,7 @@ Feature: Workflow for Notification Validations
     Then User will use drag and drop option required for approval sequence and click next
     Then User will check the notification for update document template
 
+  @smoke
   Scenario: Verify role mapping notification to assign a role to user
     Given User is on the User onboarding screen
     When User will set the organization,status,roles filters
@@ -105,6 +109,7 @@ Feature: Workflow for Notification Validations
       |4W_ORG_USER|
     Then User checks the notification for assigning a role to user
 
+  @smoke
   Scenario: Verify role mapping notification to remove a role from user
     Given User is on the User onboarding screen
     When User will set the organization,status,roles filters
@@ -120,6 +125,7 @@ Feature: Workflow for Notification Validations
       |4W_ORG_USER|
     Then User checks the notification for removing a role from user
 
+  @smoke
   Scenario: Verify add LEI/Org type mapping notification for user
     Given User is on the User onboarding screen
     When User will set the organization,status,roles filters

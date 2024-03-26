@@ -1,5 +1,6 @@
 @smoke
 @dmsphase1
+@document_type=4-way
 Feature: Workflow for Bulk Action Edit Limit validation
   Background:
 

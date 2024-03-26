@@ -1,6 +1,6 @@
 @DMS-13 @smoke
 @orgmanagement
-@dmsphase1
+@document_type=4-way
 Feature: Workflow for Organization Management Update Functionality
   Scenario: User is able to update PB org type
     Given User is on the organization update screen

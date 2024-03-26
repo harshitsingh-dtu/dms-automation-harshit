@@ -3,7 +3,7 @@
 @pagevalidation
 @Bug/DMS-1331
 @dmsphase1
-@smoke
+@smoke @document_type=4-way
 Feature: Workflow for Document Page Validation
 
 

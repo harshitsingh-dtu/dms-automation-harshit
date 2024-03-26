@@ -27,34 +27,34 @@ Feature: Authentication and authorization of the login screen
       |password|
       |dummy_passss|
     Then User not found alert should be visible
-  @smoke @dmsphase1
+  @smoke @document_type=4-way
   Scenario:Verify successful logout
     Given Click on logout button
     Then user is redirected to login screen
-  @smoke @dmsphase1
+  @smoke @document_type=4-way
   Scenario: Verify the back button security after logout
     Given Click on logout button
     When After successful logout on the login screen press the back button
     Then user should not be able to navigate to any page of application
 
-  @smoke @dmsphase1
+  @smoke @document_type=4-way
   Scenario: Verify the back button security after login
     Given User has logged in using the credentials
     When After successful login press the back button
 #    Then user should stay on home page
-  @smoke @dmsphase1
+  @smoke @document_type=4-way
   Scenario: Verify simultaneous login
     Given User has logged in using the credentials
     When user go to new tab and try to login
     Then user is already logged in for the new tab
-  @smoke
+  @smoke @document_type=4-way
   Scenario: Verify forgot password functionality
     Given User is on the login screen
     When User clicks on the forgot password button
     Then Verify if user is able to enter email id and get a notification on screen
       |email id|
       |app_svc_user@osttra.com|
-  @smoke
+  @smoke @document_type=4-way
   Scenario: Verify login with enter key
     Given user types in the email id
       |email id|

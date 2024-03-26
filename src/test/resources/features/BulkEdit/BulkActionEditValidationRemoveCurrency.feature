@@ -1,5 +1,5 @@
 @smoke
-@dmsphase1
+@dmsphase1 @document_type=4-way
 Feature: Workflow for Bulk Action Edit remove currency validation
   Background:
 

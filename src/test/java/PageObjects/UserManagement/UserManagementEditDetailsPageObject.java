@@ -227,7 +227,7 @@ public class UserManagementEditDetailsPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             act.moveToElement(search_orgType).pause(Duration.ofSeconds(2)).click().sendKeys(dataTable.get("Org type")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
         }catch (Exception e){
             log.error("Not able to search org type"+e);
             Assert.fail();

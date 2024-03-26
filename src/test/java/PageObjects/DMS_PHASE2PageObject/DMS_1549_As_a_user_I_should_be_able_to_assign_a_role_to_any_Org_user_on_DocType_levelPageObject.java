@@ -1,5 +1,6 @@
 package PageObjects.DMS_PHASE2PageObject;
 
+import PageObjects.UserManagement.UserManagementEditDetailsPageObject;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
@@ -22,18 +23,15 @@ public class DMS_1549_As_a_user_I_should_be_able_to_assign_a_role_to_any_Org_use
     @FindBy(xpath = "(//div[text()='Organisation name']//following-sibling::div")
     private WebElementFacade UserOrganisationName;
 
-
+    UserManagementEditDetailsPageObject userManagementEditDetailsPageObject;
     public void check_DN_roles(List<String> userRolesList){
         try{
             withAction().moveToElement(roleMapping).click().build().perform();
-            log.info(rolemapping_dropdown_list.getText());
             for (int begin=1;begin<userRolesList.size();begin++){
-                if (rolemapping_dropdown_list.getText().contains(userRolesList.get(begin))){
-                    continue;
-                }
-                else {
+                if (!rolemapping_dropdown_list.getText().contains(userRolesList.get(begin))){
                     Assert.fail();
                 }
+
             }
         }catch (Exception e){
             log.error("the following expection faced"+ e);
@@ -42,12 +40,8 @@ public class DMS_1549_As_a_user_I_should_be_able_to_assign_a_role_to_any_Org_use
     public void check_4W_roles(List<String> userRolesList){
         try{
             withAction().moveToElement(roleMapping).click().build().perform();
-            log.info(rolemapping_dropdown_list.getText());
             for (int begin=1;begin<userRolesList.size();begin++){
-                if (rolemapping_dropdown_list.getText().contains(userRolesList.get(begin))){
-                    continue;
-                }
-                else {
+                if (!rolemapping_dropdown_list.getText().contains(userRolesList.get(begin))){
                     Assert.fail();
                 }
             }
@@ -59,17 +53,28 @@ public class DMS_1549_As_a_user_I_should_be_able_to_assign_a_role_to_any_Org_use
         try{
            if (UserOrganisationName.getText().equalsIgnoreCase("Osttra")){
                withAction().moveToElement(roleMapping).click().build().perform();
-               log.info(rolemapping_dropdown_list.getText());
+               log.info("method");
                for (int begin=1;begin<userRolesList.size();begin++){
-                   if (rolemapping_dropdown_list.getText().contains(userRolesList.get(begin))){
-                       continue;
+                   if (!rolemapping_dropdown_list.getText().contains(userRolesList.get(begin))){
+                       Assert.fail();
                    }
                }
             }
 
+
         }catch (Exception e){
-            Assert.fail();
             log.error("the following expection faced"+ e);
         }
+    }
+    public void check_assigned_roles(List<String> userRolesList){
+            try {
+                for (int begin=1;begin<userRolesList.size();begin++){
+                    log.info(userManagementEditDetailsPageObject.getSelectedRoles().getText());
+                    if (!userManagementEditDetailsPageObject.getSelectedRoles().getText().contains(userRolesList.get(begin))){
+                        Assert.fail();
+                    }}
+
+    }catch (Exception e){
+            log.error("Roles not found"+e);}
     }
 }

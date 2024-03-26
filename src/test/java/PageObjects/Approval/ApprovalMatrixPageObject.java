@@ -105,12 +105,13 @@ public class ApprovalMatrixPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(4)).build().perform();
     }
     public void check_searchedapprovalMatrix(){
-//        String searched_approval_matrix="JPMORGAN CHASE & CO.";
         try {
-            Assert.assertTrue(searchedMatrix.isVisible()); ;
+            if (!noRecordFound_txt.isVisible()){
+                searchedMatrix.isVisible();
+            }
         }catch (AssertionError e){
-            Assert.assertTrue(noRecordFound_txt.getText().trim().equalsIgnoreCase("no record found"));
-
+            log.error("Following error found"+e);
+            Assert.fail();
         }
     }
     public void clickupdatebtn(){

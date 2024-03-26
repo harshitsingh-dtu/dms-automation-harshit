@@ -1,5 +1,5 @@
 @smoke @document
-@dmsphase1
+@dmsphase1 @document_type=4-way
 Feature: Bulk Request Batch View workflow Validations
   Scenario: Validating Bulk Request Batch elements
     Given User is able to reach the Bulk Request Batch screen

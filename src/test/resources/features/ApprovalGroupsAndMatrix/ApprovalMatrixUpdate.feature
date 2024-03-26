@@ -1,7 +1,7 @@
 @DMS-113 @DMS-386
 @smoke
 @approvalgroup
-@dmsphase1
+@document_type=4-way
 Feature: Approval matrix update workflow
 
   @TC-1409 @Bug/DMS-1377
@@ -9,7 +9,7 @@ Feature: Approval matrix update workflow
     Given user is on approval matrix listing screen
     When user seaches for a approval matrix
       |approval matrix|
-      |CITIGROUP INC.|
+      |osttra|
     Then user clicks on the update button
     And user reaches on the update screen of the approval matrix
 
@@ -18,7 +18,7 @@ Feature: Approval matrix update workflow
     Given user is on approval matrix listing screen
     When user seaches for a approval matrix
       |approval matrix|
-      |CITIGROUP INC.|
+      |osttra|
     Then user clicks on the update button
     Then User will see approval matrix information
     And User will see document action dropdown
@@ -29,11 +29,11 @@ Feature: Approval matrix update workflow
     Given user is on approval matrix listing screen
     When user seaches for a approval matrix
       | approval matrix |
-      |CITIGROUP INC.|
+      |osttra|
     And user clicks on the update button
     Then user will select document action and approval groups
       | Document Action    | approval groups  |
-      | EDIT LIMIT DECREASE|test_client_4Way|
+      | EDIT LIMIT DECREASE|Approval_group_auto_test_|
     And user will submit
 
 
@@ -45,5 +45,5 @@ Feature: Approval matrix update workflow
     And user clicks on the update button
     Then User will search for the approval group to be removed from approval matrix and remove it
       |Document Action|approval groups|
-      | EDIT LIMIT DECREASE|test_client_4Way|
+      | EDIT LIMIT DECREASE|Approval_group_auto_test_|
     And user will submit

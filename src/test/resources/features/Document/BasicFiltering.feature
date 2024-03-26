@@ -1,5 +1,6 @@
 @smoke @document
 @dmsphase1
+@document_type=4-way
 Feature: Workflow for Basic filtering of Document page
   Scenario:User is able to see all the filters on the document page
     Given User is on the all document screen

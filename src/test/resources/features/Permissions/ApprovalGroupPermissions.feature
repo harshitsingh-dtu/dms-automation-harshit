@@ -1,5 +1,5 @@
 @smoke
-@dmsphase1
+@dmsphase1 @document_type=4-way
 Feature: Validate the Approval group permissions
   Background: User will reach Admin User's User management screen
     Given User is on the Dashboard
@@ -27,7 +27,7 @@ then User will only be able to create Approval groups of it's own lei
   When User is on create new approval group screen
   When User fills the group name,organization name,doc type,LEI's,org type
     | group name | organisation name   | doc type | LEI's          | org type |
-    | aproval_group_permission | CITIGROUP INC.      | 4 Way    | CITIGROUP INC. | PB       |
+    | aproval_group_permission_ | CITIGROUP INC.      | 4 Way    | CITIGROUP INC. | client       |
   Then User organisation name is same as selected organisation name
   And clicks on next
   And user is redirected to second screen for new approval screen

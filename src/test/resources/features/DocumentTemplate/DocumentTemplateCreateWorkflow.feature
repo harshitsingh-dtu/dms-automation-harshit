@@ -1,6 +1,6 @@
 @DMS-378 @DMS-555
 @smoke @document
-@dmsphase1
+@document_type=4-way
 Feature: Document template create new template workflows
 
   Scenario:User is able to create a template
@@ -24,7 +24,7 @@ Feature: Document template create new template workflows
     And User will be redirected to create screen after clicking create New template button
     And User input details to create a new Document Template
       | Template Name     | Organisation | Doc Type |
-      | TestSampleTemp_| OSTTRA       | 4 way    |
+      | TestSampleTemp2_| OSTTRA       | 4 way    |
     And User will click next and gets redirected to other create screen
     When User will click on the Approval Workflow tab
     Then User will use drag and drop option required for approval sequence and click next
