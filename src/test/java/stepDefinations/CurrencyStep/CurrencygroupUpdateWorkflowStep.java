@@ -20,6 +20,17 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
         currencygroupPageObject.searchCurrencygroup(currency_group);
     }
 
+    @Then("User is able to delete the existing currency group")
+    public void User_is_able_to_delete_the_existing_currency_group(){
+        currencygroupPageObject.mapCurrencygroup();
+    }
+
+    @Then("User is able to delete the existing currency pair group")
+    public void User_is_able_to_delete_the_existing_currency_pair_group(){
+        currencygroupPageObject.mapCurrencypairgroup();
+    }
+
+
     @Then("User will search for the currency and select them")
     public void user_will_search_for_the_currency_and_select_them(List<String> selectcurrencyList){
         currencygroupUpdatePageObject.updated_search_for_the_currency_and_select_them(selectcurrencyList);
@@ -84,7 +95,7 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
 
     @And("User is able to select currency in the currencies tab")
     public void user_is_able_to_select_currency_in_the_currencies_tab(List<String> selectcurrencyList){
-        currencygroupUpdatePageObject.search_for_the_currency_and_select_them(selectcurrencyList);
+        currencygroupUpdatePageObject.updated_search_for_the_currency_and_select_them(selectcurrencyList);
     }
 
     @And("User is able to deselect currencies")
@@ -138,6 +149,8 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
     public void user_will_remove_the_currency_pair_after_searching_them(List<String> removecurrencyList){
         currencygroupUpdatePageObject.remove_the_currency_pair_after_searching_them(removecurrencyList);
     }
+
+
 
 
 }

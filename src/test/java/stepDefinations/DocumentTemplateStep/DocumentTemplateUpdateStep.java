@@ -11,6 +11,7 @@ public class DocumentTemplateUpdateStep extends PageObject {
     DocumentTemplateUpdatePageObject documentTemplateUpdatePageObject;
     @Then("^User can see all the elements on the screen$")
     public void user_can_see_all_the_elements_on_the_screen() throws Throwable {
+        documentTemplateUpdatePageObject.validate_DocumentTemplateUpdateScreen();
     }
 
     @And("^User will search for the document template$")

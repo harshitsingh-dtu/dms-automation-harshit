@@ -2,17 +2,22 @@ package stepDefinations.UserManagementStep;
 
 import PageObjects.UserManagement.UserManagementEditDetailsPageObject;
 import PageObjects.UserManagement.UserManagementPageObject;
+import Utilities.GeneralMethod;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import lombok.Data;
+import lombok.extern.slf4j.Slf4j;
 import org.junit.Assert;
 
 import java.util.List;
-
+@Data
+@Slf4j
 public class UserManagementEditDetailsValidationStep {
     UserManagementPageObject userManagementPageObject;
+  GeneralMethod generalMethod;
     UserManagementEditDetailsPageObject userManagementEditDetailsPageObject;
     @Given("User is on User Management Edit Details screen")
     public void user_is_on_user_management_edit_details_screen(List<String> users){
@@ -52,16 +57,33 @@ public class UserManagementEditDetailsValidationStep {
     }
     @Then("^User is able to see role mapping dropdown$")
     public void user_is_able_to_see_role_mapping_dropdown(){
-
+        userManagementEditDetailsPageObject.checkrolemapping();
     }
 
     @And("^User is able to assign a role$")
     public void user_is_able_to_assign_a_role(DataTable table) {
-        userManagementEditDetailsPageObject.roleMapping(table);
+        userManagementEditDetailsPageObject.typerolemapping(table);
     }
 
     @And("^User is able to remove a role$")
     public void user_is_able_to_remove_a_role(DataTable table) {
         userManagementEditDetailsPageObject.remove_roleMapping(table);
+    }
+    @Then("Under the Added LEIs & Org type listing section, Doc type Filter, to get the list of LEI Org type that exists under the doc type")
+    public void under_the_added_le_is_org_type_listing_section_doc_type_filter_to_get_the_list_of_lei_org_type_that_exists_under_the_doc_type() {
+        // Write code here that turns the phrase above into concrete actions
+        throw new io.cucumber.java.PendingException();
+    }
+
+    @Then("Under the LEIs & Org type section, Doc type select Dropdown")
+    public void under_the_le_is_org_type_section_doc_type_select_dropdown() {
+        // Write code here that turns the phrase above into concrete actions
+        throw new io.cucumber.java.PendingException();
+    }
+
+    @Then("Under the Added LEIs & Org type listing section, Doc type Column, mentioning which doc type the corresponding LEI Org type belongs to")
+    public void under_the_added_le_is_org_type_listing_section_doc_type_column_mentioning_which_doc_type_the_corresponding_lei_org_type_belongs_to() {
+        // Write code here that turns the phrase above into concrete actions
+        throw new io.cucumber.java.PendingException();
     }
 }
