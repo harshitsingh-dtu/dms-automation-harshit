@@ -12,6 +12,7 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import java.time.Duration;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -35,7 +36,10 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     private WebElementFacade doctype;
     @FindBy(xpath = "//button[text()=\"Approval workflow\"]")
     private WebElementFacade approvalWorkflow_btn;
-    @FindBy(xpath = "//*[text()='Prime Broker (PB) - 1']")
+    //@FindBy(xpath = "//*[text()='Prime Broker (PB) - 1']")
+    // private WebElementFacade PB1_participant;
+
+    @FindBy(xpath="//div[contains(text(),'Prime Broker - 1')]")
     private WebElementFacade PB1_participant;
     @FindBy(xpath = "//*[text()='Client  - 1']")
     private WebElementFacade Client1_participant;
@@ -85,7 +89,7 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             templateName.waitUntilVisible();
-            withAction().moveToElement(templateName).click().sendKeys(dataTable.get("Template Name")).pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(templateName).click().sendKeys(dataTable.get("Template Name")+ LocalDate.now()).pause(Duration.ofSeconds(2)).build().perform();
         } catch (Exception e) {
             log.info("Unable to input into Template Name-->" + e);
             Assert.fail();
@@ -119,9 +123,11 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     }
     public void clickTemplateNextbtn(){
         next_btn.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     public void clickApprovalWorkflow_btn(){
         approvalWorkflow_btn.waitUntilPresent();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     public void dragAndDrop(WebElement from, WebElement to) {
         JavascriptExecutor js = (JavascriptExecutor) getDriver();
@@ -146,7 +152,9 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         try{
             approvalWorkflow_btn.waitUntilPresent();
             dragAndDrop(PB1_participant, approvalSeq1);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             next_btn.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.info("unable to Select approval Workflow-->"+e);
             Assert.fail();
@@ -174,6 +182,7 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     public void typeinto_fortermination(){
         try {
             fortermination_immediate.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
         }catch (Exception e){
             log.info("Unable to input termination type-->"+e);
             Assert.fail();
@@ -181,14 +190,18 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     }
     public void clickNext_btn(){
         next_btn.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(6)).build().perform();
     }
     public void typeintoLegalTerms(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
+            withAction().pause(Duration.ofSeconds(6)).build().perform();
             legalTermsTextBox.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             typeInto(legalTermsTextBox,dataTable.get("Legal Terms"));
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
         }catch (Exception e){
             log.info("unable to input Legal Terms-->"+e);
             Assert.fail();
@@ -196,8 +209,12 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     }
     public void clickSubmit_btn(){
         submit_btn.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        log.info("Clicked on submit for new document template");
     }
     public void clickSaveAsDraftbtn() {
         saveAsDraft_btn.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        log.info("Clicked on Save as draft");
     }
 }

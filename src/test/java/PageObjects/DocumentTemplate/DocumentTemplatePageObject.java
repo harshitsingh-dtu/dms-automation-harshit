@@ -28,5 +28,6 @@ public class DocumentTemplatePageObject extends PageObject {
     }
     public void verifyDocumentTemplateText(){
         Assert.assertTrue(document_template_text.isVisible());
+        log.info("Successfully verified document template text");
     }
 }

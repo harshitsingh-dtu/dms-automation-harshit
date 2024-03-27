@@ -7,6 +7,9 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
+import org.junit.Assert;
+
+import java.util.List;
 
 public class DocumentCreateNewPageStep extends PageObject {
     DocumentCreateNewPageObject documentCreateNewPageObject;
@@ -28,9 +31,12 @@ public class DocumentCreateNewPageStep extends PageObject {
     @When("User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2")
     public void user_select_parties_as_prime_broker1_client1_prime_broker2_and_client2(DataTable table) {
         documentCreateNewPageObject.clickSelectPartiesAsPB1(table);
-        documentCreateNewPageObject.clickSelectPartiesAsClient1(table);
-        documentCreateNewPageObject.clickSelectPartiesAsPB2(table);
-        documentCreateNewPageObject.clickSelectPartiesAsClient2(table);
+        documentCreateNewPageObject.randomEnterClient1();
+        documentCreateNewPageObject.randomEnterPrimeBroker2();
+        documentCreateNewPageObject.randomEnterClient2();
+//        documentCreateNewPageObject.clickSelectPartiesAsClient1(table);
+//        documentCreateNewPageObject.clickSelectPartiesAsPB2(table);
+//        documentCreateNewPageObject.clickSelectPartiesAsClient2(table);
     }
     @Then("User clicks on Next button")
     public void user_clicks_on_next_button() {
@@ -104,4 +110,63 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_final_preview_submit_the_document() {
         documentCreateNewPageObject.clickPreviewAndSubmit();
     }
+
+// Started from hare
+
+
+    @When("Verify Document templates dropdown")
+    public void verify_document_templates_dropdown()
+    {
+        documentCreateNewPageObject.templatesDropdown();
+        Assert.assertTrue( documentCreateNewPageObject.getSelect_temp_dropdown().isVisible());
+    }
+
+    @When("Verify user is able to select Templates")
+    public void verify_user_is_able_to_select_templates(DataTable table)
+    {
+        documentCreateNewPageObject.SelectTemplates(table);
+    }
+
+    @When("Verify user is able to see Template Preview")
+    public void verify_user_is_able_to_see_template_preview()
+    {
+        documentCreateNewPageObject.verify_temp_preview();
+        Assert.assertTrue(documentCreateNewPageObject.getTemp_preview().isVisible());
+    }
+
+    @When("Verify ApprovalWorkflow , Enforcement Rule , Legal Term Text and dropdown button are visible of templates")
+    public void verify_approval_workflow_enforcement_rule_legal_term_text_and_dropdown_button_are_visible_of_templates()
+    {
+        Assert.assertTrue(documentCreateNewPageObject.getApproval_workflow().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getEnforcement_rule().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getLegal_term().isVisible());
+
+
+    }
+
+    @When("verify prefilled data")
+    public void verify_prefilled_data() {
+        documentCreateNewPageObject.verify_prefilled_data();
+    }
+
+    @Then("Verify user is on Edit Document page")
+    public void verify_user_is_on_edit_document_page()
+    {
+        Assert.assertTrue(documentCreateNewPageObject.getEdit_document().isVisible());
+    }
+
+    @Then("Verify user able to add currency")
+    public void verify_user_able_to_add_currency(List<String> selectcurrencyList)
+    {
+        documentCreateNewPageObject.Validate_Add_currency_from_AuthScope(selectcurrencyList);
+
+    }
+    @Then("Verify user able to remove currency")
+    public void verify_user_able_to_remove_currency(List<String> remove_currencyList)
+    {
+        documentCreateNewPageObject.Validate_Remove_currency_from_AuthScope(remove_currencyList);
+
+    }
+
+
 }

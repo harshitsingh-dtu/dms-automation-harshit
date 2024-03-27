@@ -13,6 +13,7 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -33,6 +34,8 @@ public class CurrencygroupCreateNewPageObject extends PageObject {
     private WebElementFacade currencypairgrp_radio;
     @FindBy(xpath ="//input[@placeholder='Search by currencies group name']")
     private WebElementFacade search;
+    @FindBy(xpath ="//button[text()='Currencies-pair group']")
+    private WebElementFacade currencyPairgrptab;
 
     String groupnametxt="auto_test";
     public void clickcreatenewgrp_btn(){
@@ -49,7 +52,8 @@ public class CurrencygroupCreateNewPageObject extends PageObject {
         try {
             groupname.waitUntilVisible();
             groupname.clear();
-            act.moveToElement(groupname).click().sendKeys(currencygroupname.get(1)).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(groupname).click().sendKeys(currencygroupname.get(1)+ LocalDate.now()).build().perform();
 //            +java.time.LocalTime.now()
         }catch (Exception e){
             log.error("Not able to type in the group name");
@@ -68,8 +72,11 @@ public class CurrencygroupCreateNewPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
 
         try {
-            organizationName.clear();
-            act.moveToElement(organizationName).click().sendKeys(dataTable.get("organization name")).pause(Duration.ofSeconds(4)).sendKeys(Keys.ARROW_DOWN,Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            organizationName.waitUntilClickable().clear();
+//            withAction().moveToElement(organizationName).click().sendKeys(dataTable.get("organisation name")).pause(Duration.ofSeconds(4)).sendKeys(Keys.ARROW_DOWN,Keys.ARROW_DOWN,Keys.ENTER).build().perform();
+            withAction().moveToElement(organizationName).click().sendKeys(dataTable.get("organisation name")).pause(Duration.ofSeconds(4)).build().perform();
+            withAction().sendKeys(Keys.ARROW_DOWN,Keys.ARROW_DOWN,Keys.ENTER).build().perform();
         }catch (Exception e){
             log.error("Not able to typpe in the organization name");
         }
@@ -82,11 +89,22 @@ public class CurrencygroupCreateNewPageObject extends PageObject {
         currencypairgrp_radio.waitUntilClickable();
         currencypairgrp_radio.click();
     }
+
+    public void navigatetocurrencypairtab(){
+        try{
+            currencyPairgrptab.waitUntilClickable();
+            currencyPairgrptab.click();
+        }
+
+        catch (Exception e){
+            log.error("Not able to switch on currency pair tab");
+        }
+    }
     public void searchCurrencygroup(List<String> currencygroupname){
         try {
             search.waitUntilVisible();
-            search.type(currencygroupname.get(1));
-            act.pause(Duration.ofSeconds(3)).build().perform();
+            search.type(currencygroupname.get(1)+LocalDate.now());
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
         }
         catch (Exception e){
             log.error("Not able to search for the currency group");
