@@ -22,10 +22,10 @@ import java.util.Map;
 @Data
 public class CurrencygroupUpdatePageObject extends PageObject {
     Actions act=new Actions(getDriver());
-    @FindBy(xpath ="//input[@placeholder='Search currencies']")
+    @FindBy(xpath ="//div[@class='currency-card']//input")
     private WebElementFacade searchSelectCurrency;
 
-    @FindBy(xpath ="//div[1][@class='card ']")
+    @FindBy(xpath ="//div[@class='card ']")
     private WebElementFacade searchedCurrency;
 
 
@@ -58,6 +58,7 @@ public class CurrencygroupUpdatePageObject extends PageObject {
         searchSelectCurrency.waitUntilVisible();
         searchSelectCurrency.clear();
         searchSelectCurrency.type(currency.get(1));
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         searchedCurrency.waitUntilVisible();
         //searchedCurrency.shouldContainOnlyText(currency);
     }
@@ -67,6 +68,7 @@ public class CurrencygroupUpdatePageObject extends PageObject {
         searchSelectCurrency.waitUntilVisible();
         searchSelectCurrency.clear();
         searchSelectCurrency.type(currency.get(1));
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         searchedCurrency.waitUntilVisible();
     }
     public void search_for_the_currency_and_select_them(List<String> selectcurrencyList){
@@ -75,6 +77,7 @@ public class CurrencygroupUpdatePageObject extends PageObject {
             searchSelectCurrency.clear();
             searchSelectCurrency.type(selectcurrencyList.get(begin));
             searchedCurrency.waitUntilVisible();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             searchedCurrency.click();
         }
     }
@@ -99,6 +102,7 @@ public class CurrencygroupUpdatePageObject extends PageObject {
                 searchSelectCurrency.clear();
                 searchSelectCurrency.type(selectcurrencyList.get(begin));
                 if (searchedCurrency.isVisible()){
+                    withAction().pause(Duration.ofSeconds(2)).build().perform();
                     searchedCurrency.click();
                 }
             }
@@ -128,35 +132,38 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     }
 
     public void remove_the_currency_after_searching_them(List<String> remove_currencyList){
-        String[] selectCurrency={"ZWD","SIT","MRO"};
+
         for (int begin=1;begin<remove_currencyList.size();begin++){
             searchRemoveCurrency.waitUntilVisible();
             searchRemoveCurrency.clear();
             searchRemoveCurrency.type(remove_currencyList.get(begin));
             if (searchedRemoveCurrency.isVisible()){
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
                 searchedRemoveCurrency.click();
             } else if (currency_nodata.isVisible()) {
                 continue;
             }
-
         }
+
+
     }
     public void remove_the_currency_pair_after_searching_them(List<String> removecurrencyList){
-       try {
-           for (int begin=1;begin<removecurrencyList.size();begin++){
-               searchRemoveCurrency.waitUntilVisible();
-               searchRemoveCurrency.clear();
-               searchRemoveCurrency.type(removecurrencyList.get(begin));
-               if (searchedRemoveCurrency.isVisible()){
-                   searchedRemoveCurrency.click();
-               }else if (currency_nodata.isVisible()) {
-                   continue;
-               }
+        try {
+            for (int begin=1;begin<removecurrencyList.size();begin++){
+                searchRemoveCurrency.waitUntilVisible();
+                searchRemoveCurrency.clear();
+                searchRemoveCurrency.type(removecurrencyList.get(begin));
+                if (searchedRemoveCurrency.isVisible()){
+                    withAction().pause(Duration.ofSeconds(3)).build().perform();
+                    searchedRemoveCurrency.click();
+                }else if (currency_nodata.isVisible()) {
+                    continue;
+                }
 
-           }
-       }catch (Exception e){
-           log.error("Not able to remove the currencies");
-       }
+            }
+        }catch (Exception e){
+            log.error("Not able to remove the currencies");
+        }
 
     }
 
@@ -169,7 +176,7 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     public void submitChanges(){
         submit_btn.waitUntilClickable();
         withAction().moveToElement(submit_btn).click().build().perform();
-             withAction().pause(Duration.ofSeconds(6)).build().perform();
+        withAction().pause(Duration.ofSeconds(6)).build().perform();
     }
 
     public void cancelChanges(){
@@ -189,7 +196,7 @@ public class CurrencygroupUpdatePageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-       // organizationName.click();
+        // organizationName.click();
         organizationName.clear();
         //organizationName.waitUntilClickable();
         organizationName.type(dataTable.get("organisation name"));

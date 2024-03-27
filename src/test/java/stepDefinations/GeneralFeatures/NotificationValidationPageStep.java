@@ -1,11 +1,33 @@
 package stepDefinations.GeneralFeatures;
 
+import PageObjects.Documents.DocumentPageObject;
 import PageObjects.Notifications.NotificationPageObject;
+import PageObjects.Currency.CurrencygroupPageObject;
+import PageObjects.Currency.CurrencygroupUpdatePageObject;
+import PageObjects.ProductGroup.ProductGroupCreatePageObject;
+import PageObjects.ProductGroup.ProductGroupValidationPageObject;
+import PageObjects.ProductGroup.ProductGroupUpdatePageObject;
+import PageObjects.DocumentTemplate.DocumentTemplateCreatePageObject;
+import PageObjects.UserManagement.UserManagementEditDetailsPageObject;
+import PageObjects.UserManagement.UserManagementPageObject;
+import PageObjects.Documents.DocumentCreateNewPageObject;
+import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import net.serenitybdd.core.pages.PageObject;
 public class NotificationValidationPageStep extends PageObject {
     NotificationPageObject notificationPageObject;
+    DocumentCreateNewPageObject documentCreateNewPageObject;
+    UserManagementPageObject userManagementPageObject;
+    UserManagementEditDetailsPageObject userManagementEditDetailsPageObject;
+    DocumentTemplateCreatePageObject documentTemplateCreatePageObject;
+    CurrencygroupPageObject currencygroupPageObject;
+    CurrencygroupUpdatePageObject currencygroupUpdatePageObject;
+    ProductGroupUpdatePageObject productGroupUpdatePageObject;
+    DocumentPageObject documentPageObject;
+    ProductGroupValidationPageObject productGroupValidationPageObject;
+    ProductGroupCreatePageObject productGroupCreatePageObject;
     @Given("User will go to landing screen")
     public void user_will_go_to_landing_screen() {
     }
@@ -21,5 +43,100 @@ public class NotificationValidationPageStep extends PageObject {
     public void user_is_able_to_verify_the_notification_status() {
         notificationPageObject.checkAllNotification();
     }
+    @Then("User will check the notification for create currency group")
+    public void User_will_check_the_notification_for_create_currency_group(){
+        notificationPageObject.checknotificationsforcreatecurrencycurrency();
+    }
+    @Then("User will check the notification for update currency group")
+    public void User_will_check_the_notification_for_update_currency_group(){
+        notificationPageObject.checknotificationforupdatecurrencygroup();
+    }
+    @Then("^User will check the notification for create product group$")
+    public void User_will_check_the_notification_for_create_product_group(){
+        notificationPageObject.checknotificationforcreateproductgroup();
+    }
+    @Then("User will check the notification for update product group")
+    public void User_will_check_the_notification_for_update_product_group(){
+        notificationPageObject.checknotificationforupdateproductgroup();
+    }
+    @Then("^User will check the notification for update document template$")
+    public void User_will_check_the_notification_for_update_document_template(){
+        notificationPageObject.checknotificationfortemplateupdate();
+    }
+    @Then("User checks the notification for assigning a role to user")
+    public void User_checks_the_notification_for_assigning_a_role_to_user(){
+        notificationPageObject.checknotificationforassignrole();
+    }
+    @Then("User checks the notification for removing a role from user")
+    public void User_checks_the_notification_for_removing_a_role_from_user(){
+        notificationPageObject.checknotificationforremoverole();
+    }
+    @Then("^User will check the notification for adding LEI/Org to user$")
+    public void User_will_check_the_notification_for_adding_LEI_Org_to_user(){
+        notificationPageObject.checknotificationforaddLEIOrg();
+    }
+    @Then("^User will check the notification for removing LEI/Org from user$")
+    public void User_will_check_the_notification_for_removing_LEI_Org_from_user(){
+        notificationPageObject.checknotificationforremoveLEIOrg();
+    }
+    @Then("^User will see the notification to change the status of toggle button$")
+    public void User_will_see_the_notification_to_change_the_status_of_toggle_button(){
+        notificationPageObject.checkNotificationfortogglebutton();
+    }
+    @Then("User is able to check the notification for new document draft")
+    public void User_is_able_to_check_the_notification_for_new_document_draft(){
+        notificationPageObject.checkNotificationfornewdocumentdraft();
+    }
+    @Then("^User will click on approval button$")
+    public void User_will_click_on_approval_button(){
+//        notificationPageObject.clickApproval_btn();
+        withAction().moveToElement(notificationPageObject.getDocumentapprove_btn()).click().build().perform();
+    }
+    @And("^User will select the approval group and click approve$")
+    public void User_will_select_the_approval_group_and_click_approve(DataTable table){
+        documentPageObject.confirmation_popup_Approval_Group(table);
+    }
+    @Then("^User will check the notification for document approval$")
+    public void User_will_check_the_notification_for_document_approval(){
+        notificationPageObject.checkNotificationforApprove();
+    }
+    @Then("^User will click on reject icon$")
+    public void User_will_click_on_reject_icon(){
+//        notificationPageObject.clickrejecticon();
+        withAction().moveToElement(notificationPageObject.getDocumentreject_btn()).click().build().perform();
+    }
+    @And("^User will select the approval group and click reject$")
+    public void User_will_select_the_approval_group_and_click_reject(DataTable table){
+        documentPageObject.selectapprovalgroup_reject(table);
+    }
+    @Then("^User will check the notification for document rejected$")
+    public void User_will_check_the_notification_for_document_rejected(){
+        notificationPageObject.checkNotificationforReject();
+    }
+    @Then("^User will click on cancel icon and select yes$")
+    public void User_will_click_on_cance_icon_an_select_yes(){
+        notificationPageObject.clickcancelicon();
+    }
+    @Then("^User will check the notification for document cancelled$")
+    public void User_will_check_the_notification_for_document_cancelled(){
+        notificationPageObject.checkNotification_canceldocument();
+    }
+    @Then("^User will click on terminate icon$")
+    public void User_will_click_on_terminate_icon(){
+//        notificationPageObject.clickterminateicon();
+        withAction().moveToElement(notificationPageObject.getDocumentterminate_btn()).click().build().perform();
+    }
+    @Then("^User will select acting as and click submit$")
+    public void User_will_select_acting_as_and_click_submit(DataTable table){
+        documentPageObject.confirmation_popup_actingas(table);
+    }
+    @Then("^User will check the notification for document terminated$")
+    public void User_will_check_the_notification_for_document_terminated(){
+        notificationPageObject.checkNotificationforTerminate();
 
+    }
+    @And("^Search for document version$")
+    public void Search_for_document_version(DataTable table){
+        documentPageObject.search_document_using_versionid(table);
+    }
 }

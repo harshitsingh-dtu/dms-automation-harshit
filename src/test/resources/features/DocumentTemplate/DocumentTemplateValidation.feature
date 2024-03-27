@@ -1,4 +1,5 @@
 @DMS-378 @DMS-555 @document @smoke
+@document_type=4-way
 Feature: Workflow for Document Template Page Validation
 
   Scenario: User is able to navigate to Document Template Page

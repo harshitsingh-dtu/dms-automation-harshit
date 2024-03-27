@@ -60,7 +60,7 @@ public class QueryBuilderPageObject extends PageObject {
             List<Map<String, String>> data = table.asMaps(String.class, String.class);
             Map<String,String> dataTable_map= data.get(0);
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-            withAction().moveToElement(SelectQuery_dropdown).click().sendKeys(dataTable.get("query block")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().moveToElement(AddEdit_selectquery_dropdown).click().sendKeys(dataTable.get("query block")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(4)).build().perform();
         }catch (Exception e){
             log.error("Unable to select the existing query");

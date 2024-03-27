@@ -1,5 +1,6 @@
 package Utilities;
 
+import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.environment.EnvironmentSpecificConfiguration;
 import net.thucydides.core.environment.SystemEnvironmentVariables;
 import net.thucydides.core.util.EnvironmentVariables;
@@ -11,7 +12,7 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.Properties;
-
+@Slf4j
 public class ConfigFileReader {
 
     File configFile = new File("src/test/resources/serenity.conf");
@@ -31,7 +32,8 @@ public class ConfigFileReader {
             ConfigFileReader configFileReader=new ConfigFileReader();
             Class.forName("org.postgresql.Driver");
             Connection connection = DriverManager.getConnection(configFileReader.getDataFromConfigFile("db.url").concat(database),configFileReader.getDataFromConfigFile("db.user") ,configFileReader.getDataFromConfigFile("db.password"));
-            System.out.println("connection with postgresql: " + connection);
+            log.info("--------------connected------------------------------------------"+connection);
+//            System.out.println("connection with postgresql: " + connection);
             PreparedStatement stmt = connection.prepareStatement(statement);
             stmt.setString(1,condition);
             ResultSet rs=stmt.executeQuery();
@@ -45,7 +47,7 @@ public class ConfigFileReader {
 //
 //            }
         }catch (Exception e){
-            //
+            System.out.println(e.getMessage());
         }
         return null;
     }

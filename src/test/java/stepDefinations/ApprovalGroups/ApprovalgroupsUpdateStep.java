@@ -2,6 +2,7 @@ package stepDefinations.ApprovalGroups;
 
 import PageObjects.Approval.ApprovalgroupPageObject;
 import PageObjects.Approval.ApprovalgroupUpdatePageObject;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -14,15 +15,21 @@ public class ApprovalgroupsUpdateStep extends PageObject {
     ApprovalgroupUpdatePageObject approvalgroupUpdatePageObject;
 
     @Given("User will search for group name and reaches the update screen")
-    public void user_will_search_for_group_name_and_reaches_the_update_screen(List<String> groupname)  {
-        approvalgroupPageObject.checkSearchBar(groupname);
+    public void user_will_search_for_group_name_and_reaches_the_update_screen(DataTable table)  {
+        approvalgroupPageObject.checkSearchBar(table);
         approvalgroupPageObject.checkandclickupdatebtn();
         approvalgroupUpdatePageObject.checkifonupdatescreen();
 
     }
-
+    @Then("User will search for LEI and reaches the update screen")
+    public void userWillSearchForLEIAndReachesTheUpdateScreen() {
+        approvalgroupPageObject.random_search_LEI();
+        if (!approvalgroupPageObject.getSearchedresult_grpname().getText().isEmpty()){
+            approvalgroupUpdatePageObject.checkifonupdatescreen();
+        }
+    }
     @Then("User will search for the users to be added and add them")
-    public void user_will_search_for_the_users_to_be_added_and_add_them(List<String> users) {
+    public void user_will_search_for_the_users_to_be_added_and_add_them(DataTable users) {
         approvalgroupUpdatePageObject.searchandAddUsers(users);
     }
     @Then("^User will search for the users to be removed and remove them$")

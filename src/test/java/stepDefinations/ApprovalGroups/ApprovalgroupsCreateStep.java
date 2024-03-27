@@ -11,6 +11,9 @@ import io.cucumber.java.en.When;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
+
+import java.time.Duration;
+
 @Slf4j
 public class ApprovalgroupsCreateStep extends PageObject {
     ApprovalgroupPageObject approvalgroupPageObject;
@@ -22,16 +25,18 @@ public class ApprovalgroupsCreateStep extends PageObject {
         approvalgroupCreatePageObject.clickcreatenew_btn();
     }
 
-    @When("User fills the group name,organization name,LEI's,org type")
-    public void user_fills_the_(DataTable table){
+    @When("User fills the group name,organization name,doc type,LEI's,org type")
+    public void user_fills_the_group_name_organization_name_doc_type_lei_s_org_type(DataTable table){
         approvalgroupCreatePageObject.user_fills_the_group_name(table);
         approvalgroupCreatePageObject.user_fills_the_organization_name(table);
+        approvalgroupCreatePageObject.user_fills_the_doc_type(table);
         approvalgroupCreatePageObject.user_fills_the_leis(table);
         approvalgroupCreatePageObject.user_fills_the_org_type(table);
     }
     @Then("^User is able to see filters of group name, organisation name, LEI, org type and next button$")
     public void user_is_able_to_see_filters_of_group_name_organisation_name_lei_org_type_and_next_button()  {
         try {
+
             Assert.assertTrue(approvalgroupCreatePageObject.getGroupname_box().isVisible());
             Assert.assertTrue(approvalgroupCreatePageObject.getOrganizationname_box().isVisible());
             Assert.assertTrue(approvalgroupCreatePageObject.getLeiname_box().isVisible());
@@ -56,7 +61,6 @@ public class ApprovalgroupsCreateStep extends PageObject {
 
     @And("clicks on next")
     public void clicks_on_next() {
-        approvalgroupCreatePageObject.clicks_on_next();
-
+        withAction().pause(Duration.ofSeconds(3)).moveToElement(approvalgroupCreatePageObject.getNext_btn()).click().build().perform();
     }
 }

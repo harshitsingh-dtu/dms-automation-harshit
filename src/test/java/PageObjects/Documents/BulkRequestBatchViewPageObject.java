@@ -24,11 +24,13 @@ public class BulkRequestBatchViewPageObject extends PageObject {
     private WebElementFacade bulkrequest_btn;
     @FindBy(xpath = "//div[normalize-space()='Document']")
     private WebElementFacade documentnavigation_btn;
-    @FindBy(xpath = "//input[@placeholder='Search with Batch Id']")
+    @FindBy(xpath="//input[@placeholder='Search by batch id']")
     private WebElementFacade search_batchid;
     @FindBy(xpath = "//input[@placeholder='Select Document Initiator']")
     private WebElementFacade filter_documentinitiator;
-    @FindBy(xpath = "//input[@placeholder='Select Document Action']")
+    // @FindBy(xpath = "//input[@placeholder='Select Document Action']")
+    // private WebElementFacade filter_documentaction;
+    @FindBy(xpath="//input[@id='mui-26']")
     private WebElementFacade filter_documentaction;
     @FindBy(xpath = "//th[text()='Batch ID']")
     private WebElementFacade col_batchid;
@@ -96,7 +98,7 @@ public class BulkRequestBatchViewPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            filter_documentaction.waitUntilVisible();
+            filter_documentaction.waitUntilVisible().click();
             typeInto(filter_documentaction,dataTable.get("document action_col"));
         }catch (Exception e){
             log.error(""+e);
