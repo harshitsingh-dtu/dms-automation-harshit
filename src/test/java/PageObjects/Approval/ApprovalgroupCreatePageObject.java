@@ -14,7 +14,6 @@ import org.junit.Assert;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 import java.time.Duration;
-import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -56,8 +55,8 @@ public class ApprovalgroupCreatePageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {groupname_box.waitUntilClickable();
-//            groupname_box.type(dataTable.get("group name")+java.time.LocalTime.now().getHour());
-            withAction().moveToElement(groupname_box).click().sendKeys(dataTable.get("group name")+ LocalDate.now()).pause(Duration.ofSeconds(5)).build().perform();
+            //        groupname_box.type(dataTable.get("group name"));
+            groupname_box.type(dataTable.get("group name")+java.time.LocalTime.now());
         }
         catch (Exception e){log.error("user is unable to input the group name -->"+e);
             Assert.fail();}
@@ -66,7 +65,7 @@ public class ApprovalgroupCreatePageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try {
+        try {organizationname_box.waitUntilClickable();
             withAction().moveToElement(organizationname_box).click().sendKeys(dataTable.get("organisation name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
         }
         catch (Exception e){
@@ -79,7 +78,7 @@ public class ApprovalgroupCreatePageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try {
+        try {doc_type_box.waitUntilClickable();
             act.moveToElement(doc_type_box).click().sendKeys(dataTable.get("doc type")).pause(Duration.ofSeconds(2)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
         }
         catch (Exception e){

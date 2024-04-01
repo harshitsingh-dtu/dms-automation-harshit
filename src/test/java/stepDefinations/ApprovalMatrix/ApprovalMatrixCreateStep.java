@@ -15,7 +15,7 @@ public class ApprovalMatrixCreateStep extends PageObject {
     @Given("User is on the create approval matrix screen")
     public void user_is_on_the_create_approval_matrix_screen()  {
         approvalMatrixPageObject.navigateToApprovalMatrixListingScreen();
-        Assert.assertTrue(approvalMatrixPageObject.getCreate_btn().isVisible());
+        approvalMatrixPageObject.checkifcreateApprovalMatrixbtn();
         approvalMatrixPageObject.clickcreatebtn();
         Assert.assertTrue(approvalMatrixCreatePageObject.getCreatenewapprovalmatrix_txt().isVisible());
     }

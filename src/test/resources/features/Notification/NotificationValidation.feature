@@ -1,9 +1,9 @@
 @smoke
-@document_type=4-way
+@dmsphase1
 @notifications
 Feature: Workflow for Notification Validations
 
-  @smoke
+
   Scenario: User is able to check for notifications
     Given User will go to landing screen
     Then User will click on notifications icon
@@ -45,7 +45,6 @@ Feature: Workflow for Notification Validations
     And User will submit the changes
     Then User will check the notification for update currency group
 
-  @smoke
   Scenario: User is able to verify notification for create product group
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on Create Product Group
@@ -68,7 +67,6 @@ Feature: Workflow for Notification Validations
     And Click on Submit
     Then User will check the notification for create product group
 
-  @smoke
   Scenario: User is able to verify notification for update product group
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on search for the product group to update
@@ -81,7 +79,6 @@ Feature: Workflow for Notification Validations
     And Clicks on Submit Button
     Then User will check the notification for update product group
 
-  @smoke
   Scenario:User is able verify notification for document template
     Given User will go to Document template screen
     Then User will be redirected to create screen after clicking create New template button
@@ -93,7 +90,6 @@ Feature: Workflow for Notification Validations
     Then User will use drag and drop option required for approval sequence and click next
     Then User will check the notification for update document template
 
-  @smoke
   Scenario: Verify role mapping notification to assign a role to user
     Given User is on the User onboarding screen
     When User will set the organization,status,roles filters
@@ -109,7 +105,6 @@ Feature: Workflow for Notification Validations
       |4W_ORG_USER|
     Then User checks the notification for assigning a role to user
 
-  @smoke
   Scenario: Verify role mapping notification to remove a role from user
     Given User is on the User onboarding screen
     When User will set the organization,status,roles filters
@@ -125,7 +120,6 @@ Feature: Workflow for Notification Validations
       |4W_ORG_USER|
     Then User checks the notification for removing a role from user
 
-  @smoke
   Scenario: Verify add LEI/Org type mapping notification for user
     Given User is on the User onboarding screen
     When User will set the organization,status,roles filters
@@ -146,7 +140,7 @@ Feature: Workflow for Notification Validations
       |Org type|
       |PB|
     And User is able to add the LEI Org type combination
-    And user will submit the changes
+    And Submit the update user service
     Then User will check the notification for adding LEI/Org to user
 
   Scenario: Verify remove LEI/Org type mapping notification for user
@@ -156,7 +150,7 @@ Feature: Workflow for Notification Validations
     Then User will search for LEI org type and remove it on the user management service edit screen
       |Org LEI|Org type|
       |CITIGROUP INC.|PB|
-    And user will submit the changes
+    And Submit the update user service
     Then User will check the notification for removing LEI/Org from user
 
   Scenario: Verify the toggle button notification on the User management screen
@@ -174,12 +168,12 @@ Feature: Workflow for Notification Validations
       | Document Type | Acting As |
       | 4 Way         | PB        |
     When User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
-      | Prime Broker 1 |
-      |ANAND BHAWAN|
+      | Prime Broker 1 | Clients 1 | Prime Broker 2 | Clients 2 |
+      |ANAND BHAWAN|3243575 CANADA INC.|JPMorgan Evergreen Fund|1355 STORM PARKWAY LLC|
     Then User clicks on Next button
     Then User is able to check the notification for new document draft
 
-
+  @bulkedit
   Scenario: Verify notification for approving the document
     Given User is on the all document screen
     When User set the filter expect in approval
@@ -187,14 +181,14 @@ Feature: Workflow for Notification Validations
       |In-approval|
     And Search for document version
       |document version ID|
-      |4W-264212-A-001|
+      |4W-974130-A-001|
     Then User will click on approval button
     And User will select the approval group and click approve
       |Approval group|
-      |osttra pb|
+      |test__approval@group|
     Then User will check the notification for document approval
 
-
+  @bulkedit
   Scenario: Verify notification for rejecting the document
     Given User is on the all document screen
     When User set the filter expect in approval
@@ -202,13 +196,14 @@ Feature: Workflow for Notification Validations
       |In-approval|
     And Search for document version
       |document version ID|
-      |4W-406048-A-001|
+      |4W-593472-A-001|
     Then User will click on reject icon
     And User will select the approval group and click reject
       |Approval group|
-      |osttra pb|
+      |test__approval@group|
     Then User will check the notification for document rejected
 
+  @bulkedit
   Scenario: Verify notification for cancelling the document
     Given User is on the all document screen
     When User set the filter expect in approval
@@ -216,7 +211,7 @@ Feature: Workflow for Notification Validations
       |In-approval|
     And Search for document version
       |document version ID|
-      |DN-955389-A-001|
+      |4W-271716-A-001|
     Then User will click on cancel icon and select yes
     Then User will check the notification for document cancelled
 
@@ -228,7 +223,7 @@ Feature: Workflow for Notification Validations
       |Enforced|
     And Search for document version
       |document version ID|
-      |DN-680931-A-032|
+      |4W-449533-A-001|
     Then User will click on terminate icon
     And User will select acting as and click submit
       |acting as|

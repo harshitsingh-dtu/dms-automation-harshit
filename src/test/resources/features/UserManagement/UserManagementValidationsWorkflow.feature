@@ -1,7 +1,7 @@
 @DMS-1 @DMS-12 @DMS-278
 @smoke
 @usermanagement
-@document_type=4-way
+@dmsphase1
 Feature: User Management validation workflows for listing screen
 
   @TC-1364
@@ -26,7 +26,7 @@ Feature: User Management validation workflows for listing screen
     Given User is on the User onboarding screen
     When User will search for the User
       |User|
-      |test|
+      |test user10|
     Then corresponding information of user will be visible on the screen
 
 
@@ -44,7 +44,7 @@ Feature: User Management validation workflows for listing screen
     Given User is on the User onboarding screen
     When User will search for the User
       |User|
-      |test|
+      |test user1|
     Then User should be able to able the status of toggle button
 
   @TC-1351
@@ -52,4 +52,4 @@ Feature: User Management validation workflows for listing screen
     Given User is on the User onboarding screen
     When user will search in find and add user and click on Add
       |user|
-      |@osttra.com|
+      |shivani.jadon@osttra.com|

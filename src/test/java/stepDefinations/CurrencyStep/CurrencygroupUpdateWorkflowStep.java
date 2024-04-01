@@ -95,7 +95,7 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
 
     @And("User is able to select currency in the currencies tab")
     public void user_is_able_to_select_currency_in_the_currencies_tab(List<String> selectcurrencyList){
-        currencygroupUpdatePageObject.updated_search_for_the_currency_and_select_them(selectcurrencyList);
+        currencygroupUpdatePageObject.search_for_the_currency_and_select_them(selectcurrencyList);
     }
 
     @And("User is able to deselect currencies")

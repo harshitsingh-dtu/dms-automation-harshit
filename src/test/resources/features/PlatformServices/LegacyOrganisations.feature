@@ -1,5 +1,6 @@
 @smoke
-@document_type=4-way
+@dmsphase1
+
 Feature: Validation of Legacy organisations functionality for platform services
   Background: User redirects to legacy organisation screen
     Given User is on the Dashboard

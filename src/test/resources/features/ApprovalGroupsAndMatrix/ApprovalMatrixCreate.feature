@@ -2,7 +2,7 @@
 @smoke
 @approvalmatrix
 @approvalgroup
-@document_type=4-way
+@dmsphase1
 Feature: Workflows for create screen of Approval matrix
 
   @TC-1411
@@ -14,7 +14,7 @@ Feature: Workflows for create screen of Approval matrix
     Given User is on the create approval matrix screen
     Then user can see and able to fill organization filter,LEI filter,org type filter,doc type filter in all the fields
       |organisation name|LEI filter         |org type filter|doc type filter|
-      |osttra     |osttra     |PB             |4 Way          |
+      |CITIGROUP INC.     |CITIGROUP INC.     |Client             |4 Way          |
     And User can see the cancel button on the create approval matrix screen
     And User can see the submit button on the create approval matrix screen
 
@@ -23,9 +23,9 @@ Feature: Workflows for create screen of Approval matrix
     Given User is on the create approval matrix screen
     Then user can see and able to fill organization filter,LEI filter,org type filter,doc type filter in all the fields
       | organisation name | LEI filter   | org type filter | doc type filter |
-      |osttra     |osttra      |PB            |4 Way          |
+      |Datavail Corporation     |Datavail Corporation     |Client             |4 Way          |
     And User can see and click the next button on the create approval matrix screen
     Then user will select document action and approval groups
       | Document Action    | approval groups |
-      | Terminate Document |Approval_group_auto_test_|
+      | Terminate Document |newtest06|
     And user will submit

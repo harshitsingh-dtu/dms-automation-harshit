@@ -2,7 +2,6 @@ package stepDefinations.ApprovalGroups;
 
 import PageObjects.Approval.ApprovalgroupPageObject;
 import PageObjects.Approval.ApprovalgroupUpdatePageObject;
-import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -51,7 +50,7 @@ public class ApprovalGroupsValidationStep extends PageObject {
     }
 
     @When("User searches for group name in the search bar")
-    public void user_searches_for_group_name_in_the_search_bar(DataTable groupname){
+    public void user_searches_for_group_name_in_the_search_bar(List<String> groupname){
         approvalgroupPageObject.checkSearchBar(groupname);
     }
 

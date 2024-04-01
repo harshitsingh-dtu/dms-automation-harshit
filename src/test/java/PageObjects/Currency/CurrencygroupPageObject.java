@@ -11,7 +11,6 @@ import org.junit.Assert;
 import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
-import java.time.LocalDate;
 import java.util.List;
 import java.util.NoSuchElementException;
 @Slf4j
@@ -74,7 +73,8 @@ public class CurrencygroupPageObject extends PageObject {
 
     public  void navigateToCurrencyscreen(){
         try {
-            navigation_btn.waitUntilVisible();
+            Assert.assertTrue(navigation_btn.isVisible());
+            navigation_btn.waitUntilClickable();
             navigation_btn.click();
             groupstemplate_btn.waitUntilVisible();
             groupstemplate_btn.click();

@@ -1,7 +1,7 @@
 @DMS-112
 @approvalgroup
 @smoke
-@document_type=4-way
+@dmsphase1
 Feature: Workflow for Approval Groups Validation
 
   @TC-1331 @TC-1384
@@ -20,7 +20,7 @@ Feature: Workflow for Approval Groups Validation
     Given User is on Approval group screen
     When User searches for group name in the search bar
       |group name|
-      | Approval_group_test_auto_|
+      |test_auto_1234|
     Then Corresponding group name in the list will be shown
 
   @TC-1385
@@ -33,7 +33,7 @@ Feature: Workflow for Approval Groups Validation
     Given User is on Approval group screen
     When User searches for group name in the search bar
       |group name|
-      | Approval_group_test_auto_|
+      |test_auto_1234|
     Then Corresponding group name in the list will be shown
     And All the details corresponding to the approval group should be visible
 

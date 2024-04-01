@@ -1,4 +1,4 @@
-@document_type=4-way
+@dmsphase1
 @smoke @orgmanagement
 Feature: Workflow of Organization Management Validation
 

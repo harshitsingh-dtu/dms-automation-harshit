@@ -111,8 +111,6 @@ public class UserManagementEditDetailsPageObject extends PageObject {
     private  WebElementFacade confirmation_NO_btn;
     @FindBy(xpath = "//div[@class='lei-org-table-container']//table")
     private WebElementFacade AddedLEIsOrgtype_Doctype_list;
-    @FindBy(xpath = "//div[@role='alert']")
-    private WebElementFacade alert_toast;
 
     public void typerolemapping(DataTable rolemapping){
         List<Map<String, String>> data = rolemapping.asMaps(String.class, String.class);
@@ -120,9 +118,7 @@ public class UserManagementEditDetailsPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             roleMapping.waitUntilClickable();
-            if (!selectedRole_list.getText().contains(dataTable.get("role mapping"))){
-                withAction().moveToElement(roleMapping).click().sendKeys(dataTable.get("role mapping")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();}
-        }
+            act.moveToElement(roleMapping).click().sendKeys(dataTable.get("role mapping")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();}
         catch (Exception e){
             log.error("Not able to do rolemapping"+e);
             Assert.fail();
@@ -158,12 +154,11 @@ public class UserManagementEditDetailsPageObject extends PageObject {
         try {
             roleMapping.waitUntilClickable();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-            if (!selectedRole_list.getText().contains(dataTable.get("role mapping"))){
-                withAction().moveToElement(roleMapping).click().sendKeys(dataTable.get("role mapping")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();}
-//            if (selectedRole_list.getText().contains(dataTable.get("role mapping"))){
-//                log.info("Successful Role Mapping");
-//                submit_btn.click();
-//            }
+            act.moveToElement(roleMapping).click().sendKeys(dataTable.get("role mapping")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            if (selectedRole_list.getText().contains(dataTable.get("role mapping"))){
+                log.info("Successful Role Mapping");
+                submit_btn.click();
+            }
             else {
                 log.error("Not able to do rolemapping");
                 Assert.fail();
@@ -182,10 +177,10 @@ public class UserManagementEditDetailsPageObject extends PageObject {
         try {
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             if (selectedRole_list.getText().contains(dataTable.get("role mapping"))){
-                withAction().moveToElement(find(By.xpath("//div[@class='dms-role-list']//li[text()='"+roledata+"']//button"))).click().build().perform();
+                find(By.xpath("//div[@class='dms-role-list']//li[text()='"+roledata+"']//button")).click();
                 log.info("Removed Successfully");
                 withAction().pause(Duration.ofSeconds(5)).build().perform();
-//                submit_btn.click();
+                submit_btn.click();
             }
             else {
                 log.info("RoleMapping already removed");
@@ -227,7 +222,7 @@ public class UserManagementEditDetailsPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             act.moveToElement(search_orgType).pause(Duration.ofSeconds(2)).click().sendKeys(dataTable.get("Org type")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-            withAction().pause(Duration.ofSeconds(4)).build().perform();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
         }catch (Exception e){
             log.error("Not able to search org type"+e);
             Assert.fail();
@@ -272,9 +267,8 @@ public class UserManagementEditDetailsPageObject extends PageObject {
 
     public void clickSubmit_btn(){
         try {
-            if (submit_btn.isClickable()){
-                submit_btn.click();
-            }
+            submit_btn.waitUntilClickable();
+            submit_btn.click();
             withAction().pause(Duration.ofSeconds(6)).build().perform();
         }catch (Exception e){
             Assert.fail("Unable to click on submit button"+e);

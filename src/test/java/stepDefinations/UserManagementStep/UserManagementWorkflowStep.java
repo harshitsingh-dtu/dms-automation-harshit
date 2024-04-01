@@ -137,6 +137,10 @@ public class UserManagementWorkflowStep extends PageObject {
         userManagementEditDetailsPageObject.add_btn();
     }
 
+    @And("^Submit the update user service$")
+    public void submit_the_update_user_service() {
+        userManagementEditDetailsPageObject.getSubmit_btn().click();
+    }
 
     @And("user will submit the changes")
     public void user_will_submit_the_changes() {

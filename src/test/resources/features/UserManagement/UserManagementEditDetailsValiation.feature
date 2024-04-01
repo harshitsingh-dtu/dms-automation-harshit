@@ -1,7 +1,7 @@
 @DMS-1 @DMS-12 @DMS-278
 @smoke
 @usermanagement
-@document_type=4-way
+@dmsphase1
 Feature: Validation of User Management Edit Details Screen Elements
 
   @TC-1371
@@ -45,7 +45,10 @@ Feature: Validation of User Management Edit Details Screen Elements
 
   Scenario: User will be able to Edit Details of a LEI
     Given User is on the User onboarding screen
-    When User will search for the User
+    When User will set the organization,status,roles filters
+      |organization|status|roles|
+      |CITIGROUP INC.|Active|4W_ORG_VIEWONLY_USER|
+    And User will search for the User
       | User        |
       | test user10 |
     And User will reach on the Edit Details screen
@@ -58,9 +61,12 @@ Feature: Validation of User Management Edit Details Screen Elements
   @TC-1373 @TC-1374 @TC-1381
   Scenario: Verify role mapping dropdown on user management service edit screen
     Given User is on the User onboarding screen
+    When User will set the organization,status,roles filters
+      | organisation        | status | roles                |
+      | JPMORGAN CHASE & CO | Active | 4W_DOCUMENT_APPROVER |
     And User will search for the User
       |User|
-      |test user10|
+      |test user1|
     And User will reach on the Edit Details screen
     Then User is able to see role mapping dropdown
     And User is able to assign a role
@@ -69,7 +75,6 @@ Feature: Validation of User Management Edit Details Screen Elements
     And User is able to remove a role
       |role mapping|
       |4W_ORG_USER|
-    And user will submit the changes
 
 
 
@@ -87,11 +92,13 @@ Feature: Validation of User Management Edit Details Screen Elements
     And User is able to remove a role
       |role mapping|
       |4W_ORG_USER|
-    And user will submit the changes
 
   @TC-1377
   Scenario: verify LEI/Org type mapping on user management service Edit screen
     Given User is on the User onboarding screen
+    When User will set the organization,status,roles filters
+      | organisation   | status | roles                |
+      | CITIGROUP INC. | Active | 4W_DOCUMENT_APPROVER |
     And User will search for the User
       |User|
       |test user7|
@@ -107,7 +114,7 @@ Feature: Validation of User Management Edit Details Screen Elements
       |Org type|
       |PB|
     And User is able to add the LEI Org type combination
-    And user will submit the changes
+    And Submit the update user service
 
 
   @TC-1382
@@ -118,4 +125,4 @@ Feature: Validation of User Management Edit Details Screen Elements
     Then User will search for LEI org type and remove it on the user management service edit screen
       | Org LEI        | Org type |
       | CITIGROUP INC. | PB        |
-    And user will submit the changes
+    And Submit the update user service

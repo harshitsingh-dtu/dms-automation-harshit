@@ -1,6 +1,6 @@
 @smoke
 @querybuilder
-@dmsphase1 @document_type=4-way
+@dmsphase1
 Feature: Validation for Query Builder
   @test
   Scenario: Verify that all the elements of query builder are visible

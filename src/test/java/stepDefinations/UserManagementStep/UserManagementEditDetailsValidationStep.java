@@ -2,22 +2,17 @@ package stepDefinations.UserManagementStep;
 
 import PageObjects.UserManagement.UserManagementEditDetailsPageObject;
 import PageObjects.UserManagement.UserManagementPageObject;
-import Utilities.GeneralMethod;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import lombok.Data;
-import lombok.extern.slf4j.Slf4j;
 import org.junit.Assert;
 
 import java.util.List;
-@Data
-@Slf4j
+
 public class UserManagementEditDetailsValidationStep {
     UserManagementPageObject userManagementPageObject;
-  GeneralMethod generalMethod;
     UserManagementEditDetailsPageObject userManagementEditDetailsPageObject;
     @Given("User is on User Management Edit Details screen")
     public void user_is_on_user_management_edit_details_screen(List<String> users){
@@ -62,7 +57,7 @@ public class UserManagementEditDetailsValidationStep {
 
     @And("^User is able to assign a role$")
     public void user_is_able_to_assign_a_role(DataTable table) {
-        userManagementEditDetailsPageObject.typerolemapping(table);
+        userManagementEditDetailsPageObject.roleMapping(table);
     }
 
     @And("^User is able to remove a role$")

@@ -11,7 +11,6 @@ import org.junit.Assert;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 import java.time.Duration;
-import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -46,7 +45,7 @@ public class ProductGroupCreatePageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             productGroupName.waitUntilVisible();
-            act.moveToElement(productGroupName).click().sendKeys(dataTable.get("Product Group Name")+ LocalDate.now()).pause(Duration.ofSeconds(2)).build().perform();
+            act.moveToElement(productGroupName).click().sendKeys(dataTable.get("Product Group Name")).pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.error("Unable to input product name-->"+e);
             Assert.fail();

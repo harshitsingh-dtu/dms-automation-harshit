@@ -1,13 +1,13 @@
 @DMS-378 @DMS-555
 @smoke @document
-@document_type=4-way
+@dmsphase1
 Feature: Document template update workflows
 
   Scenario:validate document template update screen
     Given User will go to Document template screen
     And User will search for the document template
       | Document Name    |
-      |TestSampleTemp_|
+      |TestDemoTemp0805 |
     And User will reach the document template update screen
     Then User can see all the elements on the screen
 
@@ -15,7 +15,7 @@ Feature: Document template update workflows
     Given User will go to Document template screen
     And User will search for the document template
       | Document Name    |
-      |TestSampleTemp_|
+      |TestSampleTemp__Feb1st|
     And User will reach the document template update screen
     When User will click on the Approval Workflow tab
     Then User will use drag and drop option required for approval sequence and click next

@@ -1,7 +1,6 @@
 package PageObjects.UserManagement;
 
 import Utilities.ConfigFileReader;
-import Utilities.GeneralMethod;
 import com.beust.ah.A;
 import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;
@@ -28,7 +27,6 @@ import java.util.Map;
 @Slf4j
 @Data
 public class UserManagementPageObject extends PageObject {
-    GeneralMethod generalMethod;
     PageObject pgobj;
     Actions act=new Actions(getDriver());
     ConfigFileReader configfileReader=new ConfigFileReader();
@@ -96,8 +94,7 @@ public class UserManagementPageObject extends PageObject {
 
     @FindBy(xpath = "//div[text()='No Record Found']")
     private WebElementFacade norecordfound_txt;
-    @FindBy(xpath = "//div//p[text()='No Record Found']")
-    private WebElementFacade user_norecordfound_txt;
+
     @FindBy(xpath = "//button[text()='Add']")
     private WebElementFacade new_user_add_btn;
 
@@ -115,7 +112,7 @@ public class UserManagementPageObject extends PageObject {
 
     public void navigateToUserManagement() {
         try {
-
+            withAction().pause(Duration.ofSeconds(20)).build().perform();
             navigation_btn.waitUntilClickable();
             navigation_btn.click();
             withAction().moveToElement(usermanagement_btn).click().pause(Duration.ofSeconds(3)).build().perform();
@@ -259,15 +256,18 @@ public class UserManagementPageObject extends PageObject {
         for (int user=1;user<users.size();user++){
             search_added_Users.waitUntilVisible();
             search_added_Users.clear();
-            withAction().moveToElement(search_added_Users).sendKeys(users.get(user)).pause(Duration.ofSeconds(5)).build().perform();
+            typeInto(search_added_Users,users.get(user));
+            act.pause(Duration.ofSeconds(3)).build().perform();
             searched_added_Users.waitUntilVisible();
             log.info(searched_added_Users.getText().trim());
-            if (users.get(user).equalsIgnoreCase(searched_emailidColumn.getText().trim())){
+            if (users.get(user).equalsIgnoreCase(searched_added_Users.getText().trim())){
                 log.info("User found");
             }
             else {
-                Assert.assertNotEquals(users.get(user),searched_emailidColumn.getText().trim());
+                Assert.assertNotEquals(users.get(user),searched_added_Users.getText().trim());
                 log.error("Not able to search for the users");
+//                    getDriver().quit();
+                Assert.fail();
             }
         }
     }
@@ -295,9 +295,8 @@ public class UserManagementPageObject extends PageObject {
     }
     public void change_toggle_status(){
         try {
-            status_btn.waitUntilVisible();
             if (status_btn.isEnabled()){
-                withAction().moveToElement(status_btn).click().pause(Duration.ofSeconds(3)).build().perform();
+                status_btn.click();
                 log.info("Changed the status of Status button");
             }
         }catch (Exception e){

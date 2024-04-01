@@ -72,12 +72,15 @@ public class ApprovalMatrixPageObject extends PageObject {
             approvalMatrix_btn.click();
             withAction().pause(Duration.ofSeconds(4)).build().perform();
             Assert.assertTrue(approvalMatrix_txt.isVisible());
-            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            act.pause(Duration.ofSeconds(3)).build().perform();
         }catch (Exception e){
             log.error("Not able to reach the approval matrix screen -->"+e);
             Assert.fail();
         }
 
+    }
+    public void checkifcreateApprovalMatrixbtn(){
+        Assert.assertTrue(create_btn.isVisible());
     }
     public void checkifupdatebtn(){
         Assert.assertTrue(update_btn.isVisible());
@@ -98,20 +101,23 @@ public class ApprovalMatrixPageObject extends PageObject {
         Assert.assertEquals("Doc type",docType_col.getText().trim());
 
     }
-
+    public void checkifsearchbar(){
+        Assert.assertTrue(searchBar.isVisible());
+    }
     public void searchapprovalMatrix(List<String> approvaMatrix){
         searchBar.waitUntilVisible();
         searchBar.typeAndEnter(approvaMatrix.get(1));
+        act.pause(Duration.ofSeconds(4)).build().perform();
         withAction().pause(Duration.ofSeconds(4)).build().perform();
+
     }
     public void check_searchedapprovalMatrix(){
+//        String searched_approval_matrix="JPMORGAN CHASE & CO.";
         try {
-            if (!noRecordFound_txt.isVisible()){
-                searchedMatrix.isVisible();
-            }
+            Assert.assertTrue(searchedMatrix.isVisible()); ;
         }catch (AssertionError e){
-            log.error("Following error found"+e);
-            Assert.fail();
+            Assert.assertTrue(noRecordFound_txt.getText().trim().equalsIgnoreCase("no record found"));
+
         }
     }
     public void clickupdatebtn(){

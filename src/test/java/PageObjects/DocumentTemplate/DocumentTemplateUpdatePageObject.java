@@ -10,7 +10,6 @@ import net.serenitybdd.core.pages.WebElementFacade;
 import org.openqa.selenium.Keys;
 import org.junit.Assert;
 import java.time.Duration;
-import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -77,7 +76,7 @@ public class DocumentTemplateUpdatePageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             searchbydocumentname.waitUntilVisible();
-            withAction().moveToElement(searchbydocumentname).click().sendKeys(dataTable.get("Document Name")+ LocalDate.now()).pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(searchbydocumentname).click().sendKeys(dataTable.get("Document Name")).pause(Duration.ofSeconds(2)).build().perform();
         } catch (Exception e) {
             log.info("Unable to input into Template Name-->" + e);
             Assert.fail();

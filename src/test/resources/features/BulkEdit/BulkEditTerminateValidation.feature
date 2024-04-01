@@ -1,6 +1,6 @@
 @DMS-990
 @dmsphase1
-@smoke @document_type=4-way
+@bulkedit
 Feature: Workflow for Bulk Edit Terminate Validation
 
   Scenario: User is able to bulk terminate the documents
@@ -12,7 +12,7 @@ Feature: Workflow for Bulk Edit Terminate Validation
       | 4 way   |
     Then User will select acting as LEIs for terminate
       | Acting as      |
-      |254900SLCV8KI86BHL86 (PB)|
+      |anand bhawan|
     Then User clicks on Next button
     Then User selects all documents that needs to be terminated
     And User clicks on Terminate button

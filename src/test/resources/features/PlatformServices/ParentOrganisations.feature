@@ -1,8 +1,7 @@
 @smoke
 @OCO-2069
 @TC-1577
-@document_type=4-way
-
+@dmsphase1
 Feature: Validation of Platform organisations functionality for platform services
 
   Background: User reaches the platform organisation screen

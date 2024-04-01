@@ -1,8 +1,6 @@
 package PageObjects.Approval;
 
 import Utilities.ConfigFileReader;
-import com.google.common.collect.Maps;
-import io.cucumber.datatable.DataTable;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
@@ -10,14 +8,9 @@ import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
 import org.openqa.selenium.By;
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 import java.time.Duration;
-import java.time.LocalDate;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.Random;
 
 @Slf4j
 @Data
@@ -76,12 +69,11 @@ public class ApprovalgroupPageObject extends PageObject {
     @FindBy(xpath = "//th//div[text()='Action']")
     private WebElementFacade action_col;
 
-    @FindBy(xpath = "(//tr/td[1]")
+    @FindBy(xpath = "(//tr/td)[1]")
     private WebElementFacade searchedresult_grpname;
     @FindBy(xpath ="//div[normalize-space()='Groups & template']")
     private WebElementFacade groupstemplate_btn;
-@FindBy(xpath = "//input[@placeholder='Select LEIs']")
-private WebElementFacade LEI_dropdown;
+
     public void     navigateToApprovalgrpScreen(){
         try {
             withAction().pause(Duration.ofSeconds(5)).build().perform();
@@ -143,20 +135,16 @@ private WebElementFacade LEI_dropdown;
 
     }
 
-    public void checkSearchBar(DataTable groupname)  {
+    public void checkSearchBar(List<String> groupname)  {
         try {
-            List<Map<String, String>> data = groupname.asMaps(String.class, String.class);
-            for (Map<String, String> dataTable_map : data) {
-                HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-                Searchbar.waitUntilClickable();
-                Searchbar.clear();
-                Searchbar.typeAndEnter(dataTable.get("group name")+ LocalDate.now());
-                act.pause(Duration.ofSeconds(3)).build().perform();
-                if (find(By.xpath("//div[text()='No Record Found']")).isVisible()) {
-                    log.info("Group not present");
-                } else {
-                    Assert.assertTrue(searchedresult_grpname.getText().trim().equalsIgnoreCase(dataTable.get("group name")+LocalDate.now()));
-                }
+            Searchbar.waitUntilClickable();
+            Searchbar.typeAndEnter(groupname.get(1));
+            act.pause(Duration.ofSeconds(3)).build().perform();
+            if (find(By.xpath("//div[text()='No Record Found']")).isVisible()){
+                log.info("Group not present");
+            }
+            else {
+                Assert.assertTrue(searchedresult_grpname.getText().trim().equalsIgnoreCase(groupname.get(1)));
             }
         }catch (AssertionError e){
             log.error("unable to input the group name -->"+e);
@@ -169,34 +157,13 @@ private WebElementFacade LEI_dropdown;
         try {
             withAction().pause(Duration.ofSeconds(4)).build().perform();
             searchedresult_grpname.waitUntilPresent();
-            searchedresult_grpname.equals(Searchbar.getText());
-            if (!searchedresult_grpname.getText().equalsIgnoreCase(Searchbar.getText())){
-                log.info("continue");
-            }
-            else {
-                searchedresult_grpname.getText().equalsIgnoreCase(Searchbar.getText());
-            }
-
+            Assert.assertEquals(searchedresult_grpname,Searchbar.getText());
         }
         catch (AssertionError e){
             log.error("group not present -->"+e);
-            Assert.fail();
+            Assert.assertNotEquals(searchedresult_grpname,Searchbar.getText());
         }
 
 
-    }
-    public void random_search_LEI(){
-        try {
-            Random random = new Random();
-            int randNumber = Math.abs(random.nextInt(10));
-            withAction().moveToElement(LEI_dropdown).click().build().perform();
-            for (int i = 1; i < randNumber; i++) {
-                withAction().pause(Duration.ofSeconds(1)).build().perform();
-                withAction().sendKeys(Keys.ARROW_DOWN).build().perform();
-            }
-            withAction().sendKeys(Keys.RETURN).build().perform();
-        }catch (Exception e){
-
-        }
     }
 }

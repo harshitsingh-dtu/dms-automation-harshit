@@ -1,7 +1,6 @@
 @smoke @platformservice
 @TC-1576
-@document_type=4-way
-
+@dmsphase1
 Feature: Validations of Platform services workflows
 
   Scenario:User is able to reach Parent Organisations Page

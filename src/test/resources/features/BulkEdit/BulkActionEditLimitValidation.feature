@@ -1,12 +1,11 @@
 @smoke
 @dmsphase1
-@document_type=4-way
 Feature: Workflow for Bulk Action Edit Limit validation
   Background:
 
     Given User is on DocumentPage
     Then User clicks on BulkAction button
-    And User selects edit button
+    And User selects Approve from BulkAction menu
     And User clicks on editButton
 
   Scenario: Verify search functionality by Document ID
@@ -15,7 +14,7 @@ Feature: Workflow for Bulk Action Edit Limit validation
       | 4 way   |
     Then User will select acting as LEIs for edit
       | Acting as      |
-      |254900SLCV8KI86BHL86 (PB)|
+      | 254900SLCV8KI86BHL86 (PB) |
     And User will select action type for edit
       | Action type |
       | EDIT LIMIT|
@@ -31,7 +30,7 @@ Feature: Workflow for Bulk Action Edit Limit validation
       | 4 way   |
     Then User will select acting as LEIs for edit
       | Acting as      |
-      |254900SLCV8KI86BHL86 (PB)|
+      | 254900SLCV8KI86BHL86 (PB) |
     And User will select action type for edit
       | Action type |
       | EDIT LIMIT  |
@@ -47,7 +46,7 @@ Feature: Workflow for Bulk Action Edit Limit validation
       | 4 way   |
     Then User will select acting as LEIs for edit
       | Acting as      |
-      |254900SLCV8KI86BHL86 (PB)|
+      | 254900SLCV8KI86BHL86 (PB) |
     And User will select action type for edit
       | Action type |
       | EDIT LIMIT  |
@@ -66,7 +65,7 @@ Feature: Workflow for Bulk Action Edit Limit validation
       | 4 way   |
     Then User will select acting as LEIs for edit
       | Acting as      |
-      |254900SLCV8KI86BHL86 (PB)|
+      | 254900SLCV8KI86BHL86 (PB) |
     And User will select action type for edit
       | Action type |
       | EDIT LIMIT  |
@@ -84,7 +83,7 @@ Feature: Workflow for Bulk Action Edit Limit validation
       | 4 way   |
     Then User will select acting as LEIs for edit
       | Acting as      |
-      |254900SLCV8KI86BHL86 (PB)|
+      | 254900SLCV8KI86BHL86 (PB) |
     And User will select action type for edit
       | Action type |
       | EDIT LIMIT  |
@@ -103,7 +102,7 @@ Feature: Workflow for Bulk Action Edit Limit validation
       | 4 way   |
     Then User will select acting as LEIs for edit
       | Acting as      |
-      |254900SLCV8KI86BHL86 (PB)|
+      | 254900SLCV8KI86BHL86 (PB) |
     And User will select action type for edit
       | Action type |
       | EDIT LIMIT  |
@@ -117,14 +116,14 @@ Feature: Workflow for Bulk Action Edit Limit validation
       |DocumentID|DocumentVersionID|
       |4W-132523-A|4W-132523-A-001|
 
-
+#    Dont change test data for jack
   Scenario: Verify user is able to edit Limit value
     Then User will select doc type for edit
       | Doc Type |
       | 4 way   |
     Then User will select acting as LEIs for edit
       | Acting as      |
-      |6SHGI4ZSSLCXXQSBB395 (PB)|
+      | CITIGROUP INC. |
     And User will select action type for edit
       | Action type |
       | EDIT LIMIT  |
@@ -132,7 +131,7 @@ Feature: Workflow for Bulk Action Edit Limit validation
     And Verify user is able to see Document ID, Document Version ID, Document Status
     And Select document
       |Document ID|
-      |4W-274479-A|
+      |4W-675352-A|
     And Verify next button and click
     And Verify user able to change edit Limit value
       |New Value|
