@@ -42,6 +42,8 @@ public class ProductGroupCreatePageObject extends PageObject {
     private WebElementFacade FXCashFuture;
     @FindBy(xpath = "//div[contains(text(),'Settlement Type')]")
     private WebElementFacade FXCashSpot;
+    @FindBy(xpath = "//div[contains(text(),'Product Group deleted successfully!')]")
+    private WebElementFacade PG_dlt_popUp;
 
     public void clickCreateProductGroup(){
         Assert.assertTrue( createProductGroup.isVisible());

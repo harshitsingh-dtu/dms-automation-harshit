@@ -6,12 +6,22 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
+import org.junit.Assert;
 
 public class ProductGroupUpdatePageStep extends PageObject {
     ProductGroupUpdatePageObject productGroupUpdatePageObject;
     @When("User clicks on search for the product group to update")
     public void user_clicks_on_search_for_the_product_group_to_update(DataTable table) {
         productGroupUpdatePageObject.clickProductGroupSearch_bar(table);
+    }
+
+    @When("User validates no record found")
+    public void user_validates_no_record() {
+        Assert.assertTrue(productGroupUpdatePageObject.getNoRecordFound().waitUntilVisible().isDisplayed());
+    }
+    @When("User clicks on PG delete button")
+    public void clicks_on_PG_delete_button() {
+        productGroupUpdatePageObject.getPG_Delete_btn().waitUntilVisible().click();
     }
     @When("Clicks on update button")
     public void clicks_on_update_button() {
