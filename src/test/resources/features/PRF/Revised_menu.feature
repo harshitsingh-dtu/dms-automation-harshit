@@ -1,4 +1,4 @@
-@PRF
+@PRF @document_type=4-way
 @RevisedMenu_DMS-1753
 @AboutOsttra_DMS-1759
 

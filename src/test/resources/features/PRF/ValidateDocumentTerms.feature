@@ -1,4 +1,4 @@
-@PRF
+@PRF @document_type=4-way
 @DocumentTerms
 
 Feature: Renaming of 'Legal Term' changed to 'Document Terms' : DMS-1384

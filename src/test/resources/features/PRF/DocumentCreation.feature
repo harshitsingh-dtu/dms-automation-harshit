@@ -1,4 +1,4 @@
-@CreateDocument @MR
+@CreateDocument @MR @document_type=4-way
 Feature: Copying an enforced document and validating the copied data : DMS- 1440
 
 Scenario: TC-1 User creates a draft Document

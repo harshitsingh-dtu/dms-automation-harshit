@@ -1,4 +1,4 @@
-@MR @ProductGroup
+@MR @document_type=4-way @ProductGroup
 Feature: Bug- Validate Product Group created Successfully notification @DMS_1750
 
 Scenario: Product Group created Successfully message is getting displayed - this is creating data for PGExpandAll

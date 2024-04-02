@@ -1,5 +1,5 @@
-@PRF
-@PG_ExpandAll
+@PRF @document_type=4-way
+@ProductGroup @PG_ExpandAll
 Feature: Expand All Functionality in Product Group - this script should run after DMS-1750
 
 Scenario:User creates a template and validates Expand All button
