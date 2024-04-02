@@ -47,9 +47,18 @@ public class DocumentTemplateCreateStep extends PageObject {
     public void user_will_use_drag_and_drop_option_required_for_approval_sequence_and_click_next() {
         documentTemplateCreatePageObject.selectApprovalWorkflow();
     }
+
+    @Then("^User adds the approval workflow$")
+    public void user_will_drag_and_drop_options(DataTable table) {
+        documentTemplateCreatePageObject.createApprovalWorkflow(table);
+    }
     @When("^User will click on the enforcement rules tab$")
     public void user_will_click_on_the_enforcement_rules_tab() {
         documentTemplateCreatePageObject.clickEnforcementRules_btn();
+    }
+    @When("^User validates the enforcement data$")
+    public void validates_enforcement_data() {
+        documentTemplateCreatePageObject.validate_enforcement_data();
     }
     @And("^User will fill the required enforcement rules and click next$")
     public void user_will_fill_the_required_enforcement_rules_and_click_next() {
@@ -62,7 +71,7 @@ public class DocumentTemplateCreateStep extends PageObject {
     public void user_will_fill_the_required_legal_terms(DataTable table) {
         documentTemplateCreatePageObject.typeintoLegalTerms(table);
     }
-    @And("^User validates the Document terms$")
+    @And("^User validates the Document terms data$")
     public void user_validates_Document_terms() {
         documentTemplateCreatePageObject.validateDocumentTerms();
     }

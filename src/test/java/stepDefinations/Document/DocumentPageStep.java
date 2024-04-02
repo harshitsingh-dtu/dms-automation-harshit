@@ -12,6 +12,7 @@ import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
 @Slf4j
@@ -331,7 +332,7 @@ public class DocumentPageStep extends PageObject {
     }
     @And("^User will click on the compare button$")
     public void user_will_click_on_the_compare_button(){
-        documentPageObject.getDocumentcompare_btn().click();
+        documentPageObject.getDocumentcompare_btn().waitUntilVisible().click();
     }
 
     @And("^User can see the Enforced version of the document$")

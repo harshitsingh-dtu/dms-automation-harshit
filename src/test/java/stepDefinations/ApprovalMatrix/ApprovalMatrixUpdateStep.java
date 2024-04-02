@@ -7,6 +7,7 @@ import com.beust.ah.A;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
 
@@ -20,6 +21,23 @@ public class ApprovalMatrixUpdateStep extends PageObject {
     @Then("user clicks on the update button")
     public void user_clicks_on_the_update_button() {
         approvalMatrixPageObject.clickupdatebtn();
+    }
+    @When("^User validates the org type and clicks on Update button$")
+    public void user_validate_OrgType(List<String> approvalMatrix)  {
+        approvalMatrixPageObject.searchAndValidateOrgType(approvalMatrix);
+    }
+
+    @When("^user validates the update approval matrix screen$")
+    public void user_validate_Update_Approval_matrix()  {
+        Assert.assertTrue(approvalMatrixPageObject.getUpdateApprovalMatrix().isVisible());
+    }
+    @When("^user validates the approval matrix screen$")
+    public void user_validate_Approval_matrix()  {
+        Assert.assertTrue(approvalMatrixPageObject.getApprovalMatrixScreen().isVisible());
+    }
+    @When("^user validates the Approval group warning message$")
+    public void user_validate_approvalGroupWarningMessage()  {
+        Assert.assertTrue(approvalMatrixPageObject.getApprovalGroupWarningMessage().isVisible());
     }
     @Then("^User will see approval matrix information$")
     public void user_will_see_approval_matrix_information() {
@@ -45,9 +63,6 @@ public class ApprovalMatrixUpdateStep extends PageObject {
     @Then("user will select document action and approval groups")
     public void user_will_select_document_action_and_approval_groups(DataTable table){
         approvalMatrixUpdatePageObject.typeDocumentActionandapprovalgroup(table);
-//        approvalMatrixUpdatePageObject.typeDocumentAction(documentAction);
-//        approvalMatrixUpdatePageObject.typeApprovalgroups(approvalGroups);
-//        approvalMatrixUpdatePageObject.add_btn();
     }
 
     @And("user reaches on the update screen of the approval matrix")
