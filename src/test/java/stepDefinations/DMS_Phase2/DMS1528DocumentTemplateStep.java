@@ -108,7 +108,7 @@ public class DMS1528DocumentTemplateStep extends PageObject {
     @And("User will click on the next button and reached the Legal term Screen")
     public void User_will_click_on_the_next_button_and_reached_the_Legal_term_Screen(){
         dms1528DocumentTemplatePageObject.getNext_Button().click();
-        withAction().pause(Duration.ofSeconds(6)).build().perform();
+        withAction().pause(Duration.ofSeconds(7)).build().perform();
         Assert.assertTrue(dms1528DocumentTemplatePageObject.getConnecteduser_text().isVisible());
     }
     @And("user will be able to see no.of connected user and CK editor")

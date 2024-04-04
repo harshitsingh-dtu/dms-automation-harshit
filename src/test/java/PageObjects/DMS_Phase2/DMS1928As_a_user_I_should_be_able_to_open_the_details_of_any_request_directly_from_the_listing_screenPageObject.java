@@ -55,6 +55,8 @@ public class DMS1928As_a_user_I_should_be_able_to_open_the_details_of_any_reques
     private WebElementFacade RejectedStatus_text;
     @FindBy(xpath = "//div[text()='Requested ID']")
     private WebElementFacade RequestedID_text;
+    @FindBy(xpath = "//div[text()='Requested ID']//following-sibling::div[@class='info-label']")
+    private WebElementFacade RequestID;
     @FindBy(xpath = "Requested type")
     private WebElementFacade Requestedtype_text;
     @FindBy(xpath = "//div[text()='Doc type']")
@@ -229,43 +231,60 @@ public class DMS1928As_a_user_I_should_be_able_to_open_the_details_of_any_reques
         }
     }
 
-    public void CheckApprovedStatusForRequestID(List<String> RequestId){
+
+    public void SelectStatus(List<String> Status){
         try {
-            for (int begin=1;begin<RequestId.size();begin++)
+            for (int begin=1;begin<Status.size();begin++)
             {
-                SearchForRequestID.waitUntilClickable().click();
-                SearchForRequestID.type(RequestId.get(begin));
-                withAction().pause(Duration.ofSeconds(3)).build().perform();
-                WebElement searchedID = find(By.xpath("//tr//td[text()='"+RequestId.get(begin)+"']"));
-                Assert.assertEquals(RequestId.get(begin),searchedID.getText());
+                withAction().pause(Duration.ofSeconds(4)).build().perform();
+                SelectStatus.waitUntilClickable().click();
+                SelectStatus.type(Status.get(begin));
+                withAction().pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
-                Assert.assertTrue(ApprovedStatus.isVisible());
-                SearchForRequestID.clear();
-            }
+                }
         } catch (Exception e) {
-            log.error("Unable to found Approved Status for Searched RequestID-->" + e);
+            log.error("Unable to select Status-->" + e);
             Assert.fail();
         }
     }
 
-    public void CheckRejectedStatusForRequestID(List<String> RequestId){
-        try {
-            for (int begin=1;begin<RequestId.size();begin++)
-            {
-                SearchForRequestID.waitUntilClickable().click();
-                SearchForRequestID.type(RequestId.get(begin));
-                withAction().pause(Duration.ofSeconds(3)).build().perform();
-                WebElement searchedID = find(By.xpath("//tr//td[text()='"+RequestId.get(begin)+"']"));
-                Assert.assertEquals(RequestId.get(begin),searchedID.getText());
-                withAction().pause(Duration.ofSeconds(2)).build().perform();
-                Assert.assertTrue(RejectedStatus.isVisible());
-                SearchForRequestID.clear();
-            }
-        } catch (Exception e) {
-            log.error("Unable to found Rejected Status for Searched RequestID-->" + e);
-            Assert.fail();
-        }
-    }
+//    public void CheckApprovedStatusForRequestID(List<String> RequestId){
+//        try {
+//            for (int begin=1;begin<RequestId.size();begin++)
+//            {
+//                SearchForRequestID.waitUntilClickable().click();
+//                SearchForRequestID.type(RequestId.get(begin));
+//                withAction().pause(Duration.ofSeconds(3)).build().perform();
+//                WebElement searchedID = find(By.xpath("//tr//td[text()='"+RequestId.get(begin)+"']"));
+//                Assert.assertEquals(RequestId.get(begin),searchedID.getText());
+//                withAction().pause(Duration.ofSeconds(2)).build().perform();
+//                Assert.assertTrue(ApprovedStatus.isVisible());
+//                SearchForRequestID.clear();
+//            }
+//        } catch (Exception e) {
+//            log.error("Unable to found Approved Status for Searched RequestID-->" + e);
+//            Assert.fail();
+//        }
+//    }
+
+//    public void CheckRejectedStatusForRequestID(List<String> RequestId){
+//        try {
+//            for (int begin=1;begin<RequestId.size();begin++)
+//            {
+//                SearchForRequestID.waitUntilClickable().click();
+//                SearchForRequestID.type(RequestId.get(begin));
+//                withAction().pause(Duration.ofSeconds(3)).build().perform();
+//                WebElement searchedID = find(By.xpath("//tr//td[text()='"+RequestId.get(begin)+"']"));
+//                Assert.assertEquals(RequestId.get(begin),searchedID.getText());
+//                withAction().pause(Duration.ofSeconds(2)).build().perform();
+//                Assert.assertTrue(RejectedStatus.isVisible());
+//                SearchForRequestID.clear();
+//            }
+//        } catch (Exception e) {
+//            log.error("Unable to found Rejected Status for Searched RequestID-->" + e);
+//            Assert.fail();
+//        }
+//    }
 
     public void CheckNextPagebutton(){
         try {
@@ -321,6 +340,48 @@ public class DMS1928As_a_user_I_should_be_able_to_open_the_details_of_any_reques
             }
         }catch (Exception e){
             log.error("Record per page Dropdown is not working as expected" +e);
+            Assert.fail();
+        }
+    }
+
+    public void RequestAppproved_Successfully(){
+        try {
+            ApproveButton.waitUntilVisible().isVisible();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            String Approve_Reject_requestID = RequestID.getText();
+            ApproveButton.click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            Assert.assertTrue(MessageforUpdateStatus.getText().contains("Document request status updated"));
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
+            ApprovalAccessRequest_text.waitUntilVisible().isVisible();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            SearchForRequestID.waitUntilVisible().isVisible();
+            withAction().moveToElement(SearchForRequestID).click().sendKeys(Approve_Reject_requestID).pause(Duration.ofSeconds(2)).build().perform();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            Assert.assertTrue(ApprovedStatus.isVisible());
+        }catch (Exception e){
+            log.error("Unable to get or Check recently Approve Request"  +e);
+            Assert.fail();
+        }
+    }
+
+    public void RequestReject_Successfully(){
+        try {
+            RejectButton.waitUntilVisible().isVisible();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            String Approve_Reject_requestID = RequestID.getText();
+            RejectButton.click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            Assert.assertTrue(MessageforUpdateStatus.getText().contains("Document request status updated"));
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
+            ApprovalAccessRequest_text.waitUntilVisible().isVisible();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            SearchForRequestID.waitUntilVisible().isVisible();
+            withAction().moveToElement(SearchForRequestID).click().sendKeys(Approve_Reject_requestID).pause(Duration.ofSeconds(2)).build().perform();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            Assert.assertTrue(RejectedStatus.isVisible());
+        }catch (Exception e){
+            log.error("Unable to get or Check recently Reject Request"  +e);
             Assert.fail();
         }
     }

@@ -44,7 +44,7 @@ public class DMS1928As_a_user_I_should_be_able_to_open_the_details_of_any_reques
         Assert.assertTrue(dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getViewDetailsButton().isVisible());
         dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getViewDetailsButton().click();
         withAction().pause(Duration.ofSeconds(4)).build().perform();
-        Assert.assertTrue(dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getDetailsofapprovalrequest_Text().isVisible());
+        Assert.assertTrue(dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getDetailsofAccessRequest_text().isVisible());
     }
 
     @And("User will Navigate to Document Access Request screen")
@@ -88,6 +88,10 @@ public class DMS1928As_a_user_I_should_be_able_to_open_the_details_of_any_reques
     public void User_will_Enter_Status_and_able_to_see_View_button_under_Action_Column(List<String> Status){
         dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.SelectStatusAndValidatetheButton(Status);
     }
+    @And("User will Enter Status")
+    public void User_will_Enter_Status(List<String> Status){
+        dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.SelectStatus(Status);
+    }
 
     @And("User is able to see all the Information on access request screen")
     public void User_is_able_to_see_all_the_Information_on_access_request_screen(){
@@ -127,16 +131,21 @@ public class DMS1928As_a_user_I_should_be_able_to_open_the_details_of_any_reques
         dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getApproveButton().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getMessageforUpdateStatus().getText().contains("Document request status updated"));
-        withAction().pause(Duration.ofSeconds(4)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         Assert.assertTrue(dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getApprovalAccessRequest_text().isVisible());
     }
 
-
-    @And("User will search for the Request ID that has just been approved and able to see status as Approved")
-    public void User_will_search_for_the_Request_ID_that_has_just_been_approved_and_able_to_see_status_as_Approved(List<String> RequestID){
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-        dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.CheckApprovedStatusForRequestID(RequestID);
+    @Then("User will approve Request with Success message then validate Approved Status for approved document")
+    public void User_will_approve_Document_with_Success_message_then_validate_Approved_Status_for_approved_document(){
+        dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.RequestAppproved_Successfully();
     }
+
+    @Then("User will Reject Request with Success message then validate Rejected Status for approved document")
+    public void User_will_approve_Document_with_Success_message_then_validate_Rejected_Status_for_approved_document(){
+        dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.RequestReject_Successfully();
+    }
+
+
 
     @Then("User will click on Reject button and get success message then redirected to Approval Access request Screen")
     public void User_will_click_on_Reject_button_and_get_success_message_then_redirected_to_Approval_Access_request_Screen(){
@@ -144,15 +153,15 @@ public class DMS1928As_a_user_I_should_be_able_to_open_the_details_of_any_reques
         dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getRejectButton().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getMessageforUpdateStatus().getText().contains("Document request status updated"));
-        withAction().pause(Duration.ofSeconds(4)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         Assert.assertTrue(dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getApprovalAccessRequest_text().isVisible());
     }
 
-    @And("User will search for the Request ID that has just been Rejected and able to see status as Rejected")
-    public void User_will_search_for_the_Request_ID_that_has_just_been_Rejected_and_able_to_see_status_as_Rejected(List<String> RequestID){
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-        dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.CheckRejectedStatusForRequestID(RequestID);
-    }
+//    @And("User will search for the Request ID that has just been Rejected and able to see status as Rejected")
+//    public void User_will_search_for_the_Request_ID_that_has_just_been_Rejected_and_able_to_see_status_as_Rejected(List<String> RequestID){
+//        withAction().pause(Duration.ofSeconds(2)).build().perform();
+//        dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.CheckRejectedStatusForRequestID(RequestID);
+//    }
 
     @Then("User will redirect to footer of Document Access Request screen")
     public void User_will_redirect_to_footer_of_Document_Access_Request_screen(){
@@ -192,7 +201,6 @@ public class DMS1928As_a_user_I_should_be_able_to_open_the_details_of_any_reques
         Assert.assertTrue(dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getTwofiverecordperpage().isVisible());
         Assert.assertTrue(dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getFivezerorecordperpage().isVisible());
         Assert.assertTrue(dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getOnezerozerorecordperpage().isVisible());
-
     }
 
 }

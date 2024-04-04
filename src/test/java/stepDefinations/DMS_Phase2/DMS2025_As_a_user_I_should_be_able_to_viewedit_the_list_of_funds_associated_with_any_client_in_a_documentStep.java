@@ -5,6 +5,7 @@ import io.cucumber.datatable.DataTable;
 import io.cucumber.java.bs.A;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
+import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
 import org.openqa.selenium.Keys;
@@ -12,7 +13,10 @@ import org.openqa.selenium.Keys;
 import java.time.Duration;
 import java.util.List;
 
+@Slf4j
 public class DMS2025_As_a_user_I_should_be_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentStep extends PageObject {
+
+    DMS1931_As_a_user_I_should_be_able_to_add_general_terms_based_on_selected_participantsPageObject DMS1931user_should_be_able_to_add_general_terms_based_on_selected_participantsPageObject;
 
 
     DMS2024_As_a_user_I_should_be_able_to_add_funds_to_a_new_document_for_every_clientPageObject dms2024Usershould_be_able_to_add_funds_to_a_new_document_for_every_clientPageObject;
@@ -57,6 +61,7 @@ public class DMS2025_As_a_user_I_should_be_able_to_viewedit_the_list_of_funds_as
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(dms2024Usershould_be_able_to_add_funds_to_a_new_document_for_every_clientPageObject.getFundsText_onSideWindow().isVisible());
     }
+
     @Then("User is not able to see Edit button on Fund side window")
     public void User_is_not_able_to_see_Edit_button_on_Fund_side_window(){
         Assert.assertFalse(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getEdit_button().isVisible());

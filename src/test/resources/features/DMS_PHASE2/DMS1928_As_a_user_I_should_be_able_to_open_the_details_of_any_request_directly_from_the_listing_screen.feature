@@ -27,14 +27,14 @@ Feature: User should be able to open the details of any request directly from th
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on the Approval Access Request screen
-    When user will search for Request ID and able to get respective Result
-    |Request ID |
-    |N4W-378358|
+    And User will Enter Status
+      |Status|
+      |Approved|
     Then User will Click on View Details Button and should be Redirected to Approval Access Request Screen
     And User will Navigate to Document Access Request screen
-    When user will search for Request ID and able to get respective Result
-      |Request ID |
-      |N4W-378358 |
+    And User will Enter Status
+      |Status|
+      |Approved|
     Then User will Click on View Details Button and should be Redirected to Documents Access Request Screen
 
   @TC-2062
@@ -60,9 +60,9 @@ Feature: User should be able to open the details of any request directly from th
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on the Approval Access Request screen
-    And user will search for Request ID and able to get respective Result
-      |Request ID |
-      |N4W-378358|
+    And User will Enter Status
+      |Status|
+      |Pending|
     And Click on respective button redirected to another screen
     And User is able to see all the Information
     Then user Will check the information According to Status
@@ -173,9 +173,9 @@ Feature: User should be able to open the details of any request directly from th
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User will Navigate to Document Access Request screen
-    And user will search for Request ID and able to get respective Result
-      |Request ID |
-      |NDN-644717|
+    And User will Enter Status
+      |Status|
+      |Approved|
     And Click on view Button and redirected to Details of access request screen
     Then User is able to see all the Information on access request screen
 
@@ -203,9 +203,9 @@ Feature: User should be able to open the details of any request directly from th
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on the Approval Access Request screen
-    And user will search for Request ID and able to get respective Result
-      |Request ID |
-      |NDN-655523|
+    And User will Enter Status
+      |Status|
+      |Pending|
     And User will Click on ApproveReject button and redirected to Details of approval request screen
     Then User will click on approve button and get success message then redirected to Approval Access request Screen
 
@@ -232,14 +232,13 @@ Feature: User should be able to open the details of any request directly from th
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on the Approval Access Request screen
-    And user will search for Request ID and able to get respective Result
-      |Request ID |
-      |NDN-644717|
+    And User will Enter Status
+      |Status|
+      |Pending|
     And User will Click on ApproveReject button and redirected to Details of approval request screen
-    Then User will click on approve button and get success message then redirected to Approval Access request Screen
-    And User will search for the Request ID that has just been approved and able to see status as Approved
-      |Request ID |
-      |NDN-644717|
+    Then User will approve Request with Success message then validate Approved Status for approved document
+
+
 
   @TC-2193  @TC-2234  @TC-2235
   Scenario: Validate User is able to Reject request on Details of approval access request screen with the required roles and Permissions
@@ -264,9 +263,9 @@ Feature: User should be able to open the details of any request directly from th
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on the Approval Access Request screen
-    And user will search for Request ID and able to get respective Result
-      |Request ID |
-      |NDN-335002|
+    And User will Enter Status
+      |Status|
+      |Pending|
     And User will Click on ApproveReject button and redirected to Details of approval request screen
     Then User will click on Reject button and get success message then redirected to Approval Access request Screen
 
@@ -293,14 +292,11 @@ Feature: User should be able to open the details of any request directly from th
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on the Approval Access Request screen
-    And user will search for Request ID and able to get respective Result
-      |Request ID |
-      |NDN-810955|
+    And User will Enter Status
+      |Status|
+      |Pending|
     And User will Click on ApproveReject button and redirected to Details of approval request screen
-    Then User will click on Reject button and get success message then redirected to Approval Access request Screen
-    And User will search for the Request ID that has just been Rejected and able to see status as Rejected
-      |Request ID |
-      |NDN-810955|
+    Then User will Reject Request with Success message then validate Rejected Status for approved document
 
 
 
