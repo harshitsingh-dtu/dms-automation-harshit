@@ -1,4 +1,4 @@
-package PageObjects.DMS_PHASE2.DMS_1706_Authenticate_document_type_wise_role;
+package PageObjects.DMS_PHASE2PageObject.DMS_1706_Authenticate_document_type_wise_role;
 
 import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;

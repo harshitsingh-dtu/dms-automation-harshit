@@ -1,11 +1,10 @@
-package stepDefinations.DMS_PHASE2.DMS_1706_Authenticate_document_type_wise_role;
+package stepDefinations.DMS_Phase2Step.DMS_1706_Authenticate_document_type_wise_role;
 
-import PageObjects.DMS_PHASE2.ApprovalGroup.ApprovalGroupPageObject;
-import PageObjects.DMS_PHASE2.ApprovalMatrix.ApprovalMatrixPageObject;
-import PageObjects.DMS_PHASE2.DMS_1706_Authenticate_document_type_wise_role.DMS_1706_Authenticate_document_type_wise_rolePageObject;
-import PageObjects.DMS_PHASE2.Notifications.NotificationsPageObject;
+import PageObjects.DMS_PHASE2PageObject.DMS_1491_Approval_Group_DocType_UI_Change.DMS_1491_Approval_Group_DocType_UI_ChangePageObject;
+import PageObjects.DMS_PHASE2PageObject.DMS_1523_Approval_Matrix_DocType_UI_Change.DMS_1523_Approval_Matrix_DocType_UI_ChangePageObject;
+import PageObjects.DMS_PHASE2PageObject.DMS_1706_Authenticate_document_type_wise_role.DMS_1706_Authenticate_document_type_wise_rolePageObject;
+import PageObjects.DMS_PHASE2PageObject.DMS_1570_As_a_user_I_should_be_able_to_receive_notifications_as_per_new_DocType.DMS_1570_As_a_user_I_should_be_able_to_receive_notifications_as_per_new_DocTypePageObject;
 import PageObjects.DocumentTemplate.DocumentTemplateCreatePageObject;
-import PageObjects.DocumentTemplate.DocumentTemplatePageObject;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
@@ -23,23 +22,23 @@ public class DMS_1706_Authenticate_document_type_wise_roleStep extends PageObjec
 
     DMS_1706_Authenticate_document_type_wise_rolePageObject dms1706AuthenticateDocumentTypeWiseRolePageObject;
 
-    ApprovalGroupPageObject approvalGroupPageObject;
+    DMS_1491_Approval_Group_DocType_UI_ChangePageObject DMS1491ApprovalGroupDocTypeUIChangePageObject;
 
-    NotificationsPageObject notificationsPageObject;
+    DMS_1570_As_a_user_I_should_be_able_to_receive_notifications_as_per_new_DocTypePageObject DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject;
 
-    ApprovalMatrixPageObject approvalmatrixPageObject;
+    DMS_1523_Approval_Matrix_DocType_UI_ChangePageObject approvalmatrixDocTypeUIChangePageObjectDMS1523;
 
     DocumentTemplateCreatePageObject documentTemplateCreatePageObject;
 
     @Then("Again user will search for the approval group name and click update")
     public void Again_user_will_search_for_the_approval_group_name_and_click_update(DataTable table){
-        approvalGroupPageObject.search_ApprovalGroup(table);
-        approvalGroupPageObject.getUpdate_btn().click();
+        DMS1491ApprovalGroupDocTypeUIChangePageObject.search_ApprovalGroup(table);
+        DMS1491ApprovalGroupDocTypeUIChangePageObject.getUpdate_btn().click();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
     @And("User fills in the Group name and Organization")
     public void User_fills_in_the_Group_name_and_Organization(DataTable table){
-        notificationsPageObject.user_fills_the_group_name(table);
+        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.user_fills_the_group_name(table);
         dms1706AuthenticateDocumentTypeWiseRolePageObject.user_fills_the_organization_name(table);
     }
     @Then("No options should be visible in the dropdown")
@@ -49,7 +48,7 @@ public class DMS_1706_Authenticate_document_type_wise_roleStep extends PageObjec
     }
     @Then("User will search for the approval group name")
     public void User_will_search_for_the_approval_group_name(DataTable table){
-        approvalGroupPageObject.search_ApprovalGroup(table);
+        DMS1491ApprovalGroupDocTypeUIChangePageObject.search_ApprovalGroup(table);
     }
     @Then("View button should be visible to the user")
     public void View_button_should_be_visible_to_the_user(){
@@ -58,7 +57,7 @@ public class DMS_1706_Authenticate_document_type_wise_roleStep extends PageObjec
     }
     @Then("User will search for the organization")
     public void User_will_search_for_the_organization(DataTable table){
-        approvalmatrixPageObject.checkIfOrganizationFilter_and_type(table);
+        approvalmatrixDocTypeUIChangePageObjectDMS1523.checkIfOrganizationFilter_and_type(table);
     }
     @Then("User will be redirected to document template listing screen")
     public void User_will_be_redirected_to_document_template_listing_screen(){

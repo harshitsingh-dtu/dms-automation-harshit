@@ -263,7 +263,7 @@ Feature: As a user, I should be able to receive notifications as per new DocType
     And Click on notification bell icon
     Then Check if User will be able to see notification in the dialogue box for adding the approval group to the approval matrix
 
-  @TC-1798 @TC-1800 #Need to set data according to the previous TC #Bug in last step in notification for removing approval group from approval matrix
+  @TC-1798 @TC-1800 @Bug_ID-2515 #Need to set data according to the previous TC #Bug in last step in notification for removing approval group from approval matrix
   Scenario: The user is removed from an Approval Group
     Given User is on the User Onboarding Screen
     When User will search for Existing User
@@ -350,7 +350,6 @@ Feature: As a user, I should be able to receive notifications as per new DocType
       |Prime Broker - 1  |NEW DOCUMENT              |1                |
       |Initiator         |EDIT APPROVAL WORKFLOW    |2                |
     And User will click on Save As Draft button
-    #Didn't redirect on document listing screen
     And Click on notification bell icon
     Then Check if User will be able to see notification in the dialogue box for saving the document as draft
 
@@ -655,7 +654,7 @@ Feature: As a user, I should be able to receive notifications as per new DocType
     And Click on notification bell icon
     Then Check if User will be able to see notification in the dialogue box for enforcing the document
 
-  @TC-1815 #Bug in notification for terminating the document
+  @TC-1815
   Scenario: The document gets Terminated where the user belongs to one of the participants
     Given User is on the User Onboarding Screen
     When User will search for Existing User
