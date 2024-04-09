@@ -52,13 +52,12 @@ public class DMS1553_As_aUser_I_Should_beAble_toCreateEditoOrViewDocumentTemplat
     private WebElementFacade SubmitButton;
     @FindBy(xpath = "//button[text()='Cancel']")
     private WebElementFacade Cancelbutton;
-
-    ///////
+/////
     @FindBy(xpath = "//div[@class='Toastify__toast-body']")
-    private WebElementFacade AlertPopup;  /////The user doesn't have access to this document type
+    private WebElementFacade AlertPopup;
     @FindBy(xpath = "//div[text()='Mapping already exists']")
     private WebElementFacade alreadyExistpopup;
-
+/////
     @FindBy(xpath = "//div[text()='Updated Successfully']")
     private WebElementFacade SuccessMessage;
 

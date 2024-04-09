@@ -17,6 +17,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     DocumentPageObject documentPageObject;
     @Given("User is on Document Page")
     public void user_is_on_document_page() {
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
         documentPageObject.clickMenuButton();
         documentPageObject.clickDocumentTab();
     }

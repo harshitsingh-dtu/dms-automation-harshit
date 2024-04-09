@@ -7,7 +7,7 @@ import org.junit.runner.RunWith;
 import org.openqa.selenium.WebDriver;
 
 @RunWith(CucumberSerenityRunner.class)
-@CucumberOptions(features = "src/test/resources/features/DMS_Phase2/DMS1615_As_a_user_I_should_be_able_to_perform_bulk_edit_as_per_doctype.feature",
+@CucumberOptions(features = "src/test/resources/features/DMS_Phase2/DMS-1615.feature",
         plugin = "pretty",
         tags = "@dmsphase2",
         glue = "stepDefinations")

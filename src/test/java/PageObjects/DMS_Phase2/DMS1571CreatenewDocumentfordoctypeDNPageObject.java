@@ -94,10 +94,18 @@ public class DMS1571CreatenewDocumentfordoctypeDNPageObject extends PageObject{
     //need to look
     @FindBy(xpath = "//div[@class='info-data lchild']//div[text()='Prime Broker - 1']/following-sibling::div/div/div")
     private WebElementFacade Selectedpartyprimebroker1_text;
+    @FindBy(xpath = "//div[@class='info-data lchild']//div[text()='Prime Broker - 2']/following-sibling::div/div/div")
+    private WebElementFacade Selectedpartyprimebroker2_text;
     @FindBy(xpath = "//div[@class='info-data lchild']//div[text()='Executing Broker - 1']/following-sibling::div/div/div")
     private WebElementFacade SelectedpartyExecutingBroker1_text;
     @FindBy(xpath = "//div[@class='info-data lchild']//div[text()='Client - 1']/following-sibling::div/div/div")
     private WebElementFacade SelectedpartyClient1text;
+    @FindBy(xpath = "//div[@class='info-data lchild']//div[text()='Client - 2']/following-sibling::div/div/div")
+    private WebElementFacade SelectedpartyClient2text;
+    @FindBy(xpath = "//div[text()='Client - 1']//span[text()='+ View Fund Details']")
+    private WebElementFacade ViewDetailButton_FOR_Client1;
+    @FindBy(xpath = "//div[text()='Client - 2']//span[text()='+ View Fund Details']")
+    private WebElementFacade ViewDetailButton_FOR_Client2;
 
 //Auth Scope tab
     @FindBy(xpath = "//button[text()='Auth scope']")
@@ -151,15 +159,23 @@ public class DMS1571CreatenewDocumentfordoctypeDNPageObject extends PageObject{
 
     @FindBy(xpath = "//div[@class='info-data lchild']//div[text()='Client - 1']/following-sibling::div//div[@class='head-status scolor']")
     private WebElementFacade litestatusforClient1party;
+    @FindBy(xpath = "//div[@class='info-data lchild']//div[text()='Client - 2']/following-sibling::div//div[@class='head-status scolor']")
+    private WebElementFacade litestatusforClient2party;
     @FindBy(xpath = "//div[@class='info-data lchild']//div[text()='Prime Broker - 1']/following-sibling::div//div[@class='head-status scolor']")
     private WebElementFacade litestatusforprimebroker1party;
+    @FindBy(xpath = "//div[@class='info-data lchild']//div[text()='Prime Broker - 2']/following-sibling::div//div[@class='head-status scolor']")
+    private WebElementFacade litestatusforprimebroker2party;
     @FindBy(xpath = "//div[@class='info-data lchild']//div[text()='Executing Broker - 1']/following-sibling::div//div[@class='head-status scolor']")
     private WebElementFacade litestatusforExecutingbroker1party;
 
     @FindBy(xpath = "//div[@class='info-data lchild']//div[text()='Client - 1']/following-sibling::div//div[text()='+ Add email id']")
     private WebElementFacade addemailbuttonforclient1party;
+    @FindBy(xpath = "//div[@class='info-data lchild']//div[text()='Client - 2']/following-sibling::div//div[text()='+ Add email id']")
+    private WebElementFacade addemailbuttonforclient2party;
     @FindBy(xpath = "//div[@class='info-data lchild']//div[text()='Prime Broker - 1']/following-sibling::div//div[text()='+ Add email id']")
     private WebElementFacade addemailbuttonforprimebroker1party;
+    @FindBy(xpath = "//div[@class='info-data lchild']//div[text()='Prime Broker - 2']/following-sibling::div//div[text()='+ Add email id']")
+    private WebElementFacade addemailbuttonforprimebroker2party;
     @FindBy(xpath = "//div[@class='info-data lchild']//div[text()='Executing Broker - 1']/following-sibling::div//div[text()='+ Add email id']")
     private WebElementFacade addemailbuttonforExecutingbroker1party;
 ////////
@@ -326,10 +342,13 @@ public class DMS1571CreatenewDocumentfordoctypeDNPageObject extends PageObject{
                 Assert.assertTrue(addemailbuttonforExecutingbroker1party.isVisible());
             } else if (litestatusforClient1party.isVisible()) {
                 Assert.assertTrue(addemailbuttonforclient1party.isVisible());
-            }else {
+            } else if (litestatusforprimebroker2party.isVisible()) {
+                Assert.assertTrue(addemailbuttonforprimebroker2party.isVisible());
+            }else if (litestatusforClient2party.isVisible()) {
+                Assert.assertTrue(addemailbuttonforclient2party.isVisible());
+            } else {
                 log.info("All Selected parties are online");
             }
-
         }catch (Exception e){
             log.error("unable to check status of selected parties" + e);
             Assert.fail();

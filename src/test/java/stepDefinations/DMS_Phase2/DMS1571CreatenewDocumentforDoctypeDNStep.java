@@ -165,8 +165,15 @@ public class DMS1571CreatenewDocumentforDoctypeDNStep extends PageObject{
         Assert.assertTrue(dms1571CreatenewDocumentfordoctypeDNPageObject.getDocumenttype_text().isVisible());
         Assert.assertTrue(dms1571CreatenewDocumentfordoctypeDNPageObject.getAllowedcurrencies_text().isVisible());
         Assert.assertTrue(dms1571CreatenewDocumentfordoctypeDNPageObject.getSelectedpartyprimebroker1_text().isVisible());
-        Assert.assertTrue(dms1571CreatenewDocumentfordoctypeDNPageObject.getSelectedpartyExecutingBroker1_text().isVisible());
         Assert.assertTrue(dms1571CreatenewDocumentfordoctypeDNPageObject.getSelectedpartyClient1text().isVisible());
+        Assert.assertTrue(dms1571CreatenewDocumentfordoctypeDNPageObject.getViewDetailButton_FOR_Client1().isVisible());
+        if (dms1571CreatenewDocumentfordoctypeDNPageObject.getDocumenttype_text().getText().equals("DN")){
+            Assert.assertTrue(dms1571CreatenewDocumentfordoctypeDNPageObject.getSelectedpartyExecutingBroker1_text().isVisible());
+        } else if (dms1571CreatenewDocumentfordoctypeDNPageObject.getDocumenttype_text().getText().equals("4 Way")) {
+            Assert.assertTrue(dms1571CreatenewDocumentfordoctypeDNPageObject.getSelectedpartyprimebroker2_text().isVisible());
+            Assert.assertTrue(dms1571CreatenewDocumentfordoctypeDNPageObject.getSelectedpartyClient2text().isVisible());
+            Assert.assertTrue(dms1571CreatenewDocumentfordoctypeDNPageObject.getViewDetailButton_FOR_Client2().isVisible());
+        }
         dms1571CreatenewDocumentfordoctypeDNPageObject.statuscheckforselectedparties();
     }
 

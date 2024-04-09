@@ -110,6 +110,7 @@ public class DMS1528DocumentTemplateStep extends PageObject {
         dms1528DocumentTemplatePageObject.getNext_Button().click();
         withAction().pause(Duration.ofSeconds(7)).build().perform();
         Assert.assertTrue(dms1528DocumentTemplatePageObject.getConnecteduser_text().isVisible());
+
     }
     @And("user will be able to see no.of connected user and CK editor")
     public void user_will_be_able_to_see_no_of_connected_user_and_CK_editor(){

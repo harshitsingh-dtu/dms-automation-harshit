@@ -1,7 +1,7 @@
 [
   {
     "domain": ".traianaops.luminatesec.com",
-    "expirationDate": 1712266691.209704,
+    "expirationDate": 1712688461.913392,
     "hostOnly": false,
     "httpOnly": true,
     "name": "ACCEZZIOCOOKIE-LEGACY",
@@ -10,11 +10,11 @@
     "secure": true,
     "session": false,
     "storeId": null,
-    "value": "5ad9af6a-b01f-4509-ac48-0662014065e3"
+    "value": "e27e932f-3fae-4b9c-987a-28112617cee4"
   },
   {
     "domain": ".traianaops.luminatesec.com",
-    "expirationDate": 1712266691.209609,
+    "expirationDate": 1712688461.913295,
     "hostOnly": false,
     "httpOnly": true,
     "name": "ACCEZZIOCOOKIE",
@@ -23,11 +23,11 @@
     "secure": true,
     "session": false,
     "storeId": null,
-    "value": "5ad9af6a-b01f-4509-ac48-0662014065e3"
+    "value": "e27e932f-3fae-4b9c-987a-28112617cee4"
   },
   {
     "domain": ".traianaops.luminatesec.com",
-    "expirationDate": 1743759491.209127,
+    "expirationDate": 1744181261.912935,
     "hostOnly": false,
     "httpOnly": true,
     "name": "LUMINATELOGININFO",
@@ -36,11 +36,11 @@
     "secure": true,
     "session": false,
     "storeId": null,
-    "value": "wiIIZYjyNBaOavCEnOqrKVYRwbZPL7SLZDDmQQcc9oBoVtWm1uWvezHEUMlisXO8yaZelyULXj2rQDNInwavxS6Fw9Rzw4Iyk_bAm0N3d-tvTNNmaUxe5IIdojRE4Bq30T6GtfxaknH-Po0TyhJSZ5Vq1IIAAD43S2jOyi8nT-2x0MvaEo1Y9kLDPytPWnLNPuxuijJK8w-_"
+    "value": "aMYyYSdI3gcB0Mw_noA6eHzQ-kACE8syhePH1o7FJBV-RwtAehPSSPCHiaE9KYgb-M-LkQPuGP0Me_NJPJ-R-ToKYXaQG8aW8rTBq29YyuKnGtSGwdQQHdg9oaRQMyYiiYOYp_bI_-Hzv09RIPVllkua1X3rWqq7Fg1LCKl0Ee4iYn2Y4MBhAfkrKWO-craNbUKoFmYQK_7-"
   },
   {
     "domain": ".traianaops.luminatesec.com",
-    "expirationDate": 1743759491.209469,
+    "expirationDate": 1744181261.913179,
     "hostOnly": false,
     "httpOnly": true,
     "name": "LUMINATELOGININFO-LEGACY",
@@ -49,6 +49,6 @@
     "secure": true,
     "session": false,
     "storeId": null,
-    "value": "wiIIZYjyNBaOavCEnOqrKVYRwbZPL7SLZDDmQQcc9oBoVtWm1uWvezHEUMlisXO8yaZelyULXj2rQDNInwavxS6Fw9Rzw4Iyk_bAm0N3d-tvTNNmaUxe5IIdojRE4Bq30T6GtfxaknH-Po0TyhJSZ5Vq1IIAAD43S2jOyi8nT-2x0MvaEo1Y9kLDPytPWnLNPuxuijJK8w-_"
+    "value": "aMYyYSdI3gcB0Mw_noA6eHzQ-kACE8syhePH1o7FJBV-RwtAehPSSPCHiaE9KYgb-M-LkQPuGP0Me_NJPJ-R-ToKYXaQG8aW8rTBq29YyuKnGtSGwdQQHdg9oaRQMyYiiYOYp_bI_-Hzv09RIPVllkua1X3rWqq7Fg1LCKl0Ee4iYn2Y4MBhAfkrKWO-craNbUKoFmYQK_7-"
   }
 ]
