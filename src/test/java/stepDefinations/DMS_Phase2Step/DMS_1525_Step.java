@@ -8,12 +8,12 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
-import PageObjects.DMS_PHASE2PageObject.DMS_1525_Validation_of_Document_Listing_screen_for_Doc_type_DN_PageObject;
+import PageObjects.DMS_PHASE2PageObject.DMS_1525_PageObject;
 
 import java.util.List;
 
-public class DMS_1525_Validation_of_Document_Listing_screen_for_Doc_type_DN_Step extends PageObject {
-    DMS_1525_Validation_of_Document_Listing_screen_for_Doc_type_DN_PageObject Validation_of_Document_Listing_screen_for_Doc;
+public class DMS_1525_Step extends PageObject {
+    DMS_1525_PageObject Validation_of_Document_Listing_screen_for_Doc;
 
     @Given("User is on document listing screen")
     public void user_is_on_document_listing_screen() {

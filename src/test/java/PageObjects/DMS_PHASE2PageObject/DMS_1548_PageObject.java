@@ -15,7 +15,7 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
-import stepDefinations.DMS_Phase2Step.DMS_1548_As_a_user_I_should_be_able_to_view_new_roles_as_per_the_document_type_Step;
+import stepDefinations.DMS_Phase2Step.DMS_1548_Step;
 
 import java.time.Duration;
 import java.util.*;
@@ -23,7 +23,7 @@ import java.util.*;
 @Slf4j
 @Data
 
-public class DMS_1548_As_a_user_I_should_be_able_to_view_new_roles_as_per_the_document_type_PageObject extends PageObject {
+public class DMS_1548_PageObject extends PageObject {
 
     ApprovalGroupPermissionsPageObject approvalGroupPermissionsPageObject;
     @FindBy(xpath = "//ul[@role='listbox']")
@@ -512,7 +512,7 @@ public class DMS_1548_As_a_user_I_should_be_able_to_view_new_roles_as_per_the_do
 
         }
     }
-    DMS_1525_Validation_of_Document_Listing_screen_for_Doc_type_DN_PageObject Validation_of_Document_Listing_screen_for_Doc;
+    DMS_1525_PageObject Validation_of_Document_Listing_screen_for_Doc;
     @FindBy(xpath = "//div[@class='search-add-container col-search']//input")
     private WebElementFacade columns_selection_search_box;
     @FindBy(xpath = " //input[@type='checkbox']")
@@ -885,7 +885,7 @@ public class DMS_1548_As_a_user_I_should_be_able_to_view_new_roles_as_per_the_do
     private WebElementFacade Org_Type_input;
     @FindBy(xpath = "//input[@placeholder='Select Doc Type']")
     private WebElementFacade doc_Type_input;
-    DMS_1548_As_a_user_I_should_be_able_to_view_new_roles_as_per_the_document_type_Step DMS_1548_step;
+    DMS_1548_Step DMS_1548_step;
     public void check_user_can_see_Groups_of_only_assign_lei() {
         withAction().pause(Duration.ofSeconds(5)).moveToElement(profile).click().pause(Duration.ofSeconds(4)).build().perform();
         withAction().pause(Duration.ofSeconds(5)).moveToElement(profile_details_tab).click().pause(Duration.ofSeconds(4)).build().perform();

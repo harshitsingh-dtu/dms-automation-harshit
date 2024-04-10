@@ -6,7 +6,6 @@ import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
-import org.junit.Assert;
 import org.openqa.selenium.Keys;
 
 import java.time.Duration;
@@ -14,7 +13,7 @@ import java.util.List;
 
 @Slf4j
 @Data
-public class DMS_1708_Assign_or_Removal_of_leiOrgTypeDocType_on_basis_of_document_type_wise_role_PageObject extends PageObject
+public class DMS_1708_PageObject extends PageObject
 {
     @FindBy(xpath = "//div[@role='alert']")
     private WebElementFacade toast_msg;

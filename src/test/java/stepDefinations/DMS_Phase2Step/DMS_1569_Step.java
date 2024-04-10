@@ -1,6 +1,6 @@
 package stepDefinations.DMS_Phase2Step;
 
-import PageObjects.DMS_PHASE2PageObject.DMS_1569_Single_Edit_Document_Doc_type_DN_PageObject;
+import PageObjects.DMS_PHASE2PageObject.DMS_1569_PageObject;
 import PageObjects.DMS_PHASE2PageObject.Utility;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
@@ -11,9 +11,9 @@ import org.junit.Assert;
 
 import java.util.List;
 
-public class DMS_1569_Single_Edit_Document_Doc_type_DN_Step extends PageObject
+public class DMS_1569_Step extends PageObject
 {
-    DMS_1569_Single_Edit_Document_Doc_type_DN_PageObject single_edit_document_doc_type_dn_pageObject;
+    DMS_1569_PageObject single_edit_document_doc_type_dn_pageObject;
 
     @When("Click on document status filter set the {string}")
     public void click_on_document_status_filter_set_the_filter(String filter) {

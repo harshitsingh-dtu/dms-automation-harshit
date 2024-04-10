@@ -8,11 +8,8 @@ import net.serenitybdd.core.annotations.findby.By;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
-import net.serenitybdd.screenplay.targets.SearchableTarget;
-import net.serenitybdd.screenplay.ui.InputField;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.junit.Assert;
-import org.openqa.selenium.Dimension;
 import org.openqa.selenium.Keys;
 
 import java.time.Duration;
@@ -21,7 +18,7 @@ import java.util.List;
 import java.util.Map;
 @Slf4j
 @Data
-public class DMS_1569_Single_Edit_Document_Doc_type_DN_PageObject extends PageObject
+public class DMS_1569_PageObject extends PageObject
 {
     @FindBy(xpath = "//tr/th[text()='Document Status']//input")
     private WebElementFacade filter_document_status;

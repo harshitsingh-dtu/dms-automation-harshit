@@ -1,13 +1,11 @@
 package PageObjects.DMS_PHASE2PageObject;
 
-import com.ibm.icu.impl.UResource;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
-import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 
 import java.time.Duration;
@@ -17,7 +15,7 @@ import java.util.Random;
 
 @Data
 @Slf4j
-public class DMS_1931_As_a_user_I_should_be_able_to_add_general_terms_based_on_selected_participantsPageObject extends PageObject {
+public class DMS_1931_PageObject extends PageObject {
     Random random = new Random();
 
     @FindBy(xpath = "//*[@placeholder='Select Doc type']")

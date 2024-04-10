@@ -21,7 +21,7 @@ import java.util.Random;
 
 @Slf4j
 @Data
-public class DMS_1525_Validation_of_Document_Listing_screen_for_Doc_type_DN_PageObject extends PageObject
+public class DMS_1525_PageObject extends PageObject
 {
 
     @FindBy(xpath = "//th[text()='Document Type']//input")

@@ -1,7 +1,7 @@
 package stepDefinations.DMS_Phase2Step;
 
-import PageObjects.DMS_PHASE2PageObject.DMS_1525_Validation_of_Document_Listing_screen_for_Doc_type_DN_PageObject;
- import PageObjects.DMS_PHASE2PageObject.DMS_1550_As_a_user_I_should_be_able_to_edit_or_view_documents_according_to_assigned_roles_and_document_types_PageObject;
+import PageObjects.DMS_PHASE2PageObject.DMS_1525_PageObject;
+ import PageObjects.DMS_PHASE2PageObject.DMS_1550_PageObject;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import net.thucydides.core.pages.PageObject;
@@ -9,10 +9,10 @@ import org.junit.Assert;
 
 import java.util.List;
 
-public class DMS_1550_As_a_user_I_should_be_able_to_edit_or_view_documents_according_to_assigned_roles_and_document_types_Step extends PageObject
+public class DMS_1550_Step extends PageObject
 {
-    DMS_1550_As_a_user_I_should_be_able_to_edit_or_view_documents_according_to_assigned_roles_and_document_types_PageObject DMS_1550;
-    DMS_1525_Validation_of_Document_Listing_screen_for_Doc_type_DN_PageObject Validation_of_Document_Listing_screen_for_Doc;
+    DMS_1550_PageObject DMS_1550;
+    DMS_1525_PageObject Validation_of_Document_Listing_screen_for_Doc;
 
     @And("Assign at least one LEI with four way document type")
     public void assignAtLeastOneLEIWithFourWayDocumentType()

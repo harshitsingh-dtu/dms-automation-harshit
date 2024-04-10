@@ -1,8 +1,8 @@
 package stepDefinations.DMS_Phase2Step;
 
 import PageObjects.DMS_PHASE2PageObject.Bulk_Edit_Document_Doc_type_DN_PageObject;
-import PageObjects.DMS_PHASE2PageObject.DMS_1525_Validation_of_Document_Listing_screen_for_Doc_type_DN_PageObject;
-import PageObjects.DMS_PHASE2PageObject.DMS_1548_As_a_user_I_should_be_able_to_view_new_roles_as_per_the_document_type_PageObject;
+import PageObjects.DMS_PHASE2PageObject.DMS_1525_PageObject;
+import PageObjects.DMS_PHASE2PageObject.DMS_1548_PageObject;
 import PageObjects.ProductGroup.ProductGroupUpdatePageObject;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
@@ -12,11 +12,11 @@ import org.junit.Assert;
 
 import java.util.List;
 
-public class DMS_1548_As_a_user_I_should_be_able_to_view_new_roles_as_per_the_document_type_Step
+public class DMS_1548_Step
 {
     Bulk_Edit_Document_Doc_type_DN_PageObject bulkEditDocumentDocTypeDnPageObject;
-    DMS_1548_As_a_user_I_should_be_able_to_view_new_roles_as_per_the_document_type_PageObject DMS_1548;
-    DMS_1525_Validation_of_Document_Listing_screen_for_Doc_type_DN_PageObject Validation_of_Document_Listing_screen_for_Doc;
+    DMS_1548_PageObject DMS_1548;
+    DMS_1525_PageObject Validation_of_Document_Listing_screen_for_Doc;
 
     ProductGroupUpdatePageObject productGroupUpdatePageObject;
     @Then("verify roles from Role mapping dropdown")

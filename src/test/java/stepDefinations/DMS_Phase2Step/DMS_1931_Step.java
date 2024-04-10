@@ -1,6 +1,6 @@
 package stepDefinations.DMS_Phase2Step;
 
-import PageObjects.DMS_PHASE2PageObject.DMS_1931_As_a_user_I_should_be_able_to_add_general_terms_based_on_selected_participantsPageObject;
+import PageObjects.DMS_PHASE2PageObject.DMS_1931_PageObject;
 import PageObjects.Documents.DocumentCreateNewPageObject;
 import PageObjects.Documents.DocumentPageObject;
 import io.cucumber.datatable.DataTable;
@@ -10,8 +10,8 @@ import io.cucumber.java.en.When;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
 @Slf4j
-public class DMS_1931_As_a_user_I_should_be_able_to_add_general_terms_based_on_selected_participantsStep extends PageObject {
-    DMS_1931_As_a_user_I_should_be_able_to_add_general_terms_based_on_selected_participantsPageObject dms1931;
+public class DMS_1931_Step extends PageObject {
+    DMS_1931_PageObject dms1931;
     DocumentCreateNewPageObject documentCreateNewPageObject;
     DocumentPageObject documentPageObject;
     @When("User will fill in all the fields")

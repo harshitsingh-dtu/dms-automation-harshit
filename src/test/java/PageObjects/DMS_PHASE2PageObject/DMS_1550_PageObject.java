@@ -17,7 +17,7 @@ import java.util.Map;
 
 @Slf4j
 @Data
-public class DMS_1550_As_a_user_I_should_be_able_to_edit_or_view_documents_according_to_assigned_roles_and_document_types_PageObject extends PageObject
+public class DMS_1550_PageObject extends PageObject
 {
 ;
     @FindBy(xpath = "//tr/td[text()='4 Way']")

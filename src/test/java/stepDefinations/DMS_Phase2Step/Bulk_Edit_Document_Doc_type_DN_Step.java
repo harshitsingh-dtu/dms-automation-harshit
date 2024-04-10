@@ -6,14 +6,14 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.junit.Assert;
 import PageObjects.DMS_PHASE2PageObject.Bulk_Edit_Document_Doc_type_DN_PageObject;
-import PageObjects.DMS_PHASE2PageObject.DMS_1525_Validation_of_Document_Listing_screen_for_Doc_type_DN_PageObject;
+import PageObjects.DMS_PHASE2PageObject.DMS_1525_PageObject;
 
 import java.util.List;
 
 public class Bulk_Edit_Document_Doc_type_DN_Step extends PageObject
 {
     Bulk_Edit_Document_Doc_type_DN_PageObject bulkEditDocumentDocTypeDnPageObject;
-    DMS_1525_Validation_of_Document_Listing_screen_for_Doc_type_DN_PageObject Validation_of_Document_Listing_screen_for_Doc;
+    DMS_1525_PageObject Validation_of_Document_Listing_screen_for_Doc;
 
 
     @When("User able to see bulk action button")
