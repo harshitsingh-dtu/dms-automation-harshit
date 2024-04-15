@@ -10,16 +10,24 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.Assert;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.interactions.Actions;
 
+import java.time.Duration;
 import java.util.List;
+
+import static net.thucydides.core.webdriver.ThucydidesWebDriverSupport.getDriver;
+
 @Slf4j
 public class DocumentSingleEditStep {
+    Actions act=new Actions(getDriver());
     DocumentPageObject documentPageObject;
     DocumentSingleEditPageObject documentSingleEditPageObject;
     DocumentCreateNewPageObject documentCreateNewPageObject;
     @Given("^User is on the all document screen$")
     public void user_is_on_the_all_document_screen(){
-            documentPageObject.clickMenuButton();
+        act.pause(Duration.ofSeconds(5)).build().perform();
+        documentPageObject.clickMenuButton();
         documentPageObject.clickDocumentTab();
         documentPageObject.verifyDocumentText();
     }
@@ -60,6 +68,7 @@ public class DocumentSingleEditStep {
         documentSingleEditPageObject.check_edit_button();
         if (documentPageObject.getDocumentedit_btn().isVisible()){
             documentPageObject.getDocumentedit_btn().click();
+            act.pause(Duration.ofSeconds(6)).build().perform();
         }
         else {
             log.info("Document not present");
@@ -139,7 +148,8 @@ public class DocumentSingleEditStep {
 
     @And("^click on the submit button on the edit pop up screen$")
     public void click_on_the_submit_button_on_the_edit_pop_up_screen()  {
-        documentSingleEditPageObject.compare_the_version_and_submit_edit_popup();
+        documentSingleEditPageObject.click_on_the_submit_button_on_the_edit_pop_up_screen();
+//        documentSingleEditPageObject.compare_the_version_and_submit_edit_popup();
     }
     @When("^user will set filter as rejected$")
     public void user_will_set_filter_as_rejected(DataTable table){
@@ -191,6 +201,7 @@ public class DocumentSingleEditStep {
 
     @Then("^All the tabs expect enforcement rules and preview will be disabled$")
     public void all_the_tabs_expect_enforcement_rules_and_preview_will_be_disabled(){
+        documentSingleEditPageObject.waitForPageOpen();
         Assert.assertTrue(documentSingleEditPageObject.getTab_approvalworkflow().isDisabled());
         Assert.assertTrue(documentSingleEditPageObject.getTab_enforcementrules().isEnabled());
         Assert.assertTrue(documentSingleEditPageObject.getTab_legalterms().isDisabled());
@@ -236,6 +247,7 @@ public class DocumentSingleEditStep {
         Assert.assertTrue(documentSingleEditPageObject.getTab_authscope().isEnabled());
         Assert.assertTrue(documentSingleEditPageObject.getTab_limiscope().isEnabled());
         Assert.assertTrue(documentSingleEditPageObject.getTab_previewandsubmit().isEnabled());
+        act.pause(Duration.ofSeconds(5)).build().perform();
     }
 
     @Then("^User performs approval workflow for the Single edit document and submit$")
@@ -252,28 +264,101 @@ public class DocumentSingleEditStep {
 
     @Then("^User performs legal terms for the Single edit document and submit$")
     public void user_performs_legal_terms_for_the_single_edit_document_and_submit(DataTable table) {
-        documentSingleEditPageObject.getTab_legalterms().waitUntilClickable().click();
-        documentCreateNewPageObject.clickSelectLegalTerms(table);
+        documentSingleEditPageObject.waitForPageOpen();
+        if( documentSingleEditPageObject.getTab_legalterms().isVisible()){
+            documentSingleEditPageObject.getTab_legalterms().click();
+            act.pause(Duration.ofSeconds(8)).build().perform();
+            documentCreateNewPageObject.clickSelectLegalTerms(table);
+        }
+
+
     }
 
     @Then("^User performs remove currency for the Auth scope in the Single edit document and submit$")
-    public void user_performs_remove_currency_for_the_auth_scope_in_the_single_edit_document_and_submit() {
-        documentSingleEditPageObject.getTab_authscope().click();
+    public void user_performs_remove_currency_for_the_auth_scope_in_the_single_edit_document_and_submit(List<String> selectcurrencyList) throws InterruptedException {
+        if (documentSingleEditPageObject.getTab_authscope().isSelected()){
+            documentSingleEditPageObject.Validate_Add_currency_in_AuthScope(selectcurrencyList);
+            documentSingleEditPageObject.Validate_Remove_currency_from_AuthScope(selectcurrencyList);
+        }else {
+            documentSingleEditPageObject.getTab_authscope().click();
+            if (documentSingleEditPageObject.getEdit_currency_pencil_icon().isVisible()){
+                act.pause(Duration.ofSeconds(3)).build().perform();
+                documentSingleEditPageObject.getEdit_currency_pencil_icon().click();
+                documentSingleEditPageObject.Validate_Add_currency_in_AuthScope(selectcurrencyList);
+                documentSingleEditPageObject.Validate_Remove_currency_from_AuthScope(selectcurrencyList);
+            }
+            else {
+                documentSingleEditPageObject.Validate_Add_currency_in_AuthScope(selectcurrencyList);
+                documentSingleEditPageObject.Validate_Remove_currency_from_AuthScope(selectcurrencyList);
+            }
+        }
+    }
 
+    @Then("^performs remove currency for the Auth scope in the Single edit document and submit$")
+    public void performs_remove_currency_for_the_auth_scope_in_the_single_edit_document_and_submit(List<String> selectcurrencyList)  {
+        try {
+            documentSingleEditPageObject.Validate_Add_currency_in_AuthScope(selectcurrencyList);
+            documentSingleEditPageObject.Validate_Remove_currency_from_AuthScope(selectcurrencyList);
+        } catch (Exception e){
+            log.error("Unable to remove currency"+e);
+            Assert.fail();
+        }
     }
     @Then("^User performs add currency for the Auth scope in the Single edit document and submit$")
-    public void user_performs_add_currency_for_the_auth_scope_in_the_single_edit_document_and_submit() {
-        documentSingleEditPageObject.getTab_authscope().click();
+    public void user_performs_add_currency_for_the_auth_scope_in_the_single_edit_document_and_submit(List<String> selectcurrencyList) {
+        try {
+            documentSingleEditPageObject.getTab_authscope().click();
+            documentSingleEditPageObject.Validate_Add_currency_in_AuthScope(selectcurrencyList);
+        }catch (Exception e){
+            log.error("Unable to add currency"+e);
+            Assert.fail();
+        }
+
+    }
+
+    @Then("^add currency for the Auth scope in the Single edit document and submit$")
+    public void add_currency_for_the_auth_scope_in_the_single_edit_document_and_submit(List<String> selectcurrencyList) {
+        try {
+            documentSingleEditPageObject.Validate_Add_currency_in_AuthScope(selectcurrencyList);
+        }
+        catch (Exception e){
+            log.error("Unable to add currency"+e);
+            Assert.fail();
+        }
     }
 
     @Then("^User performs remove products for the Limit scope in the Single edit document and submit$")
     public void user_performs_remove_products_for_the_limit_scope_in_the_single_edit_document_and_submit() {
-        documentSingleEditPageObject.getTab_limiscope().click();
+        documentSingleEditPageObject.getTab_authscope().click();
+        Assert.assertTrue( documentSingleEditPageObject.getDelete_product_icon().isVisible());
+        documentSingleEditPageObject.Remove_product_from_auth_scope();
     }
 
     @Then("^User performs add products for the Limit scope in the Single edit document and submit$")
     public void user_performs_add_products_for_the_limit_scope_in_the_single_edit_document_and_submit() {
         documentSingleEditPageObject.getTab_limiscope().click();
     }
+
+    @When("Click on auth scope")
+    public void click_on_auth_scope()
+    {
+        Assert.assertTrue(documentSingleEditPageObject.getTab_authscope().isVisible());
+        documentSingleEditPageObject.getTab_authscope().click();
+    }
+    @Then("Click on + Add currencies")
+    public void click_on_add_currencies() {
+        Assert.assertTrue(documentSingleEditPageObject.getAdd_currency_button().isVisible());
+        documentSingleEditPageObject.getAdd_currency_button().click();
+    }
+    @Then("Select currency group and click submit")
+    public void select_currency_group_and_click_submit(DataTable table) {
+        documentSingleEditPageObject.Add_currency_grp(table);
+    }
+    @Then("Add Auth tenor")
+    public void add_auth_tenor(DataTable table)
+    {
+        documentSingleEditPageObject.add_auth_tenor(table);
+    }
+
 
 }

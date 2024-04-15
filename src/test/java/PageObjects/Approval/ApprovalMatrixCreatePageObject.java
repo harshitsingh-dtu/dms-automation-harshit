@@ -9,6 +9,7 @@ import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
+import org.apache.commons.math3.analysis.function.Exp;
 import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
@@ -56,20 +57,20 @@ public class ApprovalMatrixCreatePageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            Assert.assertTrue(organization_filter_txt.isVisible());
+            organization_filter_txt.waitUntilVisible();
             act.moveToElement(organization_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("organization filter")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.error("unable to input in the organization filter-->"+e);
             Assert.fail();
         }
 
-            }
+    }
     public void checkifLEIsfilter_and_type(DataTable leifilter){
         List<Map<String, String>> data = leifilter.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            Assert.assertTrue(LEI_filter_txt.isVisible());
+            LEI_filter_txt.waitUntilVisible();
             act.moveToElement(LEI_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("LEI filter")).pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.error("Unable to input in the lei filter-->"+e);
@@ -83,7 +84,7 @@ public class ApprovalMatrixCreatePageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            Assert.assertTrue(orgtype_filter_txt.isVisible());
+            orgtype_filter_txt.waitUntilVisible();
             act.moveToElement(orgtype_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("org type filter")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.error("Unable to input in the org type filter-->"+e);
@@ -97,10 +98,10 @@ public class ApprovalMatrixCreatePageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            Assert.assertTrue(doctype_filter_txt.isVisible());
+            doctype_filter_txt.waitUntilVisible();
             act.moveToElement(doctype_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("doc type filter")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
-         log.error("unable to input in the doc type filter-->"+e);
+            log.error("unable to input in the doc type filter-->"+e);
             Assert.fail();
         }
 

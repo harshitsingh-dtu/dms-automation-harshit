@@ -1,4 +1,4 @@
-@PRF
+@PRF @document_type=4-way
 @PG_ExpandAll
 Feature: Expand All Functionality in Product Group - this script should run after DMS-1750
 

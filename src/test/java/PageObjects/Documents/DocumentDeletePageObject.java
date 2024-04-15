@@ -8,6 +8,8 @@ import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
+
+import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -15,7 +17,10 @@ import java.util.Map;
 @Slf4j
 @Data
 public class DocumentDeletePageObject extends PageObject {
-    @FindBy(xpath = "//th[normalize-space()='Version ID']//input[@placeholder='Search']")
+    //@FindBy(xpath = "//th[normalize-space()='Version ID']//input[@placeholder='Search']")
+    //private WebElementFacade document_id;
+
+    @FindBy(xpath="//th[normalize-space()='Document Version ID']//input[@placeholder='Search']")
     private WebElementFacade document_id;
     @FindBy(xpath = "//button[@aria-label='Delete']//img[@alt='Delete']")
     private WebElementFacade delete_btn;
@@ -42,6 +47,8 @@ public class DocumentDeletePageObject extends PageObject {
             delete_btn.waitUntilVisible().click();
             alert_msg.waitUntilPresent();
             delete_confirmation.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            log.info("Document deleted successfully");
         }catch (Exception e) {
             log.error("Unable to click Delete button-->" + e);
             Assert.fail();
@@ -56,3 +63,4 @@ public class DocumentDeletePageObject extends PageObject {
         }
     }
 }
+

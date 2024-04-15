@@ -46,7 +46,7 @@ public class LegacyOrganisationsPageObject extends PageObject {
     private WebElementFacade next_btn;
     @FindBy(xpath = "//button[text()='Submit']")
     private WebElementFacade submit_btn;
-//listing screen column names
+    //listing screen column names
     @FindBy(xpath = "//div[text()='Name of legacy Organisations']")
     private WebElementFacade column_NameoflegacyOrganisations;
     @FindBy(xpath = "//div[text()='Organisations type']")
@@ -61,7 +61,7 @@ public class LegacyOrganisationsPageObject extends PageObject {
     private WebElementFacade column_Updatedtime;
     @FindBy(xpath = "//div[text()='Action']")
     private WebElementFacade column_Action;
-//    view screen column names
+    //    view screen column names
     @FindBy(xpath = "//div[text()='Legacy organisation name']")
     private WebElementFacade viewScreen_Legacy_organisation_name;
     @FindBy(xpath = "//div[text()='Legacy user']")

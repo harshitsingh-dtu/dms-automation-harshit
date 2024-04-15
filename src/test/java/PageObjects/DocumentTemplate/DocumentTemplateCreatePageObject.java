@@ -15,6 +15,9 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
+import org.openqa.selenium.WebElement;
+import java.time.Duration;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -137,9 +140,11 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     }
     public void clickTemplateNextbtn(){
         next_btn.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     public void clickApprovalWorkflow_btn(){
         approvalWorkflow_btn.waitUntilPresent();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     public void dragAndDrop(WebElement from, WebElement to) {
         JavascriptExecutor js = (JavascriptExecutor) getDriver();
@@ -190,7 +195,9 @@ public class DocumentTemplateCreatePageObject extends PageObject {
                     dragAndDrop(Client2_participant, approvalSeq1);
                     break;
             }
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             next_btn.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.info("unable to Select approval Workflow-->"+e);
             Assert.fail();
@@ -228,6 +235,7 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     public void typeinto_fortermination(){
         try {
             fortermination_immediate.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
         }catch (Exception e){
             log.info("Unable to input termination type-->"+e);
             Assert.fail();
@@ -235,6 +243,7 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     }
     public void clickNext_btn(){
         next_btn.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(6)).build().perform();
     }
     public void typeintoLegalTerms(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -263,8 +272,12 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     }
     public void clickSubmit_btn(){
         submit_btn.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        log.info("Clicked on submit for new document template");
     }
     public void clickSaveAsDraftbtn() {
         saveAsDraft_btn.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        log.info("Clicked on Save as draft");
     }
 }

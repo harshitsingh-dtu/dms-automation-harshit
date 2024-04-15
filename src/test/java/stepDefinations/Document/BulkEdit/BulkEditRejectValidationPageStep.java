@@ -14,6 +14,12 @@ public class BulkEditRejectValidationPageStep extends PageObject {
     public void user_selects_reject_from_bulk_action_menu() {
         bulkEditRejectPageObject.clickBulkEditRejectAction();
     }
+
+    @Then("User will select doc type for reject")
+    public void user_will_select_doc_type_for_reject(DataTable table) {
+        bulkEditRejectPageObject.selectDoctypeAction(table);
+    }
+
     @Then("User will select acting as LEIs for reject")
     public void user_will_select_acting_as_leis_for_reject(DataTable table) {
         bulkEditRejectPageObject.selectActingAsAction(table);

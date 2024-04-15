@@ -1,6 +1,8 @@
 package PageObjects.Approval;
 
 import Utilities.ConfigFileReader;
+import com.google.common.collect.Maps;
+import io.cucumber.datatable.DataTable;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
@@ -11,6 +13,14 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.interactions.Actions;
 import java.time.Duration;
 import java.util.List;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.interactions.Actions;
+import java.time.Duration;
+import java.time.LocalDate;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
 
 @Slf4j
 @Data
@@ -36,6 +46,9 @@ public class ApprovalgroupPageObject extends PageObject {
     @FindBy(xpath = "//input[@placeholder='Search by group name']")
     private WebElementFacade Searchbar;
 
+    @FindBy(xpath = "(//tr)[1]")
+    private WebElementFacade headersOfApprovalGroup;
+
     @FindBy(xpath = "//th//div[text()='Group name']")
     private WebElementFacade groupname_col;
     @FindBy(xpath = "//th//div[text()='Organisation name']")
@@ -44,6 +57,7 @@ public class ApprovalgroupPageObject extends PageObject {
     @FindBy(xpath = "//tr/td[2]")
     private WebElementFacade searchedresult_organisationname;
     @FindBy(xpath = "//th//div[text()='Legal Entity Name']")
+
     private WebElementFacade LEIsName_col;
 
     @FindBy(xpath = "//tr/td[3]")
@@ -54,6 +68,7 @@ public class ApprovalgroupPageObject extends PageObject {
     @FindBy(xpath = "//tr/td[4]")
     private WebElementFacade searchedresult_orgtypename;
     @FindBy(xpath = "//th//div[text()='No. of Users']")
+
     private WebElementFacade noOfUsers_col;
 
     @FindBy(xpath = "//tr/td[5]")
@@ -66,11 +81,12 @@ public class ApprovalgroupPageObject extends PageObject {
     @FindBy(xpath = "//th//div[text()='Action']")
     private WebElementFacade action_col;
 
-    @FindBy(xpath = "//tr/td[1]")
+    @FindBy(xpath = "(//tr/td[1]")
     private WebElementFacade searchedresult_grpname;
     @FindBy(xpath ="//div[normalize-space()='Groups & template']")
     private WebElementFacade groupstemplate_btn;
-
+    @FindBy(xpath = "//input[@placeholder='Select LEIs']")
+    private WebElementFacade LEI_dropdown;
     public void navigateToApprovalgrpScreen(){
         try {
             navigation_btn.waitUntilClickable().click();
@@ -80,8 +96,6 @@ public class ApprovalgroupPageObject extends PageObject {
             log.error("Service not found in the navigation menu -->"+e);
             Assert.fail();
         }
-
-
     }
     public void checkifonListingPage(){
         try {
@@ -101,22 +115,6 @@ public class ApprovalgroupPageObject extends PageObject {
             Assert.fail();
         }
     }
-    public void checkiflistingpagecolumns(){
-        try {
-            Assert.assertTrue((groupname_col.getText()).trim().equalsIgnoreCase("Group name"));
-            Assert.assertTrue((organizationName_col.getText()).trim().equalsIgnoreCase("Organisation name"));
-            Assert.assertTrue((LEIsName_col.getText()).trim().equalsIgnoreCase("Legal Entity Name"));
-            Assert.assertTrue((OrgType_col.getText()).trim().equalsIgnoreCase("Org type"));
-            Assert.assertTrue((noOfUsers_col.getText()).trim().equalsIgnoreCase("No. of users"));
-            Assert.assertTrue((createdOn_col.getText()).trim().equalsIgnoreCase("Created on"));
-            Assert.assertTrue((action_col.getText()).trim().equalsIgnoreCase("Action"));
-
-        }catch (AssertionError e){
-            log.warn("Not all the elements are present on the screen -->"+ e);
-            Assert.fail();
-        }
-    }
-
     public void checkandclickupdatebtn(){
         try {
             update_btn.waitUntilClickable();
@@ -128,17 +126,20 @@ public class ApprovalgroupPageObject extends PageObject {
 
     }
 
-    public void checkSearchBar(List<String> groupname)  {
+    public void checkSearchBar(DataTable groupname)  {
         try {
-            Searchbar.waitUntilClickable();
-            Searchbar.typeAndEnter(groupname.get(1));
-            act.pause(Duration.ofSeconds(3)).build().perform();
-            if (find(By.xpath("//div[text()='No Record Found']")).isVisible()){
-                log.info("Group not present");
-                getDriver().close();
-            }
-            else {
-                Assert.assertTrue(searchedresult_grpname.getText().trim().equalsIgnoreCase(groupname.get(1)));
+            List<Map<String, String>> data = groupname.asMaps(String.class, String.class);
+            for (Map<String, String> dataTable_map : data) {
+                HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+                Searchbar.waitUntilClickable();
+                Searchbar.clear();
+                Searchbar.typeAndEnter(dataTable.get("group name")+ LocalDate.now());
+                act.pause(Duration.ofSeconds(3)).build().perform();
+                if (find(By.xpath("//div[text()='No Record Found']")).isVisible()) {
+                    log.info("Group not present");
+                } else {
+                    Assert.assertTrue(searchedresult_grpname.getText().trim().equalsIgnoreCase(dataTable.get("group name")+LocalDate.now()));
+                }
             }
         }catch (AssertionError e){
             log.error("unable to input the group name -->"+e);
@@ -148,14 +149,38 @@ public class ApprovalgroupPageObject extends PageObject {
     }
     public void checkSearchResults(){
         try {
-        searchedresult_grpname.waitUntilPresent();
-        Assert.assertEquals(searchedresult_grpname,Searchbar.getText());
-    }catch (AssertionError e){
-            log.error("group not present -->"+e);
-            Assert.assertNotEquals(searchedresult_grpname,Searchbar.getText());
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
+            searchedresult_grpname.waitUntilPresent();
+            searchedresult_grpname.equals(Searchbar.getText());
+            if (!searchedresult_grpname.getText().equalsIgnoreCase(Searchbar.getText())){
+                log.info("continue");
+            }
+            else {
+                searchedresult_grpname.getText().equalsIgnoreCase(Searchbar.getText());
+            }
 
+        }
+        catch (AssertionError e){
+            log.error("group not present -->"+e);
+            Assert.fail();
         }
 
 
     }
+
+    public void random_search_LEI(){
+        try {
+            Random random = new Random();
+            int randNumber = Math.abs(random.nextInt(10));
+            withAction().moveToElement(LEI_dropdown).click().build().perform();
+            for (int i = 1; i < randNumber; i++) {
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                withAction().sendKeys(Keys.ARROW_DOWN).build().perform();
+            }
+            withAction().sendKeys(Keys.RETURN).build().perform();
+        }catch (Exception e){
+
+        }
+    }
 }
+

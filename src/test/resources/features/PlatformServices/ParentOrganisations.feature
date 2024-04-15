@@ -1,6 +1,8 @@
 @smoke
-  @OCO-2069
-  @TC-1577
+@OCO-2069
+@TC-1577
+@document_type=4-way
+
 Feature: Validation of Platform organisations functionality for platform services
 
   Background: User reaches the platform organisation screen
@@ -22,7 +24,7 @@ Feature: Validation of Platform organisations functionality for platform service
     Given Verifies the Parent Organisations Page
     When user types into the search functionality by organisation name or parent LEI ID
       |search|
-      |9884002UACZ8EQ26UT69|
+      |254900XLQQY5D6Y7PT64|
 
   Scenario: User is able to use the Last Updated by filter
     Given Verifies the Parent Organisations Page
@@ -49,3 +51,15 @@ Feature: Validation of Platform organisations functionality for platform service
     Then User is able to see child LEIs details
     Then User is able to see platform user details
 
+
+  Scenario: User is able to Verify Org create functionality for Parent Organisations
+    Given Verifies the Parent Organisations Page
+    And User will click on the +Create new Org button on parent organisation screen
+    When User search for organisation on Create new organisation screen
+      | organisation Name / LEI's Name |
+      | Anand bhawan  |
+    Then user will click on the Create new Button on Create new organisation screen
+    And User fill required fileds organisation name, Addressline, Country, City and Postcode on  Create new organisation screen
+      | organisation name | Addressline | Country | City | Postalcode |
+      | Osttra  | 46 S 17thhhhhh St Newark New Mexico | United States | Newyork | 07106 |
+    And User will click on submit button and validate Success popup on Create new organisation screen

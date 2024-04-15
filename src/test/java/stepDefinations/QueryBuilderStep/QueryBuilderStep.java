@@ -13,12 +13,12 @@ public class QueryBuilderStep {
     QueryBuilderPageObject queryBuilderPageObject;
     @And("User can see Add Edit query button")
     public void user_can_see_add_edit_query_button(){
-       try {
-           Assert.assertTrue(queryBuilderPageObject.getAddEditQuery_btn().isVisible());
-       }
-       catch (AssertionError e){
-           log.error("Add/Edit button not present"+e);
-       }
+        try {
+            Assert.assertTrue(queryBuilderPageObject.getAddEditQuery_btn().isVisible());
+        }
+        catch (AssertionError e){
+            log.error("Add/Edit button not present"+e);
+        }
     }
 
     @And("User can see select query dropdown")
@@ -114,7 +114,7 @@ public class QueryBuilderStep {
     }
     @When("^User will select a existing query from select query dropdown on document screen$")
     public void user_will_select_a_existing_query_from_select_query_dropdown_on_document_screen(DataTable table) {
-       queryBuilderPageObject.select_existing_query(table);
+        queryBuilderPageObject.select_existing_query(table);
     }
     @When("^User gives the query name on Add Edit screen$")
     public void user_gives_the_query_name_on_add_edit_screen(DataTable table){

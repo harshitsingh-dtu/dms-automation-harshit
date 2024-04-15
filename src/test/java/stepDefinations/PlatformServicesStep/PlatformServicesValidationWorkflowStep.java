@@ -22,7 +22,7 @@ public class PlatformServicesValidationWorkflowStep extends PageObject {
         platformServicesPageObject.clickLegacyOrganisations();
     }
     @Then("Verifies the Legacy Organisations Page")
-    public void verifies_the_legacy_organisations_page() {
+    public void verifies_the_legacy_organisations_page() throws InterruptedException {
         platformServicesPageObject.verifyLegacyOrganisations();
     }
     @Then("User is able to select Legacy Users")

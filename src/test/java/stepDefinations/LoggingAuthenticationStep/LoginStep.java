@@ -1,7 +1,6 @@
 package stepDefinations.LoggingAuthenticationStep;
 
 import PageObjects.Login.LoginPageObject;
-import ch.qos.logback.classic.net.SyslogAppender;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -9,16 +8,10 @@ import io.cucumber.java.en.When;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
-import org.openqa.selenium.Cookie;
-import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
-
 @Slf4j
 public class LoginStep extends PageObject {
     LoginPageObject loginPageObject;
@@ -71,9 +64,12 @@ public class LoginStep extends PageObject {
 //        loginPageObject.checkifonLoginscreen();
         try {
             //url check
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
             String url=getDriver().getCurrentUrl();
-            waitOnPage();
-            Assert.assertNotEquals("https://qa-docs-osttra.traianaops.luminatesec.com/login",url);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+//          waitOnPage();
+            Assert.assertEquals("https://qa-docs-osttra.traianaops.luminatesec.com/login",url);
+            log.info("User is on the same page");
 
         }catch (Exception e){
             log.error("unable to confirm -->"+e);
@@ -147,6 +143,32 @@ public class LoginStep extends PageObject {
     @Given("^User validates internal page heading as OSTTRA Documentation Centre$")
     public void user_validates_internal_Page_Heading()  {
         loginPageObject.validateInternalHeading();
+    }
+
+    @Given("^dummy dummy$")
+    public void dummy_dummy()  {
+        act.pause(Duration.ofSeconds(2)).build().perform();
+
+    }
+    @Given("User is on the login screen")
+    public void User_is_on_the_login_screen(){
+        loginPageObject.openloginpage();
+    }
+    @When("User clicks on the forgot password button")
+    public void User_clicks_on_the_forgot_password_button(){
+        loginPageObject.clickforgotPassword();
+    }
+    @Then("Verify if user is able to enter email id and get a notification on screen")
+    public void Verify_if_user_is_able_to_enter_email_id_and_get_a_notification_on_screen(List<String> email){
+        loginPageObject.verifyemailandnotification(email);
+    }
+    @And("User types in the password")
+    public void User_types_in_the_password(List<String> password){
+        loginPageObject.typePassword(password);
+    }
+    @Then("Verify if user is able to login after pressing enter key")
+    public void Verify_if_user_is_able_to_login_after_pressing_enter_key(){
+        loginPageObject.pressEnter();
     }
 
 }

@@ -41,7 +41,8 @@ public class LightUserDocumentApprovalPageStep extends PageObject {
         documentCreateNewPageObject.clickPreviewAndSubmit();
     }
     @Then("Now user will enter email in email pop up for lite user.")
-    public void now_user_will_enter_email_in_email_pop_up_for_lite_user() {
+    public void now_user_will_enter_email_in_email_pop_up_for_lite_user(DataTable table) {
+        documentCreateNewPageObject.validate_EmailPopup(table);
     }
     @Then("User will fetch the link from Email")
     public void user_will_fetch_the_link_from_email() {

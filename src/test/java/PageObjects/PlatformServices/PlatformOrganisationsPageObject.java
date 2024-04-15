@@ -8,6 +8,7 @@ import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
+import org.openqa.selenium.Keys;
 
 import java.time.Duration;
 import java.util.HashMap;
@@ -62,17 +63,135 @@ public class PlatformOrganisationsPageObject extends PageObject {
     @FindBy(xpath = "//div[text()=\"User's full name\"]")
     private WebElementFacade viewDetailScreen_column_Usersfullname;
 
+    @FindBy(xpath = "//button[text()='+ Create new Org']")
+    private WebElementFacade createnewOrgbutton;
+    @FindBy(xpath = "//input[@id='org-input']")
+    private  WebElementFacade Typeorganisationname_or_LEIID;
+    @FindBy(xpath = "//button[text()='Search']")
+    private WebElementFacade searchbutton_for_createnewOrg;
+    @FindBy(xpath = "//button[text()='Create New']")
+    private WebElementFacade createnewbutton_for_createnewOrg;
+    @FindBy(xpath = "//input[@id='orgname-input']")
+    private WebElementFacade EnterOrganizationname_for_CreatenewOrg;
+    @FindBy(xpath = "//input[@id='address-input']")
+    private WebElementFacade EnterAddressLine_for_CreatenewOrg;
+    @FindBy(xpath = "//input[@id='country-select']")
+    private WebElementFacade EnterCountry_for_CreatenewOrg;
+    @FindBy(xpath = "//input[@id='city-input']")
+    private WebElementFacade EnterCity_for_CreatenewOrg;
+    @FindBy(xpath = "//input[@id='postal-input']")
+    private WebElementFacade EnterPostalCode_for_CreatenewOrg;
+    @FindBy(xpath = "//button[text()='Submit']")
+    private WebElementFacade SubmitButton_for_CreatenewOrg;
+    @FindBy(xpath = "//p[text()='Parent org is created successfully.']")
+    private WebElementFacade SuccessMessageforCreateneworg;
+
+
     public void search__ByOrganisationName(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            withAction().moveToElement(search_ByOrganisationName).click().sendKeys(dataTable.get("search")).pause(Duration.ofSeconds(6)).build().perform();
+            withAction().moveToElement(search_ByOrganisationName).click().sendKeys(dataTable.get("search")).pause(Duration.ofSeconds(4)).build().perform();
         }catch (Exception e){
             log.error("Unable to search "+e);
             Assert.fail();
         }
     }
+
+    public void Enterorganisationname_or_LEIID(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            Assert.assertTrue(Typeorganisationname_or_LEIID.isVisible());
+            Typeorganisationname_or_LEIID.waitUntilClickable().clear();
+            withAction().moveToElement(Typeorganisationname_or_LEIID).click().sendKeys(dataTable.get("organisation Name / LEI's Name")).pause(Duration.ofSeconds(4)).build().perform();
+            Assert.assertTrue(searchbutton_for_createnewOrg.isVisible());
+            searchbutton_for_createnewOrg.waitUntilClickable().click();
+//            withAction().moveToElement(searchbutton_for_createnewOrg).click();
+            withAction().pause(Duration.ofSeconds(7)).build().perform();
+        }catch (Exception e){
+            log.error("Unable to Search for organization on create new org page "+e);
+            Assert.fail();
+        }
+    }
+
+    public void Enterorganisationname(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            Assert.assertTrue(EnterOrganizationname_for_CreatenewOrg.isVisible());
+            EnterOrganizationname_for_CreatenewOrg.waitUntilVisible().clear();
+            withAction().moveToElement(EnterOrganizationname_for_CreatenewOrg).click().sendKeys(dataTable.get("organisation name")).pause(Duration.ofSeconds(4)).build().perform();
+        }catch (Exception e){
+            log.error("Unable to Enter organization name on create new org page "+e);
+            Assert.fail();
+        }
+    }
+
+    public void EnterAddressLine(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            Assert.assertTrue(EnterAddressLine_for_CreatenewOrg.isVisible());
+            EnterAddressLine_for_CreatenewOrg.waitUntilVisible().clear();
+            withAction().moveToElement(EnterAddressLine_for_CreatenewOrg).click().sendKeys(dataTable.get("Addressline")).pause(Duration.ofSeconds(4)).build().perform();
+        }catch (Exception e){
+            log.error("Unable to Enter Address line on create new org page "+e);
+            Assert.fail();
+        }
+    }
+
+    public void Entercountry(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            Assert.assertTrue(EnterCountry_for_CreatenewOrg.isVisible());
+            EnterCountry_for_CreatenewOrg.waitUntilVisible().clear();
+            withAction().moveToElement(EnterCountry_for_CreatenewOrg).click().sendKeys(dataTable.get("Country")).pause(Duration.ofSeconds(4)).build().perform();
+            withAction().sendKeys(Keys.ARROW_DOWN,Keys.ENTER).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }catch (Exception e){
+            log.error("Unable to Enter Country name on create new org page "+e);
+            Assert.fail();
+        }
+    }
+
+    public void EnterCity(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            Assert.assertTrue(EnterCity_for_CreatenewOrg.isVisible());
+            EnterCity_for_CreatenewOrg.waitUntilVisible().clear();
+            withAction().moveToElement(EnterCity_for_CreatenewOrg).click().sendKeys(dataTable.get("City")).pause(Duration.ofSeconds(4)).build().perform();
+        }catch (Exception e){
+            log.error("Unable to Enter City on create new org page "+e);
+            Assert.fail();
+        }
+    }
+
+    public void EnterPostCode(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            Assert.assertTrue(EnterPostalCode_for_CreatenewOrg.isVisible());
+            EnterPostalCode_for_CreatenewOrg.waitUntilVisible().clear();
+            withAction().moveToElement(EnterPostalCode_for_CreatenewOrg).click().sendKeys(dataTable.get("Postalcode")).pause(Duration.ofSeconds(4)).build().perform();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+        }catch (Exception e){
+            log.error("Unable to Enter PostCode on create new org page "+e);
+            Assert.fail();
+        }
+    }
+
+
 
 
 }

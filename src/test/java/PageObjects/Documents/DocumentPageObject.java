@@ -35,7 +35,7 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade document_tab;
     @FindBy(xpath = "//*[text()='All documents']")
     private WebElementFacade allDocument_tab;
-    @FindBy(xpath = "//*[text()='+Create new document']")
+    @FindBy(xpath = "//div[@class='title']")
     private WebElementFacade document_text;
 
     @FindBy(xpath = "//button[text()='Bulk Action']")
@@ -71,13 +71,15 @@ public class DocumentPageObject extends PageObject {
     @FindBy(xpath = "//tr[1]//td[1]")
     private WebElementFacade searched_document_id;
 
-    @FindBy(xpath = "//tr/th[text()='Version ID']")
+
+    @FindBy(xpath = "//tr/th[text()='Document Version ID']")
     private WebElementFacade version_id_col;
     @FindBy(xpath = "//tr/th[text()='Document Status']")
     private WebElementFacade documentstatus_col;
 
     @FindBy(xpath = "//tr/th[text()='Document Status']//input")
     private WebElementFacade filter_document_status;
+
     @FindBy(xpath = "//tr/th[text()='Track']")
     private WebElementFacade track_col;
     @FindBy(xpath = "//tr/th[text()='Action']")
@@ -145,24 +147,24 @@ public class DocumentPageObject extends PageObject {
 
     @FindBy(xpath = "//div[@class='icon-wrapper']")
     private WebElementFacade icon_container;
-    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Edit\"]")
-    private WebElementFacade icon_edit;
-    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Approve\"]")
-    private WebElementFacade icon_approve;
-    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Reject\"]")
-    private WebElementFacade icon_reject;
-    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Copy\"]")
-    private WebElementFacade icon_copy;
-    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Cancel\"]")
-    private WebElementFacade icon_cancel;
-    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Compare\"]")
-    private WebElementFacade icon_compare;
-    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Delete\"]")
-    private WebElementFacade icon_delete;
-    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Terminate\"]")
-    private WebElementFacade icon_terminate;
-    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Download\"]")
-    private WebElementFacade icon_download;
+//    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Edit\"]")
+//    private WebElementFacade icon_edit;
+//    @FindBy(xpath = "//img[@alt='Approve']")
+//    private WebElementFacade icon_approve;
+//    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Reject\"]")
+//    private WebElementFacade icon_reject;
+//    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Copy\"]")
+//    private WebElementFacade icon_copy;
+//    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Cancel\"]")
+//    private WebElementFacade icon_cancel;
+//    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Compare\"]")
+//    private WebElementFacade icon_compare;
+//    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Delete\"]")
+//    private WebElementFacade icon_delete;
+//    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Terminate\"]")
+//    private WebElementFacade icon_terminate;
+//    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Download\"]")
+//    private WebElementFacade icon_download;
 
     @FindBy(xpath = "//div[text()='Confirmation']")
     private WebElementFacade msg_confirm_delete_document;
@@ -202,8 +204,32 @@ public class DocumentPageObject extends PageObject {
     @FindBy(xpath = "//p[text()='Customer support']")
     private WebElementFacade aboutpagesupport;
 
+    @FindBy(xpath="//div[@class='flex align-center justify-center pointer sidebar-icon']")
+    private WebElementFacade navigation_btn;
+    //    @FindBy(xpath="//input[@placeholder='Select']")
+//    private WebElementFacade select_approvalGroup;
+//    @FindBy(xpath="//div//button[text()='Approve']")
+//    private WebElementFacade approve_btn;
+//    @FindBy(xpath="//img[@alt='Reject']")
+//    private WebElementFacade reject_icon;
+//    @FindBy(xpath="//div//button[text()='Reject']")
+//    private WebElementFacade reject_btn;
+//    @FindBy(xpath="//img[@alt='Cancel']")
+//    private WebElementFacade cancel_icon;
+//    @FindBy(xpath="//div//button[text()='Yes']")
+//    private WebElementFacade yes_button;
+//    @FindBy(xpath="//img[@alt='Terminate']")
+//    private WebElementFacade terminate_icon;
+//    @FindBy(xpath="//div[@class=' css-b62m3t-container']//div[text()='Select']")
+//    private WebElementFacade select_ActingAs;
+    @FindBy(xpath="//div//button[text()='Submit']")
+    private WebElementFacade submit_button;
+
+
+
     public void checkTitle(){
         try {
+            withAction().pause(Duration.ofSeconds(7)).build().perform();
             title_text.waitUntilVisible();
         }catch (Exception e) {
             log.error("Unable to check title-->" + e);
@@ -212,8 +238,9 @@ public class DocumentPageObject extends PageObject {
     }
     public void clickMenuButton(){
         try {
-            menu_btn.waitUntilVisible().click();
-            act.pause(Duration.ofSeconds(2)).build().perform();
+            navigation_btn.waitUntilVisible();
+            navigation_btn.waitUntilClickable();
+            navigation_btn.click();
         }catch (Exception e) {
             log.error("Unable to click Menu button-->" + e);
             Assert.fail();
@@ -273,13 +300,17 @@ public class DocumentPageObject extends PageObject {
     public void verifyDocumentText(){
         Serenity.reportThat("Document page is visible and verified with Document Text",
                 () -> Assert.assertTrue(document_text.isVisible()));
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        log.info("User is navigated to document page");
     }
     public void checkifBasicfilters(){
         try {
+            Assert.assertTrue(search_documentID.isVisible());
+            Assert.assertTrue(search_versionID.isVisible());
             Assert.assertTrue(filter_allowedcurrency.isVisible());
             Assert.assertTrue(filter_documenttype.isVisible());
             Assert.assertTrue(filter_documentinitiator.isVisible());
-            Assert.assertTrue(filter_status.isVisible());
+            Assert.assertTrue(filter_document_status.isVisible());
             Assert.assertTrue(filter_documentactions.isVisible());
         }catch (AssertionError e){
             log.error("Filters are missing"+e);
@@ -290,6 +321,7 @@ public class DocumentPageObject extends PageObject {
     public void checkifquerybuilder(){
         try {
             Assert.assertTrue(querybuilder_container.isVisible());
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
         }catch (AssertionError e){
             log.error("Query builder has some elements missing"+e);
             Assert.fail();
@@ -302,7 +334,7 @@ public class DocumentPageObject extends PageObject {
             Assert.assertTrue(documentstatus_col.isVisible());
             Assert.assertTrue(track_col.isVisible());
             Assert.assertTrue(action_col.isVisible());
-
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
         }catch (AssertionError e){
             log.error("Unable to verify all the elements");
             Assert.fail();
@@ -313,7 +345,9 @@ public class DocumentPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
             withAction().moveToElement(filter_document_status).click().pause(Duration.ofSeconds(2)).sendKeys(dataTable.get("filter"),Keys.ARROW_DOWN,Keys.ENTER).build().perform();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
         }catch (Exception e){
             log.error("Unable to set the status filter"+e);
             Assert.fail();
@@ -345,8 +379,8 @@ public class DocumentPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            withAction().moveToElement(search_versionID).click().sendKeys(dataTable.get("document ID")).build().perform();
-            withAction().pause(Duration.ofSeconds(10)).build().perform();
+            withAction().moveToElement(search_versionID).click().sendKeys(dataTable.get("document version ID")).build().perform();
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
         }catch (Exception e){
             log.error("Unable to search the document ID"+e);
             Assert.fail();
@@ -357,9 +391,40 @@ public class DocumentPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            withAction().moveToElement(confirmation_pop_up_actingas).click().sendKeys(dataTable.get("acting as"),Keys.ARROW_DOWN,Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            confirmation_pop_up_actingas.click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            withAction().moveToElement(confirmation_pop_up_actingas).doubleClick().sendKeys(Keys.BACK_SPACE).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(confirmation_pop_up_actingas).click().sendKeys(dataTable.get("acting as"),Keys.ARROW_DOWN,Keys.ENTER).pause(Duration.ofSeconds(3)).build().perform();
+//            withAction().pause(Duration.ofSeconds(1)).build().perform();
+//            if (submit_button.isVisible()) {
+//                submit_button.click();
+//            }
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
         }catch (Exception e){
             log.error("Unable to select acting as");
+            Assert.fail();
+        }
+    }
+
+    public void confirmation_popup_Approval_Group(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            confirmation_pop_up_approvalgroup.click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(confirmation_pop_up_approvalgroup).doubleClick().sendKeys(Keys.BACK_SPACE).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(confirmation_pop_up_approvalgroup).click().sendKeys(dataTable.get("Approval group")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            confirmation_pop_up_approve_btn.click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            log.info("Clicked on approve button");
+        }catch (Exception e){
+            log.error("Unable to select Approval Group");
             Assert.fail();
         }
     }
@@ -369,12 +434,14 @@ public class DocumentPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            withAction().moveToElement(confirmation_pop_up_actiontype).click().sendKeys(dataTable.get("action type"),Keys.ARROW_DOWN,Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
+            confirmation_pop_up_actiontype.clear();
+            withAction().moveToElement(confirmation_pop_up_actiontype).click().sendKeys(dataTable.get("action type")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.error("Unable to select action type");
             Assert.fail();
         }
     }
+
     public void validate_track_screen(){
         try {
             if (track_screen_notfound_alert.isVisible()){
@@ -383,8 +450,11 @@ public class DocumentPageObject extends PageObject {
 //                Assert.assertTrue(find(By.xpath("//div//span[text()='Doc-Version ']")).isVisible());
             }
             Assert.assertTrue(track_screen_close_btn.isVisible());
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            log.info("Validated the track screen successfully");
         }catch (Exception e){
-
+            log.error("Unable to validate the track screen" +e);
+            Assert.fail();
         }
     }
     public void openaboutosttra(){
@@ -394,5 +464,64 @@ public class DocumentPageObject extends PageObject {
     public void click_help() {
         help.waitUntilVisible().click();
     }
+
+
+//    public void selectApprovalgroup_approve(DataTable table){
+//        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+//        Map<String,String> dataTable_map= data.get(0);
+//        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+//        try {
+//            Assert.assertTrue(select_approvalGroup.isVisible());
+//            select_approvalGroup.waitUntilClickable().click();
+//            select_approvalGroup.clear();
+//            withAction().pause(Duration.ofSeconds(2)).build().perform();
+//            withAction().moveToElement(select_approvalGroup).sendKeys(dataTable.get("Approval Group")).build().perform();
+//            withAction().pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+//
+//        }
+//        catch (Exception e) {
+//            log.error("Not able to set the approval group" +e);
+//            Assert.fail();
+//        }
+//    }
+
+    public void selectapprovalgroup_reject(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            confirmation_pop_up_approvalgroup.click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(confirmation_pop_up_approvalgroup).doubleClick().sendKeys(Keys.BACK_SPACE).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(confirmation_pop_up_approvalgroup).click().sendKeys(dataTable.get("Approval group")).build().perform();
+            withAction().pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            confirmation_pop_up_reject_btn.click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            log.info("Clicked on reject button");
+        }
+        catch (Exception e) {
+            log.error("Not able to set the approval group" +e);
+            Assert.fail();
+        }
+    }
+
+//    public void selectActingas(DataTable table){
+//        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+//        Map<String,String> dataTable_map= data.get(0);
+//        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+//        try {
+//            Assert.assertTrue(select_ActingAs.isVisible());
+//            withAction().moveToElement(select_ActingAs).click().sendKeys(dataTable.get("Acting as")).build().perform();
+//            withAction().pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+//
+//        }
+//        catch (Exception e) {
+//            log.error("Not able to set Acting as" +e);
+//            Assert.fail();
+//        }
+//    }
 
 }

@@ -99,7 +99,7 @@ public class OrgManagementUpdateWorkflowStep extends PageObject {
     }
     @And("Save the changes by clicking on submit")
     public void save_the_changes_by_clicking_on_submit()  {
-//        orgManagementUpdatePageObject.clicksubmit_btn();
+        orgManagementUpdatePageObject.clicksubmit_btn();
     }
 
 
@@ -113,8 +113,8 @@ public class OrgManagementUpdateWorkflowStep extends PageObject {
 
     @Given("Below the Organisation information section, Doc type Filter should be visible")
     public void below_the_organisation_information_section_doc_type_filter_should_be_visible() {
-        open();
-//        throw new io.cucumber.java.PendingException();
+        // Write code here that turns the phrase above into concrete actions
+        throw new io.cucumber.java.PendingException();
     }
     @Then("corresponding results are visible when User will select doc type filter on organisation management Update screen")
     public void corresponding_results_are_visible_when_user_will_select_doc_type_filter_on_organisation_management_update_screen(DataTable dataTable) {

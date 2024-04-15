@@ -143,7 +143,7 @@ public class LegacyOrganisationsStep extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        withAction().moveToElement(legacyOrganisationsPageObject.getSearch_ParentOrgLegalEntity()).click().sendKeys(dataTable.get("search")).build().perform();
+        withAction().moveToElement(legacyOrganisationsPageObject.getSearch_ParentOrgLegalEntity()).click().sendKeys(dataTable.get("Search Parent Org / Legal Entity")).build().perform();
     }
     @And("User clicks on search button")
     public void clickSearchButton() {
@@ -177,6 +177,7 @@ public class LegacyOrganisationsStep extends PageObject {
     }
     @And("User will click on submit button after viewing user details")
     public void clickSubmitButton() {
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
         legalEntitiesPageObject.getViewDetails_btn().waitUntilVisible();
         legacyOrganisationsPageObject.getSubmit_btn().click();
     }

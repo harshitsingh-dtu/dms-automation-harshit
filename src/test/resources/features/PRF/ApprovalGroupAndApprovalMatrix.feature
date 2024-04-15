@@ -1,3 +1,4 @@
+@document_type=4-way
 @PRF @DMS-958
 Feature: Empty Approval group and approval matrix validations
 
@@ -34,7 +35,7 @@ Scenario: User creates an approval group with Users and add it to the approval m
     Then clicks on next
     And user is redirected to second screen for new approval screen
     And User will search for the users to be added and add them
-        |users|
+        |user|
         |surbhi.singh2@osttra.com|
     And  User will submit the changes after adding users to the approval group
     And User validates for the Approval group name

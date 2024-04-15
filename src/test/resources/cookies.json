@@ -1,7 +1,7 @@
 [
   {
     "domain": ".traianaops.luminatesec.com",
-    "expirationDate": 1691528460.795769,
+    "expirationDate": 1711468121.901022,
     "hostOnly": false,
     "httpOnly": true,
     "name": "ACCEZZIOCOOKIE-LEGACY",
@@ -10,11 +10,12 @@
     "secure": true,
     "session": false,
     "storeId": null,
-    "value": "3d4f4c2b-35f9-4050-b165-6421340853f1"
+    "value": "69dab842-487e-4dd2-b416-6beb3c2171b5"
   },
+
   {
     "domain": ".traianaops.luminatesec.com",
-    "expirationDate": 1691528460.795762,
+    "expirationDate": 1711468121.900973,
     "hostOnly": false,
     "httpOnly": true,
     "name": "ACCEZZIOCOOKIE",
@@ -23,12 +24,12 @@
     "secure": true,
     "session": false,
     "storeId": null,
-    "value": "3d4f4c2b-35f9-4050-b165-6421340853f1"
+    "value": "69dab842-487e-4dd2-b416-6beb3c2171b5"
   },
 
   {
     "domain": ".traianaops.luminatesec.com",
-    "expirationDate": 1723107660.795717,
+    "expirationDate": 1742960921.900707,
     "hostOnly": false,
     "httpOnly": true,
     "name": "LUMINATELOGININFO",
@@ -37,11 +38,11 @@
     "secure": true,
     "session": false,
     "storeId": null,
-    "value": "xEyqVjzaL4DHbegNxxsl7pdfy8mh3EbE_4TtklCisQTO47Ihu1g2Q0m1uXK0g5rPr8d0vKuq2VpPYaMt_CuTXhRqfYMuZwbjiYrenvFeRrX_Eyk0VFgT"
+    "value": "2Cb0KfJAUOXRysmrhsBmDH3UZ_WSAsEZRE51V2TnAYI2G5dMPfdrU7xMfffCGCxEZeKVlRNMLNwYH7OVAbSx6CXUfYE1y8k1NKmfgofwDXBiHSa1yvKjiW_tV8gK-ZIGFLURS9csjyhgOAQbbjxFRyCoeS26W6W9SLWAggYFepV0ERdywhVS8G6s4kvuabi1ELwLWGw="
   },
   {
     "domain": ".traianaops.luminatesec.com",
-    "expirationDate": 1723107660.795753,
+    "expirationDate": 1742960921.900905,
     "hostOnly": false,
     "httpOnly": true,
     "name": "LUMINATELOGININFO-LEGACY",
@@ -50,6 +51,6 @@
     "secure": true,
     "session": false,
     "storeId": null,
-    "value": "xEyqVjzaL4DHbegNxxsl7pdfy8mh3EbE_4TtklCisQTO47Ihu1g2Q0m1uXK0g5rPr8d0vKuq2VpPYaMt_CuTXhRqfYMuZwbjiYrenvFeRrX_Eyk0VFgT"
+    "value": "2Cb0KfJAUOXRysmrhsBmDH3UZ_WSAsEZRE51V2TnAYI2G5dMPfdrU7xMfffCGCxEZeKVlRNMLNwYH7OVAbSx6CXUfYE1y8k1NKmfgofwDXBiHSa1yvKjiW_tV8gK-ZIGFLURS9csjyhgOAQbbjxFRyCoeS26W6W9SLWAggYFepV0ERdywhVS8G6s4kvuabi1ELwLWGw="
   }
 ]

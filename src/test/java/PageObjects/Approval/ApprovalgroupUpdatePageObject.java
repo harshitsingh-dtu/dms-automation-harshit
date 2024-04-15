@@ -1,5 +1,8 @@
 package PageObjects.Approval;
 
+
+import com.google.common.collect.Maps;
+import io.cucumber.datatable.DataTable;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
@@ -10,11 +13,13 @@ import net.serenitybdd.core.pages.WebElementFacade;
 import org.assertj.core.api.AssertFactory;
 import org.junit.Assert;
 import org.openqa.selenium.By;
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+
 @Slf4j
 @Data
 public class ApprovalgroupUpdatePageObject extends PageObject {
@@ -23,6 +28,7 @@ public class ApprovalgroupUpdatePageObject extends PageObject {
     private WebElementFacade updateapprocalgrp_txt;
 
     @FindBy(xpath = "//input[@placeholder='Search by Email id']")
+
     private WebElementFacade searchUser;
     String[] userstoAdd={"shashank.singhvi@ihsmarkit.com"};
 
@@ -47,15 +53,15 @@ public class ApprovalgroupUpdatePageObject extends PageObject {
         }
     }
 
-    public void searchandAddUsers(List<String> users){
+    public void searchandAddUsers(DataTable users){
+        List<Map<String, String>> data = users.asMaps(String.class, String.class);
+
         try {
             withAction().pause(Duration.ofSeconds(5)).build().perform();
-            for (int user=1;user<users.size();user++){
-                searchUser.waitUntilClickable();
+            for (Map<String, String> user: data){
+                HashMap<String, String> dataTable = Maps.newHashMap(user);
                 searchUser.clear();
-                withAction().moveToElement(searchUser).click().sendKeys(users.get(user)).pause(Duration.ofSeconds(4)).build().perform();
-//                searchUser.click();
-//                searchUser.sendKeys(users.get(user));
+                withAction().moveToElement(searchUser).click().sendKeys(dataTable.get("user")).pause(Duration.ofSeconds(4)).build().perform();
 
                 if (useradd_btn.isPresent()){
                     useradd_btn.click();
@@ -63,7 +69,6 @@ public class ApprovalgroupUpdatePageObject extends PageObject {
                 else {
                     Assert.assertTrue(norecordsfoundtxt.isVisible());
                     log.info("User not present");
-                    getDriver().close();
                 }
 
             }
@@ -73,6 +78,7 @@ public class ApprovalgroupUpdatePageObject extends PageObject {
         }
 
     }
+
     public void searchandRemoveUsers(List<String> users){
         try {
             withAction().pause(Duration.ofSeconds(5)).build().perform();
@@ -97,7 +103,8 @@ public class ApprovalgroupUpdatePageObject extends PageObject {
 
     public void submitchanges()  {
         try {
-            withAction().moveToElement(submit_btn).click().pause(Duration.ofSeconds(5)).build().perform();
+            if (submit_btn.isClickable()){
+            withAction().moveToElement(submit_btn).click().pause(Duration.ofSeconds(5)).build().perform();}
         }catch (Exception e){
             log.error("Unable to submit the changes-->"+e);
             Assert.fail();

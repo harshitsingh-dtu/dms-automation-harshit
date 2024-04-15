@@ -26,16 +26,19 @@ import java.io.IOException;
 import java.time.Duration;
 import java.util.List;
 import java.util.Properties;
+import java.io.IOException;
+import java.time.Duration;
+import java.util.List;
 
 @Slf4j
 @Data
 public class Hooks extends PageObject {
     LoginPageObject loginPageObject;
-    ConfigFileReader configfileReader=new ConfigFileReader();
+    ConfigFileReader configfileReader = new ConfigFileReader();
     private String Email;
     private String Password;
     OrgManagementPageObject orgManagementPageObject;
-    Actions act=new Actions(getDriver());
+    Actions act = new Actions(getDriver());
     @FindBy(xpath = "//input[@placeholder='Enter registered email id']")
     private WebElementFacade username;
 
@@ -47,24 +50,31 @@ public class Hooks extends PageObject {
     public WebElementFacade getUsername() {  //Rule-3: As per POM, Declare all element as Private & provide public getters methods to give read access to test scripts.
         return username;
     }
+
     public WebElementFacade getSubmit() {  //Rule-3: As per POM, Declare all element as Private & provide public getters methods to give read access to test scripts.
         return submit;
     }
 
-@FindBy(xpath = "//input[@placeholder='Enter Email']")
-private WebElementFacade mail;
+    @FindBy(xpath = "//input[@placeholder='Enter Email']")
+    private WebElementFacade mail;
+
     @Before
     public void beforeHookBrowserLaunch() throws IOException {
         open();
 //        List<Cookie> cookies = CookieReader.readCookie();
+//
 //        getDriver().manage().deleteAllCookies();
 //        for (Cookie cookie : cookies) {
 //            getDriver().manage().addCookie(cookie);
 //        }
-        act.pause(Duration.ofSeconds(5)).build().perform();
+        act.pause(Duration.ofSeconds(3)).build().perform();
 //        getDriver().navigate().refresh();
-//        act.pause(Duration.ofSeconds(18)).build().perform();
+//
+//
 //        typeInto(username,configfileReader.getDataFromConfigFile("username"));
+//        $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
+//        $(submit).click();
+//        log.info("User is able to log into the website");
     }
 
     // code to send an email

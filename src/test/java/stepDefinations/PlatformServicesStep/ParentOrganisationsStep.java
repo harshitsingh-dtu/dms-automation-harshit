@@ -5,10 +5,12 @@ import PageObjects.PlatformServices.PlatformOrganisationsPageObject;
 import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.bs.A;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
+import net.serenitybdd.core.pages.WidgetObject;
 import org.junit.Assert;
 import org.openqa.selenium.Keys;
 
@@ -39,6 +41,7 @@ public class ParentOrganisationsStep extends PageObject {
     }
     @Then("User is able to see following columns on parent organisation screen")
     public void user_is_able_to_see_following_columns_on_parent_organisation_screen() {
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
         Assert.assertTrue(legalEntitiesPageObject.getColumn_parentLEIID().isVisible());
         Assert.assertTrue(legalEntitiesPageObject.getColumn_parentOrgName().isVisible());
         Assert.assertTrue(legalEntitiesPageObject.getColumn_LastUpdatedBy().isVisible());
@@ -57,12 +60,12 @@ public class ParentOrganisationsStep extends PageObject {
     }
 
 
-        @When("User types into Last Updated filter")
+    @When("User types into Last Updated filter")
     public void typeIntoLastUpdatedFilter(DataTable table) {
-            List<Map<String, String>> data = table.asMaps(String.class, String.class);
-            Map<String, String> dataTable_map = data.get(0);
-            HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-            withAction().moveToElement(platformOrganisationsPageObject.getFilter_LastUpdatedBy()).click().sendKeys(dataTable.get("filter")).pause(Duration.ofSeconds(6)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        withAction().moveToElement(platformOrganisationsPageObject.getFilter_LastUpdatedBy()).click().sendKeys(dataTable.get("filter")).pause(Duration.ofSeconds(6)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
     }
 
     @When("User types into status filter")
@@ -74,6 +77,7 @@ public class ParentOrganisationsStep extends PageObject {
     }
     @Then("User will click view details button on parent organisation screen")
     public void clickViewDetailsButton() {
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
         legalEntitiesPageObject.getViewDetails_btn().click();
     }
     @Then("User is able to see legacy org details")
@@ -108,6 +112,57 @@ public class ParentOrganisationsStep extends PageObject {
         Assert.assertTrue(platformOrganisationsPageObject.getViewDetailScreen_column_Emailid().isVisible());
         Assert.assertTrue(platformOrganisationsPageObject.getViewDetailScreen_column_Usersfullname().isVisible());
     }
+
+    @And("User will click on the +Create new Org button on parent organisation screen")
+    public void click_on_the_Create_new_Org_button_on_parent_organisation_screen(){
+        try{
+            Assert.assertTrue(platformOrganisationsPageObject.getCreatenewOrgbutton().isVisible());
+            platformOrganisationsPageObject.getCreatenewOrgbutton().waitUntilClickable().click();
+        }catch (AssertionError  e){
+            log.error("Create_new_Org_button is not clickable ");
+            Assert.fail();
+        }
+    }
+    @When("User search for organisation on Create new organisation screen")
+    public void search_for_organisation_on_Create_new_organisation_screen(DataTable datatable){
+        platformOrganisationsPageObject.Enterorganisationname_or_LEIID(datatable);
+    }
+    @Then("user will click on the Create new Button on Create new organisation screen")
+    public void click_on_the_Creat_new_Button_on_Create_new_organisation_screen(){
+        try {
+            Assert.assertTrue(platformOrganisationsPageObject.getCreatenewbutton_for_createnewOrg().isVisible());
+            platformOrganisationsPageObject.getCreatenewbutton_for_createnewOrg().waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(6)).build().perform();
+        }catch (AssertionError e){
+            log.error("unable to click Create new button on Create new Organisation page");
+            Assert.fail();
+        }
+    }
+    @And("User fill required fileds organisation name, Addressline, Country, City and Postcode on  Create new organisation screen")
+    public void typedata_in_organisationname_Addressline_Country_City_and_Postcode_on_Create_new_organisation_screen(DataTable datatable){
+        platformOrganisationsPageObject.Enterorganisationname(datatable);
+        platformOrganisationsPageObject.EnterAddressLine(datatable);
+        platformOrganisationsPageObject.Entercountry(datatable);
+        platformOrganisationsPageObject.EnterCity(datatable);
+        platformOrganisationsPageObject.EnterPostCode(datatable);
+
+    }
+    @And("User will click on submit button and validate Success popup on Create new organisation screen")
+    public void click_on_submit_button_and_validate_Success_popup_on_Create_new_organisation_screen(){
+        try{
+            Assert.assertTrue(platformOrganisationsPageObject.getSubmitButton_for_CreatenewOrg().isVisible());
+            platformOrganisationsPageObject.getSubmitButton_for_CreatenewOrg().waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(6)).build().perform();
+            platformOrganisationsPageObject.getSuccessMessageforCreateneworg().waitUntilVisible();
+            Assert.assertEquals(platformOrganisationsPageObject.getSuccessMessageforCreateneworg().getText(),"Parent org is created successfully.");
+
+        }catch (AssertionError e){
+            log.error("unable to create Parent Org ");
+            Assert.fail();
+        }
+    }
+
+
 
 
 }

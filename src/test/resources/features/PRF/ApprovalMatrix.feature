@@ -1,4 +1,5 @@
-@MR @PRF
+@document_type=4-way
+@MR @PRF @ApprovalMatrix
 Feature: Approval matrix data set creation - MR
 
     Scenario Outline: User an Approval matrix for DMS-958

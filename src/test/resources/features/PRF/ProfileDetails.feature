@@ -1,4 +1,4 @@
-@PRF
+@document_type=4-way @PRF
 @ProfileDetails
 Feature: Validation of Profile Details features/functionality
   Scenario: Verify User is able to update their Profile Details & successful notification

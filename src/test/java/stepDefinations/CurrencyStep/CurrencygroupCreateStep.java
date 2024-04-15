@@ -25,8 +25,8 @@ public class CurrencygroupCreateStep extends PageObject {
     }
 
     @And("User types the organization name")
-    public void user_types_the_organization_name(DataTable organizationname){
-        currencygroupCreateNewPageObject.typesorganizationname(organizationname);
+    public void user_types_the_organization_name(DataTable table){
+        currencygroupCreateNewPageObject.typesorganizationname(table);
 
     }
     @And("User will go to currency group listing screen")
@@ -53,6 +53,7 @@ public class CurrencygroupCreateStep extends PageObject {
 
     @And("User will search for the new created currency  pair group")
     public void user_will_search_for_the_new_created_currency_pair_group(List<String> currencygroupname) throws Throwable {
+        currencygroupCreateNewPageObject.navigatetocurrencypairtab();
         currencygroupCreateNewPageObject.searchCurrencygroup(currencygroupname);
     }
 

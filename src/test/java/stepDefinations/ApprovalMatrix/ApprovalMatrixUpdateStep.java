@@ -39,6 +39,7 @@ public class ApprovalMatrixUpdateStep extends PageObject {
     public void user_validate_approvalGroupWarningMessage()  {
         Assert.assertTrue(approvalMatrixPageObject.getApprovalGroupWarningMessage().isVisible());
     }
+
     @Then("^User will see approval matrix information$")
     public void user_will_see_approval_matrix_information() {
         Assert.assertTrue(approvalMatrixUpdatePageObject.getOrganisation_name().isVisible());
@@ -63,10 +64,14 @@ public class ApprovalMatrixUpdateStep extends PageObject {
     @Then("user will select document action and approval groups")
     public void user_will_select_document_action_and_approval_groups(DataTable table){
         approvalMatrixUpdatePageObject.typeDocumentActionandapprovalgroup(table);
+//        approvalMatrixUpdatePageObject.typeDocumentAction(documentAction);
+//        approvalMatrixUpdatePageObject.typeApprovalgroups(approvalGroups);
+//        approvalMatrixUpdatePageObject.add_btn();
     }
 
     @And("user reaches on the update screen of the approval matrix")
     public void user_reaches_on_the_update_screen_of_the_approval_matrix() {
+        Assert.assertTrue(approvalMatrixUpdatePageObject.getUpdate_approval_matrix_header_text().isVisible());
 
     }
 

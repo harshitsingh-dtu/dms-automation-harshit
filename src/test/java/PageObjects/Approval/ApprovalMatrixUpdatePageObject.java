@@ -17,6 +17,7 @@ import java.util.Map;
 
 import static PageObjects.Approval.ApprovalgroupCreatePageObject.randomStr;
 
+
 @Slf4j
 @Data
 public class ApprovalMatrixUpdatePageObject extends PageObject {
@@ -38,6 +39,10 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
 
     @FindBy(xpath = "//tr[1]//button[text()='Update']")
     private WebElementFacade update_btn;
+
+    @FindBy(xpath = "//div[text()='Update approval matrix']")
+    private WebElementFacade Update_approval_matrix_header_text;
+
     @FindBy(xpath = "//label[contains(text(),'Document action')]")
     private WebElementFacade documentAction_filter_txt;
     @FindBy(xpath = "//input[@placeholder='Select action']")
@@ -65,6 +70,7 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
             act.moveToElement(approvalGroups_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("approval groups")+randomStr).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             add_btn();
             submit_btn.waitUntilVisible().click();
+
         }catch (Exception e){
             log.error("Not able to add Approval groups to Approval matrix"+e);
             Assert.fail();
@@ -78,8 +84,8 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
     }
 
     public void typeApprovalgroups(List<String> approvalGroups){
-            Assert.assertTrue(approvalGroups_filter_txt.isVisible());
-            act.moveToElement(approvalGroups_filter).click().pause(Duration.ofSeconds(3)).sendKeys(approvalGroups.get(1)).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        Assert.assertTrue(approvalGroups_filter_txt.isVisible());
+        act.moveToElement(approvalGroups_filter).click().pause(Duration.ofSeconds(3)).sendKeys(approvalGroups.get(1)).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
     }
     public void add_btn(){
         if (add_btn.isEnabled()){
@@ -110,4 +116,6 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
 
         }
     }
+
 }
+

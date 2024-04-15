@@ -6,9 +6,12 @@ import PageObjects.PlatformServices.PlatformUsersPageObject;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
+
+import java.time.Duration;
 
 @Slf4j
 public class PlatformUsersStep extends PageObject {
@@ -82,7 +85,14 @@ public class PlatformUsersStep extends PageObject {
 
     @Then("User will click view details button on the Platform Users listing screen")
     public void clickViewDetailsButton() {
-        legalEntitiesPageObject.getViewDetails_btn().waitUntilVisible().click();
+        try {
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
+            Assert.assertTrue(legalEntitiesPageObject.getViewDetails_btn().isVisible());
+            legalEntitiesPageObject.getViewDetails_btn().waitUntilClickable().click();
+        }catch(AssertionError e){
+            log.error("view detail button is found");
+            Assert.fail();
+        }
     }
     @And("User is able to see Parent org details on the legal users view details screen")
     public void verifyParentOrgDetails() {
@@ -123,4 +133,65 @@ public class PlatformUsersStep extends PageObject {
             log.error("Missing Elements"+e);
         }
     }
+
+    @Then("User will Search for Platform user by Email on the Platform Users listing screen")
+    public void User_will_Search_for_Platform_user_by_Email_on_the_Platform_Users_listing_screen(DataTable datatable){
+        platformUsersPageObject.typesearchbytheemail(datatable);
+
+    }
+    @When("User Will Click Update Parent Button under Parent org Details Section on Platform User's Details Screen")
+    public void User_Will_Click_Update_Parent_Button_under_Parent_org_Details_Section_on_Platform_User_Details_Screen(){
+        platformUsersPageObject.verifyupdateParentButtonFunctionality();
+    }
+
+    @And("User is able to Search Parent Org-Legal Entity by giving org name on Platform User's Details Screen")
+    public void User_is_able_to_Search_Parent_Org_Legal_Entity_by_giving_org_name_on_Platform_User_Details_Screen(DataTable dataTable){
+        platformUsersPageObject.searchorgnameforupdateparent(dataTable);
+    }
+
+    @Then("User is able to update parent for Required LEI's by Clicking on Select As Parent button")
+    public void User_is_able_to_update_parent_for_Required_LEI_by_Clicking_on_Select_As_Parent_button(){
+        platformUsersPageObject.setasparentforsearchedorg();
+    }
+
+    @And("User will click on create platform user button platform users screen")
+    public void click_Create_plateform_user(){
+        platformUsersPageObject.clickCreatenewplateformuser();
+    }
+
+    @When("User will Enter User Email ID Create new platform users Screen")
+    public void User_will_Enter_User_Email_ID_Create_new_platform_users_Screen(DataTable datatable){
+        platformUsersPageObject.typeuseremailoncreatenewplatformuserscreen(datatable);
+    }
+
+    @And("Click on Submit Button Create new platform users Screen")
+    public void Click_on_Submit_Button_Create_new_platform_users_Screen(){
+        platformUsersPageObject.SubmitButton_Createnew_platform_usersScreen();
+    }
+
+    @Then("User Will able to see user Details and Legacy details connected Section")
+    public void User_Will_able_to_see_user_Details_and_Legacy_details_connected_Section(){
+        try {
+            Assert.assertTrue(platformUsersPageObject.getUserDetails_section().isVisible());
+            Assert.assertTrue(platformUsersPageObject.getLegacydetails_connected_with_email_Section().isVisible());
+        }catch (AssertionError e){
+            log.info("unable to found user Detail and Legacy Detail");
+            Assert.fail();
+        }
+    }
+
+    @And("User will Enter First name, Last name, Contact number and Parent org in the user details Section on Create new platform users Screen")
+    public void User_will_Enter_required_details_in_user_details_Section_on_Create_new_platform_users_Screen(DataTable datatable){
+        platformUsersPageObject.typeFirstname(datatable);
+        platformUsersPageObject.typeLastname(datatable);
+        platformUsersPageObject.typeContactNumber(datatable);
+        platformUsersPageObject.typeParentOrg(datatable);
+    }
+
+    @And("User Will Click on Submit Button and respond the success popup")
+    public void User_Will_Click_on_Submit_Button_and_respond_the_success_popup(){
+        platformUsersPageObject.ClickonSubmitButtonandrespondthesuccesspopup();
+    }
+
+
 }

@@ -1,3 +1,4 @@
+@document_type=4-way
 @CreateDocument @MR
 Feature: Copying an enforced document and validating the copied data : DMS- 1440
 

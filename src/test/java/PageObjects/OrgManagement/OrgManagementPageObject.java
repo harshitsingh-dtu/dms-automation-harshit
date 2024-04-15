@@ -1,6 +1,8 @@
 package PageObjects.OrgManagement;
 
 import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
@@ -17,10 +19,11 @@ import java.util.List;
 @Slf4j
 @Data
 public class OrgManagementPageObject extends PageObject {
-    @WhenPageOpens
-    public boolean waitForPageOpen() {
-        return waitForCondition().withTimeout(Duration.ofSeconds(30)).pollingEvery(Duration.ofSeconds(500)).ignoring(Exception.class).until((ExpectedCondition<Boolean>) input -> evaluateJavascript("return typeof jQuery === 'undefined' || $.active == 0;").equals(true));
-    }
+//    @WhenPageOpens
+//    public boolean waitForPageOpen() {
+//        withAction().pause(Duration.ofSeconds(4)).build().perform();
+//        return waitForCondition().withTimeout(Duration.ofSeconds(30)).pollingEvery(Duration.ofSeconds(500)).ignoring(Exception.class).until((ExpectedCondition<Boolean>) input -> evaluateJavascript("return typeof jQuery === 'undefined' || $.active == 0;").equals(true));
+//    }
     Actions act=new Actions(getDriver());
     String predictiveSearchBarText="JPMORGAN CHASE & CO.";
 
@@ -31,23 +34,23 @@ public class OrgManagementPageObject extends PageObject {
     @FindBy(xpath="//div[normalize-space()='Organisations']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade organization_btn;
 
-    @FindBy(xpath="//div[@class='title'][text()='Organisation onboarding']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    @FindBy(xpath="//div[@class='content-header']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade organization_text;
 
 
     @FindBy(xpath="//button[text()='Update']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade update_btn;
 
-    @FindBy(xpath="//input[@placeholder='Search by LEI ID or organisation name']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    @FindBy(xpath="//input[@placeholder]")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade searchbar_listingPage;
 
     @FindBy(xpath ="//body[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[2]/div[2]/table[1]/thead[1]/tr[1]/th['+i+']/div[1]")
     private WebElementFacade commonxpathTableheaders;
 
-    @FindBy(xpath = "//th/div[text()='LEI ID']")
+    @FindBy(xpath = "//th/div[text()='LEI id']")
     private WebElementFacade LEIID_col;
 
-    @FindBy(xpath = "//th/div[text()='Name of Organisations']")
+    @FindBy(xpath = "//th/div[text()='Name of organisations']")
     private WebElementFacade nameoforganization_col;
 
     @FindBy(xpath = "//th/div[text()='Address']")
@@ -106,19 +109,31 @@ public class OrgManagementPageObject extends PageObject {
             organization_btn.waitUntilClickable();
             organization_btn.click();
         }catch (Exception e){
-            log.error("Not able to navigate to Organization screen"+e);
+            log.error("User not navigated to Organization screen"+e);
             Assert.fail();
         }
     }
 
     public void typeInPredictiveSearchBar(List<String> lei){
         try {
-            Assert.assertTrue(searchbar_listingPage.isVisible());
-            searchbar_listingPage.typeAndEnter(lei.get(1));
-            act.pause(Duration.ofSeconds(3)).build().perform();
-            if (norecordfound_txt.isVisible()){
-                log.info("No entry found corresponding to the searched entity");
+            for (int begin=1;begin<lei.size();begin++){
+                Assert.assertTrue(searchbar_listingPage.isVisible());
+                searchbar_listingPage.clear();
+                searchbar_listingPage.typeAndEnter(lei.get(begin));
+                act.pause(Duration.ofSeconds(3)).build().perform();
+                if (norecordfound_txt.isVisible()){
+                    log.info("No entry found corresponding to the searched entity");
+                }
+                else {
+                    searchedLEIID.containsText(lei.get(begin));
+                }
             }
+//            Assert.assertTrue(searchbar_listingPage.isVisible());
+//            searchbar_listingPage.typeAndEnter(lei.get(1));
+//            act.pause(Duration.ofSeconds(3)).build().perform();
+//            if (norecordfound_txt.isVisible()){
+//                log.info("No entry found corresponding to the searched entity");
+//            }
         }catch (Exception e){
             log.error("Not able to interact with predictive search bar"+e);
             Assert.fail();
@@ -136,11 +151,11 @@ public class OrgManagementPageObject extends PageObject {
 
     public void checkifonOrganizationscreen(){
         try {
-            waitForPageOpen();
-            Assert.assertTrue(organization_text.isVisible());
-            Assert.assertTrue(organization_text.getText().trim().equalsIgnoreCase("Organisation onboarding"));}
+//            waitForPageOpen();
+            Assert.assertTrue(organization_text.getText().trim().equalsIgnoreCase("Organisations"));}
         catch (AssertionError e){
             log.error("Not able to reach organization screen");
+            Assert.fail();
         }
     }
     public void checkAllelementsonOrganizationscreen(){
@@ -216,7 +231,7 @@ public class OrgManagementPageObject extends PageObject {
             last_page=last_page.substring(last_page.length()-1);
             showing_page_page_number.clear();
             typeInto(showing_page_page_number,last_page);
-            act.pause(Duration.ofSeconds(5)).build().perform();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
             Assert.assertTrue(next_page_button.isDisabled());
 //            Assert.assertTrue(previous_page_button.isEnabled());
         }catch (AssertionError e){

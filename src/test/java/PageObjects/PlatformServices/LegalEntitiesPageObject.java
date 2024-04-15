@@ -1,5 +1,6 @@
 package PageObjects.PlatformServices;
 
+import com.beust.ah.A;
 import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;
 import lombok.Data;
@@ -19,9 +20,9 @@ import java.util.Map;
 @Slf4j
 @Data
 public class LegalEntitiesPageObject extends PageObject {
-@FindBy(xpath = "//div[@class='title' and text()='Legal Entities']")
+    @FindBy(xpath = "//div[@class='title' and text()='Legal Entities']")
     private WebElementFacade legalEntities_title;
-@FindBy(xpath = "//input[@placeholder='Search by LEI ID or Legal entity name']")
+    @FindBy(xpath = "//input[@placeholder='Search by LEI ID or Legal entity name']")
     private WebElementFacade search_byLEIid;
     @FindBy(xpath = "//label[text()='All Legal entity types']")
     private WebElementFacade filter_legalEntityType;
@@ -57,9 +58,9 @@ public class LegalEntitiesPageObject extends PageObject {
     private WebElementFacade column_legalEntityName;
     @FindBy(xpath = "//tr//th//div[text()='LEI ID']")
     private WebElementFacade column_LEIID;
-//    view screen elements
-@FindBy(xpath = "//div[text()='LEI ID']")
-private WebElementFacade viewscreen_column_LEIID;
+    //    view screen elements
+    @FindBy(xpath = "//div[text()='LEI ID']")
+    private WebElementFacade viewscreen_column_LEIID;
     @FindBy(xpath = "//div[text()='Legal Entity Name']")
     private WebElementFacade viewscreen_column_legalEntityName;
     @FindBy(xpath = "//div[text()='Address']")
@@ -76,6 +77,12 @@ private WebElementFacade viewscreen_column_LEIID;
     @FindBy(xpath = "//tr//th//div[text()='Parent LEI ID']")
     private WebElementFacade viewscreen_parentorg_column_action;
 
+    //2/7/24
+    @FindBy(xpath = "//td[text()='Child']")
+    private WebElementFacade legalEntityTypeResult;
+    @FindBy(xpath = "(//td)[5]")
+    private WebElementFacade parentOrgResult;
+
 
 
 
@@ -85,6 +92,7 @@ private WebElementFacade viewscreen_column_LEIID;
         try {
             for (Map<String, String> row :data){
                 Assert.assertTrue(find(By.xpath("//th//div[text()='"+row.get("columns")+"']")).isVisible());
+
 //                Assert.assertTrue(find(By.xpath(columns+"[text()='"+row.get("columns")+"']")).isVisible());
 //                withAction().moveToElement(find(By.xpath("//th//div"+))).build().perform();
             }
@@ -99,6 +107,7 @@ private WebElementFacade viewscreen_column_LEIID;
             Map<String, String> dataTable_map = data.get(0);
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
             withAction().moveToElement(search_byLEIid).sendKeys(dataTable.get("LEI ID")).pause(Duration.ofSeconds(10)).build().perform();
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
         }catch (Exception e){
             log.error("Unable to search"+e);
             Assert.fail();
@@ -118,6 +127,7 @@ private WebElementFacade viewscreen_column_LEIID;
             Map<String, String> dataTable_map = data.get(0);
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
             withAction().moveToElement(filter_legalEntityType).click().sendKeys(dataTable.get("filter")).pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
         }catch (Exception e){
             log.error("Unable to set the filter");
         }
@@ -126,7 +136,7 @@ private WebElementFacade viewscreen_column_LEIID;
             List<Map<String, String>> data = table.asMaps(String.class, String.class);
             Map<String, String> dataTable_map = data.get(0);
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-            withAction().moveToElement(filter_parentOrgs).click().sendKeys(dataTable.get("filter")).pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().moveToElement(filter_parentOrgs).click().sendKeys(dataTable.get("filter")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.error("Unable to set the filter");
         }
@@ -156,6 +166,24 @@ private WebElementFacade viewscreen_column_LEIID;
             log.error("Element not found"+e);
             Assert.fail();
         }
+    }
+
+    //2/7/2024
+    public void legal_entity_filter_result(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+
+        Assert.assertEquals(dataTable.get("filter"),legalEntityTypeResult.getText());
+    }
+    public void parent_org_filter_result(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+
+        legalEntityTypeResult.waitUntilClickable().click();
+        parentOrgResult.isVisible();
+        Assert.assertEquals(dataTable.get("filter"),parentOrgResult.getText());
     }
 
 }

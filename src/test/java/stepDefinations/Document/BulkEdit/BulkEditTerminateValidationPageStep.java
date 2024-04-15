@@ -13,13 +13,18 @@ public class BulkEditTerminateValidationPageStep extends PageObject {
     public void user_selects_terminate_from_bulk_action_menu(){
         bulkEditTerminatePageObject.clickBulkEditTerminateAction();
     }
+
+    @Then("User will select doc type for terminate")
+    public void user_will_select_doc_type_for_terminate(DataTable table) {
+        bulkEditTerminatePageObject.selectdoctypeAction(table);
+    }
     @Then("User will select acting as LEIs for terminate")
     public void user_will_select_acting_as_leis_for_terminate(DataTable table) {
         bulkEditTerminatePageObject.selectActingAsAction(table);
     }
 
-    @And("User will select action type for terminate")
-    public void user_will_select_action_type_for_terminate(DataTable table) {
+    @And("User will select approval group LEIs for terminate")
+    public void user_will_select_approval_group_for_terminate(DataTable table) {
         bulkEditTerminatePageObject.selectApprovalGroupAction(table);
     }
 

@@ -11,7 +11,6 @@ import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.interactions.Actions;
-
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
@@ -27,12 +26,14 @@ public class QueryBuilderColumnsPageObject extends PageObject {
     private WebElementFacade checkbox_search;
     @FindBy(xpath = "//button[text()='Apply']")
     private WebElementFacade apply_search;
+    @FindBy(xpath = "//button[text()='Cancel']")
+    private WebElementFacade cancel_search;
+
 
     public void selectColumns() {
         columnsSelection_btn.waitUntilClickable().click();
     }
-    public void selectSearchBar() {
-        search_bar.waitUntilVisible().click();
+    public void selectSearchBar() { search_bar.waitUntilVisible().click();
     }
     public void columnText_search(DataTable table) {
         List<List<String>> data = table.asLists(String.class);
@@ -62,10 +63,10 @@ public class QueryBuilderColumnsPageObject extends PageObject {
                 WebElementFacade element = find(By.xpath("//th[text()='"+datarow.get(0)+"']"));
                 ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView();", element);
                 Assert.assertTrue(element.isVisible());
-        } catch (Exception e) {
-            log.error("Unable to verify Column-->" + e);
-            Assert.fail();
+            } catch (Exception e) {
+                log.error("Unable to verify Column-->" + e);
+                Assert.fail();
+            }
         }
-    }
     }
 }

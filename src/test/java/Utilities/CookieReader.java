@@ -27,7 +27,7 @@ public class CookieReader {
 
     public static List<Cookie> readCookie() throws IOException {
         ObjectMapper objectMapper = new ObjectMapper();
-        JsonNode jsonNode = objectMapper.readTree(new File("cookies.json"));
+        JsonNode jsonNode = objectMapper.readTree(new File("src/test/resources/cookies.json"));
 
         // Iterate over each object in the array
         for (JsonNode node : jsonNode) {

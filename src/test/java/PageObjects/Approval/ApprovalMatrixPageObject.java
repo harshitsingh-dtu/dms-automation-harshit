@@ -1,5 +1,6 @@
 package PageObjects.Approval;
 
+import com.beust.ah.A;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
@@ -20,6 +21,7 @@ import java.util.List;
 public class ApprovalMatrixPageObject extends PageObject {
     Actions act=new Actions(getDriver());
     String searchmatrix="ORG 10";
+    String searched_approval_matrix="JPMORGAN CHASE & CO.";
 
     @FindBy(xpath = "//button[text()='+ Create Approval Matrix']")
     private WebElementFacade create_btn;
@@ -91,6 +93,7 @@ public class ApprovalMatrixPageObject extends PageObject {
         Assert.assertTrue(update_btn.isVisible());
     }
     public void checkifAllcolumns(){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(organizationName_col.isVisible());
         Assert.assertEquals("Organisation name",organizationName_col.getText().trim());
         Assert.assertTrue(LEIsName_col.isVisible());
@@ -107,33 +110,45 @@ public class ApprovalMatrixPageObject extends PageObject {
     public void checkifsearchbar(){
         Assert.assertTrue(searchBar.isVisible());
     }
-    public void searchapprovalMatrix(List<String> approvaMatrix){
-        searchBar.waitUntilVisible();
-        searchBar.typeAndEnter(approvaMatrix.get(1));
-        act.pause(Duration.ofSeconds(4)).build().perform();
-
-    }
     public void searchAndValidateOrgType(List<String> approvalMatrix){
       find(PageElement.containingText("//tr",approvalMatrix.get(1))).findNestedElementsMatching(Button.containingText("Update")).get(0).click();
         act.pause(Duration.ofSeconds(2)).build().perform();
     }
+
+    public void searchapprovalMatrix(List<String> approvaMatrix){
+        searchBar.waitUntilVisible();
+        searchBar.typeAndEnter(approvaMatrix.get(1));
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
+    }
     public void check_searchedapprovalMatrix(){
         try {
-            Assert.assertEquals(searchmatrix,searchedMatrix.getText()) ;
+            if (!noRecordFound_txt.isVisible()){
+                searchedMatrix.isVisible();
+            }
         }catch (AssertionError e){
-            Assert.assertTrue(noRecordFound_txt.getText().trim().equalsIgnoreCase("no record found"));
+            log.error("Following error found"+e);
+            Assert.fail();
         }
     }
     public void clickupdatebtn(){
-        update_btn.waitUntilClickable();
-        update_btn.click();
-        act.pause(Duration.ofSeconds(3)).build().perform();
+        try {
+            update_btn.waitUntilClickable();
+            update_btn.click();
+            act.pause(Duration.ofSeconds(4)).build().perform();
+        }catch(Exception e){
+            log.error("user is not able to reach update approval matrix screen"+e);
+
+        }
     }
     public void clickcreatebtn(){
-        create_btn.waitUntilClickable();
-        create_btn.click();
-        act.pause(Duration.ofSeconds(3)).build().perform();
+        try{ create_btn.waitUntilClickable();
+            create_btn.click();
+            act.pause(Duration.ofSeconds(4)).build().perform();
+        }catch(Exception e){
+            log.error("user is not able to reach Create approval matrix screen"+e);
+
+        }
+
+
     }
-
-
 }

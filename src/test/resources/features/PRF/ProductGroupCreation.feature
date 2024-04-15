@@ -1,3 +1,4 @@
+@document_type=4-way
 @MR @ProductGroup
 Feature: Bug- Validate Product Group created Successfully notification @DMS_1750
 

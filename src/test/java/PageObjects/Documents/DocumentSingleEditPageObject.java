@@ -1,5 +1,7 @@
 package PageObjects.Documents;
 
+import com.google.common.collect.Maps;
+import io.cucumber.datatable.DataTable;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
@@ -13,6 +15,9 @@ import org.openqa.selenium.support.ui.ExpectedCondition;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 @Data
 @Slf4j
@@ -40,6 +45,7 @@ public class DocumentSingleEditPageObject extends PageObject {
 
     @FindBy(xpath = "//h2/div[@class='details']/div[1]/span")
     private WebElementFacade currenctversionID_value;
+
     @FindBy(xpath = "//h2/div[@class='details']/div[3]/span")
     private WebElementFacade documenttype_value;
 
@@ -53,6 +59,7 @@ public class DocumentSingleEditPageObject extends PageObject {
 
     @FindBy(xpath = "//button[text()='Cancel']")
     private WebElementFacade cancel_edit_popup;
+
     @FindBy(xpath = "//button[text()='Submit']")
     private WebElementFacade submit_edit_popup;
 
@@ -70,107 +77,228 @@ public class DocumentSingleEditPageObject extends PageObject {
     private WebElementFacade tab_previewandsubmit;
     @FindBy(xpath = "//button[@aria-label='Edit']")
     private WebElementFacade editIcon;
+    //New added 1/2/24
+    @FindBy(xpath ="//div[@class='currency-card']//input")
+    private WebElementFacade searchSelectCurrency;
+    @FindBy(xpath ="//div[@class='card ']")
+    private WebElementFacade searchedCurrency;
+    @FindBy(xpath = "//div[text()='No Data']")
+    private WebElementFacade currency_nodata;
+    @FindBy(xpath ="//div[contains(@class,'filter')]//input[contains(@placeholder,'Search currencies')]")
+    private WebElementFacade searchRemoveCurrency;
+    @FindBy(xpath ="//div[contains(@class,'card card-select')]")
+    private WebElementFacade searchedRemoveCurrency;
+    @FindBy(xpath ="//img[@alt='edit-line']")
+    private WebElementFacade edit_currency_pencil_icon;
+    @FindBy(xpath ="//img[@alt='delete-line']")
+    private WebElementFacade delete_product_icon;
+    @FindBy(xpath ="//button[@class='add-cur-btn']")
+    private WebElementFacade add_currency_button;
+    @FindBy(xpath ="//input[@placeholder='Currencies Group']")
+    private WebElementFacade currency_grp_text_box;
+    @FindBy(xpath ="//input[@placeholder='Select Tenor']")
+    private WebElementFacade auth_tenor_text_box;
+
 
     @WhenPageOpens
     public boolean waitForPageOpen() {
         return waitForCondition().withTimeout(Duration.ofSeconds(30)).pollingEvery(Duration.ofSeconds(500)).ignoring(Exception.class).until((ExpectedCondition<Boolean>) input -> evaluateJavascript("return typeof jQuery === 'undefined' || $.active == 0;").equals(true));
     }
-    public void check_edit_button_on_the_alldocument_screen(){
+
+    public void check_edit_button_on_the_alldocument_screen() {
         try {
-            for (int row=1;row<11;row++){
-                boolean present= findBy("//tr[\"+row+\"]//img[@alt='Edit']").isVisible();
-                if (present){
+            for (int row = 1; row < 11; row++) {
+                boolean present = findBy("//tr[\"+row+\"]//img[@alt='Edit']").isVisible();
+                if (present) {
                     log.info("element found");
-                }else {
+                } else {
                     log.info("element not found");
                     getDriver().findElement(By.xpath("//div[text()='No Record Found']"));
                     log.info("No entry for the filter specified");
                     break;
                 }
             }
-        }catch (Exception e){
+        } catch (Exception e) {
             log.error("Unable to verify edit button functionality");
             Assert.fail();
         }
 
     }
 
-    public void check_edit_button(){
+    public void check_edit_button() {
         try {
-            documentedit_btn.isVisible();
-        }catch (Exception e){
+            Assert.assertTrue(documentedit_btn.isVisible());
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            log.info("Document edit button is visible");
+        } catch (Exception e) {
             noRecordFound_txt.isVisible();
             log.info("No entry for the filter specified");
             getDriver().close();
         }
     }
-    public void check_edit_button_not_visible(){
+
+    public void check_edit_button_not_visible() {
         try {
-            if (!documentedit_btn.isVisible()){
-                log.info("test passed");
+            if (!documentedit_btn.isVisible()) {
+                log.info("Test passed");
             }
-        }catch (Exception e){
+        } catch (Exception e) {
             log.error("Unable to verify the functionality");
         }
     }
-    public void check_editScreen_columns(){
+
+    public void check_editScreen_columns() {
         try {
             withAction().pause(Duration.ofSeconds(3)).build().perform();
             Assert.assertTrue(editScreen_infocontainer.isVisible());
-        }catch (Exception e){
-            log.error("Enable to verify if columns are present "+e);
+            log.info("Edit Screen columns are visible");
+        } catch (Exception e) {
+            log.error("Enable to verify if columns are present " + e);
             Assert.fail();
         }
     }
-    public void edit_pop_up_screen(){
+
+    public void edit_pop_up_screen() {
         try {
             edit_title_edit_popup.waitUntilVisible();
             Assert.assertTrue(actingas_text_edit_pop_up.isVisible());
             Assert.assertTrue(actiontype_text_edit_pop_up.isVisible());
-        }catch (Exception e){
+            log.info("Both acting as and action type are visible");
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+        } catch (Exception e) {
             log.error("Enable to verify the components of Edit pop up screen");
             Assert.fail();
         }
     }
+
     public void select_Actingas(List<String> actingas) {
-        try{
-            withAction().moveToElement(actingAs_input).click().pause(Duration.ofSeconds(2)).sendKeys(actingas.get(1), Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
-        }catch (Exception e){
-            log.error("Unable to select Acting As"+e);
-            Assert.fail();
-        }
-    }
-    public void select_Actiontype(List<String> actiontype){
         try {
-            withAction().moveToElement(actiontype_input).click().pause(Duration.ofSeconds(2)).sendKeys(actiontype.get(1),Keys.ARROW_DOWN,Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
-        }catch (Exception e){
-            log.error("Unable to select Action type"+e);
+            withAction().moveToElement(actingAs_input).click().pause(Duration.ofSeconds(2)).sendKeys(actingas.get(1), Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
+        } catch (Exception e) {
+            log.error("Unable to select Acting As" + e);
             Assert.fail();
         }
     }
-    public void compare_the_version_and_submit_edit_popup(){
-        try{
-            String old_version=find(By.xpath("//div/label[text()='Current Version ID']//following::span")).getText();
+
+    public void select_Actiontype(List<String> actiontype) {
+        try {
+            withAction().moveToElement(actiontype_input).click().pause(Duration.ofSeconds(2)).sendKeys(actiontype.get(1), Keys.ARROW_DOWN, Keys.ENTER).pause(Duration.ofSeconds(4)).build().perform();
+        } catch (Exception e) {
+            log.error("Unable to select Action type" + e);
+            Assert.fail();
+        }
+    }
+
+    public void compare_the_version_and_submit_edit_popup() {
+        try {
+            String old_version = find(By.xpath("//div/label[text()='Current Version ID']//following::span")).getText();
             getDriver().findElement(By.xpath("//button[text()='Submit']")).click();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
             waitForPageOpen();
             withAction().pause(Duration.ofSeconds(5)).build().perform();
-            String new_version=find(By.xpath("//div[@class='content-label']")).getText();
-            new_version=new_version.substring(new_version.length()-3);
-            if (new_version.equals(old_version)){
+            String new_version = find(By.xpath("//div[@class='content-label']")).getText();
+            new_version = new_version.substring(new_version.length() - 3);
+            if (new_version.equals(old_version)) {
                 log.error("New version is not created");
                 Assert.fail();
-            }
-            else {
+            } else {
                 log.info("New Verison is created");
             }
-        }catch (Exception e){
-            log.error("Unable to redrect and compare the version"+e);
+        } catch (Exception e) {
+            log.error("Unable to redrect and compare the version" + e);
             Assert.fail();
+        }
+    }
+    public void click_on_the_submit_button_on_the_edit_pop_up_screen() {
+        try {
+            Assert.assertTrue(submit_edit_popup.isVisible());
+            submit_edit_popup.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(10)).build().perform();
+        } catch (Exception e) {
+            log.error("Unable to click on Submit " + e);
+            Assert.fail();
+        }
+    }
+    public void Validate_Add_currency_in_AuthScope(List<String> updated_currencyList) {
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        for (int begin=1;begin<updated_currencyList.size();begin++){
+            searchSelectCurrency.waitUntilVisible();
+            searchSelectCurrency.clear();
+            searchSelectCurrency.type(updated_currencyList.get(begin));
+            if (searchedCurrency.isVisible()){
+                searchedCurrency.click();
+            }
+            else {
+                Assert.assertTrue(currency_nodata.isVisible());
+            }
+        }
+    }
+
+    public void Validate_Remove_currency_from_AuthScope(List<String> remove_currencyList){
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        for (int begin=1;begin<remove_currencyList.size();begin++){
+            searchRemoveCurrency.waitUntilVisible();
+            searchRemoveCurrency.clear();
+            searchRemoveCurrency.type(remove_currencyList.get(begin));
+            if (searchedRemoveCurrency.isVisible()){
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
+                searchedRemoveCurrency.click();
+            } else if (currency_nodata.isVisible()) {
+                continue;
+            }
         }
 
 
+    }
+
+    public void Remove_product_from_auth_scope()
+    {
+        try {
+            delete_product_icon.click();
+        }
+        catch (Exception e){
+            log.error("Unable to click on delete "+e);
+            Assert.fail();
+        }
+    }
+    public void Add_currency_grp(DataTable table)
+    {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            Assert.assertTrue( currency_grp_text_box.isVisible());
+            withAction().moveToElement(currency_grp_text_box).click().sendKeys(dataTable.get("Currency group")).pause(Duration.ofSeconds(3)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(3)).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            Assert.assertTrue( submit_edit_popup.isVisible());
+            submit_edit_popup.click();
+        }catch (Exception e){
+            log.error("Unable to add currency group-->"+e);
+            Assert.fail();
+        }
+
+    }
+
+    public void add_auth_tenor(DataTable table)
+    {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(auth_tenor_text_box).click().sendKeys(dataTable.get("Auth Tenor")).pause(Duration.ofSeconds(3)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(3)).build().perform();
+
+
+        }
+        catch (Exception e){
+            log.error("Unable to add auth_value_and_tenor-->"+e);
+            Assert.fail();
+
+        }
     }
     public void click_edit_icon(){
         editIcon.waitUntilVisible().click();
     }
+
 }

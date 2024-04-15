@@ -18,6 +18,12 @@ import org.openqa.selenium.NoSuchElementException;
 import java.time.Duration;
 import java.util.*;
 
+import java.time.Duration;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+
 @Slf4j
 @Data
 public class DocumentCreateNewPageObject extends PageObject {
@@ -145,6 +151,50 @@ public class DocumentCreateNewPageObject extends PageObject {
       @FindBy(xpath = "(//*[text()=\"Document Terms\"])")
       private List<WebElementFacade> DocTermsList ;
 
+    @FindBy ( xpath ="(//button[@class='MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium MuiAutocomplete-popupIndicator css-uge3vf'])[3]")
+    private WebElementFacade select_temp_dropdown;
+
+    @FindBy(xpath = "//input[@placeholder='Select Template']")
+    private WebElementFacade select_temp_input_box;
+
+    @FindBy(xpath = " //div[text()='Template Preview']")
+    private WebElementFacade temp_preview;
+
+    @FindBy(xpath = " //p[text()='Approval Workflow']")
+    private WebElementFacade approval_workflow;
+    @FindBy(xpath = " //p[text()='Enforcement Rule']")
+    private WebElementFacade enforcement_rule;
+    @FindBy(xpath = " //p[text()='Legal Term']")
+    private WebElementFacade legal_term;
+
+    @FindBy(xpath = "//div[@class='header-name']")
+    private WebElementFacade edit_document;
+
+    @FindBy(xpath = "//button[@class='add-cur-btn']")
+    private WebElementFacade add_currency_btn;
+
+    @FindBy(xpath ="//div[@class='currency-card']//input")
+    private WebElementFacade searchSelectCurrency;
+    @FindBy(xpath ="//div[@class='card ']")
+    private WebElementFacade searchedCurrency;
+
+    @FindBy(xpath = "//div[text()='No Data']")
+    private WebElementFacade currency_nodata;
+
+    @FindBy(xpath ="//div[contains(@class,'filter')]//input[contains(@placeholder,'Search currencies')]")
+    private WebElementFacade searchRemoveCurrency;
+    @FindBy(xpath ="//div[contains(@class,'card card-select')]")
+    private WebElementFacade searchedRemoveCurrency;
+    @FindBy(xpath ="//div[@class='doc-create-content']//div[text()='Create new document']")
+    private WebElementFacade createNewDocumentText;
+    @FindBy(xpath ="//h2//span[text()='Lite users alert']")
+    private WebElementFacade liteUserAlertPopup;
+    @FindBy(xpath ="//input[@placeholder='Enter email 1']")
+    private WebElementFacade enterEmail1_input;
+
+
+
+
     //    @FindBy(xpath = "//button[text()='Submit for approval']")
     @FindBy(xpath = "//button[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='submit for approval']")
     private  WebElementFacade submitforapproval_btn;
@@ -172,6 +222,17 @@ public class DocumentCreateNewPageObject extends PageObject {
         editDocument.waitUntilClickable().click();
     }
 
+    public void validate_createdocumentscreen(){
+        try{
+            createNewDocumentText.waitUntilVisible();
+            Assert.assertEquals("Create new document", createNewDocumentText.getText().trim());
+            log.info("Validated create new document screen");
+        }
+        catch (Exception e){
+            log.error("Unable to validate create new document screen" +e);
+            Assert.fail();
+        }
+    }
     public void user_select_document_type(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -458,7 +519,6 @@ public class DocumentCreateNewPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
             authSelectTenor.waitUntilVisible().click();
-            act.pause(Duration.ofSeconds(1)).build().perform();
             typeInto(authSelectTenor,dataTable.get("Auth Tenor"));
             act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
@@ -497,7 +557,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
             calculationType_tab.click();
-            withAction().moveToElement(calculationType_tab).sendKeys(dataTable.get("Calculation Type")).pause(Duration.ofSeconds(3)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(5)).build().perform();
+            withAction().moveToElement(calculationType_tab).sendKeys(dataTable.get("Calculation Type")).pause(Duration.ofSeconds(5)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(5)).build().perform();
         }catch (Exception e){
             log.error("Unable to input Calculation Type-->"+e);
             Assert.fail();
@@ -564,6 +624,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void clickPreviewAndSubmit(){
         previewAndSubmit_tab.waitUntilVisible();
         submitforapproval_btn.waitUntilVisible().click();
+        createNewDocument.waitUntilVisible();
         act.pause(Duration.ofSeconds(3)).build().perform();
     }
     public void clickPreviewAndSubmitTab(){
@@ -651,4 +712,185 @@ public class DocumentCreateNewPageObject extends PageObject {
         Assert.assertTrue(DocumentTermstab.isVisible());
     }
 
+    // Started from hare
+    public void templatesDropdown(){
+        select_temp_dropdown.waitUntilVisible();
+        try {
+            select_temp_dropdown.isVisible();
+            select_temp_dropdown.isClickable();
+        }
+        catch (Exception e){
+            log.error("Drop down is not Visible-->"+e);
+            Assert.fail();
+        }
+    }
+
+    public void SelectTemplates(DataTable Templates){
+        List<Map<String, String>> data = Templates.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            select_temp_input_box.isVisible();
+            withAction().moveToElement(select_temp_input_box).click().sendKeys(dataTable.get("Templates")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            log.info("Template selected successfully");
+
+        }catch (Exception e){
+            log.error("Template is not in list-->"+e);
+            Assert.fail();
+        }
+    }
+    public void verify_temp_preview(){
+        temp_preview.isVisible();
+        log.info("Template preview is visible");
+    }
+    public void verify_prefilled_data()
+    {
+        try{
+            approval_workflow.waitUntilVisible();
+            approval_workflow.click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }catch (Exception e){
+            log.error("Unable to open Approval workflow -->"+e);
+            Assert.fail();
+        }
+        try{
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            enforcement_rule.waitUntilVisible();
+            enforcement_rule.click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }catch (Exception e){
+            log.error("Unable to open Approval workflow -->"+e);
+            Assert.fail();
+        }
+
+        try{
+            legal_term.waitUntilVisible();
+            legal_term.click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }catch (Exception e){
+            log.error("Unable to open Approval workflow -->"+e);
+            Assert.fail();
+        }
+    }
+
+    public void Validate_Add_currency_from_AuthScope(List<String> updated_currencyList) {
+        try {
+            AuthScope_tab.waitUntilVisible();
+            AuthScope_tab.click();
+        } catch (Exception e) {
+            log.error("Unable to click AuthScope-->" + e);
+            Assert.fail();
+        }
+
+        try {
+            add_currency_btn.waitUntilVisible();
+            add_currency_btn.click();
+        } catch (Exception e) {
+            log.error("Unable to click add currency button-->" + e);
+            Assert.fail();
+        }
+
+        for (int begin=1;begin<updated_currencyList.size();begin++){
+            searchSelectCurrency.waitUntilVisible();
+            searchSelectCurrency.clear();
+            searchSelectCurrency.type(updated_currencyList.get(begin));
+            if (searchedCurrency.isVisible()){
+                searchedCurrency.click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+            }
+            else {
+                Assert.assertTrue(currency_nodata.isVisible());
+            }
+        }
+    }
+
+    public void Validate_Remove_currency_from_AuthScope(List<String> remove_currencyList){
+
+        for (int begin=1;begin<remove_currencyList.size();begin++){
+            searchRemoveCurrency.waitUntilVisible();
+            searchRemoveCurrency.clear();
+            searchRemoveCurrency.type(remove_currencyList.get(begin));
+            if (searchedRemoveCurrency.isVisible()){
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
+                searchedRemoveCurrency.click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+            } else if (currency_nodata.isVisible()) {
+                continue;
+            }
+        }
+    }
+
+    public void validate_EmailPopup(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            liteUserAlertPopup.waitUntilVisible();
+            Assert.assertTrue(liteUserAlertPopup.isVisible());
+            withAction().moveToElement(enterEmail1_input).click().sendKeys(dataTable.get("Enter Email 1")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            submit_btn.click();
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
+            log.info("Document created successfully with lite user");
+        }
+        catch (Exception e){
+            log.error("Unable to create document with lite user" +e);
+            Assert.fail();
+        }
+    }
+    public void randomEnterPrimeBroker2() {
+        try {
+            Random random = new Random();
+            int randNumber = Math.abs(random.nextInt(10));
+            log.info("randomNumber"  +  randNumber);
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            withAction().moveToElement(selectPB2).click().build().perform();
+            for (int i = 1; i < randNumber; i++) {
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                withAction().sendKeys(Keys.ARROW_DOWN).build().perform();
+            }
+            withAction().sendKeys(Keys.RETURN).build().perform();
+        }catch (Exception e){
+            log.error(" Unable to Select Client 1 " +e);
+            Assert.fail();
+        }
+
+    }
+    public void randomEnterClient1() {
+        try {
+            Random random = new Random();
+            int randNumber = Math.abs(random.nextInt(10));
+            log.info("randomNumber"  +  randNumber);
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            withAction().moveToElement(selectClient1).click().build().perform();
+            for (int i = 1; i < randNumber; i++) {
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                withAction().sendKeys(Keys.ARROW_DOWN).build().perform();
+            }
+            withAction().sendKeys(Keys.RETURN).build().perform();
+        }catch (Exception e){
+            log.error(" Unable to Select Client 1 " +e);
+            Assert.fail();
+        }
+
+    }
+    public void randomEnterClient2() {
+        try {
+            Random random = new Random();
+            int randNumber = Math.abs(random.nextInt(10));
+            log.info("randomNumber"  +  randNumber);
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            withAction().moveToElement(selectClient2).click().build().perform();
+            for (int i = 1; i < randNumber; i++) {
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                withAction().sendKeys(Keys.ARROW_DOWN).build().perform();
+            }
+            withAction().sendKeys(Keys.RETURN).build().perform();
+        }catch (Exception e){
+            log.error(" Unable to Select Client 1 " +e);
+            Assert.fail();
+        }
+
+    }
+
 }
+

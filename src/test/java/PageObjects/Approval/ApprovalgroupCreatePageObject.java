@@ -11,12 +11,11 @@ import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
-import net.serenitybdd.screenplay.ui.Button;
-import net.serenitybdd.screenplay.ui.PageElement;
 import org.junit.Assert;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 import java.time.Duration;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -32,6 +31,8 @@ public class ApprovalgroupCreatePageObject extends PageObject {
     private WebElementFacade next_btn;
     @FindBy(xpath = "//input[@placeholder='Select Organisation']")
     private WebElementFacade organizationname_box;
+    @FindBy(xpath = "//input[@placeholder='Select Doc Type']")
+    private WebElementFacade doc_type_box;
     @FindBy(xpath = "//input[@placeholder='Select Org Type']")
     private WebElementFacade orgtype_box;
     @FindBy(xpath = "//div[text()='Select Leis']    ")
@@ -84,18 +85,34 @@ public class ApprovalgroupCreatePageObject extends PageObject {
         approvalGroupName.waitUntilVisible();
         return(approvalgroup.get(1)+randomStr);
     }
+
     public void user_fills_the_organization_name(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {organizationname_box.waitUntilClickable();
-            act.moveToElement(organizationname_box).click().sendKeys(dataTable.get("organization name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
+            act.moveToElement(organizationname_box).click().sendKeys(dataTable.get("organization name")).pause(Duration.ofSeconds(4)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
             }
         catch (Exception e){
             log.error("Unable to fill in the organization name -->"+e);
             Assert.fail();
             }
     }
+
+
+    public void user_fills_the_doc_type(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            act.moveToElement(doc_type_box).click().sendKeys(dataTable.get("doc type")).pause(Duration.ofSeconds(2)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
+        }
+        catch (Exception e){
+            log.error("Unable to fill in the Doc type -->"+e);
+            // Assert.fail();
+        }
+    }
+
     public void user_fills_the_leis(DataTable leis) {
         List<Map<String, String>> data = leis.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);

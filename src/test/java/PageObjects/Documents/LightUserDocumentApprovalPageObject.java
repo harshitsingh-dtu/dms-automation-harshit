@@ -14,6 +14,6 @@ public class LightUserDocumentApprovalPageObject extends PageObject {
     Actions act=new Actions(getDriver());
     @FindBy(xpath = "//*[text()='Select Prime Broker - 1']")
     private WebElementFacade selectPB1;
-    public WebElementFacade getSelectPB1() {  return selectPB1; }
+    public WebElementFacade SelectPB1() {  return selectPB1; }
     public void clickParties(){}
 }

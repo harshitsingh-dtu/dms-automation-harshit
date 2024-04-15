@@ -1,4 +1,4 @@
-@PRF
+@document_type=4-way @PRF
 @LegalEntityName
 
 Feature: Renaming of 'LEI Name' changed to 'Legal Entity Name' : DMS-1420
@@ -20,7 +20,7 @@ Feature: Renaming of 'LEI Name' changed to 'Legal Entity Name' : DMS-1420
   Scenario:Validate renaming on approval group column
     Given User has logged in using the credentials
     When User is on Approval group screen
-    Then User should be able to see  Group name Organisation Name, LEIS Name, Org Type, Number of Users, Created on and Action columns in the table
+    Then User should be able to see headers of approval Group table
 
 
   Scenario:Validate renaming on approval matrix column
