@@ -1,4 +1,4 @@
-package PageObjects.DMS_Phase2;
+package PageObjects.DMS_PHASE2PageObject;
 
 import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;

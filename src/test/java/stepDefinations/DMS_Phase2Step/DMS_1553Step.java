@@ -1,7 +1,7 @@
-package stepDefinations.DMS_Phase2;
+package stepDefinations.DMS_Phase2Step;
 
-import PageObjects.DMS_Phase2.DMS_1528PageObject;
-import PageObjects.DMS_Phase2.DMS_1553PageObject;
+import PageObjects.DMS_PHASE2PageObject.DMS_1528PageObject;
+import PageObjects.DMS_PHASE2PageObject.DMS_1553PageObject;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;

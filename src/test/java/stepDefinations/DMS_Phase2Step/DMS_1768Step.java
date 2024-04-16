@@ -1,7 +1,8 @@
 package stepDefinations.DMS_Phase2Step;
 
+import PageObjects.DMS_PHASE2PageObject.Approval_groups_matrix_PageObject;
+import PageObjects.DMS_PHASE2PageObject.DMS_1525_PageObject;
 import PageObjects.DMS_PHASE2PageObject.DMS_1563PageObject;
-import PageObjects.DMS_PHASE2PageObject.As_a_user_I_should_be_able_to_create_edit_or_view_approval_groups_matrix_as_per_assigned_roles_and_document_types.As_a_user_I_should_be_able_to_create_edit_or_view_approval_groups_matrix_as_per_assigned_roles_and_document_typesPageObject;
 import PageObjects.DMS_PHASE2PageObject.DMS_1768PageObject;
 import PageObjects.Documents.DocumentPageObject;
 import io.cucumber.datatable.DataTable;
@@ -28,7 +29,8 @@ public class DMS_1768Step extends PageObject {
 
     DMS_1563PageObject DMS1563AddFiltersonApprovalMatrixandGroupDocTypeLEIOrgTypePageObject;
 
-    As_a_user_I_should_be_able_to_create_edit_or_view_approval_groups_matrix_as_per_assigned_roles_and_document_typesPageObject asAUserIShouldBeAbleToCreateEditOrViewApprovalGroupsMatrixAsPerAssignedRolesAndDocumentTypesPageObject;
+    DMS_1525_PageObject dMS_1525_PageObject;
+    Approval_groups_matrix_PageObject approval_groups_matrix_PageObject;
 
     @Given("User is on document tab on the side menu")
     public void User_is_on_document_tab_on_the_side_menu(){
@@ -81,7 +83,7 @@ public class DMS_1768Step extends PageObject {
     }
     @Then("User will be able to see corresponding result as per selected status")
     public void User_will_be_able_to_see_corresponding_result_as_per_selected_status(DataTable table){
-        asAUserIShouldBeAbleToCreateEditOrViewApprovalGroupsMatrixAsPerAssignedRolesAndDocumentTypesPageObject.ColumnAndColumnValueCheck(table);
+        approval_groups_matrix_PageObject.ColumnAndColumnValueCheck(table);
     }
     @When("User will click on doc type dropdown")
     public void User_will_click_on_doc_type_dropdown(){

@@ -1,6 +1,6 @@
-package stepDefinations.DMS_Phase2;
+package stepDefinations.DMS_Phase2Step;
 
-import PageObjects.DMS_Phase2.DMS_1662PageObject;
+import PageObjects.DMS_PHASE2PageObject.DMS_1662PageObject;
 import net.serenitybdd.core.pages.PageObject;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;

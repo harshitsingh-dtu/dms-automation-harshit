@@ -1,6 +1,6 @@
-package stepDefinations.DMS_Phase2;
+package stepDefinations.DMS_Phase2Step;
 
-import PageObjects.DMS_Phase2.DMS_1528PageObject;
+import PageObjects.DMS_PHASE2PageObject.DMS_1528PageObject;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
@@ -69,15 +69,6 @@ public class DMS_1528Step extends PageObject {
         Assert.assertTrue(dms1528PageObject.getNext_Button().isVisible());
     }
 
-    @And("user is able to see approval workflow tab and their respective information")
-    public void user_is_able_to_see_approval_workflow_tab_and_their_respective_information(){
-        Assert.assertTrue(dms1528PageObject.getParticipants_text().isVisible());
-        Assert.assertTrue(dms1528PageObject.getInitiator_button().isVisible());
-        Assert.assertTrue(dms1528PageObject.getPrimeBroker1_button().isVisible());
-        Assert.assertTrue(dms1528PageObject.getExecutingBroker1_button().isVisible());
-        Assert.assertTrue(dms1528PageObject.getClient1_button().isVisible());
-        Assert.assertTrue(dms1528PageObject.getApprovalworkflow_table().isVisible());
-    }
 
     @And("User will Drag participants and arrange them in approval sequence correspondence to their document action")
     public void User_will_Drag_participants_and_arrange_them_in_approval_sequence_correspondence_to_their_document_action(DataTable dataTable){
@@ -98,14 +89,9 @@ public class DMS_1528Step extends PageObject {
 
     }
 
-    @And("User will select Enforcement rule for new document for amendment and for termination")
-    public void User_will_select_Enforcement_rule_for_new_document_for_amendment_and_for_termination(DataTable dataTable){
-        dms1528PageObject.provdeEnforcementrulefornewdoctype(dataTable);
-        dms1528PageObject.provideEnforcementrulesforamendment(dataTable);
-        dms1528PageObject.provideEnforcementrulesfortermination(dataTable);
-    }
 
-    @And("User will click on the next button and reached the Legal term Screen")
+
+    @And("User will click on the next button and reached the Legal term Screen.")
     public void User_will_click_on_the_next_button_and_reached_the_Legal_term_Screen(){
         dms1528PageObject.getNext_Button().click();
         withAction().pause(Duration.ofSeconds(7)).build().perform();

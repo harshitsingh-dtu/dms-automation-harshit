@@ -70,7 +70,7 @@ Feature: Create Document template and doctype dropdown workflow
         |Participants      |Document_Action           |Approval_sequence|
         |Prime Broker - 1  |NEW DOCUMENT              |2                |
         |Initiator         |EDIT APPROVAL WORKFLOW    |1                |
-      And user will click on next button and redirected to Enforcement rule tab.
+      And user will click on next button and redirected to Enforcement rule tab
       And User will select Enforcement rule for new document for amendment and for termination
         |For new document   |For amendment    |For termination    |value |Duration |
         |Immediate          |Schedule        |Schedule           |1     |hour  |
@@ -93,7 +93,7 @@ Feature: Create Document template and doctype dropdown workflow
       And User will select Enforcement rule for new document for amendment and for termination
         |For new document   |For amendment    |For termination    |value |Duration |
         |Schedule          |Immediate        |Schedule           |1     |Day  |
-      And User will click on the next button and reached the Legal term Screen
+      And User will click on the next button and reached the Legal term Screen.
       And user will be able to see no.of connected user and CK editor
       And User will click on the CK editor and type text into document content
         |Document content|

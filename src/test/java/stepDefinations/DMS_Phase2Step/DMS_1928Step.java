@@ -1,6 +1,6 @@
-package stepDefinations.DMS_Phase2;
+package stepDefinations.DMS_Phase2Step;
 
-import PageObjects.DMS_Phase2.DMS_1928PageObject;
+import PageObjects.DMS_PHASE2PageObject.DMS_1928PageObject;
 import PageObjects.Documents.DocumentPageObject;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
@@ -43,11 +43,7 @@ public class DMS_1928Step extends PageObject {
         Assert.assertTrue(dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getDetailsofAccessRequest_text().isVisible());
     }
 
-    @And("User will Navigate to Document Access Request screen")
-    public void User_will_Navigate_to_Document_Access_Request_screen(){
-        documentPageObject.clickMenuButton();
-        dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.NavigateToDocumentAccessRequestTab();
-    }
+
 
     @And("Click on respective button redirected to another screen")
     public void Click_on_respective_button_redirected_to_another_screen(){
@@ -159,35 +155,12 @@ public class DMS_1928Step extends PageObject {
 //        dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.CheckRejectedStatusForRequestID(RequestID);
 //    }
 
-    @Then("User will redirect to footer of Document Access Request screen")
-    public void User_will_redirect_to_footer_of_Document_Access_Request_screen(){
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-        Assert.assertTrue(dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getPagination_container().isVisible());
-        Assert.assertTrue(dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getShowing_page_text().isVisible());
-        Assert.assertTrue(dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getShowing_CurrentPagenumber().isVisible());
-        Assert.assertTrue(dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getTotal_pageNumber().isVisible());
-        Assert.assertTrue(dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getRecords_per_page_text().isVisible());
-        Assert.assertTrue(dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getRecords_per_page_value().isVisible());
-        Assert.assertTrue(dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getTotal_record_count_text().isVisible());
-        Assert.assertTrue(dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getCurrent_record_page_value().isVisible());
-        Assert.assertTrue(dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getPrevious_page_button().isVisible());
-        Assert.assertTrue(dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getNext_page_button().isVisible());
-    }
 
-    @And("User Click on next page button Redirected to next page")
-    public void User_Click_on_next_page_button_Redirected_to_next_page(){
-        dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.CheckNextPagebutton();
-    }
 
-    @And("User Click on previous page button Redirected to previous page")
-    public void User_Click_on_previous_page_button_Redirected_to_previous_page(){
-        dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.CheckPreviousPagebutton();
-    }
 
-    @And("User will change record per page Accordingly listing screen data should change")
-    public void User_will_change_record_per_page_Accordingly_listing_Screen_data_should_change(List<String> record){
-        dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.CheckPerpageRecordDropdown(record);
-    }
+
+
+
     @And("User will click on Record Per page Dropdown and able to see Perpage count option")
     public void User_will_click_on_Record_Per_page_Dropdown_and_able_to_see_Perpage_count_option(){
         Assert.assertTrue(dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getRecords_per_page_value().isVisible());

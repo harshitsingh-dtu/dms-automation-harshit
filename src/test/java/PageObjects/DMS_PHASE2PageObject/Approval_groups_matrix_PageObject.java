@@ -17,7 +17,7 @@ import java.util.Map;
 @Slf4j
 @Data
 
-public class approval_groups_matrix_PageObject extends PageObject {
+public class Approval_groups_matrix_PageObject extends PageObject {
 
     @FindBy(xpath="//button[text()='+ Create Approval Group']")
     private WebElementFacade createApprovalGroup_btn;

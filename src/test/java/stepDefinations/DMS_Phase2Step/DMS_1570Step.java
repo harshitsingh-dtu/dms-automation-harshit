@@ -254,11 +254,8 @@ public class DMS_1570Step extends PageObject {
         Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getClient1_button().isVisible());
         Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getApprovalworkflow_table().isVisible());
     }
-    @And("User will Drag participants and arrange them in approval sequence correspondence to their document action")
-    public void User_will_Drag_participants_and_arrange_them_in_approval_sequence_correspondence_to_their_document_action(DataTable table){
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.dragAndDrop_forApprovalWorkflow(table);
-    }
-    @And("user will click on next button and redirected to Enforcement rule tab.")
+
+    @And("user will click on next button and redirected to Enforcement rule tab")
     public void user_will_click_on_next_button_and_redirected_to_Enforcement_rule_tab(){
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getNext_button().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();

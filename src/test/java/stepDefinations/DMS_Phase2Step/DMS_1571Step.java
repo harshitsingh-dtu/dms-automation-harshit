@@ -1,7 +1,7 @@
-package stepDefinations.DMS_Phase2;
+package stepDefinations.DMS_Phase2Step;
 
-import PageObjects.DMS_Phase2.DMS_1528PageObject;
-import PageObjects.DMS_Phase2.DMS_1571PageObject;
+import PageObjects.DMS_PHASE2PageObject.DMS_1528PageObject;
+import PageObjects.DMS_PHASE2PageObject.DMS_1571PageObject;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
@@ -25,7 +25,7 @@ public class DMS_1571Step extends PageObject{
         dms1571PageObject.Filtereddoctype(doctype);
     }
 
-    @When("User will click on +Create new document button and redirected to Create new document screen")
+    @When("User will click on +Create new document button and redirected to Create new document screen.")
     public void User_will_click_on_Create_new_document_button_and_redirected_to_Create_new_document_screen(){
         withAction().pause(Duration.ofSeconds(4)).build().perform();
         Assert.assertTrue(dms1571PageObject.getCreateNewDocument_Button().isVisible());
@@ -43,7 +43,7 @@ public class DMS_1571Step extends PageObject{
         Assert.assertTrue(dms1571PageObject.getRequest_to_CreateNewDocument_text().isVisible());
     }
 
-    @And("User will Enter input for Document type")
+    @And("User will Enter input for Document type.")
     public void user_will_enter_input_for_document_type(DataTable dataTable) {
         dms1571PageObject.EnterDocType(dataTable);
     }
@@ -58,7 +58,7 @@ public class DMS_1571Step extends PageObject{
         dms1571PageObject.FilteredActingAS(Actingas);
     }
 
-    @And("User will Enter input for Acting As")
+    @And("User will Enter input for Acting As.")
     public void User_will_Enter_input_for_Acting_As(DataTable dataTable){
         dms1571PageObject.EnterActingas(dataTable);
     }
@@ -75,7 +75,7 @@ public class DMS_1571Step extends PageObject{
 //        Assert.assertTrue(dms1571CreatenewDocumentfordoctypeDNPageObject.getClient1Filter().isVisible());
 //    }
 
-    @And("User will select parties all required parties")
+    @And("User will select parties all required parties.")
     public void User_will_select_parties_all_required_parties(DataTable dataTable){
         dms1571PageObject.EnterPrimeBroker1(dataTable);
 //        dms1571CreatenewDocumentfordoctypeDNPageObject.EnterExecutingBroker1(dataTable);
@@ -86,7 +86,7 @@ public class DMS_1571Step extends PageObject{
         dms1571PageObject.randomEnterClient2();
     }
 
-    @And("User will select document template from document template dropdown")
+    @And("User will select document template from document template dropdown.")
     public void User_will_select_document_template_from_document_template_dropdown(DataTable dataTable){
         dms1571PageObject.Selectdocumenttemplate(dataTable);
         withAction().pause(Duration.ofSeconds(4)).build().perform();
@@ -151,7 +151,7 @@ public class DMS_1571Step extends PageObject{
 
 
 
-    @And("user will click on next button and redirected to edit document screen")
+    @And("user will click on next button and redirected to edit document screen.")
     public void user_will_click_on_next_button_and_redirected_to_edit_document_screen(){
         Assert.assertTrue(dms1571PageObject.getNext_button().isVisible());
         dms1571PageObject.getNext_button().click();

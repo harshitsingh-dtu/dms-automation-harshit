@@ -71,11 +71,11 @@ Feature: Validate Create New Document functionality for Doc type - DN
   @TC-1713 #Update test data for 'User will select all required parties,' ensuring a unique combination that has not been used before to create a document.
   Scenario: Validate document version information when Doctype is DN
     Given User is on Document Page
-    When User will click on +Create new document button and redirected to Create new document screen
+    When User will click on +Create new document button and redirected to Create new document screen.
     And User will Enter input for Document type
       |Doc Type |
       |DN   |
-    And User will Enter input for Acting As
+    And User will Enter input for Acting As.
       |Acting AS |
       |EB   |
     Then User is able to see Selected Parties and filters according to DocType
@@ -93,7 +93,7 @@ Feature: Validate Create New Document functionality for Doc type - DN
   Scenario: Validate the Auth Scope Element when Doctype is DN
     Given User is on Document Page
     When User will click on +Create new document button and redirected to Create new document screen
-    And User will Enter input for Document type
+    And User will Enter input for Document type.
       |Doc Type |
       |DN   |
     And User will Enter input for Acting As
@@ -125,7 +125,7 @@ Feature: Validate Create New Document functionality for Doc type - DN
     And User will select parties all required parties
       |PrimeBroker-1 |
       |Osttra |
-    And User will select document template from document template dropdown
+    And User will select document template from document template dropdown.
       |Document template |
       |template_test      |
     And User will able to see Template preview for Approval workflow Enforcement rules and legal terms with there respective data
@@ -144,7 +144,7 @@ Feature: Validate Create New Document functionality for Doc type - DN
       |Acting AS |
       |EB   |
     Then User is able to see Selected Parties and filters according to DocType
-    And User will select parties all required parties
+    And User will select parties all required parties.
       |PrimeBroker-1 |
       |osttra |
     And User will select document template from document template dropdown
@@ -176,7 +176,7 @@ Feature: Validate Create New Document functionality for Doc type - DN
     And User will select document template from document template dropdown
       |Document template |
       |template_test      |
-    And user will click on next button and redirected to edit document screen
+    And user will click on next button and redirected to edit document screen.
     And user is able to see approval workflow tab and their respective information
     And User will Drag participants and arrange them in approval sequence correspondence to their document action
       |Participants      |Document_Action           |Approval_sequence|

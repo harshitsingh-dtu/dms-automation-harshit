@@ -1,6 +1,6 @@
-package stepDefinations.DMS_Phase2;
+package stepDefinations.DMS_Phase2Step;
 
-import PageObjects.DMS_Phase2.*;
+import PageObjects.DMS_PHASE2PageObject.*;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
@@ -14,7 +14,7 @@ import java.util.List;
 @Slf4j
 public class DMS_2025Step extends PageObject {
 
-    DMS_1931PageObject DMS1931user_should_be_able_to_add_general_terms_based_on_selected_participantsPageObject;
+    DMS_1931PageObject dMS1931PageObject;
 
 
     DMS_2024PageObject dms2024Usershould_be_able_to_add_funds_to_a_new_document_for_every_clientPageObject;
