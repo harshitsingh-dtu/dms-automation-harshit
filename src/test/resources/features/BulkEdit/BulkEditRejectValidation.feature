@@ -1,7 +1,8 @@
 @DMS-990
-@dmsphase1
 @smoke
 @document_type=4-way
+@bulkedit
+
 Feature: Workflow for Bulk Edit Reject Validation
 
   Scenario: User is able to bulk approve the documents

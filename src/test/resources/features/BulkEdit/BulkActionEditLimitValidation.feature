@@ -117,7 +117,6 @@ Feature: Workflow for Bulk Action Edit Limit validation
       |DocumentID|DocumentVersionID|
       |4W-132523-A|4W-132523-A-001|
 
-
   Scenario: Verify user is able to edit Limit value
     Then User will select doc type for edit
       | Doc Type |

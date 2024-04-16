@@ -50,6 +50,7 @@ public class ApprovalgroupUpdatePageObject extends PageObject {
         try {
 
             withAction().pause(Duration.ofSeconds(4)).build().perform();
+            updateapprocalgrp_txt.waitUntilVisible();
             Assert.assertTrue(updateapprocalgrp_txt.isVisible());}
         catch (AssertionError e){
             log.error("Unable to verify whether on the update screen -->"+e);

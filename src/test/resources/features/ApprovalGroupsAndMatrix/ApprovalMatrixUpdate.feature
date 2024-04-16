@@ -45,5 +45,9 @@ Feature: Approval matrix update workflow
     And user clicks on the update button
     Then User will search for the approval group to be removed from approval matrix and remove it
       |Document Action|approval groups|
+<<<<<<< HEAD
       | EDIT LIMIT DECREASE|Approval_group_auto_test_|
+=======
+      |NEW DOCUMENT   | Osttra Client|
+>>>>>>> temp_realese4
     And user will submit

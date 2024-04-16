@@ -1,10 +1,10 @@
 @document_type=4-way
 @story=DMS-112
 @smoke
-@approvalgroup
+@system_workflow=approvalgroup
 Feature: Workflow for Create new Approval group
 
-  @TC-1394
+  @testcaseid=TC-1394 @bug=DMSblah
   Scenario: Verify information on Create new Approval group screen
     Given User is on create new approval group screen
     Then User is able to see filters of group name, organisation name, LEI, org type and next button

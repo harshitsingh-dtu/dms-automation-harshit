@@ -216,6 +216,7 @@ public class DocumentPageObject extends PageObject {
     }
     public void clickMenuButton(){
         try {
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
             navigation_btn.isVisible();
             navigation_btn.waitUntilClickable();
             navigation_btn.click();

@@ -1,7 +1,7 @@
 @DMS-495
 @smoke @document
 @singleedit
-@dmsphase1 @document_type=4-way
+ @document_type=4-way
 Feature: Validating workflow for Single Edit Documents
 
 
@@ -382,7 +382,7 @@ Feature: Validating workflow for Single Edit Documents
       |Draft |
     And Search for document version and click on edit button on the all document screen
       |document version ID|
-      |4W-427133-A-001|
+      |4W-009957-A-001|
     Then User performs Enforcement rules for the Single edit document and submit
 
 
@@ -398,10 +398,10 @@ Feature: Validating workflow for Single Edit Documents
       |enforced|
     And Search for document and click on edit button on the all document screen
       |document ID|
-      |4W-427133-A|
+      |4W-036389-A|
     And User select Acting as in the edit pop up screen
       | acting as |
-      | citigroup |
+      | citic |
     And User select Action type in the edit pop up screen
       |action type|
       |EDIT LEGAL TERMS|

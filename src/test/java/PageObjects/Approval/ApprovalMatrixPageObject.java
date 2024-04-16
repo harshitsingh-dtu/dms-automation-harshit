@@ -105,6 +105,7 @@ public class ApprovalMatrixPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(4)).build().perform();
     }
     public void check_searchedapprovalMatrix(){
+//        String searched_approval_matrix="JPMORGAN CHASE & CO.";
         try {
             if (!noRecordFound_txt.isVisible()){
                 searchedMatrix.isVisible();
