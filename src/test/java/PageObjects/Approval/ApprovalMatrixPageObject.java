@@ -43,7 +43,7 @@ public class ApprovalMatrixPageObject extends PageObject {
     private WebElementFacade createdOn_col;
     @FindBy(xpath = "//th[6]")
     private WebElementFacade action_col;
-    @FindBy(xpath="//div[@class='flex align-center justify-center pointer sidebar-icon']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    @FindBy(xpath="//div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade navigation_btn;
     @FindBy(xpath="//div[text()='Approval Matrix']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade approvalMatrix_btn;

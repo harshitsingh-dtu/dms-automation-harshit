@@ -18,7 +18,7 @@ import java.util.Map;
 @Data
 public class BulkRequestBatchViewPageObject extends PageObject {
     Actions act=new Actions(getDriver());
-    @FindBy(xpath="//div[@class='flex space-between flex-gap']//img[@alt='menu-drag-icon']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    @FindBy(xpath="//div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade navigation_btn;
     @FindBy(xpath = "//div[text()='Bulk request']")
     private WebElementFacade bulkrequest_btn;

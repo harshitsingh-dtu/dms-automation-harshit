@@ -28,7 +28,8 @@ public class ApprovalgroupPageObject extends PageObject {
 
     Actions act=new Actions(getDriver());
     ConfigFileReader configFileReader=new ConfigFileReader();
-    @FindBy(xpath="//div[@class='flex align-center justify-center pointer sidebar-icon']")
+
+    @FindBy(xpath="//div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")
     private WebElementFacade navigation_btn;
 
     @FindBy(xpath="//div[text()='Approval Group']")
