@@ -22,6 +22,7 @@ public class DMS_2203Step extends PageObject {
     @Then("User will search for USP Rider column and able to see inside the filter")
     public void User_will_search_for_USP_Rider_column_and_able_to_see_inside_the_filter(List<String> filters){
         dms_2203PageObject.ChecktheVisibilityofColumnInsidetheColumnSelection(filters);
+
     }
 
     @Then("User will search for USP Rider column and able to select and deselect for checkbox")

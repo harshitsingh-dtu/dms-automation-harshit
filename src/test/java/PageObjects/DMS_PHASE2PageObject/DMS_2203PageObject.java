@@ -84,6 +84,7 @@ public class DMS_2203PageObject extends PageObject {
 
     public void ChecktheVisibilityofColumnInsidetheColumnSelection(List<String> filters){
         try {
+
             for (int begin = 1; begin < filters.size(); begin++) {
                 columns_selection_search_box.type(filters.get(begin));
                 withAction().pause(Duration.ofSeconds(3)).build().perform();

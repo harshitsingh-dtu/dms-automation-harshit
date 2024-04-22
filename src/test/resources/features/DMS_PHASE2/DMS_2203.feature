@@ -11,6 +11,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
       |Column Name|
       |USP Rider Status|
 
+
     @TC-2404
     Scenario: Validate user able to select/deselect USP status filter visible in column selection
     Given User is on the all document screen
