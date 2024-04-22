@@ -4,12 +4,12 @@
 
 Feature: DMS-2026 Add general terms and the list of funds to the pdf version of the document
 
-  @TC-2262
+  @TC-2262 #Data Dependent
   Scenario: Validate General Tab is visible in Document preview
     Given User is on the all document screen
     When Search for document version ID
       |document version ID|
-      |DN-076461-A-001|
+      |DN-837453-A-001|
     And Click on document version ID under document version column
     Then User should be able to see General terms fields and corresponding information in the Document preview
 
@@ -24,7 +24,7 @@ Feature: DMS-2026 Add general terms and the list of funds to the pdf version of 
     And Click on document version ID under document version column
     Then User will scroll to appendix section of PDF and able to see funds
 
-  @TC-2264
+  @TC-2264 #Data Dependent
   Scenario: Enforced Documents-Validate User is able to view General Terms in pdf for preview/submit tab
     Given User is on the all document screen
     When User set the filter on document screen
@@ -73,7 +73,7 @@ Feature: DMS-2026 Add general terms and the list of funds to the pdf version of 
     And User will enter terms in Legal Terms
       | Legal Terms |
       | Sample test |
-    And User will enter general terms details
+    And User will enter general terms details and click next
       |Address|Contact|Notes|
       |1295 Main City, Abu Dhabi|1234567890|Automation Test|
     And User add Auth line in Auth Scope
@@ -113,7 +113,7 @@ Feature: DMS-2026 Add general terms and the list of funds to the pdf version of 
     And Click general terms tab on preview and submit screen
     Then User should be able to see General terms fields and corresponding information on preview and submit screen
 
-  @TC-2266
+  @TC-2266 #Data Dependent
   Scenario: Draft Documents-Validate User is able to view General Terms in pdf for preview/submit tab
     Given User is on the all document screen
     When User set the filter on document screen

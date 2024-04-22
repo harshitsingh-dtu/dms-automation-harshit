@@ -49,7 +49,7 @@ Feature: User Management DocType UI Changes
     Scenario: Validate Displayed Data for Doc Type filter
         Given User is on the User Onboarding Screen
         When User clicks on the Update Button
-        And User will enter Doc Type filter then correspondance data should be visible for added LEI
+        And User will enter Doc Type filter then correspondence data should be visible for added LEI
             |Doc Type|
             | 4 Way |
 
@@ -69,7 +69,7 @@ Feature: User Management DocType UI Changes
         Given User is on the User Onboarding Screen
         When User clicks on the Update Button
         Then Doc Type column should be visible
-        And User will enter Doc Type filter then correspondance data should be visible for added LEI
+        And User will enter Doc Type filter then correspondence data should be visible for added LEI
             |Doc Type|
             | DN |
 
@@ -122,8 +122,6 @@ Feature: User Management DocType UI Changes
             |Doc Type|
             | DN |
         And User will select the LEI for DN Doc type
-            |LEI Name|
-            | CITIGROUP INC. |
         And Clicks on the select Org type
         Then User is able to verify that EB Org type is visible or not
 
@@ -163,8 +161,6 @@ Feature: User Management DocType UI Changes
             |Doc Type|
             | DN |
         And User will select the LEI for DN Doc type
-            |LEI Name|
-            | CITIGROUP INC. |
 
     @TC-1738
     Scenario: Validation of select LEIs Dropdown for doc type- 4 way
@@ -177,8 +173,6 @@ Feature: User Management DocType UI Changes
             |Doc Type|
             | 4 Way |
         And User will select the LEI for 4 Way Doc type
-            |LEI Name|
-            | ANAND BHAWAN |
 
     @TC-1740
     Scenario: Validation of Org type dropdown for doc type- DN
@@ -191,8 +185,6 @@ Feature: User Management DocType UI Changes
             |Doc Type|
             | DN |
         And User will select the LEI for DN Doc type
-            |LEI Name|
-            | CITIGROUP INC. |
         And User will select the Org Type for DN Doc type
             |Org Type|
             | EB |
@@ -208,8 +200,6 @@ Feature: User Management DocType UI Changes
             |Doc Type|
             | 4 Way |
         And User will select the LEI for 4 Way Doc type
-            |LEI Name|
-            | CITIGROUP INC. |
         And User will select the Org Type for 4 Way Doc type
             |Org Type|
             | PB |
@@ -273,8 +263,6 @@ Feature: User Management DocType UI Changes
             |Doc Type|
             | DN |
         And User will select the LEI for DN Doc type
-            |LEI Name|
-            | CITIC Capital China Partners III, L.P. |
         And User will select the Org Type for DN Doc type
             |Org Type|
             | EB |

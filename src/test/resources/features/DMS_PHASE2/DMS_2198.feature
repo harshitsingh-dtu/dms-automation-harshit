@@ -278,13 +278,11 @@ Feature: DMS-2198 As a user, I should be able to create a new USP Rider template
     And User will be able to assign a role
       |RolesList|
       |OSTTRA_OPSUSER|
-    And User will be able to remove the roles if assigned
-      |roles|
       |4W_ORG_USER|
       |DN_ORG_USER|
-    And User will select Doc type and org type under added LEI column
-      |doc type||org type|
-      |DN  || PB |
+    And User will select org type under added LEI column and remove it
+      |org type|
+      | PB |
     And User will logout from the current user
     When User types in the email id and password whose role has been updated
       |email id||password|
@@ -302,9 +300,25 @@ Feature: DMS-2198 As a user, I should be able to create a new USP Rider template
     Then User will be able to see role mapping dropdown
     And User will be able to assign a role
       |RolesList|
+      |OSTTRA_OPSUSER|
       |4W_ORG_USER|
       |DN_ORG_USER|
-    And User will select Doc type and org type under added LEI column
+    And User will select Doc type under added LEI column
+      |doc type|
+      | DN |
+    And User will select LEI Name under added LEI column
+      |LEI Name|
+      |OSTTRA|
+    And User will select Org type under added LEI column
+      |org type|
+      |PB  |
+    Then Check if above combination is present or not if present then remove it
+      |User|
+      |maheshshelke@bluepi.in|
+    When User will input LEI, Org type and Doc type mapping and click add
+      |Doc Type|    LEI Name    |Org Type|
+      | DN  | OSTTRA | PB |
+    And User will select Doc type and org type under added LEI column and remove it
       |doc type||org type|
       |4 Way  || PB |
     And User will logout from the current user

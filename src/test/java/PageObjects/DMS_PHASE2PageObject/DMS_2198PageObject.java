@@ -177,6 +177,9 @@ public class DMS_2198PageObject extends PageObject {
     @FindBy(xpath = "//div[@role='dialog']//button[text()='Yes']")
     private WebElementFacade YES_Btn_confirmation;
 
+    @FindBy(xpath = "//tbody//button[@class='cross-btn']")
+    private  List<WebElementFacade> crossButtonSize;
+
 
     public void navigateToUSPRiderTemplateScreen(){
         try{
@@ -561,6 +564,38 @@ public class DMS_2198PageObject extends PageObject {
         }
         catch (Exception e){
             log.error("Unable to select doc type and LEI in both PB and Client dropdown" +e);
+            Assert.fail();
+        }
+    }
+    public void selectOrgType_USPRider(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            select_OrgType_addedLEI.waitUntilClickable();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            withAction().moveToElement(select_OrgType_addedLEI).doubleClick().sendKeys(Keys.BACK_SPACE).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(select_OrgType_addedLEI).click().sendKeys(dataTable.get("org type")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
+            if (check_LEIName.isVisible()){
+                int column_size= crossButtonSize.size();
+                log.info("column size on screen is :" +column_size);
+
+                for(WebElementFacade Cross_Button : crossButtonSize){
+
+                    Cross_Button.click();
+                    YES_Btn_confirmation.waitUntilVisible();
+                    YES_Btn_confirmation.click();
+                }
+            }
+            if (submit_btn.isEnabled()){
+                submit_btn.click();
+                withAction().pause(Duration.ofSeconds(10)).build().perform();
+            }
+        }
+        catch (Exception e){
+            log.error("Unable to remove DN PB LEI" +e);
             Assert.fail();
         }
     }

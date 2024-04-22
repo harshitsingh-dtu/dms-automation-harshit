@@ -265,9 +265,13 @@ public class DMS_2198Step extends PageObject {
         Assert.assertFalse(dms2198PageObject.getCreateNewTemplate_btn().isVisible());
         log.info("Create New Template button is not visible");
     }
-    @And("User will select Doc type and org type under added LEI column")
-    public void User_will_select_Doc_type_and_org_type_under_added_LEI_column(DataTable table){
+    @And("User will select Doc type and org type under added LEI column and remove it")
+    public void User_will_select_Doc_type_and_org_type_under_added_LEI_column_and_remove_it(DataTable table){
         dms2198PageObject.selectDocType_OrgType(table);
+    }
+    @And("User will select org type under added LEI column and remove it")
+    public void User_will_select_org_type_under_added_LEI_column_and_remove_it(DataTable table){
+        dms2198PageObject.selectOrgType_USPRider(table);
     }
     @Then("User will click on PB dropdown and corresponding result should be visible on Create USP Template screen")
     public void User_will_click_on_PB_dropdown_and_corresponding_result_should_be_visible_on_Create_USP_Template_screen(){

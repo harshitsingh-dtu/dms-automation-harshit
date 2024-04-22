@@ -236,7 +236,7 @@ Feature: DMS-1706 Authenticate document type wise role
     And User will click on submit
     Then User will be redirected to approval matrix listing screen
 
-  @TC-1926 #Today
+  @TC-1926
   Scenario: Doc type DN- Validate for 'CREATE_OWN' role, User is not able to create Approval Matrix for other Organizations
     Given User is on the User Onboarding Screen
     When User will search for Existing User
