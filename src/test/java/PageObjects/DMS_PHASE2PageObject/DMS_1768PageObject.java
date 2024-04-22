@@ -9,6 +9,7 @@ import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
@@ -17,6 +18,7 @@ import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 
 @Slf4j
 @Data
@@ -113,6 +115,13 @@ public class DMS_1768PageObject extends PageObject {
     @FindBy(xpath = "//tr/td[8]")
     private List<WebElementFacade> requests_version_ID_list;
 
+    @FindBy(xpath ="//div[@class='profile-icon']")
+    private WebElementFacade profileIcon;
+
+    @FindBy(xpath ="//header[@class='pf-header']")
+    private WebElementFacade organisationHeader;
+
+
     public void validateColumns(){
         try{
             List<WebElementFacade> infoList = findAll("//thead//tr//th");
@@ -165,9 +174,9 @@ public class DMS_1768PageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
-           String Output_RequestID= request_ID_number.getText().trim();
-          withAction().moveToElement(search_RequestID).click().sendKeys(dataTable.get("Request ID")).pause(Duration.ofSeconds(1)).build().perform();
-          withAction().pause(Duration.ofSeconds(3)).build().perform();
+            String Output_RequestID= request_ID_number.getText().trim();
+            withAction().moveToElement(search_RequestID).click().sendKeys(dataTable.get("Request ID")).pause(Duration.ofSeconds(1)).build().perform();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
             if(dataTable.get("Request ID").equalsIgnoreCase(Output_RequestID)){
                 log.info("Corresponding value is visible on the document access request screen");
                 }
@@ -272,16 +281,16 @@ public class DMS_1768PageObject extends PageObject {
             for(WebElementFacade Info_Text : infoList){
                 String VersionIDColumn_text = Info_Text.getText();
             if (VersionIDColumn_text == null || VersionIDColumn_text.trim().isEmpty()) {
-                System.out.println("Version ID Column is blank");
+                System.out.println("Version ID Column data is blank");
             }
             else{
-                log.info("Version ID Column is not blank");
+                log.info("Version ID Column data is not blank");
                 Assert.fail();
             }
             }
         }
         catch (Exception e){
-            log.error("Version ID Column is not blank");
+            log.error("Version ID Column data is not blank");
             Assert.fail();
         }
     }
@@ -294,16 +303,16 @@ public class DMS_1768PageObject extends PageObject {
             for(WebElementFacade Info_Text : infoList){
                 String VersionIDColumn_text = Info_Text.getText();
                 if (!(VersionIDColumn_text == null)) {
-                    System.out.println("Version ID Column is visible");
+                    System.out.println("Version ID Column data is visible");
                 }
                 else{
-                    log.info("Version ID Column is blank");
+                    log.info("Version ID Column data is blank");
                     Assert.fail();
                 }
             }
         }
         catch (Exception e){
-            log.error("Version ID Column is not blank");
+            log.error("Version ID Column data is not blank");
             Assert.fail();
         }
     }
@@ -331,16 +340,222 @@ public class DMS_1768PageObject extends PageObject {
             for(WebElementFacade Info_Text : infoList){
                 String VersionIDColumn_text = Info_Text.getText();
                 if (VersionIDColumn_text == null || VersionIDColumn_text.trim().isEmpty()) {
-                    System.out.println("Reviewed By Column is blank");
+                    System.out.println("Reviewed By Column data is blank");
                 }
                 else{
-                    log.info("Reviewed By Column is not blank");
+                    log.info("Reviewed By Column data is not blank");
                     Assert.fail();
                 }
             }
         }
         catch (Exception e){
-            log.error("Reviewed By Column is not blank");
+            log.error("Reviewed By Column data is not blank");
+            Assert.fail();
+        }
+    }
+    public void checkReviewedBy_Column(){
+        try{
+            List<WebElementFacade> infoList = findAll("//tbody//tr//td[5]");
+            int column_size= infoList.size();
+            log.info("column size on screen is :" +column_size);
+
+            int rowcount = 1;
+            for(WebElementFacade Info_Text : infoList){
+                String VersionIDColumn_text = Info_Text.getText();
+                if (!(VersionIDColumn_text == null)) {
+                    log.info("Reviewed By Column data is visible");
+                    Assert.assertTrue(VersionIDColumn_text.matches("^[a-zA-Z0-9_.]+@[a-zA-Z0-9.]+$"));
+                    log.info("Row value " + rowcount + " is " + VersionIDColumn_text + " and it has correct format");
+                }
+                else{
+                    log.info("Reviewed By Column Data is blank");
+                    Assert.fail();
+                }
+                rowcount++;
+            }
+        }
+        catch (Exception e){
+            log.error("Reviewed By Column Data is blank");
+            Assert.fail();
+        }
+    }
+    public void selectMultipleRequester(){
+        try {
+            Random random = new Random();
+            int randomNumber;
+            randomNumber = random.nextInt(2) + 1;
+            log.info("randomNumber" + randomNumber);
+            select_Requester.waitUntilVisible();
+            withAction().moveToElement(select_Requester).pause(Duration.ofSeconds(2)).click().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            for (int begin=1;begin<=randomNumber;begin++) {
+                WebElement SelectedRequester = find(By.xpath("(//li[@class='MuiAutocomplete-option'])[" + begin + "]"));
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                withAction().click(SelectedRequester).sendKeys(Keys.ARROW_DOWN).pause(Duration.ofSeconds(2)).build().perform();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                String SelectedRequester1_text = find(By.xpath("(//li[@class='MuiAutocomplete-option'])[1]")).getText();
+                List<WebElementFacade> infoList = findAll("//tbody//tr//td[3]");
+                int column_size = infoList.size();
+                log.info("column size on screen is :" + column_size);
+
+                if (column_size > 0) {
+                    for (WebElementFacade Info_Text : infoList) {
+                        String RequestedByColumn_text = Info_Text.getText();
+                        if (RequestedByColumn_text.equals(SelectedRequester.getText()) || RequestedByColumn_text.equals(SelectedRequester1_text)) {
+                            log.info("Corresponding requesters is present on the listing screen");
+                        } else {
+                            log.info("Unable to see corresponding requesters on the listing screen");
+                            Assert.fail();
+                        }
+                    }
+                }
+                else{
+                    log.info("No Record Found is present either it could be a bug or test data is not created");
+                    Assert.fail();
+                }
+            }
+        }catch (Exception e){
+            log.error("Unable to see corresponding requesters on the listing screen" +e);
+            Assert.fail();
+        }
+    }
+    public void selectMultipleRequesterLEI(){
+        try {
+            Random random = new Random();
+            int randomNumber;
+            randomNumber = random.nextInt(2) + 1;
+            log.info("randomNumber" + randomNumber);
+            select_RequesterLEI.waitUntilVisible();
+            withAction().moveToElement(select_RequesterLEI).pause(Duration.ofSeconds(2)).click().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            for (int begin=1;begin<=randomNumber;begin++) {
+                WebElement SelectedRequesterLEI = find(By.xpath("(//li[@class='MuiAutocomplete-option'])[" + begin + "]"));
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                withAction().click(SelectedRequesterLEI).sendKeys(Keys.ARROW_DOWN).pause(Duration.ofSeconds(2)).build().perform();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                String SelectedRequesterLEI1_text = find(By.xpath("(//li[@class='MuiAutocomplete-option'])[1]")).getText();
+                List<WebElementFacade> infoList = findAll("//tbody//tr//td[4]");
+                int column_size = infoList.size();
+                log.info("column size on screen is :" + column_size);
+
+                if (column_size > 0) {
+                    for (WebElementFacade Info_Text : infoList) {
+                        String RequestedByColumn_text = Info_Text.getText();
+                        if (RequestedByColumn_text.contains(SelectedRequesterLEI.getText()) || RequestedByColumn_text.contains(SelectedRequesterLEI1_text)) {
+                            log.info("Corresponding requesters LEI is present on the listing screen");
+                        } else {
+                            log.info("Unable to see corresponding requesters LEI on the listing screen");
+                            Assert.fail();
+                        }
+                    }
+                }
+                else{
+                    log.info("No Record Found is present either it could be a bug or test data is not created");
+                    Assert.fail();
+                }
+            }
+        }catch (Exception e){
+            log.error("Unable to see corresponding requesters LEI on the listing screen" +e);
+            Assert.fail();
+        }
+    }
+    public void selectMultipleReviewer(){
+        try {
+            Random random = new Random();
+            int randomNumber;
+            randomNumber = random.nextInt(2) + 1;
+            log.info("randomNumber" + randomNumber);
+            select_Reviewer.waitUntilVisible();
+            withAction().moveToElement(select_Reviewer).pause(Duration.ofSeconds(2)).click().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            for (int begin=1;begin<=randomNumber;begin++) {
+                WebElement SelectedRequesterLEI = find(By.xpath("(//li[@class='MuiAutocomplete-option'])[" + begin + "]"));
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                withAction().click(SelectedRequesterLEI).sendKeys(Keys.ARROW_DOWN).pause(Duration.ofSeconds(2)).build().perform();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                String SelectedRequesterLEI1_text = find(By.xpath("(//li[@class='MuiAutocomplete-option'])[1]")).getText();
+                List<WebElementFacade> infoList = findAll("//tbody//tr//td[5]");
+                int column_size = infoList.size();
+                log.info("column size on screen is :" + column_size);
+
+                if (column_size > 0) {
+                    for (WebElementFacade Info_Text : infoList) {
+                        String RequestedByColumn_text = Info_Text.getText();
+                        if (RequestedByColumn_text.equals(SelectedRequesterLEI.getText()) || RequestedByColumn_text.equals(SelectedRequesterLEI1_text)) {
+                            log.info("Corresponding reviewers is present on the listing screen");
+                        } else {
+                            log.info("Unable to see corresponding reviewers on the listing screen");
+                            Assert.fail();
+                        }
+                    }
+                }
+                else{
+                    log.info("No Record Found is present either it could be a bug or test data is not created");
+                    Assert.fail();
+                }
+            }
+        }catch (Exception e){
+            log.error("Unable to see corresponding reviewers on the listing screen" +e);
+            Assert.fail();
+        }
+    }
+    public void selectMultipleReviewerLEI(){
+        try {
+            Random random = new Random();
+            int randomNumber;
+            randomNumber = random.nextInt(2) + 1;
+            log.info("randomNumber" + randomNumber);
+            select_ReviewerLEI.waitUntilVisible();
+            withAction().moveToElement(select_ReviewerLEI).pause(Duration.ofSeconds(2)).click().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            for (int begin=1;begin<=randomNumber;begin++) {
+                WebElement SelectedRequesterLEI = find(By.xpath("(//li[@class='MuiAutocomplete-option'])[" + begin + "]"));
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                withAction().click(SelectedRequesterLEI).sendKeys(Keys.ARROW_DOWN).pause(Duration.ofSeconds(2)).build().perform();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                String SelectedRequesterLEI1_text = find(By.xpath("(//li[@class='MuiAutocomplete-option'])[1]")).getText();
+                List<WebElementFacade> infoList = findAll("//tbody//tr//td[6]");
+                int column_size = infoList.size();
+                log.info("column size on screen is :" + column_size);
+
+                if (column_size > 0) {
+                    for (WebElementFacade Info_Text : infoList) {
+                        String RequestedByColumn_text = Info_Text.getText();
+                        if (RequestedByColumn_text.contains(SelectedRequesterLEI.getText()) || RequestedByColumn_text.contains(SelectedRequesterLEI1_text)) {
+                            log.info("Corresponding reviewers LEI is present on the listing screen");
+                        } else {
+                            log.info("Unable to see corresponding reviewers LEI on the listing screen");
+                            Assert.fail();
+                        }
+                    }
+                }
+                else{
+                    log.info("No Record Found is present either it could be a bug or test data is not created");
+                    Assert.fail();
+                }
+            }
+        }catch (Exception e){
+            log.error("Unable to see corresponding reviewers LEI on the listing screen" +e);
+            Assert.fail();
+        }
+    }
+    public void validateRequesterLEI_column(){
+        try{
+            profileIcon.click();
+            String OrganisationName= organisationHeader.getText();
+            log.info("Organisation name is :" +OrganisationName);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            List<WebElementFacade> infoList = findAll("//tbody//tr//td[4]");
+            int column_size = infoList.size();
+            log.info("column size on screen is :" + column_size);
+
+            for (WebElementFacade Info_Text : infoList) {
+                Assert.assertTrue(Info_Text.containsText(OrganisationName));
+                log.info("Requests belongs to same organisation");
+            }
+        }
+        catch (Exception e){
+            log.error("Requests does not belongs to same organisation");
             Assert.fail();
         }
     }

@@ -274,6 +274,99 @@ Feature: DMS-1768 As a user, I should be able to view all requests on the listin
         |Status |PENDING|
       And Column should be blank under Reviewed by column
 
+    @TC-2071
+    Scenario: Validate Reviewed By is visible for Approved Requests of Documents Access Request screen
+      Given User is on document tab on the side menu
+      Then  Documents access request should be visible to the user
+      When User clicks on document access request
+      Then User will be redirected to documents access request screen
+      And User will be able to see corresponding information on document access request screen
+      When User will input value in select status filter
+        |Select status|
+        |  Approved  |
+      Then User will be able to see corresponding result as per selected status
+        |field| value|
+        |Status |APPROVED|
+      And Email should be visible under Reviewed by column with proper format
+
+    @TC-2072
+    Scenario: Validate Reviewed By is visible for Rejected Requests of Documents Access Request screen
+      Given User is on document tab on the side menu
+      Then  Documents access request should be visible to the user
+      When User clicks on document access request
+      Then User will be redirected to documents access request screen
+      And User will be able to see corresponding information on document access request screen
+      When User will input value in select status filter
+        |Select status|
+        |  Rejected  |
+      Then User will be able to see corresponding result as per selected status
+        |field| value|
+        |Status |REJECTED|
+      And Email should be visible under Reviewed by column with proper format
+
+    @TC-2075
+    Scenario: Validate the Requester filter functionality of Documents Access Request screen
+      Given User is on document tab on the side menu
+      Then  Documents access request should be visible to the user
+      When User clicks on document access request
+      Then User will be redirected to documents access request screen
+      And User will be able to see corresponding information on document access request screen
+      When User will input data in the select requester filter then able to see corresponding results on listing screen
+
+    @TC-2076
+    Scenario: Validate the Requester LEI filter functionality of Documents Access Request screen
+      Given User is on document tab on the side menu
+      Then  Documents access request should be visible to the user
+      When User clicks on document access request
+      Then User will be redirected to documents access request screen
+      And User will be able to see corresponding information on document access request screen
+      When User will input data in the select requester LEI filter then able to see corresponding results on listing screen
+
+    @TC-2077
+    Scenario: Validate the Reviewer filter functionality of Documents Access Request screen
+      Given User is on document tab on the side menu
+      Then  Documents access request should be visible to the user
+      When User clicks on document access request
+      Then User will be redirected to documents access request screen
+      And User will be able to see corresponding information on document access request screen
+      When User will input data in the select reviewer filter then able to see corresponding results on listing screen
+
+    @TC-2078
+    Scenario: Validate the Reviewer LEI filter functionality of Documents Access Request screen
+      Given User is on document tab on the side menu
+      Then  Documents access request should be visible to the user
+      When User clicks on document access request
+      Then User will be redirected to documents access request screen
+      And User will be able to see corresponding information on document access request screen
+      When User will input data in the select reviewer LEI filter then able to see corresponding results on listing screen
+
+    @TC-2189
+    Scenario: Validate Requests visible to Users of same organisation
+      Given User is on the all document screen
+      And User will logout from the current user
+      When User types in the email id and password
+        |email id||password|
+        |harsh.kaushik@osttra.com||Dummy@1234|
+      Then User is on document tab on the side menu
+      And  Documents access request should be visible to the user
+      When User clicks on document access request
+      Then User will be redirected to documents access request screen
+      And Requests should be visible of same organisation as of current user organisation
+
+  @TC-2341
+    Scenario: Validate Pagination
+      Given User is on document tab on the side menu
+      Then  Documents access request should be visible to the user
+      When User clicks on document access request
+      Then User will be redirected to documents access request screen
+      And User can see Showing Page
+      And User can see Records Per Page
+      And User can see Current Read Count
+      And when the User is on the first page then prev button should be disabled
+      And when the User is on the last page then next button should be disabled
+
+
+
 
 
 
