@@ -11,6 +11,9 @@ import io.cucumber.java.en.When;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
+
+import java.util.List;
+
 @Slf4j
 public class ApprovalgroupsCreateStep extends PageObject {
     ApprovalgroupPageObject approvalgroupPageObject;
@@ -25,6 +28,13 @@ public class ApprovalgroupsCreateStep extends PageObject {
     @When("User fills the group name,organization name,LEI's,org type")
     public void user_fills_the_(DataTable table){
         approvalgroupCreatePageObject.user_fills_the_group_name(table);
+        approvalgroupCreatePageObject.user_fills_the_organization_name(table);
+        approvalgroupCreatePageObject.user_fills_the_leis(table);
+        approvalgroupCreatePageObject.user_fills_the_org_type(table);
+    }
+    @When("User generates unique the group name,organization name,LEI's,org type")
+    public void user_enters_the_data(DataTable table){
+        approvalgroupCreatePageObject.user_generates_the_group_name(table);
         approvalgroupCreatePageObject.user_fills_the_organization_name(table);
         approvalgroupCreatePageObject.user_fills_the_leis(table);
         approvalgroupCreatePageObject.user_fills_the_org_type(table);
@@ -52,6 +62,11 @@ public class ApprovalgroupsCreateStep extends PageObject {
             Assert.fail();
         }
         approvalgroupUpdatePageObject.checkifonupdatescreen();
+    }
+    @When("User validates for the Approval group name")
+    public void user_validates_approval_group(List<String> approvalGroup){
+       String expected = approvalgroupCreatePageObject.validates_group_name(approvalGroup);
+        Assert.assertEquals(expected,approvalgroupCreatePageObject.getApprovalGroupName().getText());
     }
 
     @And("clicks on next")

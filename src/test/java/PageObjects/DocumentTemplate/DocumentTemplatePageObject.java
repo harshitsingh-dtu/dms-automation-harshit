@@ -13,7 +13,7 @@ public class DocumentTemplatePageObject extends PageObject {
     private WebElementFacade groupAndTemplate_tab;
     @FindBy(xpath = "//*[text()='Document Template']")
     private WebElementFacade document_template_tab;
-    @FindBy(xpath = "//*[text()='Document templates']")
+    @FindBy(xpath = "//*[contains(text(),'Document templates')]")
     private WebElementFacade document_template_text;
     public void clickDocumentTemplateTab(){
         try{

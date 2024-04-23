@@ -7,6 +7,8 @@ import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
+import net.serenitybdd.screenplay.ui.Button;
+import net.serenitybdd.screenplay.ui.PageElement;
 import org.junit.Assert;
 import org.openqa.selenium.interactions.Actions;
 
@@ -49,8 +51,12 @@ public class ApprovalMatrixPageObject extends PageObject {
     private WebElementFacade noRecordFound_txt;
     @FindBy(xpath ="//div[normalize-space()='Groups & template']")
     private WebElementFacade groupstemplate_btn;
-
-
+    @FindBy(xpath = "//div[text()='Update approval matrix']")
+    private WebElementFacade UpdateApprovalMatrix;
+    @FindBy(xpath = "//p[contains(text(),'Showing all approval matrix')]")
+    private WebElementFacade ApprovalMatrixScreen;
+    @FindBy(xpath = "//div[contains(text(),'User not present for approval')]")
+    private WebElementFacade approvalGroupWarningMessage;
 
     public void navigateToApprovalMatrixListingScreen(){
         try {
@@ -60,13 +66,23 @@ public class ApprovalMatrixPageObject extends PageObject {
             groupstemplate_btn.click();
             approvalMatrix_btn.waitUntilClickable();
             approvalMatrix_btn.click();
-            Assert.assertTrue(approvalMatrix_txt.isVisible());
-            act.pause(Duration.ofSeconds(3)).build().perform();
+            approvalMatrix_txt.waitUntilVisible();
         }catch (Exception e){
             log.error("Not able to reach the approval matrix screen -->"+e);
             Assert.fail();
         }
-
+    }
+    public void OpenApprovalMatrixScreen(){
+        try {
+            navigation_btn.waitUntilClickable();
+            navigation_btn.click();
+            approvalMatrix_btn.waitUntilClickable();
+            approvalMatrix_btn.click();
+            approvalMatrix_txt.waitUntilVisible();
+        }catch (Exception e){
+            log.error("Not able to reach the approval matrix screen -->"+e);
+            Assert.fail();
+        }
     }
     public void checkifcreateApprovalMatrixbtn(){
         Assert.assertTrue(create_btn.isVisible());
@@ -96,6 +112,10 @@ public class ApprovalMatrixPageObject extends PageObject {
         searchBar.typeAndEnter(approvaMatrix.get(1));
         act.pause(Duration.ofSeconds(4)).build().perform();
 
+    }
+    public void searchAndValidateOrgType(List<String> approvalMatrix){
+      find(PageElement.containingText("//tr",approvalMatrix.get(1))).findNestedElementsMatching(Button.containingText("Update")).get(0).click();
+        act.pause(Duration.ofSeconds(2)).build().perform();
     }
     public void check_searchedapprovalMatrix(){
         try {
