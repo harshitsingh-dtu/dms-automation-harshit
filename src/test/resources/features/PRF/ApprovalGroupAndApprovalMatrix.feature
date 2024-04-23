@@ -1,4 +1,4 @@
-@PRF @DMS-958
+@PRF @DMS-958 @document_type=4-way
 Feature: Empty Approval group and approval matrix validations
 
 Scenario: User creates an empty approval group and add it to the approval matrix - This Testcase should run after ApprovalMatrix TC-1
