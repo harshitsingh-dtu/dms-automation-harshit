@@ -1,4 +1,4 @@
-@PRF
+@PRF @document_type=4-way
 @CopyDocument
 Feature: Copying an enforced document and validating the copied data : DMS- 1440
 

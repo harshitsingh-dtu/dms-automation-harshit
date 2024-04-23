@@ -1,4 +1,4 @@
-@PRF
+@PRF @document_type=4-way
 @AuthScope_ExpandAll
 Feature: Expand All Functionality in Auth Scope - This Script should run after PG_expandAll
 

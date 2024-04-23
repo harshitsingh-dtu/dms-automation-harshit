@@ -1,4 +1,4 @@
-@PRF
+@PRF @document_type=4-way
 @HeaderBanner
 
 Feature: Validating the new Header Banner - DMS-1761

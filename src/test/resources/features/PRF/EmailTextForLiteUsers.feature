@@ -1,4 +1,4 @@
-@PRF
+@PRF @document_type=4-way
 @EmailText
 Feature: Email text is been updated for Lite Users : DMS-1418
 
