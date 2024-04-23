@@ -28,7 +28,7 @@ import java.util.Random;
 @Data
 public class DocumentCreateNewPageObject extends PageObject {
     Actions act=new Actions(getDriver());
-    @FindBy(xpath = "//*[text()='+Create new document']")
+    @FindBy(xpath = "//*[text()='+Create new document' or text()='+ Create new document']")
     private WebElementFacade createNewDocument;
     @FindBy(xpath = "(//button[@aria-label='Edit'])[1]")
     private WebElementFacade editDocument;
