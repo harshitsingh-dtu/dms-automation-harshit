@@ -64,11 +64,7 @@ private WebElementFacade mail;
         act.pause(Duration.ofSeconds(5)).build().perform();
 //        getDriver().navigate().refresh();
 //        act.pause(Duration.ofSeconds(18)).build().perform();
-        typeInto(username,configfileReader.getDataFromConfigFile("username"));
-        act.pause(Duration.ofSeconds(1)).build().perform();
-        typeInto(pass,configfileReader.getDataFromConfigFile("password"));
-        act.pause(Duration.ofSeconds(2)).build().perform();
-        submit.click();
+//        typeInto(username,configfileReader.getDataFromConfigFile("username"));
     }
 
     // code to send an email
