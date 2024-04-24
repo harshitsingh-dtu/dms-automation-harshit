@@ -1,7 +1,7 @@
 @dmsphase2
 @document_type=3-way
 @smoke
-@Bulk_Edit_Document_Doc_type-DN
+@Bulk_Edit_Document_Doc_type_DN
 Feature:Bulk Edit Document Doc type- DN
   Background:
     Given User is on document listing screen

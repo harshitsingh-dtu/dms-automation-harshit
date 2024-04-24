@@ -119,7 +119,7 @@ public class approval_groups_matrix_Step extends PageObject {
         approval_groups_matrix_PageObject.getDoc_type_box().waitUntilClickable();
         approval_groups_matrix_PageObject.getDoc_type_box().click();
     }
-    @Then("User should not be able to see 4 Way in dropdown")
+    @Then("User should not be able to see Four Way in dropdown")
     public void User_should_not_be_able_to_see_4_Way_in_dropdown(){
         Assert.assertFalse(approval_groups_matrix_PageObject.getFourWay_text().isVisible());
         log.info("4 Way is not visible in the dropdown");

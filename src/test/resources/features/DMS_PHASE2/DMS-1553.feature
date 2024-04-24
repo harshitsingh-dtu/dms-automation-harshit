@@ -1,6 +1,6 @@
 @smoke
 @dmsphase2
-
+@document_type=3-way
 Feature: Verify that user should be able to  create, edit or view  document template as per assigned roles (doctype level)
 
   @TC-1978

@@ -1,5 +1,4 @@
 @smoke
-@document_type=4-way
 @document_type=3-way
 
 Feature: DMS-1614 As a user, I should be to validate the creation of document as per the permission changes.

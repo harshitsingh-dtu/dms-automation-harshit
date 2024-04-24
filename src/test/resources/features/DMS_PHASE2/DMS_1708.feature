@@ -5,12 +5,12 @@
 Feature: DMS-1708 Assign/Removal of leiOrgTypeDocType on basis of document type wise role
 
   @TC-1916
-  Scenario: Validate Without DN roles, User not able to add DN_LEIsOrg type Mapping
+  Scenario: Validate Without DN roles User not able to add DN LEIsOrg type Mapping
     Given User is on document listing screen
     And User clicks on User management
     And User reaches the User Management screen
     When User will search for the User
-       #   user should not be related to osttra
+#          user should not be related to osttra
       |User|
       |mahesh.shelke@osttra.com|
     And User will reach on the Edit Details screen
@@ -35,11 +35,11 @@ Feature: DMS-1708 Assign/Removal of leiOrgTypeDocType on basis of document type 
       |mahesh.shelke@osttra.com|
     And User will reach on the Edit Details screen
     And Verify error msg if user haven't DN roles assign and user is going to select DN doc type
-      |document_type|
+      |document type|
           |DN |
 
    @TC-1934
-  Scenario:Validate removing DN roles, User not able to add DN_LEIsOrg type Mapping
+  Scenario:Validate removing DN roles User not able to add DN_LEIsOrg type Mapping
      Given User is on document listing screen
      And User clicks on User management
      And User reaches the User Management screen

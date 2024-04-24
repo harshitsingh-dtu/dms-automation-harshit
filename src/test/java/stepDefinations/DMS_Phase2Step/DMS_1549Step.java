@@ -15,8 +15,8 @@ public class DMS_1549Step extends PageObject {
     public void user_will_be_able_to_see_roles_related_to_dn(List<String> userRolesList) {
       dms_1549.check_DN_roles(userRolesList);
     }
-    @Then("User will be able to see roles related to 4 Way")
-    public void user_will_be_able_to_see_roles_related_to_4way(List<String> userRolesList) {
+    @Then("User will be able to see roles related to Four Way")
+    public void user_will_be_able_to_see_roles_related_to_fourway(List<String> userRolesList) {
         dms_1549.check_4W_roles(userRolesList);
     }
     @Then("User will be able to see Admin related roles")

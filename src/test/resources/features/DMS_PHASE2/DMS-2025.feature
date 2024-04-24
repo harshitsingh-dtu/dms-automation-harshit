@@ -1,6 +1,6 @@
 @smoke
 @dmsphase2
-
+@document_type=3-way
 Feature: Validate user is able to view/edit the list of funds associated with any client in a document
 
 

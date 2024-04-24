@@ -75,11 +75,9 @@ public class DMS_1571Step extends PageObject{
 //        Assert.assertTrue(dms1571CreatenewDocumentfordoctypeDNPageObject.getClient1Filter().isVisible());
 //    }
 
-    @And("User will select parties all required parties.")
+    @And("User will select parties all required parties")
     public void User_will_select_parties_all_required_parties(DataTable dataTable){
         dms1571PageObject.EnterPrimeBroker1(dataTable);
-//        dms1571CreatenewDocumentfordoctypeDNPageObject.EnterExecutingBroker1(dataTable);
-//        dms1571CreatenewDocumentfordoctypeDNPageObject.EnterClient1(dataTable);
         dms1571PageObject.randomEnterExecutingBroker1();
         dms1571PageObject.randomEnterClient1();
         dms1571PageObject.randomEnterPrimeBroker2();

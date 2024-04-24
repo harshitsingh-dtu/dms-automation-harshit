@@ -1,5 +1,6 @@
 @smoke
 @dmsphase2
+@document_type=3-way
 Feature: Create Document template and doctype dropdown workflow
 
   @TC-1667

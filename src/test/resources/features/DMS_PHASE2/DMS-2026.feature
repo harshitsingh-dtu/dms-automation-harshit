@@ -1,5 +1,4 @@
 @smoke
-@document_type=4-way
 @document_type=3-way
 
 Feature: DMS-2026 Add general terms and the list of funds to the pdf version of the document

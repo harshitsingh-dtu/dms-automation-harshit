@@ -95,7 +95,7 @@ public class ApprovalgroupCreatePageObject extends PageObject {
         try {leiname_box.waitUntilClickable();
             act.moveToElement(leiname_box).click().pause(Duration.ofSeconds(2)).sendKeys(dataTable.get("LEI's"),Keys.DOWN,Keys.RETURN).build().perform();}
         catch (Exception e){
-            log.warn("Unable to fill in the LEI name -->"+e);
+            log.error("Unable to fill in the LEI name -->"+e);
             Assert.fail();
         }
     }
@@ -106,7 +106,7 @@ public class ApprovalgroupCreatePageObject extends PageObject {
         try {orgtype_box.waitUntilClickable();
             act.moveToElement(orgtype_box).click().pause(Duration.ofSeconds(2)).sendKeys(dataTable.get("org type"),Keys.DOWN,Keys.RETURN).build().perform();}
         catch (Exception e){
-            log.warn("Unable to fill in the Org type -->"+e);
+            log.error("Unable to fill in the Org type -->"+e);
             Assert.fail();
         }
     }

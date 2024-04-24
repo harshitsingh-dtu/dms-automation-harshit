@@ -27,7 +27,7 @@ Feature: Validation for Query Builder
     And User will be redirected to Add Edit query screen
     When User gives the query name on Add Edit screen
       |query name|
-      |auto_test___|
+      |auto_test123|
     And User clicks on Add query block
     And User selects the field operator and value
       |field|operator|value|

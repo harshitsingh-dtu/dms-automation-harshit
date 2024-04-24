@@ -1,8 +1,6 @@
 @smoke
 @dmsphase2
-
-
-
+@document_type=3-way
   Feature: User should be able to add general terms based on selected participants
 
     @TC-2109

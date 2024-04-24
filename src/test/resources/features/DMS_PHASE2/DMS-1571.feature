@@ -1,5 +1,6 @@
 @smoke
 @dmsphase2
+@document_type=3-way
 Feature: Validate Create New Document functionality for Doc type - DN
 
 

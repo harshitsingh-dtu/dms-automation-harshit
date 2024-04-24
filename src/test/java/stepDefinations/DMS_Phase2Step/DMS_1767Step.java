@@ -31,7 +31,7 @@ public class DMS_1767Step extends PageObject {
     public void Check_if_above_combination_is_present_or_not_if_present_then_remove_it(DataTable table){
         DMS1767RequestsDocumentCreationPageObject.checkCombination_present(table);
     }
-    @When("User will input LEI, Org type and Doc type mapping and click add")
+    @When("User will input LEI Org type and Doc type mapping and click add")
     public void User_will_input_LEI_Org_type_and_Doc_type_mapping_and_click_add(DataTable table){
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.docType(table);
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.select_LEI(table);

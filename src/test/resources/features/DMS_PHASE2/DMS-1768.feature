@@ -1,5 +1,5 @@
 @smoke
-
+@document_type=3-way
 Feature: DMS-1768 As a user, I should be able to view all requests on the listing screen
 
   @TC-2049

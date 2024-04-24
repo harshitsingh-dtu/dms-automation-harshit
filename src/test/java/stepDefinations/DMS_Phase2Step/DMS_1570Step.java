@@ -1,6 +1,7 @@
 package stepDefinations.DMS_Phase2Step;
 
 import PageObjects.DMS_PHASE2PageObject.DMS_1570PageObject;
+import PageObjects.DMS_PHASE2PageObject.DMS_1571PageObject;
 import PageObjects.DMS_PHASE2PageObject.DMS_1767PageObject;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
@@ -22,6 +23,7 @@ public class DMS_1570Step extends PageObject {
     DMS_1570PageObject DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject;
 
     DMS_1767PageObject DMS1767RequestsDocumentCreationPageObject;
+    DMS_1571PageObject dms1571PageObject;
 
     @Then("User will be able to see role mapping dropdown")
     public void User_will_be_able_to_see_role_mapping_dropdown(){
@@ -225,12 +227,14 @@ public class DMS_1570Step extends PageObject {
         }
         Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getClient1Filter().isVisible());
     }
-    @And("User will select parties all required parties")
-    public void User_will_select_parties_all_required_parties(DataTable table){
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.EnterPrimeBroker1(table);
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.randomEnterExecutingBroker1();
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.randomEnterClient1();
-    }
+//    @And("User will select parties all required parties")
+//    public void User_will_select_parties_all_required_parties(DataTable table){
+//        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.EnterPrimeBroker1(table);
+//        dms1571PageObject.randomEnterExecutingBroker1();
+//        dms1571PageObject.randomEnterClient1();
+//        dms1571PageObject.randomEnterPrimeBroker2();
+//        dms1571PageObject.randomEnterClient2();
+//    }
     @And("User will select document template from document template dropdown")
     public void User_will_select_document_template_from_document_template_dropdown(DataTable table){
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.SelectDocumentTemplate(table);

@@ -547,26 +547,26 @@ public class DMS_1569_Step extends PageObject
         single_edit_document_doc_type_dn_pageObject.select_document_status_filter(filter);
     }
 
-    @And("Verify elements for draft documents if user have VIEW_OWN permission only")
+    @And("Verify elements for draft documents if user have VIEW OWN permission only")
     public void verifyElementsForDraftDocumentsIfUserHaveVIEW_OWNPermissionOnly()
     {
         Assert.assertFalse(single_edit_document_doc_type_dn_pageObject.getDocument_edit_btn().isVisible());
     }
 
-    @And("Verify elements for enforced documents if user have VIEW_OWN permission only")
+    @And("Verify elements for enforced documents if user have VIEW OWN permission only")
     public void verifyElementsForEnforcedDocumentsIfUserHaveVIEW_OWNPermissionOnly()
     {
         Assert.assertFalse(single_edit_document_doc_type_dn_pageObject.getDocument_edit_btn().isVisible());
     }
 
-    @And("Verify elements for draft documents if user have VIEW_ALL permission only")
+    @And("Verify elements for draft documents if user have VIEW ALL permission only")
     public void verifyElementsForDraftDocumentsIfUserHaveVIEW_ALLPermissionOnly()
     {
         Assert.assertTrue(single_edit_document_doc_type_dn_pageObject.getDocument_edit_btn().isVisible());
 
     }
 
-    @And("Verify elements for enforced documents if user have VIEW_ALL permission only")
+    @And("Verify elements for enforced documents if user have VIEW ALL permission only")
     public void verifyElementsForEnforcedDocumentsIfUserHaveVIEW_ALLPermissionOnly()
     {
         Assert.assertTrue(single_edit_document_doc_type_dn_pageObject.getDocument_edit_btn().isVisible());

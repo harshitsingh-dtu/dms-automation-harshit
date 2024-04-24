@@ -1,5 +1,5 @@
 @smoke
-@document_type=4-way
+
 @document_type=3-way
 
 Feature: DMS-1770 Requests Notification System

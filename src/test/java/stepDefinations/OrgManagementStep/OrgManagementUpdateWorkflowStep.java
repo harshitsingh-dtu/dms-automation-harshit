@@ -103,13 +103,6 @@ public class OrgManagementUpdateWorkflowStep extends PageObject {
     }
 
 
-    @Then("In the LEI Org type status table, Doc type column should be visible")
-    public void in_the_lei_org_type_status_table_doc_type_column_should_be_visible() {
-        // Write code here that turns the phrase above into concrete actions
-        throw new io.cucumber.java.PendingException();
-    }
-
-
 
     @Given("Below the Organisation information section, Doc type Filter should be visible")
     public void below_the_organisation_information_section_doc_type_filter_should_be_visible() {

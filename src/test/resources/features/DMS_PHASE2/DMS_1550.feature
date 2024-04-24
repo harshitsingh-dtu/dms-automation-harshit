@@ -1,13 +1,12 @@
-@dmsphase2
 @document_type=3-way
 @smoke
-@DMS-1569
+@DMS-1550
 Feature: DMS-1550 As a user, I should be able to edit or view  documents according to assigned roles and document types
   Background:
     Given User is on document listing screen
 
       @TC-2000
-      Scenario: Only 4 Way Documents visible, When DN_VIEW_OWN permissions are not assigned
+      Scenario: Only 4 Way Documents visible When DN VIEW OWN permissions are not assigned
         And User clicks on User management
         And User reaches the User Management screen
         And User will search for the User

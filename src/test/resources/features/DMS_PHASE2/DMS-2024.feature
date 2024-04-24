@@ -1,6 +1,6 @@
 @smoke
 @dmsphase2
-
+@document_type=3-way
 
 Feature: Validate User should be able to add fund/s to a new document for every client
 

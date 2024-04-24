@@ -1,6 +1,6 @@
 @smoke
 @dmsphase2
-
+@document_type=3-way
 Feature: Validation Query Builder changes as per Doc type level
 
   @TC-1910

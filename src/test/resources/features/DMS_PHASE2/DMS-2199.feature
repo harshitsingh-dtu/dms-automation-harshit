@@ -1,6 +1,6 @@
 @smoke
 @dmsphase2
-
+@document_type=3-way
 Feature: Verify User should be able to add an already existing USP Rider to a document
 
   @TC-2343

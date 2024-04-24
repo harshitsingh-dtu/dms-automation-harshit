@@ -1,6 +1,6 @@
 @smoke
 @dmsphase2
-
+@document_type=3-way
 
 
 Feature: Verify User should be able to filter document listings through the user's email ID ( Graph QL Changes)

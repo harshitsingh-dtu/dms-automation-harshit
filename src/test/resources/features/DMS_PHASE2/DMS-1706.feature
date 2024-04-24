@@ -1,5 +1,4 @@
 @smoke
-@document_type=4-way
 @document_type=3-way
 
 Feature: DMS-1706 Authenticate document type wise role

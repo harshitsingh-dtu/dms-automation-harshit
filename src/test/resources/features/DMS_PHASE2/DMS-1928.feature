@@ -1,6 +1,6 @@
 @smoke
 @dmsphase2
-
+@document_type=3-way
 Feature: User should be able to open the details of any request directly from the listing screen
 
 #  Data Should be Present for Used User and need to set data for regect and approve cases

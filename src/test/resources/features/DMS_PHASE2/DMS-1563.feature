@@ -1,5 +1,4 @@
 @smoke
-@document_type=4-way
 @document_type=3-way
 @approval_group
 @approval_matrix
