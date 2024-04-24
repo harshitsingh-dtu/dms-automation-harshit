@@ -142,7 +142,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade AuthLines01;
     @FindBy(xpath = "//div[@class='title'][2]/span")
     private WebElementFacade AuthLines02;
-    @FindBy(xpath = "//button[text()=\"Document Terms\"]")
+    @FindBy(xpath = "//button[text()=\"Document Terms\" or text()=\"Document terms\"]")
     private WebElementFacade DocumentTerms;
     @FindBy(xpath = "(//button[text()=\"Document Terms\"])[2]")
     private WebElementFacade DocumentTermstab;
