@@ -151,6 +151,8 @@ public class DMS_1548_PageObject extends PageObject {
     private List<WebElementFacade> org_names_on_Approval_Matrix_listing_screen;
     @FindBy(xpath = "//tr//td[2]")
     private List<WebElementFacade> org_names_on_Document_Template_listing_screen;
+    @FindBy(xpath = "//div[text()='USP Rider Template']")
+    private WebElementFacade USP_rider_Template_tab;
 
     public void Search_product_group(List<String> product_groups) {
         try {

@@ -15,7 +15,6 @@ Feature: Validate User should be able to add fund/s to a new document for every 
     And User will Enter input for Acting As
       |Acting AS |
       |EB   |
-#    Then User is able to see Select parties section with PrimeBroker-1 and ExecutingBroker-1 and Client-1 filters with +Add Fund Button
     Then User is able to see Selected Parties and filters according to DocType
 
 
@@ -29,7 +28,6 @@ Feature: Validate User should be able to add fund/s to a new document for every 
     And User will Enter input for Acting As
       |Acting AS |
       |PB   |
-#    Then User is able to see Select parties section with PrimeBroker-1 and PrimeBroker-2 and Client-2 and Client-1 filters with +Add Fund Button
     Then User is able to see Selected Parties and filters according to DocType
 
 
@@ -43,7 +41,6 @@ Feature: Validate User should be able to add fund/s to a new document for every 
     And User will Enter input for Acting As
       |Acting AS |
       |PB   |
-#    Then User is able to see Select parties section with PrimeBroker-1 and PrimeBroker-2 and Client-2 and Client-1 filters with +Add Fund Button
     Then User is able to see Selected Parties and filters according to DocType
     And User will click on Add Funds Button then should be able to see side window for Funds
 
@@ -57,14 +54,13 @@ Feature: Validate User should be able to add fund/s to a new document for every 
     And User will Enter input for Acting As
       |Acting AS |
       |PB   |
-#    Then User is able to see Select parties section with PrimeBroker-1 and PrimeBroker-2 and Client-2 and Client-1 filters with +Add Fund Button
     Then User is able to see Selected Parties and filters according to DocType
     And User will click on Add Funds Button then able to see all the elements on side window for Funds
 
 
 
   @TC-2214
-  Scenario: Verify User is able to Search using LEI ID on Funds side wiondow
+  Scenario: Verify User is able to Search using LEI ID on Funds side window
     Given User is on Document Page
     When User will click on +Create new document button and redirected to Create new document screen
     And User will Enter input for Document type
@@ -73,7 +69,6 @@ Feature: Validate User should be able to add fund/s to a new document for every 
     And User will Enter input for Acting As
       |Acting AS |
       |PB   |
-#    Then User is able to see Select parties section with PrimeBroker-1 and PrimeBroker-2 and Client-2 and Client-1 filters with +Add Fund Button
     Then User is able to see Selected Parties and filters according to DocType
     And User will click on Add Funds Button then able to see all the elements on side window for Funds
     And User is click on Search Box and Search for LEI then able to see Correspondence searched Result
@@ -91,7 +86,6 @@ Feature: Validate User should be able to add fund/s to a new document for every 
     And User will Enter input for Acting As
       |Acting AS |
       |PB   |
-#    Then User is able to see Select parties section with PrimeBroker-1 and PrimeBroker-2 and Client-2 and Client-1 filters with +Add Fund Button
     Then User is able to see Selected Parties and filters according to DocType
     And User will click on Add Funds Button then able to see all the elements on side window for Funds
     And User is click on Search Box and Search for LEI then able to see Correspondence searched Result
@@ -109,7 +103,6 @@ Feature: Validate User should be able to add fund/s to a new document for every 
     And User will Enter input for Acting As
       |Acting AS |
       |PB   |
-#    Then User is able to see Select parties section with PrimeBroker-1 and PrimeBroker-2 and Client-2 and Client-1 filters with +Add Fund Button
     Then User is able to see Selected Parties and filters according to DocType
     And User will click on Add Funds Button then able to see all the elements on side window for Funds
     And User will click on Search Box and able to randomally select multiple LEIs
@@ -125,7 +118,6 @@ Feature: Validate User should be able to add fund/s to a new document for every 
     And User will Enter input for Acting As
       |Acting AS |
       |PB   |
-#    Then User is able to see Select parties section with PrimeBroker-1 and PrimeBroker-2 and Client-2 and Client-1 filters with +Add Fund Button
     Then User is able to see Selected Parties and filters according to DocType
     And User will click on Add Funds Button then able to see all the elements on side window for Funds
     And User will click on Search Box then able to see Funds List in search box
@@ -140,7 +132,6 @@ Feature: Validate User should be able to add fund/s to a new document for every 
     And User will Enter input for Acting As
       |Acting AS |
       |PB   |
-#    Then User is able to see Select parties section with PrimeBroker-1 and PrimeBroker-2 and Client-2 and Client-1 filters with +Add Fund Button
     Then User is able to see Selected Parties and filters according to DocType
     And User will click on Add Funds Button then able to see all the elements on side window for Funds
     And User will click on Search Box and able to randomally select multiple LEIs
@@ -157,7 +148,6 @@ Feature: Validate User should be able to add fund/s to a new document for every 
     And User will Enter input for Acting As
       |Acting AS |
       |PB   |
-#    Then User is able to see Select parties section with PrimeBroker-1 and PrimeBroker-2 and Client-2 and Client-1 filters with +Add Fund Button
     Then User is able to see Selected Parties and filters according to DocType
     And User will click on Add Funds Button then able to see all the elements on side window for Funds
     And User is click on Search Box and Search for LEI that doesn't exist in the System then able to see Add button Along with Correspondence searched Result
@@ -175,7 +165,6 @@ Feature: Validate User should be able to add fund/s to a new document for every 
     And User will Enter input for Acting As
       |Acting AS |
       |PB   |
-#    Then User is able to see Select parties section with PrimeBroker-1 and PrimeBroker-2 and Client-2 and Client-1 filters with +Add Fund Button
     Then User is able to see Selected Parties and filters according to DocType
     And User will click on Add Funds Button then able to see all the elements on side window for Funds
     And User will click on Search Box and select some LEIs then able to see Selected Funds in the Added Funds list section
@@ -191,7 +180,6 @@ Feature: Validate User should be able to add fund/s to a new document for every 
     And User will Enter input for Acting As
       |Acting AS |
       |PB   |
-#    Then User is able to see Select parties section with PrimeBroker-1 and PrimeBroker-2 and Client-2 and Client-1 filters with +Add Fund Button
     Then User is able to see Selected Parties and filters according to DocType
     And User will click on Add Funds Button then able to see all the elements on side window for Funds
     And User clicks on the search box, enters a non-existent LEIs, clicks 'Add' button, and views the selected LEIs in the 'Added Funds List' section
@@ -212,7 +200,6 @@ Feature: Validate User should be able to add fund/s to a new document for every 
     And User will Enter input for Acting As
       |Acting AS |
       |PB   |
-#    Then User is able to see Select parties section with PrimeBroker-1 and PrimeBroker-2 and Client-2 and Client-1 filters with +Add Fund Button
     Then User is able to see Selected Parties and filters according to DocType
     And User will click on Add Funds Button then able to see all the elements on side window for Funds
     And User will click on Search Box and select some LEIs then able to see Selected Funds in the Added Funds list section
@@ -237,7 +224,6 @@ Feature: Validate User should be able to add fund/s to a new document for every 
     And User will Enter input for Acting As
       |Acting AS |
       |PB   |
-#    Then User is able to see Select parties section with PrimeBroker-1 and PrimeBroker-2 and Client-2 and Client-1 filters with +Add Fund Button
     Then User is able to see Selected Parties and filters according to DocType
     And User will click on Add Funds Button then able to see all the elements on side window for Funds
     And User will click on Search Box and select some LEIs then able to see Selected Funds in the Added Funds list section
@@ -259,7 +245,6 @@ Feature: Validate User should be able to add fund/s to a new document for every 
     And User will Enter input for Acting As
       |Acting AS |
       |PB   |
-#    Then User is able to see Select parties section with PrimeBroker-1 and PrimeBroker-2 and Client-2 and Client-1 filters with +Add Fund Button
     Then User is able to see Selected Parties and filters according to DocType
     And User will click on Add Funds Button then able to see all the elements on side window for Funds
     And User will click on Search Box and select some LEIs then able to see Selected Funds in the Added Funds list section
@@ -283,7 +268,6 @@ Feature: Validate User should be able to add fund/s to a new document for every 
     And User will Enter input for Acting As
       |Acting AS |
       |PB   |
-#    Then User is able to see Select parties section with PrimeBroker-1 and PrimeBroker-2 and Client-2 and Client-1 filters with +Add Fund Button
     Then User is able to see Selected Parties and filters according to DocType
     And User will click on Add Funds Button then able to see all the elements on side window for Funds
     And User will click on Search Box and select some LEIs then able to see Selected Funds in the Added Funds list section

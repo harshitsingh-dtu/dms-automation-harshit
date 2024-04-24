@@ -91,8 +91,8 @@ Feature: User should be able to open the details of any request directly from th
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on the Approval Access Request screen
     And User will Enter Status and able to see ApproveReject button under Action Column
-    |Status|
-    |Pending|
+      |Status|
+      |Pending|
 
     @TC-2060
   Scenario: Validate View Details button is visible on Approval Access Request screen with the required roles and Permissions

@@ -4,7 +4,7 @@
 Feature: Validation Query Builder changes as per Doc type level
 
   @TC-1910
-#  // field and value should be same for all Steps
+#  // field and value should be same for both Steps (for all cases)
   Scenario:Verify User is able to Create Query block using DN doc type
     Given User is on the all document screen
     And user clicks on the Add Edit query button, the query drawer will open
@@ -16,8 +16,8 @@ Feature: Validation Query Builder changes as per Doc type level
       |field|
       |Document Type|
     And User will select operator and value
-    |operator|value|
-    |= |4 Way|
+      |operator|value|
+      |= |4 Way|
     Then User clicks on Apply, and reach the all documents listing screen
     And User will able to see Selected field and Value for Respective field
       |field| value|
@@ -137,9 +137,9 @@ Feature: Validation Query Builder changes as per Doc type level
     Given User is on the all document screen
     When User Click on Column Selection button
     Then User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
-    |Column Name|
-    |EB-1 LEI ID   |
-    |EB-1 LEI Name|
+      |Column Name|
+      |EB-1 LEI ID   |
+      |EB-1 LEI Name|
 
 @TC-1939
 Scenario: Validate the data for doc type 4 way with both org type EB filters from the column selection
@@ -151,15 +151,15 @@ Scenario: Validate the data for doc type 4 way with both org type EB filters fro
       |EB-1 LEI Name|
       |Document Type     |
     And User will select LEI's for EB-1 LEI ID filter
-    |EB-1 LEI ID               |
-    |98450066A1VDEEEFBD98      |
+      |EB-1 LEI ID               |
+      |9845006A08EE0WIEA992      |
     And User will select LEI's Name for EB-1 LEI Name filter
-    |EB LEI Name            |
-    |1355 STORM PARKWAY LLC |
-    |Acuitas Group Holdings LLC|
+      |EB LEI Name            |
+      |1355 STORM PARKWAY LLC |
+      |Acuitas Group Holdings LLC|
     Then User will Select doctype 4 Way and able to see No record found message on all Document Screen Because EB does't exist for 4 Way
-    |Doc type|
-    |4 way   |
+      |Doc type|
+      |4 way   |
 
 @TC-1940
   Scenario: Validate the data for doc type DN with both org type EB filters from the column selection
@@ -172,7 +172,7 @@ Scenario: Validate the data for doc type 4 way with both org type EB filters fro
       |Document Type     |
     And User will select LEI's for EB-1 LEI ID filter
       |EB-1 LEI ID               |
-      |549300TVVMO4C1HNSG64      |
+      |213800327M9B4D9S1553      |
     And User will select LEI's Name for EB-1 LEI Name filter
       |EB LEI Name|
       |ANAND BHAWAN           |
@@ -191,12 +191,13 @@ Scenario: Validate the data for doc type 4 way with both org type EB filters fro
       |EB-1 LEI ID  |
     And user will select LEI's for for Client-1 LEI ID filter
       |Client-1 LEI ID |
-      |213800327M9B4D9S1553|
+      |9845008BSEED6B1A9984|
     Then User will able to see Correspondence result for selected LEI's
       |field| value|
-      |Client-1 LEI ID|213800327M9B4D9S1553|
+      |Client-1 LEI ID|9845008BSEED6B1A9984|
 
 @TC-1943
+#  Selected value for initiator filter and value for check result Should be same
   Scenario: Validate if initiator filter (column selection) is displaying unique values
     Given User is on the all document screen
     When User Click on Column Selection button

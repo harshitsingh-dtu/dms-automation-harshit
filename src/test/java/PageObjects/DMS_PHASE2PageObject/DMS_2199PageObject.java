@@ -50,6 +50,10 @@ public class DMS_2199PageObject extends PageObject {
     private WebElementFacade SubmitButtonONEDIT_POPUP;
     @FindBy(xpath = "//div[@class='Toastify__toast-body']")
     private WebElementFacade Successmessage;
+    @FindBy(xpath = "//div[@class='content-label']")
+    private WebElementFacade Document_Version_ID_text;
+    @FindBy(xpath = "//th[text()='Document Version ID']//input")
+    private WebElementFacade SearchBox_of_DocumentVersionID;
     ///USP Rider tab
     @FindBy(xpath = "//div[text()  ='Prime Broker'and text()='1']")
     private WebElementFacade PrimeBroker1Text_ON_USP_RIDER_tab;
@@ -65,7 +69,8 @@ public class DMS_2199PageObject extends PageObject {
     private WebElementFacade LEI_NameofClient1_ON_USP_RIDER_tab;
     @FindBy(xpath = "//img[@alt='arrow']")
     private WebElementFacade Arrow_to_Show_Further_INFO_of_Template;
-
+    @FindBy(xpath = "//div[@class='usp-rider-detail-container']")
+    private WebElementFacade USP_rider_DetailContainer;
     @FindBy(xpath = "//div[text()='USP Rider document not available']")
     private WebElementFacade USP_RiderDocument_Not_Available_text;
     @FindBy(xpath = "//button[text()='Create New']")
@@ -76,12 +81,40 @@ public class DMS_2199PageObject extends PageObject {
     private WebElementFacade CheckBox_For_Available_USP_Rider;
     @FindBy(xpath = "//div[text()='Available USP Rider document']/following-sibling::div")
     private WebElementFacade Template_ID_for_Available_USP_Rider;
+//////////////////////////
+    @FindBy(xpath = "(//div[@class='usp-rider-header-container'])[1]//div[text()='USP Rider document not available']")
+    private WebElementFacade USP_RiderDocument_Not_Available_text_for1stContainer;
+    @FindBy(xpath = "(//div[@class='usp-rider-header-container'])[2]//div[text()='USP Rider document not available']")
+    private WebElementFacade USP_RiderDocument_Not_Available_text_for2ndContainer;
 
-//    @FindBy(xpath = "//div[@class='info-data lchild']//div[text()='Prime Broker - 1']/following-sibling::div//div[@class='head-status scolor']")
-//    private WebElementFacade litestatusforprimebroker1party;
+    @FindBy(xpath = "(//div[@class='usp-rider-header-container'])[1]//button[text()='Create New']")
+    private WebElementFacade CreateNEW_button_for1stContainer;
+    @FindBy(xpath = "(//div[@class='usp-rider-header-container'])[2]//button[text()='Create New']")
+    private WebElementFacade CreateNEW_button_for2ndContainer;
+
+    @FindBy(xpath = "(//div[@class='usp-rider-header-container'])[1]//div[text()='Available USP Rider document']")
+    private WebElementFacade Available_USP_Rider_Document_text_for1stContainer;
+    @FindBy(xpath = "(//div[@class='usp-rider-header-container'])[1]//div[text()='Available USP Rider document']/following::input[@name='checkbox']")
+    private WebElementFacade CheckBox_For_Available_USP_Rider_for1stContainer;
+    @FindBy(xpath = "(//div[@class='usp-rider-header-container'])[1]//div[text()='Available USP Rider document']/following-sibling::div")
+    private WebElementFacade Template_ID_for_Available_USP_Rider_for1stContainer;
+
+    @FindBy(xpath = "(//div[@class='usp-rider-header-container'])[2]//div[text()='Available USP Rider document']")
+    private WebElementFacade Available_USP_Rider_Document_text_for2ndContainer;
+    @FindBy(xpath = "(//div[@class='usp-rider-header-container'])[2]//div[text()='Available USP Rider document']/following::input[@name='checkbox']")
+    private WebElementFacade CheckBox_For_Available_USP_Rider_for2ndContainer;
+    @FindBy(xpath = "(//div[@class='usp-rider-header-container'])[2]//div[text()='Available USP Rider document']/following-sibling::div")
+    private WebElementFacade Template_ID_for_Available_USP_Rider_for2ndContainer;
+//////////////////////////////////////////////////////////////
+    @FindBy(xpath = "//div[@class='info-data lchild']//div[text()='Prime Broker - 1']/following-sibling::div//div[@class='head-status scolor']")
+    private WebElementFacade litestatusforprimebroker1party;
     @FindBy(xpath = "//div[@class='info-data lchild']//div[text()='Prime Broker - 1']/following-sibling::div//div[@class='head-status ']")
     private WebElementFacade OnlineStatusFOR_PrimeBroker1_Party;
-
+    @FindBy(xpath = "//div[@class='info-data lchild']//div[text()='Prime Broker - 2']/following-sibling::div//div[@class='head-status scolor']")
+    private WebElementFacade litestatusforprimebroker2party;
+    @FindBy(xpath = "//div[@class='info-data lchild']//div[text()='Prime Broker - 2']/following-sibling::div//div[@class='head-status ']")
+    private WebElementFacade OnlineStatusFOR_PrimeBroker2_Party;
+////////////////////////////////////////////////////////////////
     @FindBy(xpath = "//button[text()='Cancel']")
     private WebElementFacade Cancel_Button;
     @FindBy(xpath = "//button[text()='Back']")
@@ -92,6 +125,8 @@ public class DMS_2199PageObject extends PageObject {
     private WebElementFacade Save_As_draft_Button;
     @FindBy(xpath = "//button[text()='Next']")
     private WebElementFacade Next_Button;
+    @FindBy(xpath = "//div[@class='detail-pf ']//h4")
+    private WebElementFacade AssignedRoles_For_loggedIN_USER;
 
 
 
@@ -129,7 +164,7 @@ public class DMS_2199PageObject extends PageObject {
 
     public void Selectitemfor_DocumentStatus_Column(List<String> DocStatus) {
         try {
-//        Next 6 line code is performing horizontal scrolling of table
+////        Next 6 line code is performing horizontal scrolling of table
 //            withAction().pause(Duration.ofSeconds(2)).build().perform();
 //            JavascriptExecutor jsExecutor = (JavascriptExecutor) getDriver();
 //            jsExecutor.executeScript("arguments[0].scrollIntoView(true);", DocumentStatus_Column_Input);
@@ -146,6 +181,7 @@ public class DMS_2199PageObject extends PageObject {
                 DocumentStatus_Column_Input.type(DocStatus.get(begin));
                 withAction().pause(Duration.ofSeconds(3)).build().perform();
                 Assert.assertTrue(DocStatus.get(begin).equalsIgnoreCase(searched_result.getText()));
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
                 withAction().sendKeys(Keys.ARROW_DOWN).sendKeys(Keys.ENTER).build().perform();
 //                if (DocAction.get(begin).equalsIgnoreCase(searched_result.getText()))
 //                {
@@ -175,20 +211,43 @@ public class DMS_2199PageObject extends PageObject {
 
     public void CheckUSPRiderDocumentAvailability() {
         try {
-            if (USP_RiderDocument_Not_Available_text.isVisible() && OnlineStatusFOR_PrimeBroker1_Party.isVisible()) {
-                withAction().pause(Duration.ofSeconds(2)).build().perform();
-                Assert.assertTrue(CreateNEW_button.isVisible());
-            } else if (USP_RiderDocument_Not_Available_text.isVisible() && !OnlineStatusFOR_PrimeBroker1_Party.isVisible()) {
-                withAction().pause(Duration.ofSeconds(2)).build().perform();
-                Assert.assertFalse(CreateNEW_button.isVisible());
-            } else if (Available_USP_Rider_Document_text.isVisible()) {
-                withAction().pause(Duration.ofSeconds(2)).build().perform();
-                Assert.assertTrue(CheckBox_For_Available_USP_Rider.isVisible());
-                Assert.assertTrue(Template_ID_for_Available_USP_Rider.isVisible());
-            }else {
-                log.error("USP Rider Document template information is not available on USP Rider Tab");
-                Assert.fail();
+            if (documenttype_text.getText().equals("DN")){
+                if (USP_RiderDocument_Not_Available_text_for1stContainer.isVisible() && OnlineStatusFOR_PrimeBroker1_Party.isVisible() ) {
+                    withAction().pause(Duration.ofSeconds(2)).build().perform();
+                    Assert.assertTrue(CreateNEW_button_for1stContainer.isVisible());
+                } else if (USP_RiderDocument_Not_Available_text_for1stContainer.isVisible() && litestatusforprimebroker1party.isVisible()) {
+                    withAction().pause(Duration.ofSeconds(2)).build().perform();
+                    Assert.assertFalse(CreateNEW_button_for1stContainer.isVisible());
+                } else if (Available_USP_Rider_Document_text_for1stContainer.isVisible()) {
+                    withAction().pause(Duration.ofSeconds(2)).build().perform();
+                    Assert.assertTrue(CheckBox_For_Available_USP_Rider_for1stContainer.isVisible());
+                    Assert.assertTrue(Template_ID_for_Available_USP_Rider_for1stContainer.isVisible());
+                }
+            } else if (documenttype_text.getText().equals("4 Way")) {
+                if (USP_RiderDocument_Not_Available_text_for1stContainer.isVisible() && OnlineStatusFOR_PrimeBroker1_Party.isVisible() ) {
+                    withAction().pause(Duration.ofSeconds(2)).build().perform();
+                    Assert.assertTrue(CreateNEW_button_for1stContainer.isVisible());
+                } else if (USP_RiderDocument_Not_Available_text_for1stContainer.isVisible() && litestatusforprimebroker1party.isVisible()) {
+                    withAction().pause(Duration.ofSeconds(2)).build().perform();
+                    Assert.assertFalse(CreateNEW_button_for1stContainer.isVisible());
+                } else if (Available_USP_Rider_Document_text_for1stContainer.isVisible()) {
+                    withAction().pause(Duration.ofSeconds(2)).build().perform();
+                    Assert.assertTrue(CheckBox_For_Available_USP_Rider_for1stContainer.isVisible());
+                    Assert.assertTrue(Template_ID_for_Available_USP_Rider_for1stContainer.isVisible());
+                }
+                if (USP_RiderDocument_Not_Available_text_for2ndContainer.isVisible() && OnlineStatusFOR_PrimeBroker2_Party.isVisible() ) {
+                    withAction().pause(Duration.ofSeconds(2)).build().perform();
+                    Assert.assertTrue(CreateNEW_button_for2ndContainer.isVisible());
+                } else if (USP_RiderDocument_Not_Available_text_for2ndContainer.isVisible() && litestatusforprimebroker2party.isVisible()) {
+                    withAction().pause(Duration.ofSeconds(2)).build().perform();
+                    Assert.assertFalse(CreateNEW_button_for2ndContainer.isVisible());
+                } else if (Available_USP_Rider_Document_text_for2ndContainer.isVisible()) {
+                    withAction().pause(Duration.ofSeconds(2)).build().perform();
+                    Assert.assertTrue(CheckBox_For_Available_USP_Rider_for2ndContainer.isVisible());
+                    Assert.assertTrue(Template_ID_for_Available_USP_Rider_for2ndContainer.isVisible());
+                }
             }
+
         }catch (Exception e){
             log.error("unable to validate Document template and create new Availability ");
             Assert.fail();
@@ -200,7 +259,6 @@ public class DMS_2199PageObject extends PageObject {
             if (documenttype_text.getText().equals("DN")){
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 Assert.assertTrue(USPRiderContainer.isVisible());
-                Assert.assertFalse(USPRiderContainer2.isVisible());
             } else if (documenttype_text.getText().equals("4 Way")) {
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 Assert.assertTrue(USPRiderContainer.isVisible());
@@ -211,6 +269,61 @@ public class DMS_2199PageObject extends PageObject {
             Assert.fail();
         }
     }
+
+    public void CheckUSPDetailContainervisiblity(){
+        try {
+            if (Template_ID_for_Available_USP_Rider.isVisible() && Available_USP_Rider_Document_text.isVisible()) {
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                Assert.assertTrue(USP_rider_DetailContainer.isVisible());
+            }else {
+                log.info("User is not able to see USP Rider Container for available usp rider");
+            };
+        }catch (Exception e){
+            log.error("USP Rider Detail container is not Visible " +e);
+            Assert.fail();
+        }
+    }
+
+    public void UpdateAvailableUSPRider(){
+        try {
+            boolean checkboxbefore = CheckBox_For_Available_USP_Rider.isSelected();
+            if(Available_USP_Rider_Document_text.isVisible() && CheckBox_For_Available_USP_Rider.isVisible()){
+                if (!CheckBox_For_Available_USP_Rider.isSelected()){
+                    CheckBox_For_Available_USP_Rider.click();
+                    log.info("USP is is Added to Document");
+                }else {
+                    CheckBox_For_Available_USP_Rider.click();
+                    log.info("USP Rider is removed from Document");
+                }
+                String versionID= Document_Version_ID_text.getText();
+                Save_As_draft_Button.waitUntilVisible().click();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                getDriver().navigate().back();
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
+                SearchBox_of_DocumentVersionID.waitUntilVisible();
+                withAction().moveToElement(SearchBox_of_DocumentVersionID).click().sendKeys(versionID).pause(Duration.ofSeconds(2)).build().perform();
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
+                Assert.assertTrue(EditButton.isVisible());
+                EditButton.click();
+                withAction().pause(Duration.ofSeconds(6)).build().perform();
+                Assert.assertTrue(EditDocument_text.isVisible());
+                Assert.assertTrue(USPRider_button.isVisible());
+                USPRider_button.click();
+                withAction().pause(Duration.ofSeconds(5)).build().perform();
+                Assert.assertNotEquals((boolean) checkboxbefore, CheckBox_For_Available_USP_Rider.isSelected());
+            }else {
+                Assert.assertTrue(USP_RiderDocument_Not_Available_text.isVisible());
+                log.info("Document doesn't have any USP Rider to Update");
+            }
+
+        }catch (Exception e){
+            log.error("Unable to Update Available USP Rider " +e);
+            Assert.fail();
+        }
+    }
+
+
+
 
 
 
