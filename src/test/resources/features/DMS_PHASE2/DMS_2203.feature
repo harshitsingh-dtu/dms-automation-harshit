@@ -3,7 +3,7 @@
 
 Feature: Verify that user is should be able to view and apply changes in a USP rider to the associated documents through the document listing screen.
 
-  @TC-2403
+  @TC-2403 @Test
   Scenario: Validate that USP status filter visible in column selection
     Given User is on the all document screen
     And User Click on Column Selection button
@@ -13,7 +13,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
 
 
     @TC-2404
-    Scenario: Validate user able to select/deselect USP status filter visible in column selection
+    Scenario: Validate user able to selectdeselect USP status filter visible in column selection
     Given User is on the all document screen
     And User Click on Column Selection button
     Then User will search for USP Rider column and able to select and deselect for checkbox
@@ -86,7 +86,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
     And User will able to see prominent Message and View button
 
   @TC-2581
-  Scenario: Validate prominent message is NOT visible for Document status other than Enforced/Draft
+  Scenario: Validate prominent message is NOT visible for Document status other than EnforcedDraft
     Given User is on the all document screen
     And User Click on Column Selection button
     Then User will search for USP Rider column and able to apply and able to see applied column on Listing Screen
@@ -100,7 +100,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
     And User will not be able to see prominent Message and View button
 
   @TC-2582
-  Scenario: Validate prominent message is NOT visible for USP status Up To Date and N/A
+  Scenario: Validate prominent message is NOT visible for USP status Up To Date and NA
     Given User is on the all document screen
     And User Click on Column Selection button
     Then User will search for USP Rider column and able to apply and able to see applied column on Listing Screen
@@ -146,7 +146,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
     Then User will Click on Close button and comparision window should be close and user will be on preview screen
 
   @TC-2584
-  Scenario: Validate Pop-up is visible when USP Status= New Update for edit Documents
+  Scenario: Validate Popup is visible when USP Status= New Update for edit Documents
     Given User is on the all document screen
     And User Click on Column Selection button
     Then User will search for USP Rider column and able to apply and able to see applied column on Listing Screen
@@ -182,7 +182,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
 
 
   @TC-2585
-  Scenario: Validate Pop-up elements visible when USP Status= New Update for edit Documents
+  Scenario: Validate Popup elements visible when USP Status New Update for edit Documents
     Given User is on the all document screen
     And User Click on Column Selection button
     Then User will search for USP Rider column and able to apply and able to see applied column on Listing Screen
@@ -218,7 +218,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
 
 
   @TC-2586
-  Scenario: Validate Pop-up is NOT visible when USP Status = Up To Update for edit Documents
+  Scenario: Validate Popup is NOT visible when USP Status  Up To Update for edit Documents
     Given User is on the all document screen
     And User Click on Column Selection button
     Then User will search for USP Rider column and able to apply and able to see applied column on Listing Screen
@@ -254,7 +254,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
 
 
   @TC-2587
-  Scenario: Validate Pop-up is NOT visible when USP Status = N/A for edit Documents
+  Scenario: Validate Popup is NOT visible when USP Status  NA for edit Documents
     Given User is on the all document screen
     And User Click on Column Selection button
     Then User will search for USP Rider column and able to apply and able to see applied column on Listing Screen
@@ -290,7 +290,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
 
 
   @TC-2589
-  Scenario: Validate Verify Pop-up is NOT visible when USP Status= New Update for actions other than edit Documents
+  Scenario: Validate Verify Popup is NOT visible when USP Status= New Update for actions other than edit Documents
     Given User is on the all document screen
     And User Click on Column Selection button
     Then User will search for USP Rider column and able to apply and able to see applied column on Listing Screen
@@ -316,7 +316,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
 
 
   @TC-2590
-  Scenario: Validate Pop-up functionality when No button is clicked (for Enforced Document)
+  Scenario: Validate Popup functionality when No button is clicked for Enforced Document
     Given User is on the all document screen
     And User Click on Column Selection button
     Then User will search for USP Rider column and able to apply and able to see applied column on Listing Screen
@@ -345,7 +345,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
 
 
   @TC-2591
-  Scenario: Validate USP Rider tab when No button is clicked on pop-up (for Enforced Document)
+  Scenario: Validate USP Rider tab when No button is clicked on pop-up for Enforced Document
     Given User is on the all document screen
     And User Click on Column Selection button
     Then User will search for USP Rider column and able to apply and able to see applied column on Listing Screen
@@ -376,7 +376,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
 
 
   @TC-2592
-  Scenario: Validate Pop-up functionality when No button is clicked (for Draft Document)
+  Scenario: Validate Popup functionality when No button is clicked for Draft Document
     Given User is on the all document screen
     And User Click on Column Selection button
     Then User will search for USP Rider column and able to apply and able to see applied column on Listing Screen
@@ -401,7 +401,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
 
 
   @TC-2593
-  Scenario: Validate USP Rider tab when No button is clicked on pop-up (for Draft Document)
+  Scenario: Validate USP Rider tab when No button is clicked on pop-up for Draft Document
     Given User is on the all document screen
     And User Click on Column Selection button
     Then User will search for USP Rider column and able to apply and able to see applied column on Listing Screen
@@ -428,7 +428,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
 
 
   @TC-2594
-  Scenario: Validate Pop-up functionality when Yes button is clicked  (for Enforced Document)
+  Scenario: Validate Popup functionality when Yes button is clicked  for Enforced Document
     Given User is on the all document screen
     And User Click on Column Selection button
     Then User will search for USP Rider column and able to apply and able to see applied column on Listing Screen
@@ -458,7 +458,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
 
 
   @TC-2595
-  Scenario: Validate Pop-up functionality when Yes button is clicked  (for Draft Document)
+  Scenario: Validate Popup functionality when Yes button is clicked  for Draft Document
     Given User is on the all document screen
     And User Click on Column Selection button
     Then User will search for USP Rider column and able to apply and able to see applied column on Listing Screen
@@ -515,7 +515,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
 
 
   @TC-2597
-  Scenario: Validate User is able to update USP Rider template from USP Rider tab (for Enforced Document)
+  Scenario: Validate User is able to update USP Rider template from USP Rider tab for Enforced Document
     Given User is on the all document screen
     And User Click on Column Selection button
     Then User will search for USP Rider column and able to apply and able to see applied column on Listing Screen

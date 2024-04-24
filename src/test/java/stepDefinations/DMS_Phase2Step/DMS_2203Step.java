@@ -49,9 +49,10 @@ public class DMS_2203Step extends PageObject {
     }
     @Then("User will click on Document version id and able to see Document Preview screen")
     public void User_will_click_on_Document_version_id_and_able_to_see_Document_Preview_screen(){
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
-        dms_2203PageObject.getFirst_DocumentVersion().click();
-        withAction().pause(Duration.ofSeconds(9)).build().perform();
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
+        withAction().moveToElement(dms_2203PageObject.getFirst_DocumentVersion()).click().pause(Duration.ofSeconds(2)).build().perform();
+//        dms_2203PageObject.getFirst_DocumentVersion().click();
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
         Assert.assertTrue(dms_2203PageObject.getDocumentPreview_text().isVisible());
     }
 
@@ -108,7 +109,7 @@ public class DMS_2203Step extends PageObject {
         dms2199pageobject.SelectActionType(dataTable);
         Assert.assertTrue(dms2199pageobject.getSubmitButtonONEDIT_POPUP().isVisible());
         dms2199pageobject.getSubmitButtonONEDIT_POPUP().click();
-        withAction().pause(Duration.ofSeconds(6)).build().perform();
+        withAction().pause(Duration.ofSeconds(9)).build().perform();
         Assert.assertTrue(dms_2203PageObject.getConfirmation_text_on_UpdatedUSPRider_POPUP().isVisible());
     }
 
@@ -133,9 +134,10 @@ public class DMS_2203Step extends PageObject {
     @And("User will Select Action type then Click on submit Button then able to see popup with all the element for updated USP Rider")
     public void User_will_Select_Action_type_then_Click_on_submit_Button_then_able_to_see_popup_with_all_the_element_for_updated_USP_Rider(DataTable dataTable){
         dms2199pageobject.SelectActionType(dataTable);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(dms2199pageobject.getSubmitButtonONEDIT_POPUP().isVisible());
         dms2199pageobject.getSubmitButtonONEDIT_POPUP().click();
-        withAction().pause(Duration.ofSeconds(6)).build().perform();
+        withAction().pause(Duration.ofSeconds(9)).build().perform();
         Assert.assertTrue(dms_2203PageObject.getConfirmation_text_on_UpdatedUSPRider_POPUP().isVisible());
         Assert.assertTrue(dms_2203PageObject.getUpdateAvailableForUSPtext_on_UpdatedUSPRider_POPUP().getText().contains("There is a new update available for USP attached to the document"));
         Assert.assertTrue(dms_2203PageObject.getForAskToViewAvailableUpdate_text_on_UpdatedUSPRider_POPUP().getText().contains("Would you like to view new available update."));
