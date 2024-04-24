@@ -27,7 +27,7 @@ public class ApprovalgroupUpdatePageObject extends PageObject {
     @FindBy(xpath = "//div[@class='header'][text()='Update approval group']")
     private WebElementFacade updateapprocalgrp_txt;
 
-    @FindBy(xpath = "//input[@placeholder='Search by Email id']")
+    @FindBy(xpath = "//input[@placeholder='Search by Email id' or @placeholder='Search by email id']")
 
     private WebElementFacade searchUser;
     String[] userstoAdd={"shashank.singhvi@ihsmarkit.com"};

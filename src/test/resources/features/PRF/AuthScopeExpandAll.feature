@@ -51,13 +51,30 @@ Scenario: User creates a new document and verifies Expand/Collapse All functiona
 
 Scenario: Validates the expand All functionality when all attributes are already expanded of Draft Document (Run TC-1 of DocumentCreation before this)
     Given User is on Document Page
-    Then User set the filter for which edit button should be visible
-        |filter|
-        |draft|
-    Then User clicks on edit icon
+    Then User clicks on Create New Document
+    Then User select document type,acting as
+        | Document Type | Acting As |
+        | 4 Way         | PB        |
+    When User select unique parties as Client1,PrimeBroker2
+        | Clients 1    | Prime Broker 2 |
+        |CHECKOUT PAYMENTS GROUP LIMITED |  Acuitas Group Holdings LLC    |
+    Then User clicks on Next button
     Then User clicks on Auth Scope Tab
+    Then User add Auth line in Auth Scope
+    * User will select Auth Product Group
+        | Auth Product Group |
+        | TestAutomationAuth |
+    And User adds Currencies
+    * User will input Auth Tenor value
+        | Auth Value |
+        | 3          |
+    * User will select tenor in Auth Tenor
+        | Auth Tenor |
+        | Years      |
+    And User clicks on Add Auth Line
     Then User clicks on Expand Icon
     Then User validates CollapseAll button
+    Then User clicks on Next button
 
 Scenario: Validates the expand All functionality when some attributes are already expanded of Draft Document (Run TC-1 of DocumentCreation before this)
     Given User is on Document Page

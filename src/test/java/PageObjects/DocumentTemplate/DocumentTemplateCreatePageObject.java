@@ -180,7 +180,7 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
-            approvalWorkflow_btn.waitUntilPresent();
+            PB1_participant.waitUntilClickable();
             switch (dataTable.get("Participants")) {
                 case "PB1":
                     dragAndDrop(PB1_participant, approvalSeq1);
