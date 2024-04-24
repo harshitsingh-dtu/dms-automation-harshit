@@ -3,6 +3,7 @@
 @approvalmatrix
 @approvalgroup
 @document_type=4-way
+@MR
 Feature: Workflows for create screen of Approval matrix
 
   @TC-1411
