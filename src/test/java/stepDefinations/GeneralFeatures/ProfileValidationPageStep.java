@@ -8,12 +8,17 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
+import org.openqa.selenium.interactions.Actions;
+
+import java.time.Duration;
 
 public class ProfileValidationPageStep extends PageObject {
     ProfilePageObject profilePageObject;
     @When("User is on Profile details screen")
     public void User_is_on_Profile_details_screen() {
         profilePageObject.openProfileDeatils();
+        Actions act = new Actions(getDriver());
+        act.pause(Duration.ofSeconds(3)).build().perform();
     }
     @And("User Click on edit icon")
     public void User_Click_on_edit_icon()
