@@ -57,7 +57,7 @@ Feature: Validation of Platform organisations functionality for platform service
     And User will click on the +Create new Org button on parent organisation screen
     When User search for organisation on Create new organisation screen
       | organisation Name / LEI's Name |
-      | Anand bhawan  |
+      | 0031 Holding B.V. |
     Then user will click on the Create new Button on Create new organisation screen
     And User fill required fileds organisation name, Addressline, Country, City and Postcode on  Create new organisation screen
       | organisation name | Addressline | Country | City | Postalcode |

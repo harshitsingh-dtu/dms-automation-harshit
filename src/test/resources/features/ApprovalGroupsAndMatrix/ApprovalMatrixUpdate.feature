@@ -9,7 +9,7 @@ Feature: Approval matrix update workflow
     Given user is on approval matrix listing screen
     When user searches for a approval matrix
       |approval matrix|
-      |osttra|
+      |CITIGROUP INC.  |
     Then user clicks on the update button
     And user reaches on the update screen of the approval matrix
 
@@ -18,7 +18,7 @@ Feature: Approval matrix update workflow
     Given user is on approval matrix listing screen
     When user searches for a approval matrix
       |approval matrix|
-      |osttra|
+      |CITIGROUP INC.  |
     Then user clicks on the update button
     Then User will see approval matrix information
     And User will see document action dropdown
@@ -29,7 +29,7 @@ Feature: Approval matrix update workflow
     Given user is on approval matrix listing screen
     When user searches for a approval matrix
       | approval matrix |
-      |osttra|
+      |CITIGROUP INC.  |
     And user clicks on the update button
     Then user will select document action and approval groups
       | Document Action    | approval groups  |
@@ -41,7 +41,7 @@ Feature: Approval matrix update workflow
     Given user is on approval matrix listing screen
     When user searches for a approval matrix
       | approval matrix |
-      |osttra|
+      |CITIGROUP INC.  |
     And user clicks on the update button
     Then User will search for the approval group to be removed from approval matrix and remove it
       |Document Action|approval groups|

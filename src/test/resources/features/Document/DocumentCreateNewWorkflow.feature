@@ -71,7 +71,7 @@ Feature: Workflow for Create New Document
     When Verify Document templates dropdown
     When Verify user is able to select Templates
       |Templates|
-      |Autotest|
+      |document template osttra|
 
   Scenario: Verify User is able to preview Document templates  while creating a new document
     Given User is on Document Page
@@ -101,7 +101,7 @@ Feature: Workflow for Create New Document
     When Verify Document templates dropdown
     When Verify user is able to select Templates
       |Templates|
-      |Autotest|
+      |document template osttra|
     When Verify user is able to see Template Preview
     When Verify ApprovalWorkflow , Enforcement Rule , Legal Term Text and dropdown button are visible of templates
     When verify prefilled data

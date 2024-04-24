@@ -35,7 +35,7 @@ Feature: Validation of Legal Users functionality for platform services
     Given Verifies the Legacy Users Page
     And user is able to Search for legacy user and set status on the legal users listing screen
       | Status      |Legacy username |
-      | Not created |12418|
+      | Not created |abhipsha.khandual|
     When User click on Create map in Platform button on the legal users listing screen
 #    And User click on the create new user in platform button on User does not exist POPUP
 #    All code written for above step is not used need to remove
@@ -44,7 +44,7 @@ Feature: Validation of Legal Users functionality for platform services
     And Fill data to create new Platform User
 #     Passing dynamic email in page object by random string
       |Email|first name|last name|
-      |123@gmail.com|name|last|
+      |12ddd3@gmail.com|name|last|
     Then user enter parent org on Create new platform user screen
       | Parent Org |
       | CITIGROUP INC.     |

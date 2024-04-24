@@ -8,7 +8,7 @@ Feature: Validation of User Management Edit Details Screen Elements
   Scenario: User Information should be visible on the Edit screen
     Given User is on User Management Edit Details screen
       |users|
-      |test user10|
+      |test user|
     Then User will see all the information
 
 
@@ -17,7 +17,7 @@ Feature: Validation of User Management Edit Details Screen Elements
     Given User is on the User onboarding screen
     When User will search for the User
       |User|
-      |test user10|
+      |test user|
     And User will reach on the Edit Details screen
     Then User can see role mapping,LEI,Org type actions
 
@@ -25,7 +25,7 @@ Feature: Validation of User Management Edit Details Screen Elements
   Scenario: verify active button on user service Edit screen
     Given User is on User Management Edit Details screen
       |users|
-      |test user10|
+      |test user|
     Then User can see Active in Active toggle button
 
 
@@ -33,7 +33,7 @@ Feature: Validation of User Management Edit Details Screen Elements
   Scenario: User should be able to see all the LEI's
     Given User is on User Management Edit Details screen
       |users|
-      |test user7|
+      |test user|
     When User will search lei on the screen Org LEI
       |Org LEI|
       |CITIGROUP INC.|
@@ -47,7 +47,7 @@ Feature: Validation of User Management Edit Details Screen Elements
     Given User is on the User onboarding screen
     When User will search for the User
       | User        |
-      | test user10 |
+      | test user|
     And User will reach on the Edit Details screen
     Then User will perform role mapping,Doc type,LEI,Org type actions
       |role mapping|Doc Type|LEI|Org type|
@@ -60,7 +60,7 @@ Feature: Validation of User Management Edit Details Screen Elements
     Given User is on the User onboarding screen
     And User will search for the User
       |User|
-      |test user10|
+      |test user|
     And User will reach on the Edit Details screen
     Then User is able to see role mapping dropdown
     And User is able to assign a role
@@ -78,10 +78,10 @@ Feature: Validation of User Management Edit Details Screen Elements
     Given User is on the User onboarding screen
     When User will set the organization,status,roles filters
       | organisation        | status | roles       |
-      | JPMORGAN CHASE & CO | Active | 4W_ORG_USER |
+      |citigroup | Active | 4W_ORG_USER |
     And User will search for the User
       | User       |
-      | test user1 |
+      | test user |
     And User will reach on the Edit Details screen
     Then User is able to see role mapping dropdown
     And User is able to remove a role
@@ -94,7 +94,7 @@ Feature: Validation of User Management Edit Details Screen Elements
     Given User is on the User onboarding screen
     And User will search for the User
       |User|
-      |test user7|
+      |test user|
     And User will reach on the Edit Details screen
     Then User checks LEIs,Doc Type and Orgtype dropdowns
     And User is able to select Doc type from Doc type dropdown
@@ -114,7 +114,7 @@ Feature: Validation of User Management Edit Details Screen Elements
   Scenario: verify edit/remove for LEI/Org Type on user management service Edit screen
     Given User is on User Management Edit Details screen
       |users|
-      |test user7|
+      |test user|
     Then User will search for LEI org type and remove it on the user management service edit screen
       | Org LEI        | Org type |
       | CITIGROUP INC. | PB        |

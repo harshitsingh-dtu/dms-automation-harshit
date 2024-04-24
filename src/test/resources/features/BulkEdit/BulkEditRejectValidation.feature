@@ -13,10 +13,10 @@ Feature: Workflow for Bulk Edit Reject Validation
       | 4 way   |
     Then User will select acting as LEIs for reject
       | Acting as      |
-      |254900SLCV8KI86BHL86 (PB)|
+      |254900SLCV8KI86BHL86 (Client)|
     And User will select approval group for reject
       | Approval Group |
-      |Osttra PB|
+      |dummy01|
     Then User clicks on Next button
     Then User selects all documents that needs to be rejected
     And click on Reject button

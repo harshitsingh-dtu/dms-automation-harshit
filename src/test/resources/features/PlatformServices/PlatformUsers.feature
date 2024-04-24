@@ -37,12 +37,12 @@ Feature: Validation of Platform Users functionality for platform services
     Given User redirects to the Platform users screen
     And User will Search for Platform user by Email on the Platform Users listing screen
       | Email |
-      | a@b.com |
+      |calvinl@traiana.com |
     And User will click view details button on the Platform Users listing screen
     When User Will Click Update Parent Button under Parent org Details Section on Platform User's Details Screen
     And User is able to Search Parent Org-Legal Entity by giving org name on Platform User's Details Screen
       | Org Name |
-      |Anand bhawan|
+      |citigroup|
     Then User is able to update parent for Required LEI's by Clicking on Select As Parent button
 
   Scenario: user is able to add new platform user on Platform User's Details Screen
@@ -51,10 +51,10 @@ Feature: Validation of Platform Users functionality for platform services
     When User will Enter User Email ID Create new platform users Screen
 #      Creating random mail using random string
       | User email ID |
-      | 123@gmail.com|
+      | 1ss23@gmail.com|
     And Click on Submit Button Create new platform users Screen
     Then User Will able to see user Details and Legacy details connected Section
     And User will Enter First name, Last name, Contact number and Parent org in the user details Section on Create new platform users Screen
       | First Name | Last Name | Contact Number | Parent Org |
-      | Tester     | Test      | 1979867799     |  ANAND BHAWAN |
+      | Tester     | Test      | 1979867799     |  citigroup |
     And User Will Click on Submit Button and respond the success popup
