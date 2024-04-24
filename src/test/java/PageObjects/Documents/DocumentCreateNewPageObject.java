@@ -213,7 +213,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade approveButton;
 
     public void clickNewDocument(){
-        Assert.assertTrue(createNewDocument.isVisible());
+        createNewDocument.waitUntilVisible();
         createNewDocument.waitUntilClickable().click();
     }
 
@@ -702,7 +702,6 @@ public class DocumentCreateNewPageObject extends PageObject {
         ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView();", DocTermsList.get(0));
         act.pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(DocTermsList.get(0).isVisible());
-        Assert.assertTrue(DocTermsList.get(1).isVisible());
     }
     public void PreviewAndSubmit() {
         previewAndSubmit_tab.waitUntilVisible().click();

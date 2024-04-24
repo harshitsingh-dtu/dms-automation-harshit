@@ -18,7 +18,7 @@ public class ProfileValidationPageStep extends PageObject {
     @And("User Click on edit icon")
     public void User_Click_on_edit_icon()
     {
-        profilePageObject.getEditicon().click();
+        profilePageObject.getEditicon().waitUntilVisible().click();
     }
 
     @And("User enter first & last name")

@@ -8,6 +8,7 @@ import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 import java.time.Duration;
@@ -51,7 +52,8 @@ public class ProductGroupAddNewPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            SelectAssetClass.click();
+            ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, 0)");
+            SelectAssetClass.waitUntilClickable().click();
             act.moveToElement(SelectAssetClass).click().sendKeys(dataTable.get("Asset Class")).pause(Duration.ofSeconds(2)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
         } catch (Exception e) {
@@ -64,7 +66,7 @@ public class ProductGroupAddNewPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            SelectProductFamily.click();
+            SelectProductFamily.waitUntilClickable().click();
             act.moveToElement(SelectProductFamily).click().sendKeys(dataTable.get("Product Family")).pause(Duration.ofSeconds(2)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
         } catch (Exception e) {
@@ -77,7 +79,7 @@ public class ProductGroupAddNewPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            SelectProduct.click();
+            SelectProduct.waitUntilClickable().click();
             act.moveToElement(SelectProduct).click().sendKeys(dataTable.get("Product")).pause(Duration.ofSeconds(2)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
         } catch (Exception e) {

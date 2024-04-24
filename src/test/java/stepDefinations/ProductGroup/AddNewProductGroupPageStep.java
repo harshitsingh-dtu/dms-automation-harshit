@@ -19,4 +19,10 @@ public class AddNewProductGroupPageStep extends PageObject {
         productGroupAddNewPageObject.clickAddNewProductGroup_AddProduct(table);
         productGroupAddNewPageObject.addProductLine_btn();
     }
+    @Then("User Add Asset Class, Product Family, Product to the Auth Scope")
+    public void user_asset_Details(DataTable table) {
+        productGroupAddNewPageObject.clickAddNewProductGroup_AddAssetClass(table);
+        productGroupAddNewPageObject.clickAddNewProductGroup_AddProductFamily(table);
+        productGroupAddNewPageObject.clickAddNewProductGroup_AddProduct(table);
+    }
 }

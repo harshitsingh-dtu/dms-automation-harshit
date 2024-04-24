@@ -10,7 +10,7 @@ Scenario: Validate the text change for lite user for new Document
     | 4 Way         | PB        |
   When User select unique parties as Client1,PrimeBroker2
     | Clients 1                      | Prime Broker 2 |
-    |CHECKOUT PAYMENTS GROUP LIMITED |  OSTTRA    |
+    |CHECKOUT PAYMENTS GROUP LIMITED |  ATLANTIC EQUITIES LLP    |
   Then User clicks on Next button
   Then User validate the "Notification recipient email ID" text
   Then User clicks on Next button
@@ -27,13 +27,16 @@ Scenario: Validate the text change for lite user for new Document
       | PB        |
     When User select unique parties as Client1,PrimeBroker2
       | Clients 1                      | Prime Broker 2 |
-      |CHECKOUT PAYMENTS GROUP LIMITED |  OSTTRA    |
+      |CHECKOUT PAYMENTS GROUP LIMITED |  ANAND BHAWAN  |
     Then User clicks on Next button
     Then User validate the "Notification recipient email ID" text
     Then User clicks on Cancel button
 
   Scenario: Validate the text change for lite user for an existing Document
     Given User is on Document Page
+    When User set the filter on the all document screen
+      |filter|
+      |draft |
     Then User clicks on edit icon
     Then User validate the "Notification recipient email ID" text
 

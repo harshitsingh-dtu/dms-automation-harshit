@@ -44,8 +44,12 @@ public class ProductGroupUpdatePageObject extends PageObject {
     private WebElementFacade CollapseAll_btn;
     @FindBy(xpath = "//img[@title='Delete']")
     private WebElementFacade Delete_icon;
+    @FindBy(xpath = "//div[@class='cross-icon delete']")
+    private WebElementFacade PG_Delete_btn;
     @FindBy(xpath = "//div[text()='There should be atleast one line to create this product group.']")
     private WebElementFacade warningText;
+    @FindBy(xpath = "//div[contains(text(),'No Record Found')]")
+    private WebElementFacade noRecordFound;
 
     public void clickProductGroupSearch_bar(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);

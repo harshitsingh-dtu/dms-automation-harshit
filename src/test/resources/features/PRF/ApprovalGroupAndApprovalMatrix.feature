@@ -1,13 +1,12 @@
-@document_type=4-way
-@PRF @DMS-958
+@PRF @DMS-958 @document_type=4-way
 Feature: Empty Approval group and approval matrix validations
 
 Scenario: User creates an empty approval group and add it to the approval matrix - This Testcase should run after ApprovalMatrix TC-1
     Given User is on create new approval group screen
     Then User is able to see filters of group name, organisation name, LEI, org type and next button
     And User generates unique the group name,organization name,LEI's,org type
-        | group name  | organization name     | LEI's                 | org type |
-        | Empty       | ATLANTIC EQUITIES LLP | ATLANTIC EQUITIES LLP | PB       |
+        | group name  | organization name     |doc type | LEI's                 | org type |
+        | Empty       | ATLANTIC EQUITIES LLP | 4 Way    |ATLANTIC EQUITIES LLP | PB       |
     And User clicks on Next button
     And User clicks on Cancel button
     And User validates for the Approval group name
@@ -30,13 +29,13 @@ Scenario: User creates an approval group with Users and add it to the approval m
     Given User is on create new approval group screen
     Then User is able to see filters of group name, organisation name, LEI, org type and next button
     And User generates unique the group name,organization name,LEI's,org type
-        | group name  | organization name   | LEI's                             | org type |
-        | Automation  | CITIGROUP INC. | CITIC Capital China Partners III, L.P. | client       |
+        | group name  | organization name   |doc type |  LEI's  | org type |
+        | Automation  | OSTTRA              | 4 Way   | OSTTRA  | Client       |
     Then clicks on next
     And user is redirected to second screen for new approval screen
     And User will search for the users to be added and add them
         |user|
-        |surbhi.singh2@osttra.com|
+        |pawan.kumar9@osttra.com|
     And  User will submit the changes after adding users to the approval group
     And User validates for the Approval group name
         |group name|
@@ -44,7 +43,7 @@ Scenario: User creates an approval group with Users and add it to the approval m
     Then user opens approval matrix screen
     When user searches for a approval matrix
         |approval matrix|
-        |CITIC Capital China Partners III, L.P.  |
+        |OSTTRA  |
     Then User validates the org type and clicks on Update button
         |org type|
         | client |
@@ -62,7 +61,7 @@ Scenario: User is  able to approve the Document when the User is in Approval gro
         | 4 Way         | Client        |
     When User select unique parties as Client1,PrimeBroker2
         | Clients 1    | Prime Broker 2 |
-        |CITIC Capital China Partners III, L.P.  |C R E Brooke Will Trust  |
+        | OSTTRA  |C R E Brooke Will Trust  |
     Then User clicks on Next button
     Then User adds the approval workflow
         | Participants | DocumentAction |
