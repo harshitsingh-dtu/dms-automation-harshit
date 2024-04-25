@@ -1,11 +1,14 @@
 @smoke
+@regression
+@document_type=4-way
+@document_type=3-way
 
 Feature: DMS-2201 USP Rider template should be added to the Preview/Submit and view as PDF version of the document
 
-  @TC-2375
-  Scenario: New Document -Verify USP rider tab is visible in the preview&Submit section submitting any document
+  @TC-2375 @TC-2382
+  Scenario: New Document Verify USP rider tab is visible in the preview and Submit section submitting any document
     Given User is on the all document screen
-    When User will click on +Create new document button and redirected to Create new document screen
+    When User will click on Create new document button and redirected to Create new document screen
     And User will Enter input for Document type
       |Doc Type |
       |DN   |
@@ -72,10 +75,12 @@ Feature: DMS-2201 USP Rider template should be added to the Preview/Submit and v
     And Clicks on Submit Button of Create USP Template screen
     And User will select checkbox of USP Rider ID and click next
     Then User will redirected to preview and submit screen
-    And USP Rider tab should be visible under preview and submit section
+    And USP Rider tab and view as PDF button should be visible under preview and submit section
+    And Click on view as PDF button on preview and submit screen
+    Then Corresponding information of USP Rider should be visible on view as PDF screen
 
-  @TC-2376
-  Scenario: Enforced Document -Verify USP rider tab is visible in the preview & Submit section submitting any document
+  @TC-2376 @TC-2379
+  Scenario: Enforced Document Verify USP rider tab is visible in the preview and Submit section submitting any document
     Given User is on the all document screen
     When User set the filter on document screen
       |filter|
@@ -112,10 +117,10 @@ Feature: DMS-2201 USP Rider template should be added to the Preview/Submit and v
       | Exclude CLS |
       | No          |
     And User will click on preview and submit tab
-    And USP Rider tab should be visible under preview and submit section
+    And USP Rider tab and view as PDF button should be visible under preview and submit section
 
   @TC-2377
-  Scenario: Draft Document -Verify USP rider tab is visible in the preview & Submit section submitting any document
+  Scenario: Draft Document Verify USP rider tab is visible in the preview and Submit section submitting any document
     Given User is on the all document screen
     When User set the filter on document screen
       |filter|
@@ -148,12 +153,12 @@ Feature: DMS-2201 USP Rider template should be added to the Preview/Submit and v
       | Exclude CLS |
       | No          |
     And User will click on preview and submit tab
-    And USP Rider tab should be visible under preview and submit section
+    And USP Rider tab and view as PDF button should be visible under preview and submit section
 
   @TC-2378
-  Scenario: For any Document Action -Verify USP rider tab data is same as preview & Submit section
+  Scenario: For any Document Action Verify USP rider tab data is same as preview and Submit section
     Given User is on the all document screen
-    When User will click on +Create new document button and redirected to Create new document screen
+    When User will click on Create new document button and redirected to Create new document screen
     And User will Enter input for Document type
       |Doc Type |
       |DN   |
@@ -224,9 +229,9 @@ Feature: DMS-2201 USP Rider template should be added to the Preview/Submit and v
     And Validate information present on USP Rider under preview and submit section and USP Rider tab should match
 
   @TC-2383
-  Scenario: For any Document Action -Verify USP Rider data format in preview & Submit section
+  Scenario: For any Document Action Verify USP Rider data format in preview and Submit section
     Given User is on the all document screen
-    When User will click on +Create new document button and redirected to Create new document screen
+    When User will click on Create new document button and redirected to Create new document screen
     And User will Enter input for Document type
       |Doc Type |
       |DN   |

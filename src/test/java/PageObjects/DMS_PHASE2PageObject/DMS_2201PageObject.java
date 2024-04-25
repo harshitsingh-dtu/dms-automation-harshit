@@ -61,6 +61,15 @@ public class DMS_2201PageObject extends PageObject {
     @FindBy(xpath = "//div[@class='fund-leis']//div")
     private WebElementFacade fundLEIName_UspPreviewSubmit;
 
+    @FindBy(xpath = "//button[text()='View as PDF']")
+    private WebElementFacade viewAsPDFButton_PreviewSubmitScreen;
+
+    @FindBy(xpath = "//li[text()='USP Rider']")
+    private WebElementFacade uspRiderText_ViewAsPDFScreen;
+
+    @FindBy(xpath = "//div[@class='usp-selection-div']//strong")
+    private WebElementFacade uspRiderId_ViewAsPDFScreen;
+
     public void validateInfo_BothUSPRiderTab(){
         try{
             String PrimeBrokerName_UspPreviewSubmit  = primeBrokerName_UspPreviewSubmit.getText().trim();

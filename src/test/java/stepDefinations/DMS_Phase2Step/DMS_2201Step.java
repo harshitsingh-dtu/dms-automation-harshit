@@ -8,6 +8,7 @@ import net.serenitybdd.core.pages.PageObject;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.Assert;
+import org.openqa.selenium.JavascriptExecutor;
 
 import java.time.Duration;
 
@@ -38,10 +39,11 @@ public class DMS_2201Step extends PageObject {
     public void User_will_redirected_to_preview_and_submit_screen(){
         Assert.assertTrue(dms2201PageObject.getFinalPreview_text().isVisible());
     }
-    @And("USP Rider tab should be visible under preview and submit section")
-    public void USP_Rider_tab_should_be_visible_under_preview_and_submit_section(){
+    @And("USP Rider tab and view as PDF button should be visible under preview and submit section")
+    public void USP_Rider_tab_and_view_as_PDF_button_should_be_visible_under_preview_and_submit_section(){
         Assert.assertTrue(dms2201PageObject.getUSPRiderTab_previewSubmit().isVisible());
-        log.info("USP Rider tab is visible");
+        Assert.assertTrue(dms2201PageObject.getViewAsPDFButton_PreviewSubmitScreen().isVisible());
+        log.info("USP Rider tab and View as PDF button is visible");
     }
     @Then("User should be redirected to edit screen for enforced documents")
     public void User_should_be_redirected_to_edit_screen_for_enforced_documents(){
@@ -75,5 +77,21 @@ public class DMS_2201Step extends PageObject {
         Assert.assertTrue(dms2201PageObject.getWordClauseText_UspPreviewSubmit().isVisible());
         Assert.assertTrue(dms2201PageObject.getFundLEIName_UspPreviewSubmit().isVisible());
         log.info("All corresponding information of USP Rider is visible on preview and submit screen");
+    }
+    @And("Click on view as PDF button on preview and submit screen")
+    public void Click_on_view_as_PDF_button_on_preview_and_submit_screen(){
+        dms2201PageObject.getViewAsPDFButton_PreviewSubmitScreen().click();
+    }
+    @Then("Corresponding information of USP Rider should be visible on view as PDF screen")
+    public void Corresponding_information_of_USP_Rider_should_be_visible_on_view_as_PDF_screen(){
+        JavascriptExecutor js = (JavascriptExecutor) getDriver();
+        js.executeScript("arguments[0].scrollIntoView(true);", dms2201PageObject.getUspRiderText_ViewAsPDFScreen());
+        Assert.assertTrue(dms2201PageObject.getPrimeBrokerName_UspPreviewSubmit().isVisible());
+        Assert.assertTrue(dms2201PageObject.getClientName_UspPreviewSubmit().isVisible());
+        Assert.assertTrue(dms2201PageObject.getUspRiderId_ViewAsPDFScreen().isVisible());
+        Assert.assertTrue(dms2201PageObject.getPbContactText_UspPreviewSubmit().isVisible());
+        Assert.assertTrue(dms2201PageObject.getWordClauseText_UspPreviewSubmit().isVisible());
+        Assert.assertTrue(dms2201PageObject.getFundLEIName_UspPreviewSubmit().isVisible());
+        log.info("All corresponding information of USP Rider is visible on view as PDF screen");
     }
 }
