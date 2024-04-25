@@ -173,7 +173,8 @@ public class DMS_2199PageObject extends PageObject {
 //            jsExecutor.executeScript("document.querySelector(\".document-listing.conditional-scrollable\").scrollLeft=10000");
 
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-            DocumentStatus_Column_Input.waitUntilClickable().click();
+            withAction().moveToElement(DocumentStatus_Column_Input).pause(Duration.ofSeconds(3)).click().build().perform();
+//            DocumentStatus_Column_Input.waitUntilClickable().click();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
 
             for (int begin=1;begin<DocStatus.size();begin++)

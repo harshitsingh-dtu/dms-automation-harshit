@@ -43,7 +43,7 @@ public class DMS_2199Step extends PageObject {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertTrue(dms2199pageobject.getEditButton().isVisible());
         dms2199pageobject.getEditButton().click();
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
         Assert.assertTrue(dms2199pageobject.getEditDocument_text().isVisible());
         Assert.assertTrue(dms2199pageobject.getUSPRider_button().isVisible());
     }
@@ -131,7 +131,8 @@ public class DMS_2199Step extends PageObject {
     }
 
     @Then("user is able to see Select parties section section with respective parties filters")
-    public void user_is_able_to_see_Select_parties_section_section_with_PrimeBroker1_and_PrimeBroker2_and_Client1_and_Client2_filters(){
+    public void user_is_able_to_see_Select_parties_section_section_with_respective_parties_filters(){
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertTrue(dms1571PageObject.getSelectparties_text().isVisible());
         Assert.assertTrue(dms1571PageObject.getPrimeBroker1Filter().isVisible());
         Assert.assertTrue(dms1571PageObject.getClient1Filter().isVisible());
@@ -169,10 +170,10 @@ public class DMS_2199Step extends PageObject {
 
     @Given("User will be on Profile details of user")
     public void User_will_be_on_Profile_details_of_user(){
-        withAction().pause(Duration.ofSeconds(6)).build().perform();
+        withAction().pause(Duration.ofSeconds(12)).build().perform();
         Assert.assertTrue(dms1553PageObject.getProfile_icon().isVisible());
         dms1553PageObject.getProfile_icon().click();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertTrue(dms1553PageObject.getProfile_Details().isVisible());
         dms1553PageObject.getProfile_Details().click();
     }

@@ -1168,7 +1168,7 @@ public class DMS_1570PageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
             Assert.assertTrue(documentTypeFilter.isVisible());
             withAction().moveToElement(documentTypeFilter).click().sendKeys(dataTable.get("Doc Type")).pause(Duration.ofSeconds(2)).build().perform();
             withAction().sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();

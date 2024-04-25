@@ -257,8 +257,11 @@ public class DMS_1707PageObject extends PageObject {
 
     public void CheckFilterOnListingScreen(List<String> filter) {
         try {
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             for (int begin = 1; begin < filter.size(); begin++) {
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
                 WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + filter.get(begin) + "']"));
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
                 Assert.assertTrue(filterOnListingScreen.isDisplayed());
             }
         } catch (Exception e) {
