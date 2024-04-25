@@ -259,7 +259,7 @@ public class DMS_1460Step extends PageObject {
     public void User_will_be_able_to_see_Doc_type_for_different_case_sensitive_Doc_type_name(List<String> doctypeList){
         DMS1460UserManagementDocTypeUIChangesPageObject.caseSensitivityForDocType(doctypeList);
     }
-    @Then("User will input LEI, Org type and Doc type mapping and click add and check combination")
+    @Then("User will input LEI Org type and Doc type mapping and click add and check combination")
     public void User_will_input_LEI_Org_type_and_Doc_type_mapping_and_click_add_and_check_combination(DataTable table){
         DMS1460UserManagementDocTypeUIChangesPageObject.input_LEI_DocType_OrgType(table);
     }

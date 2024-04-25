@@ -1,5 +1,4 @@
 @smoke
-@dmsphase2
 @document_type=3-way
 Feature: Changes on Bulk Request changes screen to incorporate New Doc Type
 

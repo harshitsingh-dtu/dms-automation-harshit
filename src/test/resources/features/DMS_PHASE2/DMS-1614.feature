@@ -30,7 +30,7 @@ Feature: DMS-1614 As a user, I should be to validate the creation of document as
     Then Check if above combination is present or not if present then remove it
       |User|
       |harsh kaushik|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       |  DN  | CITIGROUP INC. | EB |
     And Clicks on submit button
@@ -79,7 +79,7 @@ Feature: DMS-1614 As a user, I should be to validate the creation of document as
     Then Check if above combination is present or not if present then remove it
       |User|
       |harsh kaushik|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | 4 Way  | CITIGROUP INC. | Client |
     And Clicks on submit button
@@ -128,7 +128,7 @@ Feature: DMS-1614 As a user, I should be to validate the creation of document as
     Then Check if above combination is present or not if present then remove it
       |User|
       |himanshu sharma|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | 4 Way  | ANAND BHAWAN | Client |
     And Clicks on submit button
@@ -153,7 +153,7 @@ Feature: DMS-1614 As a user, I should be to validate the creation of document as
       |Participants      |Document_Action           |Approval_sequence|
       |Prime Broker - 1  |NEW DOCUMENT              |1                |
       |Initiator         |EDIT APPROVAL WORKFLOW    |2                |
-    And user will click on next button and redirected to Enforcement rule tab.
+    And user will click on next button and redirected to Enforcement rule tab
     And User will select Enforcement rule for new document for amendment and for termination
       |For new document   |For amendment    |For termination    |value |Duration |
       |Immediate          |Immediate        |Schedule           |3     |Hours  |
@@ -209,7 +209,7 @@ Feature: DMS-1614 As a user, I should be to validate the creation of document as
     Then Check if above combination is present or not if present then remove it
       |User|
       |himanshu sharma|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | DN  | ANAND BHAWAN | EB |
     And Clicks on submit button
@@ -236,7 +236,7 @@ Feature: DMS-1614 As a user, I should be to validate the creation of document as
       |Participants      |Document_Action           |Approval_sequence|
       |Prime Broker - 1  |NEW DOCUMENT              |1                |
       |Initiator         |EDIT APPROVAL WORKFLOW    |2                |
-    And user will click on next button and redirected to Enforcement rule tab.
+    And user will click on next button and redirected to Enforcement rule tab
     And User will select Enforcement rule for new document for amendment and for termination
       |For new document   |For amendment    |For termination    |value |Duration |
       |Immediate          |Immediate        |Schedule           |3     |Hours  |

@@ -80,11 +80,11 @@ public class DMS_2026Step extends PageObject {
         Assert.assertTrue(DMS2026AddGeneraltermsandthelistoffundstothepdfversionofthedocumentPageObject.getGeneralTerms_info().isVisible());
         DMS2026AddGeneraltermsandthelistoffundstothepdfversionofthedocumentPageObject.checkInfo_GeneralTerms_FinalPreview();
     }
-    @And("User will be able to add funds for Client 1 if not added")
+    @And("User will be able to add funds for Client one if not added")
     public void User_will_be_able_to_add_funds_for_Client_1_if_not_added(DataTable table){
         DMS2026AddGeneraltermsandthelistoffundstothepdfversionofthedocumentPageObject.addFunds_Client1(table);
     }
-    @And("User will be able to add funds for Client 2 if not added")
+    @And("User will be able to add funds for Client two if not added")
     public void User_will_be_able_to_add_funds_for_Client_2_if_not_added(DataTable table){
         DMS2026AddGeneraltermsandthelistoffundstothepdfversionofthedocumentPageObject.addFunds_Client2(table);
     }

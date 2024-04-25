@@ -75,7 +75,7 @@ public class DMS_1528Step extends PageObject {
         dms1528PageObject.drapanddropforapprovalworkflow(dataTable);
     }
 
-    @And("user will click on next button and redirected to Enforcement rule tab.")
+    @And("user will click on next button and redirected to Enforcement rule tab")
     public void user_will_click_on_next_button_and_redirected_to_Enforcement_rule_tab(){
         dms1528PageObject.getNext_Button().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();

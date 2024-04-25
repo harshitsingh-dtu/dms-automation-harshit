@@ -118,7 +118,7 @@ Feature: DMS-1768 As a user, I should be able to view all requests on the listin
       Then Check if above combination is present or not if present then remove it
         |User|
         |himanshu sharma|
-      When User will input LEI, Org type and Doc type mapping and click add
+      When User will input LEI Org type and Doc type mapping and click add
         |Doc Type|    LEI Name    |Org Type|
         | 4 Way  | ANAND BHAWAN | PB |
       And Clicks on submit button
@@ -174,7 +174,7 @@ Feature: DMS-1768 As a user, I should be able to view all requests on the listin
       Then Check if above combination is present or not if present then remove it
         |User|
         |harsh kaushik|
-      When User will input LEI, Org type and Doc type mapping and click add
+      When User will input LEI Org type and Doc type mapping and click add
         |Doc Type|    LEI Name    |Org Type|
         | DN  | CITIGROUP INC. | PB |
       And Clicks on submit button

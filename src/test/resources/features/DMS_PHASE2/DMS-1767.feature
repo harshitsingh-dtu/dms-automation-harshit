@@ -27,7 +27,7 @@ Feature: Requests Document Creation
     Then Check if above combination is present or not if present then remove it
       |User|
       |harsh kaushik|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | 4 Way  | CITIGROUP INC. | PB |
     And Clicks on submit button
@@ -69,7 +69,7 @@ Feature: Requests Document Creation
     Then Check if above combination is present or not if present then remove it
       |User|
       |harsh kaushik|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | 4 Way  | CITIGROUP INC. | Client |
     And Clicks on submit button
@@ -107,7 +107,7 @@ Feature: Requests Document Creation
     Then Check if above combination is present or not if present then remove it
       |User|
       |harsh kaushik|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | 4 Way  | CITIGROUP INC. | Client |
     And Clicks on submit button
@@ -151,7 +151,7 @@ Feature: Requests Document Creation
     Then Check if above combination is present or not if present then remove it
       |User|
       |harsh kaushik|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | DN  | CITIGROUP INC. | EB |
     And Clicks on submit button
@@ -193,7 +193,7 @@ Feature: Requests Document Creation
     Then Check if above combination is present or not if present then remove it
       |User|
       |harsh kaushik|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | 4 Way  | CITIGROUP INC. | Client |
     And Clicks on submit button
@@ -245,7 +245,7 @@ Feature: Requests Document Creation
     Then Check if above combination is present or not if present then remove it
       |User|
       |harsh kaushik|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | 4 Way  | CITIGROUP INC. | Client |
     And Clicks on submit button
@@ -285,7 +285,7 @@ Feature: Requests Document Creation
     Then Check if above combination is present or not if present then remove it
       |User|
       |harsh kaushik|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | 4 Way  | CITIGROUP INC. | Client |
     And Clicks on submit button
@@ -333,7 +333,7 @@ Feature: Requests Document Creation
     Then Check if above combination is present or not if present then remove it
       |User|
       |harsh kaushik|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | DN  | CITIGROUP INC. | PB |
     And Clicks on submit button

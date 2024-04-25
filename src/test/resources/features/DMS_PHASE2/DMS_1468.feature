@@ -8,9 +8,9 @@ Feature: DMS-1468 Organisation DocType UI Change
 @TC1619 @TC1620 @TC1621
 Scenario: Verify Organisation Edit screen
   When User will click on the Update button
-  Then Below the Organisation information section, Doc type Filter. By default Doc type filter will be set as four way
-  And In the LEI Org type status table, Doc type column should be visible
- And In the LEI Org type status table, for the LEI Org type status mapping as Online or Lite There will be three states Lite Neutral and Online
+  Then Below the Organisation information section Doc type Filter By default Doc type filter will be set as four way
+  And In the LEI Org type status table Doc type column should be visible
+ And In the LEI Org type status table for the LEI Org type status mapping as Online or Lite There will be three states Lite Neutral and Online
   |status|
   |Lite  |
   |Online|
@@ -19,7 +19,7 @@ Scenario: Verify Organisation Edit screen
   @TC1622
   Scenario: Verify Filtered Item List for Doc type filter
     When User will click on the Update button
-    Then Below the Organisation information section, Doc type Filter. By default Doc type filter will be set as four way
+    Then Below the Organisation information section Doc type Filter By default Doc type filter will be set as four way
     When Click on Doc type filter on Organisation update screen
     Then Following doc types should be visible to the user Doc type filter on Organisation update screen
     |doc type|
@@ -28,7 +28,7 @@ Scenario: Verify Organisation Edit screen
 @TC1623 @TC1626 @TC1627
   Scenario: Validate Displayed Data for Doc type filter
   When User will click on the Update button
-  Then Below the Organisation information section, Doc type Filter. By default Doc type filter will be set as four way
+  Then Below the Organisation information section Doc type Filter By default Doc type filter will be set as four way
   When Click on Doc type filter on Organisation update screen
   And Select data from Doc type filter on Organisation update screen Corresponding result of selecting doc type should be visible on Organisation update screen
     |doc type|
@@ -38,7 +38,7 @@ Scenario: Verify Organisation Edit screen
   @TC1624
   Scenario: Validate case sensitivity for Doc type filter
     When User will click on the Update button
-    Then Below the Organisation information section, Doc type Filter. By default Doc type filter will be set as four way
+    Then Below the Organisation information section Doc type Filter By default Doc type filter will be set as four way
     When Click on Doc type filter on Organisation update screen
     Then Select data from Doc type filter on Organisation update screen Corresponding result should be visible in the doc type filter
       |doc type|
@@ -52,7 +52,7 @@ Scenario: Verify Organisation Edit screen
       |D   |
 
   @TC1625
-  Scenario: verify the static information- organisation information
+  Scenario: verify the static information organisation information
     When User will click on the Update button
     Then Verify the static information on Organisation update screen by changing the filter
 @TC1630
@@ -81,7 +81,7 @@ Scenario: validate search functionality for diff doc types 4 way
     And Set Doc type filter on Organisation update screen
       |doc type|
       |DN   |
-    Then for doc type DN, Org type status column should be contain three further columns Which each will have tabs Online Neutral and Lite
+    Then for doc type DN Org type status column should be contain three further columns Which each will have tabs Online Neutral and Lite
     |org type|
     |PB|
     |EB|
@@ -93,7 +93,7 @@ Scenario: validate search functionality for diff doc types 4 way
       And Set Doc type filter on Organisation update screen
         |doc type|
         |4 Way   |
-      Then for doc type Four Way, Org type status column should be contain three further columns Which each will have tabs Online Neutral and Lite
+      Then for doc type Four Way Org type status column should be contain three further columns Which each will have tabs Online Neutral and Lite
         |org type|
         |PB|
         |Client|

@@ -142,7 +142,7 @@ public class DMS_2024Step extends PageObject {
         dms2024Usershould_be_able_to_add_funds_to_a_new_document_for_every_clientPageObject.CheckAvailabiltyofAddedFundsinsearchbox();
     }
 
-    @And("User is click on Search Box and Search for LEI that doesn't exist in the System then able to see Add button Along with Correspondence searched Result")
+    @And("User is click on Search Box and Search for LEI that does not exist in the System then able to see Add button Along with Correspondence searched Result")
     public void User_is_click_on_Search_Box_and_Search_for_LEI_that_doesnot_exist_in_the_System_then_able_to_see_Add_button_Along_with_Correspondence_searched_Result(List<String> LEIIDorLEIName){
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         dms2024Usershould_be_able_to_add_funds_to_a_new_document_for_every_clientPageObject.CheckAddButtonforNewLEIID_or_LEI_NAME(LEIIDorLEIName);
@@ -160,7 +160,7 @@ public class DMS_2024Step extends PageObject {
         dms2024Usershould_be_able_to_add_funds_to_a_new_document_for_every_clientPageObject.SelectMultipleLEIs();
     }
 
-    @And("User clicks on the search box, enters a non-existent LEIs, clicks 'Add' button, and views the selected LEIs in the 'Added Funds List' section")
+    @And("User clicks on the search box enters a non existent LEIs clicks Add button and views the selected LEIs in the Added Funds List section")
     public void User_clicks_on_the_search_box_enters_a_nonexistent_LEIs_clicks_Add_button_and_views_the_selected_LEIs_in_the_Added_Funds_List_section(List<String> Funds){
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         dms2024Usershould_be_able_to_add_funds_to_a_new_document_for_every_clientPageObject.AddLEIthatDoesnotexistinsystem(Funds);
@@ -191,7 +191,7 @@ public class DMS_2024Step extends PageObject {
     }
 
 
-    @And("User will Click on save button, and Change Doc type")
+    @And("User will Click on save button and Change Doc type")
     public void User_will_Click_on_save_button_and_Change_Doc_type(DataTable dataTable){
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(dms2024Usershould_be_able_to_add_funds_to_a_new_document_for_every_clientPageObject.getSaveButtonOnFundSideWindow().isVisible());
@@ -213,12 +213,12 @@ public class DMS_2024Step extends PageObject {
     }
 
 
-    @And("User will click on the save button, then change the 'Acting As', and then be redirected to the Add Fund screen where they will be able to see the added funds")
+    @And("User will click on the save button then change the Acting As and then be redirected to the Add Fund screen where they will be able to see the added funds")
     public void user_will_click_on_the_save_button_then_change_the_Acting_As_and_then_be_redirected_to_the_Add_Fund_screen_where_they_will_be_able_to_see_the_added_funds(DataTable dataTable){
         dms2024Usershould_be_able_to_add_funds_to_a_new_document_for_every_clientPageObject.validateaddedfundsforChangeActingas(dataTable);
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
-    @Then("User will click on the save button, then click on the add fund button again, and be redirected to the add funds side screen, where they will be able to see previously added funds")
+    @Then("User will click on the save button then click on the add fund button again and be redirected to the add funds side screen where they will be able to see previously added funds")
     public void User_will_click_on_the_save_button_then_click_on_the_add_fund_button_again_and_be_redirected_to_the_add_funds_side_screen_where_they_will_be_able_to_see_previously_added_funds(){
         dms2024Usershould_be_able_to_add_funds_to_a_new_document_for_every_clientPageObject.validateaddedfundslist();
         withAction().pause(Duration.ofSeconds(2)).build().perform();

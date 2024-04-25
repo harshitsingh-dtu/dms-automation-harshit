@@ -1,5 +1,4 @@
 @smoke
-@dmsphase2
 @document_type=3-way
 Feature: Validate user is able to view/edit the list of funds associated with any client in a document
 
@@ -7,7 +6,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
   @TC-2240
   Scenario:Verify that the 'Edit' button is not visible in the Funds list for the 'Edit Approval Workflow' document action for Enforced Documents and DN document types
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -17,13 +16,13 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |OSTTRA_PSUSER|
       |DN_ORG_USER|
       |4W_ORG_USER|
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on Document Page
@@ -39,18 +38,18 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |DN|
     Then User will click on Edit Button and able to see Edit Popup
     And User will Select Acting As to Edit Enforced Document
-    And User will Select Action type, Click on submit Button and Redirected to Edit Document Screen
+    And User will Select Action type Click on submit Button and Redirected to Edit Document Screen
       |Action type|
       |EDIT APPROVAL WORKFLOW|
     And User is able to see all the tab Disabled except ApprovalWorkflow and Preview&Submit
-    And User will Click on +View Fund Detail button, redirected to side window for fund
+    And User will Click on View Fund Detail button redirected to side window for fund
     Then User is not able to see Edit button on Fund side window
 
 
     @TC-2241
     Scenario:Verify that the 'Edit' button is not visible in the Funds list for the 'EDIT ENFORCEMENT RULES' document action for Enforced Documents and DN document types
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -60,13 +59,13 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |OSTTRA_PSUSER|
       |DN_ORG_USER|
       |4W_ORG_USER|
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on Document Page
@@ -82,18 +81,18 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |DN|
     Then User will click on Edit Button and able to see Edit Popup
     And User will Select Acting As to Edit Enforced Document
-    And User will Select Action type, Click on submit Button and Redirected to Edit Document Screen
+    And User will Select Action type Click on submit Button and Redirected to Edit Document Screen
       |Action type|
       |EDIT ENFORCEMENT RULES|
     And User is able to see all the tab Disabled except Enforcement Rules and Preview&Submit
-    And User will Click on +View Fund Detail button, redirected to side window for fund
+    And User will Click on View Fund Detail button redirected to side window for fund
     Then User is not able to see Edit button on Fund side window
 
 
   @TC-2242
   Scenario:Verify that the 'Edit' button is not visible in the Funds list for the 'EDIT LEGAL TERMS' document action for Enforced Documents and DN document types
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -103,13 +102,13 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |OSTTRA_PSUSER|
       |DN_ORG_USER|
       |4W_ORG_USER|
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on Document Page
@@ -125,18 +124,18 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |DN|
     Then User will click on Edit Button and able to see Edit Popup
     And User will Select Acting As to Edit Enforced Document
-    And User will Select Action type, Click on submit Button and Redirected to Edit Document Screen
+    And User will Select Action type Click on submit Button and Redirected to Edit Document Screen
       |Action type|
       |EDIT LEGAL TERMS|
     And User is able to see all the tab Disabled except Legal Terms and Preview&Submit
-    And User will Click on +View Fund Detail button, redirected to side window for fund
+    And User will Click on View Fund Detail button redirected to side window for fund
     Then User is not able to see Edit button on Fund side window
 
 
     @TC-2242
   Scenario:Verify that the 'Edit' button is not visible in the Funds list for the 'EDIT LIMIT' document action for Enforced Documents and DN document types
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -146,13 +145,13 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |OSTTRA_PSUSER|
       |DN_ORG_USER|
       |4W_ORG_USER|
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on Document Page
@@ -168,18 +167,18 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |DN|
     Then User will click on Edit Button and able to see Edit Popup
     And User will Select Acting As to Edit Enforced Document
-    And User will Select Action type, Click on submit Button and Redirected to Edit Document Screen
+    And User will Select Action type Click on submit Button and Redirected to Edit Document Screen
       |Action type|
       |EDIT LIMIT|
     And User is able to see all the tab Disabled except Limit Scope and Preview&Submit
-    And User will Click on +View Fund Detail button, redirected to side window for fund
+    And User will Click on View Fund Detail button redirected to side window for fund
     Then User is not able to see Edit button on Fund side window
 
 
       @TC-2244
   Scenario:Verify that the 'Edit' button is not visible in the Funds list for the 'REMOVE PRODUCTS' document action for Enforced Documents and DN document types
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -189,13 +188,13 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |OSTTRA_PSUSER|
       |DN_ORG_USER|
       |4W_ORG_USER|
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on Document Page
@@ -211,17 +210,17 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |DN|
     Then User will click on Edit Button and able to see Edit Popup
     And User will Select Acting As to Edit Enforced Document
-    And User will Select Action type, Click on submit Button and Redirected to Edit Document Screen
+    And User will Select Action type Click on submit Button and Redirected to Edit Document Screen
       |Action type|
       |REMOVE PRODUCTS|
     And User is able to see all the tab Disabled except Auth Scope and Preview&Submit
-    And User will Click on +View Fund Detail button, redirected to side window for fund
+    And User will Click on View Fund Detail button redirected to side window for fund
     Then User is not able to see Edit button on Fund side window
 
   @TC-2253
   Scenario:Verify that the 'Edit' button is not visible in the Funds list for the 'REMOVE CURRENCY' document action for Enforced Documents and DN document types
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -231,13 +230,13 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |OSTTRA_PSUSER|
       |DN_ORG_USER|
       |4W_ORG_USER|
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on Document Page
@@ -253,11 +252,11 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |DN|
     Then User will click on Edit Button and able to see Edit Popup
     And User will Select Acting As to Edit Enforced Document
-    And User will Select Action type, Click on submit Button and Redirected to Edit Document Screen
+    And User will Select Action type Click on submit Button and Redirected to Edit Document Screen
       |Action type|
       |REMOVE CURRENCY|
     And User is able to see all the tab Disabled except Auth Scope and Preview&Submit
-    And User will Click on +View Fund Detail button, redirected to side window for fund
+    And User will Click on View Fund Detail button redirected to side window for fund
     Then User is not able to see Edit button on Fund side window
 
 
@@ -265,7 +264,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
     @TC-2245
   Scenario:Verify that the 'Edit' button is visible in the Funds list for the 'EDIT DOCUMENTS' document action for Enforced Documents and DN document types
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -275,13 +274,13 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |OSTTRA_PSUSER|
       |DN_ORG_USER|
       |4W_ORG_USER|
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on Document Page
@@ -297,18 +296,18 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |DN|
     Then User will click on Edit Button and able to see Edit Popup
     And User will Select Acting As to Edit Enforced Document
-    And User will Select Action type, Click on submit Button and Redirected to Edit Document Screen
+    And User will Select Action type Click on submit Button and Redirected to Edit Document Screen
       |Action type|
       |EDIT DOCUMENTS|
     And User is able to see all the tab are Enabled
-    And User will Click on +View Fund Detail button, redirected to side window for fund
+    And User will Click on View Fund Detail button redirected to side window for fund
     Then User is able to see Edit button on Fund side window
 
 
   @TC-2246
   Scenario:Verify View Funds button is visible for any document action for Enforced Documents and DN document types
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -318,13 +317,13 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |OSTTRA_PSUSER|
       |DN_ORG_USER|
       |4W_ORG_USER|
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on Document Page
@@ -340,7 +339,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |DN|
     Then User will click on Edit Button and able to see Edit Popup
     And User will Select Acting As to Edit Enforced Document
-    And User will Select Action type, click on Submit button and Redirected to Edit Document Screen
+    And User will Select any Action type Click on submit Button and Redirected to Edit Document Screen
     Then User will able to see View Fund Details button
 
 
@@ -349,7 +348,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
   @TC-2247
   Scenario:Verify View Funds button is visible for any document action for Enforced Documents and 4 Way document types
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -359,13 +358,13 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |OSTTRA_PSUSER|
       |DN_ORG_USER|
       |4W_ORG_USER|
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on Document Page
@@ -381,14 +380,14 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |4 Way|
     Then User will click on Edit Button and able to see Edit Popup
     And User will Select Acting As to Edit Enforced Document
-    And User will Select Action type, click on Submit button and Redirected to Edit Document Screen
+    And User will any Select Action type Click on submit Button and Redirected to Edit Document Screen
     Then User will able to see View Fund Details button for both Client
 
 
     @TC-2248
   Scenario:Verify that the 'Edit' button is not visible in the Funds list for the 'Edit Approval Workflow' document action for Enforced Documents and 4 Way document types
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -398,13 +397,13 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |OSTTRA_PSUSER|
       |DN_ORG_USER|
       |4W_ORG_USER|
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on Document Page
@@ -420,20 +419,20 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |4 Way|
     Then User will click on Edit Button and able to see Edit Popup
     And User will Select Acting As to Edit Enforced Document
-    And User will Select Action type, Click on submit Button and Redirected to Edit Document Screen
+    And User will Select Action type Click on submit Button and Redirected to Edit Document Screen
       |Action type|
       |EDIT APPROVAL WORKFLOW|
     And User is able to see all the tab Disabled except ApprovalWorkflow and Preview&Submit
-    And User will Click on +View Fund Detail button, redirected to side window for fund
+    And User will Click on View Fund Detail button redirected to side window for fund
     Then User is not able to see Edit button on Fund side window
-    And User will Click on Cancel and Click on +View Fund Detail button of Client2, redirected to side window for fund
+    And User will Click on Cancel and Click on View Fund Detail button of Client two redirected to side window for fund
     Then User is not able to see Edit button on Fund side window
 
 
       @TC-2249
   Scenario:Verify that the 'Edit' button is not visible in the Funds list for the 'EDIT ENFORCEMENT RULES' document action for Enforced Documents and 4 Way document types
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -443,13 +442,13 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |OSTTRA_PSUSER|
       |DN_ORG_USER|
       |4W_ORG_USER|
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on Document Page
@@ -465,20 +464,20 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |4 Way|
     Then User will click on Edit Button and able to see Edit Popup
     And User will Select Acting As to Edit Enforced Document
-    And User will Select Action type, Click on submit Button and Redirected to Edit Document Screen
+    And User will Select Action type Click on submit Button and Redirected to Edit Document Screen
       |Action type|
       |EDIT ENFORCEMENT RULES|
     And User is able to see all the tab Disabled except Enforcement Rules and Preview&Submit
-    And User will Click on +View Fund Detail button, redirected to side window for fund
+    And User will Click on View Fund Detail button redirected to side window for fund
     Then User is not able to see Edit button on Fund side window
-    And User will Click on Cancel and Click on +View Fund Detail button of Client2, redirected to side window for fund
+    And User will Click on Cancel and Click on View Fund Detail button of Client two redirected to side window for fund
     Then User is not able to see Edit button on Fund side window
 
 
         @TC-2250
   Scenario:Verify that the 'Edit' button is not visible in the Funds list for the 'EDIT LEGAL TERMS' document action for Enforced Documents and 4 Way document types
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -488,13 +487,13 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |OSTTRA_PSUSER|
       |DN_ORG_USER|
       |4W_ORG_USER|
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on Document Page
@@ -510,20 +509,20 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |4 Way|
     Then User will click on Edit Button and able to see Edit Popup
     And User will Select Acting As to Edit Enforced Document
-    And User will Select Action type, Click on submit Button and Redirected to Edit Document Screen
+    And User will Select Action type Click on submit Button and Redirected to Edit Document Screen
       |Action type|
       |EDIT LEGAL TERMS|
     And User is able to see all the tab Disabled except Legal Terms and Preview&Submit
-    And User will Click on +View Fund Detail button, redirected to side window for fund
+    And User will Click on View Fund Detail button redirected to side window for fund
     Then User is not able to see Edit button on Fund side window
-    And User will Click on Cancel and Click on +View Fund Detail button of Client2, redirected to side window for fund
+    And User will Click on Cancel and Click on View Fund Detail button of Client two redirected to side window for fund
     Then User is not able to see Edit button on Fund side window
 
 
   @TC-2251
   Scenario:Verify that the 'Edit' button is not visible in the Funds list for the 'EDIT LIMIT' document action for Enforced Documents and 4 Way document types
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -533,13 +532,13 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |OSTTRA_PSUSER|
       |DN_ORG_USER|
       |4W_ORG_USER|
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on Document Page
@@ -555,20 +554,20 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |4 way|
     Then User will click on Edit Button and able to see Edit Popup
     And User will Select Acting As to Edit Enforced Document
-    And User will Select Action type, Click on submit Button and Redirected to Edit Document Screen
+    And User will Select Action type Click on submit Button and Redirected to Edit Document Screen
       |Action type|
       |EDIT LIMIT|
     And User is able to see all the tab Disabled except Limit Scope and Preview&Submit
-    And User will Click on +View Fund Detail button, redirected to side window for fund
+    And User will Click on View Fund Detail button redirected to side window for fund
     Then User is not able to see Edit button on Fund side window
-    And User will Click on Cancel and Click on +View Fund Detail button of Client2, redirected to side window for fund
+    And User will Click on Cancel and Click on View Fund Detail button of Client two redirected to side window for fund
     Then User is not able to see Edit button on Fund side window
 
 
   @TC-2252
   Scenario:Verify that the 'Edit' button is not visible in the Funds list for the 'REMOVE PRODUCTS' document action for Enforced Documents and 4 Way document types
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -578,13 +577,13 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |OSTTRA_PSUSER|
       |DN_ORG_USER|
       |4W_ORG_USER|
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on Document Page
@@ -600,20 +599,20 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |4 Way|
     Then User will click on Edit Button and able to see Edit Popup
     And User will Select Acting As to Edit Enforced Document
-    And User will Select Action type, Click on submit Button and Redirected to Edit Document Screen
+    And User will Select Action type Click on submit Button and Redirected to Edit Document Screen
       |Action type|
       |REMOVE PRODUCTS|
     And User is able to see all the tab Disabled except Auth Scope and Preview&Submit
-    And User will Click on +View Fund Detail button, redirected to side window for fund
+    And User will Click on View Fund Detail button redirected to side window for fund
     Then User is not able to see Edit button on Fund side window
-    And User will Click on Cancel and Click on +View Fund Detail button of Client2, redirected to side window for fund
+    And User will Click on Cancel and Click on View Fund Detail button of Client two redirected to side window for fund
     Then User is not able to see Edit button on Fund side window
 
 
     @TC-2253
   Scenario:Verify that the 'Edit' button is not visible in the Funds list for the 'REMOVE CURRENCY' document action for Enforced Documents and 4 Way document types
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -623,13 +622,13 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |OSTTRA_PSUSER|
       |DN_ORG_USER|
       |4W_ORG_USER|
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on Document Page
@@ -645,20 +644,20 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |4 Way|
     Then User will click on Edit Button and able to see Edit Popup
     And User will Select Acting As to Edit Enforced Document
-    And User will Select Action type, Click on submit Button and Redirected to Edit Document Screen
+    And User will Select Action type Click on submit Button and Redirected to Edit Document Screen
       |Action type|
       |REMOVE CURRENCY|
     And User is able to see all the tab Disabled except Auth Scope and Preview&Submit
-    And User will Click on +View Fund Detail button, redirected to side window for fund
+    And User will Click on View Fund Detail button redirected to side window for fund
     Then User is not able to see Edit button on Fund side window
-    And User will Click on Cancel and Click on +View Fund Detail button of Client2, redirected to side window for fund
+    And User will Click on Cancel and Click on View Fund Detail button of Client two redirected to side window for fund
     Then User is not able to see Edit button on Fund side window
 
 
   @TC-2255
   Scenario:Verify that the 'Edit' button is visible in the Funds list for the 'EDIT DOCUMENTS' document action for Enforced Documents and 4 Way document types
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -668,13 +667,13 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |OSTTRA_PSUSER|
       |DN_ORG_USER|
       |4W_ORG_USER|
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on Document Page
@@ -690,20 +689,20 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |4 Way|
     Then User will click on Edit Button and able to see Edit Popup
     And User will Select Acting As to Edit Enforced Document
-    And User will Select Action type, Click on submit Button and Redirected to Edit Document Screen
+    And User will Select Action type Click on submit Button and Redirected to Edit Document Screen
       |Action type|
       |EDIT DOCUMENTS|
     And User is able to see all the tab are Enabled
-    And User will Click on +View Fund Detail button, redirected to side window for fund
+    And User will Click on View Fund Detail button redirected to side window for fund
     Then User is able to see Edit button on Fund side window
-    And User will Click on Cancel and Click on +View Fund Detail button of Client2, redirected to side window for fund
+    And User will Click on Cancel and Click on View Fund Detail button of Client two redirected to side window for fund
     Then User is able to see Edit button on Fund side window
 
 
   @TC-2256
   Scenario:Verify that the user is able to Edit Funds list for 'Edit Documents' document action for Enforced Documents
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -713,13 +712,13 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |OSTTRA_PSUSER|
       |DN_ORG_USER|
       |4W_ORG_USER|
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on Document Page
@@ -732,12 +731,12 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |Enforced|
     Then User will click on Edit Button and able to see Edit Popup
     And User will Select Acting As to Edit Enforced Document
-    And User will Select Action type, Click on submit Button and Redirected to Edit Document Screen
+    And User will Select Action type Click on submit Button and Redirected to Edit Document Screen
       |Action type|
       |EDIT DOCUMENTS|
     And User is able to see all the tab are Enabled
-    And User will Click on +View Fund Detail button, redirected to side window for fund
-    Then User will click on Edit button, able to successfully add and remove a Fund
+    And User will Click on View Fund Detail button redirected to side window for fund
+    Then User will click on Edit button able to successfully add and remove a Fund
       |Funds|
       |AAAAAA Bank|
     And Click on save and Get success message for update fund and Side Window geting closed
@@ -748,7 +747,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
   @TC-2257
   Scenario:Verify that the user is able to View Funds list for any document action for Enforced Documents
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -758,13 +757,13 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |OSTTRA_PSUSER|
       |DN_ORG_USER|
       |4W_ORG_USER|
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on Document Page
@@ -777,14 +776,14 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |Enforced|
     Then User will click on Edit Button and able to see Edit Popup
     And User will Select Acting As to Edit Enforced Document
-    And User will Select Action type, click on Submit button and Redirected to Edit Document Screen
-    And User will Click on +View Fund Detail button, redirected to side window for fund
+    And User will any Select Action type Click on submit Button and Redirected to Edit Document Screen
+    And User will Click on View Fund Detail button redirected to side window for fund
     Then User will Able to see Added Fund list on Side Window of Fund
 
   @TC-2258
   Scenario:Verify that the user is able to Edit Funds list for 'Edit Documents' document action for Draft Documents
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -794,13 +793,13 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |OSTTRA_PSUSER|
       |DN_ORG_USER|
       |4W_ORG_USER|
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on Document Page
@@ -815,8 +814,8 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |Document Action|
       |NEW DOCUMENT|
     Then User will click on Edit Button and Redirected to Edit Document Screen
-    And User will Click on +View Fund Detail button, redirected to side window for fund
-    Then User will click on Edit button, able to successfully add and remove a Fund
+    And User will Click on View Fund Detail button redirected to side window for fund
+    Then User will click on Edit button able to successfully add and remove a Fund
       |Funds|
       |AapBank Bank|
     And Click on save and Get success message for update fund and Side Window geting closed
@@ -825,7 +824,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
    @TC-2259
    Scenario:Verify that the user is able to View Funds list for any document action for Draft Documents
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -835,13 +834,13 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |OSTTRA_PSUSER|
       |DN_ORG_USER|
       |4W_ORG_USER|
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on Document Page
@@ -853,5 +852,5 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |Document Status|
       |Draft|
     Then User will click on Edit Button and Redirected to Edit Document Screen
-    And User will Click on +View Fund Detail button, redirected to side window for fund
+    And User will Click on View Fund Detail button redirected to side window for fund
     Then User will Able to see Added Fund list on Side Window of Fund

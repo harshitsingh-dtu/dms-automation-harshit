@@ -70,7 +70,7 @@ public class DMS_1550_Step extends PageObject
         Validation_of_Document_Listing_screen_for_Doc.select_doc_status(Document_Status);
     }
 
-    @And("Verify Edit,Terminate,Download buttons should be visible on listing screen")
+    @And("Verify Edit Terminate Download buttons should be visible on listing screen")
     public void verifyEditTerminateDownloadButtonsShouldBeVisibleOnListingScreen()
     {
         if (!Validation_of_Document_Listing_screen_for_Doc.getNo_record_found_msg().isVisible())
@@ -82,7 +82,7 @@ public class DMS_1550_Step extends PageObject
         }
     }
 
-    @And("Verify Dowload button should be visible for all document")
+    @And("Verify Download button should be visible for all document")
     public void verifyDowloadButtonShouldBeVisibleForAllDocument()
     {
         Assert.assertEquals(DMS_1550.getList_of_docs_on_listing_screen().size(),DMS_1550.getList_of_Download_btn_on_listing_screen().size());

@@ -17,7 +17,7 @@ public class DMS_1553Step extends PageObject {
     DMS_1553PageObject dms1553_AsaUserIShouldbeabletoCreateEditoOrViewDocumentTemplate;
     DMS_1528PageObject dms1528PageObject;
 
-    @And("User will search for the added user, and able to see corresponding result")
+    @And("User will search for the added user and able to see corresponding result")
     public void User_will_search_for_the_added_user_and_able_to_see_corresponding_result(DataTable dataTable){
         withAction().pause(Duration.ofSeconds(4)).build().perform();
         dms1553_AsaUserIShouldbeabletoCreateEditoOrViewDocumentTemplate.getUserManagementscreen().waitUntilVisible();
@@ -42,12 +42,12 @@ public class DMS_1553Step extends PageObject {
         dms1553_AsaUserIShouldbeabletoCreateEditoOrViewDocumentTemplate.AssignUserRoles(RolesList);
     }
 
-    @And("User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype")
+    @And("User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype")
     public void User_Navigate_to_LEIs_Org_type_and_Doctype_Mapping_Section_add_atleast_one_one_LEI_for_both_Doctype(List<String> Doctype){
         dms1553_AsaUserIShouldbeabletoCreateEditoOrViewDocumentTemplate.AddLEIS_For_Doctypes(Doctype);
     }
 
-    @And("Click on Submit button, get success message and redirect to user management screen")
+    @And("Click on Submit button get success message and redirect to user management screen")
     public void Click_on_Submit_button_get_success_message_and_redirect_to_user_management_screen(){
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         if (dms1553_AsaUserIShouldbeabletoCreateEditoOrViewDocumentTemplate.getSubmitButton().isDisabled()){
@@ -79,7 +79,7 @@ public class DMS_1553Step extends PageObject {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
 
-    @Then("Re-Login with the Credentials of updated user")
+    @Then("Re Login with the Credentials of updated user")
     public void ReLogin_with_the_Credentials_of_updated_user(DataTable dataTable){
         dms1553_AsaUserIShouldbeabletoCreateEditoOrViewDocumentTemplate.ReloginwithUpdatedUser(dataTable);
     }

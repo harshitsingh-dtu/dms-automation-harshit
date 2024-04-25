@@ -25,7 +25,7 @@ public class DMS_1571Step extends PageObject{
         dms1571PageObject.Filtereddoctype(doctype);
     }
 
-    @When("User will click on +Create new document button and redirected to Create new document screen.")
+    @When("User will click on Create new document button and redirected to Create new document screen.")
     public void User_will_click_on_Create_new_document_button_and_redirected_to_Create_new_document_screen(){
         withAction().pause(Duration.ofSeconds(4)).build().perform();
         Assert.assertTrue(dms1571PageObject.getCreateNewDocument_Button().isVisible());

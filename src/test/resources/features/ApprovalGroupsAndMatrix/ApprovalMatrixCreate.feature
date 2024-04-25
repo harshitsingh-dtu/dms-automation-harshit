@@ -12,7 +12,7 @@ Feature: Workflows for create screen of Approval matrix
   @TC-1412
   Scenario: user can see all elements on the create screen
     Given User is on the create approval matrix screen
-    Then user can see and able to fill organization filter,LEI filter,org type filter,doc type filter in all the fields
+    Then User can see and able to fill organization filter LEI filter org type filter doc type filter in all the fields
       |organisation name|LEI filter         |org type filter|doc type filter|
       |osttra     |osttra     |PB             |4 Way          |
     And User can see the cancel button on the create approval matrix screen
@@ -21,7 +21,7 @@ Feature: Workflows for create screen of Approval matrix
   @TC-1414
   Scenario: user will create approval matrix group
     Given User is on the create approval matrix screen
-    Then user can see and able to fill organization filter,LEI filter,org type filter,doc type filter in all the fields
+    Then User can see and able to fill organization filter LEI filter org type filter doc type filter in all the fields
       | organisation name | LEI filter   | org type filter | doc type filter |
       |osttra     |osttra      |PB            |4 Way          |
     And User can see and click the next button on the create approval matrix screen

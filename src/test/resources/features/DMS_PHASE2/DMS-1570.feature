@@ -66,7 +66,7 @@ Feature: As a user, I should be able to receive notifications as per new DocType
     Then Check if above combination is present or not if present then remove it
       |User|
       |harsh kaushik|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | DN  | CITIGROUP INC. | EB |
     And User will click on Submit Button
@@ -171,7 +171,7 @@ Feature: As a user, I should be able to receive notifications as per new DocType
     Then Check if above combination is present or not if present then remove it
       |User|
       |maheshshelke@bluepi.in|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | DN  | OSTTRA | PB |
     And User will click on Submit Button
@@ -209,7 +209,7 @@ Feature: As a user, I should be able to receive notifications as per new DocType
     Then Check if above combination is present or not if present then remove it
       |User|
       |maheshshelke@bluepi.in|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | DN  | OSTTRA | PB |
     And User will click on Submit Button
@@ -328,7 +328,7 @@ Feature: As a user, I should be able to receive notifications as per new DocType
     When User types in the email id and password whose role has been updated
       |email id||password|
       |app_svc_user@osttra.com||dummy_pass|
-    Then User will click on +Create new document button and redirected to Create new document screen
+    Then User will click on Create new document button and redirected to Create new document screen
     And User will Enter input for Document type
       |Doc Type |
       |DN   |
@@ -370,7 +370,7 @@ Feature: As a user, I should be able to receive notifications as per new DocType
     When User types in the email id and password whose role has been updated
       |email id||password|
       |app_svc_user@osttra.com||dummy_pass|
-    Then User will click on +Create new document button and redirected to Create new document screen
+    Then User will click on Create new document button and redirected to Create new document screen
     And User will Enter input for Document type
       |Doc Type |
       |DN   |
@@ -390,7 +390,7 @@ Feature: As a user, I should be able to receive notifications as per new DocType
       |Participants      |Document_Action           |Approval_sequence|
       |Prime Broker - 1  |NEW DOCUMENT              |1                |
       |Initiator         |EDIT APPROVAL WORKFLOW    |2                |
-    And user will click on next button and redirected to Enforcement rule tab.
+    And user will click on next button and redirected to Enforcement rule tab
     And User will select Enforcement rule for new document for amendment and for termination
       |For new document   |For amendment    |For termination    |value |Duration |
       |Immediate          |Immediate        |Schedule           |3     |Hours  |

@@ -202,7 +202,7 @@ public class DMS_1570Step extends PageObject {
     public void Check_if_User_will_be_able_to_see_notification_in_the_dialogue_box_for_removing_the_approval_group_from_the_approval_matrix(){
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.notificationRemoveApprovalGroup_ApprovalMatrix_dialogueBox();
     }
-    @Then("User will click on +Create new document button and redirected to Create new document screen")
+    @Then("User will click on Create new document button and redirected to Create new document screen")
     public void User_will_click_on_Create_new_document_button_and_redirected_to_Create_new_document_screen(){
         withAction().pause(Duration.ofSeconds(4)).build().perform();
         Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getCreateNewDocument_Button().isVisible());
@@ -257,18 +257,6 @@ public class DMS_1570Step extends PageObject {
         }
         Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getClient1_button().isVisible());
         Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getApprovalworkflow_table().isVisible());
-    }
-
-    @And("user will click on next button and redirected to Enforcement rule tab")
-    public void user_will_click_on_next_button_and_redirected_to_Enforcement_rule_tab(){
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getNext_button().click();
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.reachEnforcementRulePage();
-        withAction().pause(Duration.ofSeconds(4)).click();
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getForNewDocument_text().waitUntilVisible();
-        Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getForNewDocument_text().isVisible());
-        Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getForAmendment_text().isVisible());
-        Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getForTermination_text().isVisible());
     }
     @And("User will select Enforcement rule for new document for amendment and for termination")
     public void User_will_select_Enforcement_rule_for_new_document_for_amendment_and_for_termination(DataTable table){

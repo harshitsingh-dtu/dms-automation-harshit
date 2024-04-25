@@ -1,5 +1,4 @@
 @smoke
-@dmsphase2
 @document_type=3-way
 Feature: Verify User should be able to add an already existing USP Rider to a document
 
@@ -77,7 +76,7 @@ Feature: Verify User should be able to add an already existing USP Rider to a do
   @TC-2345
   Scenario: Validate PB Client USP Rider Template combinations are visible to the User for New DN Document
     Given User is on Document Page
-    When User will click on +Create new document button and redirected to Create new document screen
+    When User will click on Create new document button and redirected to Create new document screen
     And User will Enter input for Document type
       |Doc Type |
       |DN   |
@@ -101,7 +100,7 @@ Feature: Verify User should be able to add an already existing USP Rider to a do
   @TC-2346
   Scenario: Validate PB Client USP Rider Template combinations are visible to the User for New 4 Way Document
     Given User is on Document Page
-    When User will click on +Create new document button and redirected to Create new document screen
+    When User will click on Create new document button and redirected to Create new document screen
     And User will Enter input for Document type
       |Doc Type |
       |4 Way   |

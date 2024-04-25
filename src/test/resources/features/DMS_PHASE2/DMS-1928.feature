@@ -1,5 +1,4 @@
 @smoke
-@dmsphase2
 @document_type=3-way
 Feature: User should be able to open the details of any request directly from the listing screen
 
@@ -7,7 +6,7 @@ Feature: User should be able to open the details of any request directly from th
   @TC-2061
   Scenario: Validate User able to redirect to Details of Access Request screen with the required roles and Permissions
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -17,13 +16,13 @@ Feature: User should be able to open the details of any request directly from th
       |DN_ORG_USER|
       |OSTTRA_PSUSER|
       |OSTTRA_OPSUSER |
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on the Approval Access Request screen
@@ -40,7 +39,7 @@ Feature: User should be able to open the details of any request directly from th
   @TC-2062
   Scenario: Validate all the elements on Details of Access request screen with the required roles and Permissions
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -50,13 +49,13 @@ Feature: User should be able to open the details of any request directly from th
       |DN_ORG_USER|
       |OSTTRA_PSUSER|
       |OSTTRA_OPSUSER |
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on the Approval Access Request screen
@@ -70,7 +69,7 @@ Feature: User should be able to open the details of any request directly from th
   @TC-2080
   Scenario: Validate Approve/Reject button is visible on Approval Access Request screen with the required roles and Permissions
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -80,13 +79,13 @@ Feature: User should be able to open the details of any request directly from th
       |DN_ORG_USER|
       |OSTTRA_PSUSER|
       |OSTTRA_OPSUSER |
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on the Approval Access Request screen
@@ -97,7 +96,7 @@ Feature: User should be able to open the details of any request directly from th
     @TC-2060
   Scenario: Validate View Details button is visible on Approval Access Request screen with the required roles and Permissions
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -107,13 +106,13 @@ Feature: User should be able to open the details of any request directly from th
       |DN_ORG_USER|
       |OSTTRA_PSUSER|
       |OSTTRA_OPSUSER |
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on the Approval Access Request screen
@@ -126,7 +125,7 @@ Feature: User should be able to open the details of any request directly from th
   @TC-2187
   Scenario: Validate View Details button is visible on Document Access Request screen with the required roles and Permissions
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -135,13 +134,13 @@ Feature: User should be able to open the details of any request directly from th
       |4W_ORG_USER|
       |OSTTRA_PSUSER|
       |OSTTRA_OPSUSER |
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User will Navigate to Document Access Request screen
@@ -153,7 +152,7 @@ Feature: User should be able to open the details of any request directly from th
     @TC-2188
     Scenario: Validate the elements for Details of Access request screen on Document Access Request screen with the required roles and Permissions
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -163,13 +162,13 @@ Feature: User should be able to open the details of any request directly from th
       |DN_ORG_USER|
       |OSTTRA_PSUSER|
       |OSTTRA_OPSUSER |
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User will Navigate to Document Access Request screen
@@ -183,7 +182,7 @@ Feature: User should be able to open the details of any request directly from th
   @TC-2191 @TC-2232 @TC-2233
   Scenario: Validate User is able to Approve request on Details of approval access request screen with the required roles and Permissions
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -193,13 +192,13 @@ Feature: User should be able to open the details of any request directly from th
       |DN_ORG_USER|
       |OSTTRA_PSUSER|
       |OSTTRA_OPSUSER |
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on the Approval Access Request screen
@@ -212,7 +211,7 @@ Feature: User should be able to open the details of any request directly from th
     @TC-2192
   Scenario: Validate Request status changed from Pending to Approved on approval access request screen with the required roles and Permissions
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -222,13 +221,13 @@ Feature: User should be able to open the details of any request directly from th
       |DN_ORG_USER|
       |OSTTRA_PSUSER|
       |OSTTRA_OPSUSER |
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on the Approval Access Request screen
@@ -243,7 +242,7 @@ Feature: User should be able to open the details of any request directly from th
   @TC-2193  @TC-2234  @TC-2235
   Scenario: Validate User is able to Reject request on Details of approval access request screen with the required roles and Permissions
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -253,13 +252,13 @@ Feature: User should be able to open the details of any request directly from th
       |DN_ORG_USER|
       |OSTTRA_PSUSER|
       |OSTTRA_OPSUSER |
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on the Approval Access Request screen
@@ -272,7 +271,7 @@ Feature: User should be able to open the details of any request directly from th
   @TC-2194
   Scenario: Validate Request status changed from Pending to Rejected on approval access request screen with the required roles and Permissions
     Given User is on the User onboarding screen
-    And User will search for the added user, and able to see corresponding result
+    And User will search for the added user and able to see corresponding result
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
@@ -282,13 +281,13 @@ Feature: User should be able to open the details of any request directly from th
       |DN_ORG_USER|
       |OSTTRA_PSUSER|
       |OSTTRA_OPSUSER |
-    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
+    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
-    And Click on Submit button, get success message and redirect to user management screen
+    And Click on Submit button get success message and redirect to user management screen
     And click on profile icon and logout the current profile
-    Then Re-Login with the Credentials of updated user
+    Then Re Login with the Credentials of updated user
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on the Approval Access Request screen

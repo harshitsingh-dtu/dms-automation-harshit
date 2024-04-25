@@ -49,7 +49,7 @@ Feature: DMS-1550 As a user, I should be able to edit or view  documents accordi
             |DN|
 
       @TC-2001
-      Scenario: Only DN Documents visible, When 4Way_VIEW_OWN permissions are not assigned
+      Scenario: Only DN Documents visible When 4Way VIEW OWN permissions are not assigned
         And User clicks on User management
         And User reaches the User Management screen
         And User will search for the User
@@ -90,7 +90,7 @@ Feature: DMS-1550 As a user, I should be able to edit or view  documents accordi
         And Verify No Record Found msg should be displayed
 
       @TC-2002
-      Scenario: All Doc type Documents visible, When VIEW_OWN permissions are assigned
+      Scenario: All Doc type Documents visible When VIEW OWN permissions are assigned
         And User clicks on User management
         And User reaches the User Management screen
         And User will search for the User
@@ -166,7 +166,7 @@ Feature: DMS-1550 As a user, I should be able to edit or view  documents accordi
         Then click on Document status filter set document status
           |Document_Status|
           |   Enforced    |
-        And Verify Edit,Terminate,Download buttons should be visible on listing screen
+        And Verify Edit Terminate Download buttons should be visible on listing screen
         And Refresh web page
         When Click on the column selection button
         And select filter and click on apply button verify filter is added on listing screen
@@ -178,7 +178,7 @@ Feature: DMS-1550 As a user, I should be able to edit or view  documents accordi
         Then click on Document status filter set document status
           |Document_Status|
           |   Enforced    |
-        And Verify Edit,Terminate,Download buttons should be visible on listing screen
+        And Verify Edit Terminate Download buttons should be visible on listing screen
 
   @TC-2004
       Scenario: Approve/Reject action buttons not visible When permissions are not assigned
@@ -209,7 +209,7 @@ Feature: DMS-1550 As a user, I should be able to edit or view  documents accordi
           |In_approval|
 
       @TC-2005
-      Scenario: Terminate action buttons not visible for 4 Way doc type When 4 Way_TERMINATE permissions are not assigned and DN_TERMINATE permissions are assigned
+      Scenario: Terminate action buttons not visible for 4 Way doc type When 4 Way TERMINATE permissions are not assigned and DN TERMINATE permissions are assigned
         And User clicks on User management
         And User reaches the User Management screen
         And User will search for the User
@@ -251,7 +251,7 @@ Feature: DMS-1550 As a user, I should be able to edit or view  documents accordi
         And Verify Terminate button should NOT be visible on listing screen
 
       @TC-2006
-      Scenario: Terminate action buttons not visible for DN doc type When DN_TERMINATE permissions are not assigned and 4Way_TERMINATE permissions are assigned
+      Scenario: Terminate action buttons not visible for DN doc type When DN TERMINATE permissions are not assigned and 4Way TERMINATE permissions are assigned
         And User clicks on User management
         And User reaches the User Management screen
         And User will search for the User
@@ -396,7 +396,7 @@ Feature: DMS-1550 As a user, I should be able to edit or view  documents accordi
         And click on Document status filter set document status
           |Document_Status|
           |Enforced    |
-        And Verify Dowload button should be visible for all document
+        And Verify Download button should be visible for all document
 
       @TC-2009
       Scenario: Download action button visible for DN doc type
@@ -437,7 +437,7 @@ Feature: DMS-1550 As a user, I should be able to edit or view  documents accordi
         And click on Document status filter set document status
           |Document_Status|
           |Enforced    |
-        And Verify Dowload button should be visible for all document
+        And Verify Download button should be visible for all document
 
       @TC-2010
       Scenario: Edit action button visible for 4 Way doc type for Enforced Documents
@@ -592,7 +592,7 @@ Feature: DMS-1550 As a user, I should be able to edit or view  documents accordi
         And Verify edit button is visible for all document
 
       @TC-2014
-      Scenario: Edit action button not visible for DN doc type When EDIT_OWN permissions are not assigned
+      Scenario: Edit action button not visible for DN doc type When EDIT OWN permissions are not assigned
         And User clicks on User management
         And User reaches the User Management screen
         And User will search for the User
@@ -629,7 +629,7 @@ Feature: DMS-1550 As a user, I should be able to edit or view  documents accordi
         And Verify edit button should not visible for document
 
       @TC-2015
-      Scenario: Edit action button not visible for 4Way doc type When EDIT_OWN permissions are not assigned
+      Scenario: Edit action button not visible for 4Way doc type When EDIT OWN permissions are not assigned
         And User clicks on User management
         And User reaches the User Management screen
         And User will search for the User
@@ -712,7 +712,7 @@ Feature: DMS-1550 As a user, I should be able to edit or view  documents accordi
         And Verify Terminate button is visible for all document
 
       @TC-2017
-      Scenario: Delete action button not visible for 4Way doc type When EDIT_OWN permissions are not assigned
+      Scenario: Delete action button not visible for 4Way doc type When EDIT OWN permissions are not assigned
         And User clicks on User management
         And User reaches the User Management screen
         And User will search for the User

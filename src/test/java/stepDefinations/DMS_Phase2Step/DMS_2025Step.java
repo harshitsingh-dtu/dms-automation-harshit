@@ -32,7 +32,7 @@ public class DMS_2025Step extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         dms1707PageObject.EnterDoctype(dataTable);
     }
-    @And("User will Select Action type, Click on submit Button and Redirected to Edit Document Screen")
+    @And("User will Select Action type Click on submit Button and Redirected to Edit Document Screen")
     public void User_will_Select_Action_type_Click_on_submit_Button_and_Redirected_to_Edit_Document_Screen(DataTable dataTable){
         DMS2199user_should_be_able_to_add_an_already_existing_USP_Rider_to_a_documentPageObject.SelectActionType(dataTable);
         Assert.assertTrue(DMS2199user_should_be_able_to_add_an_already_existing_USP_Rider_to_a_documentPageObject.getSubmitButtonONEDIT_POPUP().isVisible());
@@ -51,7 +51,7 @@ public class DMS_2025Step extends PageObject {
         Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getGeneral_Term_Tab().isDisabled());
         Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getPreviewANDSubmit_Tab().isEnabled());
     }
-    @And("User will Click on +View Fund Detail button, redirected to side window for fund")
+    @And("User will Click on View Fund Detail button redirected to side window for fund")
     public void User_will_Click_on_View_Fund_Detail_button_redirected_to_side_window_for_fund(){
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getViewFundDetails_Button_forClient1().isVisible());
@@ -134,8 +134,8 @@ public class DMS_2025Step extends PageObject {
         Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getEdit_button().isVisible());
     }
 
-    @And("User will Select Action type, click on Submit button and Redirected to Edit Document Screen")
-    public void User_will_Select_Action_type_click_on_Submit_button_and_Redirected_to_Edit_Document_Screen(){
+    @And("User will Select any Action type Click on submit Button and Redirected to Edit Document Screen")
+    public void User_will_Select_any_Action_type_click_on_Submit_button_and_Redirected_to_Edit_Document_Screen(){
         DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.SelectAnyActiontype();
         Assert.assertTrue(DMS2199user_should_be_able_to_add_an_already_existing_USP_Rider_to_a_documentPageObject.getSubmitButtonONEDIT_POPUP().isVisible());
         DMS2199user_should_be_able_to_add_an_already_existing_USP_Rider_to_a_documentPageObject.getSubmitButtonONEDIT_POPUP().click();
@@ -156,7 +156,7 @@ public class DMS_2025Step extends PageObject {
         Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getViewFundDetails_Button_forClient2().isVisible());
     }
 
-    @And("User will Click on Cancel and Click on +View Fund Detail button of Client2, redirected to side window for fund")
+    @And("User will Click on Cancel and Click on View Fund Detail button of Client two redirected to side window for fund")
     public void User_will_Click_on_Cancel_and_Click_on_View_Fund_Detail_button_of_Client2_redirected_to_side_window_for_fund(){
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getCancel_button().isVisible());
@@ -168,7 +168,7 @@ public class DMS_2025Step extends PageObject {
         Assert.assertTrue(dms2024Usershould_be_able_to_add_funds_to_a_new_document_for_every_clientPageObject.getFundsText_onSideWindow().isVisible());
     }
 
-    @Then("User will click on Edit button, able to successfully add and remove a Fund")
+    @Then("User will click on Edit button able to successfully add and remove a Fund")
     public void User_will_click_on_Edit_button_able_to_successfully_add_and_remove_a_Fund(List<String> Funds){
         Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getEdit_button().isVisible());
         DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getEdit_button().click();

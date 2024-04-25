@@ -144,30 +144,30 @@ Validation_of_Document_Listing_screen_for_Doc.verify_filters_List_From_columns_s
 
     }
 
-    @And("Scearch LEI ID using EB-one LEI ID filter Verify result of documents corresponding to that particular LEI would be visible")
+    @And("Scearch LEI ID using EB one LEI ID filter Verify result of documents corresponding to that particular LEI would be visible")
     public void scearchLEIIDUsingEBOneLEIIDFilterVerifyResultOfDocumentsCorrespondingToThatParticularLEIWouldBeVisible(List<String> LEI_ID) {
         Validation_of_Document_Listing_screen_for_Doc.search_LEI_ID_verify_corresponding_results(LEI_ID);
     }
 
-    @And("select multiple LEI ID using EB-one LEI ID filter Verify result of documents corresponding to that particular LEI would be visible")
+    @And("select multiple LEI ID using EB one LEI ID filter Verify result of documents corresponding to that particular LEI would be visible")
     public void selectMultipleLEIIDUsingEBLEIIDFilterVerifyResultOfDocumentsCorrespondingToThatParticularLEIWouldBeVisible(List<String> LEI_ID) {
         Validation_of_Document_Listing_screen_for_Doc.search_LEI_ID_verify_corresponding_results(LEI_ID);
     }
 
 
-    @And("select LEI Name using EB-one LEI Name filter Verify result of documents corresponding to that particular LEI would be visible")
+    @And("select LEI Name using EB one LEI Name filter Verify result of documents corresponding to that particular LEI would be visible")
     public void selectMultipleLEINameUsingEBLEINameFilterVerifyResultOfDocumentsCorrespondingToThatParticularLEIWouldBeVisible(List<String> LEI_Name) {
         Validation_of_Document_Listing_screen_for_Doc.search_LEI_Name_verify_corresponding_results(LEI_Name);
     }
 
-    @And("select LEI ID using EB-one LEI ID filter")
+    @And("select LEI ID using EB one LEI ID filter")
     public void selectLEIIDUsingEBOneLEIIDFilter(List<String> LEI_ID) {
         Validation_of_Document_Listing_screen_for_Doc.search_LEI_ID_on_listing_screen(LEI_ID);
     }
 
 
 
-    @And("select LEI Name using EB-one LEI Name filter")
+    @And("select LEI Name using EB one LEI Name filter")
     public void selectLEINameUsingEBOneLEINameFilter(List<String> LEI_Name) {
         Validation_of_Document_Listing_screen_for_Doc.search_LEI_Name_on_listing_screen(LEI_Name);
     }
@@ -178,13 +178,13 @@ Validation_of_Document_Listing_screen_for_Doc.verify_filters_List_From_columns_s
         Validation_of_Document_Listing_screen_for_Doc.refresh_web_page();
     }
 
-    @When("Click on +Add or Edit Query button")
+    @When("Click on Add or Edit Query button")
     public void clickOnAddEditQueryButton()
     {
         Validation_of_Document_Listing_screen_for_Doc.clickOnAddEditQueryButton();
     }
 
-    @And("Click on +Add query block")
+    @And("Click on Add query block")
     public void clickOnAddQueryBlock()
     {
         Validation_of_Document_Listing_screen_for_Doc.click_On_Add_query_block_btn();

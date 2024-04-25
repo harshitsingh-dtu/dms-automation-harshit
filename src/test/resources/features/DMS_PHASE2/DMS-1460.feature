@@ -232,7 +232,7 @@ Feature: User Management DocType UI Changes
         Then Check if above combination is present or not if present then remove it
             |User|
             |harsh kaushik|
-        Then User will input LEI, Org type and Doc type mapping and click add and check combination
+        Then User will input LEI Org type and Doc type mapping and click add and check combination
             |Doc Type|    LEI Name    |Org Type|
             | 4 Way  | CITIC Capital China Partners III, L.P. | PB |
 
@@ -256,7 +256,7 @@ Feature: User Management DocType UI Changes
         Then Check if above combination is present or not if present then remove it
             |User|
             |harsh kaushik|
-        Then User will input LEI, Org type and Doc type mapping and click add and check combination
+        Then User will input LEI Org type and Doc type mapping and click add and check combination
             |Doc Type|    LEI Name    |Org Type|
             | DN  | CITIC Capital China Partners III, L.P. | EB |
 

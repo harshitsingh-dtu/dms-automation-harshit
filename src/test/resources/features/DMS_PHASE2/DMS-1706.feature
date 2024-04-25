@@ -198,7 +198,7 @@ Feature: DMS-1706 Authenticate document type wise role
       |app_svc_user@osttra.com||dummy_pass|
     Then User is on approval matrix listing screen
     When User clicks on create approval matrix button
-    Then User can see and able to fill organization filter,LEI filter,org type filter,doc type filter in all the fields
+    Then User can see and able to fill organization filter LEI filter org type filter doc type filter in all the fields
       |organisation name|LEI filter       |doc type filter|| org type filter |
       |CITIGROUP INC.   |CITIGROUP INC.	   |DN     ||EB |
     And User will click on next button on the create approval matrix screen
@@ -225,7 +225,7 @@ Feature: DMS-1706 Authenticate document type wise role
       |app_svc_user@osttra.com||dummy_pass|
     Then User is on approval matrix listing screen
     When User clicks on create approval matrix button
-    Then User can see and able to fill organization filter,LEI filter,org type filter,doc type filter in all the fields
+    Then User can see and able to fill organization filter LEI filter org type filter doc type filter in all the fields
       |organisation name|LEI filter       |doc type filter|| org type filter |
       |ANAND BHAWAN   |ANAND BHAWAN	   |DN     ||PB |
     And User will click on next button on the create approval matrix screen
@@ -333,7 +333,7 @@ Feature: DMS-1706 Authenticate document type wise role
       |Participants      |Document_Action           |Approval_sequence|
       |Prime Broker - 1  |NEW DOCUMENT              |1                |
       |Initiator         |EDIT APPROVAL WORKFLOW    |2                |
-    And user will click on next button and redirected to Enforcement rule tab.
+    And user will click on next button and redirected to Enforcement rule tab
     And User will select Enforcement rule for new document for amendment and for termination
       |For new document   |For amendment    |For termination    |value |Duration |
       |Immediate          |Immediate        |Schedule           |3     |Hours  |
@@ -369,7 +369,7 @@ Feature: DMS-1706 Authenticate document type wise role
       |Participants      |Document_Action           |Approval_sequence|
       |Prime Broker - 1  |NEW DOCUMENT              |1                |
       |Initiator         |EDIT APPROVAL WORKFLOW    |2                |
-    And user will click on next button and redirected to Enforcement rule tab.
+    And user will click on next button and redirected to Enforcement rule tab
     And User will select Enforcement rule for new document for amendment and for termination
       |For new document   |For amendment    |For termination    |value |Duration |
       |Immediate          |Immediate        |Schedule           |3     |Hours  |

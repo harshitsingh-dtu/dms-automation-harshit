@@ -16,7 +16,7 @@ Feature: DMS-2026 Add general terms and the list of funds to the pdf version of 
   Scenario: Validate Funds is visible in Document preview
     Given User is on the all document screen
     When User will click on Edit icon
-    And User will be able to add funds for Client 1 if not added
+    And User will be able to add funds for Client one if not added
       |Funds|
       |3243575 CANADA INC.|
     And User will click on Save As Draft and search document version ID
@@ -44,7 +44,7 @@ Feature: DMS-2026 Add general terms and the list of funds to the pdf version of 
   @TC-2265
   Scenario: Create New Document- Validate User is able to view General Terms in as pdf for preview/submit tab
     Given User is on the all document screen
-    When User will click on +Create new document button and redirected to Create new document screen
+    When User will click on Create new document button and redirected to Create new document screen
     Then User will Enter input for Document type
       |Doc Type |
       |DN   |
@@ -64,7 +64,7 @@ Feature: DMS-2026 Add general terms and the list of funds to the pdf version of 
       |Participants      |Document_Action           |Approval_sequence|
       |Prime Broker - 1  |NEW DOCUMENT              |1                |
       |Initiator         |EDIT APPROVAL WORKFLOW    |2                |
-    And user will click on next button and redirected to Enforcement rule tab.
+    And user will click on next button and redirected to Enforcement rule tab
     And User will select Enforcement rule for new document for amendment and for termination
       |For new document   |For amendment    |For termination    |value |Duration |
       |Immediate          |Immediate        |Schedule           |7     |Hours  |
@@ -136,10 +136,10 @@ Feature: DMS-2026 Add general terms and the list of funds to the pdf version of 
       |doc type|
       | 4 Way |
     Then User will click on Edit icon
-    And User will be able to add funds for Client 1 if not added
+    And User will be able to add funds for Client one if not added
       |Funds|
       |3243575 CANADA INC.|
-    And User will be able to add funds for Client 2 if not added
+    And User will be able to add funds for Client two if not added
       |Funds|
       |ANAND BHAWAN|
     And User will click on Save As Draft and search document version ID

@@ -55,7 +55,7 @@ Feature: Create Document template and doctype dropdown workflow
       |Participants      |Document_Action           |Approval_sequence|
       |Prime Broker - 1  |NEW DOCUMENT              |1                |
       |Initiator         |EDIT APPROVAL WORKFLOW    |1                |
-      And user will click on next button and redirected to Enforcement rule tab.
+      And user will click on next button and redirected to Enforcement rule tab
 
 
     @TC-1762
@@ -90,7 +90,7 @@ Feature: Create Document template and doctype dropdown workflow
         |Participants      |Document_Action           |Approval_sequence|
         |Prime Broker - 1  |NEW DOCUMENT              |1                |
         |Initiator         |EDIT APPROVAL WORKFLOW    |2                |
-      And user will click on next button and redirected to Enforcement rule tab.
+      And user will click on next button and redirected to Enforcement rule tab
       And User will select Enforcement rule for new document for amendment and for termination
         |For new document   |For amendment    |For termination    |value |Duration |
         |Schedule          |Immediate        |Schedule           |1     |Day  |

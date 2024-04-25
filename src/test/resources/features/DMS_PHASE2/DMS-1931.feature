@@ -1,12 +1,11 @@
 @smoke
-@dmsphase2
 @document_type=3-way
   Feature: User should be able to add general terms based on selected participants
 
     @TC-2109
     Scenario: Verify that General Tab is visible to the User, While Creating Documents
       Given User is on Document Page
-      When User will click on +Create new document button and redirected to Create new document screen
+      When User will click on Create new document button and redirected to Create new document screen
       And User will Enter input for Document type
         |Doc Type |
         |DN   |
@@ -26,7 +25,7 @@
     @TC-2198
     Scenario: Validate Static information when navigated to General Tab
       Given User is on Document Page
-      When User will click on +Create new document button and redirected to Create new document screen
+      When User will click on Create new document button and redirected to Create new document screen
       And User will Enter input for Document type
         |Doc Type |
         |DN   |
@@ -46,7 +45,7 @@
         |Participants      |Document_Action           |Approval_sequence|
         |Prime Broker - 1  |NEW DOCUMENT              |1                |
         |Initiator         |EDIT APPROVAL WORKFLOW    |2                |
-      And user will click on next button and redirected to Enforcement rule tab.
+      And user will click on next button and redirected to Enforcement rule tab
       And User will select Enforcement rule for new document for amendment and for termination
         |For new document   |For amendment    |For termination    |value |Duration |
         |Immediate          |Schedule        |Schedule           |1     |hour  |
@@ -61,7 +60,7 @@
     @TC-2110
     Scenario: Verify that elements of General Tab is visible to the User
       Given User is on Document Page
-      When User will click on +Create new document button and redirected to Create new document screen
+      When User will click on Create new document button and redirected to Create new document screen
       And User will Enter input for Document type
         |Doc Type |
         |DN   |
@@ -83,7 +82,7 @@
   @TC-2111
   Scenario: Verify the Specified Offices field of General Tab
       Given User is on Document Page
-      When User will click on +Create new document button and redirected to Create new document screen
+      When User will click on Create new document button and redirected to Create new document screen
       And User will Enter input for Document type
         |Doc Type |
         |DN   |
@@ -107,7 +106,7 @@
     @TC-2200
     Scenario: Verify the participating parties for General Tab visible to the User for Doc type DN
       Given User is on Document Page
-      When User will click on +Create new document button and redirected to Create new document screen
+      When User will click on Create new document button and redirected to Create new document screen
       And User will Enter input for Document type
         |Doc Type |
         |DN   |
@@ -130,7 +129,7 @@
   @TC-2201
     Scenario: Verify the participating parties for General Tab visible to the User for Doc type 4 Way
       Given User is on Document Page
-      When User will click on +Create new document button and redirected to Create new document screen
+      When User will click on Create new document button and redirected to Create new document screen
       And User will Enter input for Document type
         |Doc Type |
         |4 Way   |
@@ -153,7 +152,7 @@
   @TC-2202
     Scenario: Verify the Address field character limit of General Tab
       Given User is on Document Page
-      When User will click on +Create new document button and redirected to Create new document screen
+      When User will click on Create new document button and redirected to Create new document screen
       And User will Enter input for Document type
         |Doc Type |
         |4 Way   |
@@ -177,7 +176,7 @@
       @TC-2203
       Scenario: Verify the Contact field character limit of General Tab
       Given User is on Document Page
-      When User will click on +Create new document button and redirected to Create new document screen
+      When User will click on Create new document button and redirected to Create new document screen
       And User will Enter input for Document type
         |Doc Type |
         |4 Way   |
@@ -201,7 +200,7 @@
         @TC-2204
     Scenario: Verify the data item for Relationships dropdown of General Tab
       Given User is on Document Page
-      When User will click on +Create new document button and redirected to Create new document screen
+      When User will click on Create new document button and redirected to Create new document screen
       And User will Enter input for Document type
         |Doc Type |
         |4 Way   |
@@ -230,7 +229,7 @@
      @TC-2205
      Scenario: Verify the Notes field character limit of General Tab
       Given User is on Document Page
-      When User will click on +Create new document button and redirected to Create new document screen
+      When User will click on Create new document button and redirected to Create new document screen
       And User will Enter input for Document type
         |Doc Type |
         |4 Way   |
@@ -254,7 +253,7 @@
     @TC-2269
     Scenario: Verify the next button functionality on General terms Tab
       Given User is on Document Page
-      When User will click on +Create new document button and redirected to Create new document screen
+      When User will click on Create new document button and redirected to Create new document screen
       And User will Enter input for Document type
         |Doc Type |
         |4 Way   |
@@ -281,7 +280,7 @@
   @TC-2270
   Scenario: Verify the Back button functionality on General terms Tab
       Given User is on Document Page
-      When User will click on +Create new document button and redirected to Create new document screen
+      When User will click on Create new document button and redirected to Create new document screen
       And User will Enter input for Document type
         |Doc Type |
         |4 Way   |
@@ -308,7 +307,7 @@
   @TC-2271
     Scenario: Verify the Cancel button functionality on General terms Tab
       Given User is on Document Page
-      When User will click on +Create new document button and redirected to Create new document screen
+      When User will click on Create new document button and redirected to Create new document screen
       And User will Enter input for Document type
         |Doc Type |
         |4 Way   |
@@ -335,7 +334,7 @@
     @TC-2272
     Scenario: Verify the pop-up is visible when changing tabs without saving General terms Tab
       Given User is on Document Page
-      When User will click on +Create new document button and redirected to Create new document screen
+      When User will click on Create new document button and redirected to Create new document screen
       And User will Enter input for Document type
         |Doc Type |
         |4 Way   |
@@ -362,7 +361,7 @@
     @TC-2273
     Scenario: Verify the Reset current changes button functionality on General terms Tab
       Given User is on Document Page
-      When User will click on +Create new document button and redirected to Create new document screen
+      When User will click on Create new document button and redirected to Create new document screen
       And User will Enter input for Document type
         |Doc Type |
         |4 Way   |
@@ -388,7 +387,7 @@
     @TC-2274
     Scenario: Verify the Save as Draft button functionality on General terms Tab
       Given User is on Document Page
-      When User will click on +Create new document button and redirected to Create new document screen
+      When User will click on Create new document button and redirected to Create new document screen
       And User will Enter input for Document type
         |Doc Type |
         |4 Way   |

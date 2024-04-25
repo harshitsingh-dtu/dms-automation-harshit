@@ -14,12 +14,12 @@ import java.util.List;
 @Slf4j
 public class DMS_1468Step extends PageObject {
     DMS_1468PageObject dms_1468PageObject;
-    @Then("In the LEI Org type status table, Doc type column should be visible")
+    @Then("In the LEI Org type status table Doc type column should be visible")
     public void in_the_lei_org_type_status_table_doc_type_column_should_be_visible() {
         Assert.assertTrue(dms_1468PageObject.getDoctype_column().isVisible());
     }
 
-    @Then("Below the Organisation information section, Doc type Filter. By default Doc type filter will be set as four way")
+    @Then("Below the Organisation information section Doc type Filter By default Doc type filter will be set as four way")
     public void belowTheOrganisationInformationSectionDocTypeFilterByDefaultDocTypeFilterWillBeSetAsWay() {
         dms_1468PageObject.getDoctype_filter().waitUntilVisible();
         Assert.assertTrue(dms_1468PageObject.getDoctype_filter().isDisplayed());
@@ -27,7 +27,7 @@ public class DMS_1468Step extends PageObject {
         Assert.assertEquals("4 Way",dms_1468PageObject.getDoctype_filter().getAttribute("value").trim());
     }
 
-    @And("In the LEI Org type status table, for the LEI Org type status mapping as Online or Lite There will be three states Lite Neutral and Online")
+    @And("In the LEI Org type status table for the LEI Org type status mapping as Online or Lite There will be three states Lite Neutral and Online")
     public void inTheLEIOrgTypeStatusTableForTheLEIOrgTypeStatusMappingAsOnlineOrLiteThereWillBeStatesLiteNeutralAndOnline(List<String> list) {
         dms_1468PageObject.check_status_present(list);
     }
@@ -79,7 +79,7 @@ public class DMS_1468Step extends PageObject {
 dms_1468PageObject.search_for_lei_id_or_name_that_does_not_belong_to_doc_type_searched(list);
     }
 
-    @Then("for doc type DN, Org type status column should be contain three further columns Which each will have tabs Online Neutral and Lite")
+    @Then("for doc type DN Org type status column should be contain three further columns Which each will have tabs Online Neutral and Lite")
     public void forDocTypeDNOrgTypeStatusColumnShouldBeContainFurtherColumns(List<String>list) {
         dms_1468PageObject.check_orgtype_onOrganisationUpdatescreen(list);
         Assert.assertTrue(dms_1468PageObject.getDN_PB_Lite_button().isVisible());
@@ -100,7 +100,7 @@ dms_1468PageObject.search_for_lei_id_or_name_that_does_not_belong_to_doc_type_se
         withAction().moveToElement(dms_1468PageObject.getSubmit_button_organisationUpdate()).click().build().perform();
     }
 
-    @Then("for doc type Four Way, Org type status column should be contain three further columns Which each will have tabs Online Neutral and Lite")
+    @Then("for doc type Four Way Org type status column should be contain three further columns Which each will have tabs Online Neutral and Lite")
     public void forDocTypeFourWayOrgTypeStatusColumnShouldBeContainThreeFurtherColumnsWhichEachWillHaveTabsOnlineNeutralAndLite(List<String> list) {
         dms_1468PageObject.check_orgtype_onOrganisationUpdatescreen(list);
         Assert.assertTrue(dms_1468PageObject.getFourWay_PB_Lite_button().isVisible());

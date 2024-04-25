@@ -1,5 +1,4 @@
 @smoke
-
 @document_type=3-way
 
 Feature: DMS-1770 Requests Notification System
@@ -32,7 +31,7 @@ Feature: DMS-1770 Requests Notification System
     Then Check if above combination is present or not if present then remove it
       |User|
       |himanshu sharma|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|   LEI Name   |Org Type|
       | 4 Way  | ANAND BHAWAN | Client |
     And Clicks on submit button
@@ -93,7 +92,7 @@ Feature: DMS-1770 Requests Notification System
     Then Check if above combination is present or not if present then remove it
       |User|
       |himanshu sharma|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|   LEI Name   |Org Type|
       | DN  | ANAND BHAWAN | PB |
     And Clicks on submit button

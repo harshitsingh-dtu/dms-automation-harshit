@@ -65,7 +65,7 @@ Feature: Approval Matrix DocType UI Change
     Scenario: Create new Approval Matrix for Doc type DN
       Given User is on approval matrix listing screen
       When User clicks on create approval matrix button
-      Then User can see and able to fill organization filter,LEI filter,org type filter,doc type filter in all the fields
+      Then User can see and able to fill organization filter LEI filter org type filter doc type filter in all the fields
         |organisation name|LEI filter       |doc type filter|| org type filter |
         |CITIGROUP INC.   |CITIC Capital China Partners III, L.P.	   |DN     ||PB |
       And User will click on next button on the create approval matrix screen
@@ -93,7 +93,7 @@ Feature: Approval Matrix DocType UI Change
     Scenario: Create new Approval Matrix for Doc type DN- Validate the message if approval matrix already exists
       Given User is on approval matrix listing screen
       When User clicks on create approval matrix button
-      Then User can see and able to fill organization filter,LEI filter,org type filter,doc type filter in all the fields
+      Then User can see and able to fill organization filter LEI filter org type filter doc type filter in all the fields
         |organisation name|LEI filter       |doc type filter|| org type filter |
         |CITIGROUP INC.   |CITIGROUP INC.	|DN             ||Client           |
       And User will click on next button
