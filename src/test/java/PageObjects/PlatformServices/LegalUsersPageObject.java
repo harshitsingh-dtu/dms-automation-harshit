@@ -34,7 +34,7 @@ public class LegalUsersPageObject extends PageObject {
     private WebElementFacade filter_status;
     @FindBy(xpath = "(//div[text()='Legacy Users'])[1]")
     private WebElementFacade Legacy_users_text;
-    @FindBy(xpath = "//main[@class='pt-warning-modal-body']")
+    @FindBy(xpath = "//main[@class='pt-erroring-modal-body']")
     private WebElementFacade popup_body;
     @FindBy(xpath = "//h3[text()='Create new platform user']")
     private WebElementFacade ceate_new_platform_user_page_header_text;

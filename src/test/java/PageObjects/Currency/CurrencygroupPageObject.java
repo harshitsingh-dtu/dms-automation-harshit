@@ -92,7 +92,7 @@ public class CurrencygroupPageObject extends PageObject {
             currencygrp_text.waitUntilVisible();
             Assert.assertEquals("Currencies groups",currencygrp_text.getText().trim());
         }catch (AssertionError e){
-            log.warn("Not able to check whether on the currency screen");
+            log.error("Not able to check whether on the currency screen");
             Assert.fail();
         }
 
@@ -105,7 +105,7 @@ public class CurrencygroupPageObject extends PageObject {
             Assert.assertEquals("Currencies-pair group",currencyPairgrp_text.getText().trim());
             withAction().pause(Duration.ofSeconds(4)).build().perform();
         }catch (Exception e){
-            log.warn("Not able to check whether on the currency-pair group screen");
+            log.error("Not able to check whether on the currency-pair group screen");
             getDriver().close();
         }
 
@@ -196,7 +196,7 @@ public class CurrencygroupPageObject extends PageObject {
             }
             withAction().pause(Duration.ofSeconds(5)).build().perform();
         }catch (Exception e){
-            log.warn("Not able to delete the existing currency");
+            log.error("Not able to delete the existing currency");
         }
 
     }

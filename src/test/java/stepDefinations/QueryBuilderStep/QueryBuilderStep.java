@@ -139,7 +139,7 @@ public class QueryBuilderStep {
 //            }
             queryBuilderPageObject.getAlert_addEdit().isVisible();
         }catch (Exception e){
-            log.warn("No error is captured");
+            log.error("No error is captured");
         }
     }
     @Then("^User clicks on save and apply$")
