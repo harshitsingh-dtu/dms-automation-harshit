@@ -1,7 +1,7 @@
 @dmsphase2
 @document_type=3-way
 @smoke
-@DMS-1569
+@DMS-1550
 Feature: DMS-1550 As a user, I should be able to edit or view  documents according to assigned roles and document types
   Background:
     Given User is on document listing screen
@@ -709,7 +709,7 @@ Feature: DMS-1550 As a user, I should be able to edit or view  documents accordi
           |4 Way  |
         And click on Document status filter set document status
           |Document_Status|
-          | Terminate     |
+          | Enforced     |
         And Verify Terminate button is visible for all document
 
       @TC-2017
@@ -729,6 +729,7 @@ Feature: DMS-1550 As a user, I should be able to edit or view  documents accordi
           |roles|
           |4W_ORG_USER|
         And Assign at least one LEI with four way document type
+        And Click on Submit on role assigning screen
         And User will logout of the application
         When user types in the email id
           |email id|

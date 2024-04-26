@@ -77,6 +77,8 @@ public class DMS_1525_PageObject extends PageObject
     private WebElementFacade search_EB_1_LEI_Name;
     @FindBy(xpath = "//tr/th[text()='EB-1 LEI Name']//button")
     private WebElementFacade search;
+    @FindBy(xpath = "//tr/th[text()='Document Action']//input")
+    private WebElementFacade search_document_action;
 
     //    21/2/2023
     @FindBy(xpath = "//button[text()='+ Add/Edit query']")
@@ -269,7 +271,7 @@ public class DMS_1525_PageObject extends PageObject
         search_documentID.clear();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         withAction().moveToElement(filter_document_status).click().sendKeys(Document_Status.get(1)).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN).keyDown(Keys.ENTER).build().perform();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
     }
 
     public void checkResultOfScearchedDocStatus(List<String> Document_Status) {
@@ -343,6 +345,24 @@ public class DMS_1525_PageObject extends PageObject
             }
             WebElement result_EB_1_LEI_ID = getDriver().findElement(By.xpath("//td[text()='" + LEI_ID.get(begin) + "']"));
             Assert.assertEquals(LEI_ID.get(begin), result_EB_1_LEI_ID.getText());
+        }
+    }
+
+    public void search_document_action_on_listing_screen(List<String> doc_action) {
+
+        Utility.Horizontal_scroll(search_document_action, getDriver());
+
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        search_document_action.click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+        for (int begin = 1; begin < doc_action.size(); begin++) {
+            search_document_action.type(doc_action.get(begin));
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            Assert.assertEquals(doc_action.get(begin), searched_Result.getText());
+            if (doc_action.get(begin).equals(searched_Result.getText())) {
+                withAction().sendKeys(Keys.ARROW_DOWN).sendKeys(Keys.ENTER).build().perform();
+            }
         }
     }
 

@@ -15,7 +15,6 @@ import org.openqa.selenium.WebElement;
 import java.time.Duration;
 import java.util.*;
 
-import static java.util.List.of;
 import static org.junit.Assert.assertEquals;
 
 

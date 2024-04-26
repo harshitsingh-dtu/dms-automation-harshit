@@ -77,16 +77,18 @@ public class DMS_1769PageObject extends PageObject
     private WebElementFacade no_record_found_msg;
     @FindBy(xpath = "//li[@aria-selected='true']//span[text()]")
     private List<WebElementFacade> list_of_elements_selected_in_multi_selectable_dropdown;
+    @FindBy(xpath = "//tr/td[1]")
+    private List<WebElementFacade> list_of_requests_ID;
+
     public void pick_random_Request_ID_and_verify_search_functionality()
     {
 
         Random random = new Random();
-        int randomNumber = random.nextInt(7);
-        WebElement random_requests_ID = getDriver().findElement(By.xpath("//tr/td["+randomNumber+"]"));
-
-        withAction().moveToElement(search_by_request_ID_input).click().sendKeys(random_requests_ID.getText()).build().perform();
+        int randomNumber = random.nextInt(list_of_requests_ID.size());
+        String random_requests_ID = list_of_requests_ID.get(randomNumber).getText();
+        withAction().moveToElement(search_by_request_ID_input).click().sendKeys(random_requests_ID).build().perform();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        if (first_requests_ID.getText().contains(random_requests_ID.getText())){
+        if (first_requests_ID.getText().contains(random_requests_ID)){
             log.info("Search functionality working properly");
         }
         else {
@@ -128,15 +130,21 @@ public class DMS_1769PageObject extends PageObject
     }
 
     public void verify_version_ID_format(){
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
         for (int i=0;i<=requests_version_ID_list.size()-1;i++)
         {
-            log.info(requests_version_ID_list.size() +"<--------");
+            log.info(requests_version_ID_list.size() +"<-------- IDs Size");
 
-       if (requests_version_ID_list.get(i).getText().matches("^[a-zA-Z0-9-]+$")){
-          log.info("Version id is right format");
+       if (requests_version_ID_list.get(i).getText().matches("^(4W|DN)-\\d{6}-[A-Z]-\\d{3}$")){
+          log.info("Version id is right format"+requests_version_ID_list.get(i).getText());
+       } else if (requests_version_ID_list.get(i).getText().matches(""))
+       {
+           log.info("Version id is blank");
        }
        else {
-           log.info("Version id format is wrong ");
+           withAction().pause(Duration.ofSeconds(4)).build().perform();
+           log.info(i+"Version id format is wrong ");
+           log.info("---->"+requests_version_ID_list.get(i).getText());
            Assert.fail();
 
        }

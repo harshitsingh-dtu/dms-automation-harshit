@@ -2,7 +2,7 @@
 @document_type=3-way
 @smoke
 @DMS-2204
-Feature: DMS-2204 As a user, I should be able to view the list of all USP Rider templates
+Feature: DMS-2204 As a user I should be able to view the list of all USP Rider templates
 
   @TC-2278
   Scenario:Verify if USP Rider Template is visible in the Navigation Bar
@@ -15,7 +15,7 @@ Feature: DMS-2204 As a user, I should be able to view the list of all USP Rider 
     And Click on USP rider template tab under Groups & Template tab
     Then Verify user is on USP Rider Template listing screen
 
-  @TC-2280 @TC-2356 @TC-2608
+  @TC-2280 @TC-2356 @TC-2608 @TC-2402
   Scenario:Verify elements on USP Rider Template listing screen
     Given User is on document screen
     And Click on USP rider template tab under Groups & Template tab
@@ -54,7 +54,7 @@ Feature: DMS-2204 As a user, I should be able to view the list of all USP Rider 
     Then Verify default records on USP rider template listing screen
 
   @TC-2302
-  Scenario:Verify Search by Request ID' Search box functionality
+  Scenario:Verify Search by Request ID Search box functionality
     Given User is on document screen
     And Click on USP rider template tab under Groups & Template tab
 #    Pick random id search and verify
@@ -116,8 +116,8 @@ Feature: DMS-2204 As a user, I should be able to view the list of all USP Rider 
       |4 Way|
       |DN  |
 
-  @TC-2281
-  Scenario:Verify if ORG_USER roles are assigned then Create and Update button is visible
+  @TC-2281 @TC-2601
+  Scenario:Verify if ORG USER roles are assigned then Create and Update button is visible
     Given User is on document screen
     And User clicks on User management
     And User reaches the User Management screen
@@ -153,7 +153,7 @@ Feature: DMS-2204 As a user, I should be able to view the list of all USP Rider 
     And Verify user can see Create new template for USP
 
   @TC-2282
-  Scenario:Verify if Create/Update permissions are not assigned then Create and Update button is not visible
+  Scenario:Verify if Create Update permissions are not assigned then Create and Update button is not visible
     Given User is on document screen
     And User clicks on User management
     And User reaches the User Management screen
@@ -193,7 +193,7 @@ Feature: DMS-2204 As a user, I should be able to view the list of all USP Rider 
 
 
   @TC-2298
-  Scenario:Verify if OSTTRA_PS-USER OSTTRA_OPS-USER roles are assigned Create and Update button for all org should be visible
+  Scenario:Verify if OSTTRA PS USER OSTTRA OP USER roles are assigned Create and Update button for all org should be visible
     Given User is on document screen
     Given User is on document screen
     And User clicks on User management
@@ -233,7 +233,7 @@ Feature: DMS-2204 As a user, I should be able to view the list of all USP Rider 
     And Verify Update button for USP template should not visible
 
   @TC-2300
-  Scenario:Verify if OSTTRA_PS-USER/OSTTRA_OPS-USER roles are assigned, USP Rider templates of all organizations should be visible
+  Scenario:Verify if OSTTRA PS USER OSTTRA OPS USER roles are assigned USP Rider templates of all organizations should be visible
     Given User is on document screen
     Given User is on document screen
     And User clicks on User management
@@ -273,7 +273,7 @@ Feature: DMS-2204 As a user, I should be able to view the list of all USP Rider 
     And Verify user can see other org in PB column USP Rider template
 
   @TC-2283
-  Scenario:Verify if only VIEW permissions are assigned USP Rider templates belonging to User's org should be visible
+  Scenario:Verify if only VIEW permissions are assigned USP Rider templates belonging to Users org should be visible
     Given User is on document screen
     And User clicks on User management
     And User reaches the User Management screen
@@ -309,7 +309,7 @@ Feature: DMS-2204 As a user, I should be able to view the list of all USP Rider 
     And Verify user can see only own org in PB column USP Rider template
 
   @TC-2299
-  Scenario:Verify if only VIEW permissions are assigned, View button should be visible instead of Update button
+  Scenario:Verify if only VIEW permissions are assigned View button should be visible instead of Update button
     Given User is on document screen
     And User clicks on User management
     And User reaches the User Management screen
@@ -345,7 +345,7 @@ Feature: DMS-2204 As a user, I should be able to view the list of all USP Rider 
     And Verify view button for all USP template should visible
 
   @TC-2305
-  Scenario:Verify if only VIEW permissions are assigned, Create New button should Not be visible to the User
+  Scenario:Verify if only VIEW permissions are assigned Create New button should Not be visible to the User
     Given User is on document screen
     And User clicks on User management
     And User reaches the User Management screen
@@ -381,7 +381,7 @@ Feature: DMS-2204 As a user, I should be able to view the list of all USP Rider 
     And Verify Create new template button for USP should not visible
 
   @TC-2306
-  Scenario:Verify if only DOCUMENT_APPROVER/APPROVAL_MANAGER roles are assigned, USP Rider templates should NOT be visible
+  Scenario:Verify if only DOCUMENT APPROVAL MANAGER roles are assigned USP Rider templates should NOT be visible
     Given User is on document screen
     And User clicks on User management
     And User reaches the User Management screen
@@ -416,7 +416,7 @@ Feature: DMS-2204 As a user, I should be able to view the list of all USP Rider 
 
 
   @TC-2307
-  Scenario:Verify if VIEW/Edit permissions are assigned and no OSTTRA roles are assigned, then USP Rider templates belonging to User's org should be visible
+  Scenario:Verify if VIEW Edit permissions are assigned and no OSTTRA roles are assigned then USP Rider templates belonging to Users org should be visible
     Given User is on document screen
     Given User is on document screen
     And User clicks on User management
@@ -456,7 +456,7 @@ Feature: DMS-2204 As a user, I should be able to view the list of all USP Rider 
     And Verify user can see only own org in PB column USP Rider template
 
   @TC-2309
-  Scenario:Verify if only 4 Way ORG_USER roles are assigned , then View button is visible for all DN doc type
+  Scenario:Verify if only 4 Way ORG USER roles are assigned  then View button is visible for all DN doc type
     Given User is on document screen
     And User clicks on User management
     And User reaches the User Management screen
@@ -492,7 +492,7 @@ Feature: DMS-2204 As a user, I should be able to view the list of all USP Rider 
     And View button should be visible for all the DN doc type USP Rider templates
 
   @TC-2310
-  Scenario:Verify if only DN ORG_USER roles are assigned then View button is visible for all 4 Way doc type
+  Scenario:Verify if only DN ORG USER roles are assigned then View button is visible for all 4 Way doc type
     Given User is on document screen
     And User clicks on User management
     And User reaches the User Management screen
@@ -528,7 +528,7 @@ Feature: DMS-2204 As a user, I should be able to view the list of all USP Rider 
     And View button should be visible for all the four Way doc type USP Rider templates
 
   @TC-2336
-  Scenario:Verify if Create/Update permissions are assigned but no PB LEI, then Create and Update button is not visible
+  Scenario:Verify if Create Update permissions are assigned but no PB LEI then Create and Update button is not visible
     Given User is on document screen
     And User clicks on User management
     And User reaches the User Management screen
@@ -539,16 +539,16 @@ Feature: DMS-2204 As a user, I should be able to view the list of all USP Rider 
     And User will reach on the Edit Details screen
     And user will assign role
       |roles|
-      |DN_ORG_USER|
-      |DN_ORG_USER|
-    And Remove roles
-      |roles|
       |4W_DOCUMENT_APPROVER|
       |4W_APPROVAL_MANAGER|
       |DN_APPROVAL_MANAGER|
       |DN_DOCUMENT_APPROVER|
       |4W_ORG_VIEWONLY_USER|
       |4W_ORG_VIEWONLY_USER|
+    And Remove roles
+      |roles|
+      |DN_ORG_USER|
+      |DN_ORG_USER|
     And Assign at least one LEI with DN document type
     And Assign at least one LEI with four way document type
     And Click on Submit on role assigning screen
@@ -559,7 +559,7 @@ Feature: DMS-2204 As a user, I should be able to view the list of all USP Rider 
     And user types in the password and submit
       |password|
       |Dummy@1234|
-    Then Verify user can see Create new template for USP
+    Then Click on USP rider template tab under Groups & Template tab
     And Verify Create new template button for USP should not visible
     And Verify Update button for USP template should not visible
 

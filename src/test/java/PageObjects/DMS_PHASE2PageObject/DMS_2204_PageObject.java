@@ -175,8 +175,11 @@ withAction().pause(Duration.ofSeconds(3)).build().perform();
         Random random = new Random();
 
         int randomNumber = random.nextInt(list_USP_IDs.size());
-             withAction().moveToElement(search_box_by_USP_ID).click().sendKeys(list_USP_IDs.get(randomNumber).getText()).build().perform();
-             if (list_USP_IDs.get(1).getText().contains(list_USP_IDs.get(randomNumber).getText()))
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        String random_USP_ID = list_USP_IDs.get(randomNumber).getText().trim();
+             withAction().moveToElement(search_box_by_USP_ID).click().sendKeys(random_USP_ID).build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+             if (list_USP_IDs.get(0).getText().trim().contains(random_USP_ID))
              {
                  log.info("Search functionality working properly");
              }
@@ -394,7 +397,10 @@ withAction().pause(Duration.ofSeconds(3)).build().perform();
     {
         for (int i=0;i<=list_of_USP_templates.size()-1;i++)
         {
-            if (list_of_doc_types_of_USP_template.get(i).getText().equalsIgnoreCase("DN"))
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            String docType = list_of_doc_types_of_USP_template.get(i).getText().trim();
+            log.info("----->"+docType);
+            if (docType.equalsIgnoreCase("DN"))
             {
                 if (list_of_action_button.get(i).getText().equalsIgnoreCase("Update"))
                 {
@@ -406,11 +412,11 @@ withAction().pause(Duration.ofSeconds(3)).build().perform();
                     Assert.fail();
                 }
             }
-            else if (!list_of_doc_types_of_USP_template.get(i).getText().equalsIgnoreCase("DN"))
+            else// (!docType.equalsIgnoreCase("DN"))
             {
                 if (list_of_action_button.get(i).getText().equalsIgnoreCase("Update"))
                 {
-                    log.info("Update button is visible for non DN USP template TC fail");
+                    log.info(list_USP_IDs.get(i).getText()+"Update button is visible for non DN USP template TC fail"+i);
                     Assert.fail();
                 }
             }
