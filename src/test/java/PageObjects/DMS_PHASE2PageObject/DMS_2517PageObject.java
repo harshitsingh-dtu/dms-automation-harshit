@@ -43,7 +43,7 @@ public void verify_update_btn_is_visible_for_all_USP_template(){
     @FindBy(xpath = "//div[text()='Document type']/following-sibling::div/div")
     private WebElementFacade documenttype_text;
     public void CheckUSPRiderTemplateCount(){
-        try {
+//        try {
             if (documenttype_text.getText().equals("DN")){
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 Assert.assertTrue(USPRiderContainer.isVisible());
@@ -52,10 +52,10 @@ public void verify_update_btn_is_visible_for_all_USP_template(){
                 Assert.assertTrue(USPRiderContainer.isVisible());
                 Assert.assertTrue(USPRiderContainer2.isVisible());
             }
-        }catch (Exception e){
-            log.error("USP rider template count is not correct according to Document Type" +e);
-            Assert.fail();
-        }
+//        }catch (Exception e){
+//            log.error("USP rider template count is not correct according to Document Type" +e);
+//            Assert.fail();
+//        }
     }
     @FindBy(xpath = "(//div[@class='usp-rider-header-container'])[1]//div[text()='USP Rider document not available']")
     private WebElementFacade USP_RiderDocument_Not_Available_text_for1stContainer;

@@ -3,6 +3,8 @@
 @smoke
 @DMS-2495
 Feature: DMS-2495 As a user I should be able to apply the USP in bulk to the relative documents
+# In first 2 Scenarios we are going to create USP template with random PB & Client combination if combination is present TC will fail
+#  If we create USP template but there is impacted documents are not present TC will fail
 
     @TC-2612 @TC-2613
     Scenario: Validate User is able to see pop-up after creating USP Rider template

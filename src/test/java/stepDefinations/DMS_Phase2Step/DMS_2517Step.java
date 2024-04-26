@@ -40,4 +40,10 @@ public class DMS_2517Step extends PageObject
     {
         DMS_2517.CheckUSPRiderDocumentAvailability();
     }
+
+    @And("Verify create new button should not visible if USP template is not available")
+    public void verifyCreateNewButtonShouldNotVisibleIfUSPTemplateIsNotAvailable()
+    {
+        Assert.assertFalse(DMS_2517.getCreateNEW_button_for1stContainer().isVisible());
+    }
 }

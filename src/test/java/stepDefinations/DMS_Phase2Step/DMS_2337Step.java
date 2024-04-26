@@ -39,6 +39,7 @@ public class DMS_2337Step extends PageObject
     @And("Verify user is on Impacted Documents screen")
     public void verifyUserIsOnImpactedDocumentsScreen()
     {
+
         Assert.assertTrue(DMS_2337.getImpacted_doc_listing_screen_heading().isVisible());
     }
 
@@ -174,4 +175,6 @@ public class DMS_2337Step extends PageObject
     {
      DMS_2337.check_word_clause_USP_template_screen();
     }
+
+
 }

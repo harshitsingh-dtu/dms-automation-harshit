@@ -96,10 +96,10 @@ Feature: DMS-2517 As a OSTTRA OPS & PS user I should be having only USP_VIEW_ALL
         |Apply USP Rider|
       And click on the submit button on pop up screen
       And Verify elements for Apply USP Rider
-#      And Verify creat new button should not visible if USP template is not avalable
+      And Verify create new button should not visible if USP template is not available
 
   @TC-2610
-  Scenario:As a OSTTRA OPS and PS user Enforced Documents Validate PB Client USP Rider Template combinations are visible to the User
+  Scenario:As a OSTTRA OPS & PS AND Org_User user -Enforced Documents- Validate PB Client USP Rider Template combinations are visible to the User
     Given User is on document listing screen
     And User clicks on User management
     And User reaches the User Management screen
