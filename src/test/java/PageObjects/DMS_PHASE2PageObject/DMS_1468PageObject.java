@@ -5,6 +5,7 @@ import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
+import net.serenitybdd.screenplay.actions.Switch;
 import net.thucydides.core.annotations.findby.By;
 import org.junit.Assert;
 import org.openqa.selenium.Keys;
@@ -77,11 +78,50 @@ private WebElementFacade FourWay_PB_Online_button;
     private WebElementFacade DN_Client_Online_button;
     @FindBy(xpath = "//button[text()='Submit']")
     private WebElementFacade submit_button_organisationUpdate;
+    @FindBy(xpath = "//tbody//tr")
+    private List<WebElementFacade> LEIid_list;
+    @FindBy(xpath = "//tbody//tr[1]//td[4]")
+    private WebElementFacade FourWay_PB;
+    @FindBy(xpath = "//tbody//tr[1]//td[5]")
+    private WebElementFacade FourWay_Client;
+    @FindBy(xpath = "//tbody//tr[1]//td[4]")
+    private WebElementFacade DN_PB;
+    @FindBy(xpath = "//tbody//tr[1]//td[6]")
+    private WebElementFacade DN_Client;
+    @FindBy(xpath = "//tbody//tr[1]//td[5]")
+    private WebElementFacade DN_EB;
+    @FindBy(xpath = "//tbody//tr[1]//td[2]")
+    private WebElementFacade LEI_name;
+    @FindBy(xpath = "//div[@class='status-container']")
+    private WebElementFacade side_window;
+    @FindBy(xpath = "//div[@role='dialog']//button[text()='Yes']")
+    private WebElementFacade confirmation_yes_btn;
+
+
+    private WebElementFacade side_window_PB_Lite_button;
+    @FindBy(xpath = "//div[@class='status-container']//thead//th[1]//button[text()='Neutral']")
+    private WebElementFacade side_window_PB_Neutral_button;
+    @FindBy(xpath = "//div[@class='status-container']//thead//th[1]//button[text()='Online']")
+    private WebElementFacade side_window_PB_Online_button;
+    @FindBy(xpath = "//div[@class='status-container']//thead//th[2]//button[@value='Lite']")
+    private WebElementFacade side_window_EB_Lite_button;
+    @FindBy(xpath = "//div[@class='status-container']//thead//th[2]//button[text()='Neutral']")
+    private WebElementFacade side_window_EB_Neutral_button;
+    @FindBy(xpath = "//div[@class='status-container']//thead//th[2]//button[text()='Online']")
+    private WebElementFacade side_window_EB_Online_button;
+    @FindBy(xpath = "//div[@class='status-container']//thead//th[3]//button[@value='Lite']")
+    private WebElementFacade side_window_Client_Lite_button;
+    @FindBy(xpath = "//div[@class='status-container']//thead//th[3]//button[text()='Neutral']")
+    private WebElementFacade side_window_Client_Neutral_button;
+    @FindBy(xpath = "//div[@class='status-container']//thead//th[3]//button[text()='Online']")
+    private WebElementFacade side_window_Client_Online_button;
+
 
 Random random=new Random();
-    boolean skipFirst = true;  // Flag to skip the first item
+     // Flag to skip the first item
     public void check_status_present(List<String> list){
     try {
+        boolean skipFirst = true;
         for(String item: list){
             if (skipFirst) {
                 skipFirst = false;  // Unset the flag after skipping the first item
@@ -97,7 +137,8 @@ Random random=new Random();
 }
 public void check_doctype_filter_list(List<String> list){
         String fiter_list=doctype_filter_list.getText();
-        for(String item: list){
+    boolean skipFirst = true;
+    for(String item: list){
             if (skipFirst) {
                 skipFirst = false;  // Unset the flag after skipping the first item
                 continue;           // Continue to the next iteration
@@ -113,23 +154,25 @@ public void check_doctype_filter_list(List<String> list){
         }
 }
 public void select_doc_type_and_checkresult_inLEImappingtable(List<String> list){
+    boolean skipFirst = true;
     for(String item: list){
         if (skipFirst) {
             skipFirst = false;  // Unset the flag after skipping the first item
             continue;           // Continue to the next iteration
         }
-        withAction().moveToElement(doctype_filter).sendKeys(item).build().perform();
+        doctype_filter.clear();
+        withAction().moveToElement(doctype_filter).click().sendKeys(item).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).pause(Duration.ofSeconds(3)).build().perform();
         for (int i=0;i<=doctype_column_list.size()-1;i++){
             if (!doctype_column_list.get(i).getText().equalsIgnoreCase(item)){
                 Assert.fail();
             }
-            doctype_filter.clear();
         }
 
     }
 }
 public void select_doctype_and_checkresult_indoctype_filter(List<String> list){
-        try {
+    boolean skipFirst = true;
+    try {
             for(String item: list) {
                 if (skipFirst) {
                     skipFirst = false;  // Unset the flag after skipping the first item
@@ -157,7 +200,7 @@ public void verify_static_information(){
             headings.add(staticdata_heading_list.get(item).getText());
             values.add(staticdata_value_list.get(item).getText());
             if (item==staticdata_heading_list.size()){
-                withAction().moveToElement(doctype_filter).click().sendKeys(Keys.ARROW_DOWN,Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+                withAction().moveToElement(doctype_filter).click().sendKeys(Keys.ARROW_DOWN,Keys.ARROW_DOWN,Keys.RETURN).pause(Duration.ofSeconds(3)).build().perform();
                 for (int check=1;check<=staticdata_heading_list.size();check++){
                     Assert.assertTrue(headings.contains(staticdata_heading_list.get(check).getText()));
                     Assert.assertTrue(values.contains(staticdata_value_list.get(check).getText()));
@@ -208,7 +251,7 @@ public void click_on_random_Organisation_Update_button(){
     public void check_orgtype_onOrganisationUpdatescreen(List<String>list){
         try {
             for (String item:list){
-                for (int index=1;index<=Orgtype_status_list.size();){
+                for (int index=1;index<=Orgtype_status_list.size()-1;){
                     if (!Orgtype_status_list.get(index).getText().equalsIgnoreCase(item)){
                         if (index<Orgtype_status_list.size()){
                             index++;
@@ -245,6 +288,8 @@ public void click_on_random_Organisation_Update_button(){
             else {
                 withAction().moveToElement(FourWay_PB_Lite_button).click().build().perform();
             }
+            confirmation_yes_btn.waitUntilVisible();
+            confirmation_yes_btn.click();
 
         }catch (Exception e){
             log.error(""+e);
@@ -273,6 +318,8 @@ public void click_on_random_Organisation_Update_button(){
             else {
                 withAction().moveToElement(FourWay_Client_Lite_button).click().build().perform();
             }
+            confirmation_yes_btn.waitUntilVisible();
+            confirmation_yes_btn.click();
 
         }catch (Exception e){
             log.error(""+e);
@@ -290,10 +337,90 @@ public void click_on_random_Organisation_Update_button(){
     public void Bulk_update_for_EB_toLite(){
         try {
             withAction().moveToElement(DN_EB_Lite_button).click().build().perform();
+            confirmation_yes_btn.waitUntilVisible();
+            confirmation_yes_btn.click();
         }catch (Exception e){
             log.error(""+e);
             Assert.fail();
         }
     }
+    public void search_random_LEIid(){
+        int list_item=random.nextInt(LEIid_list_onUpdatescreen.size());
+        withAction().moveToElement(search_LEI_onUpdatescreen).click().sendKeys(LEIid_list_onUpdatescreen.get(list_item).getText()).pause(Duration.ofSeconds(4)).build().perform();
+    }
+public void LEI_changeStatusTo_Online(List<String> list){
+        try {
+            if (doctype_filter.getText().equalsIgnoreCase("DN")){
+                if (list.get(1).equalsIgnoreCase("PB") && DN_PB.getText().equalsIgnoreCase("Lite")){
+                    withAction().moveToElement(DN_PB).click().build().perform();
+                } else if (list.get(1).equalsIgnoreCase("EB") && DN_EB.getText().equalsIgnoreCase("Lite")) {
+                    withAction().moveToElement(DN_EB).click().build().perform();
+
+                } else if (list.get(1).equalsIgnoreCase("Client") && DN_Client.getText().equalsIgnoreCase("Lite")) {
+                    withAction().moveToElement(DN_Client).click().build().perform();
+
+                }
+            }else {
+                if (list.get(1).equalsIgnoreCase("PB") && FourWay_PB.getText().equalsIgnoreCase("Lite")){
+                    withAction().moveToElement(FourWay_PB).click().build().perform();
+                }  else if (list.get(1).equalsIgnoreCase("Client") && FourWay_Client.getText().equalsIgnoreCase("Lite")) {
+                    withAction().moveToElement(FourWay_Client).click().build().perform();
+
+                }
+            }
+        }catch (Exception e){
+            log.error(""+e);
+            Assert.fail();
+        }
+}
+    public void LEI_changeStatusTo_Lite(List<String> list){
+        try {
+            if (doctype_filter.getText().equalsIgnoreCase("DN")){
+                if (list.get(1).equalsIgnoreCase("PB") && DN_PB.getText().equalsIgnoreCase("Online")){
+                    withAction().moveToElement(DN_PB).click().build().perform();
+                } else if (list.get(1).equalsIgnoreCase("EB") && DN_EB.getText().equalsIgnoreCase("Online")) {
+                    withAction().moveToElement(DN_EB).click().build().perform();
+
+                } else if (list.get(1).equalsIgnoreCase("Client") && DN_Client.getText().equalsIgnoreCase("Online")) {
+                    withAction().moveToElement(DN_Client).click().build().perform();
+
+                }
+            }else {
+                if (list.get(1).equalsIgnoreCase("PB") && FourWay_PB.getText().equalsIgnoreCase("Online")){
+                    withAction().moveToElement(FourWay_PB).click().build().perform();
+                }  else if (list.get(1).equalsIgnoreCase("Client") && FourWay_Client.getText().equalsIgnoreCase("Online")) {
+                    withAction().moveToElement(FourWay_Client).click().build().perform();
+
+                }
+            }
+            if (confirmation_yes_btn.isVisible()){
+                confirmation_yes_btn.click();
+            }
+        }catch (Exception e){
+            log.error(""+e);
+            Assert.fail();
+        }
+    }
+public void bulk_update_sidewindow_toOnline(List<String> list){
+        if (list.get(1).equalsIgnoreCase("PB")){
+            withAction().moveToElement(side_window_PB_Online_button).click().build().perform();
+        } else if (list.get(1).equalsIgnoreCase("Client")) {
+            withAction().moveToElement(side_window_Client_Online_button).click().build().perform();
+        }
+        else {
+            withAction().moveToElement(side_window_EB_Online_button).click().build().perform();
+        }
+}
+    public void bulk_update_sidewindow_toLite(List<String> list){
+        if (list.get(1).equalsIgnoreCase("PB")){
+            withAction().moveToElement(side_window_PB_Lite_button).click().build().perform();
+        } else if (list.get(1).equalsIgnoreCase("Client")) {
+            withAction().moveToElement(side_window_Client_Lite_button).click().build().perform();
+        }
+        else {
+            withAction().moveToElement(side_window_EB_Lite_button).click().build().perform();
+        }
+    }
+
 
 }

@@ -6,6 +6,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
+import net.thucydides.core.annotations.findby.By;
 import org.junit.Assert;
 
 import java.time.Duration;
@@ -134,5 +135,41 @@ dms_1468PageObject.search_for_lei_id_or_name_that_does_not_belong_to_doc_type_se
         else {
             dms_1468PageObject.Bulk_update_for_EB_toLite();
         }
+    }
+
+    @When("Click on Org type status for individual LEI to Online")
+    public void clickOnOrgTypeStatusForIndivualLEIToOnline(List<String> list) {
+        dms_1468PageObject.LEI_changeStatusTo_Online(list);
+    }
+
+    @And("Search for random LEI on organisation update screen")
+    public void searchForRandomLEIOnOrganisationUpdateScreen() {
+        dms_1468PageObject.search_random_LEIid();
+    }
+
+    @And("Click on Org type status for individual LEI to Lite")
+    public void clickOnOrgTypeStatusForIndividualLEIToLite(List<String > list) {
+        dms_1468PageObject.LEI_changeStatusTo_Lite(list);
+    }
+
+    @And("Click on LEI name on organisation update screen")
+    public void clickOnLEINameOnOrganisationUpdateScreen() {
+        dms_1468PageObject.getLEI_name().click();
+    }
+
+    @Then("Validate side window elements on organisation update screen")
+    public void validateSideWindowElementsOnOrganisationUpdateScreen() {
+        dms_1468PageObject.getSide_window().isVisible();
+    }
+
+    @Then("Bulk update to Online in side window")
+    public void bulkUpdateToOnlineInSideWindow(List<String > list) {
+        dms_1468PageObject.bulk_update_sidewindow_toOnline(list);
+    }
+    @Then("Bulk update to Lite in side window")
+    public void bulkUpdateToLiteInSideWindow(List<String>list) {
+        dms_1468PageObject.bulk_update_sidewindow_toLite(list);
+        dms_1468PageObject.getConfirmation_yes_btn().click();
+
     }
 }
