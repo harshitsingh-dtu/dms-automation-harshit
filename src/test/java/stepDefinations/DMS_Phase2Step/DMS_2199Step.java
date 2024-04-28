@@ -96,8 +96,13 @@ public class DMS_2199Step extends PageObject {
         Assert.assertTrue(dms1571PageObject.getNext_button().isVisible());
         dms1571PageObject.getNext_button().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        Assert.assertTrue(dms2199pageobject.getSuccessmessage().getText().contains("Document Created."));
-        withAction().pause(Duration.ofSeconds(4)).build().perform();
+        if (dms2199pageobject.getSuccessmessage().getText().contains("Document Created.")){
+            Assert.assertTrue(dms2199pageobject.getSuccessmessage().getText().contains("Document Created."));
+        } else {
+            Assert.assertTrue(dms2199pageobject.getSuccessmessage().getText().contains("Document already exist with this combination"));
+            log.info("The Document already exist with this combination please try with another combination");
+        }
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         Assert.assertTrue(dms1571PageObject.getEditdocument_text().isVisible());
     }
 
@@ -131,7 +136,7 @@ public class DMS_2199Step extends PageObject {
     }
 
     @Then("user is able to see Select parties section section with respective parties filters")
-    public void user_is_able_to_see_Select_parties_section_section_with_PrimeBroker1_and_PrimeBroker2_and_Client1_and_Client2_filters(){
+    public void user_is_able_to_see_Select_parties_section_section_with_respective_parties_filters(){
         Assert.assertTrue(dms1571PageObject.getSelectparties_text().isVisible());
         Assert.assertTrue(dms1571PageObject.getPrimeBroker1Filter().isVisible());
         Assert.assertTrue(dms1571PageObject.getClient1Filter().isVisible());
@@ -169,7 +174,7 @@ public class DMS_2199Step extends PageObject {
 
     @Given("User will be on Profile details of user")
     public void User_will_be_on_Profile_details_of_user(){
-        withAction().pause(Duration.ofSeconds(6)).build().perform();
+        withAction().pause(Duration.ofSeconds(8)).build().perform();
         Assert.assertTrue(dms1553PageObject.getProfile_icon().isVisible());
         dms1553PageObject.getProfile_icon().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();

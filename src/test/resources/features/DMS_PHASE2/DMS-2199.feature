@@ -194,7 +194,7 @@ Feature: Verify User should be able to add an already existing USP Rider to a do
 
 
   @TC-2349
-  Scenario: Validate When USP rider addedremove in new document its visible in draft of the document
+  Scenario: Validate When USP rider addedremoved in new document its visible in draft of the document
     Given User is on the all document screen
     And User Click on Column Selection button
     And User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen

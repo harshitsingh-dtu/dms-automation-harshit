@@ -24,7 +24,7 @@ public class DMS_2025Step extends PageObject {
     DMS_1553PageObject dms1553PageObject;
 
     DMS_1571PageObject dms1571PageObject;
-    DMS_2025PageObject DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject;
+    DMS_2025PageObject dms2025PageObject;
 
 
     @And("user will select Doctype for Document type filter")
@@ -48,21 +48,21 @@ public class DMS_2025Step extends PageObject {
         Assert.assertTrue(dms1571PageObject.getAuthScopeButton().isDisabled());
         Assert.assertTrue(dms1571PageObject.getLimitscope_tab().isDisabled());
         Assert.assertTrue(dms2199pageobject.getUSPRider_button().isDisabled());
-        Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getGeneral_Term_Tab().isDisabled());
-        Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getPreviewANDSubmit_Tab().isEnabled());
+        Assert.assertTrue(dms2025PageObject.getGeneral_Term_Tab().isDisabled());
+        Assert.assertTrue(dms2025PageObject.getPreviewANDSubmit_Tab().isEnabled());
     }
     @And("User will Click on +View Fund Detail button, redirected to side window for fund")
     public void User_will_Click_on_View_Fund_Detail_button_redirected_to_side_window_for_fund(){
         withAction().pause(Duration.ofSeconds(5)).build().perform();
-        Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getViewFundDetails_Button_forClient1().isVisible());
-        DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getViewFundDetails_Button_forClient1().click();
+        Assert.assertTrue(dms2025PageObject.getViewFundDetails_Button_forClient1().isVisible());
+        dms2025PageObject.getViewFundDetails_Button_forClient1().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(dms2024PageObject.getFundsText_onSideWindow().isVisible());
     }
 
     @Then("User is not able to see Edit button on Fund side window")
     public void User_is_not_able_to_see_Edit_button_on_Fund_side_window(){
-        Assert.assertFalse(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getEdit_button().isVisible());
+        Assert.assertFalse(dms2025PageObject.getEdit_button().isVisible());
 
     }
 
@@ -75,8 +75,8 @@ public class DMS_2025Step extends PageObject {
         Assert.assertTrue(dms1571PageObject.getAuthScopeButton().isDisabled());
         Assert.assertTrue(dms1571PageObject.getLimitscope_tab().isDisabled());
         Assert.assertTrue(dms2199pageobject.getUSPRider_button().isDisabled());
-        Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getGeneral_Term_Tab().isDisabled());
-        Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getPreviewANDSubmit_Tab().isEnabled());
+        Assert.assertTrue(dms2025PageObject.getGeneral_Term_Tab().isDisabled());
+        Assert.assertTrue(dms2025PageObject.getPreviewANDSubmit_Tab().isEnabled());
     }
 
     @And("User is able to see all the tab Disabled except Legal Terms and Preview&Submit")
@@ -87,8 +87,8 @@ public class DMS_2025Step extends PageObject {
         Assert.assertTrue(dms1571PageObject.getAuthScopeButton().isDisabled());
         Assert.assertTrue(dms1571PageObject.getLimitscope_tab().isDisabled());
         Assert.assertTrue(dms2199pageobject.getUSPRider_button().isDisabled());
-        Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getGeneral_Term_Tab().isDisabled());
-        Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getPreviewANDSubmit_Tab().isEnabled());
+        Assert.assertTrue(dms2025PageObject.getGeneral_Term_Tab().isDisabled());
+        Assert.assertTrue(dms2025PageObject.getPreviewANDSubmit_Tab().isEnabled());
     }
 
     @And("User is able to see all the tab Disabled except Limit Scope and Preview&Submit")
@@ -101,8 +101,8 @@ public class DMS_2025Step extends PageObject {
         Assert.assertTrue(dms1571PageObject.getAuthScopeButton().isDisabled());
         Assert.assertTrue(dms1571PageObject.getLimitscope_tab().isEnabled());
         Assert.assertTrue(dms2199pageobject.getUSPRider_button().isDisabled());
-        Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getGeneral_Term_Tab().isDisabled());
-        Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getPreviewANDSubmit_Tab().isEnabled());
+        Assert.assertTrue(dms2025PageObject.getGeneral_Term_Tab().isDisabled());
+        Assert.assertTrue(dms2025PageObject.getPreviewANDSubmit_Tab().isEnabled());
     }
 
     @And("User is able to see all the tab Disabled except Auth Scope and Preview&Submit")
@@ -113,8 +113,8 @@ public class DMS_2025Step extends PageObject {
         Assert.assertTrue(dms1571PageObject.getAuthScopeButton().isEnabled());
         Assert.assertTrue(dms1571PageObject.getLimitscope_tab().isDisabled());
         Assert.assertTrue(dms2199pageobject.getUSPRider_button().isDisabled());
-        Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getGeneral_Term_Tab().isDisabled());
-        Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getPreviewANDSubmit_Tab().isEnabled());
+        Assert.assertTrue(dms2025PageObject.getGeneral_Term_Tab().isDisabled());
+        Assert.assertTrue(dms2025PageObject.getPreviewANDSubmit_Tab().isEnabled());
     }
 
     @And("User is able to see all the tab are Enabled")
@@ -125,18 +125,18 @@ public class DMS_2025Step extends PageObject {
         Assert.assertTrue(dms1571PageObject.getAuthScopeButton().isEnabled());
         Assert.assertTrue(dms1571PageObject.getLimitscope_tab().isEnabled());
         Assert.assertTrue(dms2199pageobject.getUSPRider_button().isEnabled());
-        Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getGeneral_Term_Tab().isEnabled());
-        Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getPreviewANDSubmit_Tab().isEnabled());
+        Assert.assertTrue(dms2025PageObject.getGeneral_Term_Tab().isEnabled());
+        Assert.assertTrue(dms2025PageObject.getPreviewANDSubmit_Tab().isEnabled());
     }
 
     @Then("User is able to see Edit button on Fund side window")
     public void User_is_able_to_see_Edit_button_on_Fund_side_window(){
-        Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getEdit_button().isVisible());
+        Assert.assertTrue(dms2025PageObject.getEdit_button().isVisible());
     }
 
     @And("User will Select Action type, click on Submit button and Redirected to Edit Document Screen")
     public void User_will_Select_Action_type_click_on_Submit_button_and_Redirected_to_Edit_Document_Screen(){
-        DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.SelectAnyActiontype();
+        dms2025PageObject.SelectAnyActiontype();
         Assert.assertTrue(dms2199pageobject.getSubmitButtonONEDIT_POPUP().isVisible());
         dms2199pageobject.getSubmitButtonONEDIT_POPUP().click();
         withAction().pause(Duration.ofSeconds(9)).build().perform();
@@ -146,32 +146,32 @@ public class DMS_2025Step extends PageObject {
     @Then("User will able to see View Fund Details button")
     public void User_will_able_to_see_View_Fund_Details_button(){
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getViewFundDetails_Button_forClient1().isVisible());
+        Assert.assertTrue(dms2025PageObject.getViewFundDetails_Button_forClient1().isVisible());
     }
 
     @Then("User will able to see View Fund Details button for both Client")
     public void User_will_able_to_see_View_Fund_Details_button_for_both_Client(){
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getViewFundDetails_Button_forClient1().isVisible());
-        Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getViewFundDetails_Button_forClient2().isVisible());
+        Assert.assertTrue(dms2025PageObject.getViewFundDetails_Button_forClient1().isVisible());
+        Assert.assertTrue(dms2025PageObject.getViewFundDetails_Button_forClient2().isVisible());
     }
 
     @And("User will Click on Cancel and Click on +View Fund Detail button of Client2, redirected to side window for fund")
     public void User_will_Click_on_Cancel_and_Click_on_View_Fund_Detail_button_of_Client2_redirected_to_side_window_for_fund(){
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getCancel_button().isVisible());
-        DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getCancel_button().click();
+        Assert.assertTrue(dms2025PageObject.getCancel_button().isVisible());
+        dms2025PageObject.getCancel_button().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getViewFundDetails_Button_forClient2().isVisible());
-        DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getViewFundDetails_Button_forClient2().click();
+        Assert.assertTrue(dms2025PageObject.getViewFundDetails_Button_forClient2().isVisible());
+        dms2025PageObject.getViewFundDetails_Button_forClient2().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(dms2024PageObject.getFundsText_onSideWindow().isVisible());
     }
 
     @Then("User will click on Edit button, able to successfully add and remove a Fund")
     public void User_will_click_on_Edit_button_able_to_successfully_add_and_remove_a_Fund(List<String> Funds){
-        Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getEdit_button().isVisible());
-        DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getEdit_button().click();
+        Assert.assertTrue(dms2025PageObject.getEdit_button().isVisible());
+        dms2025PageObject.getEdit_button().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         dms2024PageObject.AddLEIthatDoesnotexistinsystem(Funds);
         Assert.assertTrue(dms2024PageObject.getAddFundsText_onSideWindow().isVisible());
@@ -197,10 +197,10 @@ public class DMS_2025Step extends PageObject {
 
     @Then("User will Able to see Added Fund list on Side Window of Fund")
     public void User_will_Able_to_see_Added_Fund_list_on_Side_Window_of_Fund(){
-        if (DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getLISTOFAddedFundForSideWindowOF_ViewFundDetails_Button().isVisible()){
-            Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getLISTOFAddedFundForSideWindowOF_ViewFundDetails_Button().isVisible());
+        if (dms2025PageObject.getLISTOFAddedFundForSideWindowOF_ViewFundDetails_Button().isVisible()){
+            Assert.assertTrue(dms2025PageObject.getLISTOFAddedFundForSideWindowOF_ViewFundDetails_Button().isVisible());
         }else {
-            Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getNoRecordFound_When_FundsAreNotAdded().isVisible());
+            Assert.assertTrue(dms2025PageObject.getNoRecordFound_When_FundsAreNotAdded().isVisible());
         }
     }
 

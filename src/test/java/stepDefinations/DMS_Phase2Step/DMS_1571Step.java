@@ -18,7 +18,6 @@ public class DMS_1571Step extends PageObject{
 
 
     DMS_1571PageObject dms1571PageObject;
-    DMS_1528PageObject dms1528PageObject;
 
     @Then("User will click and enter the document type and be able to see the filtered item list")
     public void User_will_click_and_enter_the_document_type_and_be_able_to_see_the_filtered_item_list(List<String> doctype) {
