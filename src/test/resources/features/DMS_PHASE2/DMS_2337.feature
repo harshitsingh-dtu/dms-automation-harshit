@@ -206,8 +206,6 @@ Feature: DMS-2337 Enhance USP Rider Template Listing Screen with Document Count 
       |4 Way|
       | DN  |
 
-
-
   @TC-2364
   Scenario:	Verify Doc type filter functionality for impacted documents drawer
     Given User is on document screen

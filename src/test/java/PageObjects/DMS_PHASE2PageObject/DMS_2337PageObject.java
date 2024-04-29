@@ -323,7 +323,7 @@ public class DMS_2337PageObject extends PageObject
             if (list_USP_update_status_impacted_document_screen.get(i).getText().contains("New Update"))
             {
                 log.info("New update is available for document ---->"+list_doc_IDs_impacted_document_screen.get(i).getText());
-                list_USP_update_status_impacted_document_screen.get(i).click();
+//                list_USP_update_status_impacted_document_screen.get(i).click();
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 if (USP_Version_Compare_popup_heading.isVisible())
                 {
