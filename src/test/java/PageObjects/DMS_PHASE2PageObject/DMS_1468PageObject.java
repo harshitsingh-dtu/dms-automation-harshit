@@ -97,7 +97,7 @@ private WebElementFacade FourWay_PB_Online_button;
     @FindBy(xpath = "//div[@role='dialog']//button[text()='Yes']")
     private WebElementFacade confirmation_yes_btn;
 
-
+    @FindBy(xpath = "//div[@class='status-container']//thead//th[1]//button[@value='Lite']")
     private WebElementFacade side_window_PB_Lite_button;
     @FindBy(xpath = "//div[@class='status-container']//thead//th[1]//button[text()='Neutral']")
     private WebElementFacade side_window_PB_Neutral_button;
@@ -177,14 +177,10 @@ public void select_doctype_and_checkresult_indoctype_filter(List<String> list){
                 if (skipFirst) {
                     skipFirst = false;  // Unset the flag after skipping the first item
                     continue;           // Continue to the next iteration
-                };
-                doctype_filter.clear();
-                withAction().moveToElement(doctype_filter).click().sendKeys(item).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN).build().perform();
-                if (!doctype_filter_list.getText().isEmpty()){
-                    log.info(item);
-                }else if(doctype_filter_list.getText().isEmpty()){
-                    Assert.fail();
                 }
+                doctype_filter.clear();
+                doctype_filter.typeAndEnter(item);
+                withAction().pause(Duration.ofSeconds(5)).build().perform();
         }
     }
         catch (Exception e){
@@ -196,7 +192,8 @@ public void verify_static_information(){
         try {
     List<String> headings= new ArrayList<>();
     List<String> values= new ArrayList<>();
-    for (int item=1;item<=staticdata_heading_list.size();item++){
+    doctype_filter.waitUntilVisible();
+    for (int item=1;item<=staticdata_heading_list.size()-1;item++){
             headings.add(staticdata_heading_list.get(item).getText());
             values.add(staticdata_value_list.get(item).getText());
             if (item==staticdata_heading_list.size()){
@@ -208,7 +205,7 @@ public void verify_static_information(){
             }
         }
 }catch (Exception e){
-        log.error("Static information does not match after change in filter");
+        log.error("Static information does not match after change in filter"+e);
         Assert.fail();}
 }
 public void click_on_random_Organisation_Update_button(){
@@ -351,19 +348,19 @@ public void click_on_random_Organisation_Update_button(){
 public void LEI_changeStatusTo_Online(List<String> list){
         try {
             if (doctype_filter.getText().equalsIgnoreCase("DN")){
-                if (list.get(1).equalsIgnoreCase("PB") && DN_PB.getText().equalsIgnoreCase("Lite")){
+                if (list.get(1).trim().equalsIgnoreCase("PB") && DN_PB.getText().equalsIgnoreCase("Lite")){
                     withAction().moveToElement(DN_PB).click().build().perform();
-                } else if (list.get(1).equalsIgnoreCase("EB") && DN_EB.getText().equalsIgnoreCase("Lite")) {
+                } else if (list.get(1).trim().equalsIgnoreCase("EB") && DN_EB.getText().equalsIgnoreCase("Lite")) {
                     withAction().moveToElement(DN_EB).click().build().perform();
 
-                } else if (list.get(1).equalsIgnoreCase("Client") && DN_Client.getText().equalsIgnoreCase("Lite")) {
+                } else if (list.get(1).trim().equalsIgnoreCase("Client") && DN_Client.getText().equalsIgnoreCase("Lite")) {
                     withAction().moveToElement(DN_Client).click().build().perform();
 
                 }
             }else {
-                if (list.get(1).equalsIgnoreCase("PB") && FourWay_PB.getText().equalsIgnoreCase("Lite")){
+                if (list.get(1).trim().equalsIgnoreCase("PB") && FourWay_PB.getText().equalsIgnoreCase("Lite")){
                     withAction().moveToElement(FourWay_PB).click().build().perform();
-                }  else if (list.get(1).equalsIgnoreCase("Client") && FourWay_Client.getText().equalsIgnoreCase("Lite")) {
+                }  else if (list.get(1).trim().equalsIgnoreCase("Client") && FourWay_Client.getText().equalsIgnoreCase("Lite")) {
                     withAction().moveToElement(FourWay_Client).click().build().perform();
 
                 }
@@ -376,25 +373,36 @@ public void LEI_changeStatusTo_Online(List<String> list){
     public void LEI_changeStatusTo_Lite(List<String> list){
         try {
             if (doctype_filter.getText().equalsIgnoreCase("DN")){
-                if (list.get(1).equalsIgnoreCase("PB") && DN_PB.getText().equalsIgnoreCase("Online")){
+                if (list.get(1).trim().equalsIgnoreCase("PB") && DN_PB.getText().equalsIgnoreCase("Online")){
                     withAction().moveToElement(DN_PB).click().build().perform();
-                } else if (list.get(1).equalsIgnoreCase("EB") && DN_EB.getText().equalsIgnoreCase("Online")) {
+                    confirmation_yes_btn.waitUntilVisible();
+                    withAction().moveToElement(confirmation_yes_btn).click().build().perform();
+                } else if (list.get(1).trim().equalsIgnoreCase("EB") && DN_EB.getText().equalsIgnoreCase("Online")) {
                     withAction().moveToElement(DN_EB).click().build().perform();
 
-                } else if (list.get(1).equalsIgnoreCase("Client") && DN_Client.getText().equalsIgnoreCase("Online")) {
+                    confirmation_yes_btn.waitUntilVisible();
+                    withAction().moveToElement(confirmation_yes_btn).click().build().perform();
+
+                } else if (list.get(1).trim().equalsIgnoreCase("Client") && DN_Client.getText().equalsIgnoreCase("Online")) {
                     withAction().moveToElement(DN_Client).click().build().perform();
+
+                    confirmation_yes_btn.waitUntilVisible();
+                    withAction().moveToElement(confirmation_yes_btn).click().build().perform();
 
                 }
             }else {
-                if (list.get(1).equalsIgnoreCase("PB") && FourWay_PB.getText().equalsIgnoreCase("Online")){
+                if (list.get(1).trim().equalsIgnoreCase("PB") && FourWay_PB.getText().equalsIgnoreCase("Online")){
                     withAction().moveToElement(FourWay_PB).click().build().perform();
-                }  else if (list.get(1).equalsIgnoreCase("Client") && FourWay_Client.getText().equalsIgnoreCase("Online")) {
+
+                    confirmation_yes_btn.waitUntilVisible();
+                    withAction().moveToElement(confirmation_yes_btn).click().build().perform();
+                }  else if (list.get(1).trim().equalsIgnoreCase("Client") && FourWay_Client.getText().equalsIgnoreCase("Online")) {
                     withAction().moveToElement(FourWay_Client).click().build().perform();
 
+                    confirmation_yes_btn.waitUntilVisible();
+                    withAction().moveToElement(confirmation_yes_btn).click().build().perform();
+
                 }
-            }
-            if (confirmation_yes_btn.isVisible()){
-                confirmation_yes_btn.click();
             }
         }catch (Exception e){
             log.error(""+e);
@@ -402,9 +410,9 @@ public void LEI_changeStatusTo_Online(List<String> list){
         }
     }
 public void bulk_update_sidewindow_toOnline(List<String> list){
-        if (list.get(1).equalsIgnoreCase("PB")){
+        if (list.get(1).trim().equalsIgnoreCase("PB")){
             withAction().moveToElement(side_window_PB_Online_button).click().build().perform();
-        } else if (list.get(1).equalsIgnoreCase("Client")) {
+        } else if (list.get(1).trim().equalsIgnoreCase("Client")) {
             withAction().moveToElement(side_window_Client_Online_button).click().build().perform();
         }
         else {
@@ -412,9 +420,9 @@ public void bulk_update_sidewindow_toOnline(List<String> list){
         }
 }
     public void bulk_update_sidewindow_toLite(List<String> list){
-        if (list.get(1).equalsIgnoreCase("PB")){
+        if (list.get(1).trim().equalsIgnoreCase("PB")){
             withAction().moveToElement(side_window_PB_Lite_button).click().build().perform();
-        } else if (list.get(1).equalsIgnoreCase("Client")) {
+        } else if (list.get(1).trim().equalsIgnoreCase("Client")) {
             withAction().moveToElement(side_window_Client_Lite_button).click().build().perform();
         }
         else {

@@ -82,16 +82,22 @@ dms_1468PageObject.search_for_lei_id_or_name_that_does_not_belong_to_doc_type_se
 
     @Then("for doc type DN Org type status column should be contain three further columns Which each will have tabs Online Neutral and Lite")
     public void forDocTypeDNOrgTypeStatusColumnShouldBeContainFurtherColumns(List<String>list) {
-        dms_1468PageObject.check_orgtype_onOrganisationUpdatescreen(list);
-        Assert.assertTrue(dms_1468PageObject.getDN_PB_Lite_button().isVisible());
-        Assert.assertTrue(dms_1468PageObject.getDN_PB_Neutral_button().isVisible());
-        Assert.assertTrue(dms_1468PageObject.getDN_PB_Online_button().isVisible());
-        Assert.assertTrue(dms_1468PageObject.getDN_EB_Lite_button().isVisible());
-        Assert.assertTrue(dms_1468PageObject.getDN_EB_Neutral_button().isVisible());
-        Assert.assertTrue(dms_1468PageObject.getDN_EB_Online_button().isVisible());
-        Assert.assertTrue(dms_1468PageObject.getDN_Client_Lite_button().isVisible());
-        Assert.assertTrue(dms_1468PageObject.getDN_Client_Neutral_button().isVisible());
-        Assert.assertTrue(dms_1468PageObject.getDN_Client_Online_button().isVisible());
+      try {
+          dms_1468PageObject.check_orgtype_onOrganisationUpdatescreen(list);
+
+          Assert.assertTrue(dms_1468PageObject.getDN_PB_Lite_button().isVisible());
+          Assert.assertTrue(dms_1468PageObject.getDN_PB_Neutral_button().isVisible());
+          Assert.assertTrue(dms_1468PageObject.getDN_PB_Online_button().isVisible());
+          Assert.assertTrue(dms_1468PageObject.getDN_EB_Lite_button().isVisible());
+          Assert.assertTrue(dms_1468PageObject.getDN_EB_Neutral_button().isVisible());
+          Assert.assertTrue(dms_1468PageObject.getDN_EB_Online_button().isVisible());
+          Assert.assertTrue(dms_1468PageObject.getDN_Client_Lite_button().isVisible());
+          Assert.assertTrue(dms_1468PageObject.getDN_Client_Neutral_button().isVisible());
+          Assert.assertTrue(dms_1468PageObject.getDN_Client_Online_button().isVisible());
+      }catch (Exception e){
+          log.error(""+e);
+          Assert.fail();
+      }
     }
 
 
@@ -169,7 +175,8 @@ dms_1468PageObject.search_for_lei_id_or_name_that_does_not_belong_to_doc_type_se
     @Then("Bulk update to Lite in side window")
     public void bulkUpdateToLiteInSideWindow(List<String>list) {
         dms_1468PageObject.bulk_update_sidewindow_toLite(list);
-        dms_1468PageObject.getConfirmation_yes_btn().click();
+        dms_1468PageObject.getConfirmation_yes_btn().waitUntilVisible();
+        withAction().moveToElement(dms_1468PageObject.getConfirmation_yes_btn()).click().build().perform();
 
     }
 }

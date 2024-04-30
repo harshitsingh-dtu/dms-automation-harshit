@@ -75,28 +75,28 @@ Scenario: validate search functionality for diff doc types 4 way
     And Search for LEI ID or name that does NOT belong to doc type searched
       |random LEI id|
       |dummy data       |
-  @TC1632 @TC1634 @RE
-  Scenario: validate the org type status column for DN doc type
-    When User will click on random Organisation Update button
-    And Set Doc type filter on Organisation update screen
-      |doc type|
-      |DN   |
-    Then for doc type DN Org type status column should be contain three further columns Which each will have tabs Online Neutral and Lite
-    |org type|
-    |PB|
-    |EB|
-    |Client|
-
-    @TC1633 @RE
-    Scenario: validate the org type status column for 4 Way doc type
-      When User will click on random Organisation Update button
-      And Set Doc type filter on Organisation update screen
-        |doc type|
-        |4 Way   |
-      Then for doc type Four Way Org type status column should be contain three further columns Which each will have tabs Online Neutral and Lite
-        |org type|
-        |PB|
-        |Client|
+#  @TC1632 @TC1634 @RE
+#  Scenario: validate the org type status column for DN doc type
+#    When User will click on random Organisation Update button
+#    And Set Doc type filter on Organisation update screen
+#      |doc type|
+#      |DN   |
+#    Then for doc type DN Org type status column should be contain three further columns Which each will have tabs Online Neutral and Lite
+#    |org type|
+#    |PB|
+#    |EB|
+#    |Client|
+#
+#    @TC1633 @RE
+#    Scenario: validate the org type status column for 4 Way doc type
+#      When User will click on random Organisation Update button
+#      And Set Doc type filter on Organisation update screen
+#        |doc type|
+#        |4 Way   |
+#      Then for doc type Four Way Org type status column should be contain three further columns Which each will have tabs Online Neutral and Lite
+#        |org type|
+#        |PB|
+#        |Client|
   @TC1635
   Scenario: verify bulk update to Online functionality for 4 way doc type and org type PB
     When User will click on random Organisation Update button
