@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="1" name="Workflow for Query Builder Columns Selection" skipped="0" tests="1" time="65.65" timestamp="2024-04-25 12:53:53"><testcase name="User is able to validate the Column Selection in Query Builder"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.QueryBuilder.QueryBuilderColumnsPageObject.columnText_search(QueryBuilderColumnsPageObject.java:52)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.QueryBuilderStep.QueryBuilderColumnsStep.user_enter_the_required_column_to_be_selected(QueryBuilderColumnsStep.java:19)&#13;
+✽.User Enter the required column to be selected(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/QueryBuilder/QueryBuilderColumnsSelection.feature:9)&#13;
+</system-err></testcase></testsuite>

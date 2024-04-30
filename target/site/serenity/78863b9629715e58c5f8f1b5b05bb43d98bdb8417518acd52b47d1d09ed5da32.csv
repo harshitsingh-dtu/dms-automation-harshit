@@ -1,0 +1,6 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"Workflow of Currency group elements Validation","Validation of Currency and Currency Pair screens visible to the user","SUCCESS","2024-04-24T20:33:47.2971758+05:30[Asia/Calcutta]","0.0","48.51"
+"Workflow of Currency group elements Validation","Validation of Currency group elements on the screen","SUCCESS","2024-04-24T20:34:37.2208855+05:30[Asia/Calcutta]","0.0","48.43"
+"Workflow of Currency group elements Validation","Validation of Currency Pair group elements on the screen","SUCCESS","2024-04-24T20:35:27.0584327+05:30[Asia/Calcutta]","0.0","55.28"
+"Workflow of Currency group elements Validation","Verify the currency Pair group functionality","FAILURE","2024-04-24T20:39:17.1847657+05:30[Asia/Calcutta]","0.0","57.6"
+"Workflow of Currency group elements Validation","Verify pagination","SUCCESS","2024-04-24T20:40:16.2275668+05:30[Asia/Calcutta]","0.0","62.35"

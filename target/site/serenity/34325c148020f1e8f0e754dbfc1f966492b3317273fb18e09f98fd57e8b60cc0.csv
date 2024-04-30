@@ -1,0 +1,6 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"Empty Approval group and approval matrix validations","User creates an empty approval group and add it to the approval matrix - This Testcase should run after ApprovalMatrix TC-1","FAILURE","2024-04-24T23:05:34.8767373+05:30[Asia/Calcutta]","0.0","68.38"
+"Renaming of 'Legal Term' changed to 'Document Terms' : DMS-1384","Validate renaming while Document template updation","FAILURE","2024-04-24T23:48:25.143019+05:30[Asia/Calcutta]","0.0","58.35"
+"Renaming of 'LEI Name' changed to 'Legal Entity Name' : DMS-1420","Validate renaming on document column on","FAILURE","2024-04-24T23:51:43.6673877+05:30[Asia/Calcutta]","0.0","66.63"
+"Renaming of 'LEI Name' changed to 'Legal Entity Name' : DMS-1420","Validate renaming on approval group column","FAILURE","2024-04-24T23:52:51.7425851+05:30[Asia/Calcutta]","0.0","61.93"
+"Renaming of 'LEI Name' changed to 'Legal Entity Name' : DMS-1420","Validate renaming on approval matrix column","FAILURE","2024-04-24T23:53:55.1301635+05:30[Asia/Calcutta]","0.0","56.91"

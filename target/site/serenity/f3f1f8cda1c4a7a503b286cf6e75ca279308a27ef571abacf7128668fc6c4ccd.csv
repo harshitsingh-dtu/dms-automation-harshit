@@ -1,0 +1,8 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"Validation of Platform organisations functionality for platform services","User is able to see all the elements on the legal entity listing screen","SUCCESS","2024-04-25T00:19:17.6933155+05:30[Asia/Calcutta]","0.0","80.57"
+"Validation of Platform organisations functionality for platform services","User is able to use search functionality on parent organisation screen","SUCCESS","2024-04-25T00:20:39.6951723+05:30[Asia/Calcutta]","0.0","74.82"
+"Validation of Platform organisations functionality for platform services","User is able to use the Last Updated by filter","SUCCESS","2024-04-25T00:21:55.956225+05:30[Asia/Calcutta]","0.0","76.14"
+"Validation of Platform organisations functionality for platform services","User is able to use the status filter","SUCCESS","2024-04-25T00:23:13.5405152+05:30[Asia/Calcutta]","0.0","76.8"
+"Validation of Platform organisations functionality for platform services","User is able to click on the view details button on parent organisation screen","SUCCESS","2024-04-25T00:24:31.7595528+05:30[Asia/Calcutta]","0.0","73.92"
+"Validation of Platform organisations functionality for platform services","User is able to see all the elements in the View details screen on parent organisation screen","SUCCESS","2024-04-25T00:25:47.1171693+05:30[Asia/Calcutta]","0.0","80.89"
+"Validation of Platform organisations functionality for platform services","User is able to Verify Org create functionality for Parent Organisations","SUCCESS","2024-04-25T00:27:09.4547882+05:30[Asia/Calcutta]","0.0","127.65"

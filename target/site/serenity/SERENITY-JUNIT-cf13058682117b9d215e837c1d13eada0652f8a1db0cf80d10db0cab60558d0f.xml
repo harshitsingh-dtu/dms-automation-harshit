@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="2" name="Workflow for Approval group update" skipped="0" tests="3" time="158.17" timestamp="2024-04-24 07:44:38"><testcase name="Verify the update button functionality"/><testcase name="Verify Add user functionality"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.Approval.ApprovalgroupPageObject.checkandclickupdatebtn(ApprovalgroupPageObject.java:125)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.ApprovalGroups.ApprovalgroupsUpdateStep.user_will_search_for_group_name_and_reaches_the_update_screen(ApprovalgroupsUpdateStep.java:20)&#13;
+✽.User will search for group name and reaches the update screen(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/ApprovalGroupsAndMatrix/ApprovalGroupUpdateWorkflow.feature:16)&#13;
+</system-err></testcase><testcase name="Verify remove user functionality"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.Approval.ApprovalgroupPageObject.checkandclickupdatebtn(ApprovalgroupPageObject.java:125)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.ApprovalGroups.ApprovalgroupsUpdateStep.user_will_search_for_group_name_and_reaches_the_update_screen(ApprovalgroupsUpdateStep.java:20)&#13;
+✽.User will search for group name and reaches the update screen(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/ApprovalGroupsAndMatrix/ApprovalGroupUpdateWorkflow.feature:27)&#13;
+</system-err></testcase></testsuite>

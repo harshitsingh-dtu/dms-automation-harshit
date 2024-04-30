@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="8" name="Workflow for Bulk Action Edit Limit validation" skipped="0" tests="8" time="430.81" timestamp="2024-04-24 08:01:30"><testcase name="Verify search functionality by Document ID"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.BulkEdit.BulkActionEditRemoveCurrencyValidationPageStep.user_is_on_documentPage(BulkActionEditRemoveCurrencyValidationPageStep.java:24)&#13;
+✽.User is on DocumentPage(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/BulkEdit/BulkActionEditLimitValidation.feature:7)&#13;
+</system-err></testcase><testcase name="Verify search functionality by Document Version ID"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.BulkEdit.BulkActionEditRemoveCurrencyValidationPageStep.user_is_on_documentPage(BulkActionEditRemoveCurrencyValidationPageStep.java:24)&#13;
+✽.User is on DocumentPage(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/BulkEdit/BulkActionEditLimitValidation.feature:7)&#13;
+</system-err></testcase><testcase name="Verify next button"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.BulkEdit.BulkActionEditRemoveCurrencyValidationPageStep.user_is_on_documentPage(BulkActionEditRemoveCurrencyValidationPageStep.java:24)&#13;
+✽.User is on DocumentPage(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/BulkEdit/BulkActionEditLimitValidation.feature:7)&#13;
+</system-err></testcase><testcase name="verify cancel button in Bulk Action"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.BulkEdit.BulkActionEditRemoveCurrencyValidationPageStep.user_is_on_documentPage(BulkActionEditRemoveCurrencyValidationPageStep.java:24)&#13;
+✽.User is on DocumentPage(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/BulkEdit/BulkActionEditLimitValidation.feature:7)&#13;
+</system-err></testcase><testcase name="verify back button in Bulk Action"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.BulkEdit.BulkActionEditRemoveCurrencyValidationPageStep.user_is_on_documentPage(BulkActionEditRemoveCurrencyValidationPageStep.java:24)&#13;
+✽.User is on DocumentPage(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/BulkEdit/BulkActionEditLimitValidation.feature:7)&#13;
+</system-err></testcase><testcase name="Verify Edit Limit Scope page data doc id and doc version id"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.BulkEdit.BulkActionEditRemoveCurrencyValidationPageStep.user_is_on_documentPage(BulkActionEditRemoveCurrencyValidationPageStep.java:24)&#13;
+✽.User is on DocumentPage(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/BulkEdit/BulkActionEditLimitValidation.feature:7)&#13;
+</system-err></testcase><testcase name="Verify user is able to edit Limit value"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.BulkEdit.BulkActionEditRemoveCurrencyValidationPageStep.user_is_on_documentPage(BulkActionEditRemoveCurrencyValidationPageStep.java:24)&#13;
+✽.User is on DocumentPage(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/BulkEdit/BulkActionEditLimitValidation.feature:7)&#13;
+</system-err></testcase><testcase name="Verify submit for approval"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.BulkEdit.BulkActionEditRemoveCurrencyValidationPageStep.user_is_on_documentPage(BulkActionEditRemoveCurrencyValidationPageStep.java:24)&#13;
+✽.User is on DocumentPage(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/BulkEdit/BulkActionEditLimitValidation.feature:7)&#13;
+</system-err></testcase></testsuite>

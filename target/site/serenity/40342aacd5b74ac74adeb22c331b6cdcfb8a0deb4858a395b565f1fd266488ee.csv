@@ -1,0 +1,6 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"Bulk Request Batch View workflow Validations","Verify Batch status change to completed from submitted","SUCCESS","2024-04-24T20:50:44.2572187+05:30[Asia/Calcutta]","0.0","45.71"
+"Bulk Request Batch View workflow Validations","Verify in-process column when submitted--> completed","SUCCESS","2024-04-24T20:51:31.3554557+05:30[Asia/Calcutta]","0.0","44.57"
+"Bulk Request Batch View workflow Validations","Verify Batch view listing have pagination of entries not more than 10","SUCCESS","2024-04-24T20:52:17.3570266+05:30[Asia/Calcutta]","0.0","41.36"
+"Workflow for Delete Document","User is able to delete a Document","SUCCESS","2024-04-24T21:02:41.1144717+05:30[Asia/Calcutta]","0.0","57.32"
+"Workflow for Track Document","User is able to track a Document","SUCCESS","2024-04-24T22:14:53.0404716+05:30[Asia/Calcutta]","0.0","58.62"

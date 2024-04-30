@@ -1,0 +1,6 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"Validation workflows for Approval matrix listing page","Verify pagination","IGNORED","2024-04-24T20:01:18.7349578+05:30[Asia/Calcutta]","0.0","10.19"
+"Workflow of Organization Management Validation","Verify the search functionality, where search by organisation name","IGNORED","2024-04-24T23:02:21.5839503+05:30[Asia/Calcutta]","0.0","8.27"
+"Product Group Delete functionality with empty and product lines data.","User creates an empty product group, delete it and recreates the same","IGNORED","2024-04-24T23:27:21.3498431+05:30[Asia/Calcutta]","0.0","17.5"
+"Expand All Functionality in Product Group - this script should run after DMS-1750","User creates a template and validates Expand All button","IGNORED","2024-04-24T23:32:15.3783903+05:30[Asia/Calcutta]","0.0","17.5"
+"Validation of Profile Details features/functionality","Verify User is able to reach the Profile Details screen","IGNORED","2024-04-25T00:47:53.1836434+05:30[Asia/Calcutta]","0.0","7.46"

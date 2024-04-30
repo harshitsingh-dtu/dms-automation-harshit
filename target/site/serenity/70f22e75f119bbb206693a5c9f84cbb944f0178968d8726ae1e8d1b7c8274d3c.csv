@@ -1,0 +1,2 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"Product Group Delete functionality with empty and product lines data.","User creates an empty product group, delete it and recreates the same","IGNORED","2024-04-24T23:27:21.3498431+05:30[Asia/Calcutta]","0.0","17.5"

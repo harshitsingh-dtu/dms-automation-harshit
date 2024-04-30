@@ -1,0 +1,6 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"Renaming of 'Legal Term' changed to 'Document Terms' : DMS-1384","Validate renaming on while 4 Ways Document creation and on submit & preview tab","SUCCESS","2024-04-24T23:44:58.0116777+05:30[Asia/Calcutta]","0.0","74.03"
+"Renaming of 'Legal Term' changed to 'Document Terms' : DMS-1384","Validate renaming while editing 4 Ways Document.","SUCCESS","2024-04-24T23:46:13.5008614+05:30[Asia/Calcutta]","0.0","63.04"
+"Renaming of 'Legal Term' changed to 'Document Terms' : DMS-1384","Validate renaming while Document template creation","SUCCESS","2024-04-24T23:47:18.0024091+05:30[Asia/Calcutta]","0.0","65.75"
+"Renaming of 'Legal Term' changed to 'Document Terms' : DMS-1384","Validate renaming while comparing Draft Document.","SUCCESS","2024-04-24T23:49:24.8840666+05:30[Asia/Calcutta]","0.0","64.66"
+"Renaming of 'Legal Term' changed to 'Document Terms' : DMS-1384","Validate renaming while downloading an Enforced Document.","SUCCESS","2024-04-24T23:50:30.9885189+05:30[Asia/Calcutta]","0.0","71.24"

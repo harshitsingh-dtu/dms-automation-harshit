@@ -1,0 +1,7 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"Validating workflow for Single Edit Documents","Verify edit of enforcement rules","ERROR","2024-04-24T21:22:06.8600613+05:30[Asia/Calcutta]","0.0","121.67"
+"Validating workflow for Single Edit Documents","Verify edit of legal terms","ERROR","2024-04-24T21:24:09.93114+05:30[Asia/Calcutta]","0.0","122.99"
+"Validating workflow for Single Edit Documents","Verify edit of Limit scope","ERROR","2024-04-24T21:26:14.3382611+05:30[Asia/Calcutta]","0.0","120.65"
+"Validating workflow for Single Edit Documents","Verify edit of Auth scope","ERROR","2024-04-24T21:28:16.4166433+05:30[Asia/Calcutta]","0.0","122.23"
+"Expand All Functionality in Auth Scope - This Script should run after PG_expandAll","User creates a new document and verifies Expand/Collapse All functionality for Auth scope","ERROR","2024-04-24T23:11:24.0154671+05:30[Asia/Calcutta]","0.0","147.23"
+"Copying an enforced document and validating the copied data : DMS- 1440","User copies an enforced document and validates the field values - Should run after Documentcreation.feature TC-2 only","ERROR","2024-04-24T23:18:11.7428139+05:30[Asia/Calcutta]","0.0","131.03"

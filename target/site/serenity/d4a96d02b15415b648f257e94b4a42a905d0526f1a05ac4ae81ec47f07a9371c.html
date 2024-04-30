@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/html">
+
+
+<head>
+    <meta charset="UTF-8"/>
+    <title>Capabilities</title>
+<link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="57x57" href="apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="bootstrap-icons/font/bootstrap-icons.css"><!-- JQuery -->
+<script type="text/javascript" src="scripts/jquery-1.11.1.min.js"></script><!-- Required Stylesheets -->
+<link href="bootstrap-treeview/dist/bootstrap-treeview.min.css" rel="stylesheet">
+
+<!-- Required Javascript -->
+<script src="bootstrap-treeview/dist/bootstrap-treeview.min.js"></script><!-- DataTables -->
+<link type="text/css" href="datatables/1.11.3/datatables.min.css" rel="stylesheet" />
+<script type="text/javascript" src="datatables/1.11.3/datatables.min.js"></script>
+<script type="text/javascript" src="datatables/1.11.3/time-elapsed-dhms.js"></script>
+
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="bootstrap/js/bootstrap.min.js"></script>
+
+
+<script>
+    jQuery.fn.dataTable.ext.type.order['time-elapsed-dhms-pre'] = function(data) {
+
+        var matches = data.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i);
+        var multipliers = {
+            ms: 1,
+            s: 1000,
+            m: 60000,
+            h: 3600000,
+            d: 86400000
+        };
+
+        if (matches) {
+            var multiplier = multipliers[matches[2].toLowerCase()];
+            return parseFloat(matches[1]) * multiplier;
+        } else {
+            return -1;
+        };
+    };
+</script>
+<link rel="stylesheet" href="css/core.css"/>
+<link rel="stylesheet" href="css/link.css"/>
+<link type="text/css" media="screen" href="css/screen.css" rel="Stylesheet"/>
+<!--CHART.JS-->
+<script src="chartjs/chart.js"></script>
+<script src="chartjs/chartjs-plugin-datalabels@2.0.0"></script>
+<script src="chartjs/patternomaly.min.js"></script>
+<script>
+    // Register the plugin to all charts:
+    Chart.register(ChartDataLabels);
+</script>
+<!-- JQuery-UI -->
+<link type="text/css" href="jqueryui/1.11.2-start/jquery-ui.min.css" rel="Stylesheet" />
+<script type="text/javascript" src="jqueryui/1.11.2-start/jquery-ui.min.js"></script><!-- DataTables -->
+<link type="text/css" href="datatables/1.11.3/datatables.min.css" rel="stylesheet" />
+<script type="text/javascript" src="datatables/1.11.3/datatables.min.js"></script>
+<script type="text/javascript" src="datatables/1.11.3/time-elapsed-dhms.js"></script>
+
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="bootstrap/js/bootstrap.min.js"></script>
+
+
+<script>
+    jQuery.fn.dataTable.ext.type.order['time-elapsed-dhms-pre'] = function(data) {
+
+        var matches = data.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i);
+        var multipliers = {
+            ms: 1,
+            s: 1000,
+            m: 60000,
+            h: 3600000,
+            d: 86400000
+        };
+
+        if (matches) {
+            var multiplier = multipliers[matches[2].toLowerCase()];
+            return parseFloat(matches[1]) * multiplier;
+        } else {
+            return -1;
+        };
+    };
+</script>
+
+
+
+
+    <script>
+
+        $(document).ready(function () {
+
+            var scenarioTable = $('.scenario-result-table').DataTable({
+
+                "order": [],
+                "language": {
+                    searchPlaceholder: "Filter",
+                    search: ""
+                }
+            });
+
+            $('.example-table table').DataTable({
+                searching: false,
+                ordering: false,
+                paging: false,
+                info: false
+            });
+
+            $('.example-table-in-scenario table').DataTable({
+                searching: false,
+                ordering: false,
+                paging: false,
+                info: false
+            });
+
+            $('#evidence-table').DataTable(
+                {
+                    searching: false,
+                    ordering: false,
+                    paging: false,
+                    info: false
+                }
+            );
+
+
+            $(".scenario-docs .card-body table").wrap("<div class='table-responsive'></div>");
+
+            $("#requirements-tabs").tabs();
+            $("#test-tabs").tabs();
+
+            var requirementsTree = [{"text":"Platform services","type":"capability","href":"d4a96d02b15415b648f257e94b4a42a905d0526f1a05ac4ae81ec47f07a9371c.html","nodes":[{"text":"Validation of Legacy organisations functionality for platform services","type":"feature","href":"cda3e58dd5e5ed181139f35f70fd2961e81be5c8c220d89e6ab358cae08e0756.html","nodes":[],"selectable":false,"tags":["\u003ca href\u003d\u0027##beforetable\u0027\u003e\u003ci class\u003d\u0027bi bi-exclamation-triangle-fill error-icon \u0027 title\u003d\u0027ERROR\u0027\u003e\u003c/i\u003e\u003c/a\u003e","\u003cspan class\u003d\u0027feature-count\u0027\u003e8 scenarios\u003c/span\u003e"]},{"text":"Validation of Legal Entities functionality for platform services","type":"feature","href":"eb2eaf6c0e39aa6f528d3863a4afceca5a3c06b89c985d99e060070a1adce26b.html","nodes":[],"selectable":false,"tags":["\u003ca href\u003d\u0027##beforetable\u0027\u003e\u003ci class\u003d\u0027bi bi-exclamation-triangle-fill error-icon \u0027 title\u003d\u0027ERROR\u0027\u003e\u003c/i\u003e\u003c/a\u003e","\u003cspan class\u003d\u0027feature-count\u0027\u003e6 scenarios\u003c/span\u003e"]},{"text":"Validation of Legal Users functionality for platform services","type":"feature","href":"2112219c32619aa70e9d6181cd2920dee013b44618ea9427f1efb77c6fdfe735.html","nodes":[],"selectable":false,"tags":["\u003ca href\u003d\u0027##beforetable\u0027\u003e\u003ci class\u003d\u0027bi bi-x-circle-fill failure-icon \u0027 title\u003d\u0027FAILURE\u0027\u003e\u003c/i\u003e\u003c/a\u003e","\u003cspan class\u003d\u0027feature-count\u0027\u003e4 scenarios\u003c/span\u003e"]},{"text":"Validation of Platform Users functionality for platform services","type":"feature","href":"61057bf30c486c6024ef5b98344a169f5f404f7c27e07fb27932967fd8c28e4c.html","nodes":[],"selectable":false,"tags":["\u003ca href\u003d\u0027##beforetable\u0027\u003e\u003ci class\u003d\u0027bi bi-x-circle-fill failure-icon \u0027 title\u003d\u0027FAILURE\u0027\u003e\u003c/i\u003e\u003c/a\u003e","\u003cspan class\u003d\u0027feature-count\u0027\u003e5 scenarios\u003c/span\u003e"]},{"text":"Validation of Platform organisations functionality for platform services","type":"feature","href":"2a3278282fcced8d43386afe26e670f51bd0eb4ff97858543453da6772836fef.html","nodes":[],"selectable":false,"tags":["\u003ca href\u003d\u0027##beforetable\u0027\u003e\u003ci class\u003d\u0027bi bi-check-circle-fill success-icon \u0027 title\u003d\u0027SUCCESS\u0027\u003e\u003c/i\u003e\u003c/a\u003e","\u003cspan class\u003d\u0027feature-count\u0027\u003e7 scenarios\u003c/span\u003e"]},{"text":"Validations of Platform services workflows","type":"feature","href":"64f97ff274724db72c32a9bff8a9a0b18cdbb6e6ddd8ecd1d910e09b4e5ef20e.html","nodes":[],"selectable":false,"tags":["\u003ca href\u003d\u0027##beforetable\u0027\u003e\u003ci class\u003d\u0027bi bi-exclamation-triangle-fill error-icon \u0027 title\u003d\u0027ERROR\u0027\u003e\u003c/i\u003e\u003c/a\u003e","\u003cspan class\u003d\u0027feature-count\u0027\u003e5 scenarios\u003c/span\u003e"]}],"selectable":false,"tags":["\u003ca href\u003d\u0027##beforetable\u0027\u003e\u003ci class\u003d\u0027bi bi-exclamation-triangle-fill error-icon \u0027 title\u003d\u0027ERROR\u0027\u003e\u003c/i\u003e\u003c/a\u003e","\u003cspan class\u003d\u0027feature-count\u0027\u003e6 features\u003c/span\u003e"]}];
+
+            $('#tree').treeview({
+                data: requirementsTree,
+                enableLinks: true,
+                levels: 10,
+                showTags: true,
+                expandIcon: "bi bi-journal-plus",
+                collapseIcon: "bi bi-journal-minus",
+                emptyIcon: "bi bi-journal"
+            });
+
+        });
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            $(".scenario-docs > div > p").html(function () {
+                var text = $(this).text().trim().split(" ");
+                var first = text.shift();
+                return (text.length > 0 ? "<strong>" + first + "</strong> " : first) + text.join(" ");
+            });
+        });
+    </script>
+</head>
+
+
+<body class="results-page">
+<div id="topheader">
+    <div id="topbanner">
+        <div id="logo"><a href="index.html"><img src="images/serenity-logo.png" border="0"/></a></div>
+        <div id="projectname-banner" style="float:right">
+            <span class="projectname">
+                <span class="projecttitle">Serenity BDD Report</span>
+                <span class="projectsubtitle"></span>
+            </span>
+        </div>
+    </div>
+</div>
+
+
+<div class="middlecontent">
+    <div id="contenttop">
+        <div class="middlebg">
+            <span class="breadcrumbs">
+            <a href='index.html'>Home</a> > <a href="capabilities.html">Requirements</a>
+
+
+
+                    > <span class="truncate-40">Platform Services</span>
+
+            </span>
+        </div>
+        <div class="rightbg"></div>
+    </div>
+    <div class="clr"></div>
+
+    <!--/* starts second table*/-->
+
+<div>
+    <ul class="nav nav-tabs" role="tablist">
+        <li >
+            <a href="index.html"><i class="bi bi-journal-check"></i> Overall Test Results</a>
+        </li>
+        <li >
+            <a href="capabilities.html"><i class="bi bi-journal-text"></i> Requirements</a>
+        </li>
+        <li class="active">
+            <a href="#"><i class="bi bi-chat-text"></i> Capabilities</a>
+        </li>
+        <li >
+            <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
+        </li>
+    </ul>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 24-04-2024 23:56</span>
+    <br style="clear:left"/>
+</div>
+
+    <div class="clr"></div>
+
+    <div id="beforetable"></div>
+    <div id="results-dashboard">
+        <div class="table">
+            <div class=row">
+                <div class="col-sm-12">
+                    <div>
+                        <div clas="table">
+                            <div class="row">
+
+                                    <div class="col-sm-12">
+                                        <span>
+                                            <h2><i class="bi bi-book"></i> Capability: Platform Services</h2>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                            <div class="requirementNarrativeTitle">
+                                
+                            </div>
+
+                    </div>
+                </div>
+
+
+                <div class="row">
+                    <div class="col-sm-12">
+
+                        <!-- Requirements result tabs -->
+                        <ul class="nav nav-tabs">
+                            <li class="active">
+                                <a data-toggle="tab" href="#specs"><i class="bi bi-journal-text"></i> Specifications</a>
+                            </li>
+                            <li>
+                                <a data-toggle="tab" href="#results"><i class="bi bi-speedometer"></i> Test Results</a>
+                            </li>
+                        </ul>
+
+                        <!-- Specifications and Results tabs -->
+                        <div class="card border">
+                            <div class="tab-content" id="pills-tabContent">
+                                <div id="specs" class="tab-pane fade in active">
+                                    <div class="container-fluid">
+                                        <div class="row">
+                                            <div class="col-sm-4">
+                                                <h3>Feature Coverage By Scenario</h3>
+
+                                                <!-- REQUIREMENTS PIE CHART -->
+                                                    <div class="chart-container" style="position: relative; width:30vw">
+                                                        <canvas id="requirementChart" width="300" height="300"></canvas>
+                                                    </div>
+
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <h3>Requirements Overview</h3>
+
+                                                <div id="tree"></div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="results" class="tab-pane fade">
+                                    <div class="container-fluid">
+                                        <div class="row">
+                                            <div class="col-sm-4">
+                                                <h3>Feature Coverage By Scenario</h3>
+                                                <!-- TEST RESULT PIE CHART -->
+                                                    <div class="chart-container" style="position: relative; width:30vw">
+                                                        <canvas id="resultChart" width="300" height="300"></canvas>
+                                                    </div>
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <h4><i class="bi bi-check-square"></i> Test Outcomes</h4>
+                                                <!-- Severity bar chart -->
+                                                <div class="chart-container" style="position: relative; width:30vw">
+                                                    <canvas id="severityChart" width="300" height="300"></canvas>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <h4><i class="bi bi-graph-up"></i> Test Performance</h4>
+
+                                                <!-- Duration bar chart -->
+                                                <div class="chart-container" style="position: relative; width:30vw">
+                                                    <canvas id="durationChart" width="300" height="300"></canvas>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="container-fluid">
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <h3><i class="bi bi-gear"></i> Automated Tests</h3>
+
+                                                    <table class="scenario-result-table table"
+                                                           id="scenario-results">
+                                                        <thead>
+                                                        <tr>
+                                                                <th>feature</th>
+                                                            <th class="test-name-column">Scenario</th>
+                                                            <th>Steps</th>
+                                                            <th>Started</th>
+                                                            <th>Duration</th>
+                                                            <th>Result</th>
+                                                        </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr class="scenario-result SUCCESS">
+                                                                    <td>
+                                                                            <a href="cda3e58dd5e5ed181139f35f70fd2961e81be5c8c220d89e6ab358cae08e0756.html">Validation of Legacy organisations functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="203628e5324c457ea4ae80801db7505bfa9526637dce87955e87ff5aca420237.html">User is able to see all the elements on the legal organisations listing screen</a>
+                                                                </td>
+                                                                <td>13</td>
+                                                                <td>23:56:32</td>
+                                                                <td>1m 24s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                            style="display:none">SUCCESS</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result SUCCESS">
+                                                                    <td>
+                                                                            <a href="cda3e58dd5e5ed181139f35f70fd2961e81be5c8c220d89e6ab358cae08e0756.html">Validation of Legacy organisations functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="35997121eb5e92fe6343ec5d265e8b82e36041e4db0cee64a5c0c8aae097eaa2.html">User is able to use search functionality on the legal organisations listing screen</a>
+                                                                </td>
+                                                                <td>6</td>
+                                                                <td>23:57:57</td>
+                                                                <td>1m 17s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                            style="display:none">SUCCESS</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result SUCCESS">
+                                                                    <td>
+                                                                            <a href="cda3e58dd5e5ed181139f35f70fd2961e81be5c8c220d89e6ab358cae08e0756.html">Validation of Legacy organisations functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="199f9cc47c582ac1836a34fe8892ddae4d5c3a7fb5297fec111c64a104cf7a80.html">User is able to use the org types filter</a>
+                                                                </td>
+                                                                <td>6</td>
+                                                                <td>23:59:16</td>
+                                                                <td>1m 15s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                            style="display:none">SUCCESS</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result SUCCESS">
+                                                                    <td>
+                                                                            <a href="cda3e58dd5e5ed181139f35f70fd2961e81be5c8c220d89e6ab358cae08e0756.html">Validation of Legacy organisations functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="0b8df306161cd16430c3703e5c159e7de2120f2f6b4191c7b386c740bea304d7.html">User is able to use the source application filter</a>
+                                                                </td>
+                                                                <td>6</td>
+                                                                <td>00:00:32</td>
+                                                                <td>1m 16s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                            style="display:none">SUCCESS</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result SUCCESS">
+                                                                    <td>
+                                                                            <a href="cda3e58dd5e5ed181139f35f70fd2961e81be5c8c220d89e6ab358cae08e0756.html">Validation of Legacy organisations functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="5f18b553e719afb2272a4cdf8f2e4a37423d84d166210f13da18a1f84cffcf89.html">User is able to use the parent orgs filter</a>
+                                                                </td>
+                                                                <td>6</td>
+                                                                <td>00:01:50</td>
+                                                                <td>1m 16s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                            style="display:none">SUCCESS</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result SUCCESS">
+                                                                    <td>
+                                                                            <a href="cda3e58dd5e5ed181139f35f70fd2961e81be5c8c220d89e6ab358cae08e0756.html">Validation of Legacy organisations functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="ca1ee68787abba44ddcbea1adcd77f1ebf0623a333c930b39d40d9d2a0f84714.html">User is able to click on the view details button on the legal organisations listing screen</a>
+                                                                </td>
+                                                                <td>7</td>
+                                                                <td>00:03:08</td>
+                                                                <td>1m 10s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                            style="display:none">SUCCESS</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result SUCCESS">
+                                                                    <td>
+                                                                            <a href="cda3e58dd5e5ed181139f35f70fd2961e81be5c8c220d89e6ab358cae08e0756.html">Validation of Legacy organisations functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="06d3cbed73faf95dbc17612f797f2830f7235c34fcbde826761606d39a76dc40.html">User is able to see all the elements in the View details screen on the legal organisations listing screen</a>
+                                                                </td>
+                                                                <td>9</td>
+                                                                <td>00:04:19</td>
+                                                                <td>1m 24s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                            style="display:none">SUCCESS</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result ERROR">
+                                                                    <td>
+                                                                            <a href="cda3e58dd5e5ed181139f35f70fd2961e81be5c8c220d89e6ab358cae08e0756.html">Validation of Legacy organisations functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="a407a5acdb4bb34ebe9c82baf845849cae0bdbce97382c9a9e075588ffb1a610.html">Verify map parent functionality on the legal organisations listing screen</a>
+                                                                </td>
+                                                                <td>14</td>
+                                                                <td>00:05:44</td>
+                                                                <td>1m 27s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
+                                                                            style="display:none">ERROR</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result FAILURE">
+                                                                    <td>
+                                                                            <a href="2112219c32619aa70e9d6181cd2920dee013b44618ea9427f1efb77c6fdfe735.html">Validation of Legal Users functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="00b2af8cdb04ff594a2b78e6b37c85024c4c768de505197e16a0cf328a9debe9.html">User is able to see all the elements on the legal Users listing screen</a>
+                                                                </td>
+                                                                <td>11</td>
+                                                                <td>00:07:12</td>
+                                                                <td>1m 15s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                            style="display:none">FAILURE</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result FAILURE">
+                                                                    <td>
+                                                                            <a href="2112219c32619aa70e9d6181cd2920dee013b44618ea9427f1efb77c6fdfe735.html">Validation of Legal Users functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="23858164ccc7cd6faf9501b57fbfd7ff81fb1d21930c7f315c000b17d73d8d3a.html">User is able to click on the view details button on the legal users listing screen</a>
+                                                                </td>
+                                                                <td>7</td>
+                                                                <td>00:08:28</td>
+                                                                <td>1m 15s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                            style="display:none">FAILURE</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result FAILURE">
+                                                                    <td>
+                                                                            <a href="2112219c32619aa70e9d6181cd2920dee013b44618ea9427f1efb77c6fdfe735.html">Validation of Legal Users functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="be41df2adb0e43f2fc2bda96553ecb3ac013a4ea599acaca7754e2aeced0c71a.html">User is able to see all the elements in the View details screen on the legal users listing screen</a>
+                                                                </td>
+                                                                <td>9</td>
+                                                                <td>00:09:45</td>
+                                                                <td>1m 15s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                            style="display:none">FAILURE</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result FAILURE">
+                                                                    <td>
+                                                                            <a href="2112219c32619aa70e9d6181cd2920dee013b44618ea9427f1efb77c6fdfe735.html">Validation of Legal Users functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="16c6ba6de3e6b13ce3c26bb9146f93624dfb1761ac45a6a5a0dd00902e6794af.html">User is able to add Legacy user on the legal users listing screen</a>
+                                                                </td>
+                                                                <td>12</td>
+                                                                <td>00:11:01</td>
+                                                                <td>1m 12s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                            style="display:none">FAILURE</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result ERROR">
+                                                                    <td>
+                                                                            <a href="eb2eaf6c0e39aa6f528d3863a4afceca5a3c06b89c985d99e060070a1adce26b.html">Validation of Legal Entities functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="d6b92a1d067f3e20df4c1d473fb210798826a0a0fa8ae35c2dbf8e3f869b5d49.html">User is able to see all the elements on the legal entity listing screen</a>
+                                                                </td>
+                                                                <td>9</td>
+                                                                <td>00:12:14</td>
+                                                                <td>1m 9s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
+                                                                            style="display:none">ERROR</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result ERROR">
+                                                                    <td>
+                                                                            <a href="eb2eaf6c0e39aa6f528d3863a4afceca5a3c06b89c985d99e060070a1adce26b.html">Validation of Legal Entities functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="69ae4999424b40eefda685c57e2f8adada07e7ac3f28ffc2d039a284eedbf85d.html">User is able to use search functionality</a>
+                                                                </td>
+                                                                <td>5</td>
+                                                                <td>00:13:25</td>
+                                                                <td>1m 8s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
+                                                                            style="display:none">ERROR</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result ERROR">
+                                                                    <td>
+                                                                            <a href="eb2eaf6c0e39aa6f528d3863a4afceca5a3c06b89c985d99e060070a1adce26b.html">Validation of Legal Entities functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="dfbfedaeebcb657ea2d0a4ced60355924b9ad9fc513e3eae6c1a7b3cfbd5273a.html">User is able to use the Legal enity type filter</a>
+                                                                </td>
+                                                                <td>6</td>
+                                                                <td>00:14:35</td>
+                                                                <td>1m 10s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
+                                                                            style="display:none">ERROR</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result ERROR">
+                                                                    <td>
+                                                                            <a href="eb2eaf6c0e39aa6f528d3863a4afceca5a3c06b89c985d99e060070a1adce26b.html">Validation of Legal Entities functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="5268f0a9ef2a698d1861efe5cdddfa9acc7490f4dc2e7c675b76a8486f5f1b6f.html">User is able to use the Parent org filter</a>
+                                                                </td>
+                                                                <td>6</td>
+                                                                <td>00:15:46</td>
+                                                                <td>1m 10s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
+                                                                            style="display:none">ERROR</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result ERROR">
+                                                                    <td>
+                                                                            <a href="eb2eaf6c0e39aa6f528d3863a4afceca5a3c06b89c985d99e060070a1adce26b.html">Validation of Legal Entities functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="97b35cb9a351a4cd4e02092da064fe1a2dd16c178a871adfc5c1fa62f8d30d46.html">User is able to click on the view details button on the legal entity listing screen</a>
+                                                                </td>
+                                                                <td>6</td>
+                                                                <td>00:16:57</td>
+                                                                <td>1m 7s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
+                                                                            style="display:none">ERROR</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result ERROR">
+                                                                    <td>
+                                                                            <a href="eb2eaf6c0e39aa6f528d3863a4afceca5a3c06b89c985d99e060070a1adce26b.html">Validation of Legal Entities functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="1360d170edda6620b509f82845827ad143cd1bc2982499136f6d030611b5bcea.html">User is able to see all the elements in the View details screen</a>
+                                                                </td>
+                                                                <td>8</td>
+                                                                <td>00:18:06</td>
+                                                                <td>1m 9s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
+                                                                            style="display:none">ERROR</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result SUCCESS">
+                                                                    <td>
+                                                                            <a href="2a3278282fcced8d43386afe26e670f51bd0eb4ff97858543453da6772836fef.html">Validation of Platform organisations functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="64a12b114de0211a7af87401c4ca1f0125dbb9b4b0d1ff13cf1a68c89a29b8db.html">User is able to see all the elements on the legal entity listing screen</a>
+                                                                </td>
+                                                                <td>11</td>
+                                                                <td>00:19:17</td>
+                                                                <td>1m 21s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                            style="display:none">SUCCESS</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result SUCCESS">
+                                                                    <td>
+                                                                            <a href="2a3278282fcced8d43386afe26e670f51bd0eb4ff97858543453da6772836fef.html">Validation of Platform organisations functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="2409c7615cf38509dff9bb5a783077158617924dc4bad9a29d412aa69529b4c6.html">User is able to use search functionality on parent organisation screen</a>
+                                                                </td>
+                                                                <td>6</td>
+                                                                <td>00:20:39</td>
+                                                                <td>1m 15s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                            style="display:none">SUCCESS</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result SUCCESS">
+                                                                    <td>
+                                                                            <a href="2a3278282fcced8d43386afe26e670f51bd0eb4ff97858543453da6772836fef.html">Validation of Platform organisations functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="3f3d2fb39a178961688ef651d063eecc381ef52da2fa68975ca49a739c696bfd.html">User is able to use the Last Updated by filter</a>
+                                                                </td>
+                                                                <td>6</td>
+                                                                <td>00:21:55</td>
+                                                                <td>1m 16s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                            style="display:none">SUCCESS</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result SUCCESS">
+                                                                    <td>
+                                                                            <a href="2a3278282fcced8d43386afe26e670f51bd0eb4ff97858543453da6772836fef.html">Validation of Platform organisations functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="0d151f05a318fa7d0e8db38a97abb2434ab722f9ab128160e9787d7cd79de428.html">User is able to use the status filter</a>
+                                                                </td>
+                                                                <td>6</td>
+                                                                <td>00:23:13</td>
+                                                                <td>1m 17s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                            style="display:none">SUCCESS</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result SUCCESS">
+                                                                    <td>
+                                                                            <a href="2a3278282fcced8d43386afe26e670f51bd0eb4ff97858543453da6772836fef.html">Validation of Platform organisations functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="de6a2077ae1bf8d62135c297e826695d67bb3e43dac435123dfea340c2fa9a1b.html">User is able to click on the view details button on parent organisation screen</a>
+                                                                </td>
+                                                                <td>7</td>
+                                                                <td>00:24:31</td>
+                                                                <td>1m 14s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                            style="display:none">SUCCESS</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result SUCCESS">
+                                                                    <td>
+                                                                            <a href="2a3278282fcced8d43386afe26e670f51bd0eb4ff97858543453da6772836fef.html">Validation of Platform organisations functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="897ecfa6707e1d56ac57faa094d031c836fae8d8eab0cb734411e3335feef30f.html">User is able to see all the elements in the View details screen on parent organisation screen</a>
+                                                                </td>
+                                                                <td>10</td>
+                                                                <td>00:25:47</td>
+                                                                <td>1m 21s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                            style="display:none">SUCCESS</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result SUCCESS">
+                                                                    <td>
+                                                                            <a href="2a3278282fcced8d43386afe26e670f51bd0eb4ff97858543453da6772836fef.html">Validation of Platform organisations functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="452391efc2bffdf06719b785b93052e289292d69ad5d2109133fbed61e39fb15.html">User is able to Verify Org create functionality for Parent Organisations</a>
+                                                                </td>
+                                                                <td>10</td>
+                                                                <td>00:27:09</td>
+                                                                <td>2m 8s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                            style="display:none">SUCCESS</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result FAILURE">
+                                                                    <td>
+                                                                            <a href="61057bf30c486c6024ef5b98344a169f5f404f7c27e07fb27932967fd8c28e4c.html">Validation of Platform Users functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="c47e950edb9e3d3d693df937de6081a03a5609c50d7e68e5f0297239a632c37a.html">User is able to see all the elements on the Platform Users listing screen</a>
+                                                                </td>
+                                                                <td>13</td>
+                                                                <td>00:29:18</td>
+                                                                <td>1m 15s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                            style="display:none">FAILURE</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result FAILURE">
+                                                                    <td>
+                                                                            <a href="61057bf30c486c6024ef5b98344a169f5f404f7c27e07fb27932967fd8c28e4c.html">Validation of Platform Users functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="bb0f47c8345e93a50ee4958aba0488641698acfdd847c567ccf2aaa75c316f9f.html">User is able to click on the view details button on the Platform Users listing screen</a>
+                                                                </td>
+                                                                <td>7</td>
+                                                                <td>00:30:34</td>
+                                                                <td>1m 14s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                            style="display:none">FAILURE</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result FAILURE">
+                                                                    <td>
+                                                                            <a href="61057bf30c486c6024ef5b98344a169f5f404f7c27e07fb27932967fd8c28e4c.html">Validation of Platform Users functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="39734b9921b6eeac054c3a33b9aecf4a472eda0aa6c04d1a90f445c4e87ddcd6.html">User is able to see all the elements in the View details screen on the Platform Users listing screen</a>
+                                                                </td>
+                                                                <td>9</td>
+                                                                <td>00:31:50</td>
+                                                                <td>1m 13s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                            style="display:none">FAILURE</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result FAILURE">
+                                                                    <td>
+                                                                            <a href="61057bf30c486c6024ef5b98344a169f5f404f7c27e07fb27932967fd8c28e4c.html">Validation of Platform Users functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="ce16b81c5ea4466a868756aec391b41df154d6077147da2063a5c3a8966f1626.html">User is able update parent functionality on Platform User's Details Screen</a>
+                                                                </td>
+                                                                <td>10</td>
+                                                                <td>00:33:04</td>
+                                                                <td>1m 13s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                            style="display:none">FAILURE</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result FAILURE">
+                                                                    <td>
+                                                                            <a href="61057bf30c486c6024ef5b98344a169f5f404f7c27e07fb27932967fd8c28e4c.html">Validation of Platform Users functionality for platform services</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="c448f9d409a7d4bddbae3e20fa33c24f763be1a01296320e6c49d8c3b7a0b8ce.html">user is able to add new platform user on Platform User's Details Screen</a>
+                                                                </td>
+                                                                <td>11</td>
+                                                                <td>00:34:18</td>
+                                                                <td>1m 16s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                            style="display:none">FAILURE</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result SUCCESS">
+                                                                    <td>
+                                                                            <a href="64f97ff274724db72c32a9bff8a9a0b18cdbb6e6ddd8ecd1d910e09b4e5ef20e.html">Validations of Platform services workflows</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="260424eef32ca8bd74fb66201e7964aa6378f8ba4720418fdb62e26465878d4f.html">User is able to reach Parent Organisations Page</a>
+                                                                </td>
+                                                                <td>4</td>
+                                                                <td>00:35:35</td>
+                                                                <td>1m 7s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                            style="display:none">SUCCESS</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result SUCCESS">
+                                                                    <td>
+                                                                            <a href="64f97ff274724db72c32a9bff8a9a0b18cdbb6e6ddd8ecd1d910e09b4e5ef20e.html">Validations of Platform services workflows</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="de5e3d7d341f618f739e48346a8cf559c1eb115901c56b5a21ffb305bd4c5bd8.html">User is able to reach Legacy Organisations Page</a>
+                                                                </td>
+                                                                <td>4</td>
+                                                                <td>00:36:44</td>
+                                                                <td>1m 7s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                            style="display:none">SUCCESS</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result FAILURE">
+                                                                    <td>
+                                                                            <a href="64f97ff274724db72c32a9bff8a9a0b18cdbb6e6ddd8ecd1d910e09b4e5ef20e.html">Validations of Platform services workflows</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="73ac9a844d47e473386e8eef8c746e2c3589abafd6db73bd4230891052e26a37.html">User is able to reach Legacy Users Page</a>
+                                                                </td>
+                                                                <td>4</td>
+                                                                <td>00:37:52</td>
+                                                                <td>1m 13s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                            style="display:none">FAILURE</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result ERROR">
+                                                                    <td>
+                                                                            <a href="64f97ff274724db72c32a9bff8a9a0b18cdbb6e6ddd8ecd1d910e09b4e5ef20e.html">Validations of Platform services workflows</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="4c9812d7d29277ce6ba638d2a10b0b35f71a1ee138368ac644a2378d4111fc85.html">User is able to reach Legal Entity screen</a>
+                                                                </td>
+                                                                <td>4</td>
+                                                                <td>00:39:07</td>
+                                                                <td>1m 9s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
+                                                                            style="display:none">ERROR</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result FAILURE">
+                                                                    <td>
+                                                                            <a href="64f97ff274724db72c32a9bff8a9a0b18cdbb6e6ddd8ecd1d910e09b4e5ef20e.html">Validations of Platform services workflows</a>
+                                                                    </td>
+                                                                <td>
+                                                                        <a href="a91b37fd64dd83e63845276e8902bc29058786e37dde2b354017af0e3dfb39a1.html">User is able to reach PLatform Users screen</a>
+                                                                </td>
+                                                                <td>4</td>
+                                                                <td>00:40:17</td>
+                                                                <td>1m 14s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                            style="display:none">FAILURE</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <h3><i class="bi bi-hand-index-thumb"></i> Manual Tests</h3>
+
+                                                    No manual tests were recorded
+
+                                            </div>
+                                        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <h3>Tags</h3>
+                    <div class="card">
+                        <div class="card-body">
+                            <div>
+                                    <a href="65a2df077748f74ccd607af4e962738958bdf672b0d6b0150ae42bcfa475044e.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Smoke&nbsp;&nbsp;&nbsp;35
+                                    </span>
+                                    </a>
+                                    <a href="899588fa96f059d23681f1fd45db6733e2ec02630d368c6727d18a73178576ab.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> OCO-2069&nbsp;&nbsp;&nbsp;7
+                                    </span>
+                                    </a>
+                                    <a href="06844d6e8ac75010f6a52d19c88a3789f90af7908e92c1c35d8db79486195f44.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-1577&nbsp;&nbsp;&nbsp;7
+                                    </span>
+                                    </a>
+                                    <a href="b858594a602208749b2f0e09c499cea9655a54fd2f242696975f6af4fd66d4ec.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Platformservice&nbsp;&nbsp;&nbsp;5
+                                    </span>
+                                    </a>
+                                    <a href="55483336738322156b236a55154b29303c9af2331587b607414b325d3210c01f.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-1576&nbsp;&nbsp;&nbsp;5
+                                    </span>
+                                    </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                                <h5 class="card-title">Document Type</h5>
+                            <div>
+                                    <a href="bbd3fc57f2241245fdcc0a800b525f4b44e168d97306ca291643bef413208b1a.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 4-Way&nbsp;&nbsp;&nbsp;35
+                                    </span>
+                                    </a>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-12">
+                    <span class="version">Serenity BDD version 3.3.4</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Chart data -->
+    <!-- PIE CHART -->
+    <script>
+
+        // The results pie chart
+        const outcomeChartCtx = document.getElementById('resultChart');
+
+        // Options define for display value on top of bars
+        const outcomeDetailsReports = [
+            { title: 'Passing Scenarios', link: "7b14a653e0d893ef677b3bb86039de617d69c4fce0278d8b5a8b8da08c4e4eb4.html" },
+            { title: 'Pending Scenarios', link: "33bc9489689c823561e8207c5f72f3d2bd93e9d17f6af7496d54e4d4d45741d3.html" },
+            { title: 'Ignored Scenarios', link: "287be4b5c672f92056ff593997e9839a8f8d72e46bb1907d8ee0b0423e2834b0.html" },
+            { title: 'Skipped Scenarios', link: "d84bd2084c03505ae092628712776de72a99651501c12f57a3ceb98b3f413555.html" },
+            { title: 'Aborted Scenarios',  link: "fbe78583308cd81dec09ec02eda14efd114c587e6941614993f9dab2ce09a6d5.html"},
+            { title: 'Failed Scenarios', link: "5c083f6030e98c3dd87362c40c786cbb5ef0ee7a48ae6fb72f48af12be3885b1.html"  },
+            { title: 'Broken Scenarios', link: "fb2ada09b7b103e6c6f1b033cea4bc1c5c894128aa335345d444287ac5920eb6.html"    },
+            { title: 'Compromised Scenarios',  link: "1c0e870d616c476308f3c55a41f37e56ae33bc822414ec8b683797a1a54efdb2.html" },
+        ]
+        const outcomeData = {
+            labels: ['Passing Scenarios', 'Pending Scenarios', 'Ignored Scenarios', 'Skipped Scenarios', 'Aborted Scenarios', 'Failed Scenarios', 'Broken Scenarios', 'Compromised Scenarios','Undefined Scenarios'],
+            datasets: [{
+                label: 'Test Results',
+                fill: false,
+                data: [{meta: 'Passing tests', value: 16}, {meta: 'Pending tests', value: 0}, {meta: 'Ignored tests', value: 0}, {meta: 'Skipped tests', value: 0}, {meta: 'Aborted tests', value: 0}, {meta: 'Failing tests', value: 11}, {meta: 'Broken tests', value: 8}, {meta: 'Compromised tests', value: 0}],
+                backgroundColor: ['rgba(153,204,51,0.5)','rgba(165, 199, 238, 0.5)','rgba(168, 168, 168, 0.5)','rgba(238, 224, 152, 0.75)','rgba(255, 153, 102, 0.5)','rgba(255, 22, 49, 0.5)','rgba(255, 97, 8, 0.5)','rgba(255, 104, 255, 0.5)','rgba(83, 50, 168, 0.5)'],
+                borderColor: ['rgba(153,204,51,1)','rgba(165, 199, 238, 1)','rgba(168, 168, 168, 1)','rgba(238, 224, 152, 1)','rgba(255, 153, 102, 1)','rgba(255, 22, 49, 1)','rgba(255, 97, 8, 1)','rgba(255, 104, 255, 1)','rgba(83, 50, 168, 1)'],
+                borderWidth: 1,
+            }]
+        }
+        const outcomeOptions = {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'bottom'
+                },
+                // Change options for ALL labels of THIS CHART
+                datalabels: {
+                    color: '#444444',
+                    'font.weight': 'bold',
+                    formatter: (value, ctx) => {
+                        let sum = 0;
+                        let dataArr = ctx.chart.data.datasets[0].data;
+                        dataArr.map(data => {
+                            sum += data;
+                        });
+                        let percentage = (value * 100 / sum).toFixed(0) + "%";
+                        if (percentage === '0%' || percentage === 'NaN%') {
+                            return '';
+                        } else {
+                            return percentage;
+                        }
+                    },
+                },
+            }
+        }
+
+        const outcomeChart = new Chart(outcomeChartCtx, {
+            type: 'doughnut',
+            data: outcomeData,
+            options: outcomeOptions,
+            plugins: [
+                {
+                    id: 'text',
+                    beforeDraw: function (chart, a, b) {
+                        var width = chart.width,
+                            height = chart.height,
+                            ctx = chart.ctx;
+
+                        ctx.restore();
+                        var fontSize = (height / 200).toFixed(1);
+                        ctx.font = fontSize + "em sans-serif";
+                        ctx.textBaseline = "middle";
+
+                        var text = "46%"
+                        textX = 10 + Math.round((width - ctx.measureText(text).width) / 2);
+                        textY = (height / 2) - 40;
+
+                        ctx.fillText(text, textX, textY);
+                        ctx.save();
+                    }
+                }]
+        });
+
+        function clickHandler(click) {
+            const points = outcomeChart.getElementsAtEventForMode(click, 'nearest', {intersect: true}, true);
+            if (points.length) {
+                const firstPoint = points[0];
+                window.open(outcomeDetailsReports[firstPoint.index].link, "_self")
+
+            }
+        }
+        outcomeChartCtx.onclick = clickHandler;
+    </script>
+    <!-- END PIE CHART -->
+    <!-- PIE CHART -->
+    <script>
+
+        // The results pie chart
+        const requirementsChartCtx = document.getElementById('requirementChart');
+
+        // Options define for display value on top of bars
+        const requirementsOutcomeDetailsReports = [
+            { title: 'Passing Scenarios', link: "7b14a653e0d893ef677b3bb86039de617d69c4fce0278d8b5a8b8da08c4e4eb4.html" },
+            { title: 'Pending Scenarios', link: "33bc9489689c823561e8207c5f72f3d2bd93e9d17f6af7496d54e4d4d45741d3.html" },
+            { title: 'Ignored Scenarios', link: "287be4b5c672f92056ff593997e9839a8f8d72e46bb1907d8ee0b0423e2834b0.html" },
+            { title: 'Skipped Scenarios', link: "d84bd2084c03505ae092628712776de72a99651501c12f57a3ceb98b3f413555.html" },
+            { title: 'Aborted Scenarios',  link: "fbe78583308cd81dec09ec02eda14efd114c587e6941614993f9dab2ce09a6d5.html"},
+            { title: 'Failed Scenarios', link: "5c083f6030e98c3dd87362c40c786cbb5ef0ee7a48ae6fb72f48af12be3885b1.html"  },
+            { title: 'Broken Scenarios', link: "fb2ada09b7b103e6c6f1b033cea4bc1c5c894128aa335345d444287ac5920eb6.html"    },
+            { title: 'Compromised Scenarios',  link: "1c0e870d616c476308f3c55a41f37e56ae33bc822414ec8b683797a1a54efdb2.html" },
+            { title: 'Undefined Scenarios',  link: "" },
+        ]
+        const requirementsOutcomeData = {
+            labels: ['Passing Scenarios', 'Pending Scenarios', 'Ignored Scenarios', 'Skipped Scenarios', 'Aborted Scenarios', 'Failed Scenarios', 'Broken Scenarios', 'Compromised Scenarios','Undefined Scenarios'],
+            datasets: [{
+                label: 'Feature Coverage',
+                fill: false,
+                data: [{meta: 'Passing tests', value: 16}, {meta: 'Pending tests', value: 0}, {meta: 'Ignored tests', value: 0}, {meta: 'Skipped tests', value: 0}, {meta: 'Aborted tests', value: 0}, {meta: 'Failing tests', value: 11}, {meta: 'Broken tests', value: 8}, {meta: 'Compromised tests', value: 0}],
+                backgroundColor: ['rgba(153,204,51,0.5)','rgba(165, 199, 238, 0.5)','rgba(168, 168, 168, 0.5)','rgba(238, 224, 152, 0.75)','rgba(255, 153, 102, 0.5)','rgba(255, 22, 49, 0.5)','rgba(255, 97, 8, 0.5)','rgba(255, 104, 255, 0.5)','rgba(83, 50, 168, 0.5)'],
+                borderColor: ['rgba(153,204,51,1)','rgba(165, 199, 238, 1)','rgba(168, 168, 168, 1)','rgba(238, 224, 152, 1)','rgba(255, 153, 102, 1)','rgba(255, 22, 49, 1)','rgba(255, 97, 8, 1)','rgba(255, 104, 255, 1)','rgba(83, 50, 168, 1)'],
+                borderWidth: 1,
+            }]
+        }
+        const requirementsOutcomeOptions = {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'bottom'
+                },
+                // Change options for ALL labels of THIS CHART
+                datalabels: {
+                    color: '#444444',
+                    'font.weight': 'bold',
+                    formatter: (value, ctx) => {
+                        let sum = 0;
+                        let dataArr = ctx.chart.data.datasets[0].data;
+                        dataArr.map(data => {
+                            sum += data;
+                        });
+                        let percentage = (value * 100 / sum).toFixed(0) + "%";
+                        if (percentage === '0%' || percentage === 'NaN%') {
+                            return '';
+                        } else {
+                            return percentage;
+                        }
+                    },
+                },
+            }
+        }
+
+        const requirementsChart = new Chart(requirementsChartCtx, {
+            type: 'doughnut',
+            data: requirementsOutcomeData,
+            options: requirementsOutcomeOptions,
+            plugins: [
+                {
+                    id: 'text',
+                    beforeDraw: function (chart, a, b) {
+                        var width = chart.width,
+                            height = chart.height,
+                            ctx = chart.ctx;
+
+                        ctx.restore();
+                        var fontSize = (height / 200).toFixed(1);
+                        ctx.font = fontSize + "em sans-serif";
+                        ctx.textBaseline = "middle";
+
+                        var text = "46%"
+                        textX = 10 + Math.round((width - ctx.measureText(text).width) / 2);
+                        textY = (height / 2) - 40;
+
+                        ctx.fillText(text, textX, textY);
+                        ctx.save();
+                    }
+                }]
+        });
+
+        function reqsClickHandler(click) {
+            const points = requirementsChart.getElementsAtEventForMode(click, 'nearest', {intersect: true}, true);
+            if (points.length && requirementsOutcomeDetailsReports[firstPoint.index].link) {
+                const firstPoint = points[0];
+                window.open(requirementsOutcomeDetailsReports[firstPoint.index].link, "_self")
+
+            }
+        }
+        requirementsChartCtx.onclick = reqsClickHandler;
+    </script>
+    <!-- END PIE CHART -->
+
+    <!-- SUMMARY BAR CHART -->
+    <script>
+
+        // The Severity bar chart
+        const severityChartCtx = document.getElementById('severityChart');
+
+        // Options define for display value on top of bars
+
+        const severityDetailsReports = [
+            { title: 'Passing Scenarios', link: "7b14a653e0d893ef677b3bb86039de617d69c4fce0278d8b5a8b8da08c4e4eb4.html" },
+            { title: 'Pending Scenarios', link: "33bc9489689c823561e8207c5f72f3d2bd93e9d17f6af7496d54e4d4d45741d3.html" },
+            { title: 'Ignored Scenarios', link: "287be4b5c672f92056ff593997e9839a8f8d72e46bb1907d8ee0b0423e2834b0.html" },
+            { title: 'Skipped Scenarios', link: "d84bd2084c03505ae092628712776de72a99651501c12f57a3ceb98b3f413555.html" },
+            { title: 'Aborted Scenarios',  link: "fbe78583308cd81dec09ec02eda14efd114c587e6941614993f9dab2ce09a6d5.html"},
+            { title: 'Failed Scenarios', link: "5c083f6030e98c3dd87362c40c786cbb5ef0ee7a48ae6fb72f48af12be3885b1.html"  },
+            { title: 'Broken Scenarios', link: "fb2ada09b7b103e6c6f1b033cea4bc1c5c894128aa335345d444287ac5920eb6.html"    },
+            { title: 'Compromised Scenarios',  link: "1c0e870d616c476308f3c55a41f37e56ae33bc822414ec8b683797a1a54efdb2.html" },
+        ]
+        const severityData = {
+            labels: ['Passing', 'Pending', 'Ignored', 'Skipped', 'Aborted', 'Failed', 'Broken', 'Compromised'],
+            datasets: [
+                {
+                    label: 'Automated',
+                    data: [16,0,0,0,0,11,8,0],
+                    backgroundColor: ['rgba(153,204,51,0.5)','rgba(165, 199, 238, 0.5)','rgba(168, 168, 168, 0.5)','rgba(238, 224, 152, 0.75)','rgba(255, 153, 102, 0.5)','rgba(255, 22, 49, 0.5)','rgba(255, 97, 8, 0.5)','rgba(255, 104, 255, 0.5)','rgba(83, 50, 168, 0.5)'],
+                    borderColor: ['rgba(153,204,51,1)','rgba(165, 199, 238, 1)','rgba(168, 168, 168, 1)','rgba(238, 224, 152, 1)','rgba(255, 153, 102, 1)','rgba(255, 22, 49, 1)','rgba(255, 97, 8, 1)','rgba(255, 104, 255, 1)','rgba(83, 50, 168, 1)'],
+                    borderWidth: 1
+                },
+                {
+                    label: 'Manual',
+                    data: [0,0,0,0,0,0,0,0],
+                    backgroundColor: ['rgba(153,204,51,0.25)','rgba(165, 199, 238, 0.25)','rgba(168, 168, 168, 0.25)','rgba(238, 224, 152, 0.375)','rgba(255, 153, 102, 0.25)','rgba(255, 22, 49, 0.25)','rgba(255, 97, 8, 0.25)','rgba(255, 104, 255, 0.25)','rgba(83, 50, 168, 0.25)'],
+                    borderColor: ['rgba(153,204,51,1)','rgba(165, 199, 238, 1)','rgba(168, 168, 168, 1)','rgba(238, 224, 152, 1)','rgba(255, 153, 102, 1)','rgba(255, 22, 49, 1)','rgba(255, 97, 8, 1)','rgba(255, 104, 255, 1)','rgba(83, 50, 168, 1)'],
+                    borderWidth: 1
+                },
+
+            ]
+        }
+        const severityOptions = {
+            responsive: true,
+            skipNull: true,
+            scales: {
+                x: {
+                    stacked: true,
+                },
+                y: {
+                    stacked: true,
+                }
+            },
+            plugins: {
+                // Change options for ALL labels of THIS CHART
+                datalabels: {
+                    color: '#444444',
+                    'font.weight': 'bold',
+                    formatter: (value, ctx) => {
+                        if (value === 0) {
+                            return '';
+                        } else {
+                            return value;
+                        }
+                    },
+                }
+            }
+        }
+        const severityChart = new Chart(severityChartCtx, {
+            type: 'bar',
+            data: severityData,
+            options: severityOptions
+        });
+
+        function clickHandler(click) {
+            const points = severityChart.getElementsAtEventForMode(click, 'nearest', {intersect: true}, true);
+            if (points.length) {
+                const firstPoint = points[0];
+                window.open(severityDetailsReports[firstPoint.index].link, "_self")
+
+            }
+        }
+        severityChartCtx.onclick = clickHandler;
+    </script>
+    <!-- END SUMMARY CHART -->
+
+    <!-- DURATION CHART -->
+    <script>
+
+        // Options define for display value on top of bars
+        const durationDetailsReports = [
+                {title: "Under 1 second", link: "51fc1c6c678617d52f3f26a742b310f18b6f34aa753a5bcec5806be3be810d94.html"},
+                {title: "1 to 10 seconds", link: "19b7c779bc322e4de87d6ab494bbcd40f10a9b8273d88cc7f65a0afc868e7367.html"},
+                {title: "10 to 30 seconds", link: "2b3b8ddac12037a4504e4986a03872729bcb19dd497612308fb72b0b4d55e316.html"},
+                {title: "30 to 60 seconds", link: "0619f052aec05e3bea9f881cd2827ccf87ff91178d3e3ba6e119cd9cccb9c673.html"},
+                {title: "1 to 2 minutes", link: "d4826e883aba25d36437f37b0c502ec365bf0f161a59bd5a90b8b261a5a7d8d9.html"},
+                {title: "2 to 5 minutes", link: "5edc76e10d38d94f05df8b9b816df616a7a273156cf16b5be0ee54298defd7ba.html"},
+                {title: "5 to 10 minutes", link: "8bb9df4bdf09d8cd96ae503dd38508d09e9f8ebe4d3c5e536952827039c74578.html"},
+                {title: "10 minutes or over", link: "d96b91ec5e6a8c9eb58a63b12039531e5bcd4d7cfe69c9b2a9302568efdce87c.html"},
+        ]
+        // The Severity bar chart
+        const durationChartCtx = document.getElementById('durationChart');
+
+        // Options define for display value on top of bars
+
+        const durationData = {
+            labels: ['Under 1 second','1 to 10 seconds','10 to 30 seconds','30 to 60 seconds','1 to 2 minutes','2 to 5 minutes','5 to 10 minutes','10 minutes or over'],
+            datasets: [{
+                label: 'Number of tests per duration',
+                fill: false,
+                data: ['0','0','0','0','34','1','0','0'],
+                backgroundColor: 'rgba(83, 146, 255,0.5)',
+                borderColor: 'rgba(83, 146, 255, 1)',
+            }]
+        }
+        const durationOptions = {
+            responsive: true,
+            plugins: {
+                // Change options for ALL labels of THIS CHART
+                datalabels: {
+                    color: '#444444',
+                    'font.weight': 'bold',
+                    formatter: (value, ctx) => {
+                        if (value > 0) {
+                            return value;
+                        } else {
+                            return '';
+                        }
+                    },
+                },
+                tooltip: {
+                    enabled: true,
+                    usePointStyle: true,
+                    callbacks: {
+                        label: (data) => {
+                            return data.parsed.y + ' tests'
+                        }
+                    },
+                },
+            },
+        }
+
+        const durationChart = new Chart(durationChartCtx, {
+            type: 'bar',
+            data: durationData,
+            options: durationOptions
+        });
+
+        function durationClickHandler(click) {
+            const points = durationChart.getElementsAtEventForMode(click, 'nearest', {intersect: true}, true);
+            if (points.length) {
+                const firstPoint = points[0];
+                window.open(durationDetailsReports[firstPoint.index].link, "_self")
+
+            }
+        }
+
+        durationChartCtx.onclick = durationClickHandler;
+    </script>
+    <!-- END DURATION CHART -->
+</body>
+</html>

@@ -1,0 +1,8 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"Validating workflow for Single Edit Documents","Verify edit button is visible for Enforced documents","SUCCESS","2024-04-24T21:06:19.6225269+05:30[Asia/Calcutta]","0.0","79.79"
+"Validating workflow for Single Edit Documents","Verify edit button not visible for Rejected documents","SUCCESS","2024-04-24T21:09:29.4580006+05:30[Asia/Calcutta]","0.0","87.91"
+"Validating workflow for Single Edit Documents","Verify edit button not visible for in-approval","SUCCESS","2024-04-24T21:10:58.7581764+05:30[Asia/Calcutta]","0.0","91.2"
+"Validating workflow for Single Edit Documents","Verify edit button not visible for approved","SUCCESS","2024-04-24T21:12:31.3791129+05:30[Asia/Calcutta]","0.0","90.11"
+"Validating workflow for Single Edit Documents","Verify edit button not visible for expired","SUCCESS","2024-04-24T21:14:02.9150237+05:30[Asia/Calcutta]","0.0","88.72"
+"Validating workflow for Single Edit Documents","Verify edit button not visible for terminated","SUCCESS","2024-04-24T21:15:33.0587853+05:30[Asia/Calcutta]","0.0","90.33"
+"Validating workflow for Single Edit Documents","Verify edit button not visible for Cancelled","SUCCESS","2024-04-24T21:17:04.7837941+05:30[Asia/Calcutta]","0.0","90.31"

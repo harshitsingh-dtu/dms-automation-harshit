@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="4" name="Workflow for Bulk Action Edit remove product validation" skipped="0" tests="4" time="208.07" timestamp="2024-04-24 08:14:19"><testcase name="Verify back button and its popup"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.BulkEdit.BulkActionEditRemoveCurrencyValidationPageStep.user_is_on_documentPage(BulkActionEditRemoveCurrencyValidationPageStep.java:24)&#13;
+✽.User is on DocumentPage(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/BulkEdit/BulkActionEditValidationRemoveProducts.feature:6)&#13;
+</system-err></testcase><testcase name="Verify select product"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.BulkEdit.BulkActionEditRemoveCurrencyValidationPageStep.user_is_on_documentPage(BulkActionEditRemoveCurrencyValidationPageStep.java:24)&#13;
+✽.User is on DocumentPage(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/BulkEdit/BulkActionEditValidationRemoveProducts.feature:6)&#13;
+</system-err></testcase><testcase name="Verify submit for approval button"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.BulkEdit.BulkActionEditRemoveCurrencyValidationPageStep.user_is_on_documentPage(BulkActionEditRemoveCurrencyValidationPageStep.java:24)&#13;
+✽.User is on DocumentPage(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/BulkEdit/BulkActionEditValidationRemoveProducts.feature:6)&#13;
+</system-err></testcase><testcase name="Verify cancel button"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.BulkEdit.BulkActionEditRemoveCurrencyValidationPageStep.user_is_on_documentPage(BulkActionEditRemoveCurrencyValidationPageStep.java:24)&#13;
+✽.User is on DocumentPage(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/BulkEdit/BulkActionEditValidationRemoveProducts.feature:6)&#13;
+</system-err></testcase></testsuite>

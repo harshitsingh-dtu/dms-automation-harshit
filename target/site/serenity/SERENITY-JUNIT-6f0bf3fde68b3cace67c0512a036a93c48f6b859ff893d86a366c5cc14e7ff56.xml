@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="5" name="Workflow for Basic filtering of Document page" skipped="0" tests="6" time="411.78" timestamp="2024-04-24 08:41:20"><testcase name="User is able to see all the filters on the document page"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.BasicFilteringStep.user_can_see_allowed_currency_filter(BasicFilteringStep.java:20)&#13;
+✽.User can see Allowed currency filter(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/Document/BasicFiltering.feature:7)&#13;
+</system-err></testcase><testcase name="User is able to set Allowed currency filter on the document screen"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.BasicFilteringStep.user_can_see_allowed_currency_filter(BasicFilteringStep.java:20)&#13;
+✽.User can see Allowed currency filter(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/Document/BasicFiltering.feature:15)&#13;
+</system-err></testcase><testcase name="User is able to set Document type filter on the document screen"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.BasicFilteringStep.user_can_see_document_type_filter(BasicFilteringStep.java:25)&#13;
+✽.User can see Document type filter(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/Document/BasicFiltering.feature:22)&#13;
+</system-err></testcase><testcase name="User is able to set Document initiator filter on the document screen"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.BasicFilteringStep.user_can_see_document_initiator_filter(BasicFilteringStep.java:30)&#13;
+✽.User can see Document initiator filter(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/Document/BasicFiltering.feature:29)&#13;
+</system-err></testcase><testcase name="User is able to set status filter on the document screen"/><testcase name="User is able to set Document actions on the document screen"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.BasicFilteringStep.user_can_see_document_actions_filter(BasicFilteringStep.java:40)&#13;
+✽.User can see Document actions filter(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/Document/BasicFiltering.feature:43)&#13;
+</system-err></testcase></testsuite>

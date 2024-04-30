@@ -1,0 +1,5 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"Expand All Functionality in Product Group - this script should run after DMS-1750","User creates a template and validates Expand All button","IGNORED","2024-04-24T23:32:15.3783903+05:30[Asia/Calcutta]","0.0","17.5"
+"Expand All Functionality in Product Group - this script should run after DMS-1750","User Validates if all rows are tried to be deleted then there should get warning message","SUCCESS","2024-04-24T23:32:34.311391+05:30[Asia/Calcutta]","0.0","97.33"
+"Expand All Functionality in Product Group - this script should run after DMS-1750","User opens an existing PG and validates Expand/Collapse All button","SUCCESS","2024-04-24T23:34:13.0561586+05:30[Asia/Calcutta]","0.0","65.19"
+"Expand All Functionality in Product Group - this script should run after DMS-1750","User updates an existing PG and validates Expand/Collapse All button","SUCCESS","2024-04-24T23:35:19.6824349+05:30[Asia/Calcutta]","0.0","85.13"

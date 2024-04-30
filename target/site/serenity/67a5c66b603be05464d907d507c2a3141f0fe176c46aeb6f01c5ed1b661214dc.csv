@@ -1,0 +1,4 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"Empty Approval group and approval matrix validations","User creates an empty approval group and add it to the approval matrix - This Testcase should run after ApprovalMatrix TC-1","FAILURE","2024-04-24T23:05:34.8767373+05:30[Asia/Calcutta]","0.0","68.38"
+"Empty Approval group and approval matrix validations","User creates an approval group with Users and add it to the approval matrix - This Testcase should run after ApprovalMatrix TC-2","ERROR","2024-04-24T23:06:44.6971211+05:30[Asia/Calcutta]","0.0","109.58"
+"Empty Approval group and approval matrix validations","User is  able to approve the Document when the User is in Approval group and added in Approval matrix for Document approval","SUCCESS","2024-04-24T23:08:35.7196697+05:30[Asia/Calcutta]","0.0","166.87"

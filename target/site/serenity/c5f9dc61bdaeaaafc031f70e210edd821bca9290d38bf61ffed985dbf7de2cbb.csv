@@ -1,0 +1,4 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"Email text is been updated for Lite Users : DMS-1418","Validate the text change for lite user for new Document","SUCCESS","2024-04-24T23:21:33.6736568+05:30[Asia/Calcutta]","0.0","164.14"
+"Email text is been updated for Lite Users : DMS-1418","Validate the text change for lite user for a copied Document","SUCCESS","2024-04-24T23:24:19.2617148+05:30[Asia/Calcutta]","0.0","74.47"
+"Email text is been updated for Lite Users : DMS-1418","Validate the text change for lite user for an existing Document","SUCCESS","2024-04-24T23:25:35.1490465+05:30[Asia/Calcutta]","0.0","62.08"
