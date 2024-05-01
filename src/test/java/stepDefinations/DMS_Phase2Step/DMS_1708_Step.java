@@ -7,6 +7,7 @@ import PageObjects.DMS_PHASE2PageObject.Bulk_Edit_Document_Doc_type_DN_PageObjec
 import PageObjects.DMS_PHASE2PageObject.DMS_1525_PageObject;
 import PageObjects.DMS_PHASE2PageObject.DMS_1708_PageObject;
 
+import java.time.Duration;
 import java.util.List;
 
 public class DMS_1708_Step extends PageObject
@@ -40,6 +41,7 @@ public class DMS_1708_Step extends PageObject
     @And("Verify four Way LEIOrgtype Mapping should NOT Added on user management update screen")
     public void verifyFourWay_LEIOrgtypeMappingShouldNOTAddedOnUserManagementUpdateScreen()
     {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertFalse(DMS_1708.getAssigned_LEI_with_4W().isVisible());
     }
 

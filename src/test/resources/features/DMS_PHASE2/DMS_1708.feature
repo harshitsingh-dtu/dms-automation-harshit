@@ -38,7 +38,7 @@ Feature: DMS-1708 Assign/Removal of leiOrgTypeDocType on basis of document type 
           |DN |
 
    @TC-1934
-  Scenario:Validate removing DN roles User not able to add DN_LEIsOrg type Mapping
+  Scenario:Validate removing DN roles User not able to add DN LEIsOrg type Mapping
      Given User is on document listing screen
      And User clicks on User management
      And User reaches the User Management screen
@@ -140,7 +140,7 @@ Feature: DMS-1708 Assign/Removal of leiOrgTypeDocType on basis of document type 
          |4 Way |
 
      @TC-1918
-     Scenario:Validate Without DN roles existing DN_LEIsOrg type Mapping is removed by default
+     Scenario:Validate Without DN roles existing DN LEIsOrg type Mapping is removed by default
        Given User is on document listing screen
        And User clicks on User management
        And User reaches the User Management screen
@@ -278,7 +278,7 @@ Feature: DMS-1708 Assign/Removal of leiOrgTypeDocType on basis of document type 
         |DN_ORG_VIEWONLY_USER|
 
     @TC-1936
-    Scenario:Validate for Osttra generic roles assigned all Doctype LEI Orgtype is valid(Osttra Users)
+    Scenario:Validate for Osttra generic roles assigned all Doctype LEI Orgtype is valid Osttra Users
       Given User is on document listing screen
       And User clicks on User management
       And User reaches the User Management screen
