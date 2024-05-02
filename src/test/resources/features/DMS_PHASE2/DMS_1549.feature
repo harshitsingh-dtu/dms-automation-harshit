@@ -84,4 +84,8 @@ Feature: DMS-1549 As a user I should be able to assign a role to any Org user on
     And User will reach on the Edit Details screen
     Then User should be able to see the updated role
       |roles|
+<<<<<<< HEAD
       |DN_DOCUMENT_APPROVER|
+=======
+      |DN_DOCUMENT_APPROVER|
+>>>>>>> 98537746b10537e94137b95da0ebf67dde9968f8
