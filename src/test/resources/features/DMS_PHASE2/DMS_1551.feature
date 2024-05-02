@@ -29,7 +29,7 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
     Then Check if above combination is present or not if present then remove it
       |User|
       |abheek babel|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | 4 Way | CITIGROUP INC. | Client |
     And Clicks on submit button
@@ -40,8 +40,8 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
       |abheek.babel@ihsmarkit.com||Dummy@123456|
     Then User will be on Create new Approval Group screen
     When User fills in the Group name,Organization,Doc type,LEI's,Org type
-      | group name |  doc type |  org type |
-      | AutomationTest_6May  | 4 Way | Client |
+      |  doc type |  org type |
+      | 4 Way | Client |
     And Clicks on next
     Then User will redirected to the second screen and add user
       | Email Id |
@@ -80,7 +80,7 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
     Then Check if above combination is present or not if present then remove it
       |User|
       |abheek babel|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | 4 Way  | CITIGROUP INC. | Client |
     And Clicks on submit button
@@ -116,7 +116,7 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
     Then Check if above combination is present or not if present then remove it
       |User|
       |abheek babel|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | DN  | CITIGROUP INC. | EB |
     And Clicks on submit button
@@ -127,8 +127,8 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
       |abheek.babel@ihsmarkit.com||Dummy@123456|
     And User will be on Create new Approval Group screen
     Then User fills in the Group name,Organization,Doc type,LEI's,Org type
-      | group name |  doc type |  org type |
-      | AutomationTest_7May  | DN | EB |
+      |  doc type |  org type |
+      | DN | EB |
     And Clicks on next
     Then User will redirected to the second screen and add user
       | Email Id |
@@ -167,7 +167,7 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
     Then Check if above combination is present or not if present then remove it
       |User|
       |abheek babel|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | DN  | CITIGROUP INC. | EB |
     And Clicks on submit button
@@ -205,7 +205,7 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
     Then Check if above combination is present or not if present then remove it
       |User|
       |abheek babel|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | 4 Way  | CITIGROUP INC. | Client |
     And Clicks on submit button
@@ -216,8 +216,6 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
       |abheek.babel@ihsmarkit.com||Dummy@123456|
     And User will be on Create new Approval Group screen
     Then User fills in the Group name and Organization name
-      | group name |
-      | AutomationTest_10May |
     And Click on Doc type filter then user should not be able to see DN doc type
 
   @TC-1949
@@ -246,7 +244,7 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
     Then Check if above combination is present or not if present then remove it
       |User|
       |abheek babel|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | DN  | CITIGROUP INC. | EB |
     And Clicks on submit button
@@ -257,8 +255,6 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
       |abheek.babel@ihsmarkit.com||Dummy@123456|
     And User will be on Create new Approval Group screen
     Then User fills in the Group name and Organization name
-      | group name |
-      | AutomationTest_10May |
     And Click on Doc type filter then user should not be able to see 4 Way doc type
 
   @TC-1950
@@ -285,7 +281,7 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
     Then Check if above combination is present or not if present then remove it
       |User|
       |abheek babel|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | 4 Way  | CITIGROUP INC. | Client |
     And Clicks on submit button
@@ -306,7 +302,7 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
     Then Check if above combination is present or not if present then remove it
       |User|
       |abheek babel|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | DN  | CITIGROUP INC. | EB |
     And Clicks on submit button
@@ -317,8 +313,6 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
       |abheek.babel@ihsmarkit.com||Dummy@123456|
     And User will be on Create new Approval Group screen
     Then User fills in the Group name and Organization name
-      | group name |
-      | AutomationTest_10May |
     And Click on Doc type filter then user should be able to see both 4 Way and DN dropdown
 
   @TC-1951
@@ -344,7 +338,7 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
     Then Check if above combination is present or not if present then remove it
       |User|
       |abheek babel|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | 4 Way  | CITIGROUP INC. | Client |
     And Clicks on submit button
@@ -355,8 +349,8 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
       |abheek.babel@ihsmarkit.com||Dummy@123456|
     And User will be on Create new Approval Group screen
     Then User fills in the Group name,Organization and Doc type
-      | group name |  doc type |
-      | AutomationTest_10May  | 4 Way |
+      |  doc type |
+      | 4 Way |
     And User will select the LEI
       |LEI Name|
       |CITIGROUP INC.|
@@ -385,7 +379,7 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
     Then Check if above combination is present or not if present then remove it
       |User|
       |abheek babel|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | 4 Way  | CITIGROUP INC. | Client |
     And Clicks on submit button
@@ -396,8 +390,8 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
       |abheek.babel@ihsmarkit.com||Dummy@123456|
     And User will be on Create new Approval Group screen
     Then User fills in the Group name,Organization and Doc type
-      | group name |  doc type |
-      | AutomationTest_13May  | 4 Way |
+      |  doc type |
+      | 4 Way |
     And User will select the LEI
       |LEI Name|
       |ANAND BHAWAN|
@@ -433,7 +427,7 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
     Then Check if above combination is present or not if present then remove it
       |User|
       |abheek babel|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | DN  | CITIGROUP INC. | EB |
     And Clicks on submit button
@@ -480,7 +474,7 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
       Then Check if above combination is present or not if present then remove it
         |User|
         |abheek babel|
-      When User will input LEI, Org type and Doc type mapping and click add
+      When User will input LEI Org type and Doc type mapping and click add
         |Doc Type|    LEI Name    |Org Type|
         | 4 Way  | CITIGROUP INC. | Client |
       And Clicks on submit button
@@ -525,7 +519,7 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
       Then Check if above combination is present or not if present then remove it
         |User|
         |abheek babel|
-      When User will input LEI, Org type and Doc type mapping and click add
+      When User will input LEI Org type and Doc type mapping and click add
         |Doc Type|    LEI Name    |Org Type|
         | 4 Way  | CITIGROUP INC. | Client |
       And Clicks on submit button
@@ -570,7 +564,7 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
       Then Check if above combination is present or not if present then remove it
         |User|
         |abheek babel|
-      When User will input LEI, Org type and Doc type mapping and click add
+      When User will input LEI Org type and Doc type mapping and click add
         |Doc Type|    LEI Name    |Org Type|
         | DN  | CITIGROUP INC. | EB |
       And Clicks on submit button
@@ -615,7 +609,7 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
       Then Check if above combination is present or not if present then remove it
         |User|
         |abheek babel|
-      When User will input LEI, Org type and Doc type mapping and click add
+      When User will input LEI Org type and Doc type mapping and click add
         |Doc Type|    LEI Name    |Org Type|
         | 4 Way  | CITIGROUP INC. | Client |
       And Clicks on submit button
@@ -660,7 +654,7 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
       Then Check if above combination is present or not if present then remove it
         |User|
         |abheek babel|
-      When User will input LEI, Org type and Doc type mapping and click add
+      When User will input LEI Org type and Doc type mapping and click add
         |Doc Type|    LEI Name    |Org Type|
         | DN  | CITIGROUP INC. | EB |
       And Clicks on submit button
@@ -707,7 +701,7 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
       Then Check if above combination is present or not if present then remove it
         |User|
         |abheek babel|
-      When User will input LEI, Org type and Doc type mapping and click add
+      When User will input LEI Org type and Doc type mapping and click add
         |Doc Type|    LEI Name    |Org Type|
         | 4 Way  | CITIGROUP INC. | Client |
       And Clicks on submit button
@@ -728,7 +722,7 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
       Then Check if above combination is present or not if present then remove it
         |User|
         |abheek babel|
-      When User will input LEI, Org type and Doc type mapping and click add
+      When User will input LEI Org type and Doc type mapping and click add
         |Doc Type|    LEI Name    |Org Type|
         | DN  | CITIGROUP INC. | EB |
       And Clicks on submit button
@@ -775,7 +769,7 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
       Then Check if above combination is present or not if present then remove it
         |User|
         |abheek babel|
-      When User will input LEI, Org type and Doc type mapping and click add
+      When User will input LEI Org type and Doc type mapping and click add
         |Doc Type|    LEI Name    |Org Type|
         | 4 Way  | CITIGROUP INC. | Client |
       And Clicks on submit button
@@ -816,7 +810,7 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
       Then Check if above combination is present or not if present then remove it
         |User|
         |abheek babel|
-      When User will input LEI, Org type and Doc type mapping and click add
+      When User will input LEI Org type and Doc type mapping and click add
         |Doc Type|    LEI Name    |Org Type|
         | DN  | CITIGROUP INC. | EB |
       And Clicks on submit button
@@ -859,7 +853,7 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
       Then Check if above combination is present or not if present then remove it
         |User|
         |abheek babel|
-      When User will input LEI, Org type and Doc type mapping and click add
+      When User will input LEI Org type and Doc type mapping and click add
         |Doc Type|    LEI Name    |Org Type|
         | 4 Way  | CITIGROUP INC. | Client |
       And Clicks on submit button
@@ -880,7 +874,7 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
       Then Check if above combination is present or not if present then remove it
         |User|
         |abheek babel|
-      When User will input LEI, Org type and Doc type mapping and click add
+      When User will input LEI Org type and Doc type mapping and click add
         |Doc Type|    LEI Name    |Org Type|
         | DN  | CITIGROUP INC. | EB |
       And Clicks on submit button
@@ -927,7 +921,7 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
       Then Check if above combination is present or not if present then remove it
         |User|
         |abheek babel|
-      When User will input LEI, Org type and Doc type mapping and click add
+      When User will input LEI Org type and Doc type mapping and click add
         |Doc Type|    LEI Name    |Org Type|
         | 4 Way  | CITIGROUP INC. | Client |
       And Clicks on submit button
@@ -965,7 +959,7 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
       Then Check if above combination is present or not if present then remove it
         |User|
         |abheek babel|
-      When User will input LEI, Org type and Doc type mapping and click add
+      When User will input LEI Org type and Doc type mapping and click add
         |Doc Type|    LEI Name    |Org Type|
         | 4 Way  | CITIGROUP INC. | Client |
       And Clicks on submit button

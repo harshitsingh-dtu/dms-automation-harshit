@@ -99,10 +99,10 @@ public class DMS_2198PageObject extends PageObject {
     @FindBy(xpath = "//div[text()='No options']")
     private WebElementFacade noOptionForDocType;
 
-    @FindBy(xpath = "//div[text()='AWC Process Solutions Ltd.']")
+    @FindBy(xpath = "(//div[@class='select-menu-container'])[10]")
     private WebElementFacade lists_lastLEI;
 
-    @FindBy(xpath = "//div[@class='lp-copy-sel__menu-list css-qr46ko']")
+    @FindBy(xpath = "//div[@id='react-select-4-listbox']")
     private WebElementFacade searchedResult;
 
     @FindBy(xpath = "//button[text()='Cancel']")
@@ -567,35 +567,34 @@ public class DMS_2198PageObject extends PageObject {
             Assert.fail();
         }
     }
-    public void selectOrgType_USPRider(DataTable table){
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+    public void selectOrgType_USPRider(List<String> orgType){
         try{
-            select_OrgType_addedLEI.waitUntilClickable();
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
-            withAction().moveToElement(select_OrgType_addedLEI).doubleClick().sendKeys(Keys.BACK_SPACE).build().perform();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            withAction().moveToElement(select_OrgType_addedLEI).click().sendKeys(dataTable.get("org type")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
-            withAction().pause(Duration.ofSeconds(4)).build().perform();
-            if (check_LEIName.isVisible()){
-                int column_size= crossButtonSize.size();
-                log.info("column size on screen is :" +column_size);
+            for (int begin = 1; begin < orgType.size(); begin++) {
+                select_OrgType_addedLEI.waitUntilClickable();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                withAction().moveToElement(select_OrgType_addedLEI).doubleClick().sendKeys(Keys.BACK_SPACE).build().perform();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                withAction().moveToElement(select_OrgType_addedLEI).click().sendKeys(orgType.get(begin)).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+                withAction().pause(Duration.ofSeconds(4)).build().perform();
+                if (check_LEIName.isVisible()) {
+                    int column_size = crossButtonSize.size();
+                    log.info("column size on screen is :" + column_size);
 
-                for(WebElementFacade Cross_Button : crossButtonSize){
+                    for (WebElementFacade Cross_Button : crossButtonSize) {
 
-                    Cross_Button.click();
-                    YES_Btn_confirmation.waitUntilVisible();
-                    YES_Btn_confirmation.click();
+                        Cross_Button.click();
+                        YES_Btn_confirmation.waitUntilVisible();
+                        YES_Btn_confirmation.click();
+                    }
                 }
-            }
-            if (submit_btn.isEnabled()){
-                submit_btn.click();
-                withAction().pause(Duration.ofSeconds(10)).build().perform();
+                if (submit_btn.isEnabled()) {
+                    submit_btn.click();
+                    withAction().pause(Duration.ofSeconds(10)).build().perform();
+                }
             }
         }
         catch (Exception e){
-            log.error("Unable to remove DN PB LEI" +e);
+            log.error("Unable to remove PB LEI" +e);
             Assert.fail();
         }
     }

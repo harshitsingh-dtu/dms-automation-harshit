@@ -120,6 +120,12 @@ public class DMS_2026PageObject extends PageObject {
     @FindBy (xpath = "//div[@class='fund-item']")
     private WebElementFacade fundItem;
 
+    @FindBy (xpath = "//div[text()='Contact/Specified offices']")
+    private WebElementFacade redirected_generalTermsTab;
+
+    @FindBy(xpath = "//button[text()='General Terms']")
+    private WebElementFacade generalTermsTab_documentScreen;
+
 
     public void checkInfo_GeneralTerms(){
         try{
@@ -161,6 +167,7 @@ public class DMS_2026PageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
             enterAddress_PB.waitUntilVisible();
+            enterAddress_PB.clear();
             withAction().moveToElement(enterAddress_PB).click().sendKeys(dataTable.get("Address")).pause(Duration.ofSeconds(2)).build().perform();
         }
         catch (Exception e){
@@ -174,6 +181,7 @@ public class DMS_2026PageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
             enterContact_PB.waitUntilVisible();
+            enterContact_PB.clear();
             withAction().moveToElement(enterContact_PB).click().sendKeys(dataTable.get("Contact")).pause(Duration.ofSeconds(2)).build().perform();
         }
         catch (Exception e){
@@ -216,6 +224,8 @@ public class DMS_2026PageObject extends PageObject {
         Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
+            enterNotes.waitUntilClickable();
+            enterNotes.clear();
             withAction().moveToElement(enterNotes).click().sendKeys(dataTable.get("Notes")).pause(Duration.ofSeconds(3)).build().perform();
         }
         catch (Exception e){

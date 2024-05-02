@@ -23,17 +23,23 @@ public class DMS_2201Step extends PageObject {
     public void User_will_also_be_able_to_see_USP_Rider_tab_on_the_create_document_screen(){
         Assert.assertTrue(dms2201PageObject.getUSPRider_tab().isVisible());
     }
-    @And("User will click on create new on USP Rider tab")
-    public void User_will_click_on_create_new_on_USP_Rider_tab(){
-        dms2201PageObject.getCreateNewUSP_button().click();
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
+    @And("User will click on create new on USP Rider tab if visible")
+    public void User_will_click_on_create_new_on_USP_Rider_tab_if_visible(){
+        dms2201PageObject.clickCreateNewUspButton_andCreateIfNotCreated();
     }
     @And("User will select checkbox of USP Rider ID and click next")
     public void User_will_select_checkbox_of_USP_Rider_ID_and_click_next(){
         dms2201PageObject.getUSPId_checkbox().click();
         withAction().pause(Duration.ofSeconds(7)).build().perform();
+        Assert.assertTrue(dms2201PageObject.getDatePicker_USPRiderTab().isVisible());
         dms2201PageObject.getNext_button().click();
         withAction().pause(Duration.ofSeconds(4)).build().perform();
+    }
+    @Then("User will click on next button and redirected to preview and submit screen")
+    public void User_will_click_on_next_button_and_redirected_to_preview_and_submit_screen(){
+        dms2201PageObject.getNext_button().click();
+        withAction().pause(Duration.ofSeconds(7)).build().perform();
+        Assert.assertTrue(dms2201PageObject.getFinalPreview_text().isVisible());
     }
     @Then("User will redirected to preview and submit screen")
     public void User_will_redirected_to_preview_and_submit_screen(){
@@ -81,6 +87,11 @@ public class DMS_2201Step extends PageObject {
     @And("Click on view as PDF button on preview and submit screen")
     public void Click_on_view_as_PDF_button_on_preview_and_submit_screen(){
         dms2201PageObject.getViewAsPDFButton_PreviewSubmitScreen().click();
+    }
+    @And("User will click on USP Rider tab on document screen")
+    public void User_will_click_on_USP_Rider_tab_on_document_screen(){
+        dms2201PageObject.getUSPRider_tab().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     @Then("Corresponding information of USP Rider should be visible on view as PDF screen")
     public void Corresponding_information_of_USP_Rider_should_be_visible_on_view_as_PDF_screen(){

@@ -43,6 +43,7 @@ public class DMS_2198Step extends PageObject {
     }
     @Then("Corresponding information should be visible on create new USP Template screen")
     public void Corresponding_information_should_be_visible_on_create_new_USP_Template_screen(){
+        dms2198PageObject.getCreateNewUSPTemplate_screen().waitUntilVisible();
         Assert.assertTrue(dms2198PageObject.getDocType_dropdown().isVisible());
         Assert.assertTrue(dms2198PageObject.getSelectPrimeBroker().isVisible());
         Assert.assertTrue(dms2198PageObject.getSelectClient().isVisible());
@@ -270,8 +271,8 @@ public class DMS_2198Step extends PageObject {
         dms2198PageObject.selectDocType_OrgType(table);
     }
     @And("User will select org type under added LEI column and remove it")
-    public void User_will_select_org_type_under_added_LEI_column_and_remove_it(DataTable table){
-        dms2198PageObject.selectOrgType_USPRider(table);
+    public void User_will_select_org_type_under_added_LEI_column_and_remove_it(List<String> orgType){
+        dms2198PageObject.selectOrgType_USPRider(orgType);
     }
     @Then("User will click on PB dropdown and corresponding result should be visible on Create USP Template screen")
     public void User_will_click_on_PB_dropdown_and_corresponding_result_should_be_visible_on_Create_USP_Template_screen(){

@@ -28,7 +28,7 @@ Feature: DMS_1552 As a user, I should be able to  create, edit or view approval 
     Then Check if above combination is present or not if present then remove it
       |User|
       |abheek babel|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | 4 Way | CITIGROUP INC. | PB |
     And Clicks on submit button
@@ -78,7 +78,7 @@ Feature: DMS_1552 As a user, I should be able to  create, edit or view approval 
     Then Check if above combination is present or not if present then remove it
       |User|
       |abheek babel|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | 4 Way  | CITIGROUP INC. | Client |
     And Clicks on submit button
@@ -113,7 +113,7 @@ Feature: DMS_1552 As a user, I should be able to  create, edit or view approval 
     Then Check if above combination is present or not if present then remove it
       |User|
       |abheek babel|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | DN | CITIGROUP INC. | EB |
     And Clicks on submit button
@@ -163,7 +163,7 @@ Feature: DMS_1552 As a user, I should be able to  create, edit or view approval 
     Then Check if above combination is present or not if present then remove it
       |User|
       |abheek babel|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | DN  | CITIGROUP INC. | EB |
     And Clicks on submit button
@@ -201,7 +201,7 @@ Feature: DMS_1552 As a user, I should be able to  create, edit or view approval 
     Then Check if above combination is present or not if present then remove it
       |User|
       |abheek babel|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | 4 Way  | CITIGROUP INC. | Client |
     And Clicks on submit button
@@ -244,7 +244,7 @@ Feature: DMS_1552 As a user, I should be able to  create, edit or view approval 
     Then Check if above combination is present or not if present then remove it
       |User|
       |abheek babel|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | DN  | CITIGROUP INC. | EB |
     And Clicks on submit button
@@ -285,7 +285,7 @@ Feature: DMS_1552 As a user, I should be able to  create, edit or view approval 
     Then Check if above combination is present or not if present then remove it
       |User|
       |abheek babel|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | 4 Way  | CITIGROUP INC. | Client |
     And Clicks on submit button
@@ -306,7 +306,7 @@ Feature: DMS_1552 As a user, I should be able to  create, edit or view approval 
     Then Check if above combination is present or not if present then remove it
       |User|
       |abheek babel|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | DN  | CITIGROUP INC. | EB |
     And Clicks on submit button
@@ -345,7 +345,7 @@ Feature: DMS_1552 As a user, I should be able to  create, edit or view approval 
     Then Check if above combination is present or not if present then remove it
       |User|
       |abheek babel|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | 4 Way | CITIGROUP INC. | Client |
     And Clicks on submit button
@@ -387,7 +387,7 @@ Feature: DMS_1552 As a user, I should be able to  create, edit or view approval 
     Then Check if above combination is present or not if present then remove it
       |User|
       |abheek babel|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | 4 Way | CITIGROUP INC. | Client |
     And Clicks on submit button

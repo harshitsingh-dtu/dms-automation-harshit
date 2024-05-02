@@ -76,10 +76,10 @@ public class DMS_1491Step extends PageObject {
     }
     @When("User fills the Group name,Organization name,Doc type,LEI's,Org type")
     public void User_fills_the_Group_name_Organization_name_Doc_type_LEI_s_Org_type(DataTable table){
-        DMS1491ApprovalGroupDocTypeUIChangePageObject.user_fills_the_group_name(table);
-        DMS1491ApprovalGroupDocTypeUIChangePageObject.user_fills_the_organization_name(table);
+        DMS1491ApprovalGroupDocTypeUIChangePageObject.user_fills_the_group_name();
+        DMS1491ApprovalGroupDocTypeUIChangePageObject.user_fills_the_organization_name();
         DMS1491ApprovalGroupDocTypeUIChangePageObject.user_fills_the_doc_type(table);
-        DMS1491ApprovalGroupDocTypeUIChangePageObject.user_fills_the_leis(table);
+        DMS1491ApprovalGroupDocTypeUIChangePageObject.user_fills_the_leis();
         DMS1491ApprovalGroupDocTypeUIChangePageObject.user_fills_the_org_type(table);
     }
     @And("Clicks on next")
@@ -93,9 +93,9 @@ public class DMS_1491Step extends PageObject {
         log.info("Redirected to second screen and Add user text is visible");
     }
     @When("User enters the group name and organisation name")
-    public void User_enters_the_group_name_and_organisation_name(DataTable table){
-        DMS1491ApprovalGroupDocTypeUIChangePageObject.user_fills_the_group_name(table);
-        DMS1491ApprovalGroupDocTypeUIChangePageObject.user_fills_the_organization_name(table);
+    public void User_enters_the_group_name_and_organisation_name(){
+        DMS1491ApprovalGroupDocTypeUIChangePageObject.user_fills_the_group_name();
+        DMS1491ApprovalGroupDocTypeUIChangePageObject.user_fills_the_organization_name();
     }
     @Then("User will redirected to the second screen and add user")
     public void User_will_redirected_to_the_second_screen_and_add_user(DataTable table){
@@ -160,8 +160,8 @@ public class DMS_1491Step extends PageObject {
         DMS1491ApprovalGroupDocTypeUIChangePageObject.navigateToApprovalGrpScreen();
     }
     @And("Search for the previously created approval group")
-    public void Search_for_the_previously_created_approval_group(DataTable table){
-        DMS1491ApprovalGroupDocTypeUIChangePageObject.search_ApprovalGroup(table);
+    public void Search_for_the_previously_created_approval_group(){
+        DMS1491ApprovalGroupDocTypeUIChangePageObject.searchPreviouslyCreated_approvalGroup();
     }
     @Then("User will be able to see no of users under the no of users column")
     public void User_will_be_able_to_see_no_of_users_under_the_no_of_users_column(){

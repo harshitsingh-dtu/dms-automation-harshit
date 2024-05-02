@@ -5,7 +5,7 @@ Feature: DMS-2023 As a User I should be able to view/Edit general terms in a doc
   @TC-2206
   Scenario: Validate General Tab is saved, after moving to next tab
     Given User is on the all document screen
-    When User will click on +Create new document button and redirected to Create new document screen
+    When User will click on Create new document button and redirected to Create new document screen
     Then User will Enter input for Document type
       |Doc Type |
       |DN   |
@@ -16,15 +16,8 @@ Feature: DMS-2023 As a User I should be able to view/Edit general terms in a doc
     And User will select parties all required parties
       |PrimeBroker-1 |
       |JPMORGAN CHASE & CO.|
-    And User will select document template from document template dropdown
-      |Document template |
-      |template_test     |
     And user will click on next button and redirected to edit document screen
-    And User will Drag participants and arrange them in approval sequence correspondence to their document action
-      |Participants      |Document_Action           |Approval_sequence|
-      |Prime Broker - 1  |NEW DOCUMENT              |1                |
-      |Initiator         |EDIT APPROVAL WORKFLOW    |2                |
-    And user will click on next button and redirected to Enforcement rule tab.
+    And User will click on enforcement rules tab and redirected to enforcement rules
     And User will select Enforcement rule for new document for amendment and for termination
       |For new document   |For amendment    |For termination    |value |Duration |
       |Immediate          |Immediate        |Schedule           |7     |Hours  |
@@ -46,7 +39,7 @@ Feature: DMS-2023 As a User I should be able to view/Edit general terms in a doc
     And Click on document version ID under document version column
     Then User should be able to see General terms fields and corresponding information in the Document preview
 
-  @TC-2208 #Need to ask about last step of this TC in QTest
+  @TC-2208
   Scenario: Validate User is able to edit General Terms for Draft Documents and New Document document action
     Given User is on the all document screen
     When User set the filter on document screen

@@ -274,7 +274,27 @@ Feature: User Management DocType UI Changes
         Given User is on the User Onboarding Screen
         When User will search for Existing User
             |User|
-            |Shivani Jadon|
+            |shivani jadon|
+        And User clicks on the Update Button
+        And User will select Doc type under added LEI column
+            |doc type|
+            | DN |
+        And User will select LEI Name under added LEI column
+            |LEI Name|
+            |CITIC Capital China Partners III, L.P.|
+        And User will select Org type under added LEI column
+            |org type|
+            |PB  |
+        Then Check if above combination is present or not if present then remove it
+            |User|
+            |shivani jadon|
+        When User will input LEI Org type and Doc type mapping and click add
+            |Doc Type|    LEI Name    |Org Type|
+            | DN  | CITIC Capital China Partners III, L.P. | PB |
+        And Clicks on submit button
+        When User will search for Existing User
+            |User|
+            |shivani jadon|
         And User clicks on the Update Button
         Then User will set doc type filter as DN
             |Doc Type|
@@ -295,10 +315,12 @@ Feature: User Management DocType UI Changes
             | CITIC Capital China Partners III, L.P. |
         And Corresponding result should be visible
 
-
-    Scenario: Verify pagination
-        Given User is on the User onboarding screen
-        Then User can see Showing Page
+    Scenario: Validate Pagination
+        Given User is on document tab on the side menu
+        Then  Documents access request should be visible to the user
+        When User clicks on document access request
+        Then User will be redirected to documents access request screen
+        And User can see Showing Page
         And User can see Records Per Page
         And User can see Current Read Count
         And when the User is on the first page then prev button should be disabled

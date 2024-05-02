@@ -76,6 +76,12 @@ public class DMS_2023PageObject extends PageObject {
     @FindBy(xpath = "//button[text()='No']")
     private WebElementFacade No_btn;
 
+    @FindBy(xpath = "//button[text()='Enforcement rule']")
+    private WebElementFacade enforcementRulesTab_documentScreen;
+
+    @FindBy(xpath = "//div[text()='For new document']")
+    private WebElementFacade redirected_enforcementRulesTab;
+
     public void validateFilledDetails_GeneralTerms(){
         try{
             String AddressValue = enterAddress_PB.getValue();

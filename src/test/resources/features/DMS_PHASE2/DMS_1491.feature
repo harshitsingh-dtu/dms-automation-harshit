@@ -26,8 +26,8 @@ Feature: Approval Group DocType UI Change
      Scenario: Validation of Doc type dropdown on Create new Approval Group screen
        Given User is on Create new Approval Group screen
        When User fills the Group name,Organization name,Doc type,LEI's,Org type
-         | group name | doc type | org type |
-         | SampleTest_23Feb  | 4 Way    | PB |
+         | doc type | org type |
+         | 4 Way    | PB |
        And Clicks on next
        Then User will redirected to the second screen
 
@@ -35,8 +35,6 @@ Feature: Approval Group DocType UI Change
       Scenario: Verify Filtered item list for Doc type dropdown
         Given User is on Create new Approval Group screen
         When User enters the group name and organisation name
-          | group name |
-          | SampleTest_24Feb  |
         And User will click on the select Doc Type and see item list
           |filters|
           | 4 Way |
@@ -46,8 +44,8 @@ Feature: Approval Group DocType UI Change
         Scenario: Create new Approval group for Doc type - DN
           Given User is on Create new Approval Group screen
           When User fills the Group name,Organization name,Doc type,LEI's,Org type
-            | group name | doc type | org type |
-            | AutomationTest_23Feb  | DN | EB |
+            | doc type | org type |
+            | DN | EB |
           And Clicks on next
           Then User will redirected to the second screen and add user
             | Email Id |
@@ -58,8 +56,8 @@ Feature: Approval Group DocType UI Change
         Scenario: Create new Approval group for Doc type DN- Unable to add user if mapping to LEI Org type does not exist
           Given User is on Create new Approval Group screen
           When User fills the Group name,Organization name,Doc type,LEI's,Org type
-            | group name | doc type | org type |
-            | AutomationTest_27Feb  | DN | EB |
+            | doc type | org type |
+            | DN | EB |
           And Clicks on next
           Then User will redirected to the second screen and search for user
             | Email Id |
@@ -70,8 +68,8 @@ Feature: Approval Group DocType UI Change
         Scenario: validate remove user functionality for Approval group (doc type DN)
           Given User is on Create new Approval Group screen
           When User fills the Group name,Organization name,Doc type,LEI's,Org type
-            | group name | doc type | org type |
-            | AutomationTest_1Mar  | DN | PB |
+            | doc type | org type |
+            | DN | PB |
           And Clicks on next
           Then User will redirected to the second screen and add user
             | Email Id |
@@ -82,12 +80,12 @@ Feature: Approval Group DocType UI Change
           Then User will be redirected to the update screen of the Approval group
           And Remove previously added user and Submit
 
-        @TC-1724 #Approval groups depending on each other
+        @TC-1724
         Scenario: verify no of user in Approval group when user LEI Org type mapping is removed (doc type DN)
           Given User is on Create new Approval Group screen
           When User fills the Group name,Organization name,Doc type,LEI's,Org type
-            | group name | doc type | org type |
-            | AutomationTest_4Mar  | DN | PB |
+            | doc type | org type |
+            | DN | PB |
           And Clicks on next
           Then User will redirected to the second screen and add user
             | Email Id |
@@ -110,8 +108,6 @@ Feature: Approval Group DocType UI Change
           And Clicks on remove icon and Submit
           Then User will go to the approval group listing screen
           And Search for the previously created approval group
-            |Group Name|
-            | AutomationTest_4Mar |
           Then User will be able to see no of users under the no of users column
 
 

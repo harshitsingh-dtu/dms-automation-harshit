@@ -4,7 +4,7 @@
 
 Feature: DMS-1706 Authenticate document type wise role
 
-  @TC-1880 #Need to change some steps
+  @TC-1880
   Scenario: Doc type DN- Validate 'EDIT_ALL' role for Approval groups
     Given User is on the User Onboarding Screen
     When User will search for Existing User
@@ -21,22 +21,18 @@ Feature: DMS-1706 Authenticate document type wise role
       |email id||password|
       |app_svc_user@osttra.com||dummy_pass|
     And User is on Approval Group Screen
-    Then User will search for the approval group name and click update
-      |Group Name|
-      |AutomationTest_20Mar|
+    Then User will search for the random approval group name and click update
     Then User will redirected to the second screen and add user
       | Email Id |
-      | maheshshelke@bluepi.in |
+      | app_svc_user@osttra.com |
     And User will redirected to the approval group listing screen
-    Then Again user will search for the approval group name and click update
-      |Group Name|
-      |Osttra PB|
+    Then Again user will search for the random approval group of other organisation name and click update
     Then User will redirected to the second screen and add user
       | Email Id |
-      | maheshshelke@bluepi.in |
+      | app_svc_user@osttra.com |
     And User will redirected to the approval group listing screen
 
-  @TC-1879 #Need to change some steps
+  @TC-1879
   Scenario: Doc type DN- Validate 'EDIT_OWN' role for Approval groups
     Given User is on the User Onboarding Screen
     When User will search for Existing User
@@ -52,9 +48,7 @@ Feature: DMS-1706 Authenticate document type wise role
       |email id||password|
       |app_svc_user@osttra.com||dummy_pass|
     And User is on Approval Group Screen
-    Then User will search for the approval group name and click update
-      |Group Name|
-      |AutomationTest_7May|
+    Then User will search for the random approval group name and click update
     Then User will redirected to the second screen and add user
       | Email Id |
       | abheek.babel@ihsmarkit.com |
@@ -78,12 +72,12 @@ Feature: DMS-1706 Authenticate document type wise role
       |app_svc_user@osttra.com||dummy_pass|
     Then User will be on Create new Approval Group screen
     When User fills in the Group name,Organization,Doc type,LEI's,Org type
-      | group name |  doc type |  org type |
-      | AutomationTest_19Apr  | DN | EB |
+      |  doc type |  org type |
+      | DN | EB |
     And Clicks on next
     Then User will redirected to the second screen and add user
       | Email Id |
-      | maheshshelke@bluepi.in |
+      | app_svc_user@osttra.com |
     And User will redirected to the approval group listing screen
 
   @TC-1875
@@ -103,12 +97,12 @@ Feature: DMS-1706 Authenticate document type wise role
       |app_svc_user@osttra.com||dummy_pass|
     Then User will be on Create new Approval Group screen
     When User fills in the Group name,Organization,Doc type,LEI's,Org type
-      | group name |  doc type |  org type |
-      | AutomationTest_14Apr  | DN | EB |
+      |  doc type |  org type |
+      | DN | EB |
     And Clicks on next
     Then User will redirected to the second screen and add user
       | Email Id |
-      | maheshshelke@bluepi.in |
+      | app_svc_user@osttra.com |
     And User will redirected to the approval group listing screen
 
   @TC-1922
@@ -128,8 +122,8 @@ Feature: DMS-1706 Authenticate document type wise role
       |harsh.kaushik@osttra.com||Dummy@1234|
     Then User will be on Create new Approval Group screen
     And User fills in the Group name and Organization
-      | group name |Organization name|
-      | AutomationTest_10May |OSTTRA |
+      |Organization name|
+      |OSTTRA |
     Then No options should be visible in the dropdown
 
   @TC-1924
@@ -180,6 +174,59 @@ Feature: DMS-1706 Authenticate document type wise role
       |Group Name|
       |AutomationTest_7May|
     Then View button should be visible to the user
+
+  @TC-1886
+  Scenario: Doc type DN- Validate 'EDIT_ALL' role for Approval Matrix
+    Given User is on the User Onboarding Screen
+    When User will search for Existing User
+      |User|
+      |app_svc_user@osttra.com|
+    And User clicks on the Update Button
+    Then User will be able to see role mapping dropdown
+    And User will be able to assign a role belongs to DN if not assigned
+      |RolesList|
+      |OSTTRA_PSUSER|
+      |OSTTRA_OPSUSER|
+    And User will logout from the current user
+    When User types in the email id and password whose role has been updated
+      |email id||password|
+      |app_svc_user@osttra.com||dummy_pass|
+    Then User is on approval matrix listing screen
+    Then User will search for the random approval matrix and click update
+    Then User will select document action and approval groups
+      | Document Action    |
+      | Edit Limit Increase |
+    And User will click on submit
+    Then User will be redirected to approval matrix listing screen
+    Then Again user will search for the random approval matrix of other organisation and click update
+    Then User will select document action and approval groups
+      | Document Action    |
+      | Remove Currency |
+    And User will click on submit
+    Then User will be redirected to approval matrix listing screen
+
+  @TC-1885
+  Scenario: Doc type DN- Validate 'EDIT_OWN' role for Approval Matrix
+    Given User is on the User Onboarding Screen
+    When User will search for Existing User
+      |User|
+      |app_svc_user@osttra.com|
+    And User clicks on the Update Button
+    Then User will be able to see role mapping dropdown
+    And User will be able to assign a role belongs to DN if not assigned
+      |RolesList|
+      |DN_ORG_USER|
+    And User will logout from the current user
+    When User types in the email id and password whose role has been updated
+      |email id||password|
+      |app_svc_user@osttra.com||dummy_pass|
+    Then User is on approval matrix listing screen
+    Then User will search for the random approval matrix and click update
+    Then User will select document action and approval groups
+      | Document Action    |
+      | Apply USP Rider |
+    And User will click on submit
+    Then User will be redirected to approval matrix listing screen
 
   @TC-1882
   Scenario: Doc type DN- Validate 'CREATE_ALL' role for Approval Matrix
@@ -306,6 +353,33 @@ Feature: DMS-1706 Authenticate document type wise role
       |Approval matrix|
       | CITIGROUP INC. |
     Then View button should be visible to the user
+
+  @TC-1873
+  Scenario: Doc type DN- Validate 'EDIT_OWN' role for Document Template
+    Given User is on the User Onboarding Screen
+    When User will search for Existing User
+      |User|
+      |app_svc_user@osttra.com|
+    And User clicks on the Update Button
+    Then User will be able to see role mapping dropdown
+    And User will be able to assign a role belongs to DN if not assigned
+      |RolesList|
+      |DN_ORG_USER|
+    And User will logout from the current user
+    When User types in the email id and password whose role has been updated
+      |email id||password|
+      |app_svc_user@osttra.com||dummy_pass|
+    Then User will go to Document template screen
+    And Search for random document template on document template listing screen and click update
+    Then User clicks on enforcement rules tab on document template update screen
+    And User will select Enforcement rule for new document for amendment and for termination
+      |For new document   |For amendment    |For termination    |value |Duration |
+      |Immediate          |Immediate        |Schedule           |3     |Hours  |
+    And User will click on the next button and reached the Legal term Screen
+    And User will enter terms in Legal Terms
+      | Legal Terms |
+      | Sample test |
+    Then User will be redirected to document template listing screen
 
   @TC-1870
   Scenario: Doc type DN- Validate 'CREATE_ALL' role for Document Template

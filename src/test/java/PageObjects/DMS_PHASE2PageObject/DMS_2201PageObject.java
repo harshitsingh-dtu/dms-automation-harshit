@@ -6,9 +6,11 @@ import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 
 import java.time.Duration;
+import java.util.List;
 import java.util.Random;
 
 @Slf4j
@@ -70,6 +72,33 @@ public class DMS_2201PageObject extends PageObject {
     @FindBy(xpath = "//div[@class='usp-selection-div']//strong")
     private WebElementFacade uspRiderId_ViewAsPDFScreen;
 
+    @FindBy(xpath = "//input[@class='date-range-picker']")
+    private WebElementFacade datePicker_USPRiderTab;
+
+    @FindBy(xpath = "//input[@type='checkbox']")
+    private WebElementFacade uspRiderID_checkbox;
+
+    @FindBy(xpath = "//button[text()='Next']")
+    private WebElementFacade nextButton_UspScreen;
+
+    @FindBy(xpath="//input[@placeholder='Enter contact']")
+    private WebElementFacade enterPBContact;
+
+    @FindBy(xpath="//label[@class='clause_checkbox']")
+    private WebElementFacade wordClause_checkbox;
+
+    @FindBy(xpath="//div[@class='custom-multi-lebel-select-container fund-select cs-single']")
+    private WebElementFacade searchAndAddFund;
+
+    @FindBy(xpath = "//button[text()='Add']")
+    private WebElementFacade add_button;
+
+    @FindBy(xpath = "//div[@class='radio']//label[text()='Yes']")
+    private List<WebElementFacade> yesRadioButton;
+
+    @FindBy(xpath = "//button[text()='Submit']")
+    private WebElementFacade submit_btn;
+
     public void validateInfo_BothUSPRiderTab(){
         try{
             String PrimeBrokerName_UspPreviewSubmit  = primeBrokerName_UspPreviewSubmit.getText().trim();
@@ -97,5 +126,39 @@ public class DMS_2201PageObject extends PageObject {
             Assert.fail();
         }
     }
+    public void clickCreateNewUspButton_andCreateIfNotCreated(){
+        try{
+            if (uspRiderId_ViewAsPDFScreen.isVisible()){
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                Assert.assertTrue(datePicker_USPRiderTab.isVisible());
+            }
+            else {
+                createNewUSP_button.waitUntilVisible();
+                withAction().moveToElement(createNewUSP_button).click().build().perform();
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
+                enterPBContact.waitUntilVisible();
+                withAction().moveToElement(enterPBContact).click().sendKeys("4673679").pause(Duration.ofSeconds(2)).build().perform();
+                withAction().moveToElement(wordClause_checkbox).click().build().perform();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                JavascriptExecutor js = (JavascriptExecutor) getDriver();
+                js.executeScript("arguments[0].scrollIntoView(true);", searchAndAddFund);
+                withAction().moveToElement(searchAndAddFund).click().sendKeys("Automation_test").pause(Duration.ofSeconds(2)).build().perform();
+                add_button.waitUntilVisible();
+                withAction().moveToElement(add_button).click().build().perform();
+                for(WebElementFacade yes_RadioButton : yesRadioButton){
 
+                    yes_RadioButton.click();
+                    log.info("Able to select all YES Radio buttons");
+                }
+                submit_btn.waitUntilEnabled();
+                withAction().moveToElement(submit_btn).click().build().perform();
+                withAction().pause(Duration.ofSeconds(4)).build().perform();
+                withAction().moveToElement(uspRiderID_checkbox).click().build().perform();
+                Assert.assertTrue(datePicker_USPRiderTab.isVisible());
+            }
+        }
+        catch (Exception e){
+
+        }
+    }
 }

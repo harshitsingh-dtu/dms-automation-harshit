@@ -161,7 +161,7 @@ public class DMS_1570Step extends PageObject {
     }
     @Then("User fills in the Group name,Organization,Doc type,LEI's,Org type")
     public void User_fills_in_the_Group_name_Organization_Doc_type_LEI_s_Org_type(DataTable table){
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.user_fills_the_group_name(table);
+        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.user_fills_the_group_name();
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.user_fills_the_organization_name();
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.user_fills_the_doc_type(table);
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.user_fills_the_leis();
@@ -200,7 +200,7 @@ public class DMS_1570Step extends PageObject {
     public void Check_if_User_will_be_able_to_see_notification_in_the_dialogue_box_for_removing_the_approval_group_from_the_approval_matrix(){
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.notificationRemoveApprovalGroup_ApprovalMatrix_dialogueBox();
     }
-    @Then("User will click on +Create new document button and redirected to Create new document screen")
+    @Then("User will click on Create new document button and redirected to Create new document screen")
     public void User_will_click_on_Create_new_document_button_and_redirected_to_Create_new_document_screen(){
         withAction().pause(Duration.ofSeconds(4)).build().perform();
         Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getCreateNewDocument_Button().isVisible());
@@ -241,6 +241,7 @@ public class DMS_1570Step extends PageObject {
         Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getNext_button().isVisible());
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getNext_button().click();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
+        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getEditDocument_text().waitUntilVisible();
         Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getEditDocument_text().isVisible());
     }
     @And("user is able to see approval workflow tab and their respective information")
@@ -276,7 +277,8 @@ public class DMS_1570Step extends PageObject {
     public void User_will_click_on_the_next_button_and_reached_the_Legal_term_Screen(){
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getNext_button().click();
         withAction().pause(Duration.ofSeconds(10)).build().perform();
-        Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getConnecteduser_text().isVisible());
+        getDMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject().getTextBoxLegalTerms().waitUntilVisible();
+        Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getTextBoxLegalTerms().isVisible());
     }
     @And("User will click on preview and submit button")
     public void User_will_click_on_preview_and_submit_button(){

@@ -194,4 +194,10 @@ public class DMS_1768Step extends PageObject {
     public void Requests_should_be_visible_of_same_organisation_as_of_current_user_organisation(){
         dms1768AsAUserIShouldBeAbleToViewAllRequestsOnTheListingScreenPageObject.validateRequesterLEI_column();
     }
+    @Then("No Record found should be displayed on document access listing screen")
+    public void No_Record_found_should_be_displayed_on_document_access_listing_screen(){
+        dms1768AsAUserIShouldBeAbleToViewAllRequestsOnTheListingScreenPageObject.getNoRecordFound_documentAccessScreen().waitUntilVisible();
+        Assert.assertTrue(dms1768AsAUserIShouldBeAbleToViewAllRequestsOnTheListingScreenPageObject.getNoRecordFound_documentAccessScreen().isVisible());
+        log.info("No Record Found is displayed");
+    }
 }

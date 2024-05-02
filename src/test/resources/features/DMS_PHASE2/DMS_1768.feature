@@ -1,4 +1,6 @@
 @smoke
+@document_type=4-way
+@document_type=3-way
 
 Feature: DMS-1768 As a user, I should be able to view all requests on the listing screen
 
@@ -118,7 +120,7 @@ Feature: DMS-1768 As a user, I should be able to view all requests on the listin
       Then Check if above combination is present or not if present then remove it
         |User|
         |himanshu sharma|
-      When User will input LEI, Org type and Doc type mapping and click add
+      When User will input LEI Org type and Doc type mapping and click add
         |Doc Type|    LEI Name    |Org Type|
         | 4 Way  | ANAND BHAWAN | PB |
       And Clicks on submit button
@@ -174,7 +176,7 @@ Feature: DMS-1768 As a user, I should be able to view all requests on the listin
       Then Check if above combination is present or not if present then remove it
         |User|
         |harsh kaushik|
-      When User will input LEI, Org type and Doc type mapping and click add
+      When User will input LEI Org type and Doc type mapping and click add
         |Doc Type|    LEI Name    |Org Type|
         | DN  | CITIGROUP INC. | PB |
       And Clicks on submit button
@@ -198,7 +200,7 @@ Feature: DMS-1768 As a user, I should be able to view all requests on the listin
       And When user will input doc type in doc type filter again
         |Doc Type|
         | 4 Way |
-      Then No Record found should be displayed
+      Then No Record found should be displayed on document access listing screen
 
     @TC-2058 @TC-2059
     Scenario: Validate if Pagination functionality of Documents Access Request screen
@@ -346,7 +348,7 @@ Feature: DMS-1768 As a user, I should be able to view all requests on the listin
       And User will logout from the current user
       When User types in the email id and password
         |email id||password|
-        |harsh.kaushik@osttra.com||Dummy@1234|
+        |himanshusharma@bluepi.in||Dummy@1234|
       Then User is on document tab on the side menu
       And  Documents access request should be visible to the user
       When User clicks on document access request

@@ -95,4 +95,10 @@ public class DMS_2023Step extends PageObject {
     public void User_will_select_document_action(List<String> documentAction){
         dms2023PageObject.select_documentAction(documentAction);
     }
+    @And("User will click on enforcement rules tab and redirected to enforcement rules")
+    public void User_will_click_on_enforcement_rules_tab_and_redirected_to_enforcement_rules(){
+        dms2023PageObject.getEnforcementRulesTab_documentScreen().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        dms2023PageObject.getRedirected_enforcementRulesTab().waitUntilVisible();
+    }
 }

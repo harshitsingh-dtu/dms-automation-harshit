@@ -121,6 +121,9 @@ public class DMS_1768PageObject extends PageObject {
     @FindBy(xpath ="//header[@class='pf-header']")
     private WebElementFacade organisationHeader;
 
+    @FindBy(xpath ="//div[text()='No Record Found']")
+    private WebElementFacade noRecordFound_documentAccessScreen;
+
 
     public void validateColumns(){
         try{
