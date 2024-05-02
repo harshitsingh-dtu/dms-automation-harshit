@@ -107,6 +107,7 @@ public class DMS_2025Step extends PageObject {
 
     @And("User is able to see all the tab Disabled except Auth Scope and Preview&Submit")
     public void User_is_able_to_see_all_the_tab_Disabled_except_Auth_Scope_and_PreviewandSubmit(){
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
         Assert.assertTrue(dms1528PageObject.getApproval_workflowTab().isDisabled());
         Assert.assertTrue(dms1528PageObject.getEnforcement_ruleTab().isDisabled());
         Assert.assertTrue(dms1528PageObject.getLegal_termTab().isDisabled());
@@ -137,6 +138,7 @@ public class DMS_2025Step extends PageObject {
     @And("User will Select Action type, click on Submit button and Redirected to Edit Document Screen")
     public void User_will_Select_Action_type_click_on_Submit_button_and_Redirected_to_Edit_Document_Screen(){
         dms2025PageObject.SelectAnyActiontype();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(dms2199pageobject.getSubmitButtonONEDIT_POPUP().isVisible());
         dms2199pageobject.getSubmitButtonONEDIT_POPUP().click();
         withAction().pause(Duration.ofSeconds(9)).build().perform();
@@ -187,6 +189,7 @@ public class DMS_2025Step extends PageObject {
 
     @And("Click on save and Get success message for update fund and Side Window geting closed")
     public void Click_on_save_and_Get_success_message_for_update_fund_and_Side_Window_geting_closed(){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(dms2024PageObject.getSaveButtonOnFundSideWindow().isVisible());
         dms2024PageObject.getSaveButtonOnFundSideWindow().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
