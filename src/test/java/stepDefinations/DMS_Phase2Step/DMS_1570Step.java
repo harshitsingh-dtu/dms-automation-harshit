@@ -227,14 +227,8 @@ public class DMS_1570Step extends PageObject {
         }
         Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getClient1Filter().isVisible());
     }
-//    @And("User will select parties all required parties")
-//    public void User_will_select_parties_all_required_parties(DataTable table){
-//        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.EnterPrimeBroker1(table);
-//        dms1571PageObject.randomEnterExecutingBroker1();
-//        dms1571PageObject.randomEnterClient1();
-//        dms1571PageObject.randomEnterPrimeBroker2();
-//        dms1571PageObject.randomEnterClient2();
-//    }
+
+
     @And("User will select document template from document template dropdown")
     public void User_will_select_document_template_from_document_template_dropdown(DataTable table){
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.SelectDocumentTemplate(table);

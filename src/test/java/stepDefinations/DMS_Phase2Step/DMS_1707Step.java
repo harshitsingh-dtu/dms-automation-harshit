@@ -104,6 +104,7 @@ public class DMS_1707Step extends PageObject {
 
     @When("User Click on Column Selection button")
     public void User_Click_on_Column_Selection_button(){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(dms1707PageObject.getColumnsSelection_button().isVisible());
         dms1707PageObject.getColumnsSelection_button().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();

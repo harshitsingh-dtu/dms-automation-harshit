@@ -16,9 +16,6 @@
       And User will select parties all required parties
         |PrimeBroker-1 |
         |Osttra |
-      And User will select document template from document template dropdown
-        |Document template |
-        |template_test      |
       And user will click on next button and redirected to edit document screen
       Then User will able to see General term Along with all the other tabs
 
@@ -36,9 +33,6 @@
       And User will select parties all required parties
         |PrimeBroker-1 |
         |Osttra |
-      And User will select document template from document template dropdown
-        |Document template |
-        |template_test      |
       And user will click on next button and redirected to edit document screen
       And user is able to see approval workflow tab and their respective information
       And User will Drag participants and arrange them in approval sequence correspondence to their document action
@@ -71,9 +65,6 @@
       And User will select parties all required parties
         |PrimeBroker-1 |
         |Osttra |
-      And User will select document template from document template dropdown
-        |Document template |
-        |template_test      |
       And user will click on next button and redirected to edit document screen
       Then User will able to see General term Along with all the other tabs
       And User will Click on General term tab and Redirected to General term tab
@@ -93,9 +84,6 @@
       And User will select parties all required parties
         |PrimeBroker-1 |
         |Osttra |
-      And User will select document template from document template dropdown
-        |Document template |
-        |template_test      |
       And user will click on next button and redirected to edit document screen
       Then User will able to see General term Along with all the other tabs
       And User will Click on General term tab and Redirected to General term tab
@@ -117,9 +105,6 @@
       And User will select parties all required parties
         |PrimeBroker-1 |
         |Osttra |
-      And User will select document template from document template dropdown
-        |Document template |
-        |template_test      |
       And user will click on next button and redirected to edit document screen
       Then User will able to see General term Along with all the other tabs
       And User will Click on General term tab and Redirected to General term tab
@@ -140,9 +125,6 @@
       And User will select parties all required parties
         |PrimeBroker-1 |
         |Osttra |
-      And User will select document template from document template dropdown
-        |Document template |
-        |template_test      |
       And user will click on next button and redirected to edit document screen
       Then User will able to see General term Along with all the other tabs
       And User will Click on General term tab and Redirected to General term tab
@@ -163,9 +145,6 @@
       And User will select parties all required parties
         |PrimeBroker-1 |
         |Osttra |
-      And User will select document template from document template dropdown
-        |Document template |
-        |template_test      |
       And user will click on next button and redirected to edit document screen
       Then User will able to see General term Along with all the other tabs
       And User will Click on General term tab and Redirected to General term tab
@@ -187,9 +166,6 @@
       And User will select parties all required parties
         |PrimeBroker-1 |
         |Osttra |
-      And User will select document template from document template dropdown
-        |Document template |
-        |template_test      |
       And user will click on next button and redirected to edit document screen
       Then User will able to see General term Along with all the other tabs
       And User will Click on General term tab and Redirected to General term tab
@@ -211,9 +187,6 @@
       And User will select parties all required parties
         |PrimeBroker-1 |
         |Osttra |
-      And User will select document template from document template dropdown
-        |Document template |
-        |template_test      |
       And user will click on next button and redirected to edit document screen
       Then User will able to see General term Along with all the other tabs
       And User will Click on General term tab and Redirected to General term tab
@@ -240,9 +213,6 @@
       And User will select parties all required parties
         |PrimeBroker-1 |
         |Osttra |
-      And User will select document template from document template dropdown
-        |Document template |
-        |template_test      |
       And user will click on next button and redirected to edit document screen
       Then User will able to see General term Along with all the other tabs
       And User will Click on General term tab and Redirected to General term tab
@@ -264,9 +234,6 @@
       And User will select parties all required parties
         |PrimeBroker-1 |
         |Osttra |
-      And User will select document template from document template dropdown
-        |Document template |
-        |template_test      |
       And user will click on next button and redirected to edit document screen
       Then User will able to see General term Along with all the other tabs
       And User will Click on General term tab and Redirected to General term tab
@@ -291,9 +258,6 @@
       And User will select parties all required parties
         |PrimeBroker-1 |
         |Osttra |
-      And User will select document template from document template dropdown
-        |Document template |
-        |template_test      |
       And user will click on next button and redirected to edit document screen
       Then User will able to see General term Along with all the other tabs
       And User will Click on General term tab and Redirected to General term tab
@@ -318,9 +282,6 @@
       And User will select parties all required parties
         |PrimeBroker-1 |
         |Osttra |
-      And User will select document template from document template dropdown
-        |Document template |
-        |template_test      |
       And user will click on next button and redirected to edit document screen
       Then User will able to see General term Along with all the other tabs
       And User will Click on General term tab and Redirected to General term tab
@@ -345,9 +306,6 @@
       And User will select parties all required parties
         |PrimeBroker-1 |
         |Osttra |
-      And User will select document template from document template dropdown
-        |Document template |
-        |template_test      |
       And user will click on next button and redirected to edit document screen
       Then User will able to see General term Along with all the other tabs
       And User will Click on General term tab and Redirected to General term tab
@@ -372,9 +330,6 @@
       And User will select parties all required parties
         |PrimeBroker-1 |
         |Osttra |
-      And User will select document template from document template dropdown
-        |Document template |
-        |template_test      |
       And user will click on next button and redirected to edit document screen
       Then User will able to see General term Along with all the other tabs
       And User will Click on General term tab and Redirected to General term tab
@@ -398,9 +353,6 @@
       And User will select parties all required parties
         |PrimeBroker-1 |
         |Osttra |
-      And User will select document template from document template dropdown
-        |Document template |
-        |template_test      |
       And user will click on next button and redirected to edit document screen
       Then User will able to see General term Along with all the other tabs
       And User will Click on General term tab and Redirected to General term tab

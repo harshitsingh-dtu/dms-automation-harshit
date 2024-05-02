@@ -63,6 +63,8 @@ public class DMS_1553PageObject extends PageObject {
 
     @FindBy(xpath = "//div[@class='profile-icon']")
     private WebElementFacade profile_icon;
+    @FindBy(xpath = "//div[@class='pf-details']//span[text()=' Profile details']")
+    private WebElementFacade profile_Details;
     @FindBy(xpath = "//span[text()='Logout']")
     private WebElementFacade logout_btn;
     @FindBy(xpath = "//input[@placeholder='Enter registered email id']")

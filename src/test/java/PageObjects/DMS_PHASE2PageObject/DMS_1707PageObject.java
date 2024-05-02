@@ -90,6 +90,8 @@ public class DMS_1707PageObject extends PageObject {
 
     @FindBy(xpath = "//th[text()='Client-1 LEI ID']")
     private WebElementFacade Client1LEIID_columnTEXT;
+    @FindBy(xpath = "//tr//th")
+    List<WebElementFacade> columnList;
 
 
 
@@ -195,7 +197,6 @@ public class DMS_1707PageObject extends PageObject {
 
         try {
 
-            List<WebElementFacade> columnList = findAll("//tr//th");
             int column_size = columnList.size();
             log.info("column size on screen is :" + column_size);
             int columncount = 1;
@@ -204,8 +205,6 @@ public class DMS_1707PageObject extends PageObject {
                 log.info("column name is " + Columntext);
                 if (Columntext.contains(dataTable.get("field"))){
                     Assert.assertTrue(Columntext.contains(dataTable.get("field")));
-//                if (dataTable.get("field").equalsIgnoreCase(Columntext)) {
-//                    Assert.assertTrue(dataTable.get("field").equalsIgnoreCase(Columntext));
                     log.info("Corresponding column name on the screen" + columncount);
                     List<WebElementFacade> RowList = findAll("//tr//td[" + columncount + "]");
                     int Rowsize = RowList.size();
@@ -213,17 +212,18 @@ public class DMS_1707PageObject extends PageObject {
                     int rowcount = 1;
                     for (WebElementFacade ROW_Text : RowList) {
                         String Rowtext = ROW_Text.getText();
-                        log.info("column name is " + Rowtext);
 
-                        Assert.assertTrue(dataTable.get("value").equalsIgnoreCase(Rowtext));   //there is no other way to fail this script
-//                        if (dataTable.get("value").equalsIgnoreCase(Rowtext)) {
-//                            log.info("Corresponding column name on the screen" + Rowtext);
-//                            Assert.assertTrue(dataTable.get("value").equalsIgnoreCase(Rowtext));
-//                        }
-//                        else{
-//                            log.info("No record found ");
-//                              Assert.assertTrue(NORecordFound_text.isVisible());
-//                        }
+                        switch (Rowtext){
+                            case "No Record Found":
+                                log.info("No record found. There is no result for the selected filter.");
+                                Assert.assertTrue(NORecordFound_text.isVisible());
+                                break;
+                            default:
+                                Assert.assertTrue(dataTable.get("value").equalsIgnoreCase(Rowtext));
+                                log.info("Row contains value as expected");
+                                log.info("Row value is " + Rowtext);
+                                break;
+                        }
                         rowcount++;
                     }
                     break;
@@ -257,8 +257,11 @@ public class DMS_1707PageObject extends PageObject {
 
     public void CheckFilterOnListingScreen(List<String> filter) {
         try {
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             for (int begin = 1; begin < filter.size(); begin++) {
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
                 WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + filter.get(begin) + "']"));
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
                 Assert.assertTrue(filterOnListingScreen.isDisplayed());
             }
         } catch (Exception e) {

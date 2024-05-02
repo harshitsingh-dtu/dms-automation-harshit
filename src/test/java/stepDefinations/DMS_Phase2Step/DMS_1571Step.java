@@ -69,10 +69,10 @@ public class DMS_1571Step extends PageObject{
 
 //    @Then("user is able to see Select parties section with PrimeBroker-1 and ExecutingBroker-1 and Client-1 filters")
 //    public void user_is_able_to_see_Select_parties_section_with_PrimeBroker1_and_ExecutingBroker1_and_Client1_filters(){
-//        Assert.assertTrue(dms1571CreatenewDocumentfordoctypeDNPageObject.getSelectparties_text().isVisible());
-//        Assert.assertTrue(dms1571CreatenewDocumentfordoctypeDNPageObject.getPrimeBroker1Filter().isVisible());
-//        Assert.assertTrue(dms1571CreatenewDocumentfordoctypeDNPageObject.getExecutingBroker1Filter().isVisible());
-//        Assert.assertTrue(dms1571CreatenewDocumentfordoctypeDNPageObject.getClient1Filter().isVisible());
+//        Assert.assertTrue(dms1571PageObject.getSelectparties_text().isVisible());
+//        Assert.assertTrue(dms1571PageObject.getPrimeBroker1Filter().isVisible());
+//        Assert.assertTrue(dms1571PageObject.getExecutingBroker1Filter().isVisible());
+//        Assert.assertTrue(dms1571PageObject.getClient1Filter().isVisible());
 //    }
 
     @And("User will select parties all required parties")
@@ -90,27 +90,8 @@ public class DMS_1571Step extends PageObject{
         withAction().pause(Duration.ofSeconds(4)).build().perform();
     }
 
-//    @And("User will able to see Template preview for Approval workflow Enforcement rules and legal terms with there respective data")
-//    public void user_will_able_to_see_template_preview_for_approval_workflow_enforcement_rules_and_legal_terms_with_there_respective_data() {
-//        Assert.assertTrue(dms1571CreatenewDocumentfordoctypeDNPageObject.getTemplatepreview_text().isVisible());
-//        Assert.assertTrue(dms1571CreatenewDocumentfordoctypeDNPageObject.getApprovalworkflow().isVisible());
-//        dms1571CreatenewDocumentfordoctypeDNPageObject.getApprovalworkflow().click();
-//        withAction().pause(Duration.ofSeconds(3)).build().perform();
-//        Assert.assertTrue(dms1571CreatenewDocumentfordoctypeDNPageObject.getDocumentactionstext().isVisible());
-//        Assert.assertTrue(dms1571CreatenewDocumentfordoctypeDNPageObject.getApprovalsequencecolumntext().isVisible());
-//        dms1571CreatenewDocumentfordoctypeDNPageObject.getApprovalworkflow().click();
-//        withAction().pause(Duration.ofSeconds(3)).build().perform();
-//        dms1571CreatenewDocumentfordoctypeDNPageObject.getEnforcementrule().click();
-//        withAction().pause(Duration.ofSeconds(3)).build().perform();
-//        Assert.assertTrue(dms1571CreatenewDocumentfordoctypeDNPageObject.getFornewdocumentenforcementcolumntext().isVisible());
-//        Assert.assertTrue(dms1571CreatenewDocumentfordoctypeDNPageObject.getForamendmentcolumntext().isVisible());
-//        Assert.assertTrue(dms1571CreatenewDocumentfordoctypeDNPageObject.getForterminationcolumntext().isVisible());
-//        dms1571CreatenewDocumentfordoctypeDNPageObject.getEnforcementrule().click();
-//        dms1571CreatenewDocumentfordoctypeDNPageObject.getLegalterm().click();
-//        withAction().pause(Duration.ofSeconds(3)).build().perform();
-//        Assert.assertTrue(dms1571CreatenewDocumentfordoctypeDNPageObject.getParaforlegaltems().isVisible());
-//        dms1571CreatenewDocumentfordoctypeDNPageObject.getLegalterm().click();
-//    }
+
+
     @And("User will able to see Template preview for Approval workflow Enforcement rules and legal terms with there respective data")
     public void user_will_able_to_see_template_preview_for_approval_workflow_enforcement_rules_and_legal_terms_with_there_respective_data() {
         Assert.assertTrue(dms1571PageObject.getTemplatepreview_text().isVisible());

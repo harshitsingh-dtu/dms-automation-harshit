@@ -61,11 +61,11 @@ Feature: Validate Create New Document functionality for Doc type - DN
       |EB   |
     Then User is able to see Selected Parties and filters according to DocType
     And User will select parties all required parties
-    |PrimeBroker-1 |
-    |Osttra |
+      |PrimeBroker-1 |
+      |Osttra |
     And User will select document template from document template dropdown
-    |Document template |
-    |template_test      |
+      |Document template |
+      |template_test      |
     And User will able to see Template preview for Approval workflow Enforcement rules and legal terms with there respective data
 
   @TC-1713 #Update test data for 'User will select all required parties,' ensuring a unique combination that has not been used before to create a document.
@@ -89,7 +89,7 @@ Feature: Validate Create New Document functionality for Doc type - DN
     And user will click on next button and redirected to edit document screen
     And User will able to see Document version information section with all respective information
 
-  @TC-1733 #Update test data for 'User will select all required parties,' ensuring a unique combination that has not been used before to create a document.
+  @TC-1733
   Scenario: Validate the Auth Scope Element when Doctype is DN
     Given User is on Document Page
     When User will click on Create new document button and redirected to Create new document screen
