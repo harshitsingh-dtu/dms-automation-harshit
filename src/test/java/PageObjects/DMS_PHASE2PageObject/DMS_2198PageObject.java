@@ -100,10 +100,10 @@ public class DMS_2198PageObject extends PageObject {
     @FindBy(xpath = "//div[text()='No options']")
     private WebElementFacade noOptionForDocType;
 
-    @FindBy(xpath = "//div[text()='AWC Process Solutions Ltd.']")
+    @FindBy(xpath = "(//div[@class='select-menu-container'])[10]")
     private WebElementFacade lists_lastLEI;
 
-    @FindBy(xpath = "//div[@class='lp-copy-sel__menu-list css-qr46ko']")
+    @FindBy(xpath = "//div[@id='react-select-4-listbox']")
     private WebElementFacade searchedResult;
 
     @FindBy(xpath = "//button[text()='Cancel']")
@@ -545,7 +545,6 @@ public class DMS_2198PageObject extends PageObject {
     }
     public void enterPBContact(List<String> contact){
         try{
-
             for (int begin = 1; begin < contact.size(); begin++) {
                 withAction().moveToElement(enterPBContact).click().sendKeys(Keys.END).keyDown(Keys.SHIFT).sendKeys(Keys.HOME).keyUp(Keys.SHIFT).sendKeys(Keys.DELETE).perform();
                 withAction().moveToElement(enterPBContact).click().sendKeys(contact.get(begin)).pause(Duration.ofSeconds(2)).build().perform();

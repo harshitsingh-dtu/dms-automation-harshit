@@ -1,4 +1,6 @@
 @smoke
+@regression
+@document_type=4-way
 @document_type=3-way
 @notifications
 
@@ -242,8 +244,8 @@ Feature: As a user, I should be able to receive notifications as per new DocType
       |harsh.kaushik@osttra.com||Dummy@1234|
     Then User will be on Create new Approval Group screen
     Then User fills in the Group name,Organization,Doc type,LEI's,Org type
-      | group name |  doc type |  org type |
-      | AutomationTest_2Apr  | DN |  EB |
+      |  doc type |  org type |
+      | DN |  EB |
     And Clicks on next
     Then User will redirected to the second screen and add user to approval group
     And User will redirected to the approval group listing screen
@@ -280,8 +282,8 @@ Feature: As a user, I should be able to receive notifications as per new DocType
       |harsh.kaushik@osttra.com||Dummy@1234|
     Then User will be on Create new Approval Group screen
     Then User fills in the Group name,Organization,Doc type,LEI's,Org type
-      | group name |  doc type |  org type |
-      | AutomationTest_27Mar  | DN |  EB |
+      |  doc type |  org type |
+      | DN |  EB |
     And Clicks on next
     Then User will redirected to the second screen and add user to approval group
     And User will redirected to the approval group listing screen
@@ -352,7 +354,7 @@ Feature: As a user, I should be able to receive notifications as per new DocType
     And Click on notification bell icon
     Then Check if User will be able to see notification in the dialogue box for saving the document as draft
 
-  @TC-1806
+  @TC-1806 @TC-2375
   Scenario: Document comes for approval where one of the approval groups the user belongs to is involved in the current approval sequence
     Given User is on the User Onboarding Screen
     When User will search for Existing User

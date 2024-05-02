@@ -3,18 +3,24 @@
 
 Feature: DMS-2026 Add general terms and the list of funds to the pdf version of the document
 
-  @TC-2262
+  @TC-2262 #Data Dependent
   Scenario: Validate General Tab is visible in Document preview
     Given User is on the all document screen
     When Search for document version ID
       |document version ID|
-      |DN-076461-A-001|
+      |DN-561510-A-022|
     And Click on document version ID under document version column
     Then User should be able to see General terms fields and corresponding information in the Document preview
 
   @TC-2263
   Scenario: Validate Funds is visible in Document preview
     Given User is on the all document screen
+    When User will select document action
+      |Document Action|
+      |Edit Documents|
+    And User set the filter for Doc type
+      |doc type|
+      | 4 Way |
     When User will click on Edit icon
     And User will be able to add funds for Client one if not added
       |Funds|
@@ -23,7 +29,7 @@ Feature: DMS-2026 Add general terms and the list of funds to the pdf version of 
     And Click on document version ID under document version column
     Then User will scroll to appendix section of PDF and able to see funds
 
-  @TC-2264
+  @TC-2264 #Data Dependent
   Scenario: Enforced Documents-Validate User is able to view General Terms in pdf for preview/submit tab
     Given User is on the all document screen
     When User set the filter on document screen
@@ -31,7 +37,7 @@ Feature: DMS-2026 Add general terms and the list of funds to the pdf version of 
       |Enforced|
     And Search for document version ID
       |document version ID|
-      |DN-076461-A-001|
+      |DN-478531-A-008|
     Then User will click on Edit icon
     And User will select Acting As on popup screen
     And User will select Action type and click submit
@@ -54,12 +60,8 @@ Feature: DMS-2026 Add general terms and the list of funds to the pdf version of 
     Then user is able to see corresponding parties
     And User will select parties all required parties
       |PrimeBroker-1 |
-      |OSTTRA|
-    And User will select document template from document template dropdown
-      |Document template |
-      |template_test     |
+      |ANAND BHAWAN|
     And user will click on next button and redirected to edit document screen
-    And user is able to see approval workflow tab and their respective information
     And User will Drag participants and arrange them in approval sequence correspondence to their document action
       |Participants      |Document_Action           |Approval_sequence|
       |Prime Broker - 1  |NEW DOCUMENT              |1                |
@@ -72,7 +74,7 @@ Feature: DMS-2026 Add general terms and the list of funds to the pdf version of 
     And User will enter terms in Legal Terms
       | Legal Terms |
       | Sample test |
-    And User will enter general terms details
+    And User will enter general terms details and click next
       |Address|Contact|Notes|
       |1295 Main City, Abu Dhabi|1234567890|Automation Test|
     And User add Auth line in Auth Scope
@@ -118,10 +120,16 @@ Feature: DMS-2026 Add general terms and the list of funds to the pdf version of 
     When User set the filter on document screen
       |filter|
       |Draft|
-    And Search for document version ID
-      |document version ID|
-      |DN-627286-A-001|
+    And User will select document action
+      |Document Action|
+      |Edit Documents|
     Then User will click on Edit icon
+    And Click on general terms tab on document screen
+    Then User will be redirected to general terms tab on document screen
+    And User will enter general terms details
+      |Address|Contact|Notes|
+      |1295 Main City, Abu Dhabi|1234567890|Automation Test|
+    And Click on next button on general terms screen
     When User will click on preview and submit tab
     And Click on view as PDF button
     Then User should be able to see General terms fields and corresponding information in the Document preview
@@ -132,6 +140,9 @@ Feature: DMS-2026 Add general terms and the list of funds to the pdf version of 
     When User set the filter on document screen
       |filter|
       |Draft|
+    And User will select document action
+      |Document Action|
+      |Edit Documents|
     And User set the filter for Doc type
       |doc type|
       | 4 Way |

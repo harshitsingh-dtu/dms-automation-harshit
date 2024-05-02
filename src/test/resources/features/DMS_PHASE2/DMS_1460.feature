@@ -48,7 +48,7 @@ Feature: User Management DocType UI Changes
     Scenario: Validate Displayed Data for Doc Type filter
         Given User is on the User Onboarding Screen
         When User clicks on the Update Button
-        And User will enter Doc Type filter then correspondance data should be visible for added LEI
+        And User will enter Doc Type filter then correspondence data should be visible for added LEI
             |Doc Type|
             | 4 Way |
 
@@ -68,7 +68,7 @@ Feature: User Management DocType UI Changes
         Given User is on the User Onboarding Screen
         When User clicks on the Update Button
         Then Doc Type column should be visible
-        And User will enter Doc Type filter then correspondance data should be visible for added LEI
+        And User will enter Doc Type filter then correspondence data should be visible for added LEI
             |Doc Type|
             | DN |
 
@@ -121,8 +121,6 @@ Feature: User Management DocType UI Changes
             |Doc Type|
             | DN |
         And User will select the LEI for DN Doc type
-            |LEI Name|
-            | CITIGROUP INC. |
         And Clicks on the select Org type
         Then User is able to verify that EB Org type is visible or not
 
@@ -162,8 +160,6 @@ Feature: User Management DocType UI Changes
             |Doc Type|
             | DN |
         And User will select the LEI for DN Doc type
-            |LEI Name|
-            | CITIGROUP INC. |
 
     @TC-1738
     Scenario: Validation of select LEIs Dropdown for doc type- 4 way
@@ -176,8 +172,6 @@ Feature: User Management DocType UI Changes
             |Doc Type|
             | 4 Way |
         And User will select the LEI for 4 Way Doc type
-            |LEI Name|
-            | ANAND BHAWAN |
 
     @TC-1740
     Scenario: Validation of Org type dropdown for doc type- DN
@@ -190,8 +184,6 @@ Feature: User Management DocType UI Changes
             |Doc Type|
             | DN |
         And User will select the LEI for DN Doc type
-            |LEI Name|
-            | CITIGROUP INC. |
         And User will select the Org Type for DN Doc type
             |Org Type|
             | EB |
@@ -207,8 +199,6 @@ Feature: User Management DocType UI Changes
             |Doc Type|
             | 4 Way |
         And User will select the LEI for 4 Way Doc type
-            |LEI Name|
-            | CITIGROUP INC. |
         And User will select the Org Type for 4 Way Doc type
             |Org Type|
             | PB |
@@ -272,8 +262,6 @@ Feature: User Management DocType UI Changes
             |Doc Type|
             | DN |
         And User will select the LEI for DN Doc type
-            |LEI Name|
-            | CITIC Capital China Partners III, L.P. |
         And User will select the Org Type for DN Doc type
             |Org Type|
             | EB |
@@ -285,7 +273,27 @@ Feature: User Management DocType UI Changes
         Given User is on the User Onboarding Screen
         When User will search for Existing User
             |User|
-            |Shivani Jadon|
+            |shivani jadon|
+        And User clicks on the Update Button
+        And User will select Doc type under added LEI column
+            |doc type|
+            | DN |
+        And User will select LEI Name under added LEI column
+            |LEI Name|
+            |CITIC Capital China Partners III, L.P.|
+        And User will select Org type under added LEI column
+            |org type|
+            |PB  |
+        Then Check if above combination is present or not if present then remove it
+            |User|
+            |shivani jadon|
+        When User will input LEI Org type and Doc type mapping and click add
+            |Doc Type|    LEI Name    |Org Type|
+            | DN  | CITIC Capital China Partners III, L.P. | PB |
+        And Clicks on submit button
+        When User will search for Existing User
+            |User|
+            |shivani jadon|
         And User clicks on the Update Button
         Then User will set doc type filter as DN
             |Doc Type|
@@ -306,10 +314,12 @@ Feature: User Management DocType UI Changes
             | CITIC Capital China Partners III, L.P. |
         And Corresponding result should be visible
 
-
-    Scenario: Verify pagination
-        Given User is on the User onboarding screen
-        Then User can see Showing Page
+    Scenario: Validate Pagination
+        Given User is on document tab on the side menu
+        Then  Documents access request should be visible to the user
+        When User clicks on document access request
+        Then User will be redirected to documents access request screen
+        And User can see Showing Page
         And User can see Records Per Page
         And User can see Current Read Count
         And when the User is on the first page then prev button should be disabled

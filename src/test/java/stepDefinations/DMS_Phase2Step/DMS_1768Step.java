@@ -1,9 +1,6 @@
 package stepDefinations.DMS_Phase2Step;
 
-import PageObjects.DMS_PHASE2PageObject.Approval_groups_matrix_PageObject;
-import PageObjects.DMS_PHASE2PageObject.DMS_1525_PageObject;
-import PageObjects.DMS_PHASE2PageObject.DMS_1563PageObject;
-import PageObjects.DMS_PHASE2PageObject.DMS_1768PageObject;
+import PageObjects.DMS_PHASE2PageObject.*;
 import PageObjects.Documents.DocumentPageObject;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
@@ -30,7 +27,10 @@ public class DMS_1768Step extends PageObject {
     DMS_1563PageObject DMS1563AddFiltersonApprovalMatrixandGroupDocTypeLEIOrgTypePageObject;
 
     DMS_1525_PageObject dMS_1525_PageObject;
+
     Approval_groups_matrix_PageObject approval_groups_matrix_PageObject;
+
+    DMS_1570PageObject DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject;
 
     @Given("User is on document tab on the side menu")
     public void User_is_on_document_tab_on_the_side_menu(){
@@ -165,5 +165,39 @@ public class DMS_1768Step extends PageObject {
     @And("Column should be blank under Reviewed by column")
     public void Column_should_be_blank_under_Reviewed_by_column(){
         dms1768AsAUserIShouldBeAbleToViewAllRequestsOnTheListingScreenPageObject.checkBlankReviewedBy_Column();
+    }
+    @And("Email should be visible under Reviewed by column with proper format")
+    public void Email_should_be_visible_under_Reviewed_by_column_with_proper_format(){
+        dms1768AsAUserIShouldBeAbleToViewAllRequestsOnTheListingScreenPageObject.checkReviewedBy_Column();
+    }
+    @When("User will input data in the select requester filter then able to see corresponding results on listing screen")
+    public void User_will_input_data_in_the_select_requester_filter_then_able_to_see_corresponding_results_on_listing_screen(){
+        dms1768AsAUserIShouldBeAbleToViewAllRequestsOnTheListingScreenPageObject.selectMultipleRequester();
+    }
+    @When("User will input data in the select requester LEI filter then able to see corresponding results on listing screen")
+    public void User_will_input_data_in_the_select_requester_LEI_filter_then_able_to_see_corresponding_results_on_listing_screen(){
+        dms1768AsAUserIShouldBeAbleToViewAllRequestsOnTheListingScreenPageObject.selectMultipleRequesterLEI();
+    }
+    @When("User will input data in the select reviewer filter then able to see corresponding results on listing screen")
+    public void User_will_input_data_in_the_select_reviewer_filter_then_able_to_see_corresponding_results_on_listing_screen(){
+        dms1768AsAUserIShouldBeAbleToViewAllRequestsOnTheListingScreenPageObject.selectMultipleReviewer();
+    }
+    @When("User will input data in the select reviewer LEI filter then able to see corresponding results on listing screen")
+    public void User_will_input_data_in_the_select_reviewer_LEI_filter_then_able_to_see_corresponding_results_on_listing_screen(){
+        dms1768AsAUserIShouldBeAbleToViewAllRequestsOnTheListingScreenPageObject.selectMultipleReviewerLEI();
+    }
+    @When("User types in the email id and password")
+    public void User_types_in_the_email_id_and_password(DataTable table){
+        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.enterEmailAndPass(table);
+    }
+    @And("Requests should be visible of same organisation as of current user organisation")
+    public void Requests_should_be_visible_of_same_organisation_as_of_current_user_organisation(){
+        dms1768AsAUserIShouldBeAbleToViewAllRequestsOnTheListingScreenPageObject.validateRequesterLEI_column();
+    }
+    @Then("No Record found should be displayed on document access listing screen")
+    public void No_Record_found_should_be_displayed_on_document_access_listing_screen(){
+        dms1768AsAUserIShouldBeAbleToViewAllRequestsOnTheListingScreenPageObject.getNoRecordFound_documentAccessScreen().waitUntilVisible();
+        Assert.assertTrue(dms1768AsAUserIShouldBeAbleToViewAllRequestsOnTheListingScreenPageObject.getNoRecordFound_documentAccessScreen().isVisible());
+        log.info("No Record Found is displayed");
     }
 }

@@ -4,6 +4,7 @@ import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
+import net.bytebuddy.utility.RandomString;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
@@ -118,6 +119,12 @@ public class DMS_1491PageObject extends PageObject {
     @FindBy(xpath = "//tbody//td[6]")
     private WebElementFacade noOfUsers_value;
 
+    @FindBy(xpath = "//div[@class='profile-icon']")
+    private WebElementFacade profileIconButton_approvalGroup;
+
+    @FindBy(xpath = "//header[@class='pf-header']")
+    private WebElementFacade organisationNameHeading_approvalGroup;
+
 
     public void navigateToApprovalGrpScreen(){
         try {
@@ -175,26 +182,23 @@ public class DMS_1491PageObject extends PageObject {
             Assert.fail();
         }
     }
-    public void user_fills_the_group_name(DataTable table){
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+    public void user_fills_the_group_name(){
+        String ranstring = RandomString.make(5);
         try {
             groupName_box.waitUntilClickable();
-            withAction().moveToElement(groupName_box).click().sendKeys(dataTable.get("group name")).pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(groupName_box).click().sendKeys(ranstring).pause(Duration.ofSeconds(2)).build().perform();
         }
         catch (Exception e){
             log.error("user is unable to input the group name -->"+e);
             Assert.fail();
         }
     }
-    public void user_fills_the_organization_name(DataTable table){
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+    public void user_fills_the_organization_name(){
         try {
             organizationName_box.waitUntilClickable();
-            withAction().moveToElement(organizationName_box).click().sendKeys(dataTable.get("organisation name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
+            profileIconButton_approvalGroup.click();
+            String OrganisationHeading= organisationNameHeading_approvalGroup.getText().trim();
+            withAction().moveToElement(organizationName_box).click().sendKeys(OrganisationHeading).pause(Duration.ofSeconds(2)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
         }
         catch (Exception e){
             log.error("Unable to fill in the organisation name -->"+e);
@@ -216,13 +220,10 @@ public class DMS_1491PageObject extends PageObject {
         }
     }
 
-    public void user_fills_the_leis(DataTable table) {
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+    public void user_fills_the_leis() {
         try {
             leiName_box.waitUntilClickable();
-            withAction().moveToElement(leiName_box).click().pause(Duration.ofSeconds(2)).sendKeys(dataTable.get("LEI's"),Keys.DOWN,Keys.RETURN).build().perform();
+            withAction().moveToElement(leiName_box).click().pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }
         catch (Exception e){
             log.error("Unable to fill in the LEI name -->"+e);
@@ -273,6 +274,15 @@ public class DMS_1491PageObject extends PageObject {
             log.error("Not able to select org type" +e);
             Assert.fail();
         }
-
+    }
+    public void searchPreviouslyCreated_approvalGroup(){
+        try{
+            String FirstApprovalGroup= approvalGrp_name.getText().trim();
+            withAction().moveToElement(search_approvalGroupName).click().sendKeys(FirstApprovalGroup).pause(Duration.ofSeconds(3)).build().perform();
+        }
+        catch (Exception e){
+            log.error("Unable to search previously added approval group" +e);
+            Assert.fail();
+        }
     }
 }

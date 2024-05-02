@@ -1,4 +1,7 @@
 @smoke
+@regression
+@document_type=4-way
+@document_type=3-way
 
 Feature: DMS-2198 As a user, I should be able to create a new USP Rider template
 
@@ -9,7 +12,7 @@ Feature: DMS-2198 As a user, I should be able to create a new USP Rider template
     And Clicks on Create New Template button
     Then User should be redirected to create new USP Rider Template screen
 
-  @TC-2312
+  @TC-2312 @TC-2604
   Scenario: Verify if elements on USP Rider Template Create New screen
     Given User is on USP Rider Template screen
     When User is redirected to USP Rider Template listing screen
@@ -26,7 +29,7 @@ Feature: DMS-2198 As a user, I should be able to create a new USP Rider template
     Then Corresponding data should be visible in the doc type dropdown
 
   @TC-2314
-  Scenario: Validate multi-select functionality for document type dropdown
+  Scenario: Validate multi select functionality for document type dropdown
     Given User is on USP Rider Template screen
     When User is redirected to USP Rider Template listing screen
     And Clicks on Create New Template button
@@ -114,7 +117,7 @@ Feature: DMS-2198 As a user, I should be able to create a new USP Rider template
     And When user deselects option to include your own word clause
     Then Data should not reset and user should be able to edit word clause TextBox
 
-  @TC-2323 #Check logic in last step
+  @TC-2323
   Scenario: Verify QA section
     Given User is on USP Rider Template screen
     When User is redirected to USP Rider Template listing screen
@@ -166,7 +169,7 @@ Feature: DMS-2198 As a user, I should be able to create a new USP Rider template
       |DUMMY LEI|
     Then Add button should be visible
 
-  @TC-2327 @TC-2328 #Need to view this TC
+  @TC-2327 @TC-2328
   Scenario: Verify able to add PB counterparties
     Given User is on USP Rider Template screen
     When User is redirected to USP Rider Template listing screen
@@ -216,7 +219,7 @@ Feature: DMS-2198 As a user, I should be able to create a new USP Rider template
     Then User should be redirected to USP Rider Template listing screen and success message of creation should be visible
 
   @TC-2332
-  Scenario: Validate User is able to create USP Rider template(With only mandatory fields)
+  Scenario: Validate User is able to create USP Rider template With only mandatory fields
     Given User is on USP Rider Template screen
     When User is redirected to USP Rider Template listing screen
     And Clicks on Create New Template button
@@ -268,7 +271,7 @@ Feature: DMS-2198 As a user, I should be able to create a new USP Rider template
     Then Error message should be displayed informing combination already exists
 
   @TC-2337
-  Scenario: Verify Create functionality, if all Doc type Create/Update permissions are assigned but no PB_LEI
+  Scenario: Verify Create functionality if all Doc type Create or Update permissions are assigned but no PB LEI
     Given User is on the User Onboarding Screen
     When User will search for Existing User
       |User|
@@ -291,7 +294,7 @@ Feature: DMS-2198 As a user, I should be able to create a new USP Rider template
     Then Create New Template button should not be visible on USP Rider Template listing screen
 
   @TC-2338
-  Scenario: Verify Create functionality, if all Doc type Create/Update permissions are assigned but no 4 Way_PB_LEI
+  Scenario: Verify Create functionality if all Doc type Create or Update permissions are assigned but no 4 Way PB LEI
     Given User is on the User Onboarding Screen
     When User will search for Existing User
       |User|
@@ -315,7 +318,7 @@ Feature: DMS-2198 As a user, I should be able to create a new USP Rider template
     Then Check if above combination is present or not if present then remove it
       |User|
       |maheshshelke@bluepi.in|
-    When User will input LEI, Org type and Doc type mapping and click add
+    When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
       | DN  | OSTTRA | PB |
     And User will select Doc type and org type under added LEI column and remove it

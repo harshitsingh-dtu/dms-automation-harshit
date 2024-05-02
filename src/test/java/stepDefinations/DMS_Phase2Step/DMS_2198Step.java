@@ -43,6 +43,7 @@ public class DMS_2198Step extends PageObject {
     }
     @Then("Corresponding information should be visible on create new USP Template screen")
     public void Corresponding_information_should_be_visible_on_create_new_USP_Template_screen(){
+        dms2198PageObject.getCreateNewUSPTemplate_screen().waitUntilVisible();
         Assert.assertTrue(dms2198PageObject.getDocType_dropdown().isVisible());
         Assert.assertTrue(dms2198PageObject.getSelectPrimeBroker().isVisible());
         Assert.assertTrue(dms2198PageObject.getSelectClient().isVisible());

@@ -3,6 +3,7 @@ package PageObjects.DMS_PHASE2PageObject;
 
 import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;
+import net.bytebuddy.utility.RandomString;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
 import lombok.Data;
@@ -368,7 +369,8 @@ public class DMS_1570PageObject extends PageObject {
     @FindBy(xpath = "//td[text()='No Record Found']")
     private WebElementFacade noRecordFound;
 
-
+    @FindBy(xpath = "//button[text()='USP Rider']")
+    private WebElementFacade uspRiderTab_previewAndSubmitScreen;
 
     public void clickLogout(){
         try {
@@ -1002,13 +1004,11 @@ public class DMS_1570PageObject extends PageObject {
             Assert.fail();
         }
     }
-    public void user_fills_the_group_name(DataTable table){
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+    public void user_fills_the_group_name(){
+        String ranstring = RandomString.make(5);
         try {
             groupName_box.waitUntilClickable();
-            withAction().moveToElement(groupName_box).click().sendKeys(dataTable.get("group name")).pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(groupName_box).click().sendKeys(ranstring).pause(Duration.ofSeconds(2)).build().perform();
         }
         catch (Exception e){
             log.error("user is unable to input the group name -->"+e);
@@ -1223,7 +1223,6 @@ public class DMS_1570PageObject extends PageObject {
             log.error(" Unable to Select Executing Broker 1 " +e);
             Assert.fail();
         }
-
     }
 
     public void randomEnterClient1() {
@@ -1388,6 +1387,7 @@ public class DMS_1570PageObject extends PageObject {
         try{
             previewAndSubmit_tab.waitUntilVisible().click();
             withAction().pause(Duration.ofSeconds(3)).build().perform();
+            Assert.assertTrue(uspRiderTab_previewAndSubmitScreen.isVisible());
             submitForApproval.click();
             withAction().pause(Duration.ofSeconds(8)).build().perform();
         }
