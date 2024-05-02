@@ -1,7 +1,7 @@
 @dmsphase2
 @document_type=3-way
 @smoke
-  @DMS-1769
+@DMS-1769
 
 Feature: DMS-1769 Requests Approve/Reject Document Creation
 Background:
