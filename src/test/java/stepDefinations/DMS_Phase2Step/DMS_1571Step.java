@@ -18,7 +18,6 @@ public class DMS_1571Step extends PageObject{
 
 
     DMS_1571PageObject dms1571PageObject;
-    DMS_1528PageObject dms1528PageObject;
 
     @Then("User will click and enter the document type and be able to see the filtered item list")
     public void User_will_click_and_enter_the_document_type_and_be_able_to_see_the_filtered_item_list(List<String> doctype) {
@@ -33,7 +32,7 @@ public class DMS_1571Step extends PageObject{
         withAction().pause(Duration.ofSeconds(4)).build().perform();
         Assert.assertTrue(dms1571PageObject.getCreatenewdocument_text().isVisible());
     }
-
+//need look
     @When("User will click on Request to Create new document button and redirected to Request to Create new document screen")
     public void User_will_click_on_Request_to_Create_new_document_button_and_redirected_to_Request_to_Create_new_document_screen(){
         withAction().pause(Duration.ofSeconds(4)).build().perform();

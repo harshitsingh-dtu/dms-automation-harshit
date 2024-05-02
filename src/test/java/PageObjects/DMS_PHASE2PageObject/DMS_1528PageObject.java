@@ -348,7 +348,6 @@ public class DMS_1528PageObject extends PageObject{
 
     public void reachEnforcementrulepage(){
         try{
-
             if (Alert_Message_for_ApprovalMatrix.getText().contains("Approval Matrix Not Found for Lei Name")){
                 List<WebElementFacade> elements = findAll("//div[@class='card']//*[name()='svg']");
                 int size = elements.size();

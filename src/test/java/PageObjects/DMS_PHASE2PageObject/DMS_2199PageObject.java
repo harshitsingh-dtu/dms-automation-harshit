@@ -125,6 +125,8 @@ public class DMS_2199PageObject extends PageObject {
     private WebElementFacade Save_As_draft_Button;
     @FindBy(xpath = "//button[text()='Next']")
     private WebElementFacade Next_Button;
+    @FindBy(xpath = "//button[text()='Submit for approval']")
+    private WebElementFacade Submit_forApproval_Button;
     @FindBy(xpath = "//div[@class='detail-pf ']//h4")
     private WebElementFacade AssignedRoles_For_loggedIN_USER;
 
@@ -287,8 +289,8 @@ public class DMS_2199PageObject extends PageObject {
 
     public void UpdateAvailableUSPRider(){
         try {
-            boolean checkboxbefore = CheckBox_For_Available_USP_Rider.isSelected();
             if(Available_USP_Rider_Document_text.isVisible() && CheckBox_For_Available_USP_Rider.isVisible()){
+                boolean checkboxbefore = CheckBox_For_Available_USP_Rider.isSelected();
                 if (!CheckBox_For_Available_USP_Rider.isSelected()){
                     CheckBox_For_Available_USP_Rider.click();
                     log.info("USP is is Added to Document");
@@ -299,6 +301,7 @@ public class DMS_2199PageObject extends PageObject {
                 String versionID= Document_Version_ID_text.getText();
                 Save_As_draft_Button.waitUntilVisible().click();
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
+                Assert.assertTrue(Successmessage.getText().contains("USP Rider for document saved successfully"));
                 getDriver().navigate().back();
                 withAction().pause(Duration.ofSeconds(3)).build().perform();
                 SearchBox_of_DocumentVersionID.waitUntilVisible();

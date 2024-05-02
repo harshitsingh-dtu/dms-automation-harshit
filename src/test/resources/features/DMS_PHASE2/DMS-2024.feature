@@ -291,7 +291,9 @@ Feature: Validate User should be able to add fund/s to a new document for every 
     And User navigate to role mapping section and remove role in case assigned
       |Role |
       |DN_ORG_USER|
-    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
+      |OSTTRA_OPSUSER|
+      |OSTTRA_PSUSER |
+    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
@@ -331,7 +333,9 @@ Feature: Validate User should be able to add fund/s to a new document for every 
     And User navigate to role mapping section and remove role in case assigned
       |Role |
       |DN_ORG_USER|
-    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
+      |OSTTRA_OPSUSER|
+      |OSTTRA_PSUSER |
+    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
@@ -375,7 +379,9 @@ Feature: Validate User should be able to add fund/s to a new document for every 
     And User navigate to role mapping section and remove role in case assigned
       |Role |
       |4W_ORG_USER|
-    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
+      |OSTTRA_OPSUSER|
+      |OSTTRA_PSUSER |
+    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
@@ -415,7 +421,9 @@ Feature: Validate User should be able to add fund/s to a new document for every 
     And User navigate to role mapping section and remove role in case assigned
       |Role |
       |4W_ORG_USER|
-    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
+      |OSTTRA_OPSUSER|
+      |OSTTRA_PSUSER |
+    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
@@ -460,7 +468,9 @@ Feature: Validate User should be able to add fund/s to a new document for every 
       |Role |
       |4W_ORG_USER|
       |DN_ORG_USER|
-    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
+      |OSTTRA_OPSUSER|
+      |OSTTRA_PSUSER |
+    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |
@@ -501,7 +511,9 @@ Feature: Validate User should be able to add fund/s to a new document for every 
       |Role |
       |4W_ORG_USER|
       |DN_ORG_USER|
-    And User Navigate to LEIs Org type and Doctype Mapping Section add atleast one one LEI for both Doctype
+      |OSTTRA_OPSUSER|
+      |OSTTRA_PSUSER |
+    And User Navigate to LEI's Org type & Doctype Mapping Section add atleast one one LEI for both Doctype
       |Doc type|
       |4 Way   |
       |DN      |

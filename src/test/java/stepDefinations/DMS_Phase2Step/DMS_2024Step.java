@@ -215,9 +215,12 @@ public class DMS_2024Step extends PageObject {
         dms1571PageObject.randomEnterClient2();
     }
 
+
     @And("User will CLick on save Button on Fund Side window and Redirected to Request to create new document Screen")
     public void User_will_CLick_on_save_Button_on_Fund_Side_window_and_Redirected_to_Request_to_create_new_document_Screen(){
         withAction().pause(Duration.ofSeconds(2)).build().perform();
+        dms2024PageObject.getCrossButton_On_FundSideWindow().waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(dms2024PageObject.getSaveButtonOnFundSideWindow().isVisible());
         dms2024PageObject.getSaveButtonOnFundSideWindow().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
@@ -241,7 +244,7 @@ public class DMS_2024Step extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(dms2024PageObject.getSubmitButton_on_POPUP().isVisible());
         dms2024PageObject.getSubmitButton_on_POPUP().click();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(8)).build().perform();
         Assert.assertTrue(dms2024PageObject.getSuccessMessageforSubmitRequestForCreateDocument().isVisible());
         Assert.assertTrue(dms2024PageObject.getSuccessMessageforSubmitRequestForCreateDocument().getText().contains("Your request for document creation has been submitted successfully"));
         Assert.assertTrue(dms2024PageObject.getGotIT_buttonOnSubmitRequestForCreateDocument_PopUP().isVisible());

@@ -24,7 +24,7 @@ public class DocumentTemplateCreateStep extends PageObject {
     public void user_will_go_to_document_template_screen(){
         documentPageObject.clickMenuButton();
         documentTemplatePageObject.clickDocumentTemplateTab();
-        withAction().pause(Duration.ofSeconds(4)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
 
     @Then("^User will be redirected to create screen after clicking create New template button$")

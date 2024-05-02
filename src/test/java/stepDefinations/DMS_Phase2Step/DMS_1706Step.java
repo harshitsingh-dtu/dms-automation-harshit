@@ -26,7 +26,7 @@ public class DMS_1706Step extends PageObject {
 
     DMS_1570PageObject DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject;
 
-    DMS_1523PageObject approvalmatrixDocTypeUIChangePageObjectDMS1523;
+    DMS_1523PageObject dms1523PageObject;
 
     DocumentTemplateCreatePageObject documentTemplateCreatePageObject;
 
@@ -57,7 +57,7 @@ public class DMS_1706Step extends PageObject {
     }
     @Then("User will search for the organization")
     public void User_will_search_for_the_organization(DataTable table){
-        approvalmatrixDocTypeUIChangePageObjectDMS1523.checkIfOrganizationFilter_and_type(table);
+        dms1523PageObject.checkIfOrganizationFilter_and_type(table);
     }
     @Then("User will be redirected to document template listing screen")
     public void User_will_be_redirected_to_document_template_listing_screen(){
