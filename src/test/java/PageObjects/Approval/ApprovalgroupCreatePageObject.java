@@ -4,8 +4,6 @@ import Utilities.ConfigFileReader;
 import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;
 import lombok.Data;
-import lombok.Getter;
-import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;

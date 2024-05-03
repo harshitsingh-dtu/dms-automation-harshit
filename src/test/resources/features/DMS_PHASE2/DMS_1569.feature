@@ -32,7 +32,7 @@ Feature: DMS-1569 Single Edit Document Doc type-DN
     Examples:
       |filter  |documentVersionID|DocType|
       |Draft   |DN-486473-A-001  |  DN   |
-#//---------------------------------------------
+
   @TC-1727
  Scenario Outline:Single Edit for doc type DN verify the elements of Approval Workflow Edit screen for Enforced documents
     And Click on document status filter set the filter "<filter>"
@@ -44,7 +44,7 @@ Feature: DMS-1569 Single Edit Document Doc type-DN
     And Verify elements for APPROVAL WORKFLOW
     Examples:
       |filter   |documentVersionID|ActingAs    |      ActionType      |DocType|
-      |Enforced |DN-  |ANAND BHAWAN|EDIT APPROVAL WORKFLOW|  DN   |
+      |Enforced |DN-              |            |EDIT APPROVAL WORKFLOW|  DN   |
 
   @TC-1729
  Scenario Outline:Single Edit for doc type DN verify the elements of Enforcement Rules Edit screen for Enforced documents
@@ -54,7 +54,6 @@ Feature: DMS-1569 Single Edit Document Doc type-DN
     And Select "<ActingAs>" And "<ActionType>"
     And click on the submit button on pop up screen
     Then All the tabs should be present on the edit screen for Enforced "<DocType>"
-#    Checking req.
     And Verify elements for EDIT ENFORCEMENT RULES
     Examples:
       |filter   |documentVersionID|ActingAs    |       ActionType     |DocType|
@@ -86,8 +85,8 @@ Feature: DMS-1569 Single Edit Document Doc type-DN
       |Draft   |DN-486473-A-001|  DN   |
 
 
-  @TC-1751
-  Scenario Outline: :Single Edit for doc type DN verify the elements of Auth scope Edit screen for Enforced documents
+  @TC-1751 @TC-1755
+  Scenario Outline: Single Edit for doc type DN verify the elements of Auth scope Edit screen for Enforced documents
     And Click on document status filter set the filter "<filter>"
     And Click on Document Version ID Search "<documentVersionID>"
     And Click on on edit button
@@ -97,7 +96,7 @@ Feature: DMS-1569 Single Edit Document Doc type-DN
     And Verify elements for REMOVE CURRENCY
     Examples:
       |filter   |documentVersionID|ActingAs    |  ActionType   |DocType|
-      |Enforced |DN-  |ANAND BHAWAN|REMOVE CURRENCY|  DN   |
+      |Enforced |DN-              |            |REMOVE CURRENCY|  DN   |
 
   @TC-1749
  Scenario Outline:Single Edit for doc type DN verify the elements of Limit scope Edit screen for Draft documents
@@ -111,9 +110,6 @@ Feature: DMS-1569 Single Edit Document Doc type-DN
       |filter  |documentVersionID|DocType|
       |Draft   |DN-  |  DN   |
 
-    #//---------------------------------------------
-
-
   @TC-1752
  Scenario Outline:Single Edit for doc type DN verify the  Approval Workflow functionality for Enforced documents
     And Click on document status filter set the filter "<filter>"
@@ -125,8 +121,8 @@ Feature: DMS-1569 Single Edit Document Doc type-DN
     And Verify elements for APPROVAL WORKFLOW
     And Drag the participant to the document action vs approval sequence
       |Participants      |Document_Action           |Approval_sequence|
-      |Prime Broker - 1  |NEW DOCUMENT              |3                |
-      |Initiator         |EDIT APPROVAL WORKFLOW    |3                |
+      |Prime Broker - 1  |New Document              |3                |
+      |Initiator         |Edit Approval Workflow    |3                |
     Examples:
       |filter   |documentVersionID|ActingAs      |      ActionType      |DocType|
       |Enforced |DN-  |CITIGROUP INC.|EDIT APPROVAL WORKFLOW|  DN   |
@@ -139,7 +135,6 @@ Feature: DMS-1569 Single Edit Document Doc type-DN
     And Select "<ActingAs>" And "<ActionType>"
     And click on the submit button on pop up screen
     Then All the tabs should be present on the edit screen for Enforced "<DocType>"
-#    Checking req.
     And Verify elements for EDIT ENFORCEMENT RULES
     And Set the ENFORCEMENT RULES
       |For new document   |For amendment    |For termination    |value |Duration |
@@ -167,21 +162,6 @@ Feature: DMS-1569 Single Edit Document Doc type-DN
       |filter   |documentVersionID|ActingAs    | ActionType  |DocType|
       |Enforced |                 |             |EDIT LEGAL TERMS|  DN   |
 
-  @TC-1755
- Scenario Outline:Single Edit for doc type DN verify the Remove Currency functionality of Auth scope for Enforced documents
-    And Click on document status filter set the filter "<filter>"
-    And Click on Document Version ID Search "<documentVersionID>"
-    And Click on on edit button
-    And Select "<ActingAs>" And "<ActionType>"
-    And click on the submit button on pop up screen
-    Then All the tabs should be present on the edit screen for Enforced "<DocType>"
-    And Verify elements for REMOVE CURRENCY
-#    pending
-    And click on the currencies or currencies pair to be removed
-#    And Click on Submit for Approval button
-    Examples:
-      |filter   |documentVersionID|ActingAs    |  ActionType   |DocType|
-      |Enforced |DN-  |ANAND BHAWAN|REMOVE CURRENCY|  DN   |
 
   @TC-1756
  Scenario Outline:Single Edit for doc type DN verify the Remove Product functionality of Auth scope for Enforced documents
@@ -198,15 +178,13 @@ Feature: DMS-1569 Single Edit Document Doc type-DN
       |filter   |documentVersionID|ActingAs    |  ActionType   |DocType|
       |Enforced |DN-  |ANAND BHAWAN|REMOVE PRODUCTS|  DN   |
 
-#    -----------------------------------------------------------------
-
   @TC-1757
  Scenario Outline:Single Edit for doc type DN Verify if Edit button is visible for VIEW OWN permission
     And User clicks on User management
     And User reaches the User Management screen
     And User will search for the User
       |User|
-      |Mahesh Shelkel|
+      |mahesh.shelke@osttra.com|
     And User will reach on the Edit Details screen
     And user will assign role
       |roles|
@@ -257,7 +235,7 @@ Feature: DMS-1569 Single Edit Document Doc type-DN
     And User reaches the User Management screen
     And User will search for the User
       |User|
-      |app user|
+      |maheshshelke@bluepi.in|
     And User will reach on the Edit Details screen
     And user will assign role
       |roles|
@@ -278,7 +256,7 @@ Feature: DMS-1569 Single Edit Document Doc type-DN
     And User will logout of the application
     When user types in the email id
       |email id|
-      |app_svc_user@osttra.com|
+      |maheshshelke@bluepi.in|
     And user types in the password and submit
       |password|
       |dummy_pass|
@@ -391,33 +369,34 @@ Scenario Outline:Single Edit for doc type DN verify the document actions visible
 
   @TC-1774
  Scenario Outline:Single Edit for doc type DN verify if user is able to cancel document
+    And Click on document status filter set the "<filter>"
     And Click on Document Version ID Search "<documentVersionID>"
     And User will click on cancel button
     And Verify pop up "<PopUp_text>"
     And Click on NO button
     Examples:
-     |documentVersionID|PopUp_text|
-     | DN-             |Are you sure you want to cancel the document version?|
+      |filter     |documentVersionID|PopUp_text|
+      |In-approval| DN-             |Are you sure you want to cancel the document version?|
 
   @TC-1775
  Scenario Outline:Single Edit for doc type DN verify if user is able to compare document
+    And Click on document status filter set the "<filter>"
     And Click on Document Version ID Search "<documentVersionID>"
     And Click on the compare button
-    #pending
     And Verify elements on compare page
     Examples:
-      |documentVersionID|
-      | DN-             |
+      |filter     |documentVersionID|
+      |In-approval| DN-             |
 
   @TC-1776
  Scenario Outline:Single Edit for doc type DN verify if user is able to Terminate document
     When Click on Document Version ID Search "<documentVersionID>"
     And Click on document status filter set the "<filter>"
     And Click on the Terminate button
-    And Select "<ActingAs>"
+    And Select "<ActingAs>" And "<ActionType>"
     Then Verify elements on Terminate popUp
     And Click on submit button of popup
     And verify toast notification should be display
     Examples:
-      |documentVersionID| filter |ActingAs|
-      | DN-             |Enforced|        |
+      |documentVersionID| filter |ActingAs|ActionType|
+      | DN-             |Enforced|        |          |
