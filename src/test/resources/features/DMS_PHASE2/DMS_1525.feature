@@ -18,7 +18,7 @@ Feature: DMS-1525 Validation of Document Listing screen for Doc type-DN
       |DN  |
 
   @TC-1672
-  Scenario:Validate if Doc type filter value be set as- DN
+  Scenario:Validate if Doc type filter value be set as DN
     When Click on the column selection button
     And select filter and click on apply button verify filter is added on listing screen
       |filter|
@@ -39,7 +39,6 @@ Feature: DMS-1525 Validation of Document Listing screen for Doc type-DN
       |Document Type|
     When User is able to see doc type filter
     Then If user enter partialInput user should get Output accordingly
-#    change method do while--> list #not possible
       | partialInput | Output |
       | 4            | 4 Way  |
       | 4 W          | 4 Way  |
@@ -158,7 +157,7 @@ Feature: DMS-1525 Validation of Document Listing screen for Doc type-DN
     And Verify Four Way doc should not be displayed
 
   @TC-1684
-  Scenario:Validate if able to select EB-1 LEI filter from the column selection
+  Scenario:Validate if able to select EB 1 LEI filter from the column selection
     When Click on the column selection button
     And  Verify columns are visible
       |column|
@@ -177,7 +176,7 @@ Feature: DMS-1525 Validation of Document Listing screen for Doc type-DN
       |EB-1 LEI Name|
 
   @TC-1686
-  Scenario:Validate if able to search using EB-1 LEI filter from the column selection
+  Scenario:Validate if able to search using EB 1 LEI filter from the column selection
     When Click on the column selection button
     And  Verify columns are visible
       |filter|
@@ -191,7 +190,7 @@ Feature: DMS-1525 Validation of Document Listing screen for Doc type-DN
       |9845008BSEED6B1A9984|
 
   @TC-1688
-  Scenario:Validate if able to search multiple items using EB-1 LEI filter from the column selection
+  Scenario:Validate if able to search multiple items using EB 1 LEI filter from the column selection
     When Click on the column selection button
     And  Verify columns are visible
       |column|
@@ -207,7 +206,7 @@ Feature: DMS-1525 Validation of Document Listing screen for Doc type-DN
       |5493008PI3RG83GCLT79|
 
   @TC-1689
-  Scenario:Validate if able to select EB-1 LEI Name filter from the column selection
+  Scenario:Validate if able to select EB 1 LEI Name filter from the column selection
     When Click on the column selection button
     And  Verify columns are visible
       |column|
@@ -218,7 +217,7 @@ Feature: DMS-1525 Validation of Document Listing screen for Doc type-DN
       |EB-1 LEI Name|
 
   @TC-1690
-  Scenario:Validate if able to search multiple items using EB-1 LEI Name filter from the column selection
+  Scenario:Validate if able to search multiple items using EB 1 LEI Name filter from the column selection
     When Click on the column selection button
     And  Verify columns are visible
       |column|
@@ -371,7 +370,7 @@ Feature: DMS-1525 Validation of Document Listing screen for Doc type-DN
       | DN  |
 
   @TC-1700
-  Scenario:Create Query block using EB-1 LEI ID field
+  Scenario:Create Query block using EB 1 LEI ID field
     When Click on Add or Edit Query button
     And Enter Query name
       |Query name|
@@ -389,7 +388,7 @@ Feature: DMS-1525 Validation of Document Listing screen for Doc type-DN
     And Click on Save & Apply
 
   @TC-1701
-  Scenario:Create Query block using EB-1 LEI Name field
+  Scenario:Create Query block using EB 1 LEI Name field
     When Click on Add or Edit Query button
     And Enter Query name
       |Query name|

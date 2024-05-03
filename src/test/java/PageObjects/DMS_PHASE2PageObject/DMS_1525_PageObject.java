@@ -55,8 +55,6 @@ public class DMS_1525_PageObject extends PageObject
     private WebElementFacade resultant_document_status;
     @FindBy(xpath = "//div[text()='No Record Found']")
     private WebElementFacade no_record_found_msg;
-
-    //    19/2/2023
     @FindBy(xpath = "//button[text()='Columns Selection']")
     private WebElementFacade columns_selection_button;
     @FindBy(xpath = "//div[@class='search-add-container col-search']//input")
@@ -77,8 +75,6 @@ public class DMS_1525_PageObject extends PageObject
     private WebElementFacade search_EB_1_LEI_Name;
     @FindBy(xpath = "//tr/th[text()='EB-1 LEI Name']//button")
     private WebElementFacade search;
-
-    //    21/2/2023
     @FindBy(xpath = "//button[text()='+ Add/Edit query']")
     private WebElementFacade Add_or_Edit_query_btn;
     @FindBy(xpath = "//button[text()='+ Add query block']")
@@ -99,6 +95,9 @@ public class DMS_1525_PageObject extends PageObject
     private WebElementFacade Searched_Select_value;
     @FindBy(xpath = "//button[text()='Save & Apply']")
     private WebElementFacade save_and_apply_btn;
+    @FindBy(xpath = "//tr/th[text()='Document Action']//input")
+    private WebElementFacade search_document_action;
+
 
     public void ColumnAndColumnValueCheck(DataTable table)
     {
@@ -344,6 +343,23 @@ public class DMS_1525_PageObject extends PageObject
             }
             WebElement result_EB_1_LEI_ID = getDriver().findElement(By.xpath("//td[text()='" + LEI_ID.get(begin) + "']"));
             Assert.assertEquals(LEI_ID.get(begin), result_EB_1_LEI_ID.getText());
+        }
+    }
+    public void search_document_action_on_listing_screen(List<String> doc_action) {
+
+        Utility.Horizontal_scroll(search_document_action, getDriver());
+
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        search_document_action.click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+        for (int begin = 1; begin < doc_action.size(); begin++) {
+            withAction().moveToElement(search_document_action).click().sendKeys(doc_action.get(begin)).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            Assert.assertEquals(doc_action.get(begin), searched_Result.getText());
+            if (doc_action.get(begin).equals(searched_Result.getText())) {
+                withAction().sendKeys(Keys.ARROW_DOWN).sendKeys(Keys.ENTER).build().perform();
+            }
         }
     }
 
