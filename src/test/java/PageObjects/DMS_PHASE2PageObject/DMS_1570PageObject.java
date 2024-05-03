@@ -1723,6 +1723,7 @@ public class DMS_1570PageObject extends PageObject {
                 if (!selectedRole_list.getText().contains(RolesList.get(begin))){
                     role_Mapping1.waitUntilClickable();
                     withAction().pause(Duration.ofSeconds(2)).build().perform();
+                    role_Mapping1.clear();
                     withAction().moveToElement(role_Mapping1).click().sendKeys(RolesList.get(begin)).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
                     withAction().pause(Duration.ofSeconds(3)).build().perform();
                 }
