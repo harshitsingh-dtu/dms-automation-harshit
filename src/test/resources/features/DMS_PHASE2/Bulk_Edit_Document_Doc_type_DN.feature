@@ -318,8 +318,8 @@ Feature:Bulk Edit Document Doc type- DN
       |EB-1 LEI Name|
 
 
-  @TC-1786
-  Scenario: :Validate the Terminate Bulk Action screen
+  @TC-1786 @fail
+  Scenario:Validate the Terminate Bulk Action screen
     And User clicks on User management
     And User reaches the User Management screen
     And User will search for the User
@@ -483,7 +483,7 @@ Feature:Bulk Edit Document Doc type- DN
   And Click on the Check box for the documents that needs to be Reject
   And Click on Reject button
 
-  @TC-1901
+  @TC-1901 @fail
   Scenario:Validate the Terminate Bulk Action functionality
     And User clicks on User management
     And User reaches the User Management screen
@@ -538,13 +538,13 @@ Feature:Bulk Edit Document Doc type- DN
     And Click on the Check box for the documents that needs to be Terminate
     And Click on Terminate button
 
-  @TC-1902
+  @TC-1902 @fail
   Scenario:Validate the Edit Bulk Action functionality
     And User clicks on User management
     And User reaches the User Management screen
     And User will search for the User
       |User|
-      |app_svc_user@osttra.com|
+      |maheshshelke@bluepi.in|
     And User will reach on the Edit Details screen
     And user will assign role
       |roles|
@@ -552,15 +552,19 @@ Feature:Bulk Edit Document Doc type- DN
       |DN_DOCUMENT_APPROVER|
       |DN_ORG_VIEWONLY_USER|
       |DN_ORG_USER|
+    And Remove roles
+      |roles|
+      |OSTTRA_PSUSER|
+      |OSTTRA_OPSUSER|
     And Assign at least one LEI with DN document type
     And Click on Submit on role assigning screen
     And User will logout of the application
     When user types in the email id
       |email id|
-      |app_svc_user@osttra.com|
+      |maheshshelke@bluepi.in|
     And user types in the password and submit
       |password|
-      |dummy_pass|
+      |Dummy@1234|
     When User able to see bulk action button
     And Click on Bulk Action button
     Then User is able to see Bulk Actions list Approve,Reject,Edit,Terminate

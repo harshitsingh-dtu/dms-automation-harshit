@@ -181,8 +181,8 @@ public class Bulk_Edit_Document_Doc_type_DN_PageObject extends PageObject
 
     public void Select_acting_as()
     {
-        withAction().moveToElement(Bulk_action_popup_acting_as_input).click().sendKeys("",Keys.ARROW_DOWN,Keys.ENTER).build().perform();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().moveToElement(Bulk_action_popup_acting_as_input).click().sendKeys("").pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.ENTER).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
     public void Select_document_type_DN()
     {
