@@ -97,7 +97,7 @@ public class DMS_1525_PageObject extends PageObject
     private WebElementFacade save_and_apply_btn;
     @FindBy(xpath = "//tr/th[text()='Document Action']//input")
     private WebElementFacade search_document_action;
-
+    Random random = new Random();
 
     public void ColumnAndColumnValueCheck(DataTable table)
     {
@@ -213,7 +213,7 @@ public class DMS_1525_PageObject extends PageObject
     }
     public void pick_and_search_random_doc_id()
     {
-        Random random = new Random();
+
         int randNumber = Math.abs(random.nextInt(10));
         withAction().pause(Duration.ofSeconds(2)).build().perform();
 
