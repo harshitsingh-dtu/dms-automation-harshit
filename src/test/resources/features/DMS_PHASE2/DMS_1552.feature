@@ -39,8 +39,6 @@ Feature: DMS_1552 As a user, I should be able to  create, edit or view approval 
     Then User is on approval matrix listing screen
     When User clicks on create approval matrix button
     Then User can see and able to fill organization filter LEI filter org type filter doc type filter in all the fields
-      |organisation name|LEI filter       |doc type filter|| org type filter |
-      |CITIGROUP INC.   |CITIGROUP INC.	   |4 Way     ||PB |
     And User will click on next button on the create approval matrix screen
     Then User will select document action and approval groups
       | Document Action    |
@@ -124,8 +122,6 @@ Feature: DMS_1552 As a user, I should be able to  create, edit or view approval 
     Then User is on approval matrix listing screen
     When User clicks on create approval matrix button
     Then User can see and able to fill organization filter LEI filter org type filter doc type filter in all the fields
-      |organisation name|LEI filter       |doc type filter|| org type filter |
-      |CITIGROUP INC.   |CITIGROUP INC.	   |DN     ||EB |
     And User will click on next button on the create approval matrix screen
     Then User will select document action and approval groups
       | Document Action    |

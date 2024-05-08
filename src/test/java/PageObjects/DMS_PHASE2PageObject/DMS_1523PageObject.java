@@ -29,11 +29,13 @@ public class DMS_1523PageObject extends PageObject {
 
     @FindBy(xpath="//div[text()='Groups & template']//following::div[text()='Approval Matrix']")
     private WebElementFacade approvalMatrix_btn;
+
     @FindBy(xpath = "//div[text()='Groups & template']//following::div[text()='Document Template']")
     private WebElementFacade documenttemplate_btn;
 
     @FindBy(xpath = "//div[text()='Approval matrix']")
     private WebElementFacade approvalMatrix_txt;
+
     @FindBy(xpath = "//div[text()='Document templates']")
     private WebElementFacade Documenttemplate_text;
 
@@ -117,6 +119,9 @@ public class DMS_1523PageObject extends PageObject {
 
     @FindBy(xpath = "//div[@class='group-add']")
     private WebElementFacade add_btn;
+
+    @FindBy(xpath = "//div[@class='MuiChip-deleteIcon MuiChip-deleteIconMedium MuiChip-deleteIconColorDefault MuiChip-deleteIconFilledColorDefault']")
+    private WebElementFacade crossIcon_approvalMatrix;
 
     @FindBy(xpath = "//button[text()='Submit']")
     private WebElementFacade submit_btn;
@@ -279,9 +284,7 @@ public class DMS_1523PageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            withAction().pause(Duration.ofSeconds(5)).build().perform();
-            String document_action=dataTable.get("Document Action");
-            withAction().moveToElement(find(By.xpath("//td[text()='"+document_action+"']//parent::tr//child::td[2]//div//div//child::span//following-sibling::div"))).click().pause(Duration.ofSeconds(4)).build().perform();
+            withAction().moveToElement(crossIcon_approvalMatrix).click().build().perform();
             log.info("User removed the existing approval group");
         }catch (Exception e){
             log.error("Unable to remove approval groups"+e);

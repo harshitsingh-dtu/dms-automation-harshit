@@ -133,6 +133,7 @@ public class DMS_1767PageObject extends PageObject {
                     }
                     roleMapping.waitUntilClickable();
                     withAction().pause(Duration.ofSeconds(2)).build().perform();
+                    roleMapping.clear();
                     withAction().moveToElement(roleMapping).click().sendKeys(roles.get(begin)).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
 
                     if (PopUp_Body.isVisible()){

@@ -75,7 +75,7 @@ public class DMS_1571Step extends PageObject{
 //    }
 
     @And("User will select parties all required parties")
-    public void User_will_select_parties_all_required_parties(DataTable dataTable){
+    public void ser_will_select_parties_all_required_parties(DataTable dataTable){
         dms1571PageObject.EnterPrimeBroker1(dataTable);
         dms1571PageObject.randomEnterExecutingBroker1();
         dms1571PageObject.randomEnterClient1();

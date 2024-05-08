@@ -246,8 +246,6 @@ Feature: DMS-1706 Authenticate document type wise role
     Then User is on approval matrix listing screen
     When User clicks on create approval matrix button
     Then User can see and able to fill organization filter LEI filter org type filter doc type filter in all the fields
-      |organisation name|LEI filter       |doc type filter|| org type filter |
-      |CITIGROUP INC.   |CITIGROUP INC.	   |DN     ||EB |
     And User will click on next button on the create approval matrix screen
     Then User will select document action and approval groups
       | Document Action    |
@@ -273,8 +271,6 @@ Feature: DMS-1706 Authenticate document type wise role
     Then User is on approval matrix listing screen
     When User clicks on create approval matrix button
     Then User can see and able to fill organization filter LEI filter org type filter doc type filter in all the fields
-      |organisation name|LEI filter       |doc type filter|| org type filter |
-      |ANAND BHAWAN   |ANAND BHAWAN	   |DN     ||PB |
     And User will click on next button on the create approval matrix screen
     Then User will select document action and approval groups
       | Document Action    |

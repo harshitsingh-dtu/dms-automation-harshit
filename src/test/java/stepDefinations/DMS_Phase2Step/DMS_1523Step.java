@@ -96,8 +96,8 @@ public class DMS_1523Step extends PageObject {
         Assert.assertTrue(dms1523PageObject.getEB_text().isPresent());
         log.info("Client,PB and EB are visible");
     }
-    @Then("User can see and able to fill organization filter LEI filter org type filter doc type filter in all the fields")
-    public void User_can_see_and_able_to_fill_organization_filter_LEI_filter_org_type_filter_doc_type_filter_in_all_the_fields(DataTable table){
+    @Then("User can see and able to fill organization filter LEI filter org type filter doc type filter in all the fields for existing approval matrix")
+    public void User_can_see_and_able_to_fill_organization_filter_LEI_filter_org_type_filter_doc_type_filter_in_all_the_fields_for_existing_approval_matrix(DataTable table){
         dms1523PageObject.checkIfOrganizationFilter_and_type(table);
         dms1523PageObject.checkIfDocTypeFilter_and_type(table);
         dms1523PageObject.checkIfLEIsFilter_and_type(table);

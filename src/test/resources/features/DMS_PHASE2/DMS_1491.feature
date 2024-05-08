@@ -48,7 +48,7 @@ Feature: Approval Group DocType UI Change
           And Clicks on next
           Then User will redirected to the second screen and add user
             | Email Id |
-            | aastha.agarwal@bluepi.in |
+            | app_svc_user@osttra.com |
           And User will redirected to the approval group listing screen
 
         @TC-1721
@@ -72,10 +72,9 @@ Feature: Approval Group DocType UI Change
           And Clicks on next
           Then User will redirected to the second screen and add user
             | Email Id |
-            | abheek.babel@ihsmarkit.com |
-          And User will search for the approval group name and click update
-            | Group Name |
-            | AutomationTest_29Feb |
+            | app_svc_user@osttra.com |
+          And Search for the previously created approval group
+          And Click on update button on approval group listing screen
           Then User will be redirected to the update screen of the Approval group
           And Remove previously added user and Submit
 
@@ -88,19 +87,19 @@ Feature: Approval Group DocType UI Change
           And Clicks on next
           Then User will redirected to the second screen and add user
             | Email Id |
-            | abheek.babel@ihsmarkit.com |
+            | maheshshelke@bluepi.in |
           And User will redirected to the approval group listing screen
           Then User will go to the User Onboarding Screen
           And User will search for Existing User
             |User|
-            |abheek.babel@ihsmarkit.com|
+            |maheshshelke@bluepi.in|
           When User clicks on the Update Button
           Then User will click on the Doc Type filter for added LEI and select Doc type
             |Doc Type|
             | DN |
           And User will search for the LEI that belongs to DN
             |LEI Name|
-            | CITIGROUP INC. |
+            | OSTTRA |
           And User will search for the Org type under added LEI column
             |Org Type|
             | PB |
