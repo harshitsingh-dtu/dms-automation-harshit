@@ -123,7 +123,7 @@ public class DMS_1548_Step
         Assert.assertTrue(DMS_1548.check_update_for_currency_group());
     }
 
-    @And("User will select Currency groups belongs to User's parent org and click update button for it")
+    @And("User will select Currency groups belongs to Users parent org and click update button for it")
     public void userWillSelectCurrencyGroupsBelongsToUserSParentOrgAndClickUpdateButtonForIt()
     {
         DMS_1548.Select_currency_grp_belong_to_parent_org_and_click_update_btn();

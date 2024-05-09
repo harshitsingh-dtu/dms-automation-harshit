@@ -7,9 +7,9 @@ import org.junit.runner.RunWith;
 import org.openqa.selenium.WebDriver;
 
 @RunWith(CucumberSerenityRunner.class)
-@CucumberOptions(features = "src/test/resources/features/DMS_PHASE2",
+@CucumberOptions(features = "src/test/resources/features/DMS_PHASE2/DMS-1548/DMS_1548_2_Product_group.feature",
         plugin = "pretty",
-        tags = "@fail",
+        tags = "@DMS-1548",
         glue = "stepDefinations")
 public class UserManagementRunner extends PageObject {
     @Managed

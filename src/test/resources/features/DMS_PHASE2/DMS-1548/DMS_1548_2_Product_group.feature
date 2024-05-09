@@ -48,7 +48,7 @@ Feature: DMS-1548 As a user I should be able to view new roles as per the docume
         Then Check User is on product groups listing screen
 
       @TC-1867
-      Scenario:Doc type DN- Validate EDIT OWN role for product group
+      Scenario:Doc type DN Validate EDIT OWN role for product group
         Given User is on document listing screen
         And User clicks on User management
         And User reaches the User Management screen
@@ -84,7 +84,7 @@ Feature: DMS-1548 As a user I should be able to view new roles as per the docume
         Then Check User is on product groups listing screen
 
         @TC-1865
-         Scenario:Doc type DN- Validate VIEW OWN role for product group
+         Scenario:Doc type DN Validate VIEW OWN role for product group
           Given User is on document listing screen
           And User clicks on User management
           And User reaches the User Management screen
@@ -119,7 +119,7 @@ Feature: DMS-1548 As a user I should be able to view new roles as per the docume
           Then Verify user can see product groups of other Orgs
 
   @TC-1864
-  Scenario:Doc type DN- Validate CREATE ALL role for product group
+  Scenario:Doc type DN Validate CREATE ALL role for product group
     Given User is on document listing screen
     And User clicks on User management
     And User reaches the User Management screen
@@ -162,7 +162,7 @@ Feature: DMS-1548 As a user I should be able to view new roles as per the docume
 
 
   @TC-1863
-  Scenario:Doc type DN- Validate CREATE OWN role for product group
+  Scenario:Doc type DN Validate CREATE OWN role for product group
     Given User is on document listing screen
     And User clicks on User management
     And User reaches the User Management screen
@@ -202,7 +202,7 @@ Feature: DMS-1548 As a user I should be able to view new roles as per the docume
 
 
   @TC-1866
-      Scenario:Doc type DN- Validate VIEW AL role for product group
+      Scenario:Doc type DN Validate VIEW AL role for product group
         Given User is on document listing screen
         And User clicks on User management
         And User reaches the User Management screen
