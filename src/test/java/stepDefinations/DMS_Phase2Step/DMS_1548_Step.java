@@ -8,8 +8,11 @@ import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
+import org.openqa.selenium.interactions.Actions;
 
+import java.time.Duration;
 import java.util.List;
 
 public class DMS_1548_Step
@@ -17,7 +20,7 @@ public class DMS_1548_Step
     Bulk_Edit_Document_Doc_type_DN_PageObject bulkEditDocumentDocTypeDnPageObject;
     DMS_1548_PageObject DMS_1548;
     DMS_1525_PageObject Validation_of_Document_Listing_screen_for_Doc;
-
+//Actions act=new Actions(getDriver());
     ProductGroupUpdatePageObject productGroupUpdatePageObject;
     @Then("verify roles from Role mapping dropdown")
     public void verifyRolesFromRoleMappingDropdown(List<String> roles)
@@ -53,8 +56,9 @@ public class DMS_1548_Step
     }
 
     @Then("User will add product line and Submit")
-    public void userWillAddProductLineAndSubmit() {
-
+    public void userWillAddProductLineAndSubmit()
+    {
+        DMS_1548.Remove_all_product_lines();
         DMS_1548.select_assert_class();
         DMS_1548.Select_product_family();
         DMS_1548.Select_product();
@@ -70,7 +74,7 @@ public class DMS_1548_Step
         }
     }
 
-    @And("User will select product groups belongs to User's parent org and click update button for it")
+    @And("User will select product groups belongs to Users parent org and click update button for it")
     public void userWillSelectProductGroupsBelongsToUserSParentOrgAndClickUpdateButtonForIt()
     {
         DMS_1548.Select_product_grp_belong_to_parent_org_and_click_update_btn();
@@ -81,7 +85,7 @@ public class DMS_1548_Step
         DMS_1548.Records_per_page_make_it_max();
     }
 
-    @And("User will select product groups which is not belongs to User's parent org and click update button for it")
+    @And("User will select product groups which is not belongs to Users parent org and click update button for it")
     public void userWillSelectProductGroupsWhichIsNotBelongsToUserSParentOrgAndClickUpdateButtonForIt()
     {
         DMS_1548.Select_product_grp_not_belong_to_parent_org_and_click_update_btn();
@@ -173,7 +177,7 @@ public class DMS_1548_Step
     @And("Click on update button and verify tabs")
     public void clickOnUpdateButtonAndVerifyTabs()
     {
-        DMS_1548.getNumber_of_UPDATE_buttons_Product_groups_listing_screen().get(1).click();
+        DMS_1548.getUPDATE_buttons_Product_groups_listing_screen().click();
         Assert.assertTrue(DMS_1548.getSelectedRoles().isEnabled());
         Assert.assertTrue(DMS_1548.getActive_btn().isEnabled());
         Assert.assertTrue(bulkEditDocumentDocTypeDnPageObject.getSearch_orgType().isVisible());
@@ -348,7 +352,7 @@ public class DMS_1548_Step
         DMS_1548.checking_Approve_btn_for_Assigned_lei();
     }
 
-    @And("Verify Terminate  button for assigned LEI document")
+    @And("Verify Terminate button for assigned LEI document")
     public void verifyTerminateButtonForAssignedLEIDocument(DataTable table)
     {
         DMS_1548.check_doc_for_assigned_lei_if_doc_type_DN(table);
@@ -378,7 +382,7 @@ public class DMS_1548_Step
 
 
 
-    @And("Verify Prime Broker one , Clients one , Executing Broker one filters are visible")
+    @And("Verify Prime Broker one Clients one Executing Broker one filters are visible")
     public void verifyPrimeBrokerOneClientsOneExecutingBrokerOneFiltersAreVisible()
     {
         Assert.assertTrue(DMS_1548.getSelectPB1().isEnabled());
@@ -386,7 +390,7 @@ public class DMS_1548_Step
         Assert.assertTrue(DMS_1548.getSelectEB1().isEnabled());
     }
 
-    @And("Verify Prime Broker one , Clients one , Prime Broker two , Clients two filters are visible")
+    @And("Verify Prime Broker one Clients one Prime Broker two Clients two filters are visible")
     public void verifyPrimeBrokerOneClientsOnePrimeBrokerTwoClientsTwoFiltersAreVisible()
     {
         Assert.assertTrue(DMS_1548.getSelectPB1().isEnabled());

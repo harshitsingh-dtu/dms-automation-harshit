@@ -38,6 +38,8 @@ public class DMS_1548_PageObject extends PageObject {
     private List<WebElementFacade> Number_of_UPDATE_buttons_Product_groups_listing_screen;
     @FindBy(xpath = "//input[@placeholder='Asset Class']")
     private WebElementFacade SelectAssetClass;
+    @FindBy(xpath = "//tbody/tr//button[text()='Update']")
+    private WebElementFacade UPDATE_buttons_Product_groups_listing_screen;
     @FindBy(xpath = "//button[text()='Add Product Line']")
     private WebElementFacade AddProductLine_btn;
     @FindBy(xpath = "//button[text()='Cancel']")

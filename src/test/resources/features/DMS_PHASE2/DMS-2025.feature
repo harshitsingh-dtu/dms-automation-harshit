@@ -564,7 +564,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
     Then User is not able to see Edit button on Fund side window
 
 
-  @TC-2252 @Rerun
+  @TC-2252
   Scenario:Verify that the 'Edit' button is not visible in the Funds list for the 'REMOVE PRODUCTS' document action for Enforced Documents and 4 Way document types
     Given User is on the User onboarding screen
     And User will search for the added user and able to see corresponding result
@@ -745,7 +745,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
 
 
 
-  @TC-2257 @Rerun
+  @TC-2257
   Scenario:Verify that the user is able to View Funds list for any document action for Enforced Documents
     Given User is on the User onboarding screen
     And User will search for the added user and able to see corresponding result
