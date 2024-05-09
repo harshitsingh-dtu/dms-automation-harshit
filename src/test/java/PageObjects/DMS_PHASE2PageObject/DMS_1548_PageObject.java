@@ -129,8 +129,12 @@ public class DMS_1548_PageObject extends PageObject {
     private WebElementFacade Select_Doc_type_input;
     @FindBy(xpath = "//input[@placeholder='Select Orgtype']")
     private WebElementFacade Select_acting_As_input;
-    @FindBy(xpath = "//ul[@class='MuiAutocomplete-listbox css-ue1yok']")
+    @FindBy(xpath = "//ul[contains(@class,'MuiAutocomplete-listbox')]")
     private WebElementFacade list_of_acting_As_dropdown;
+    @FindBy(xpath = "//p[contains(@class,'MuiTypography-root MuiTypography-body1')]")
+    private WebElementFacade SearchedDocType;
+    @FindBy(xpath = "//input[@placeholder='Select Doc type']")
+    private WebElementFacade Document_Type_Input_on_create_doc_page;
     @FindBy(xpath = "//*[@id='react-select-14-input' or text()='Select Prime Broker - 1']")
     private WebElementFacade selectPB1;
     @FindBy(xpath = "//*[@id='react-select-3-placeholder' or text()='Select Client - 1']")
@@ -847,10 +851,7 @@ public class DMS_1548_PageObject extends PageObject {
     {
         withAction().moveToElement(Select_acting_As_input).click().sendKeys(filters.get(1)).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.ENTER).build().perform();
     }
-    @FindBy(xpath = "//p[@class='MuiTypography-root MuiTypography-body1 css-9l3uo3']")
-    private WebElementFacade SearchedDocType;
-    @FindBy(xpath = "//input[@placeholder='Select Doc type']")
-    private WebElementFacade Document_Type_Input_on_create_doc_page;
+
     public void verifyDocTypesListOnCreateDocPage(List<String> filters)
     {
         withAction().pause(Duration.ofSeconds(2)).build().perform();

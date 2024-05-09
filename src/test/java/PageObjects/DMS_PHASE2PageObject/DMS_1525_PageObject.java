@@ -32,9 +32,9 @@ public class DMS_1525_PageObject extends PageObject
     private WebElementFacade document_tab;
     @FindBy(xpath = "//*[text()='All documents']")
     private WebElementFacade allDocument_tab;
-    @FindBy(xpath = "//ul[@class='MuiAutocomplete-listbox css-ue1yok']/li")
+    @FindBy(xpath = "//ul[contains(@class,'MuiAutocomplete-listbox')]/li")
     private List<WebElementFacade> listOfDocType;
-    @FindBy(xpath = "//p[@class='MuiTypography-root MuiTypography-body1 css-9l3uo3']")
+    @FindBy(xpath = "//p[contains(@class,'MuiTypography-root MuiTypography-body1')]")
     private WebElementFacade SearchedDocType;
     @FindBy(xpath = "//td[text()='DN']")
     private WebElementFacade DN_DocTypeFromDocList;
@@ -81,17 +81,17 @@ public class DMS_1525_PageObject extends PageObject
     private WebElementFacade Add_query_block_btn;
     @FindBy(xpath = "//input[@placeholder='Select field']")
     private WebElementFacade Select_input_field;
-    @FindBy(xpath = "//p[@class='MuiTypography-root MuiTypography-body1 css-9l3uo3']")
+    @FindBy(xpath = "//p[contains(@class,'MuiTypography-root MuiTypography-body1')]")
     private WebElementFacade searched_select_field_result;
     @FindBy(xpath = "//input[@placeholder='Enter query name']")
     private WebElementFacade Enter_query_name_field;
     @FindBy(xpath = "//input[@placeholder='Operators']")
     private WebElementFacade Enter_Operators_field;
-    @FindBy(xpath = "//p[@class='MuiTypography-root MuiTypography-body1 css-9l3uo3']")
+    @FindBy(xpath = "//p[contains(@class,'MuiTypography-root MuiTypography-body1')]")
     private WebElementFacade searched_Operators_field_result;
     @FindBy(xpath = "//input[@placeholder='Select value']")
     private WebElementFacade Select_value_field;
-    @FindBy(xpath = "//p[@class='MuiTypography-root MuiTypography-body1 css-9l3uo3']")
+    @FindBy(xpath = "//p[contains(@class='MuiTypography-root MuiTypography-body1')]")
     private WebElementFacade Searched_Select_value;
     @FindBy(xpath = "//button[text()='Save & Apply']")
     private WebElementFacade save_and_apply_btn;
