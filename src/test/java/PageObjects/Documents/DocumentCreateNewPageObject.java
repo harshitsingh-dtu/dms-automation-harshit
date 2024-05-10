@@ -357,7 +357,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         act.pause(Duration.ofSeconds(4)).build().perform();
     }
     public void clickCancelbtn(){
-        Assert.assertTrue(cancel_btn.isEnabled());
+        cancel_btn.waitUntilClickable();
         act.moveToElement(cancel_btn).click().build().perform();
     }
     public void dragAndDrop(WebElement from, WebElement to) {

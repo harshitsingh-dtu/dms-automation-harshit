@@ -32,7 +32,6 @@ Scenario: User copies an enforced document and validates the field values - Shou
         | Years      |
     And User clicks on Add Auth Line
     Then User clicks on Next button
-    Then User clicks on Limit Scope
     * User will input Calculation Type
         | Calculation Type |
         | NOP              |
