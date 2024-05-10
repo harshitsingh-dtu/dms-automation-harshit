@@ -1,5 +1,6 @@
 @smoke
 @document_type=3-way
+@half1
 Feature: DMS-1615 As a user, I should be able to perform bulk edit as per doctype
 #  for that Script user just need to change User EMail if user want to perform execution on different user
 #   NOTE : Re-Login User Email and Password Should be correct and User Email Should be same for Step "Search user" or "ReLogin" user

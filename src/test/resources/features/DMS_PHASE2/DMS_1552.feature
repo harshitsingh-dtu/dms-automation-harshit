@@ -1,6 +1,7 @@
 @smoke
 @document_type=3-way
 @approval_matrix
+@half2
 @DMS_1552
 Feature: DMS_1552 As a user, I should be able to  create, edit or view approval matrix as per assigned roles and document types
 

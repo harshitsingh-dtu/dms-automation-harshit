@@ -1,6 +1,7 @@
 @document_type=3-way
 @smoke
 @Bulk_Edit_Document_Doc_type_DN
+@half1
 Feature:Bulk Edit Document Doc type- DN
   Background:
     Given User is on document listing screen

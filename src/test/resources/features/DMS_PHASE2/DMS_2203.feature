@@ -1,6 +1,6 @@
 @smoke
 @document_type=3-way
-
+@half2
 Feature: Verify that user is should be able to view and apply changes in a USP rider to the associated documents through the document listing screen.
 
   @TC-2403 @Test

@@ -1,5 +1,6 @@
 @smoke
 @document_type=3-way
+@half1
 Feature: Validate Create New Document functionality for Doc type - DN
 
 

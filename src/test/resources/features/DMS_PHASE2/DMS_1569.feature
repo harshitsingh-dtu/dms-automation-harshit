@@ -1,4 +1,5 @@
 @document_type=3-way
+  @half2
 @smoke
 @DMS-1569
 Feature: DMS-1569 Single Edit Document Doc type-DN

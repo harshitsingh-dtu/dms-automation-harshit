@@ -1,6 +1,6 @@
 @smoke
 @document_type=3-way
-
+@half2
 Feature: DMS-1706 Authenticate document type wise role
 
   @TC-1880

@@ -1,7 +1,7 @@
 @smoke
 @document_type=3-way
 @approval_group
-
+@half1
 Feature: Approval Group DocType UI Change
 
    @TC-1597

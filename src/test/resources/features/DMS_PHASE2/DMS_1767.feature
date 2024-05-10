@@ -1,6 +1,6 @@
 @smoke
 @document_type=3-way
-
+@half2
 Feature: Requests Document Creation
 
   @TC-2019 @TC-2027

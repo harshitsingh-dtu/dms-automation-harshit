@@ -2,7 +2,7 @@
 @regression
 @document_type=4-way
 @document_type=3-way
-
+@half2
 Feature: DMS-2205 USP Rider section should be available in the pdf version of the document
 
   @TC-2381

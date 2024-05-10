@@ -2,7 +2,7 @@
 @document_type=3-way
 @smoke
 @DMS-1769
-
+@half2
 Feature: DMS-1769 Requests Approve/Reject Document Creation
 Background:
   Given User is on document listing screen

@@ -1,6 +1,7 @@
 @smoke
 @document_type=3-way
 @approval_group
+@half2
 
 Feature: DMS-1551 As a user, I should be able to create, edit or view approval groups as per assigned roles and document types
 

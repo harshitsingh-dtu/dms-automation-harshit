@@ -3,7 +3,7 @@
 @document_type=4-way
 @document_type=3-way
 @notifications
-
+@half2
 Feature: As a user, I should be able to receive notifications as per new DocType
 
   @TC-1789

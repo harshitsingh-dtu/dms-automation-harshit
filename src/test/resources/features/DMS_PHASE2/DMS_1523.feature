@@ -1,7 +1,7 @@
 @smoke
 @document_type=3-way
 @approval_matrix
-
+@half1
 Feature: Approval Matrix DocType UI Change
 
   @TC-1596

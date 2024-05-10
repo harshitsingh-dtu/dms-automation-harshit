@@ -1,7 +1,7 @@
 @smoke
 @document_type=3-way
 @user_management
-
+@half1
 Feature: User Management DocType UI Changes
 
     @TC-1586 @TC-1734

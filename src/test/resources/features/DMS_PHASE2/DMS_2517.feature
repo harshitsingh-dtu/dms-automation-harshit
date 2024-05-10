@@ -1,6 +1,7 @@
 @document_type=3-way
 @smoke
 @DMS-2517
+@half2
 Feature: DMS-2517 As a OSTTRA OPS & PS user I should be having only USP_VIEW_ALL permissions only
 
   @TC-2600 @TC-2602

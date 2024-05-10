@@ -1,6 +1,6 @@
 @smoke
 @document_type=3-way
-
+@half2
 Feature: DMS-2026 Add general terms and the list of funds to the pdf version of the document
 
   @TC-2262 #Data Dependent

@@ -1,6 +1,6 @@
 @smoke
 @document_type=3-way
-
+@half2
 Feature: DMS-1770 Requests Notification System
 
   @TC-2032

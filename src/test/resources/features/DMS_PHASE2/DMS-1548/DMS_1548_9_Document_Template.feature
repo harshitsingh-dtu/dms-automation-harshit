@@ -1,7 +1,7 @@
 @document_type=3-way
 @smoke
 @DMS-1548
-
+@half1
 Feature: DMS 1548 As a user I should be able to view new roles as per the document type
 #=======================================Document Template==============================================
 

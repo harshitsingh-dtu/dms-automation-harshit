@@ -1,5 +1,6 @@
 @smoke
 @document_type=3-way
+@half1
 Feature: Validate user is able to view/edit the list of funds associated with any client in a document
 
 

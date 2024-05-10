@@ -1,6 +1,6 @@
 @smoke
 @document_type=3-way
-
+@half2
 Feature: DMS-2023 As a User I should be able to view/Edit general terms in a document
 
   @TC-2206

@@ -1,5 +1,6 @@
 @smoke
 @document_type=3-way
+@half1
 Feature: Create Document template and doctype dropdown workflow
 
   @TC-1667

@@ -1,5 +1,6 @@
 @smoke
 @document_type=3-way
+@half1
 Feature: Validation Query Builder changes as per Doc type level
 
   @TC-1910

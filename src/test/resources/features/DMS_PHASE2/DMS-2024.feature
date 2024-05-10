@@ -1,6 +1,6 @@
 @smoke
 @document_type=3-way
-
+@half1
 Feature: Validate User should be able to add fund/s to a new document for every client
 
 

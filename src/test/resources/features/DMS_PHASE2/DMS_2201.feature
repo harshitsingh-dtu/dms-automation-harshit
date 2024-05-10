@@ -2,7 +2,7 @@
 @regression
 @document_type=4-way
 @document_type=3-way
-
+@half2
 Feature: DMS-2201 USP Rider template should be added to the Preview/Submit and view as PDF version of the document
 
   @TC-2375 @TC-2382 @TC-2607

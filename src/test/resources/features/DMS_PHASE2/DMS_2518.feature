@@ -1,6 +1,6 @@
 @document_type=3-way
 @smoke
-
+@half2
 Feature: Verify user should be available with a apply USP Action to define the relative approval cycle of documents
 
   @TC-2620

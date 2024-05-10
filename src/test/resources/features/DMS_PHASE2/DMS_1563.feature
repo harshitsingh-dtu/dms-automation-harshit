@@ -1,6 +1,7 @@
 @smoke
 @document_type=3-way
 @approval_group
+@half2
 @approval_matrix
 
 Feature: Add Filters on Approval Matrix and Group (DocType, LEI, Org Type)

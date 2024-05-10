@@ -1,5 +1,6 @@
 @smoke
 @document_type=3-way
+@half1
 Feature: Changes on Bulk Request changes screen to incorporate New Doc Type
 
 @TC-1903

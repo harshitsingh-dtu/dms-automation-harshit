@@ -1,5 +1,6 @@
 @document_type=3-way
 @smoke
+@half2
 @DMS-1708
 Feature: DMS-1708 Assign/Removal of leiOrgTypeDocType on basis of document type wise role
 

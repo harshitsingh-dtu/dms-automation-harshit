@@ -1,5 +1,6 @@
 @smoke
 @document_type=3-way
+@half1
 Feature: Verify User should be able to add an already existing USP Rider to a document
 
 

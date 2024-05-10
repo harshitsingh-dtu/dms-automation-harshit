@@ -1,5 +1,6 @@
 @smoke
 @document_type=3-way
+@half1
 Feature: Verify that user should be able to  create, edit or view  document template as per assigned roles (doctype level)
 
   @TC-1978

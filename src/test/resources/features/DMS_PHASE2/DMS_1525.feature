@@ -1,6 +1,7 @@
 @document_type=3-way
 @smoke
 @DMS-1525
+@half1
 Feature: DMS-1525 Validation of Document Listing screen for Doc type-DN
   Background:
     Given User is on document listing screen

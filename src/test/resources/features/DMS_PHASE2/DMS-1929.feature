@@ -1,6 +1,6 @@
 @smoke
 @document_type=3-way
-
+@half1
 
 Feature: Verify User should be able to filter document listings through the user's email ID ( Graph QL Changes)
 

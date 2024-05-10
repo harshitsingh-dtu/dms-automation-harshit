@@ -2,7 +2,7 @@
 @regression
 @document_type=4-way
 @document_type=3-way
-
+@half2
 Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider template
 
   @TC-2384
