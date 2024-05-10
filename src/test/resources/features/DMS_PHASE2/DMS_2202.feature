@@ -10,7 +10,7 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
     Given User is on the User Onboarding Screen
     When User will search for Existing User
       |User|
-      |abheek babel|
+      |himanshu sharma|
     And User clicks on the Update Button
     Then User will be able to see role mapping dropdown
     And User will be able to assign a role
@@ -22,32 +22,32 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
       |  DN |
     And User will select LEI Name under added LEI column
       |LEI Name      |
-      |CITIGROUP INC.|
+      |ANAND BHAWAN|
     And User will select Org type under added LEI column
       |org type|
       |Client  |
     Then Check if above combination is present or not if present then remove it
       |User|
-      |abheek babel|
+      |himanshu sharma|
     When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
-      | DN  | CITIGROUP INC. | Client |
+      | DN  | ANAND BHAWAN | Client |
     And Clicks on submit button
     And User will logout from the current user
     When User types in the email id and password whose role has been updated
       |email id||password|
-      |abheek.babel@ihsmarkit.com||Dummy@123456|
+      |himanshusharma@bluepi.in||Dummy@1234|
     And Click on USP rider template tab under Groups and Template tab
     Then Update button should be visible on USP Rider Template listing screen as per assigned roles
       |field | value|
       |Action| Update |
 
-  @TC-2385
+  @TC-2385 @rerun
   Scenario: EDIT OWN permissions NOT assigned for all doc types Verify update button is NOT visible on USP Rider Template listing screen
     Given User is on the User Onboarding Screen
     When User will search for Existing User
       |User|
-      |abheek babel|
+      |himanshu sharma|
     And User clicks on the Update Button
     Then User will be able to see role mapping dropdown
     And User will be able to assign a role
@@ -62,32 +62,32 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
       |  DN |
     And User will select LEI Name under added LEI column
       |LEI Name      |
-      |CITIGROUP INC.|
+      |ANAND BHAWAN|
     And User will select Org type under added LEI column
       |org type|
       |Client  |
     Then Check if above combination is present or not if present then remove it
       |User|
-      |abheek babel|
+      |himanshu sharma|
     When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
-      | DN  | CITIGROUP INC. | Client |
+      | DN  | ANAND BHAWAN | Client |
     And Clicks on submit button
     And User will logout from the current user
     When User types in the email id and password whose role has been updated
       |email id||password|
-      |abheek.babel@ihsmarkit.com||Dummy@123456|
+      |himanshusharma@bluepi.in||Dummy@1234|
     And Click on USP rider template tab under Groups and Template tab
     Then Update button should not be visible on USP Rider Template listing screen as per assigned roles
       |field | value|
       |Action| View |
 
-  @TC-2386
+  @TC-2386 @rerun
   Scenario: Only VIEW OWN permissions assigned for all doc types Verify view button is visible on USP Rider Template listing screen
     Given User is on the User Onboarding Screen
     When User will search for Existing User
       |User|
-      |abheek babel|
+      |himanshu sharma|
     And User clicks on the Update Button
     Then User will be able to see role mapping dropdown
     And User will be able to assign a role
@@ -103,32 +103,32 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
       |  DN |
     And User will select LEI Name under added LEI column
       |LEI Name      |
-      |CITIGROUP INC.|
+      |ANAND BHAWAN|
     And User will select Org type under added LEI column
       |org type|
       |Client  |
     Then Check if above combination is present or not if present then remove it
       |User|
-      |abheek babel|
+      |himanshu sharma|
     When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
-      | DN  | CITIGROUP INC. | Client |
+      | DN  | ANAND BHAWAN | Client |
     And Clicks on submit button
     And User will logout from the current user
     When User types in the email id and password whose role has been updated
       |email id||password|
-      |abheek.babel@ihsmarkit.com||Dummy@123456|
+      |himanshusharma@bluepi.in||Dummy@1234|
     And Click on USP rider template tab under Groups and Template tab
     Then View button should be visible on USP Rider Template listing screen as per assigned roles
       |field | value|
       |Action| View |
 
-  @TC-2387
+  @TC-2387 @TC-2605
   Scenario: Validate USP Rider template update screen elements
     Given User is on the User Onboarding Screen
     When User will search for Existing User
       |User|
-      |abheek babel|
+      |himanshu sharma|
     And User clicks on the Update Button
     Then User will be able to see role mapping dropdown
     And User will be able to assign a role
@@ -140,21 +140,21 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
       |  DN |
     And User will select LEI Name under added LEI column
       |LEI Name      |
-      |CITIGROUP INC.|
+      |ANAND BHAWAN|
     And User will select Org type under added LEI column
       |org type|
       |Client  |
     Then Check if above combination is present or not if present then remove it
       |User|
-      |abheek babel|
+      |himanshu sharma|
     When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
-      | DN  | CITIGROUP INC. | Client |
+      | DN  | ANAND BHAWAN | Client |
     And Clicks on submit button
     And User will logout from the current user
     When User types in the email id and password whose role has been updated
       |email id||password|
-      |abheek.babel@ihsmarkit.com||Dummy@123456|
+      |himanshusharma@bluepi.in||Dummy@1234|
     And Click on USP rider template tab under Groups and Template tab
     Then User will be redirected to USP Rider template listing screen
     And Click on Update button of USP Template listing screen
@@ -165,7 +165,7 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
     Given User is on the User Onboarding Screen
     When User will search for Existing User
       |User|
-      |abheek babel|
+      |himanshu sharma|
     And User clicks on the Update Button
     Then User will be able to see role mapping dropdown
     And User will be able to assign a role
@@ -181,21 +181,21 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
       |  DN |
     And User will select LEI Name under added LEI column
       |LEI Name      |
-      |CITIGROUP INC.|
+      |ANAND BHAWAN|
     And User will select Org type under added LEI column
       |org type|
       |Client  |
     Then Check if above combination is present or not if present then remove it
       |User|
-      |abheek babel|
+      |himanshu sharma|
     When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
-      | DN  | CITIGROUP INC. | Client |
+      | DN  | ANAND BHAWAN | Client |
     And Clicks on submit button
     And User will logout from the current user
     When User types in the email id and password whose role has been updated
       |email id||password|
-      |abheek.babel@ihsmarkit.com||Dummy@123456|
+      |himanshusharma@bluepi.in||Dummy@1234|
     And Click on USP rider template tab under Groups and Template tab
     Then User will be redirected to USP Rider template listing screen
     And Click on View button of USP Template listing screen
@@ -206,7 +206,7 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
     Given User is on the User Onboarding Screen
     When User will search for Existing User
       |User|
-      |abheek babel|
+      |himanshu sharma|
     And User clicks on the Update Button
     Then User will be able to see role mapping dropdown
     And User will be able to assign a role
@@ -221,21 +221,21 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
       |  DN |
     And User will select LEI Name under added LEI column
       |LEI Name      |
-      |CITIGROUP INC.|
+      |ANAND BHAWAN|
     And User will select Org type under added LEI column
       |org type|
       |Client  |
     Then Check if above combination is present or not if present then remove it
       |User|
-      |abheek babel|
+      |himanshu sharma|
     When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
-      | DN  | CITIGROUP INC. | Client |
+      | DN  | ANAND BHAWAN | Client |
     And Clicks on submit button
     And User will logout from the current user
     When User types in the email id and password whose role has been updated
       |email id||password|
-      |abheek.babel@ihsmarkit.com||Dummy@123456|
+      |himanshusharma@bluepi.in||Dummy@1234|
     And Click on USP rider template tab under Groups and Template tab
     Then User will be redirected to USP Rider template listing screen
     And User will select Doc type on USP Rider listing screen and check results for view button
@@ -245,12 +245,12 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
       |Doc Type|
       | DN |
 
-  @TC-2390
+  @TC-2390 @rerun
   Scenario: If DN VIEW OWN and 4W EDIT OWN assigned Verify update button visibility on USP Rider Template listing screen
     Given User is on the User Onboarding Screen
     When User will search for Existing User
       |User|
-      |abheek babel|
+      |himanshu sharma|
     And User clicks on the Update Button
     Then User will be able to see role mapping dropdown
     And User will be able to assign a role
@@ -265,21 +265,21 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
       |  DN |
     And User will select LEI Name under added LEI column
       |LEI Name      |
-      |CITIGROUP INC.|
+      |ANAND BHAWAN|
     And User will select Org type under added LEI column
       |org type|
       |Client  |
     Then Check if above combination is present or not if present then remove it
       |User|
-      |abheek babel|
+      |himanshu sharma|
     When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
-      | DN  | CITIGROUP INC. | Client |
+      | DN  | ANAND BHAWAN | Client |
     And Clicks on submit button
     And User will logout from the current user
     When User types in the email id and password whose role has been updated
       |email id||password|
-      |abheek.babel@ihsmarkit.com||Dummy@123456|
+      |himanshusharma@bluepi.in||Dummy@1234|
     And Click on USP rider template tab under Groups and Template tab
     Then User will be redirected to USP Rider template listing screen
     And User will select Doc type on USP Rider listing screen and check results for update button
@@ -294,7 +294,7 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
     Given User is on the User Onboarding Screen
     When User will search for Existing User
       |User|
-      |abheek babel|
+      |himanshu sharma|
     And User clicks on the Update Button
     Then User will be able to see role mapping dropdown
     And User will be able to assign a role
@@ -309,21 +309,21 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
       |  DN |
     And User will select LEI Name under added LEI column
       |LEI Name      |
-      |CITIGROUP INC.|
+      |ANAND BHAWAN|
     And User will select Org type under added LEI column
       |org type|
       |Client  |
     Then Check if above combination is present or not if present then remove it
       |User|
-      |abheek babel|
+      |himanshu sharma|
     When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
-      | DN  | CITIGROUP INC. | Client |
+      | DN  | ANAND BHAWAN | Client |
     And Clicks on submit button
     And User will logout from the current user
     When User types in the email id and password whose role has been updated
       |email id||password|
-      |abheek.babel@ihsmarkit.com||Dummy@123456|
+      |himanshusharma@bluepi.in||Dummy@1234|
     And Click on USP rider template tab under Groups and Template tab
     Then User will be redirected to USP Rider template listing screen
     And User will select both Doc type on USP Rider listing screen and check results for view button
@@ -331,12 +331,12 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
       | 4 Way |
       |  DN   |
 
-  @TC-2392
+  @TC-2392 @rerun
   Scenario: If DN VIEW OWN and 4W EDIT OWN assigned Verify update button visibility for templates including both DN and 4 Way doc type
     Given User is on the User Onboarding Screen
     When User will search for Existing User
       |User|
-      |abheek babel|
+      |himanshu sharma|
     And User clicks on the Update Button
     Then User will be able to see role mapping dropdown
     And User will be able to assign a role
@@ -351,21 +351,21 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
       |  DN |
     And User will select LEI Name under added LEI column
       |LEI Name      |
-      |CITIGROUP INC.|
+      |ANAND BHAWAN|
     And User will select Org type under added LEI column
       |org type|
       |Client  |
     Then Check if above combination is present or not if present then remove it
       |User|
-      |abheek babel|
+      |himanshu sharma|
     When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
-      | DN  | CITIGROUP INC. | Client |
+      | DN  | ANAND BHAWAN | Client |
     And Clicks on submit button
     And User will logout from the current user
     When User types in the email id and password whose role has been updated
       |email id||password|
-      |abheek.babel@ihsmarkit.com||Dummy@123456|
+      |himanshusharma@bluepi.in||Dummy@1234|
     And Click on USP rider template tab under Groups and Template tab
     Then User will be redirected to USP Rider template listing screen
     And User will select both Doc type on USP Rider listing screen and check results for view button
@@ -378,7 +378,7 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
     Given User is on the User Onboarding Screen
     When User will search for Existing User
       |User|
-      |abheek babel|
+      |himanshu sharma|
     And User clicks on the Update Button
     Then User will be able to see role mapping dropdown
     And User will be able to assign a role
@@ -390,21 +390,21 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
       |  DN |
     And User will select LEI Name under added LEI column
       |LEI Name      |
-      |CITIGROUP INC.|
+      |ANAND BHAWAN|
     And User will select Org type under added LEI column
       |org type|
       |Client  |
     Then Check if above combination is present or not if present then remove it
       |User|
-      |abheek babel|
+      |himanshu sharma|
     When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
-      | DN  | CITIGROUP INC. | Client |
+      | DN  | ANAND BHAWAN | Client |
     And Clicks on submit button
     And User will logout from the current user
     When User types in the email id and password whose role has been updated
       |email id||password|
-      |abheek.babel@ihsmarkit.com||Dummy@123456|
+      |himanshusharma@bluepi.in||Dummy@1234|
     And Click on USP rider template tab under Groups and Template tab
     Then User will be redirected to USP Rider template listing screen
     And Click on Update button of USP Template listing screen
@@ -415,7 +415,7 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
     Given User is on the User Onboarding Screen
     When User will search for Existing User
       |User|
-      |abheek babel|
+      |himanshu sharma|
     And User clicks on the Update Button
     Then User will be able to see role mapping dropdown
     And User will be able to assign a role
@@ -427,21 +427,21 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
       |  DN |
     And User will select LEI Name under added LEI column
       |LEI Name      |
-      |CITIGROUP INC.|
+      |ANAND BHAWAN|
     And User will select Org type under added LEI column
       |org type|
       |Client  |
     Then Check if above combination is present or not if present then remove it
       |User|
-      |abheek babel|
+      |himanshu sharma|
     When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
-      | DN  | CITIGROUP INC. | Client |
+      | DN  | ANAND BHAWAN | Client |
     And Clicks on submit button
     And User will logout from the current user
     When User types in the email id and password whose role has been updated
       |email id||password|
-      |abheek.babel@ihsmarkit.com||Dummy@123456|
+      |himanshusharma@bluepi.in||Dummy@1234|
     And Click on USP rider template tab under Groups and Template tab
     Then User will be redirected to USP Rider template listing screen
     And Click on Update button of USP Template listing screen
@@ -455,7 +455,7 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
     Given User is on the User Onboarding Screen
     When User will search for Existing User
       |User|
-      |abheek babel|
+      |himanshu sharma|
     And User clicks on the Update Button
     Then User will be able to see role mapping dropdown
     And User will be able to assign a role
@@ -467,21 +467,21 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
       |  DN |
     And User will select LEI Name under added LEI column
       |LEI Name      |
-      |CITIGROUP INC.|
+      |ANAND BHAWAN|
     And User will select Org type under added LEI column
       |org type|
       |Client  |
     Then Check if above combination is present or not if present then remove it
       |User|
-      |abheek babel|
+      |himanshu sharma|
     When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
-      | DN  | CITIGROUP INC. | Client |
+      | DN  | ANAND BHAWAN | Client |
     And Clicks on submit button
     And User will logout from the current user
     When User types in the email id and password whose role has been updated
       |email id||password|
-      |abheek.babel@ihsmarkit.com||Dummy@123456|
+      |himanshusharma@bluepi.in||Dummy@1234|
     And Click on USP rider template tab under Groups and Template tab
     Then User will be redirected to USP Rider template listing screen
     And Click on Update button of USP Template listing screen
@@ -497,7 +497,7 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
     Given User is on the User Onboarding Screen
     When User will search for Existing User
       |User|
-      |abheek babel|
+      |himanshu sharma|
     And User clicks on the Update Button
     Then User will be able to see role mapping dropdown
     And User will be able to assign a role
@@ -509,21 +509,21 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
       |  DN |
     And User will select LEI Name under added LEI column
       |LEI Name      |
-      |CITIGROUP INC.|
+      |ANAND BHAWAN|
     And User will select Org type under added LEI column
       |org type|
       |Client  |
     Then Check if above combination is present or not if present then remove it
       |User|
-      |abheek babel|
+      |himanshu sharma|
     When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
-      | DN  | CITIGROUP INC. | Client |
+      | DN  | ANAND BHAWAN | Client |
     And Clicks on submit button
     And User will logout from the current user
     When User types in the email id and password whose role has been updated
       |email id||password|
-      |abheek.babel@ihsmarkit.com||Dummy@123456|
+      |himanshusharma@bluepi.in||Dummy@1234|
     And Click on USP rider template tab under Groups and Template tab
     Then User will be redirected to USP Rider template listing screen
     And Click on Update button of USP Template listing screen
@@ -540,7 +540,7 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
      Given User is on the User Onboarding Screen
      When User will search for Existing User
        |User|
-       |abheek babel|
+       |himanshu sharma|
      And User clicks on the Update Button
      Then User will be able to see role mapping dropdown
      And User will be able to assign a role
@@ -552,21 +552,21 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
        |  DN |
      And User will select LEI Name under added LEI column
        |LEI Name      |
-       |CITIGROUP INC.|
+       |ANAND BHAWAN|
      And User will select Org type under added LEI column
        |org type|
        |Client  |
      Then Check if above combination is present or not if present then remove it
        |User|
-       |abheek babel|
+       |himanshu sharma|
      When User will input LEI Org type and Doc type mapping and click add
        |Doc Type|    LEI Name    |Org Type|
-       | DN  | CITIGROUP INC. | Client |
+       | DN  | ANAND BHAWAN | Client |
      And Clicks on submit button
      And User will logout from the current user
      When User types in the email id and password whose role has been updated
        |email id||password|
-       |abheek.babel@ihsmarkit.com||Dummy@123456|
+       |himanshusharma@bluepi.in||Dummy@1234|
      And Click on USP rider template tab under Groups and Template tab
      Then User will be redirected to USP Rider template listing screen
      And Click on Update button of USP Template listing screen
@@ -580,7 +580,7 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
     Given User is on the User Onboarding Screen
     When User will search for Existing User
       |User|
-      |abheek babel|
+      |himanshu sharma|
     And User clicks on the Update Button
     Then User will be able to see role mapping dropdown
     And User will be able to assign a role
@@ -592,21 +592,21 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
       |  DN |
     And User will select LEI Name under added LEI column
       |LEI Name      |
-      |CITIGROUP INC.|
+      |ANAND BHAWAN|
     And User will select Org type under added LEI column
       |org type|
       |Client  |
     Then Check if above combination is present or not if present then remove it
       |User|
-      |abheek babel|
+      |himanshu sharma|
     When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
-      | DN  | CITIGROUP INC. | Client |
+      | DN  | ANAND BHAWAN | Client |
     And Clicks on submit button
     And User will logout from the current user
     When User types in the email id and password whose role has been updated
       |email id||password|
-      |abheek.babel@ihsmarkit.com||Dummy@123456|
+      |himanshusharma@bluepi.in||Dummy@1234|
     And Click on USP rider template tab under Groups and Template tab
     Then User will be redirected to USP Rider template listing screen
     And Click on Update button of USP Template listing screen
@@ -620,7 +620,7 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
     Given User is on the User Onboarding Screen
     When User will search for Existing User
       |User|
-      |abheek babel|
+      |himanshu sharma|
     And User clicks on the Update Button
     Then User will be able to see role mapping dropdown
     And User will be able to assign a role
@@ -632,21 +632,21 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
       |  DN |
     And User will select LEI Name under added LEI column
       |LEI Name      |
-      |CITIGROUP INC.|
+      |ANAND BHAWAN|
     And User will select Org type under added LEI column
       |org type|
       |Client  |
     Then Check if above combination is present or not if present then remove it
       |User|
-      |abheek babel|
+      |himanshu sharma|
     When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
-      | DN  | CITIGROUP INC. | Client |
+      | DN  | ANAND BHAWAN | Client |
     And Clicks on submit button
     And User will logout from the current user
     When User types in the email id and password whose role has been updated
       |email id||password|
-      |abheek.babel@ihsmarkit.com||Dummy@123456|
+      |himanshusharma@bluepi.in||Dummy@1234|
     And Click on USP rider template tab under Groups and Template tab
     Then User will be redirected to USP Rider template listing screen
     And Click on Update button of USP Template listing screen
@@ -667,7 +667,7 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
     Given User is on the User Onboarding Screen
     When User will search for Existing User
       |User|
-      |abheek babel|
+      |himanshu sharma|
     And User clicks on the Update Button
     Then User will be able to see role mapping dropdown
     And User will be able to assign a role
@@ -684,21 +684,21 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
       |  DN |
     And User will select LEI Name under added LEI column
       |LEI Name      |
-      |CITIGROUP INC.|
+      |ANAND BHAWAN|
     And User will select Org type under added LEI column
       |org type|
       |Client  |
     Then Check if above combination is present or not if present then remove it
       |User|
-      |abheek babel|
+      |himanshu sharma|
     When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
-      | DN  | CITIGROUP INC. | Client |
+      | DN  | ANAND BHAWAN | Client |
     And Clicks on submit button
     And User will logout from the current user
     When User types in the email id and password whose role has been updated
       |email id||password|
-      |abheek.babel@ihsmarkit.com||Dummy@123456|
+      |himanshusharma@bluepi.in||Dummy@1234|
     And Click on USP rider template tab under Groups and Template tab
     Then User will be redirected to USP Rider template listing screen
     And Only DN related USP Rider Templates will be visible correspondence with update button
@@ -708,7 +708,7 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
     Given User is on the User Onboarding Screen
     When User will search for Existing User
       |User|
-      |abheek babel|
+      |himanshu sharma|
     And User clicks on the Update Button
     Then User will be able to see role mapping dropdown
     And User will be able to assign a role
@@ -725,21 +725,21 @@ Feature: DMS-2202 As a user, I should be able to view/edit an existing USP Rider
       | 4 Way |
     And User will select LEI Name under added LEI column
       |LEI Name      |
-      |CITIGROUP INC.|
+      |ANAND BHAWAN|
     And User will select Org type under added LEI column
       |org type|
       |Client  |
     Then Check if above combination is present or not if present then remove it
       |User|
-      |abheek babel|
+      |himanshu sharma|
     When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
-      | 4 Way  | CITIGROUP INC. | Client |
+      | 4 Way  | ANAND BHAWAN | Client |
     And Clicks on submit button
     And User will logout from the current user
     When User types in the email id and password whose role has been updated
       |email id||password|
-      |abheek.babel@ihsmarkit.com||Dummy@123456|
+      |himanshusharma@bluepi.in||Dummy@1234|
     And Click on USP rider template tab under Groups and Template tab
     Then User will be redirected to USP Rider template listing screen
     And Only 4 Way related USP Rider Templates will be visible correspondence with update button
