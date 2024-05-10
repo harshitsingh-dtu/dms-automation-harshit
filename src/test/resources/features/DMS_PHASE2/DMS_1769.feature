@@ -358,7 +358,7 @@ Background:
       |doc_types|
       |DN       |
 
-  @TC-2087 @DMS-2573 # Bug
+  @TC-2087
   Scenario:No DN permissions Validate the DN Requests not visible on Approval Access Request screen
     And User clicks on User management
     And User reaches the User Management screen
@@ -397,7 +397,7 @@ Background:
       |doc_types|
       |DN       |
 
-  @TC-2092 @DMS-2573 # Bug
+  @TC-2092
   Scenario:No 4Way permissions Validate that 4Way Requests not visible on Approval Access Request screen
     And User clicks on User management
     And User reaches the User Management screen

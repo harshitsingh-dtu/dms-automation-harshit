@@ -21,42 +21,6 @@ public class DMS_2517PageObject extends PageObject
     private List<WebElementFacade> list_of_USP_templates;
     @FindBy(xpath = "//td/button")
     private List<WebElementFacade> list_of_action_button;
-
-public void verify_update_btn_is_visible_for_all_USP_template(){
-    for (int i=0;i<=list_of_USP_templates.size()-1;i++)
-    {
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
-
-            if (list_of_action_button.get(i).getText().equalsIgnoreCase("Update"))
-            {
-                log.info("Update button is visible for USP template TC fail");
-                Assert.fail();
-            } else if (list_of_action_button.get(i).getText().equalsIgnoreCase("View")) {
-                log.info("View button is visible for USP template TC Pass");
-            }
-    }
-}
-    @FindBy(xpath = "(//div[@class='usp-rider-header-container'])[2]")
-    private WebElementFacade USPRiderContainer2;
-    @FindBy(xpath = "(//div[@class='usp-rider-header-container'])[1]")
-    private WebElementFacade USPRiderContainer;
-    @FindBy(xpath = "//div[text()='Document type']/following-sibling::div/div")
-    private WebElementFacade documenttype_text;
-    public void CheckUSPRiderTemplateCount(){
-//        try {
-            if (documenttype_text.getText().equals("DN")){
-                withAction().pause(Duration.ofSeconds(2)).build().perform();
-                Assert.assertTrue(USPRiderContainer.isVisible());
-            } else if (documenttype_text.getText().equals("4 Way")) {
-                withAction().pause(Duration.ofSeconds(2)).build().perform();
-                Assert.assertTrue(USPRiderContainer.isVisible());
-                Assert.assertTrue(USPRiderContainer2.isVisible());
-            }
-//        }catch (Exception e){
-//            log.error("USP rider template count is not correct according to Document Type" +e);
-//            Assert.fail();
-//        }
-    }
     @FindBy(xpath = "(//div[@class='usp-rider-header-container'])[1]//div[text()='USP Rider document not available']")
     private WebElementFacade USP_RiderDocument_Not_Available_text_for1stContainer;
     @FindBy(xpath = "(//div[@class='usp-rider-header-container'])[2]//div[text()='USP Rider document not available']")
@@ -86,6 +50,41 @@ public void verify_update_btn_is_visible_for_all_USP_template(){
     private WebElementFacade Available_USP_Rider_Document_text_for1stContainer;
     @FindBy(xpath = "(//div[@class='usp-rider-header-container'])[2]//div[text()='Available USP Rider document']/following-sibling::div")
     private WebElementFacade Template_ID_for_Available_USP_Rider_for2ndContainer;
+
+    @FindBy(xpath = "//div[@class='lp-copy-sel__input-container css-19bb58m']")
+    private WebElementFacade acting_as_input_field;
+    @FindBy(xpath = "//div[@class='acting-content dif']//input")
+    private WebElementFacade action_type_input_field;
+    public void verify_update_btn_is_visible_for_all_USP_template(){
+    for (int i=0;i<=list_of_USP_templates.size()-1;i++)
+    {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+
+            if (list_of_action_button.get(i).getText().equalsIgnoreCase("Update"))
+            {
+                log.info("Update button is visible for USP template TC fail");
+                Assert.fail();
+            } else if (list_of_action_button.get(i).getText().equalsIgnoreCase("View")) {
+                log.info("View button is visible for USP template TC Pass");
+            }
+    }
+}
+    @FindBy(xpath = "(//div[@class='usp-rider-header-container'])[2]")
+    private WebElementFacade USPRiderContainer2;
+    @FindBy(xpath = "(//div[@class='usp-rider-header-container'])[1]")
+    private WebElementFacade USPRiderContainer;
+    @FindBy(xpath = "//div[text()='Document type']/following-sibling::div/div")
+    private WebElementFacade documenttype_text;
+    public void CheckUSPRiderTemplateCount(){
+            if (documenttype_text.getText().equals("DN")){
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                Assert.assertTrue(USPRiderContainer.isVisible());
+            } else if (documenttype_text.getText().equals("4 Way")) {
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                Assert.assertTrue(USPRiderContainer.isVisible());
+                Assert.assertTrue(USPRiderContainer2.isVisible());
+            }
+    }
     public void CheckUSPRiderDocumentAvailability() {
         try {
             if (documenttype_text.getText().equals("DN")){
@@ -130,10 +129,6 @@ public void verify_update_btn_is_visible_for_all_USP_template(){
             Assert.fail();
         }
     }
-    @FindBy(xpath = "//div[@class='lp-copy-sel__input-container css-19bb58m']")
-    private WebElementFacade acting_as_input_field;
-    @FindBy(xpath = "//div[@class='acting-content dif']//input")
-    private WebElementFacade action_type_input_field;
     public void select_acting_as(String ActingAs)
     {
         withAction().moveToElement(acting_as_input_field).click().sendKeys(ActingAs,Keys.ARROW_DOWN,Keys.ENTER).build().perform();

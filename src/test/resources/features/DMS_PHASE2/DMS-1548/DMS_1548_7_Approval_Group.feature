@@ -6,7 +6,7 @@ Feature: DMS-1548 As a user, I should be able to view new roles as per the docum
 #=======================================Approval Group==============================================
 
   @TC-1878
-Scenario:Doc type DN- Validate 'VIEW_ALL' role for Approval groups
+Scenario:Doc type DN- Validate VIEW_ALL role for Approval groups
   Given User is on document listing screen
   And User clicks on User management
   And User reaches the User Management screen
@@ -43,7 +43,7 @@ Scenario:Doc type DN- Validate 'VIEW_ALL' role for Approval groups
 
 
   @TC-1877
-Scenario:Doc type DN- Validate 'VIEW_OWN' role for Approval groups
+Scenario:Doc type DN- Validate VIEW_OWN role for Approval groups
   Given User is on document listing screen
   And User clicks on User management
   And User reaches the User Management screen

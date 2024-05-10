@@ -1,5 +1,6 @@
 @smoke
 @document_type=3-way
+@DMS-1931
   Feature: User should be able to add general terms based on selected participants
 
     @TC-2109

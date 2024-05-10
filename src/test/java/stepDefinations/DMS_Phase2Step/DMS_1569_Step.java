@@ -9,6 +9,7 @@ import io.cucumber.java.en.When;
 import net.thucydides.core.pages.PageObject;
 import org.junit.Assert;
 
+import java.time.Duration;
 import java.util.List;
 
 public class DMS_1569_Step extends PageObject
@@ -238,8 +239,7 @@ public class DMS_1569_Step extends PageObject
 
         Assert.assertTrue(single_edit_document_doc_type_dn_pageObject.getCurrencies_tab().isEnabled());
         Assert.assertTrue(single_edit_document_doc_type_dn_pageObject.getCurrencies_pair_tab().isEnabled());
-
-        Assert.assertTrue(single_edit_document_doc_type_dn_pageObject.getNext_button().isEnabled());
+        Assert.assertTrue(single_edit_document_doc_type_dn_pageObject.getSubmit_for_approval_btn().isEnabled());
         Assert.assertTrue(single_edit_document_doc_type_dn_pageObject.getSave_as_draft_button().isEnabled());
         Assert.assertTrue(single_edit_document_doc_type_dn_pageObject.getReset_current_changes_button().isEnabled());
         Assert.assertTrue(single_edit_document_doc_type_dn_pageObject.getCancel_button().isEnabled());
@@ -398,7 +398,7 @@ public class DMS_1569_Step extends PageObject
     @And("User will click on cancel button")
     public void userWillClickOnCancelButton()
     {
-        if (!single_edit_document_doc_type_dn_pageObject.getNoRecordFound_txt().isVisible()&&single_edit_document_doc_type_dn_pageObject.getApprove_button_All_document_listing_screen().isVisible())
+        if (!single_edit_document_doc_type_dn_pageObject.getNoRecordFound_txt().isVisible())
         {
             Assert.assertTrue(single_edit_document_doc_type_dn_pageObject.getDocumentCancel_btn().isVisible());
             single_edit_document_doc_type_dn_pageObject.getDocumentCancel_btn().click();
@@ -469,6 +469,7 @@ public class DMS_1569_Step extends PageObject
             Assert.assertTrue(single_edit_document_doc_type_dn_pageObject.getSubmit_Terminate_popup().isVisible());
             Assert.assertTrue(single_edit_document_doc_type_dn_pageObject.getCancel_button_on_popup().isVisible());
         }
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
     }
 
     @And("Click on submit button of popup")

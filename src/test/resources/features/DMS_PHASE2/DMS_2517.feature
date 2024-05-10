@@ -1,4 +1,3 @@
-
 @document_type=3-way
 @smoke
 @DMS-2517
