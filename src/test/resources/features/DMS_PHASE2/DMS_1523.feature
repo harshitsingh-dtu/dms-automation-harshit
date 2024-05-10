@@ -66,8 +66,6 @@ Feature: Approval Matrix DocType UI Change
       Given User is on approval matrix listing screen
       When User clicks on create approval matrix button
       Then User can see and able to fill organization filter LEI filter org type filter doc type filter in all the fields
-        |organisation name|LEI filter       |doc type filter|| org type filter |
-        |CITIGROUP INC.   |CITIC Capital China Partners III, L.P.	   |DN     ||PB |
       And User will click on next button on the create approval matrix screen
       Then User will select document action and approval groups
         | Document Action    |

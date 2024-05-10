@@ -201,6 +201,12 @@ public class DMS_1570PageObject extends PageObject {
     @FindBy(xpath = "//div[text()='Select Client - 1']")
     private WebElementFacade Client1Filter;
 
+    @FindBy(xpath = "//div[text()='Select Prime Broker - 2']")
+    private WebElementFacade PrimeBroker2Filter;
+
+    @FindBy(xpath = "//div[text()='Select Client - 2']")
+    private WebElementFacade Client2Filter;
+
     @FindBy(xpath = "//input[@placeholder='Select Template']")
     private WebElementFacade documentTemplate_filter;
 

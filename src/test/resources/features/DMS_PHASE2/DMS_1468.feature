@@ -1,6 +1,6 @@
 @smoke
 @document_type=3-way
-  @DMS_1468
+@DMS_1468
 Feature: DMS-1468 Organisation DocType UI Change
 
   Background: User reaches Organisation listing screen

@@ -1,5 +1,5 @@
-@dmsphase2
-@document_type=3-way
+
+#@document_type=3-way
 @smoke
 @DMS-2337
 Feature: DMS-2337 Enhance USP Rider Template Listing Screen with Document Count and Detailed Pop-up View

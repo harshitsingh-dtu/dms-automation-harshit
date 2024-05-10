@@ -1,5 +1,5 @@
 @smoke
-@dmsphase2
+@document_type=3-way
 
 Feature: Verify that user is should be able to view and apply changes in a USP rider to the associated documents through the document listing screen.
 
