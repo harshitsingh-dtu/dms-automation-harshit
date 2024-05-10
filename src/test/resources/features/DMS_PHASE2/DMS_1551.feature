@@ -134,7 +134,7 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
       | abheek.babel@ihsmarkit.com	|
     And User will redirected to the approval group listing screen
 
-  @TC-1947 @retest
+  @TC-1947
   Scenario: Create Approval group functionality-Validate When the Error DN VIEW_OWN and DN_LEI_OrgType are assigned
     Given User is on the User Onboarding Screen
     When User will search for Existing User

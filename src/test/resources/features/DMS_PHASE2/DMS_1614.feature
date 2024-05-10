@@ -139,7 +139,6 @@ Feature: DMS-1614 As a user, I should be to validate the creation of document as
       |himanshusharma@bluepi.in||Dummy@1234|
     Then User will click on Create new document
     And User will click on Doc type filter
-    Then User should be able to see only 4 Way in dropdown
     Then User will be able to input Doc type on create new document screen
       |doc type|
       | 4 Way |

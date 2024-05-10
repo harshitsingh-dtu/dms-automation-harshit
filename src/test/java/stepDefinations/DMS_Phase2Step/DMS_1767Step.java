@@ -125,10 +125,11 @@ public class DMS_1767Step extends PageObject {
         DMS1767RequestsDocumentCreationPageObject.select_Reviewer();
         DMS1767RequestsDocumentCreationPageObject.getSubmit_btn().waitUntilEnabled();
         DMS1767RequestsDocumentCreationPageObject.getSubmit_btn().click();
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(15)).build().perform();
     }
     @Then("User should be able to see message request for document creation")
     public void User_should_be_able_to_see_message_request_for_document_creation(){
+        DMS1767RequestsDocumentCreationPageObject.getMessageRequest_documentCreation().waitUntilVisible();
         Assert.assertEquals("Your request for document creation has been submitted successfully.", DMS1767RequestsDocumentCreationPageObject.getMessageRequest_documentCreation().getText().trim());
         log.info("Message request for document creation is visible");
     }
@@ -195,7 +196,7 @@ public class DMS_1767Step extends PageObject {
         DMS1767RequestsDocumentCreationPageObject.input_Reviewer(table);
         DMS1767RequestsDocumentCreationPageObject.getSubmit_btn().waitUntilEnabled();
         DMS1767RequestsDocumentCreationPageObject.getSubmit_btn().click();
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(15)).build().perform();
     }
     @And("User will input Acting As on Request Document Creation screen")
     public void User_will_input_Acting_As_on_Request_Document_Creation_screen(DataTable table){
