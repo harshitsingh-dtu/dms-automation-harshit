@@ -197,6 +197,7 @@ public class DMS_1491PageObject extends PageObject {
         try {
             organizationName_box.waitUntilClickable();
             profileIconButton_approvalGroup.click();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
             String OrganisationHeading= organisationNameHeading_approvalGroup.getText().trim();
             withAction().moveToElement(organizationName_box).click().sendKeys(OrganisationHeading).pause(Duration.ofSeconds(2)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
         }
@@ -251,7 +252,7 @@ public class DMS_1491PageObject extends PageObject {
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             withAction().moveToElement(searchEmail_Add).doubleClick().sendKeys(Keys.BACK_SPACE).build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-            withAction().moveToElement(searchEmail_Add).click().sendKeys(dataTable.get("Email Id")).pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(searchEmail_Add).click().sendKeys(dataTable.get("Email Id")).pause(Duration.ofSeconds(3)).build().perform();
         }
         catch (Exception e){
             log.error("Unable to add user" +e);

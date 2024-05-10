@@ -23,7 +23,7 @@ public class DMS_1491Step extends PageObject {
 
     @Given("User is on Approval Group Screen")
     public void User_is_on_Approval_Group_Screen() {
-        withAction().pause(Duration.ofSeconds(7)).build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         DMS1491ApprovalGroupDocTypeUIChangePageObject.navigateToApprovalGrpScreen();
     }
     @Then("Verify if user is on the approval group screen")
@@ -167,5 +167,10 @@ public class DMS_1491Step extends PageObject {
     public void User_will_be_able_to_see_no_of_users_under_the_no_of_users_column(){
         Assert.assertEquals("0", DMS1491ApprovalGroupDocTypeUIChangePageObject.getNoOfUsers_value().getText().trim());
         log.info("The value of no. of users is 0");
+    }
+    @And("Click on update button on approval group listing screen")
+    public void Click_on_update_button_on_approval_group_listing_screen(){
+        DMS1491ApprovalGroupDocTypeUIChangePageObject.getUpdate_btn().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
 }

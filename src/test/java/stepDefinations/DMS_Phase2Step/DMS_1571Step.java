@@ -75,18 +75,12 @@ public class DMS_1571Step extends PageObject{
 //    }
 
     @And("User will select parties all required parties")
-    public void User_will_select_parties_all_required_parties(DataTable dataTable){
-        String DocumentFilterText= dms1571PageObject.getDocumenttypefilter().getText().trim();
-        if (DocumentFilterText.equalsIgnoreCase("4 Way")){
-            dms1571PageObject.EnterPrimeBroker1(dataTable);
-            dms1571PageObject.randomEnterClient1();
-            dms1571PageObject.randomEnterPrimeBroker2();
-            dms1571PageObject.randomEnterClient2();
-        } else if (DocumentFilterText.equalsIgnoreCase("DN")) {
-            dms1571PageObject.EnterPrimeBroker1(dataTable);
-            dms1571PageObject.randomEnterExecutingBroker1();
-            dms1571PageObject.randomEnterClient1();
-        }
+    public void ser_will_select_parties_all_required_parties(DataTable dataTable){
+        dms1571PageObject.EnterPrimeBroker1(dataTable);
+        dms1571PageObject.randomEnterExecutingBroker1();
+        dms1571PageObject.randomEnterClient1();
+        dms1571PageObject.randomEnterPrimeBroker2();
+        dms1571PageObject.randomEnterClient2();
     }
 
     @And("User will select document template from document template dropdown.")

@@ -44,7 +44,7 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
     And Clicks on next
     Then User will redirected to the second screen and add user
       | Email Id |
-      | abheek.babel@ihsmarkit.com |
+      | abheek.babel@ihsmarkit.com	|
     And User will redirected to the approval group listing screen
 
   @TC-1945
@@ -131,7 +131,7 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
     And Clicks on next
     Then User will redirected to the second screen and add user
       | Email Id |
-      | abheek.babel@ihsmarkit.com |
+      | abheek.babel@ihsmarkit.com	|
     And User will redirected to the approval group listing screen
 
   @TC-1947
@@ -319,7 +319,7 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
     Given User is on the User Onboarding Screen
     When User will search for Existing User
       |User|
-      |abheek babel|
+      |maheshshelke@bluepi.in|
     And User clicks on the Update Button
     Then User will be able to see role mapping dropdown
     And User will be able to assign a role
@@ -329,30 +329,30 @@ Feature: DMS-1551 As a user, I should be able to create, edit or view approval g
       |doc type|
       | 4 Way |
     And User will select LEI Name under added LEI column
-      |LEI Name      |
-      |CITIGROUP INC.|
+      |LEI Name|
+      |OSTTRA|
     And User will select Org type under added LEI column
       |org type|
       |Client  |
     Then Check if above combination is present or not if present then remove it
       |User|
-      |abheek babel|
+      |maheshshelke@bluepi.in|
     When User will input LEI Org type and Doc type mapping and click add
       |Doc Type|    LEI Name    |Org Type|
-      | 4 Way  | CITIGROUP INC. | Client |
+      | 4 Way  | OSTTRA | Client |
     And Clicks on submit button
     Then User should be able to see update message
     And User will logout from the current user
     When User types in the email id and password whose role has been updated
       |email id||password|
-      |abheek.babel@ihsmarkit.com||Dummy@123456|
+      |maheshshelke@bluepi.in||Dummy@1234|
     And User will be on Create new Approval Group screen
     Then User fills in the Group name,Organization and Doc type
       |  doc type |
       | 4 Way |
     And User will select the LEI
       |LEI Name|
-      |CITIGROUP INC.|
+      |OSTTRA|
     Then User should be able to see only assigned LEI
 
   @TC-1952
