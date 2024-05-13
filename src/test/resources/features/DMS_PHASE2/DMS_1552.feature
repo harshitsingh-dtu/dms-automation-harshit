@@ -4,7 +4,7 @@
 @DMS_1552
 Feature: DMS_1552 As a user, I should be able to  create, edit or view approval matrix as per assigned roles and document types
 
-  @TC-1953
+  @TC-1953 @MG
   Scenario: Create Approval Matrix functionality Validate User is able to create When 4 Way CREATE OWN and 4way LEI OrgType are assigned
     Given User is on the User Onboarding Screen
     When User will search for Existing User
@@ -87,7 +87,7 @@ Feature: DMS_1552 As a user, I should be able to  create, edit or view approval 
     And User is on approval matrix listing screen
     Then Create Approval Matrix button should not be visible to the user
 
-  @TC-1955
+  @TC-1955 @MG
   Scenario: Create Approval Matrix functionality Validate When DN CREATE OWN and DN LEI OrgType are assigned
     Given User is on the User Onboarding Screen
     When User will search for Existing User
