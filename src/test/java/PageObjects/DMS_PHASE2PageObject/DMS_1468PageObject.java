@@ -18,6 +18,8 @@ import java.util.Random;
 @Data
 @Slf4j
 public class DMS_1468PageObject extends PageObject {
+    Random random=new Random();
+    boolean skipFirst = true;
 @FindBy(xpath = "//input[@placeholder='Select Doc Type']")
 private WebElementFacade doctype_filter;
 @FindBy(xpath = "//th[text()='Doc type']")
@@ -79,10 +81,8 @@ private WebElementFacade FourWay_PB_Online_button;
     @FindBy(xpath = "//button[text()='Submit']")
     private WebElementFacade submit_button_organisationUpdate;
 
-Random random=new Random();
-    boolean skipFirst = true;  // Flag to skip the first item
-    public void check_status_present(List<String> list){
-    try {
+  // Flag to skip the first item
+
     @FindBy(xpath = "//tbody//tr")
     private List<WebElementFacade> LEIid_list;
     @FindBy(xpath = "//tbody//tr[1]//td[4]")
@@ -122,7 +122,6 @@ Random random=new Random();
     private WebElementFacade side_window_Client_Online_button;
 
 
-Random random=new Random();
      // Flag to skip the first item
     public void check_status_present(List<String> list){
     try {
