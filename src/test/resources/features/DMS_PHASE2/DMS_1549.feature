@@ -1,5 +1,9 @@
 @smoke
+<<<<<<< HEAD
 #@document_type=3-way
+=======
+@document_type=3-way
+>>>>>>> 0b8868b2761d16686d040c7748ebd76a8fde37b0
 Feature: DMS-1549 As a user I should be able to assign a role to any Org user on DocType level
 
   Background: Admin User will reach User management screen
