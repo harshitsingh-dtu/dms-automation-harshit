@@ -230,15 +230,16 @@ public class DMS_1570Step extends PageObject {
 
 
     @And("User will select document template from document template dropdown")
-    public void User_will_select_document_template_from_document_template_dropdown(DataTable table){
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.SelectDocumentTemplate(table);
+    public void User_will_select_document_template_from_document_template_dropdown(){
+        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.SelectDocumentTemplate();
         withAction().pause(Duration.ofSeconds(4)).build().perform();
     }
     @And("user will click on next button and redirected to edit document screen")
     public void user_will_click_on_next_button_and_redirected_to_edit_document_screen(){
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getNext_button().isVisible());
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getNext_button().click();
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(9)).build().perform();
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getEditDocument_text().waitUntilVisible();
         Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getEditDocument_text().isVisible());
     }

@@ -135,7 +135,7 @@ public class DMS_2025Step extends PageObject {
         Assert.assertTrue(dms2025PageObject.getEdit_button().isVisible());
     }
 
-    @And("User will Select Action type, click on Submit button and Redirected to Edit Document Screen")
+    @And("User will Select Action type click on Submit button and Redirected to Edit Document Screen")
     public void User_will_Select_Action_type_click_on_Submit_button_and_Redirected_to_Edit_Document_Screen(){
         dms2025PageObject.SelectAnyActiontype();
         withAction().pause(Duration.ofSeconds(2)).build().perform();

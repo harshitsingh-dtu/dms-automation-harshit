@@ -131,6 +131,7 @@ public class DMS_1553PageObject extends PageObject {
                     withAction().pause(Duration.ofSeconds(2)).build().perform();
                     withAction().moveToElement(roleMapping_Input).click().sendKeys(RolesList.get(begin)).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
                     withAction().pause(Duration.ofSeconds(2)).build().perform();
+                    roleMapping_Input.clear();
                     if (yesbuttonOnpopup.isVisible()){
                         yesbuttonOnpopup.click();
                         withAction().pause(Duration.ofSeconds(2)).build().perform();
@@ -154,6 +155,7 @@ public class DMS_1553PageObject extends PageObject {
                     withAction().pause(Duration.ofSeconds(2)).build().perform();
                     withAction().moveToElement(roleMapping_Input).click().sendKeys(RolesList.get(begin)).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
                     withAction().pause(Duration.ofSeconds(3)).build().perform();
+                    roleMapping_Input.clear();
                 }
             }
         }catch (Exception e){

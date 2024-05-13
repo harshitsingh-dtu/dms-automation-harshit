@@ -7,7 +7,7 @@ import org.junit.runner.RunWith;
 import org.openqa.selenium.WebDriver;
 
 @RunWith(CucumberSerenityRunner.class)
-@CucumberOptions(features = "src/test/resources/features/DMS_PHASE2/DMS-1548/DMS_1548_2_Product_group.feature",
+@CucumberOptions(features = "src/test/resources/features/DMS_PHASE2",
         plugin = "pretty",
         tags = "@document_type=3-way",
         glue = "stepDefinations")

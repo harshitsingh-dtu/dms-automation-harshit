@@ -340,7 +340,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |DN|
     Then User will click on Edit Button and able to see Edit Popup
     And User will Select Acting As to Edit Enforced Document
-    And User will Select any Action type Click on submit Button and Redirected to Edit Document Screen
+    And User will Select Action type click on Submit button and Redirected to Edit Document Screen
     Then User will able to see View Fund Details button
 
 
@@ -381,7 +381,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |4 Way|
     Then User will click on Edit Button and able to see Edit Popup
     And User will Select Acting As to Edit Enforced Document
-    And User will any Select Action type Click on submit Button and Redirected to Edit Document Screen
+    And User will Select Action type click on Submit button and Redirected to Edit Document Screen
     Then User will able to see View Fund Details button for both Client
 
 
@@ -736,8 +736,8 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |Action type|
       |EDIT DOCUMENTS|
     And User is able to see all the tab are Enabled
-    And User will Click on +View Fund Detail button, redirected to side window for fund
-    Then User will click on Edit button, able to successfully add and remove a Fund
+    And User will Click on View Fund Detail button redirected to side window for fund
+    Then User will click on Edit button able to successfully add and remove a Fund
       |Funds   |
       |AAAAAA Bank|
       |AAAAA Bank|
@@ -778,7 +778,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
       |Enforced|
     Then User will click on Edit Button and able to see Edit Popup
     And User will Select Acting As to Edit Enforced Document
-    And User will any Select Action type Click on submit Button and Redirected to Edit Document Screen
+    And User will Select Action type click on Submit button and Redirected to Edit Document Screen
     And User will Click on View Fund Detail button redirected to side window for fund
     Then User will Able to see Added Fund list on Side Window of Fund
 

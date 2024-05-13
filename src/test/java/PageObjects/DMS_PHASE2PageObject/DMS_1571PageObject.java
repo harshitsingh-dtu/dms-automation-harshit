@@ -362,7 +362,7 @@ public class DMS_1571PageObject extends PageObject{
 //               int randomNumber = Math.abs(random.nextInt(15));
 //               log.info("randomNumber" + randomNumber);
                int randomNumber;
-               randomNumber = random.nextInt(11) + 1;
+               randomNumber = random.nextInt(15) + 1;
                log.info("randomNumber" + randomNumber);
                withAction().pause(Duration.ofSeconds(3)).build().perform();
                withAction().moveToElement(ExecutingBroker1Filter).click().build().perform();
@@ -385,7 +385,7 @@ public class DMS_1571PageObject extends PageObject{
 //                int randomNumber = Math.abs(random.nextInt(15));
 //                log.info("randomNumber" + randomNumber);
                 int randomNumber;
-                randomNumber = random.nextInt(11) + 1;
+                randomNumber = random.nextInt(15) + 1;
                 log.info("randomNumber" + randomNumber);
                 withAction().pause(Duration.ofSeconds(3)).build().perform();
                 withAction().moveToElement(PrimeBroker2Filter).click().build().perform();
@@ -409,7 +409,7 @@ public class DMS_1571PageObject extends PageObject{
 //                int randomNumber = Math.abs(random.nextInt(15));
 //                log.info("randomNumber" + randomNumber);
                 int randomNumber;
-                randomNumber = random.nextInt(11) + 1;
+                randomNumber = random.nextInt(15) + 1;
                 withAction().pause(Duration.ofSeconds(3)).build().perform();
                 withAction().moveToElement(Client2Filter).click().build().perform();
                 for (int i = 1; i < randomNumber; i++) {
