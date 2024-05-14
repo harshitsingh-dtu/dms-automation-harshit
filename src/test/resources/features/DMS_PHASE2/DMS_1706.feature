@@ -50,7 +50,7 @@ Feature: DMS-1706 Authenticate document type wise role
     Then User will search for the random approval group name and click update
     Then User will redirected to the second screen and add user
       | Email Id |
-      | abheek.babel@ihsmarkit.com |
+      | app_svc_user@osttra.com |
     And User will redirected to the approval group listing screen
 
   @TC-1876
