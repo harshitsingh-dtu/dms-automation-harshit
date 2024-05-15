@@ -226,7 +226,7 @@ Feature: As a user, I should be able to receive notifications as per new DocType
     And Click on notification bell icon
     Then Check if User will be able to see notification in the dialogue box for the status change
 
-  @TC-1797 @TC-1799 #Need to change the data of approval matrix before run
+  @TC-1797 @TC-1799 @MG #Need to change the data of approval matrix before run
   Scenario: The user is added to an Approval Group
     Given User is on the User Onboarding Screen
     When User will search for Existing User
@@ -348,8 +348,8 @@ Feature: As a user, I should be able to receive notifications as per new DocType
     And user is able to see approval workflow tab and their respective information
     And User will Drag participants and arrange them in approval sequence correspondence to their document action
       |Participants      |Document_Action           |Approval_sequence|
-      |Prime Broker - 1  |NEW DOCUMENT              |1                |
-      |Initiator         |EDIT APPROVAL WORKFLOW    |2                |
+      |Prime Broker - 1  |New Document              |1                |
+      |Initiator         |Edit Approval Workflow    |2                |
     And User will click on Save As Draft button
     And Click on notification bell icon
     Then Check if User will be able to see notification in the dialogue box for saving the document as draft
@@ -390,8 +390,8 @@ Feature: As a user, I should be able to receive notifications as per new DocType
     And user is able to see approval workflow tab and their respective information
     And User will Drag participants and arrange them in approval sequence correspondence to their document action
       |Participants      |Document_Action           |Approval_sequence|
-      |Prime Broker - 1  |NEW DOCUMENT              |1                |
-      |Initiator         |EDIT APPROVAL WORKFLOW    |2                |
+      |Prime Broker - 1  |New Document              |1                |
+      |Initiator         |Edit Approval Workflow    |2                |
     And user will click on next button and redirected to Enforcement rule tab
     And User will select Enforcement rule for new document for amendment and for termination
       |For new document   |For amendment    |For termination    |value |Duration |
@@ -463,7 +463,7 @@ Feature: As a user, I should be able to receive notifications as per new DocType
       | DN |
     And Search for document version ID
       |document version ID|
-      |DN-879035-A-001|
+      |DN-266870-A-001|
     Then User will click on approval button
     And User will select Acting as on Approve confirmation popup
     And User will select the approval group on confirmation popup and click approve
@@ -500,7 +500,7 @@ Feature: As a user, I should be able to receive notifications as per new DocType
       | DN |
     And Search for document version ID
       |document version ID|
-      |DN-774519-A-001|
+      |DN-252476-A-001|
     Then User will click on approval button
     And User will select Acting as on Approve confirmation popup
     And User will select the approval group on confirmation popup and click approve
@@ -533,7 +533,7 @@ Feature: As a user, I should be able to receive notifications as per new DocType
       | DN |
     And Search for document version ID
       |document version ID|
-      |DN-879035-A-001|
+      |DN-731857-A-001|
     Then User will click on reject icon
     And User will select Acting as on Reject confirmation popup
     And User will select the approval group on confirmation popup and click reject
@@ -566,7 +566,7 @@ Feature: As a user, I should be able to receive notifications as per new DocType
       | DN |
     And Search for document version ID
       |document version ID|
-      |DN-879035-A-001|
+      |DN-272327-A-001|
     Then User will click on reject icon
     And User will select Acting as on Reject confirmation popup
     And User will select the approval group on confirmation popup and click reject
@@ -603,7 +603,7 @@ Feature: As a user, I should be able to receive notifications as per new DocType
       | DN |
     And Search for document version ID
       |document version ID|
-      |DN-853527-A-001|
+      |DN-879969-A-001|
     Then User click on Cancel icon and select yes
     Then User check the notification for document cancelled
     And Click on notification bell icon
@@ -634,7 +634,7 @@ Feature: As a user, I should be able to receive notifications as per new DocType
       | DN |
     And Search for document version ID
       |document version ID|
-      |DN-718087-A-001|
+      |DN-559603-A-001|
     And User will click on Edit icon
     Then User will select Acting as on Enforced confirmation popup
     And User will select Action type and click submit
@@ -680,7 +680,7 @@ Feature: As a user, I should be able to receive notifications as per new DocType
       | DN |
     And Search for document version ID
       |document version ID|
-      |DN-567394-A-001|
+      |DN-461670-A-001|
     Then User will click on terminate icon
     And User will select Acting as on Terminate confirmation popup and submit
     Then User check the notification for document terminated

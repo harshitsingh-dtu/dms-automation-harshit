@@ -61,7 +61,7 @@ Feature: Approval Matrix DocType UI Change
         |CITIGROUP INC.   |CITIGROUP INC.   |DN          |
       And User will click on the Org type filter and able to see corresponding items for DN Doc type
 
-    @TC-1745
+    @TC-1745 @MG
     Scenario: Create new Approval Matrix for Doc type DN
       Given User is on approval matrix listing screen
       When User clicks on create approval matrix button

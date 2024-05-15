@@ -50,7 +50,7 @@ Feature: DMS-1706 Authenticate document type wise role
     Then User will search for the random approval group name and click update
     Then User will redirected to the second screen and add user
       | Email Id |
-      | abheek.babel@ihsmarkit.com |
+      | app_svc_user@osttra.com |
     And User will redirected to the approval group listing screen
 
   @TC-1876
@@ -227,7 +227,7 @@ Feature: DMS-1706 Authenticate document type wise role
     And User will click on submit
     Then User will be redirected to approval matrix listing screen
 
-  @TC-1882
+  @TC-1882 @MG
   Scenario: Doc type DN- Validate 'CREATE_ALL' role for Approval Matrix
     Given User is on the User Onboarding Screen
     When User will search for Existing User
@@ -253,7 +253,7 @@ Feature: DMS-1706 Authenticate document type wise role
     And User will click on submit
     Then User will be redirected to approval matrix listing screen
 
-  @TC-1881
+  @TC-1881 @MG
   Scenario: Doc type DN- Validate 'CREATE_OWN' role for Approval Matrix
     Given User is on the User Onboarding Screen
     When User will search for Existing User
@@ -401,8 +401,8 @@ Feature: DMS-1706 Authenticate document type wise role
     And user is able to see approval workflow tab and their respective information
     And User will Drag participants and arrange them in approval sequence correspondence to their document action
       |Participants      |Document_Action           |Approval_sequence|
-      |Prime Broker - 1  |NEW DOCUMENT              |1                |
-      |Initiator         |EDIT APPROVAL WORKFLOW    |2                |
+      |Prime Broker - 1  |New Document              |1                |
+      |Initiator         |Edit Approval Workflow    |2                |
     And user will click on next button and redirected to Enforcement rule tab
     And User will select Enforcement rule for new document for amendment and for termination
       |For new document   |For amendment    |For termination    |value |Duration |
@@ -437,8 +437,8 @@ Feature: DMS-1706 Authenticate document type wise role
     And user is able to see approval workflow tab and their respective information
     And User will Drag participants and arrange them in approval sequence correspondence to their document action
       |Participants      |Document_Action           |Approval_sequence|
-      |Prime Broker - 1  |NEW DOCUMENT              |1                |
-      |Initiator         |EDIT APPROVAL WORKFLOW    |2                |
+      |Prime Broker - 1  |New Document              |1                |
+      |Initiator         |Edit Approval Workflow    |2                |
     And user will click on next button and redirected to Enforcement rule tab
     And User will select Enforcement rule for new document for amendment and for termination
       |For new document   |For amendment    |For termination    |value |Duration |
