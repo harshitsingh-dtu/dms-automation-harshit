@@ -102,7 +102,7 @@ public class DMS_1707PageObject extends PageObject {
         try {
             queryName_input.waitUntilVisible();
             if (queryName_input.isVisible()){
-                withAction().moveToElement(queryName_input).click().sendKeys(dataTable.get("query name")+ RandomStringUtils.randomAlphabetic(5)).pause(Duration.ofSeconds(2)).build().perform();
+                withAction().moveToElement(queryName_input).click().sendKeys(dataTable.get("query name")+ RandomStringUtils.randomAlphabetic(6)).pause(Duration.ofSeconds(2)).build().perform();
             }
         } catch (Exception e) {
             log.error("Unable to input into query Name-->" + e);
@@ -194,9 +194,8 @@ public class DMS_1707PageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-
         try {
-
+            withAction().pause(Duration.ofSeconds(10)).build().perform();
             int column_size = columnList.size();
             log.info("column size on screen is :" + column_size);
             int columncount = 1;
@@ -212,7 +211,7 @@ public class DMS_1707PageObject extends PageObject {
                     int rowcount = 1;
                     for (WebElementFacade ROW_Text : RowList) {
                         String Rowtext = ROW_Text.getText();
-
+                        log.info("Row value " +Rowtext);
                         switch (Rowtext){
                             case "No Record Found":
                                 log.info("No record found. There is no result for the selected filter.");
@@ -317,6 +316,7 @@ public class DMS_1707PageObject extends PageObject {
 
             for (int begin=1;begin<LEI_ID_NAME.size();begin++)
             {
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
                 EB1_LEI_ID_Name_Column_Input.type(LEI_ID_NAME.get(begin));
                 withAction().pause(Duration.ofSeconds(4)).build().perform();
                 Assert.assertTrue(LEI_ID_NAME.get(begin).equalsIgnoreCase(searched_result.getText()));

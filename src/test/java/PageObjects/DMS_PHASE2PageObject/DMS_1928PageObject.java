@@ -51,13 +51,13 @@ public class DMS_1928PageObject extends PageObject {
     private WebElementFacade PendingStatus_text;
     @FindBy(xpath = "//div[text()='APPROVED']")
     private WebElementFacade ApprovedStatus_text;
-    @FindBy(xpath = "REJECTED")
+    @FindBy(xpath = "//div[text()='REJECTED']")
     private WebElementFacade RejectedStatus_text;
     @FindBy(xpath = "//div[text()='Requested ID']")
     private WebElementFacade RequestedID_text;
     @FindBy(xpath = "//div[text()='Requested ID']//following-sibling::div[@class='info-label']")
     private WebElementFacade RequestID;
-    @FindBy(xpath = "Requested type")
+    @FindBy(xpath = "//div[text()='Requested type']")
     private WebElementFacade Requestedtype_text;
     @FindBy(xpath = "//div[text()='Doc type']")
     private WebElementFacade Doctype_text;
@@ -345,12 +345,13 @@ public class DMS_1928PageObject extends PageObject {
     }
 
     public void RequestAppproved_Successfully(){
-        try {
+//        try {
             ApproveButton.waitUntilVisible().isVisible();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             String Approve_Reject_requestID = RequestID.getText();
             ApproveButton.click();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
+            MessageforUpdateStatus.waitUntilVisible();
             Assert.assertTrue(MessageforUpdateStatus.getText().contains("Document request status updated"));
             withAction().pause(Duration.ofSeconds(4)).build().perform();
             ApprovalAccessRequest_text.waitUntilVisible().isVisible();
@@ -359,10 +360,10 @@ public class DMS_1928PageObject extends PageObject {
             withAction().moveToElement(SearchForRequestID).click().sendKeys(Approve_Reject_requestID).pause(Duration.ofSeconds(2)).build().perform();
             withAction().pause(Duration.ofSeconds(5)).build().perform();
             Assert.assertTrue(ApprovedStatus.isVisible());
-        }catch (Exception e){
-            log.error("Unable to get or Check recently Approve Request"  +e);
-            Assert.fail();
-        }
+//        }catch (Exception e){
+//            log.error("Unable to get or Check recently Approve Request"  +e);
+//            Assert.fail();
+//        }
     }
 
     public void RequestReject_Successfully(){

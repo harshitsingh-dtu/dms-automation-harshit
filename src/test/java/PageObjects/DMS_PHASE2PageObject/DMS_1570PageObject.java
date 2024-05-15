@@ -1248,13 +1248,14 @@ public class DMS_1570PageObject extends PageObject {
             Assert.fail();
         }
     }
-    public void SelectDocumentTemplate(DataTable table){
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+    public void SelectDocumentTemplate(){
+//        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+//        Map<String,String> dataTable_map= data.get(0);
+//        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             Assert.assertTrue(documentTemplate_filter.isVisible());
-            withAction().moveToElement(documentTemplate_filter).click().sendKeys(dataTable.get("Document template")).pause(Duration.ofSeconds(4)).build().perform();
+//            withAction().moveToElement(documentTemplate_filter).click().sendKeys(dataTable.get("Document template")).pause(Duration.ofSeconds(4)).build().perform();
+            withAction().moveToElement(documentTemplate_filter).click().pause(Duration.ofSeconds(4)).build().perform();
             withAction().sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(4)).build().perform();
 

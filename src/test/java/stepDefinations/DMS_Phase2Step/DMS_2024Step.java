@@ -22,6 +22,7 @@ public class DMS_2024Step extends PageObject {
 
     @Then("User is able to see Selected Parties and filters according to DocType")
     public void User_is_able_to_see_Selected_Parties_and_filters_according_to_DocType(){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(dms1571PageObject.getSelectparties_text().isVisible());
         Assert.assertTrue(dms1571PageObject.getPrimeBroker1Filter().isVisible());
         Assert.assertTrue(dms1571PageObject.getClient1Filter().isVisible());

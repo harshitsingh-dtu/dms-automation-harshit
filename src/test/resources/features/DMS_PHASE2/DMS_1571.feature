@@ -65,11 +65,9 @@ Feature: Validate Create New Document functionality for Doc type - DN
       |PrimeBroker-1 |
       |Osttra |
     And User will select document template from document template dropdown
-      |Document template |
-      |template_test      |
     And User will able to see Template preview for Approval workflow Enforcement rules and legal terms with there respective data
 
-  @TC-1713 #Update test data for 'User will select all required parties,' ensuring a unique combination that has not been used before to create a document.
+  @TC-1713  #Update test data for 'User will select all required parties,' ensuring a unique combination that has not been used before to create a document.
   Scenario: Validate document version information when Doctype is DN
     Given User is on Document Page
     When User will click on Create new document button and redirected to Create new document screen.
@@ -84,8 +82,6 @@ Feature: Validate Create New Document functionality for Doc type - DN
       |PrimeBroker-1 |
       |Osttra |
     And User will select document template from document template dropdown
-      |Document template |
-      |template_test      |
     And User will able to see Template preview for Approval workflow Enforcement rules and legal terms with there respective data
     And user will click on next button and redirected to edit document screen
     And User will able to see Document version information section with all respective information
@@ -105,8 +101,6 @@ Feature: Validate Create New Document functionality for Doc type - DN
       |PrimeBroker-1 |
       |Osttra |
     And User will select document template from document template dropdown
-      |Document template |
-      |template_test      |
     And User will able to see Template preview for Approval workflow Enforcement rules and legal terms with there respective data
     And user will click on next button and redirected to edit document screen
     And User will click on Auth Scope tab and redirected to Auth Scope screen
@@ -126,9 +120,7 @@ Feature: Validate Create New Document functionality for Doc type - DN
     And User will select parties all required parties
       |PrimeBroker-1 |
       |Osttra |
-    And User will select document template from document template dropdown.
-      |Document template |
-      |template_test      |
+    And User will select document template from document template dropdown
     And User will able to see Template preview for Approval workflow Enforcement rules and legal terms with there respective data
     And user will click on next button and redirected to edit document screen
     And User will click on limit Scope tab and redirected to limit Scope screen
@@ -149,15 +141,13 @@ Feature: Validate Create New Document functionality for Doc type - DN
       |PrimeBroker-1 |
       |osttra |
     And User will select document template from document template dropdown
-      |Document template |
-      |template_test      |
     And User will able to see Template preview for Approval workflow Enforcement rules and legal terms with there respective data
     And user will click on next button and redirected to edit document screen
     And user is able to see approval workflow tab and their respective information
     And User will Drag participants and arrange them in approval sequence correspondence to their document action
       |Participants      |Document_Action           |Approval_sequence|
-      |Prime Broker - 1  |NEW DOCUMENT              |1                |
-      |Initiator         |EDIT APPROVAL WORKFLOW    |1                |
+      |Prime Broker - 1  |New Document              |1                |
+      |Initiator         |Edit Approval Workflow    |1                |
     And user will click on next button and redirected to Enforcement rule tab
 
    @TC-2140
@@ -175,14 +165,12 @@ Feature: Validate Create New Document functionality for Doc type - DN
       |PrimeBroker-1 |
       |Osttra |
     And User will select document template from document template dropdown
-      |Document template |
-      |template_test      |
     And user will click on next button and redirected to edit document screen.
     And user is able to see approval workflow tab and their respective information
     And User will Drag participants and arrange them in approval sequence correspondence to their document action
       |Participants      |Document_Action           |Approval_sequence|
-      |Prime Broker - 1  |NEW DOCUMENT              |1                |
-      |Initiator         |EDIT APPROVAL WORKFLOW    |2                |
+      |Prime Broker - 1  |New Document              |1                |
+      |Initiator         |Edit Approval Workflow    |2                |
     And user will click on next button and redirected to Enforcement rule tab
     And User will select Enforcement rule for new document for amendment and for termination
       |For new document   |For amendment    |For termination    |value |Duration |

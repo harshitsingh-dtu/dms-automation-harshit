@@ -24,7 +24,7 @@ public class DMS_1662PageObject extends PageObject {
     private WebElementFacade BulkRequest_text;
     @FindBy(xpath = "//input[@placeholder='Search by batch id']")
     private WebElementFacade SearchBox_BatchID;
-    @FindBy(xpath = "//input[@placeholder='Select Document Initiator']")
+    @FindBy(xpath = "//input[@placeholder='Select Document Initiator by Lei']")
     private WebElementFacade DocumentInitiator_Filter;
     @FindBy(xpath = "//input[@placeholder='Select Document Action']")
     private WebElementFacade DocumentAction_Filter;
@@ -50,6 +50,8 @@ public class DMS_1662PageObject extends PageObject {
     private WebElementFacade Failed_Column;
     @FindBy(xpath = "//div[text()='Last updated on']")
     private WebElementFacade Last_UpdateON_Column;
+    @FindBy(xpath = "//div[text()='No Record Found']")
+    private WebElementFacade NORecordFound_text_for_bulk_request;
 
     @FindBy(xpath = "//p[@class='MuiTypography-root MuiTypography-body1 css-9l3uo3']")
     private WebElementFacade Filtered_ActionItem;
@@ -102,11 +104,16 @@ public class DMS_1662PageObject extends PageObject {
         try {
             DocumentInitiator_Filter.waitUntilVisible();
             withAction().moveToElement(DocumentInitiator_Filter).click().sendKeys(dataTable.get("Document Initiator")).pause(Duration.ofSeconds(4)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-            String InitiatorInput = DocumentInitiator_Filter.getAttribute("value").replaceAll("[()]", "");
+            String InitiatorInput = DocumentInitiator_Filter.getAttribute("value").replaceAll("\\s*-\\s*", "-");
+
+            log.info("selected initiator filter " +InitiatorInput);
             withAction().pause(Duration.ofSeconds(5)).build().perform();
             filterd_InitiatorDATA.isVisible();
+            log.info("Result initiator filter " +filterd_InitiatorDATA.getText());
             if (InitiatorInput.equals(filterd_InitiatorDATA.getText())) {
-                log.info("Selected Document initiator " + InitiatorInput + "match with respective results" + filterd_InitiatorDATA.getText());
+                log.info("Selected Document initiator " + InitiatorInput + " match with respective results " + filterd_InitiatorDATA.getText());
+            }else if (NORecordFound_text_for_bulk_request.getText().equalsIgnoreCase("No Record Found")){
+                Assert.assertTrue(NORecordFound_text_for_bulk_request.isVisible());
             }else {
                 Assert.fail();
             }

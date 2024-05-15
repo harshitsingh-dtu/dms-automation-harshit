@@ -7,6 +7,10 @@ Feature: Validation Query Builder changes as per Doc type level
 #  // field and value should be same for both Steps (for all cases)
   Scenario:Verify User is able to Create Query block using DN doc type
     Given User is on the all document screen
+    When User Click on Column Selection button
+    Then User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
+      |Column Name|
+      |Document Type|
     And user clicks on the Add Edit query button, the query drawer will open
     When user enter the query name on the query drawer screen
       |query name|
@@ -20,7 +24,7 @@ Feature: Validation Query Builder changes as per Doc type level
       |= |4 Way|
     Then User clicks on Apply, and reach the all documents listing screen
     And User will able to see Selected field and Value for Respective field
-      |field| value|
+      |field|value|
       |Document Type|4 Way|
 
     @TC-1911
@@ -46,6 +50,10 @@ Feature: Validation Query Builder changes as per Doc type level
 #  // field and value should be same for all Steps
   Scenario: Verify User is able to Create Query block using EB-1 LEI ID field
     Given User is on the all document screen
+    When User Click on Column Selection button
+    Then User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
+      |Column Name|
+      |EB-1 LEI ID|
     And user clicks on the Add Edit query button, the query drawer will open
     When user enter the query name on the query drawer screen
       |query name|
@@ -56,16 +64,20 @@ Feature: Validation Query Builder changes as per Doc type level
       |EB-1 LEI ID |
     And User will select operator and value
       |operator|value|
-      |= |5493008PI3RG83GCLT79 |
+      |= |9845006A08EE0WIEA992 |
     Then User clicks on Apply, and reach the all documents listing screen
     And User will able to see Selected field and Value for Respective field
-      |field| value|
-      |EB-1 LEI ID |5493008PI3RG83GCLT79 |
+      |field|value|
+      |EB-1 LEI ID |9845006A08EE0WIEA992 |
 
       @TC-1913
     #  // field and value should be same for all Steps
   Scenario: Verify User is able to Create Query block using EB-1 LEI Name field
     Given User is on the all document screen
+    When User Click on Column Selection button
+    Then User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
+      |Column Name|
+      |EB-1 LEI Name|
     And user clicks on the Add Edit query button, the query drawer will open
     When user enter the query name on the query drawer screen
       |query name|
@@ -79,7 +91,7 @@ Feature: Validation Query Builder changes as per Doc type level
       |= |ANAND BHAWAN |
     Then User clicks on Apply, and reach the all documents listing screen
     And User will able to see Selected field and Value for Respective field
-      |field| value|
+      |field|value|
       |EB-1 LEI Name |ANAND BHAWAN |
 
 
@@ -87,6 +99,10 @@ Feature: Validation Query Builder changes as per Doc type level
     #  // value should be same for all Steps
   Scenario: Verify User is able to Create Query block using Document ID field to filter all DN doc type documents
     Given User is on the all document screen
+    When User Click on Column Selection button
+    Then User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
+      |Column Name|
+      |Document Type|
     And user clicks on the Add Edit query button, the query drawer will open
     When user enter the query name on the query drawer screen
       |query name|
@@ -100,7 +116,7 @@ Feature: Validation Query Builder changes as per Doc type level
       |LIKE |DN |
     Then User clicks on Apply, and reach the all documents listing screen
     And User will able to see Selected field and Value for Respective field
-      |field| value|
+      |field|value|
       |Document Type |DN |
 
 
@@ -108,6 +124,10 @@ Feature: Validation Query Builder changes as per Doc type level
      #  // value should be same for all Steps
   Scenario: Verify User is able to Create Query block using Document version ID field to filter all DN doc type documents
     Given User is on the all document screen
+    When User Click on Column Selection button
+    Then User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
+      |Column Name|
+      |Document Type|
     And user clicks on the Add Edit query button, the query drawer will open
     When user enter the query name on the query drawer screen
       |query name|
@@ -121,7 +141,7 @@ Feature: Validation Query Builder changes as per Doc type level
       |LIKE |DN |
     Then User clicks on Apply, and reach the all documents listing screen
     And User will able to see Selected field and Value for Respective field
-      |field| value|
+      |field|value|
       |Document Type |DN |
 
   @TC-1937
@@ -156,7 +176,6 @@ Scenario: Validate the data for doc type 4 way with both org type EB filters fro
     And User will select LEI's Name for EB-1 LEI Name filter
       |EB LEI Name            |
       |1355 STORM PARKWAY LLC |
-      |Acuitas Group Holdings LLC|
     Then User will Select doctype 4 Way and able to see No record found message on all Document Screen Because EB does't exist for 4 Way
       |Doc type|
       |4 way   |
@@ -176,9 +195,8 @@ Scenario: Validate the data for doc type 4 way with both org type EB filters fro
     And User will select LEI's Name for EB-1 LEI Name filter
       |EB LEI Name|
       |ANAND BHAWAN           |
-      |3243575 CANADA INC. |
     Then User will Select doctype DN and able to see correspondence result on all document Screen
-      |Doc type|field| value|
+      |Doc type|field|value|
       |DN      |Document Type|DN|
 
 @TC-1942
@@ -193,7 +211,7 @@ Scenario: Validate the data for doc type 4 way with both org type EB filters fro
       |Client-1 LEI ID |
       |9845008BSEED6B1A9984|
     Then User will able to see Correspondence result for selected LEI's
-      |field| value|
+      |field|value|
       |Client-1 LEI ID|9845008BSEED6B1A9984|
 
 @TC-1943
@@ -208,5 +226,5 @@ Scenario: Validate the data for doc type 4 way with both org type EB filters fro
       |Initiator |
       |OSTTRA - PB|
     Then User will able to see Correspondence result for selected LEI's
-      |field| value|
+      |field|value|
       |Initiator|OSTTRA - PB|

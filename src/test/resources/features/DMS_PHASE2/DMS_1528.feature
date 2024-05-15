@@ -53,8 +53,8 @@ Feature: Create Document template and doctype dropdown workflow
       And user is able to see approval workflow tab and their respective information
       And User will Drag participants and arrange them in approval sequence correspondence to their document action
       |Participants      |Document_Action           |Approval_sequence|
-      |Prime Broker - 1  |NEW DOCUMENT              |1                |
-      |Initiator         |EDIT APPROVAL WORKFLOW    |1                |
+      |Prime Broker - 1  |New Document              |1                |
+      |Initiator         |Edit Approval Workflow    |1                |
       And user will click on next button and redirected to Enforcement rule tab
 
 
@@ -69,8 +69,8 @@ Feature: Create Document template and doctype dropdown workflow
       And user is able to see approval workflow tab and their respective information
       And User will Drag participants and arrange them in approval sequence correspondence to their document action
         |Participants      |Document_Action           |Approval_sequence|
-        |Prime Broker - 1  |NEW DOCUMENT              |2                |
-        |Initiator         |EDIT APPROVAL WORKFLOW    |1                |
+        |Prime Broker - 1  |New Document              |2                |
+        |Initiator         |Edit Approval Workflow    |1                |
       And user will click on next button and redirected to Enforcement rule tab
       And User will select Enforcement rule for new document for amendment and for termination
         |For new document   |For amendment    |For termination    |value |Duration |
@@ -88,8 +88,8 @@ Feature: Create Document template and doctype dropdown workflow
       And user is able to see approval workflow tab and their respective information
       And User will Drag participants and arrange them in approval sequence correspondence to their document action
         |Participants      |Document_Action           |Approval_sequence|
-        |Prime Broker - 1  |NEW DOCUMENT              |1                |
-        |Initiator         |EDIT APPROVAL WORKFLOW    |2                |
+        |Prime Broker - 1  |New Document              |1                |
+        |Initiator         |Edit Approval Workflow    |2                |
       And user will click on next button and redirected to Enforcement rule tab
       And User will select Enforcement rule for new document for amendment and for termination
         |For new document   |For amendment    |For termination    |value |Duration |

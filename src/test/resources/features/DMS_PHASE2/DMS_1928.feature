@@ -11,7 +11,7 @@ Feature: User should be able to open the details of any request directly from th
       |User Email|
       |surbhi.gupta@bluepi.in|
     When User Click on Update button and redirect to update screen
-    And User navigate to role mapping section and remove role in case assigned
+    And User navigate to role mapping section and Assign role in case not assigned
       |Role |
       |4W_ORG_USER|
       |DN_ORG_USER|

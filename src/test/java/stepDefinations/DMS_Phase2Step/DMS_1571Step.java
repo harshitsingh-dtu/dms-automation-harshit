@@ -83,11 +83,11 @@ public class DMS_1571Step extends PageObject{
         dms1571PageObject.randomEnterClient2();
     }
 
-    @And("User will select document template from document template dropdown.")
-    public void User_will_select_document_template_from_document_template_dropdown(DataTable dataTable){
-        dms1571PageObject.Selectdocumenttemplate(dataTable);
-        withAction().pause(Duration.ofSeconds(4)).build().perform();
-    }
+//    @And("User will select document template from document template dropdown.")
+//    public void User_will_select_document_template_from_document_template_dropdown(DataTable dataTable){
+//        dms1571PageObject.Selectdocumenttemplate(dataTable);
+//        withAction().pause(Duration.ofSeconds(4)).build().perform();
+//    }
 
 
 
