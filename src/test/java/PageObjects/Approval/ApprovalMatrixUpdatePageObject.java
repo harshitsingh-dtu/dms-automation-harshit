@@ -39,10 +39,8 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
 
     @FindBy(xpath = "//tr[1]//button[text()='Update']")
     private WebElementFacade update_btn;
-
     @FindBy(xpath = "//div[text()='Update approval matrix']")
     private WebElementFacade Update_approval_matrix_header_text;
-
     @FindBy(xpath = "//label[contains(text(),'Document action')]")
     private WebElementFacade documentAction_filter_txt;
     @FindBy(xpath = "//input[@placeholder='Select action']")
@@ -118,4 +116,3 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
     }
 
 }
-

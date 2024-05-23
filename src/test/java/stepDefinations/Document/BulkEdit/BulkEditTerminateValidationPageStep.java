@@ -13,7 +13,6 @@ public class BulkEditTerminateValidationPageStep extends PageObject {
     public void user_selects_terminate_from_bulk_action_menu(){
         bulkEditTerminatePageObject.clickBulkEditTerminateAction();
     }
-
     @Then("User will select doc type for terminate")
     public void user_will_select_doc_type_for_terminate(DataTable table) {
         bulkEditTerminatePageObject.selectdoctypeAction(table);

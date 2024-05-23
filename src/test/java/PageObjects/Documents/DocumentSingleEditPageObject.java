@@ -14,7 +14,6 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.support.ui.ExpectedCondition;
 
 import java.time.Duration;
-import java.util.List;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

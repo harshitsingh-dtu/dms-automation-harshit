@@ -26,7 +26,7 @@ public class DocumentSingleEditStep {
     DocumentCreateNewPageObject documentCreateNewPageObject;
     @Given("^User is on the all document screen$")
     public void user_is_on_the_all_document_screen(){
-        act.pause(Duration.ofSeconds(5)).build().perform();
+        act.pause(Duration.ofSeconds(7)).build().perform();
         documentPageObject.clickMenuButton();
         documentPageObject.clickDocumentTab();
         documentPageObject.verifyDocumentText();

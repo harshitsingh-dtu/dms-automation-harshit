@@ -14,14 +14,14 @@ import net.serenitybdd.core.pages.WebElementFacade;
 import org.openqa.selenium.Cookie;
 import org.openqa.selenium.interactions.Actions;
 
-import javax.activation.DataHandler;
-import javax.activation.DataSource;
-import javax.activation.FileDataSource;
-import javax.mail.*;
-import javax.mail.internet.InternetAddress;
-import javax.mail.internet.MimeBodyPart;
-import javax.mail.internet.MimeMessage;
-import javax.mail.internet.MimeMultipart;
+//import javax.activation.DataHandler;
+//import javax.activation.DataSource;
+//import javax.activation.FileDataSource;
+//import javax.mail.*;
+//import javax.mail.internet.InternetAddress;
+//import javax.mail.internet.MimeBodyPart;
+//import javax.mail.internet.MimeMessage;
+//import javax.mail.internet.MimeMultipart;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.List;
@@ -75,6 +75,28 @@ public class Hooks extends PageObject {
 //        $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
 //        $(submit).click();
 //        log.info("User is able to log into the website");
+    }
+    @Before("@bulkedit")
+    public void beforeHook_bulkedit() throws IOException {
+
+        open();
+        List<Cookie> cookies = CookieReader.readCookie();
+
+        getDriver().manage().deleteAllCookies();
+        for (Cookie cookie : cookies) {
+            getDriver().manage().addCookie(cookie);
+        }
+        act.pause(Duration.ofSeconds(3)).build().perform();
+        getDriver().navigate().refresh();
+
+
+        typeInto(username,configfileReader.getDataFromConfigFile("usernamebulkedit"));
+        $(pass).sendKeys(configfileReader.getDataFromConfigFile("passwordbulkedit"));
+        $(submit).click();
+        log.info("User is able to log into the website");
+
+
+
     }
 
     // code to send an email

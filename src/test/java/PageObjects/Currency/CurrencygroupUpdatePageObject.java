@@ -102,7 +102,6 @@ public class CurrencygroupUpdatePageObject extends PageObject {
                 searchSelectCurrency.clear();
                 searchSelectCurrency.type(selectcurrencyList.get(begin));
                 if (searchedCurrency.isVisible()){
-
                     withAction().pause(Duration.ofSeconds(2)).build().perform();
                     searchedCurrency.click();
                 }
@@ -133,7 +132,7 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     }
 
     public void remove_the_currency_after_searching_them(List<String> remove_currencyList){
-        String[] selectCurrency={"ZWD","SIT","MRO"};
+
         for (int begin=1;begin<remove_currencyList.size();begin++){
             searchRemoveCurrency.waitUntilVisible();
             searchRemoveCurrency.clear();
@@ -144,10 +143,10 @@ public class CurrencygroupUpdatePageObject extends PageObject {
             } else if (currency_nodata.isVisible()) {
                 continue;
             }
-
         }
-    }
 
+
+    }
     public void remove_the_currency_pair_after_searching_them(List<String> removecurrencyList){
         try {
             for (int begin=1;begin<removecurrencyList.size();begin++){
@@ -160,7 +159,6 @@ public class CurrencygroupUpdatePageObject extends PageObject {
                 }else if (currency_nodata.isVisible()) {
                     continue;
                 }
-
             }
         }catch (Exception e){
             log.error("Not able to remove the currencies");
@@ -207,4 +205,3 @@ public class CurrencygroupUpdatePageObject extends PageObject {
 
 
 }
-

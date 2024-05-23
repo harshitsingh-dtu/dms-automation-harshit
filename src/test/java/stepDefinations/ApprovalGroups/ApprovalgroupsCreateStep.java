@@ -44,6 +44,7 @@ public class ApprovalgroupsCreateStep extends PageObject {
     @Then("^User is able to see filters of group name, organisation name, LEI, org type and next button$")
     public void user_is_able_to_see_filters_of_group_name_organisation_name_lei_org_type_and_next_button()  {
         try {
+
             Assert.assertTrue(approvalgroupCreatePageObject.getGroupname_box().isVisible());
             Assert.assertTrue(approvalgroupCreatePageObject.getOrganizationname_box().isVisible());
             Assert.assertTrue(approvalgroupCreatePageObject.getLeiname_box().isVisible());

@@ -144,7 +144,6 @@ public class NotificationPageObject extends PageObject {
     public void checkAllNotification(){
         act.pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(allNotificationsText.isVisible());
-        allNotificationsText.waitUntilClickable().click();
         //allNotificationsText.waitUntilClickable().click();
         log.info("Showing all notifications");
     }
@@ -331,4 +330,3 @@ public void clickForgotPassword(){
         act.pause(Duration.ofSeconds(dur)).build().perform();
     }
 }
-

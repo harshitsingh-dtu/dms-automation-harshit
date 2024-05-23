@@ -25,7 +25,7 @@ public class OrganisationPermissionsPageObject extends PageObject{
     public void Select_userRoles(List<String> userRolesList){
         try {
             // first ! check if the role is selected in the already selected list,if yes-->> go to next role
-//            userManagementEditDetailsPageObject.getSelectedRoles();
+            userManagementEditDetailsPageObject.getSelectedRoles();
             for (int begin=1;begin<userRolesList.size();begin++){
                 log.info(userManagementEditDetailsPageObject.getSelectedRoles().getText());
                 if (userManagementEditDetailsPageObject.getSelectedRoles().getText().contains(userRolesList.get(begin))){

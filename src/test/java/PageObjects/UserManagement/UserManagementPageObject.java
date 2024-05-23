@@ -115,7 +115,6 @@ public class UserManagementPageObject extends PageObject {
 
     public void navigateToUserManagement() {
         try {
-
             navigation_btn.waitUntilClickable();
             navigation_btn.click();
             withAction().moveToElement(usermanagement_btn).click().pause(Duration.ofSeconds(3)).build().perform();

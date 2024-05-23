@@ -10,6 +10,7 @@ import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
 import org.openqa.selenium.interactions.Actions;
 
+import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -124,4 +125,3 @@ public class BulkRequestBatchViewPageObject extends PageObject {
     }
 
 }
-

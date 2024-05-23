@@ -1,18 +1,22 @@
 package PageObjects.Approval;
 
-
 import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
+import net.serenitybdd.core.Serenity;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.assertj.core.api.AssertFactory;
+
 import org.junit.Assert;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
@@ -27,8 +31,7 @@ public class ApprovalgroupUpdatePageObject extends PageObject {
     @FindBy(xpath = "//div[@class='header'][text()='Update approval group']")
     private WebElementFacade updateapprocalgrp_txt;
 
-    @FindBy(xpath = "//input[@placeholder='Search by Email id']")
-
+    @FindBy(xpath = "//input[@placeholder='Search by Email id' or @placeholder='Search by email id']")
     private WebElementFacade searchUser;
     String[] userstoAdd={"shashank.singhvi@ihsmarkit.com"};
 
@@ -45,11 +48,13 @@ public class ApprovalgroupUpdatePageObject extends PageObject {
 
     public void checkifonupdatescreen(){
         try {
+
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
             updateapprocalgrp_txt.waitUntilVisible();
             Assert.assertTrue(updateapprocalgrp_txt.isVisible());}
         catch (AssertionError e){
-          log.error("Unable to verify whether on the update screen -->"+e);
-          Assert.fail();
+            log.error("Unable to verify whether on the update screen -->"+e);
+            Assert.fail();
         }
     }
 

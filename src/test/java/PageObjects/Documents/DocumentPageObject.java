@@ -40,7 +40,7 @@ public class DocumentPageObject extends PageObject {
 
     @FindBy(xpath = "//button[text()='Bulk Action']")
     private WebElementFacade bulkaction_btn;
-    @FindBy(xpath = "//button[text()='+Create new document']")
+    @FindBy(xpath = "//button[text()='+ Create new document']")
     private WebElementFacade createnewdocument_btn;
     @FindBy(xpath = "//div[@class='doc-dt-actions']")
     private WebElementFacade querybuilder_container;
@@ -52,18 +52,19 @@ public class DocumentPageObject extends PageObject {
 
     @FindBy(xpath = "//tr/th[text()='Document ID']//input")
     private WebElementFacade search_documentID;
-    @FindBy (xpath = "//tr/th[text()='Version ID']//input")
+    @FindBy (xpath = "//tr/th[text()='Document Version ID']//input")
     private WebElementFacade search_versionID;
-    @FindBy(xpath = "//input[@placeholder='Status']")
-    private WebElementFacade filter_status;
-    @FindBy(xpath = "//input[@placeholder='Allowed currency']")
+    //  @FindBy(xpath = "//input[@placeholder='Status']")
+//  private WebElementFacade filter_status;
+    @FindBy(xpath = "//tr/th[text()='Allowed Currencies']//input")
     private WebElementFacade filter_allowedcurrency;
-    @FindBy(xpath = "//input[@placeholder='Document type']")
+    @FindBy(xpath = "//tr/th[text()='Document Type']//input")
     private WebElementFacade filter_documenttype;
-    @FindBy(xpath = "//input[@placeholder='Document initiator']")
+    @FindBy(xpath = "//tr/th[text()='Initiator']//input")
     private WebElementFacade filter_documentinitiator;
-
-    @FindBy(xpath = "//input[@placeholder='Document actions']")
+    @FindBy(xpath = "//tr/th[text()='Document Status']//input")
+    private WebElementFacade filter_document_status;
+    @FindBy(xpath = "//tr/th[text()='Document Action']//input")
     private WebElementFacade filter_documentactions;
     @FindBy(xpath = "//tr/th[text()='Document ID']")
     private WebElementFacade document_id_col;
@@ -71,14 +72,10 @@ public class DocumentPageObject extends PageObject {
     @FindBy(xpath = "//tr[1]//td[1]")
     private WebElementFacade searched_document_id;
 
-
     @FindBy(xpath = "//tr/th[text()='Document Version ID']")
     private WebElementFacade version_id_col;
     @FindBy(xpath = "//tr/th[text()='Document Status']")
     private WebElementFacade documentstatus_col;
-
-    @FindBy(xpath = "//tr/th[text()='Document Status']//input")
-    private WebElementFacade filter_document_status;
 
     @FindBy(xpath = "//tr/th[text()='Track']")
     private WebElementFacade track_col;
@@ -127,20 +124,20 @@ public class DocumentPageObject extends PageObject {
 
     @FindBy(xpath = "//div//label[text()='Document History']")
     private WebElementFacade track_document_history_txt;
-    @FindBy(xpath = "//img[@alt='compare']")
-    private WebElementFacade document_compare;
+    //    @FindBy(xpath = "//img[@alt='compare']")
+//    private WebElementFacade document_compare;
     @FindBy(xpath = "//img[@alt='copy']")
     private WebElementFacade document_copy;
-    @FindBy(xpath = "//img[@alt='teminate']")
-    private WebElementFacade document_teminate;
-    @FindBy(xpath = "//img[@alt='approve']")
-    private WebElementFacade document_approve;
-    @FindBy(xpath = "//img[@alt='reject]")
-    private WebElementFacade document_reject;
-    @FindBy(xpath = "//img[@alt='cancel']")
-    private WebElementFacade document_cancel;
-    @FindBy(xpath = "//img[@alt='download']")
-    private WebElementFacade document_download;
+//    @FindBy(xpath = "//img[@alt='teminate']")
+//    private WebElementFacade document_teminate;
+//    @FindBy(xpath = "//img[@alt='approve']")
+//    private WebElementFacade document_approve;
+//    @FindBy(xpath = "//img[@alt='reject]")
+//    private WebElementFacade document_reject;
+//    @FindBy(xpath = "//img[@alt='cancel']")
+//    private WebElementFacade document_cancel;
+//    @FindBy(xpath = "//img[@alt='download']")
+//    private WebElementFacade document_download;
 
     @FindBy(xpath = "//div[@class='paginate-wrapper']")
     private WebElementFacade pagination_container;

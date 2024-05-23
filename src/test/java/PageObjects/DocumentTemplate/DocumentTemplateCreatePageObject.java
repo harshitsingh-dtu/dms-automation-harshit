@@ -42,7 +42,10 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     private WebElementFacade doctype;
     @FindBy(xpath = "//button[text()=\"Approval workflow\"]")
     private WebElementFacade approvalWorkflow_btn;
-    @FindBy(xpath = "//div[@class='drag-box  ' and text()='Prime Broker - 1']")
+    //@FindBy(xpath = "//*[text()='Prime Broker (PB) - 1']")
+    // private WebElementFacade PB1_participant;
+
+    @FindBy(xpath="//div[contains(text(),'Prime Broker - 1')]")
     private WebElementFacade PB1_participant;
     @FindBy(xpath = "//div[@class='drag-box  ' and text()='Client - 1']")
     private WebElementFacade Client1_participant;
@@ -169,7 +172,9 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         try{
             approvalWorkflow_btn.waitUntilPresent();
             dragAndDrop(PB1_participant, approvalSeq1);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             next_btn.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.info("unable to Select approval Workflow-->"+e);
             Assert.fail();
@@ -250,6 +255,7 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
+            withAction().pause(Duration.ofSeconds(6)).build().perform();
             legalTermsTextBox.waitUntilVisible().click();
             act.pause(Duration.ofSeconds(2)).build().perform();
             typeInto(legalTermsTextBox,dataTable.get("Legal Terms"));

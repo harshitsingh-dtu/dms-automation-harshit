@@ -11,7 +11,6 @@ import org.junit.Assert;
 import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
-
 import java.time.LocalDate;
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -28,11 +27,10 @@ public class CurrencygroupPageObject extends PageObject {
     @FindBy(xpath ="//div[normalize-space()='Groups & template']")
     private WebElementFacade groupstemplate_btn;
 
-    @FindBy(xpath ="//div//p[text()='Currencies groups']")
+    @FindBy(xpath ="//div[@class='content-header']//p")
     private WebElementFacade currencygrp_text;
 
-    @FindBy(xpath ="//div//p[text()='Currencies-pair group']")
-
+    @FindBy(xpath ="//div[@class='content-header']//p")
     private WebElementFacade currencyPairgrp_text;
 
     @FindBy(xpath ="//button[text()='Currencies-pair group']")
@@ -53,8 +51,7 @@ public class CurrencygroupPageObject extends PageObject {
     @FindBy(xpath = "//input[@placeholder='Search by currencies group name']")
     private WebElementFacade SearchBar;
 
-
-    @FindBy(xpath = "//tbody/tr[1]/td[4]/div[1]/div[2]//*[name()='svg']")
+    @FindBy(xpath = "//div[@class='cross-icon delete']")
     private WebElementFacade delete_btn;
 
     @FindBy(xpath = "//th[1]")
@@ -77,8 +74,7 @@ public class CurrencygroupPageObject extends PageObject {
 
     public  void navigateToCurrencyscreen(){
         try {
-            Assert.assertTrue(navigation_btn.isVisible());
-            navigation_btn.waitUntilClickable();
+            navigation_btn.waitUntilVisible();
             navigation_btn.click();
             groupstemplate_btn.waitUntilVisible();
             groupstemplate_btn.click();
@@ -86,15 +82,18 @@ public class CurrencygroupPageObject extends PageObject {
             currencygrp_btn.click();
         }catch (Exception e){
             log.error("Not able to navigate to the currency screen");
+            Assert.fail();
         }
 
     }
     public void checkifonCurrencygrpscreen(){
         try {
-            Assert.assertTrue(currencygrp_text.isVisible());
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            currencygrp_text.waitUntilVisible();
             Assert.assertEquals("Currencies groups",currencygrp_text.getText().trim());
         }catch (AssertionError e){
             log.warn("Not able to check whether on the currency screen");
+            Assert.fail();
         }
 
     }

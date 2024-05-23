@@ -36,37 +36,40 @@ public class QueryBuilderColumnsPageObject extends PageObject {
     public void selectSearchBar() { search_bar.waitUntilVisible().click();
     }
     public void columnText_search(DataTable table) {
-        List<List<String>> data = table.asLists(String.class);
-        for (List<String> datarow : data) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            withAction().moveToElement(search_bar).sendKeys(dataTable.get("Column Text")).pause(Duration.ofSeconds(2)).build().perform();
 
-            try {
-                search_bar.sendKeys(datarow.get(0));
-                Actions act=new Actions(getDriver());
-                act.pause(Duration.ofSeconds(3)).build().perform();
-                if(!checkbox_search.isSelected()){
-                    checkbox_search.click();
-                }
-                search_bar.clear();
-            } catch (Exception e) {
-                log.error("Unable to add Column-->" + e);
-                Assert.fail();
+            if (checkbox_search.isSelected()) {
+                cancel_search.waitUntilVisible();
+                withAction().moveToElement(cancel_search).click();
             }
+            else {
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                withAction().moveToElement(checkbox_search).click().pause(Duration.ofSeconds(2)).build().perform();
+//            search_bar.clear();
+                withAction().moveToElement(apply_search).click().pause(Duration.ofSeconds(2)).build().perform();
+            }
+        } catch (Exception e) {
+            log.error("Unable to add Column-->" + e);
+            Assert.fail();
         }
         withAction().moveToElement(apply_search).click().pause(Duration.ofSeconds(2)).build().perform();
     }
     public void verifyColumn(DataTable table) {
-        List<List<String>> data = table.asLists(String.class);
-        for (List<String> datarow : data) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        String columntext = dataTable.get("Column Text");
+        try{
+            Assert.assertTrue(find(By.xpath("//th[text()='"+columntext+"']")).isVisible());
+//            (By.xpath("//th[text()='"+dataTable.get("Column Text")+"']")
 
-            try {
-                System.out.println(datarow.get(0));
-                WebElementFacade element = find(By.xpath("//th[text()='"+datarow.get(0)+"']"));
-                ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView();", element);
-                Assert.assertTrue(element.isVisible());
-            } catch (Exception e) {
-                log.error("Unable to verify Column-->" + e);
-                Assert.fail();
-            }
+        } catch (Exception e) {
+            log.error("Unable to verify Column-->" + e);
+            Assert.fail();
         }
     }
 }
