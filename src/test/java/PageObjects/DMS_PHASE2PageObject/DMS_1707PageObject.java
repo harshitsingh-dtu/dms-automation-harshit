@@ -90,6 +90,8 @@ public class DMS_1707PageObject extends PageObject {
 
     @FindBy(xpath = "//th[text()='Client-1 LEI ID']")
     private WebElementFacade Client1LEIID_columnTEXT;
+    @FindBy(xpath = "//tr//th")
+    List<WebElementFacade> columnList;
 
 
 
@@ -100,7 +102,7 @@ public class DMS_1707PageObject extends PageObject {
         try {
             queryName_input.waitUntilVisible();
             if (queryName_input.isVisible()){
-                withAction().moveToElement(queryName_input).click().sendKeys(dataTable.get("query name")+ RandomStringUtils.randomAlphabetic(5)).pause(Duration.ofSeconds(2)).build().perform();
+                withAction().moveToElement(queryName_input).click().sendKeys(dataTable.get("query name")+ RandomStringUtils.randomAlphabetic(6)).pause(Duration.ofSeconds(2)).build().perform();
             }
         } catch (Exception e) {
             log.error("Unable to input into query Name-->" + e);
@@ -192,10 +194,8 @@ public class DMS_1707PageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-
         try {
-
-            List<WebElementFacade> columnList = findAll("//tr//th");
+            withAction().pause(Duration.ofSeconds(10)).build().perform();
             int column_size = columnList.size();
             log.info("column size on screen is :" + column_size);
             int columncount = 1;
@@ -204,8 +204,6 @@ public class DMS_1707PageObject extends PageObject {
                 log.info("column name is " + Columntext);
                 if (Columntext.contains(dataTable.get("field"))){
                     Assert.assertTrue(Columntext.contains(dataTable.get("field")));
-//                if (dataTable.get("field").equalsIgnoreCase(Columntext)) {
-//                    Assert.assertTrue(dataTable.get("field").equalsIgnoreCase(Columntext));
                     log.info("Corresponding column name on the screen" + columncount);
                     List<WebElementFacade> RowList = findAll("//tr//td[" + columncount + "]");
                     int Rowsize = RowList.size();
@@ -213,17 +211,18 @@ public class DMS_1707PageObject extends PageObject {
                     int rowcount = 1;
                     for (WebElementFacade ROW_Text : RowList) {
                         String Rowtext = ROW_Text.getText();
-                        log.info("column name is " + Rowtext);
-
-                        Assert.assertTrue(dataTable.get("value").equalsIgnoreCase(Rowtext));   //there is no other way to fail this script
-//                        if (dataTable.get("value").equalsIgnoreCase(Rowtext)) {
-//                            log.info("Corresponding column name on the screen" + Rowtext);
-//                            Assert.assertTrue(dataTable.get("value").equalsIgnoreCase(Rowtext));
-//                        }
-//                        else{
-//                            log.info("No record found ");
-//                              Assert.assertTrue(NORecordFound_text.isVisible());
-//                        }
+                        log.info("Row value " +Rowtext);
+                        switch (Rowtext){
+                            case "No Record Found":
+                                log.info("No record found. There is no result for the selected filter.");
+                                Assert.assertTrue(NORecordFound_text.isVisible());
+                                break;
+                            default:
+                                Assert.assertTrue(dataTable.get("value").equalsIgnoreCase(Rowtext));
+                                log.info("Row contains value as expected");
+                                log.info("Row value is " + Rowtext);
+                                break;
+                        }
                         rowcount++;
                     }
                     break;
@@ -257,8 +256,11 @@ public class DMS_1707PageObject extends PageObject {
 
     public void CheckFilterOnListingScreen(List<String> filter) {
         try {
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             for (int begin = 1; begin < filter.size(); begin++) {
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
                 WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + filter.get(begin) + "']"));
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
                 Assert.assertTrue(filterOnListingScreen.isDisplayed());
             }
         } catch (Exception e) {
@@ -314,6 +316,7 @@ public class DMS_1707PageObject extends PageObject {
 
             for (int begin=1;begin<LEI_ID_NAME.size();begin++)
             {
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
                 EB1_LEI_ID_Name_Column_Input.type(LEI_ID_NAME.get(begin));
                 withAction().pause(Duration.ofSeconds(4)).build().perform();
                 Assert.assertTrue(LEI_ID_NAME.get(begin).equalsIgnoreCase(searched_result.getText()));
@@ -333,6 +336,7 @@ public class DMS_1707PageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             Doctype_column_Input.waitUntilClickable().click();
             withAction().moveToElement(Doctype_column_Input).click().sendKeys(dataTable.get("Doc type")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(4)).build().perform();

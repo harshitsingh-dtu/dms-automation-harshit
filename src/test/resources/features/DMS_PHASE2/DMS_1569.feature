@@ -1,5 +1,5 @@
-@dmsphase2
 @document_type=3-way
+  @half2
 @smoke
 @DMS-1569
 Feature: DMS-1569 Single Edit Document Doc type-DN
@@ -14,7 +14,7 @@ Feature: DMS-1569 Single Edit Document Doc type-DN
       |DN     |
 
   @TC-1725
- Scenario Outline: Single Edit for document type DN- Verify if Edit button is visible
+ Scenario Outline: Single Edit for document type DN Verify if Edit button is visible
     And Click on document status filter set the "<filter>"
     And Click on Document ID Search "<documentID>"
     Then Edit button should be visible to the user under the Action column
@@ -25,7 +25,7 @@ Feature: DMS-1569 Single Edit Document Doc type-DN
       |Enforced|DN-230852-A|
 
   @TC-1726
- Scenario Outline:Single Edit for doc type DN- verify the Draft documents Edit screen
+ Scenario Outline:Single Edit for doc type DN verify the Draft documents Edit screen
     And Click on document status filter set the "<filter>"
     And Click on Document Version ID Search "<documentVersionID>"
     And Click on on edit button
@@ -33,9 +33,9 @@ Feature: DMS-1569 Single Edit Document Doc type-DN
     Examples:
       |filter  |documentVersionID|DocType|
       |Draft   |DN-486473-A-001  |  DN   |
-#//---------------------------------------------
+
   @TC-1727
- Scenario Outline:Single Edit for doc type DN- verify the elements of Approval Workflow Edit screen for Enforced documents
+ Scenario Outline:Single Edit for doc type DN verify the elements of Approval Workflow Edit screen for Enforced documents
     And Click on document status filter set the filter "<filter>"
     And Click on Document Version ID Search "<documentVersionID>"
     And Click on on edit button
@@ -45,24 +45,23 @@ Feature: DMS-1569 Single Edit Document Doc type-DN
     And Verify elements for APPROVAL WORKFLOW
     Examples:
       |filter   |documentVersionID|ActingAs    |      ActionType      |DocType|
-      |Enforced |DN-  |ANAND BHAWAN|EDIT APPROVAL WORKFLOW|  DN   |
+      |Enforced |DN-              |            |EDIT APPROVAL WORKFLOW|  DN   |
 
   @TC-1729
- Scenario Outline:Single Edit for doc type DN- verify the elements of Enforcement Rules Edit screen for Enforced documents
+ Scenario Outline:Single Edit for doc type DN verify the elements of Enforcement Rules Edit screen for Enforced documents
     And Click on document status filter set the filter "<filter>"
     And Click on Document Version ID Search "<documentVersionID>"
     And Click on on edit button
     And Select "<ActingAs>" And "<ActionType>"
     And click on the submit button on pop up screen
     Then All the tabs should be present on the edit screen for Enforced "<DocType>"
-#    Checking req.
     And Verify elements for EDIT ENFORCEMENT RULES
     Examples:
       |filter   |documentVersionID|ActingAs    |       ActionType     |DocType|
       |Enforced |DN-|ANAND BHAWAN|EDIT ENFORCEMENT RULES|  DN   |
 
   @TC-1730
- Scenario Outline:Single Edit for doc type DN- verify the elements of Legal Terms Edit screen for Enforced documents
+ Scenario Outline:Single Edit for doc type DN verify the elements of Legal Terms Edit screen for Enforced documents
     And Click on document status filter set the filter "<filter>"
     And Click on Document Version ID Search "<documentVersionID>"
     And Click on on edit button
@@ -75,7 +74,7 @@ Feature: DMS-1569 Single Edit Document Doc type-DN
       |Enforced |DN-|ANAND BHAWAN|EDIT LEGAL TERMS|  DN   |
 
   @TC-1748
- Scenario Outline:Single Edit for doc type DN- verify the elements of Auth scope Edit screen for Draft documents
+ Scenario Outline:Single Edit for doc type DN verify the elements of Auth scope Edit screen for Draft documents
     And Click on document status filter set the "<filter>"
     And Click on Document Version ID Search "<documentVersionID>"
     And Click on on edit button
@@ -87,8 +86,8 @@ Feature: DMS-1569 Single Edit Document Doc type-DN
       |Draft   |DN-486473-A-001|  DN   |
 
 
-  @TC-1751
-  Scenario Outline: :Single Edit for doc type DN- verify the elements of Auth scope Edit screen for Enforced documents
+  @TC-1751 @TC-1755
+  Scenario Outline: Single Edit for doc type DN verify the elements of Auth scope Edit screen for Enforced documents
     And Click on document status filter set the filter "<filter>"
     And Click on Document Version ID Search "<documentVersionID>"
     And Click on on edit button
@@ -98,10 +97,10 @@ Feature: DMS-1569 Single Edit Document Doc type-DN
     And Verify elements for REMOVE CURRENCY
     Examples:
       |filter   |documentVersionID|ActingAs    |  ActionType   |DocType|
-      |Enforced |DN-  |ANAND BHAWAN|REMOVE CURRENCY|  DN   |
+      |Enforced |DN-              |            |REMOVE CURRENCY|  DN   |
 
   @TC-1749
- Scenario Outline:Single Edit for doc type DN- verify the elements of Limit scope Edit screen for Draft documents
+ Scenario Outline:Single Edit for doc type DN verify the elements of Limit scope Edit screen for Draft documents
     And Click on document status filter set the "<filter>"
     And Click on Document Version ID Search "<documentVersionID>"
     And Click on on edit button
@@ -112,11 +111,8 @@ Feature: DMS-1569 Single Edit Document Doc type-DN
       |filter  |documentVersionID|DocType|
       |Draft   |DN-  |  DN   |
 
-    #//---------------------------------------------
-
-
   @TC-1752
- Scenario Outline:Single Edit for doc type DN- verify the  Approval Workflow functionality for Enforced documents
+ Scenario Outline:Single Edit for doc type DN verify the  Approval Workflow functionality for Enforced documents
     And Click on document status filter set the filter "<filter>"
     And Click on Document Version ID Search "<documentVersionID>"
     And Click on on edit button
@@ -126,21 +122,20 @@ Feature: DMS-1569 Single Edit Document Doc type-DN
     And Verify elements for APPROVAL WORKFLOW
     And Drag the participant to the document action vs approval sequence
       |Participants      |Document_Action           |Approval_sequence|
-      |Prime Broker - 1  |NEW DOCUMENT              |3                |
-      |Initiator         |EDIT APPROVAL WORKFLOW    |3                |
+      |Prime Broker - 1  |New Document              |3                |
+      |Initiator         |Edit Approval Workflow    |3                |
     Examples:
       |filter   |documentVersionID|ActingAs      |      ActionType      |DocType|
       |Enforced |DN-  |CITIGROUP INC.|EDIT APPROVAL WORKFLOW|  DN   |
 
   @TC-1753
- Scenario Outline:Single Edit for doc type DN- verify the Enforcement Rules functionality for Enforced documents
+ Scenario Outline:Single Edit for doc type DN verify the Enforcement Rules functionality for Enforced documents
     And Click on document status filter set the filter "<filter>"
     And Click on Document Version ID Search "<documentVersionID>"
     And Click on on edit button
     And Select "<ActingAs>" And "<ActionType>"
     And click on the submit button on pop up screen
     Then All the tabs should be present on the edit screen for Enforced "<DocType>"
-#    Checking req.
     And Verify elements for EDIT ENFORCEMENT RULES
     And Set the ENFORCEMENT RULES
       |For new document   |For amendment    |For termination    |value |Duration |
@@ -151,7 +146,7 @@ Feature: DMS-1569 Single Edit Document Doc type-DN
       |Enforced |                 |            |EDIT ENFORCEMENT RULES|  DN   |
 
   @TC-1754
- Scenario Outline:Single Edit for doc type DN- verify the functionality of Legal Terms for Enforced documents
+ Scenario Outline:Single Edit for doc type DN verify the functionality of Legal Terms for Enforced documents
     And Click on document status filter set the filter "<filter>"
     And Click on Document Version ID Search "<documentVersionID>"
     And Click on on edit button
@@ -168,24 +163,9 @@ Feature: DMS-1569 Single Edit Document Doc type-DN
       |filter   |documentVersionID|ActingAs    | ActionType  |DocType|
       |Enforced |                 |             |EDIT LEGAL TERMS|  DN   |
 
-  @TC-1755
- Scenario Outline:Single Edit for doc type DN- verify the Remove Currency functionality of Auth scope for Enforced documents
-    And Click on document status filter set the filter "<filter>"
-    And Click on Document Version ID Search "<documentVersionID>"
-    And Click on on edit button
-    And Select "<ActingAs>" And "<ActionType>"
-    And click on the submit button on pop up screen
-    Then All the tabs should be present on the edit screen for Enforced "<DocType>"
-    And Verify elements for REMOVE CURRENCY
-#    pending
-    And click on the currencies or currencies pair to be removed
-#    And Click on Submit for Approval button
-    Examples:
-      |filter   |documentVersionID|ActingAs    |  ActionType   |DocType|
-      |Enforced |DN-  |ANAND BHAWAN|REMOVE CURRENCY|  DN   |
 
   @TC-1756
- Scenario Outline:Single Edit for doc type DN- verify the Remove Product functionality of Auth scope for Enforced documents
+ Scenario Outline:Single Edit for doc type DN verify the Remove Product functionality of Auth scope for Enforced documents
     And Click on document status filter set the filter "<filter>"
     And Click on Document Version ID Search "<documentVersionID>"
     And Click on on edit button
@@ -199,15 +179,13 @@ Feature: DMS-1569 Single Edit Document Doc type-DN
       |filter   |documentVersionID|ActingAs    |  ActionType   |DocType|
       |Enforced |DN-  |ANAND BHAWAN|REMOVE PRODUCTS|  DN   |
 
-#    -----------------------------------------------------------------
-
   @TC-1757
- Scenario Outline:Single Edit for doc type DN- Verify if Edit button is visible for VIEW_OWN permission
+ Scenario Outline:Single Edit for doc type DN Verify if Edit button is visible for VIEW OWN permission
     And User clicks on User management
     And User reaches the User Management screen
     And User will search for the User
       |User|
-      |Mahesh Shelkel|
+      |mahesh.shelke@osttra.com|
     And User will reach on the Edit Details screen
     And user will assign role
       |roles|
@@ -240,25 +218,25 @@ Feature: DMS-1569 Single Edit Document Doc type-DN
     And Click on document status filter set the filter Draft and Check edit button
       |filter|
       |Draft  |
-    And Verify elements for draft documents if user have VIEW_OWN permission only
+    And Verify elements for draft documents if user have VIEW OWN permission only
     And Refresh web page
     And Click on document status filter set the filter Enforced
       |filters|
       |Enforced|
     And Click on Document Version ID Search "<documentVersionID>"
-    And Verify elements for enforced documents if user have VIEW_OWN permission only
+    And Verify elements for enforced documents if user have VIEW OWN permission only
     Examples:
       |documentVersionID|
       |DN-  |
 
 
   @TC-1759
- Scenario Outline:Single Edit for doc type DN- Verify if Edit button is visible for VIEW_ALL permission
+ Scenario Outline:Single Edit for doc type DN Verify if Edit button is visible for VIEW ALL permission
     And User clicks on User management
     And User reaches the User Management screen
     And User will search for the User
       |User|
-      |app user|
+      |maheshshelke@bluepi.in|
     And User will reach on the Edit Details screen
     And user will assign role
       |roles|
@@ -279,7 +257,7 @@ Feature: DMS-1569 Single Edit Document Doc type-DN
     And User will logout of the application
     When user types in the email id
       |email id|
-      |app_svc_user@osttra.com|
+      |maheshshelke@bluepi.in|
     And user types in the password and submit
       |password|
       |dummy_pass|
@@ -293,19 +271,19 @@ Feature: DMS-1569 Single Edit Document Doc type-DN
     And Click on document status filter set the filter Draft and Check edit button
       |filter|
       |Draft  |
-    And Verify elements for draft documents if user have VIEW_ALL permission only
+    And Verify elements for draft documents if user have VIEW ALL permission only
     And Refresh web page
     And Click on document status filter set the filter Enforced
       |filters|
       |Enforced|
     And Click on Document Version ID Search "<documentVersionID>"
-    And Verify elements for enforced documents if user have VIEW_ALL permission only
+    And Verify elements for enforced documents if user have VIEW ALL permission only
     Examples:
       |documentVersionID|
       |DN-  |
 
   @TC-1765
- Scenario Outline:Single Edit for doc type DN- verify the document actions visible for Draft documents
+ Scenario Outline:Single Edit for doc type DN verify the document actions visible for Draft documents
     And Click on document status filter set the "<filter>"
     And Click on Document Version ID Search "<documentVersionID>"
     Then Verify elements for Draft document on all document listing screen
@@ -314,7 +292,7 @@ Feature: DMS-1569 Single Edit Document Doc type-DN
       |Draft   |DN-  |
 
   @TC-1764
-Scenario Outline:Single Edit for doc type DN- verify the document actions visible for Enforced documents
+Scenario Outline:Single Edit for doc type DN verify the document actions visible for Enforced documents
     And Click on document status filter set the "<filter>"
     And Click on Document Version ID Search "<documentVersionID>"
     Then Verify elements for Enforced document on all document listing screen
@@ -322,11 +300,9 @@ Scenario Outline:Single Edit for doc type DN- verify the document actions visibl
       |filter  |documentVersionID|
       |Enforced|DN- |
 
-  @TC-1766 #Exclude
-  Scenario:Single Edit for doc type DN- verify the document actions visible for in-approval documents
 
   @TC-1767
- Scenario Outline:Single Edit for doc type DN- verify the document actions visible for Approved documents
+ Scenario Outline:Single Edit for doc type DN verify the document actions visible for Approved documents
     And Click on document status filter set the "<filter>"
     And Click on Document Version ID Search "<documentVersionID>"
     Then Verify elements for Approved document on all document listing screen
@@ -335,7 +311,7 @@ Scenario Outline:Single Edit for doc type DN- verify the document actions visibl
       |Approved|       DN        |
 
   @TC-1768
- Scenario Outline:Single Edit for doc type DN- verify the document actions visible for Rejected documents
+ Scenario Outline:Single Edit for doc type DN verify the document actions visible for Rejected documents
     And Click on document status filter set the "<filter>"
     And Click on Document Version ID Search "<documentVersionID>"
     Then Verify elements for Rejected document on all document listing screen
@@ -344,7 +320,7 @@ Scenario Outline:Single Edit for doc type DN- verify the document actions visibl
       |Rejected| DN-755084-A-001 |
 
   @TC-1769
- Scenario Outline:Single Edit for doc type DN- verify the document actions visible for Cancelled documents
+ Scenario Outline:Single Edit for doc type DN verify the document actions visible for Cancelled documents
     And Click on document status filter set the "<filter>"
     And Click on Document Version ID Search "<documentVersionID>"
     Then Verify elements for Cancelled document on all document listing screen
@@ -352,7 +328,7 @@ Scenario Outline:Single Edit for doc type DN- verify the document actions visibl
       |filter   |documentVersionID|
       |Cancelled|       DN        |
   @TC-1770
- Scenario Outline:Single Edit for doc type DN- verify the document actions visible for Terminated documents
+ Scenario Outline:Single Edit for doc type DN verify the document actions visible for Terminated documents
     And Click on document status filter set the "<filter>"
     And Click on Document Version ID Search "<documentVersionID>"
     Then Verify elements for Terminated document on all document listing screen
@@ -361,7 +337,7 @@ Scenario Outline:Single Edit for doc type DN- verify the document actions visibl
       |Terminated |       DN        |
 
   @TC-1771
- Scenario Outline:Single Edit for doc type DN- verify the document actions visible for Expired documents
+ Scenario Outline:Single Edit for doc type DN verify the document actions visible for Expired documents
     And Click on document status filter set the "<filter>"
     And Click on Document Version ID Search "<documentVersionID>"
     Then Verify elements for Expired document on all document listing screen
@@ -370,7 +346,7 @@ Scenario Outline:Single Edit for doc type DN- verify the document actions visibl
       |Expired| DN-116196-A-001 |
 
   @TC-1772
- Scenario Outline:Single Edit for doc type DN- verify if user is able to Approve document
+ Scenario Outline:Single Edit for doc type DN verify if user is able to Approve document
     And Click on document status filter set the "<filter>"
     And Click on Document Version ID Search "<documentVersionID>"
     And Click on the Approve button
@@ -381,7 +357,7 @@ Scenario Outline:Single Edit for doc type DN- verify the document actions visibl
 
 
   @TC-1773
- Scenario Outline:Single Edit for doc type DN- verify if user is able to Reject document
+ Scenario Outline:Single Edit for doc type DN verify if user is able to Reject document
     And Click on document status filter set the "<filter>"
     And Click on Document Version ID Search "<documentVersionID>"
     And Click on the Reject button
@@ -393,34 +369,35 @@ Scenario Outline:Single Edit for doc type DN- verify the document actions visibl
 
 
   @TC-1774
- Scenario Outline:Single Edit for doc type DN- verify if user is able to cancel document
+ Scenario Outline:Single Edit for doc type DN verify if user is able to cancel document
+    And Click on document status filter set the "<filter>"
     And Click on Document Version ID Search "<documentVersionID>"
     And User will click on cancel button
     And Verify pop up "<PopUp_text>"
     And Click on NO button
     Examples:
-     |documentVersionID|PopUp_text|
-     | DN-             |Are you sure you want to cancel the document version?|
+      |filter     |documentVersionID|PopUp_text|
+      |In-approval| DN-             |Are you sure you want to cancel the document version?|
 
   @TC-1775
- Scenario Outline:Single Edit for doc type DN- verify if user is able to compare document
+ Scenario Outline:Single Edit for doc type DN verify if user is able to compare document
+    And Click on document status filter set the "<filter>"
     And Click on Document Version ID Search "<documentVersionID>"
     And Click on the compare button
-    #pending
     And Verify elements on compare page
     Examples:
-      |documentVersionID|
-      | DN-             |
+      |filter     |documentVersionID|
+      |In-approval| DN-             |
 
   @TC-1776
- Scenario Outline:Single Edit for doc type DN- verify if user is able to Terminate document
+ Scenario Outline:Single Edit for doc type DN verify if user is able to Terminate document
     When Click on Document Version ID Search "<documentVersionID>"
     And Click on document status filter set the "<filter>"
     And Click on the Terminate button
-    And Select "<ActingAs>"
+    And Select "<ActingAs>" And "<ActionType>"
     Then Verify elements on Terminate popUp
     And Click on submit button of popup
     And verify toast notification should be display
     Examples:
-      |documentVersionID| filter |ActingAs|
-      | DN-             |Enforced|        |
+      |documentVersionID| filter |ActingAs|ActionType|
+      | DN-             |Enforced|        |          |

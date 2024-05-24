@@ -335,16 +335,13 @@ public class DMS_1460PageObject extends PageObject {
             Assert.fail();
         }
     }
-    public void select_LEI(DataTable table){
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+    public void select_LEI(){
         try{
             select_LEI.waitUntilClickable();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             withAction().moveToElement(select_LEI).doubleClick().sendKeys(Keys.BACK_SPACE).build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-            withAction().moveToElement(select_LEI).click().sendKeys(dataTable.get("LEI Name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().moveToElement(select_LEI).click().pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
         }
         catch (Exception e){

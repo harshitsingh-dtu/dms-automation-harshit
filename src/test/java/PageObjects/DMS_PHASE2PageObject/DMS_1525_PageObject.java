@@ -32,9 +32,9 @@ public class DMS_1525_PageObject extends PageObject
     private WebElementFacade document_tab;
     @FindBy(xpath = "//*[text()='All documents']")
     private WebElementFacade allDocument_tab;
-    @FindBy(xpath = "//ul[@class='MuiAutocomplete-listbox css-ue1yok']/li")
+    @FindBy(xpath = "//ul[contains(@class,'MuiAutocomplete-listbox')]/li")
     private List<WebElementFacade> listOfDocType;
-    @FindBy(xpath = "//p[@class='MuiTypography-root MuiTypography-body1 css-9l3uo3']")
+    @FindBy(xpath = "//p[contains(@class,'MuiTypography-root MuiTypography-body1')]")
     private WebElementFacade SearchedDocType;
     @FindBy(xpath = "//td[text()='DN']")
     private WebElementFacade DN_DocTypeFromDocList;
@@ -55,8 +55,6 @@ public class DMS_1525_PageObject extends PageObject
     private WebElementFacade resultant_document_status;
     @FindBy(xpath = "//div[text()='No Record Found']")
     private WebElementFacade no_record_found_msg;
-
-    //    19/2/2023
     @FindBy(xpath = "//button[text()='Columns Selection']")
     private WebElementFacade columns_selection_button;
     @FindBy(xpath = "//div[@class='search-add-container col-search']//input")
@@ -77,28 +75,29 @@ public class DMS_1525_PageObject extends PageObject
     private WebElementFacade search_EB_1_LEI_Name;
     @FindBy(xpath = "//tr/th[text()='EB-1 LEI Name']//button")
     private WebElementFacade search;
-
-    //    21/2/2023
     @FindBy(xpath = "//button[text()='+ Add/Edit query']")
     private WebElementFacade Add_or_Edit_query_btn;
     @FindBy(xpath = "//button[text()='+ Add query block']")
     private WebElementFacade Add_query_block_btn;
     @FindBy(xpath = "//input[@placeholder='Select field']")
     private WebElementFacade Select_input_field;
-    @FindBy(xpath = "//p[@class='MuiTypography-root MuiTypography-body1 css-9l3uo3']")
+    @FindBy(xpath = "//p[contains(@class,'MuiTypography-root MuiTypography-body1')]")
     private WebElementFacade searched_select_field_result;
     @FindBy(xpath = "//input[@placeholder='Enter query name']")
     private WebElementFacade Enter_query_name_field;
     @FindBy(xpath = "//input[@placeholder='Operators']")
     private WebElementFacade Enter_Operators_field;
-    @FindBy(xpath = "//p[@class='MuiTypography-root MuiTypography-body1 css-9l3uo3']")
+    @FindBy(xpath = "//p[contains(@class,'MuiTypography-root MuiTypography-body1')]")
     private WebElementFacade searched_Operators_field_result;
     @FindBy(xpath = "//input[@placeholder='Select value']")
     private WebElementFacade Select_value_field;
-    @FindBy(xpath = "//p[@class='MuiTypography-root MuiTypography-body1 css-9l3uo3']")
+    @FindBy(xpath = "//p[contains(@class='MuiTypography-root MuiTypography-body1')]")
     private WebElementFacade Searched_Select_value;
     @FindBy(xpath = "//button[text()='Save & Apply']")
     private WebElementFacade save_and_apply_btn;
+    @FindBy(xpath = "//tr/th[text()='Document Action']//input")
+    private WebElementFacade search_document_action;
+    Random random = new Random();
 
     public void ColumnAndColumnValueCheck(DataTable table)
     {
@@ -148,32 +147,32 @@ public class DMS_1525_PageObject extends PageObject
             withAction().pause(Duration.ofSeconds(2)).build().perform();
 
             for (int begin = 1; begin < filters.size(); begin++) {
-                Document_Type_Input.type(filters.get(begin));
+                withAction().moveToElement(Document_Type_Input).click().sendKeys(filters.get(begin)).build().perform();
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
-               Assert.assertEquals(filters.get(begin),SearchedDocType.getText());
+                Assert.assertEquals(filters.get(begin),SearchedDocType.getText());
 //                return SearchedDocType.getText();
             }
-                Document_Type_Input.clear();
+            Document_Type_Input.clear();
 
         } catch (Exception e)
         {
             log.error("Expected doc type is not present");
-           Assert.fail();
+            Assert.fail();
         }
 //        return null;
     }
 
 
     public void clickMenuButton() {
-            navigation_btn.waitUntilVisible();
-            navigation_btn.waitUntilClickable();
-            navigation_btn.click();
+        navigation_btn.waitUntilVisible();
+        navigation_btn.waitUntilClickable();
+        navigation_btn.click();
     }
 
     public void clickDocumentTab() {
-            withAction().pause(Duration.ofSeconds(3)).build().perform();
-            document_tab.waitUntilVisible().click();
-            allDocument_tab.waitUntilClickable().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        document_tab.waitUntilVisible().click();
+        allDocument_tab.waitUntilClickable().click();
     }
 
     public void select_doc_type(DataTable table) {
@@ -214,7 +213,7 @@ public class DMS_1525_PageObject extends PageObject
     }
     public void pick_and_search_random_doc_id()
     {
-        Random random = new Random();
+
         int randNumber = Math.abs(random.nextInt(10));
         withAction().pause(Duration.ofSeconds(2)).build().perform();
 
@@ -294,8 +293,9 @@ public class DMS_1525_PageObject extends PageObject
     public void verify_filters_List_From_columns_selection(List<String> filters) {
         try {
             for (int begin = 1; begin < filters.size(); begin++) {
-                columns_selection_search_box.type(filters.get(begin));
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
+                withAction().moveToElement(columns_selection_search_box).click().sendKeys(filters.get(begin)).build().perform();
+                withAction().pause(Duration.ofSeconds(4)).build().perform();
                 Assert.assertEquals(filters.get(begin), columns_selection_searched_result.getText());
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 columns_selection_search_box.clear();
@@ -308,7 +308,7 @@ public class DMS_1525_PageObject extends PageObject
 
     public void select_filters_List_From_columns_selection(List<String> filters) {
         for (int begin = 1; begin < filters.size(); begin++) {
-            columns_selection_search_box.type(filters.get(begin));
+            withAction().moveToElement(columns_selection_search_box).click().sendKeys(filters.get(begin)).build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             Assert.assertEquals(filters.get(begin), columns_selection_searched_result.getText());
             System.out.println(filters.get(begin) + "----->" + columns_selection_searched_result.getText());
@@ -335,7 +335,7 @@ public class DMS_1525_PageObject extends PageObject
         withAction().pause(Duration.ofSeconds(2)).build().perform();
 
         for (int begin = 1; begin < LEI_ID.size(); begin++) {
-            search_EB_1_LEI_ID.type(LEI_ID.get(begin));
+            withAction().moveToElement(search_EB_1_LEI_ID).click().sendKeys(LEI_ID.get(begin)).build().perform();
             withAction().pause(Duration.ofSeconds(4)).build().perform();
             Assert.assertEquals(LEI_ID.get(begin), searched_Result.getText());
             if (LEI_ID.get(begin).equals(searched_Result.getText())) {
@@ -343,6 +343,23 @@ public class DMS_1525_PageObject extends PageObject
             }
             WebElement result_EB_1_LEI_ID = getDriver().findElement(By.xpath("//td[text()='" + LEI_ID.get(begin) + "']"));
             Assert.assertEquals(LEI_ID.get(begin), result_EB_1_LEI_ID.getText());
+        }
+    }
+    public void search_document_action_on_listing_screen(List<String> doc_action) {
+
+        Utility.Horizontal_scroll(search_document_action, getDriver());
+
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        search_document_action.click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+        for (int begin = 1; begin < doc_action.size(); begin++) {
+            withAction().moveToElement(search_document_action).click().sendKeys(doc_action.get(begin)).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            Assert.assertEquals(doc_action.get(begin), searched_Result.getText());
+            if (doc_action.get(begin).equals(searched_Result.getText())) {
+                withAction().sendKeys(Keys.ARROW_DOWN).sendKeys(Keys.ENTER).build().perform();
+            }
         }
     }
 
@@ -355,7 +372,7 @@ public class DMS_1525_PageObject extends PageObject
         withAction().pause(Duration.ofSeconds(2)).build().perform();
 
         for (int begin = 1; begin < LEI_ID.size(); begin++) {
-            search_EB_1_LEI_ID.type(LEI_ID.get(begin));
+            withAction().moveToElement(search_EB_1_LEI_ID).click().sendKeys(LEI_ID.get(begin)).build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             Assert.assertEquals(LEI_ID.get(begin), searched_Result.getText());
             if (LEI_ID.get(begin).equals(searched_Result.getText())) {
@@ -372,7 +389,7 @@ public class DMS_1525_PageObject extends PageObject
         withAction().pause(Duration.ofSeconds(2)).build().perform();
 
         for (int begin = 1; begin < LEI_Name.size(); begin++) {
-            search_EB_1_LEI_Name.type(LEI_Name.get(begin));
+            withAction().moveToElement(search_EB_1_LEI_Name).click().sendKeys(LEI_Name.get(begin)).build().perform();
             withAction().pause(Duration.ofSeconds(4)).build().perform();
             Assert.assertEquals(LEI_Name.get(begin), searched_Result.getText());
             if (LEI_Name.get(begin).equals(searched_Result.getText())) {
@@ -392,7 +409,7 @@ public class DMS_1525_PageObject extends PageObject
         withAction().pause(Duration.ofSeconds(2)).build().perform();
 
         for (int begin = 1; begin < LEI_Name.size(); begin++) {
-            search_EB_1_LEI_Name.type(LEI_Name.get(begin));
+            withAction().moveToElement(search_EB_1_LEI_Name).click().sendKeys(LEI_Name.get(begin)).build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             Assert.assertEquals(LEI_Name.get(begin), searched_Result.getText());
             if (LEI_Name.get(begin).equals(searched_Result.getText())) {
@@ -423,7 +440,7 @@ public class DMS_1525_PageObject extends PageObject
 
         try {
             for (int begin = 1; begin < filters.size(); begin++) {
-                Select_input_field.type(filters.get(begin));
+                withAction().moveToElement(Select_input_field).click().sendKeys(filters.get(begin)).build().perform();
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 Assert.assertEquals(filters.get(begin), searched_select_field_result.getText());
                 Select_input_field.clear();
@@ -474,7 +491,7 @@ public class DMS_1525_PageObject extends PageObject
 
         try {
             for (int begin = 1; begin < value.size(); begin++) {
-                Select_value_field.type(value.get(begin));
+                withAction().moveToElement(Select_value_field).click().sendKeys(value.get(begin)).build().perform();
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 Assert.assertEquals(value.get(begin), Searched_Select_value.getText());
                 Select_value_field.clear();

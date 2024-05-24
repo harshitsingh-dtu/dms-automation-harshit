@@ -57,7 +57,8 @@ public class DMS_1707Step extends PageObject {
     public void User_clicks_on_Apply_and_reach_the_all_documents_listing_screen() {
         Assert.assertTrue(dms1707PageObject.getSaveAndApply_button().isVisible());
         dms1707PageObject.getSaveAndApply_button().click();
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
+        dms1707PageObject.getCreatenewDocument_button().waitUntilVisible();
         Assert.assertTrue(dms1707PageObject.getCreatenewDocument_button().isVisible());
 
     }
@@ -104,6 +105,7 @@ public class DMS_1707Step extends PageObject {
 
     @When("User Click on Column Selection button")
     public void User_Click_on_Column_Selection_button(){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(dms1707PageObject.getColumnsSelection_button().isVisible());
         dms1707PageObject.getColumnsSelection_button().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();

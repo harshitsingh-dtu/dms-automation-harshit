@@ -25,7 +25,7 @@ Feature: Validate the Approval Matrix permissions
       |password|
       |Dummy@123456|
     When User is on the create approval matrix screen
-    And user can see and able to fill organization filter,LEI filter,org type filter,doc type filter in all the fields
+    And User can see and able to fill organization filter LEI filter org type filter doc type filter in all the fields
       | organization filter | LEI filter   | org type filter | doc type filter |
       |CITIGROUP INC.     |CITIGROUP INC.     |PB             |4 Way          |
     Then User organisation name is same as selected organisation name

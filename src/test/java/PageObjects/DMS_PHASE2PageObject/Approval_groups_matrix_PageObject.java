@@ -2,11 +2,12 @@ package PageObjects.DMS_PHASE2PageObject;
 
 import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;
+import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import lombok.Data;
-import lombok.extern.slf4j.Slf4j;
+
 import org.junit.Assert;
 
 import java.time.Duration;

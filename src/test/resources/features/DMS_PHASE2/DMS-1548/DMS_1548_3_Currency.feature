@@ -1,12 +1,11 @@
-@dmsphase2
 @document_type=3-way
 @smoke
 @DMS-1548
-
+@half1
 Feature: DMS-1548 As a user, I should be able to view new roles as per the document type
 #=======================================Currency==============================================
        @TC-1862
-       Scenario:Doc type DN- Validate 'EDIT_ALL' role for Currency
+       Scenario:Doc type DN- Validate EDIT_ALL role for Currency
          Given User is on document listing screen
          And User clicks on User management
          And User reaches the User Management screen
@@ -41,11 +40,11 @@ Feature: DMS-1548 As a user, I should be able to view new roles as per the docum
          And User is on the Dashboard page and navigate to Currency Group
          And select max Records per page
          And Verify update button is enabled for all Currency groups
-         And User will select Currency groups belongs to User's parent org and click update button for it
+         And User will select Currency groups belongs to Users parent org and click update button for it
          And Remove Currency from currency group and submit
 
        @TC-1861
-       Scenario:Doc type DN- Validate 'EDIT_OWN' role for Currency
+       Scenario:Doc type DN- Validate EDIT_OWN role for Currency
          Given User is on document listing screen
          And User clicks on User management
          And User reaches the User Management screen
@@ -75,11 +74,11 @@ Feature: DMS-1548 As a user, I should be able to view new roles as per the docum
            |password|
            |Dummy@1234|
          And User is on the Dashboard page and navigate to Currency Group
-         And User will select Currency groups belongs to User's parent org and click update button for it
+         And User will select Currency groups belongs to Users parent org and click update button for it
          And Remove Currency from currency group and submit
 
        @TC-1860
-       Scenario:Doc type DN- Validate 'VIEW_ALL' role for Currency
+       Scenario:Doc type DN- Validate VIEW_ALL role for Currency
          Given User is on document listing screen
          And User clicks on User management
          And User reaches the User Management screen
@@ -116,7 +115,7 @@ Feature: DMS-1548 As a user, I should be able to view new roles as per the docum
          And Verify update button is enabled for all Currency groups
 
        @TC-1859
-       Scenario:Doc type DN- Validate 'VIEW_OWN' role for Currency
+       Scenario:Doc type DN- Validate VIEW_OWN role for Currency
          Given User is on document listing screen
          And User clicks on User management
          And User reaches the User Management screen
@@ -152,7 +151,7 @@ Feature: DMS-1548 As a user, I should be able to view new roles as per the docum
 
 
   @TC-1858
-       Scenario:Doc type DN- Validate 'CREATE_ALL' role for Currency
+       Scenario:Doc type DN- Validate CREATE_ALL role for Currency
          Given User is on document listing screen
          And User clicks on User management
          And User reaches the User Management screen
@@ -194,7 +193,7 @@ Feature: DMS-1548 As a user, I should be able to view new roles as per the docum
          And Select currencies click on submit button
 
        @TC-1857
-       Scenario:Doc type DN- Validate 'CREATE_OWN' role for Currency
+       Scenario:Doc type DN- Validate CREATE_OWN role for Currency
          Given User is on document listing screen
          And User clicks on User management
          And User reaches the User Management screen

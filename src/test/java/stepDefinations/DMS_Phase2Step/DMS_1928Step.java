@@ -122,6 +122,7 @@ public class DMS_1928Step extends PageObject {
         Assert.assertTrue(dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getApproveButton().isVisible());
         dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getApproveButton().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
+        dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getMessageforUpdateStatus().waitUntilVisible();
         Assert.assertTrue(dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getMessageforUpdateStatus().getText().contains("Document request status updated"));
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         Assert.assertTrue(dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject.getApprovalAccessRequest_text().isVisible());

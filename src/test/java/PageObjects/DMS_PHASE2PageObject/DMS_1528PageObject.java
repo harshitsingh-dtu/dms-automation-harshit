@@ -204,20 +204,23 @@ public class DMS_1528PageObject extends PageObject{
 
     public void casesensitivityforDoctype(List<String> Doctype){
         try{
-        for (int begin=1;begin<Doctype.size();begin++){
-            doctypeDropdown.clear();
-            doctypeDropdown.type(Doctype.get(begin));
-            if (fourWaydoctypefromdropdown.isVisible()){
-                Assert.assertTrue(fourWaydoctypefromdropdown.isVisible());
-                log.info("Doctype 4 Way is found for input " +Doctype.get(begin));
-            } else if(DNdoctypefromdropdown.isVisible()){
-                Assert.assertTrue(DNdoctypefromdropdown.isVisible());
-                log.info("Doctype DN is found for input " +Doctype.get(begin));
-            }else {
-                Assert.assertTrue(nooptionfordoctype.isVisible());
-                log.info("please enter valid Doctype there is no option for Doctype" +Doctype.get(begin));
+            for (int begin=1;begin<Doctype.size();begin++){
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                doctypeDropdown.type(Doctype.get(begin));
+                if (fourWaydoctypefromdropdown.isVisible()){
+                    Assert.assertTrue(fourWaydoctypefromdropdown.isVisible());
+                    log.info("Doctype 4 Way is found for input " +Doctype.get(begin));
+                } else if(DNdoctypefromdropdown.isVisible()){
+                    Assert.assertTrue(DNdoctypefromdropdown.isVisible());
+                    log.info("Doctype DN is found for input " +Doctype.get(begin));
+                }
+                else {
+                    Assert.assertTrue(nooptionfordoctype.isVisible());
+                    log.info("please enter valid Doctype there is no option for Doctype" +Doctype.get(begin));
+                }
+                doctypeDropdown.clear();
             }
-        }}catch (Exception e){
+        }catch (Exception e){
             log.error("There is something wrong for finding document " +e);
             Assert.fail();
         }
@@ -348,7 +351,6 @@ public class DMS_1528PageObject extends PageObject{
 
     public void reachEnforcementrulepage(){
         try{
-
             if (Alert_Message_for_ApprovalMatrix.getText().contains("Approval Matrix Not Found for Lei Name")){
                 List<WebElementFacade> elements = findAll("//div[@class='card']//*[name()='svg']");
                 int size = elements.size();

@@ -1,14 +1,13 @@
-@dmsphase2
 @document_type=3-way
 @smoke
 @DMS-1548
-
-Feature: DMS-1548 As a user, I should be able to view new roles as per the document type
+@half1
+Feature: DMS 1548 As a user I should be able to view new roles as per the document type
 
 #=======================================Approval Matrix==============================================
 
  @TC-1884
-Scenario:Doc type DN- Validate 'VIEW_ALL' role for Approval Matrix
+Scenario:Doc type DN- Validate VIEW ALL role for Approval Matrix
   Given User is on document listing screen
   And User clicks on User management
   And User reaches the User Management screen
@@ -45,7 +44,7 @@ Scenario:Doc type DN- Validate 'VIEW_ALL' role for Approval Matrix
 
 
   @TC-1883
- Scenario:Doc type DN- Validate 'VIEW_OWN' role for Approval Matrix
+ Scenario:Doc type DN- Validate VIEW OWN role for Approval Matrix
      Given User is on document listing screen
      And User clicks on User management
      And User reaches the User Management screen

@@ -1,6 +1,7 @@
 package stepDefinations.DMS_Phase2Step;
 
 import PageObjects.DMS_PHASE2PageObject.DMS_1570PageObject;
+import PageObjects.DMS_PHASE2PageObject.DMS_1571PageObject;
 import PageObjects.DMS_PHASE2PageObject.DMS_1767PageObject;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
@@ -22,6 +23,7 @@ public class DMS_1570Step extends PageObject {
     DMS_1570PageObject DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject;
 
     DMS_1767PageObject DMS1767RequestsDocumentCreationPageObject;
+    DMS_1571PageObject dms1571PageObject;
 
     @Then("User will be able to see role mapping dropdown")
     public void User_will_be_able_to_see_role_mapping_dropdown(){
@@ -161,7 +163,7 @@ public class DMS_1570Step extends PageObject {
     }
     @Then("User fills in the Group name,Organization,Doc type,LEI's,Org type")
     public void User_fills_in_the_Group_name_Organization_Doc_type_LEI_s_Org_type(DataTable table){
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.user_fills_the_group_name(table);
+        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.user_fills_the_group_name();
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.user_fills_the_organization_name();
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.user_fills_the_doc_type(table);
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.user_fills_the_leis();
@@ -200,7 +202,7 @@ public class DMS_1570Step extends PageObject {
     public void Check_if_User_will_be_able_to_see_notification_in_the_dialogue_box_for_removing_the_approval_group_from_the_approval_matrix(){
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.notificationRemoveApprovalGroup_ApprovalMatrix_dialogueBox();
     }
-    @Then("User will click on +Create new document button and redirected to Create new document screen")
+    @Then("User will click on Create new document button and redirected to Create new document screen")
     public void User_will_click_on_Create_new_document_button_and_redirected_to_Create_new_document_screen(){
         withAction().pause(Duration.ofSeconds(4)).build().perform();
         Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getCreateNewDocument_Button().isVisible());
@@ -225,22 +227,20 @@ public class DMS_1570Step extends PageObject {
         }
         Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getClient1Filter().isVisible());
     }
-    @And("User will select parties all required parties")
-    public void User_will_select_parties_all_required_parties(DataTable table){
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.EnterPrimeBroker1(table);
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.randomEnterExecutingBroker1();
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.randomEnterClient1();
-    }
+
+
     @And("User will select document template from document template dropdown")
-    public void User_will_select_document_template_from_document_template_dropdown(DataTable table){
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.SelectDocumentTemplate(table);
+    public void User_will_select_document_template_from_document_template_dropdown(){
+        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.SelectDocumentTemplate();
         withAction().pause(Duration.ofSeconds(4)).build().perform();
     }
     @And("user will click on next button and redirected to edit document screen")
     public void user_will_click_on_next_button_and_redirected_to_edit_document_screen(){
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getNext_button().isVisible());
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getNext_button().click();
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(9)).build().perform();
+        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getEditDocument_text().waitUntilVisible();
         Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getEditDocument_text().isVisible());
     }
     @And("user is able to see approval workflow tab and their respective information")
@@ -254,18 +254,6 @@ public class DMS_1570Step extends PageObject {
         Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getClient1_button().isVisible());
         Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getApprovalworkflow_table().isVisible());
     }
-
-    @And("user will click on next button and redirected to Enforcement rule tab")
-    public void user_will_click_on_next_button_and_redirected_to_Enforcement_rule_tab(){
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getNext_button().click();
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.reachEnforcementRulePage();
-        withAction().pause(Duration.ofSeconds(4)).click();
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getForNewDocument_text().waitUntilVisible();
-        Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getForNewDocument_text().isVisible());
-        Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getForAmendment_text().isVisible());
-        Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getForTermination_text().isVisible());
-    }
     @And("User will select Enforcement rule for new document for amendment and for termination")
     public void User_will_select_Enforcement_rule_for_new_document_for_amendment_and_for_termination(DataTable table){
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.provideEnforcementrulefornewdoctype(table);
@@ -276,7 +264,8 @@ public class DMS_1570Step extends PageObject {
     public void User_will_click_on_the_next_button_and_reached_the_Legal_term_Screen(){
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getNext_button().click();
         withAction().pause(Duration.ofSeconds(10)).build().perform();
-        Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getConnecteduser_text().isVisible());
+        getDMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject().getTextBoxLegalTerms().waitUntilVisible();
+        Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getTextBoxLegalTerms().isVisible());
     }
     @And("User will click on preview and submit button")
     public void User_will_click_on_preview_and_submit_button(){

@@ -7,6 +7,7 @@ import PageObjects.DMS_PHASE2PageObject.Bulk_Edit_Document_Doc_type_DN_PageObjec
 import PageObjects.DMS_PHASE2PageObject.DMS_1525_PageObject;
 import PageObjects.DMS_PHASE2PageObject.DMS_1708_PageObject;
 
+import java.time.Duration;
 import java.util.List;
 
 public class DMS_1708_Step extends PageObject
@@ -16,7 +17,7 @@ public class DMS_1708_Step extends PageObject
 
 
 
-    @And("Verify error msg if user haven't DN roles assign and user is going to select DN doc type")
+    @And("Verify error msg if user havent DN roles assign and user is going to select DN doc type")
     public void verifyErrorMsgIfUserHavenTDNRolesAssignAndUserIsGoingToSelectDNDocType(List<String> document_type)
     {
         DMS_1708.select_doc_type_while_assigning_LEI(document_type);
@@ -24,22 +25,23 @@ public class DMS_1708_Step extends PageObject
 
     }
 
-    @And("Verify error msg if user haven't four way roles assign and user is going to select four way doc type")
+    @And("Verify error msg if user havent four way roles assign and user is going to select four way doc type")
     public void verifyErrorMsgIfUserHavenTFourWayRolesAssignAndUserIsGoingToSelectfourwayDocType(List<String> document_type)
     {
         DMS_1708.select_doc_type_while_assigning_LEI(document_type);
         Assert.assertEquals("The user doesn't have access to this document type.".toLowerCase(),DMS_1708.getToast_msg().getText().toLowerCase());
     }
 
-    @And("Verify DN_LEIOrgtype Mapping should NOT Added on user management update screen")
+    @And("Verify DN LEIOrgtype Mapping should NOT Added on user management update screen")
     public void verifyDN_LEIOrgtypeMappingShouldNOTAddedOnUserManagementUpdateScreen()
     {
         Assert.assertFalse(DMS_1708.getAssigned_LEI_with_DN().isVisible());
     }
 
-    @And("Verify four Way_LEIOrgtype Mapping should NOT Added on user management update screen")
+    @And("Verify four Way LEIOrgtype Mapping should NOT Added on user management update screen")
     public void verifyFourWay_LEIOrgtypeMappingShouldNOTAddedOnUserManagementUpdateScreen()
     {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertFalse(DMS_1708.getAssigned_LEI_with_4W().isVisible());
     }
 

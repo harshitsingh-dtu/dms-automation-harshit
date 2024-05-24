@@ -127,7 +127,7 @@ public class ApprovalgroupPageObject extends PageObject {
 //            Assert.assertTrue((action_col.getText()).trim().equalsIgnoreCase("Action"));
 
         }catch (AssertionError e){
-            log.warn("Not all the elements are present on the screen -->"+ e);
+            log.error("Not all the elements are present on the screen -->"+ e);
             Assert.fail();
         }
     }

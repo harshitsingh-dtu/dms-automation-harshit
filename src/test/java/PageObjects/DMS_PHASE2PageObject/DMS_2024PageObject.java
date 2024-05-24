@@ -9,13 +9,14 @@ import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 
 import java.time.Duration;
 import java.util.*;
 
-import static java.util.List.of;
+
 import static org.junit.Assert.assertEquals;
 
 
@@ -36,8 +37,8 @@ public class DMS_2024PageObject extends PageObject {
     private WebElementFacade AddFundsText_onSideWindow;
 //    @FindBy(xpath = "//header[text()='Add Funds']/following-sibling::div/div")//div[text()='Search & add fund']
 //    private WebElementFacade SearchandAddfund_Input_Filter_onSideWindow;
-    @FindBy(xpath = "//div[text()='Search & add fund']")
-    private WebElementFacade SearchandAddfund_Input_Filter_onSideWindow;
+    @FindBy(xpath = "//header[text()='Add Funds' ]//following::input[@class='lp-copy-sel__input']")
+    private WebElementFacade SearchandAddfund_Input_Filter_onSideWindow;  //div[text()='Search & add fund']
     @FindBy(xpath = "//div[text()='Fund name']")
     private WebElementFacade FundNameText_onSideWindow;
     @FindBy(xpath = "//input[@placeholder='Search by id or name']")
@@ -50,7 +51,7 @@ public class DMS_2024PageObject extends PageObject {
     private WebElementFacade CrossButton_On_FundSideWindow;
     @FindBy(xpath = "//div[@class='doc-fund-list ']//h5[text()='No Record Found']")
     private WebElementFacade NO_Record_Found_On_FundSideWindow;
-    @FindBy(xpath = "//div[@class='select-menu-container']")
+    @FindBy(xpath = "//div[@class='custom-input-option  focused  css-d7l1ni-option']") ////div[@class='select-menu-container']
     private WebElementFacade Searched_result_for_LEI_IDorLEI_NAME;
     @FindBy(xpath = "//button[text()='Add']")
     private WebElementFacade AddButton;
@@ -78,7 +79,7 @@ public class DMS_2024PageObject extends PageObject {
 
 
 
-
+// need look
     public void SearchforLEIID_or_LEI_NAME(List<String> LEIIDorLEIName) {
 
         try {
@@ -88,7 +89,11 @@ public class DMS_2024PageObject extends PageObject {
                 withAction().moveToElement(SearchandAddfund_Input_Filter_onSideWindow).click().sendKeys(LEIIDorLEIName.get(begin)).pause(Duration.ofSeconds(2)).build().perform();
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 Assert.assertTrue(Searched_result_for_LEI_IDorLEI_NAME.getText().contains(LEIIDorLEIName.get(begin)));
-                withAction().moveToElement(SearchandAddfund_Input_Filter_onSideWindow).click().sendKeys(Keys.END).keyDown(Keys.SHIFT).sendKeys(Keys.HOME).keyUp(Keys.SHIFT).sendKeys(Keys.DELETE).perform();
+                log.info("assert pass to compare data");
+//
+                JavascriptExecutor jsExecutor = (JavascriptExecutor) getDriver();
+                jsExecutor.executeScript("arguments[0].value='';", SearchandAddfund_Input_Filter_onSideWindow);
+
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
             }
         } catch (Exception e) {
@@ -189,7 +194,7 @@ public class DMS_2024PageObject extends PageObject {
         }
     }
 
-
+// need look
     public void CheckAddButtonforNewLEIID_or_LEI_NAME(List<String> LEIIDorLEIName) {
 
         try {
@@ -200,7 +205,11 @@ public class DMS_2024PageObject extends PageObject {
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 Assert.assertTrue(Searched_result_for_LEI_IDorLEI_NAME.getText().contains(LEIIDorLEIName.get(begin)));
                 Assert.assertTrue(AddButton.isVisible());
-                withAction().moveToElement(SearchandAddfund_Input_Filter_onSideWindow).click().sendKeys(Keys.END).keyDown(Keys.SHIFT).sendKeys(Keys.HOME).keyUp(Keys.SHIFT).sendKeys(Keys.DELETE).perform();
+                log.info("add button Asser is working");
+//                withAction().moveToElement(SearchandAddfund_Input_Filter_onSideWindow).click().sendKeys(Keys.END).keyDown(Keys.SHIFT).sendKeys(Keys.HOME).keyUp(Keys.SHIFT).sendKeys(Keys.DELETE).perform();
+                JavascriptExecutor jsExecutor = (JavascriptExecutor) getDriver();
+                jsExecutor.executeScript("arguments[0].value='';", SearchandAddfund_Input_Filter_onSideWindow);
+
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
             }
         } catch (Exception e) {
@@ -224,7 +233,11 @@ public class DMS_2024PageObject extends PageObject {
                 AddButton.waitUntilClickable().click();
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 Assert.assertTrue(SelectedFundsinAddedList.getText().contains(Funds.get(begin)));
-                withAction().moveToElement(SearchandAddfund_Input_Filter_onSideWindow).click().sendKeys(Keys.END).keyDown(Keys.SHIFT).sendKeys(Keys.HOME).keyUp(Keys.SHIFT).sendKeys(Keys.DELETE).perform();
+
+                JavascriptExecutor jsExecutor = (JavascriptExecutor) getDriver();
+                jsExecutor.executeScript("arguments[0].value='';", SearchandAddfund_Input_Filter_onSideWindow);
+
+//                withAction().moveToElement(SearchandAddfund_Input_Filter_onSideWindow).click().sendKeys(Keys.END).keyDown(Keys.SHIFT).sendKeys(Keys.HOME).keyUp(Keys.SHIFT).sendKeys(Keys.DELETE).perform();
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
             }
         } catch (Exception e) {
@@ -436,7 +449,10 @@ public class DMS_2024PageObject extends PageObject {
                 AddButton.waitUntilClickable().click();
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 Assert.assertTrue(SelectedFundsinAddedList.getText().contains(Funds.get(begin)));
-                withAction().moveToElement(SearchandAddfund_Input_Filter_onSideWindow).click().sendKeys(Keys.END).keyDown(Keys.SHIFT).sendKeys(Keys.HOME).keyUp(Keys.SHIFT).sendKeys(Keys.DELETE).perform();
+
+                JavascriptExecutor jsExecutor = (JavascriptExecutor) getDriver();
+                jsExecutor.executeScript("arguments[0].value='';", SearchandAddfund_Input_Filter_onSideWindow);
+//                withAction().moveToElement(SearchandAddfund_Input_Filter_onSideWindow).click().sendKeys(Keys.END).keyDown(Keys.SHIFT).sendKeys(Keys.HOME).keyUp(Keys.SHIFT).sendKeys(Keys.DELETE).perform();
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
             }
             String AddedFundsforClient1 = SelectedFundsinAddedList.getText();

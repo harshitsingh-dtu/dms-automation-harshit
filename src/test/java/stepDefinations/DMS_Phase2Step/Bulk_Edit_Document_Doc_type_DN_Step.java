@@ -8,6 +8,7 @@ import org.junit.Assert;
 import PageObjects.DMS_PHASE2PageObject.Bulk_Edit_Document_Doc_type_DN_PageObject;
 import PageObjects.DMS_PHASE2PageObject.DMS_1525_PageObject;
 
+import java.time.Duration;
 import java.util.List;
 
 public class Bulk_Edit_Document_Doc_type_DN_Step extends PageObject
@@ -52,6 +53,7 @@ public class Bulk_Edit_Document_Doc_type_DN_Step extends PageObject
     @Then("User is able to see Bulk Actions list Approve,Reject,Edit,Terminate")
     public void userIsAbleToSeeBulkActionsListApproveRejectEditTerminate()
     {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertTrue(bulkEditDocumentDocTypeDnPageObject.getBulk_action_Approve_btn().isEnabled());
         Assert.assertTrue(bulkEditDocumentDocTypeDnPageObject.getBulk_action_Reject_btn().isEnabled());
         Assert.assertTrue(bulkEditDocumentDocTypeDnPageObject.getBulk_action_edit_btn().isEnabled());
@@ -142,6 +144,8 @@ public class Bulk_Edit_Document_Doc_type_DN_Step extends PageObject
     {
         Assert.assertTrue(bulkEditDocumentDocTypeDnPageObject.getBulk_action_popup_next_button().isEnabled());
         bulkEditDocumentDocTypeDnPageObject.getBulk_action_popup_next_button().click();
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
+
     }
 
     @And("Select document type DN on Terminate popup")
@@ -174,6 +178,7 @@ public class Bulk_Edit_Document_Doc_type_DN_Step extends PageObject
     @And("Verify elements for Terminate bulk action")
     public void verifyElementsForTerminateBulkAction(List<String> columns_list)
     {
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
         Assert.assertTrue(bulkEditDocumentDocTypeDnPageObject.getColumns_selection_button().isVisible());
         Assert.assertTrue(bulkEditDocumentDocTypeDnPageObject.getSelect_all_checkbox().isVisible());
         bulkEditDocumentDocTypeDnPageObject.check_columns_selection_list(columns_list);
@@ -265,6 +270,7 @@ public class Bulk_Edit_Document_Doc_type_DN_Step extends PageObject
     {
         Assert.assertTrue(bulkEditDocumentDocTypeDnPageObject.getBulk_action_popup_next_button().isEnabled());
         bulkEditDocumentDocTypeDnPageObject.getBulk_action_popup_next_button().click();
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
     }
 
     @And("Verify elements for edit bulk action")
@@ -357,6 +363,7 @@ public class Bulk_Edit_Document_Doc_type_DN_Step extends PageObject
     @And("Click on the Check box for the documents that needs to be edit")
     public void clickOnTheCheckBoxForTheDocumentsThatNeedsToBeEdit()
     {
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
         //        if doc is present take doc id select that doc id
         if (!Validation_of_Document_Listing_screen_for_Doc.getNo_record_found_msg().isVisible())
         {

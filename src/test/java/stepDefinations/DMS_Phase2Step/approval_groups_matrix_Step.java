@@ -33,8 +33,8 @@ public class approval_groups_matrix_Step extends PageObject {
             log.info("Create approval group button is not visible");
         }
         @Then("User fills in the Group name and Organization name")
-        public void User_fills_in_the_Group_name_and_Organization_name(DataTable table){
-            DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.user_fills_the_group_name(table);
+        public void User_fills_in_the_Group_name_and_Organization_name(){
+            DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.user_fills_the_group_name();
             DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.user_fills_the_organization_name();
         }
         @And("Click on Doc type filter then user should not be able to see DN doc type")
@@ -66,7 +66,7 @@ public class approval_groups_matrix_Step extends PageObject {
     }
     @Then("User fills in the Group name,Organization and Doc type")
     public void User_fills_in_the_Group_name_Organization_and_Doc_type(DataTable table){
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.user_fills_the_group_name(table);
+        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.user_fills_the_group_name();
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.user_fills_the_organization_name();
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.user_fills_the_doc_type(table);
     }
@@ -119,7 +119,7 @@ public class approval_groups_matrix_Step extends PageObject {
         approval_groups_matrix_PageObject.getDoc_type_box().waitUntilClickable();
         approval_groups_matrix_PageObject.getDoc_type_box().click();
     }
-    @Then("User should not be able to see 4 Way in dropdown")
+    @Then("User should not be able to see Four Way in dropdown")
     public void User_should_not_be_able_to_see_4_Way_in_dropdown(){
         Assert.assertFalse(approval_groups_matrix_PageObject.getFourWay_text().isVisible());
         log.info("4 Way is not visible in the dropdown");

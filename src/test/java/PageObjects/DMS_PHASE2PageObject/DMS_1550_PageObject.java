@@ -65,8 +65,13 @@ public class DMS_1550_PageObject extends PageObject
     private WebElementFacade Delete_btn_on_listing_screen;
     @FindBy(xpath = "//tbody/tr")
     private List<WebElementFacade> list_of_docs_on_listing_screen;
+    @FindBy(xpath ="//div[@class='lei-org-title']//input[@placeholder='Select Org Type']")
+    private WebElementFacade search_org_Type_from_assign_lei;
+
     public void Assign_LEI_with_4W_doc_type()
-    {
+    {withAction().moveToElement(search_org_Type_from_assign_lei).click().sendKeys("PB").pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.ENTER).build().perform();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+
         if (!Assigned_LEI_with_4W.isVisible())
         {
             doctype.waitUntilClickable();
@@ -76,11 +81,12 @@ public class DMS_1550_PageObject extends PageObject
             withAction().moveToElement(search_LEI).click().pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             //OrgType
-            withAction().moveToElement(search_orgType).pause(Duration.ofSeconds(2)).click().pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().moveToElement(search_orgType).pause(Duration.ofSeconds(2)).click().sendKeys("PB").pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             withAction().moveToElement(add_btn).click().pause(Duration.ofSeconds(3)).build().perform();
 
         }
+        search_org_Type_from_assign_lei.clear();
     }
 
     public void ColumnAndColumnValueCheck(DataTable table){

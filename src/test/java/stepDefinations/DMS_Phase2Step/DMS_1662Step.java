@@ -52,7 +52,8 @@ public class DMS_1662Step extends PageObject {
     @And("User will click on View detail button and redirected to Batch details Screen")
     public void User_will_click_on_View_detail_button_and_redirected_to_Batch_details_Screen(){
        Assert.assertTrue(dms1662_PageObject.getViewDetail_button().isVisible());
-        withAction().pause(Duration.ofSeconds(4)).build().perform();
+        dms1662_PageObject.getViewDetail_button().click();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         Assert.assertTrue(dms1662_PageObject.getBatchDetail_text().isVisible());
     }
 

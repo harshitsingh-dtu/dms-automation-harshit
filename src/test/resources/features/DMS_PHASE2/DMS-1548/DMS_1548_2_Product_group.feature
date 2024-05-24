@@ -1,12 +1,11 @@
-@dmsphase2
 @document_type=3-way
 @smoke
 @DMS-1548
-
-Feature: DMS-1548 As a user, I should be able to view new roles as per the document type
+@half1
+Feature: DMS-1548 As a user I should be able to view new roles as per the document type
 #=======================================Product Group==============================================
       @TC-1868
-      Scenario:Doc type DN- Validate 'EDIT_ALL' role for product group
+      Scenario:Doc type DN- Validate EDIT ALL role for product group
         Given User is on document listing screen
         And User clicks on User management
         And User reaches the User Management screen
@@ -41,15 +40,15 @@ Feature: DMS-1548 As a user, I should be able to view new roles as per the docum
         And User is on the Dashboard page and navigate to Product Group
         And select max Records per page
         And Verify update button is enabled for all product groups
-        And User will select product groups belongs to User's parent org and click update button for it
+        And User will select product groups belongs to Users parent org and click update button for it
         And User will add product line and Submit
         And select max Records per page
-        And User will select product groups which is not belongs to User's parent org and click update button for it
+        And User will select product groups which is not belongs to Users parent org and click update button for it
         Then User will add product line and Submit
         Then Check User is on product groups listing screen
 
       @TC-1867
-      Scenario:Doc type DN- Validate 'EDIT_OWN' role for product group
+      Scenario:Doc type DN Validate EDIT OWN role for product group
         Given User is on document listing screen
         And User clicks on User management
         And User reaches the User Management screen
@@ -80,12 +79,12 @@ Feature: DMS-1548 As a user, I should be able to view new roles as per the docum
           |Dummy@1234|
         And User is on the Dashboard page and navigate to Product Group
         And Verify update button is enabled for all product groups
-        And User will select product groups belongs to User's parent org and click update button for it
+        And User will select product groups belongs to Users parent org and click update button for it
         Then User will add product line and Submit
         Then Check User is on product groups listing screen
 
         @TC-1865
-         Scenario:Doc type DN- Validate 'VIEW_OWN' role for product group
+         Scenario:Doc type DN Validate VIEW OWN role for product group
           Given User is on document listing screen
           And User clicks on User management
           And User reaches the User Management screen
@@ -120,7 +119,7 @@ Feature: DMS-1548 As a user, I should be able to view new roles as per the docum
           Then Verify user can see product groups of other Orgs
 
   @TC-1864
-  Scenario:Doc type DN- Validate 'CREATE_ALL' role for product group
+  Scenario:Doc type DN Validate CREATE ALL role for product group
     Given User is on document listing screen
     And User clicks on User management
     And User reaches the User Management screen
@@ -163,7 +162,7 @@ Feature: DMS-1548 As a user, I should be able to view new roles as per the docum
 
 
   @TC-1863
-  Scenario:Doc type DN- Validate 'CREATE_OWN' role for product group
+  Scenario:Doc type DN Validate CREATE OWN role for product group
     Given User is on document listing screen
     And User clicks on User management
     And User reaches the User Management screen
@@ -203,7 +202,7 @@ Feature: DMS-1548 As a user, I should be able to view new roles as per the docum
 
 
   @TC-1866
-      Scenario:Doc type DN- Validate 'VIEW_ALL' role for product group
+      Scenario:Doc type DN Validate VIEW AL role for product group
         Given User is on document listing screen
         And User clicks on User management
         And User reaches the User Management screen

@@ -1,13 +1,12 @@
-@dmsphase2
 @document_type=3-way
 @smoke
 @DMS-1548
-
-Feature: DMS-1548 As a user, I should be able to view new roles as per the document type
+@half1
+Feature: DMS1548 As a user, I should be able to view new roles as per the document type
 #=======================================User Management==============================================
 
   @TC-1828
-  Scenario:Validate the role 'EDIT_ALL' for User Management
+  Scenario:Validate the role EDIT ALL for User Management
     Given User is on document listing screen
     And User clicks on User management
     And User reaches the User Management screen
@@ -45,7 +44,7 @@ Feature: DMS-1548 As a user, I should be able to view new roles as per the docum
     And Click on update button and verify tabs
 
   @TC-1827
-  Scenario:Validate the role 'EDIT_OWN' for User Management
+  Scenario:Validate the role EDIT OWN for User Management
     Given User is on document listing screen
     And User will logout of the application
 #    login with user who have admin role assign
@@ -61,7 +60,7 @@ Feature: DMS-1548 As a user, I should be able to view new roles as per the docum
     Then Verify update button is visible for own org users
 
   @TC-1826
-  Scenario:Validate the role 'VIEW_ALL' for User Management
+  Scenario:Validate the role VIEW ALL for User Management
     Given User is on document listing screen
     And User clicks on User management
     And User reaches the User Management screen
@@ -98,7 +97,7 @@ Feature: DMS-1548 As a user, I should be able to view new roles as per the docum
     Then Verify user can see all org users
 
   @TC-1825
-  Scenario:Validate the role 'VIEW_OWN' for User Management
+  Scenario:Validate the role VIEW OWN for User Management
     Given User is on document listing screen
     And User clicks on User management
     And User reaches the User Management screen

@@ -1,16 +1,16 @@
-@dmsphase2
 @document_type=3-way
 @smoke
+@half2
 @DMS-1708
 Feature: DMS-1708 Assign/Removal of leiOrgTypeDocType on basis of document type wise role
 
   @TC-1916
-  Scenario: Validate Without DN roles, User not able to add DN_LEIsOrg type Mapping
+  Scenario: Validate Without DN roles User not able to add DN LEIsOrg type Mapping
     Given User is on document listing screen
     And User clicks on User management
     And User reaches the User Management screen
     When User will search for the User
-       #   user should not be related to osttra
+#          user should not be related to osttra
       |User|
       |mahesh.shelke@osttra.com|
     And User will reach on the Edit Details screen
@@ -34,12 +34,12 @@ Feature: DMS-1708 Assign/Removal of leiOrgTypeDocType on basis of document type 
       |User|
       |mahesh.shelke@osttra.com|
     And User will reach on the Edit Details screen
-    And Verify error msg if user haven't DN roles assign and user is going to select DN doc type
-      |document_type|
+    And Verify error msg if user havent DN roles assign and user is going to select DN doc type
+      |document type|
           |DN |
 
    @TC-1934
-  Scenario:Validate removing DN roles, User not able to add DN_LEIsOrg type Mapping
+  Scenario:Validate removing DN roles User not able to add DN LEIsOrg type Mapping
      Given User is on document listing screen
      And User clicks on User management
      And User reaches the User Management screen
@@ -68,12 +68,12 @@ Feature: DMS-1708 Assign/Removal of leiOrgTypeDocType on basis of document type 
        |User|
        |mahesh.shelke@osttra.com|
      And User will reach on the Edit Details screen
-     And Verify error msg if user haven't DN roles assign and user is going to select DN doc type
+     And Verify error msg if user havent DN roles assign and user is going to select DN doc type
        |document_type|
        |DN |
 
      @TC-1917
-     Scenario:Validate Without 4 way roles, User not able to add 4 way_LEIsOrg type Mapping
+     Scenario:Validate Without 4 way roles User not able to add 4 way LEIsOrg type Mapping
        Given User is on document listing screen
        And User clicks on User management
        And User reaches the User Management screen
@@ -102,12 +102,12 @@ Feature: DMS-1708 Assign/Removal of leiOrgTypeDocType on basis of document type 
          |User|
          |mahesh.shelke@osttra.com|
        And User will reach on the Edit Details screen
-       And Verify error msg if user haven't four way roles assign and user is going to select four way doc type
+       And Verify error msg if user havent four way roles assign and user is going to select four way doc type
          |document_type|
          |4 Way |
 
      @TC-1935
-     Scenario:Validate removing 4 way roles, User not able to add 4 way_LEIsOrg type Mapping
+     Scenario:Validate removing 4 way roles User not able to add 4 way LEIsOrg type Mapping
        Given User is on document listing screen
        And User clicks on User management
        And User reaches the User Management screen
@@ -136,12 +136,12 @@ Feature: DMS-1708 Assign/Removal of leiOrgTypeDocType on basis of document type 
          |User|
          |mahesh.shelke@osttra.com|
        And User will reach on the Edit Details screen
-       And Verify error msg if user haven't four way roles assign and user is going to select four way doc type
+       And Verify error msg if user havent four way roles assign and user is going to select four way doc type
          |document_type|
          |4 Way |
 
      @TC-1918
-     Scenario:Validate Without DN roles, existing DN_LEIsOrg type Mapping is removed by default
+     Scenario:Validate Without DN roles existing DN LEIsOrg type Mapping is removed by default
        Given User is on document listing screen
        And User clicks on User management
        And User reaches the User Management screen
@@ -170,10 +170,10 @@ Feature: DMS-1708 Assign/Removal of leiOrgTypeDocType on basis of document type 
          |User|
          |mahesh.shelke@osttra.com|
        And User will reach on the Edit Details screen
-       And Verify DN_LEIOrgtype Mapping should NOT Added on user management update screen
+       And Verify DN LEIOrgtype Mapping should NOT Added on user management update screen
 
   @TC-1919
-     Scenario:Validate Without 4 way roles, existing 4 way_LEIsOrg type Mapping is removed by default
+     Scenario:Validate Without 4 way roles existing 4 way LEIsOrg type Mapping is removed by default
     Given User is on document listing screen
     And User clicks on User management
     And User reaches the User Management screen
@@ -202,10 +202,10 @@ Feature: DMS-1708 Assign/Removal of leiOrgTypeDocType on basis of document type 
       |User|
       |mahesh.shelke@osttra.com|
     And User will reach on the Edit Details screen
-    And Verify four Way_LEIOrgtype Mapping should NOT Added on user management update screen
+    And Verify four Way LEIOrgtype Mapping should NOT Added on user management update screen
 
     @TC-1920
-    Scenario:Validate removing DN_LEIsOrg type Mapping doesn't impacts DN roles
+    Scenario:Validate removing DN LEIsOrg type Mapping does not impacts DN roles
       Given User is on document listing screen
       And User clicks on User management
       And User reaches the User Management screen
@@ -242,7 +242,7 @@ Feature: DMS-1708 Assign/Removal of leiOrgTypeDocType on basis of document type 
         |4W_ORG_USER|
 
     @TC-1921
-    Scenario:Validate removing 4Way_LEIsOrg type Mapping doesn't impacts 4Way roles
+    Scenario:Validate removing 4Way LEIsOrg type Mapping does not impacts 4Way roles
       Given User is on document listing screen
       And User clicks on User management
       And User reaches the User Management screen
@@ -279,7 +279,7 @@ Feature: DMS-1708 Assign/Removal of leiOrgTypeDocType on basis of document type 
         |DN_ORG_VIEWONLY_USER|
 
     @TC-1936
-    Scenario:Validate for Osttra generic roles assigned, all Doctype_LEI_Orgtype is valid(Osttra Users)
+    Scenario:Validate for Osttra generic roles assigned all Doctype LEI Orgtype is valid Osttra Users
       Given User is on document listing screen
       And User clicks on User management
       And User reaches the User Management screen

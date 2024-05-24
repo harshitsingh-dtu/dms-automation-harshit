@@ -15,12 +15,12 @@ public class DMS_1931Step extends PageObject {
     DMS_1928PageObject dms1928AsausershouldbeAbletoOpentheDetailsofanyRequestDirectlyFromtheListingScreenPageObject;
 
 
-    DMS_1553PageObject dms1553_AsaUserIShouldbeabletoCreateEditoOrViewDocumentTemplate;
+    DMS_1553PageObject dms1553PageObject;
 
-    DMS_2199PageObject DMS2199user_should_be_able_to_add_an_already_existing_USP_Rider_to_a_documentPageObject;
+    DMS_2199PageObject dms2199pageobject;
     DMS_1528PageObject dms1528PageObject;
     DMS_1571PageObject dms1571PageObject;
-    DMS_2025PageObject DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject;
+    DMS_2025PageObject dms2025PageObject;
 
     DMS_1931PageObject dMS1931PageObject;
 
@@ -32,9 +32,9 @@ public class DMS_1931Step extends PageObject {
         Assert.assertTrue(dms1528PageObject.getLegal_termTab().isVisible());
         Assert.assertTrue(dms1571PageObject.getAuthScopeButton().isVisible());
         Assert.assertTrue(dms1571PageObject.getLimitscope_tab().isVisible());
-        Assert.assertTrue(DMS2199user_should_be_able_to_add_an_already_existing_USP_Rider_to_a_documentPageObject.getUSPRider_button().isVisible());
-        Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getGeneral_Term_Tab().isVisible());
-        Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getPreviewANDSubmit_Tab().isVisible());
+        Assert.assertTrue(dms2199pageobject.getUSPRider_button().isVisible());
+        Assert.assertTrue(dms2025PageObject.getGeneral_Term_Tab().isVisible());
+        Assert.assertTrue(dms2025PageObject.getPreviewANDSubmit_Tab().isVisible());
 
     }
 
@@ -59,8 +59,8 @@ public class DMS_1931Step extends PageObject {
 
     @And("User will Click on General term tab and Redirected to General term tab")
     public void User_will_Click_on_General_term_tab_and_Redirected_to_General_term_tab(){
-        Assert.assertTrue(DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getGeneral_Term_Tab().isVisible());
-        DMS2025user_able_to_viewedit_the_list_of_funds_associated_with_any_client_in_a_documentPageObject.getGeneral_Term_Tab().click();
+        Assert.assertTrue(dms2025PageObject.getGeneral_Term_Tab().isVisible());
+        dms2025PageObject.getGeneral_Term_Tab().click();
         withAction().pause(Duration.ofSeconds(6)).build().perform();
         Assert.assertTrue(dMS1931PageObject.getContactSpecifiedOffices_Text_on_GeneralTermTab().isVisible());
     }
@@ -164,8 +164,8 @@ public class DMS_1931Step extends PageObject {
         Assert.assertTrue(dMS1931PageObject.getBack_Button().isVisible());
         dMS1931PageObject.getBack_Button().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        Assert.assertTrue(dms1553_AsaUserIShouldbeabletoCreateEditoOrViewDocumentTemplate.getYesbuttonOnpopup().isVisible());
-        dms1553_AsaUserIShouldbeabletoCreateEditoOrViewDocumentTemplate.getYesbuttonOnpopup().click();
+        Assert.assertTrue(dms1553PageObject.getYesbuttonOnpopup().isVisible());
+        dms1553PageObject.getYesbuttonOnpopup().click();
         withAction().pause(Duration.ofSeconds(7)).build().perform();
         if (dms1528PageObject.getConnecteduser_text().isVisible()) {
         Assert.assertTrue(dms1528PageObject.getConnecteduser_text().isVisible());
@@ -180,8 +180,8 @@ public class DMS_1931Step extends PageObject {
         Assert.assertTrue(dMS1931PageObject.getCancel_Button().isVisible());
         dMS1931PageObject.getCancel_Button().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        Assert.assertTrue(dms1553_AsaUserIShouldbeabletoCreateEditoOrViewDocumentTemplate.getYesbuttonOnpopup().isVisible());
-        dms1553_AsaUserIShouldbeabletoCreateEditoOrViewDocumentTemplate.getYesbuttonOnpopup().click();
+        Assert.assertTrue(dms1553PageObject.getYesbuttonOnpopup().isVisible());
+        dms1553PageObject.getYesbuttonOnpopup().click();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         Assert.assertTrue(dMS1931PageObject.getDocuments_text().isVisible());
     }

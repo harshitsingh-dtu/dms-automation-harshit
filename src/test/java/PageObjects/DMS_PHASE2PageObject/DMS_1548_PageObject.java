@@ -38,6 +38,8 @@ public class DMS_1548_PageObject extends PageObject {
     private List<WebElementFacade> Number_of_UPDATE_buttons_Product_groups_listing_screen;
     @FindBy(xpath = "//input[@placeholder='Asset Class']")
     private WebElementFacade SelectAssetClass;
+    @FindBy(xpath = "//tbody/tr//button[text()='Update']")
+    private WebElementFacade UPDATE_buttons_Product_groups_listing_screen;
     @FindBy(xpath = "//button[text()='Add Product Line']")
     private WebElementFacade AddProductLine_btn;
     @FindBy(xpath = "//button[text()='Cancel']")
@@ -52,6 +54,8 @@ public class DMS_1548_PageObject extends PageObject {
     private List<WebElementFacade> Groups_org_names_listing_screen;
     @FindBy(xpath = "//div[@class='profile-menus']//header")
     private WebElementFacade User_organisation;
+    @FindBy(xpath = "//div[@class='profile-menus']//h3")
+    private WebElementFacade User_name;
     @FindBy(xpath = "//input[@placeholder='Select Organisation']")
     private WebElementFacade organizationname_box;
     @FindBy(xpath = "//div[@class='profile-icon']")
@@ -117,14 +121,20 @@ public class DMS_1548_PageObject extends PageObject {
     private List<WebElementFacade> list_of_Delete_btn_on_listing_screen;
     @FindBy(xpath = "//img[@alt='Terminate']")
     private List<WebElementFacade> list_of_Terminate_btn_on_listing_screen;
+    @FindBy(xpath = "//tr//td[1]")
+    private List<WebElementFacade> list_of_user_name_on_user_management_listing_screen;
     @FindBy(xpath = "//img[@alt='Delete']")
     private WebElementFacade Delete_btn_on_listing_screen;
     @FindBy(xpath = "//input[@placeholder='Select Doc type']")
     private WebElementFacade Select_Doc_type_input;
     @FindBy(xpath = "//input[@placeholder='Select Orgtype']")
     private WebElementFacade Select_acting_As_input;
-    @FindBy(xpath = "//ul[@class='MuiAutocomplete-listbox css-ue1yok']")
+    @FindBy(xpath = "//ul[contains(@class,'MuiAutocomplete-listbox')]")
     private WebElementFacade list_of_acting_As_dropdown;
+    @FindBy(xpath = "//p[contains(@class,'MuiTypography-root MuiTypography-body1')]")
+    private WebElementFacade SearchedDocType;
+    @FindBy(xpath = "//input[@placeholder='Select Doc type']")
+    private WebElementFacade Document_Type_Input_on_create_doc_page;
     @FindBy(xpath = "//*[@id='react-select-14-input' or text()='Select Prime Broker - 1']")
     private WebElementFacade selectPB1;
     @FindBy(xpath = "//*[@id='react-select-3-placeholder' or text()='Select Client - 1']")
@@ -151,6 +161,12 @@ public class DMS_1548_PageObject extends PageObject {
     private List<WebElementFacade> org_names_on_Approval_Matrix_listing_screen;
     @FindBy(xpath = "//tr//td[2]")
     private List<WebElementFacade> org_names_on_Document_Template_listing_screen;
+    @FindBy(xpath = "//div[text()='USP Rider Template']")
+    private WebElementFacade USP_rider_Template_tab;
+    @FindBy(xpath = "//img[@alt='delete-line']")
+    private List<WebElementFacade> Product_line_delete_btn;
+    @FindBy(xpath = "//img[@alt='delete-line']")
+    private WebElementFacade Product_line_delete_button;
 
     public void Search_product_group(List<String> product_groups) {
         try {
@@ -191,7 +207,7 @@ public class DMS_1548_PageObject extends PageObject {
         int randNumber = Math.abs(random.nextInt(10));
         withAction().moveToElement(SelectAssetClass).click().build().perform();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        for (int i = 1; i < randNumber; i++) {
+        for (int i = 1; i < randNumber+1; i++) {
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             withAction().sendKeys(Keys.ARROW_DOWN).build().perform();
         }
@@ -209,7 +225,7 @@ public class DMS_1548_PageObject extends PageObject {
         int randNumber = Math.abs(random.nextInt(10));
         withAction().moveToElement(SelectProductFamily).click().build().perform();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        for (int i = 1; i < randNumber; i++) {
+        for (int i = 1; i < randNumber+1; i++) {
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             withAction().sendKeys(Keys.ARROW_DOWN).build().perform();
         }
@@ -225,26 +241,22 @@ public class DMS_1548_PageObject extends PageObject {
         int randNumber = Math.abs(random.nextInt(10));
         withAction().moveToElement(SelectProduct).click().build().perform();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        for (int i = 1; i < randNumber; i++) {
+        for (int i = 1; i < randNumber+1; i++) {
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             withAction().sendKeys(Keys.ARROW_DOWN).build().perform();
         }
         withAction().sendKeys(Keys.RETURN).build().perform();
-
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
-
-    @FindBy(xpath = "//img[@alt='delete-line']")
-    private List<WebElementFacade> Product_line_delete_btn;
 
     public void Remove_all_product_lines() {
         withAction().pause(Duration.ofSeconds(8)).build().perform();
-        for (int i = 0; i <= Product_line_delete_btn.size(); i++) {
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            if (Product_line_delete_btn.get(0).isVisible()) {
-                Product_line_delete_btn.get(0).click();
-            }
-
-        }
+      if (Product_line_delete_button.isVisible()) {
+          for (int i = 0; i <= Product_line_delete_btn.size(); i++) {
+              withAction().pause(Duration.ofSeconds(2)).build().perform();
+              Product_line_delete_button.click();
+          }
+      }
         withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
 
@@ -261,14 +273,17 @@ public class DMS_1548_PageObject extends PageObject {
     }
 
     public void Select_product_grp_not_belong_to_parent_org_and_click_update_btn() {
-        withAction().pause(Duration.ofSeconds(5)).moveToElement(profile).click().pause(Duration.ofSeconds(4)).build().perform();
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
-        String parent_org_name = User_organisation.getText().trim();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        if (!User_organisation.isVisible()) {
+            withAction().pause(Duration.ofSeconds(5)).moveToElement(profile).click().pause(Duration.ofSeconds(4)).build().perform();
+            String parent_org_name = User_organisation.getText().trim();
 
-        for (int i = 0; i <= Product_groups_org_names_listing_screen.size(); i++) {
-            if (!Product_groups_org_names_listing_screen.get(i).getText().contains(parent_org_name)) {
-                Number_of_UPDATE_buttons_Product_groups_listing_screen.get(i).click();
+            for (int i = 0; i <= Product_groups_org_names_listing_screen.size(); i++) {
+                if (!Product_groups_org_names_listing_screen.get(i).getText().contains(parent_org_name)) {
+                    Number_of_UPDATE_buttons_Product_groups_listing_screen.get(i).click();
+                }
             }
+
         }
     }
 
@@ -481,13 +496,12 @@ public class DMS_1548_PageObject extends PageObject {
         }
     }
     public void verify_update_btn_for_own_org_user_if_user_have_admin_role()
-    {
-        withAction().pause(Duration.ofSeconds(5)).moveToElement(profile).click().pause(Duration.ofSeconds(4)).build().perform();
-        String parent_org_name = User_organisation.getText().trim();
-
+    {   withAction().pause(Duration.ofSeconds(5)).moveToElement(profile).click().pause(Duration.ofSeconds(4)).build().perform();
+        String user_name = User_name.getText().trim().toLowerCase();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         for (int i = 0; i <= user_org_names_listing_screen.size()-1; i++)
         {
-            if (user_org_names_listing_screen.get(i).getText().contains(parent_org_name))
+            if (!list_of_user_name_on_user_management_listing_screen.get(i).getText().trim().toLowerCase().contains(user_name))
             {
                 Assert.assertTrue(Action_btn_listing_screen.get(i).getText().contains("Update"));
             }
@@ -837,10 +851,7 @@ public class DMS_1548_PageObject extends PageObject {
     {
         withAction().moveToElement(Select_acting_As_input).click().sendKeys(filters.get(1)).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.ENTER).build().perform();
     }
-    @FindBy(xpath = "//p[@class='MuiTypography-root MuiTypography-body1 css-9l3uo3']")
-    private WebElementFacade SearchedDocType;
-    @FindBy(xpath = "//input[@placeholder='Select Doc type']")
-    private WebElementFacade Document_Type_Input_on_create_doc_page;
+
     public void verifyDocTypesListOnCreateDocPage(List<String> filters)
     {
         withAction().pause(Duration.ofSeconds(2)).build().perform();

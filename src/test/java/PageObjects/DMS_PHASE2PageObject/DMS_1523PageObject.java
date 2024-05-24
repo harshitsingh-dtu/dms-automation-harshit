@@ -27,11 +27,17 @@ public class DMS_1523PageObject extends PageObject {
     @FindBy(xpath ="//div[normalize-space()='Groups & template']")
     private WebElementFacade groupsTemplate_btn;
 
-    @FindBy(xpath="//div[text()='Approval Matrix']")
+    @FindBy(xpath="//div[text()='Groups & template']//following::div[text()='Approval Matrix']")
     private WebElementFacade approvalMatrix_btn;
 
-    @FindBy(xpath = "//div[@class='title']")
+    @FindBy(xpath = "//div[text()='Groups & template']//following::div[text()='Document Template']")
+    private WebElementFacade documenttemplate_btn;
+
+    @FindBy(xpath = "//div[text()='Approval matrix']")
     private WebElementFacade approvalMatrix_txt;
+
+    @FindBy(xpath = "//div[text()='Document templates']")
+    private WebElementFacade Documenttemplate_text;
 
     @FindBy(xpath = "//button[text()='+ Create Approval Matrix']")
     private WebElementFacade create_btn;
@@ -114,6 +120,9 @@ public class DMS_1523PageObject extends PageObject {
     @FindBy(xpath = "//div[@class='group-add']")
     private WebElementFacade add_btn;
 
+    @FindBy(xpath = "//div[@class='MuiChip-deleteIcon MuiChip-deleteIconMedium MuiChip-deleteIconColorDefault MuiChip-deleteIconFilledColorDefault']")
+    private WebElementFacade crossIcon_approvalMatrix;
+
     @FindBy(xpath = "//button[text()='Submit']")
     private WebElementFacade submit_btn;
 
@@ -135,17 +144,42 @@ public class DMS_1523PageObject extends PageObject {
             navigation_btn.waitUntilClickable();
             navigation_btn.click();
             if(approvalMatrix_btn.isVisible()){
-                approvalMatrix_btn.waitUntilClickable();
-                approvalMatrix_btn.click();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                approvalMatrix_btn.waitUntilClickable().click();
             }
             else {
-                groupsTemplate_btn.waitUntilVisible();
-                groupsTemplate_btn.click();
-                approvalMatrix_btn.waitUntilClickable();
-                approvalMatrix_btn.click();
+                groupsTemplate_btn.waitUntilVisible().click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                approvalMatrix_btn.waitUntilClickable().click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
             }
             withAction().pause(Duration.ofSeconds(4)).build().perform();
             Assert.assertTrue(approvalMatrix_txt.isVisible());
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+        }
+        catch (Exception e){
+            log.error("Not able to reach the approval matrix screen -->"+e);
+            Assert.fail();
+        }
+    }
+
+    public void navigateToDocumenttemplateListingScreen(){
+        try {
+            withAction().pause(Duration.ofSeconds(6)).build().perform();
+            navigation_btn.waitUntilClickable();
+            navigation_btn.click();
+            if(documenttemplate_btn.isVisible()){
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                documenttemplate_btn.waitUntilClickable().click();
+            }
+            else {
+                groupsTemplate_btn.waitUntilVisible().click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                documenttemplate_btn.waitUntilClickable().click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+            }
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
+            Assert.assertTrue(Documenttemplate_text.isVisible());
             withAction().pause(Duration.ofSeconds(3)).build().perform();
         }
         catch (Exception e){
@@ -250,9 +284,7 @@ public class DMS_1523PageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            withAction().pause(Duration.ofSeconds(5)).build().perform();
-            String document_action=dataTable.get("Document Action");
-            withAction().moveToElement(find(By.xpath("//td[text()='"+document_action+"']//parent::tr//child::td[2]//div//div//child::span//following-sibling::div"))).click().pause(Duration.ofSeconds(4)).build().perform();
+            withAction().moveToElement(crossIcon_approvalMatrix).click().build().perform();
             log.info("User removed the existing approval group");
         }catch (Exception e){
             log.error("Unable to remove approval groups"+e);

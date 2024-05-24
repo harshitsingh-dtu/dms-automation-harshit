@@ -1,13 +1,12 @@
-@dmsphase2
 @document_type=3-way
 @smoke
 @DMS-1548
-
-Feature: DMS-1548 As a user, I should be able to view new roles as per the document type
+@half1
+Feature: DMS 1548 As a user I should be able to view new roles as per the document type
 #=======================================Document Template==============================================
 
   @TC-1871
-   Scenario:Doc type DN- Validate 'VIEW_OWN' role for Document Template
+   Scenario:Doc type DN- Validate VIEW_OWN role for Document Template
     Given User is on document listing screen
     And User clicks on User management
     And User reaches the User Management screen
@@ -42,7 +41,7 @@ Feature: DMS-1548 As a user, I should be able to view new roles as per the docum
 
 
   @TC-1872
-  Scenario:Doc type DN- Validate 'VIEW_ALL' role for Document Template
+  Scenario:Doc type DN- Validate VIEW_ALL role for Document Template
     Given User is on document listing screen
     And User clicks on User management
     And User reaches the User Management screen

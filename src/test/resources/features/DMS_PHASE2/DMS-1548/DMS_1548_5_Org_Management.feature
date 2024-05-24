@@ -1,13 +1,12 @@
-@dmsphase2
 @document_type=3-way
 @smoke
 @DMS-1548
-
-Feature: DMS-1548 As a user, I should be able to view new roles as per the document type
+@half1
+Feature: DMS 1548 As a user I should be able to view new roles as per the document type
 #=======================================Org Management==============================================
 
   @TC-1824
-  Scenario:Validate the role 'EDIT_LEI_ORG_TYPE_ALL' for Org Management
+  Scenario:Validate the role EDIT LEI ORG TYPE ALL for Org Management
     Given User is on document listing screen
     And User clicks on User management
     And User reaches the User Management screen
@@ -44,7 +43,7 @@ Feature: DMS-1548 As a user, I should be able to view new roles as per the docum
     And Verify update button is visible for all LEI org types
 
   @TC-1822
-  Scenario:Validate the role 'VIEW_ALL' for Org Management
+  Scenario:Validate the role VIEW_ALL for Org Management
     Given User is on document listing screen
     And User clicks on User management
     And User reaches the User Management screen

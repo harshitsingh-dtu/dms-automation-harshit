@@ -114,8 +114,8 @@ public class DMS_1460Step extends PageObject {
     public void User_will_select_Doc_type_filter_and_verify_changes_in_user_information_section(DataTable table){
         DMS1460UserManagementDocTypeUIChangesPageObject.checkChanges_userInfoSection(table);
     }
-    @And("User will enter Doc Type filter then correspondance data should be visible for added LEI")
-    public void User_will_enter_Doc_Type_filter_then_correspondance_data_should_be_visible_for_added_LEI(DataTable table){
+    @And("User will enter Doc Type filter then correspondence data should be visible for added LEI")
+    public void User_will_enter_Doc_Type_filter_then_correspondence_data_should_be_visible_for_added_LEI(DataTable table){
         DMS1460UserManagementDocTypeUIChangesPageObject.checkValueDocType_addedLEI(table);
     }
     @Then("Doc Type column should be visible")
@@ -151,12 +151,12 @@ public class DMS_1460Step extends PageObject {
         log.info("Select LEI Dropdown is clickable");
     }
     @And("User will select the LEI for DN Doc type")
-    public void User_will_select_the_LEI_for_DN_Doc_type(DataTable table){
-        DMS1460UserManagementDocTypeUIChangesPageObject.select_LEI(table);
+    public void User_will_select_the_LEI_for_DN_Doc_type(){
+        DMS1460UserManagementDocTypeUIChangesPageObject.select_LEI();
     }
     @And("User will select the LEI for 4 Way Doc type")
-    public void User_will_select_the_LEI_for_4_Way_Doc_type(DataTable table){
-        DMS1460UserManagementDocTypeUIChangesPageObject.select_LEI(table);
+    public void User_will_select_the_LEI_for_4_Way_Doc_type(){
+        DMS1460UserManagementDocTypeUIChangesPageObject.select_LEI();
     }
     @Then("User will click on the Doc Type filter for added LEI and select Doc type")
     public void User_will_click_on_the_Doc_Type_filter_for_added_LEI_and_select_Doc_type(DataTable table){
@@ -259,7 +259,7 @@ public class DMS_1460Step extends PageObject {
     public void User_will_be_able_to_see_Doc_type_for_different_case_sensitive_Doc_type_name(List<String> doctypeList){
         DMS1460UserManagementDocTypeUIChangesPageObject.caseSensitivityForDocType(doctypeList);
     }
-    @Then("User will input LEI, Org type and Doc type mapping and click add and check combination")
+    @Then("User will input LEI Org type and Doc type mapping and click add and check combination")
     public void User_will_input_LEI_Org_type_and_Doc_type_mapping_and_click_add_and_check_combination(DataTable table){
         DMS1460UserManagementDocTypeUIChangesPageObject.input_LEI_DocType_OrgType(table);
     }

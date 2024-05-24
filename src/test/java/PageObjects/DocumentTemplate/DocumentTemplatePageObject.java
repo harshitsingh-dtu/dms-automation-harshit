@@ -6,6 +6,9 @@ import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
+
+import java.time.Duration;
+
 @Slf4j
 @Data
 public class DocumentTemplatePageObject extends PageObject {
@@ -19,6 +22,7 @@ public class DocumentTemplatePageObject extends PageObject {
         try{
             Assert.assertTrue(groupAndTemplate_tab.isVisible());
             groupAndTemplate_tab.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             Assert.assertTrue(document_template_tab.isVisible());
             document_template_tab.waitUntilClickable().click();
         }catch (Exception e){

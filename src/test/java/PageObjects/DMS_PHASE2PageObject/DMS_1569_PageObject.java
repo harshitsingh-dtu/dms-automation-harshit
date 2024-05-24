@@ -97,25 +97,25 @@ public class DMS_1569_PageObject extends PageObject
     @FindBy(xpath = "//div[@data-testid='box'][text()='Client - 1']")
     private WebElementFacade Client_1_tab;
 
-    @FindBy(xpath = "//td[text()='NEW DOCUMENT']")
+    @FindBy(xpath = "//td[text()='New Document']")
     private WebElementFacade NEW_DOCUMENT_Action;
-    @FindBy(xpath = "//td[text()='EDIT APPROVAL WORKFLOW']")
+    @FindBy(xpath = "//td[text()='Edit Approval Workflow']")
     private WebElementFacade EDIT_APPROVAL_WORKFLOW_Action;
-    @FindBy(xpath = "//td[text()='EDIT ENFORCEMENT RULES']")
+    @FindBy(xpath = "//td[text()='Edit Enforcement Rules']")
     private WebElementFacade EDIT_ENFORCEMENT_RULES_Action;
-    @FindBy(xpath = "//td[text()='EDIT LEGAL TERMS']")
+    @FindBy(xpath = "//td[text()='Edit Legal Terms']")
     private WebElementFacade EDIT_LEGAL_TERMS_Action;
-    @FindBy(xpath = "//td[text()='REMOVE CURRENCY']")
+    @FindBy(xpath = "//td[text()='Remove Currency']")
     private WebElementFacade REMOVE_CURRENCY_Action;
-    @FindBy(xpath = "//td[text()='REMOVE PRODUCTS']")
+    @FindBy(xpath = "//td[text()='Remove Products']")
     private WebElementFacade REMOVE_PRODUCTS_Action;
-    @FindBy(xpath = "//td[text()='EDIT LIMIT INCREASE']")
+    @FindBy(xpath = "//td[text()='Edit Limit Increase']")
     private WebElementFacade EDIT_LIMIT_INCREASE_Action;
-    @FindBy(xpath = "//td[text()='EDIT LIMIT DECREASE']")
+    @FindBy(xpath = "//td[text()='Edit Limit Decrease']")
     private WebElementFacade EDIT_LIMIT_DECREASE_Action;
-    @FindBy(xpath = "//td[text()='EDIT DOCUMENTS']")
+    @FindBy(xpath = "//td[text()='Edit Documents']")
     private WebElementFacade EDIT_DOCUMENTS_Action;
-    @FindBy(xpath = "//td[text()='TERMINATE DOCUMENT']")
+    @FindBy(xpath = "//td[text()='Terminate Document']")
     private WebElementFacade TERMINATE_DOCUMENT_Action;
     @FindBy(xpath = "//div[@class='ck ck-presence-list__counter']")
     private WebElementFacade number_of_connected_user_text;
@@ -210,7 +210,7 @@ public class DMS_1569_PageObject extends PageObject
     @FindBy(xpath = "//img[@alt='Compare']")
     private WebElementFacade Compare_Button;
     @FindBy(xpath = "//button[text()='Submit for approval']")
-    private WebElementFacade Submit_for_approval_Button;
+    private WebElementFacade submit_for_approval_btn;
     @FindBy(xpath = "//img[@alt='Terminate']")
     private WebElementFacade Terminate_Button;
     @FindBy(xpath = "//img[@alt='Download']")
@@ -294,7 +294,7 @@ public class DMS_1569_PageObject extends PageObject
         {
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             withAction().moveToElement(filter_document_status).click().pause(Duration.ofSeconds(2)).sendKeys(filter.get(1), Keys.ARROW_DOWN,Keys.ENTER).build().perform();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
         }
         catch (Exception e)
         {
@@ -332,7 +332,7 @@ public class DMS_1569_PageObject extends PageObject
     }
     public void drag_and_drop_for_approval_workflow(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        try {
+//        try {
             List<WebElementFacade> elements = findAll("//div[@class='card']//*[name()='svg']");
             int size = elements.size();
             for(int i=0;i<=size;i++){
@@ -352,13 +352,14 @@ public class DMS_1569_PageObject extends PageObject
                     withAction().pause(Duration.ofSeconds(1)).build().perform();
                 }
             }
-        }catch(Exception e){
-            log.error("unable to arrange participants with document action for approval workflow");
-            Assert.fail();
-        }
+//        }
+//        catch(Exception e){
+//            log.error("unable to arrange participants with document action for approval workflow");
+//            Assert.fail();
+//        }
     }
     public void ClickOnSubmit_for_approval(){
-        Submit_for_approval_Button.click();
+        submit_for_approval_btn.click();
         withAction().pause(Duration.ofSeconds(10)).build().perform();
     }
     public void provde_Enforcement_rule_for_new_doc_type(DataTable table){
@@ -410,6 +411,7 @@ public class DMS_1569_PageObject extends PageObject
                     }
                     roleMapping.waitUntilClickable();
                     withAction().pause(Duration.ofSeconds(2)).build().perform();
+                    roleMapping.clear();
                     withAction().moveToElement(roleMapping).click().sendKeys(roles.get(begin)).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
 
                     if (PopUp_Body.isVisible()){

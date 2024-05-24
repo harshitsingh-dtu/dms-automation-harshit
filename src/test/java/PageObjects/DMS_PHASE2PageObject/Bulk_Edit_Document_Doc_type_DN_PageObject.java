@@ -111,6 +111,9 @@ public class Bulk_Edit_Document_Doc_type_DN_PageObject extends PageObject
     private WebElementFacade Bulk_action_popup_no_options;
     @FindBy(xpath = "//button[@class='Toastify__close-button Toastify__close-button--light']")
     private WebElementFacade toast_msg_close_button;
+    @FindBy(xpath ="//div[@class='lei-org-title']//input[@placeholder='Select Org Type']")
+    private WebElementFacade search_org_Type_from_assign_lei;
+
     public void Submit_btn()
     {
         if (Submit_btn.isEnabled())
@@ -145,6 +148,7 @@ public class Bulk_Edit_Document_Doc_type_DN_PageObject extends PageObject
                     }
                     roleMapping.waitUntilClickable();
                     withAction().pause(Duration.ofSeconds(2)).build().perform();
+                    roleMapping.clear();
                     withAction().moveToElement(roleMapping).click().sendKeys(roles.get(begin)).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
                 }
             }
@@ -157,6 +161,8 @@ public class Bulk_Edit_Document_Doc_type_DN_PageObject extends PageObject
 
     public void Assign_LEI_with_DN_doc_type()
     {
+        withAction().moveToElement(search_org_Type_from_assign_lei).click().sendKeys("PB").pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.ENTER).build().perform();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         if (!Assigned_LEI_with_DN.isVisible())
         {
             doctype.waitUntilClickable();
@@ -166,17 +172,18 @@ public class Bulk_Edit_Document_Doc_type_DN_PageObject extends PageObject
             withAction().moveToElement(search_LEI).click().pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             //OrgType
-            withAction().moveToElement(search_orgType).pause(Duration.ofSeconds(2)).click().pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().moveToElement(search_orgType).pause(Duration.ofSeconds(2)).click().sendKeys("PB").pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             withAction().moveToElement(add_btn).click().pause(Duration.ofSeconds(3)).build().perform();
 
         }
+        search_org_Type_from_assign_lei.clear();
     }
 
     public void Select_acting_as()
     {
-        withAction().moveToElement(Bulk_action_popup_acting_as_input).click().sendKeys("",Keys.ARROW_DOWN,Keys.ENTER).build().perform();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().moveToElement(Bulk_action_popup_acting_as_input).click().sendKeys("").pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.ENTER).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
     public void Select_document_type_DN()
     {

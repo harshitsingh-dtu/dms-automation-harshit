@@ -26,7 +26,7 @@ public class DMS_1706Step extends PageObject {
 
     DMS_1570PageObject DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject;
 
-    DMS_1523PageObject approvalmatrixDocTypeUIChangePageObjectDMS1523;
+    DMS_1523PageObject dms1523PageObject;
 
     DocumentTemplateCreatePageObject documentTemplateCreatePageObject;
 
@@ -38,7 +38,7 @@ public class DMS_1706Step extends PageObject {
     }
     @And("User fills in the Group name and Organization")
     public void User_fills_in_the_Group_name_and_Organization(DataTable table){
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.user_fills_the_group_name(table);
+        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.user_fills_the_group_name();
         dms1706AuthenticateDocumentTypeWiseRolePageObject.user_fills_the_organization_name(table);
     }
     @Then("No options should be visible in the dropdown")
@@ -57,7 +57,7 @@ public class DMS_1706Step extends PageObject {
     }
     @Then("User will search for the organization")
     public void User_will_search_for_the_organization(DataTable table){
-        approvalmatrixDocTypeUIChangePageObjectDMS1523.checkIfOrganizationFilter_and_type(table);
+        dms1523PageObject.checkIfOrganizationFilter_and_type(table);
     }
     @Then("User will be redirected to document template listing screen")
     public void User_will_be_redirected_to_document_template_listing_screen(){
@@ -73,5 +73,31 @@ public class DMS_1706Step extends PageObject {
     public void Create_New_Template_button_should_not_be_visible(){
         Assert.assertFalse(dms1706AuthenticateDocumentTypeWiseRolePageObject.getCreateNewTemplate_btn().isVisible());
         log.info("Create New Template button is not visible");
+    }
+    @Then("User will search for the random approval group name and click update")
+    public void User_will_search_for_the_random_approval_group_name_and_click_update(){
+        dms1706AuthenticateDocumentTypeWiseRolePageObject.searchRandomFirst_approvalGroup();
+    }
+    @Then("Again user will search for the random approval group of other organisation name and click update")
+    public void Again_user_will_search_for_the_random_approval_group_of_other_organisation_name_and_click_update(){
+        dms1706AuthenticateDocumentTypeWiseRolePageObject.searchRandom_approvalGroup();
+    }
+    @Then("User will search for the random approval matrix and click update")
+    public void User_will_search_for_the_random_approval_matrix_and_click_update(){
+        dms1706AuthenticateDocumentTypeWiseRolePageObject.searchRandomFirst_approvalMatrix();
+    }
+    @Then("Again user will search for the random approval matrix of other organisation and click update")
+    public void Again_user_will_search_for_the_random_approval_matrix_of_other_organisation_and_click_update(){
+        dms1706AuthenticateDocumentTypeWiseRolePageObject.searchRandom_approvalMatrix();
+    }
+    @And("Search for random document template on document template listing screen and click update")
+    public void Search_for_random_document_template_on_document_template_listing_screen_and_click_update(){
+        dms1706AuthenticateDocumentTypeWiseRolePageObject.searchRandom_documentTemplate();
+    }
+    @Then("User clicks on enforcement rules tab on document template update screen")
+    public void User_clicks_on_enforcement_rules_tab_on_document_template_update_screen(){
+        dms1706AuthenticateDocumentTypeWiseRolePageObject.getEnforcementRuleTab_documentTemplateScreen().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        dms1706AuthenticateDocumentTypeWiseRolePageObject.getRedirected_enforcementRuleTab().waitUntilVisible();
     }
 }
