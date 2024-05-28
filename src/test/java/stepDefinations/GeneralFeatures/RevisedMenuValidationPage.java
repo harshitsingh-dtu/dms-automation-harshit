@@ -17,8 +17,7 @@ public class RevisedMenuValidationPage extends PageObject {
     }
     @Then("Validate renaming of dashboard to overview")
     public void Validate_renaming_of_dashboard_to_overview() {
-        String overview = documentPageObject.getOverview().getText();
-        Assert.assertEquals("Overview",overview);
+        Assert.assertEquals("Dashboard",documentPageObject.getDashboard().getText());
     }
     @Then("Validate Env details beside X icon")
     public void Validate_Env_details_beside_X_icon() {

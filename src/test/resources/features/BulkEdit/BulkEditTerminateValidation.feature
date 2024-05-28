@@ -1,6 +1,12 @@
 @DMS-990
+<<<<<<< HEAD
 @smoke @document_type=4-way
 @bulkedit
+=======
+@dmsphase1
+@smoke
+#@document_type=4-way
+>>>>>>> 697b4f656ed197f20b1bf1ba65b65d94f677579b
 Feature: Workflow for Bulk Edit Terminate Validation
 
   Scenario: User is able to bulk terminate the documents

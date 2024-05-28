@@ -186,8 +186,8 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade track_screen_notfound_alert;
     @FindBy(xpath = "//div[text()='Proprietary and Confidential']")
     private WebElementFacade bottomtext;
-    @FindBy(xpath = "//div[text()='Overview']")
-    private WebElementFacade overview;
+    @FindBy(xpath = "//div[text()='Dashboard']")
+    private WebElementFacade Dashboard;
     @FindBy(xpath = "//div[@class=\"environment flex qa\"]")
     private WebElementFacade enviroment;
     @FindBy(xpath = "//span[@class=\"help-text\"]")
@@ -235,9 +235,15 @@ public class DocumentPageObject extends PageObject {
     }
     public void clickMenuButton(){
         try {
-            navigation_btn.waitUntilVisible();
-            navigation_btn.waitUntilClickable();
-            navigation_btn.click();
+
+//            navigation_btn.waitUntilVisible();
+//            navigation_btn.waitUntilClickable();
+//            navigation_btn.click();
+
+            act.pause(Duration.ofSeconds(5)).build().perform();
+            menu_btn.waitUntilVisible().click();
+            act.pause(Duration.ofSeconds(2)).build().perform();
+
         }catch (Exception e) {
             log.error("Unable to click Menu button-->" + e);
             Assert.fail();

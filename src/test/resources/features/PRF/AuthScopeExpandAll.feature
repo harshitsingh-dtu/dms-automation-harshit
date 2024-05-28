@@ -13,8 +13,8 @@ Scenario: User creates a new document and verifies Expand/Collapse All functiona
         |Acuitas Group Holdings LLC |  CHECKOUT PAYMENTS GROUP LIMITED    |
     Then User clicks on Next button
     Then User clicks on Next button
-    Then User clicks on Next button
-    Then User clicks on Next button
+    Then User select rules in Enforcement rule
+    Then User clicks on Auth Scope Tab
     Then User add Auth line in Auth Scope
     * User will select Auth Product Group
         | Auth Product Group |
@@ -33,16 +33,48 @@ Scenario: User creates a new document and verifies Expand/Collapse All functiona
     And User Deletes Product Line to the product group
     And User Deletes Product Line to the product group
     And User validates CollapseAll button should not be there
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+        | Asset Class | Product Family | Product |
+        | FX          | Exotic Options | Future  |
+    And User adds Currencies
+    * User will input Auth Tenor value
+        | Auth Value |
+        | 3          |
+    * User will select tenor in Auth Tenor
+        | Auth Tenor |
+        | Years      |
+    And User clicks on Add Auth Line
+    Then User clicks on Next button
+    Then User clicks on Preview & Submit tab
+    Then User Final Preview & Submit the Document
+    Then User waits for some time, refreshes the page and validates the status
 
 Scenario: Validates the expand All functionality when all attributes are already expanded of Draft Document (Run TC-1 of DocumentCreation before this)
     Given User is on Document Page
-    Then User set the filter for which edit button should be visible
-        |filter|
-        |draft|
-    Then User clicks on edit icon
+    Then User clicks on Create New Document
+    Then User select document type,acting as
+        | Document Type | Acting As |
+        | 4 Way         | PB        |
+    When User select unique parties as Client1,PrimeBroker2
+        | Clients 1    | Prime Broker 2 |
+        |CHECKOUT PAYMENTS GROUP LIMITED |  Acuitas Group Holdings LLC    |
+    Then User clicks on Next button
     Then User clicks on Auth Scope Tab
+    Then User add Auth line in Auth Scope
+    * User will select Auth Product Group
+        | Auth Product Group |
+        | TestAutomationAuth |
+    And User adds Currencies
+    * User will input Auth Tenor value
+        | Auth Value |
+        | 3          |
+    * User will select tenor in Auth Tenor
+        | Auth Tenor |
+        | Years      |
+    And User clicks on Add Auth Line
     Then User clicks on Expand Icon
     Then User validates CollapseAll button
+    Then User clicks on Next button
 
 Scenario: Validates the expand All functionality when some attributes are already expanded of Draft Document (Run TC-1 of DocumentCreation before this)
     Given User is on Document Page
@@ -56,7 +88,7 @@ Scenario: Validates the expand All functionality when some attributes are alread
     And User validates product lines are expanded
     And User validates CollapseAll button
 
-Scenario: Validates the expand All functionality when some attributes are already expanded of Enforced Document (Run TC-2 of DocumentCreation before this)
+Scenario: Validates the expand All functionality when some attributes are already expanded of Enforced Document
     Given User is on Document Page
     Then User set the filter for which edit button should be visible
         |filter|

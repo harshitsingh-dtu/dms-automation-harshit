@@ -1,6 +1,6 @@
-@document_type=4-way @PRF
+@PRF @document_type=4-way
 @ProfileDetails
-Feature: Validation of Profile Details features/functionality
+Feature: Validation of Profile Details edit functionality
   Scenario: Verify User is able to update their Profile Details & successful notification
     Given User has logged in using the credentials
     When  User is on Profile details screen

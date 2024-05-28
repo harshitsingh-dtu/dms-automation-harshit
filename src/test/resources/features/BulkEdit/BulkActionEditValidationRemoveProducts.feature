@@ -22,7 +22,7 @@ Feature: Workflow for Bulk Action Edit remove product validation
     Then User clicks on NextButton
     And Select document to remove currency
       |Document ID|
-      |4W-920622-A|
+      |4W-776690-A|
     And Verify next button and click
     And Verify select product family
     |product family|
@@ -48,7 +48,7 @@ Feature: Workflow for Bulk Action Edit remove product validation
     Then User clicks on NextButton
     And Select document to remove currency
       |Document ID|
-      |4W-920622-A|
+      |4W-776690-A|
     And Verify next button and click
     And Verify select product family
       |product family|
@@ -72,7 +72,7 @@ Feature: Workflow for Bulk Action Edit remove product validation
     Then User clicks on NextButton
     And Select document to remove currency
       |Document ID|
-      |4W-920622-A|
+      |4W-776690-A|
     And Verify next button and click
     And Verify select product family
       |product family|
@@ -84,6 +84,7 @@ Feature: Workflow for Bulk Action Edit remove product validation
     And Verify submit for approval button for remove product
 
 
+#    this will break
   Scenario: Verify cancel button
     Then User will select doc type for edit
       | Doc Type |

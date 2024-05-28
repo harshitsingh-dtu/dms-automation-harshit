@@ -21,7 +21,7 @@ Feature: Validation workflows for Approval matrix listing page
     Given user is on approval matrix listing screen
     When user seaches for a approval matrix
       |approval matrix|
-      |osttra|
+      |CITIGROUP INC.  |
     Then corresponding search is shown on the listing page
 
 

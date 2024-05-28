@@ -58,7 +58,7 @@ public class ProfilePageObject extends PageObject {
             firstname.clear();
             act.pause(Duration.ofSeconds(2)).build().perform();
             typeInto(firstname, dataTable.get("First Name"));
-            lastname.clear();
+            lastname.waitUntilVisible().clear();
             act.pause(Duration.ofSeconds(2)).build().perform();
             typeInto(lastname, dataTable.get("Last Name"));
         } catch (Exception e) {

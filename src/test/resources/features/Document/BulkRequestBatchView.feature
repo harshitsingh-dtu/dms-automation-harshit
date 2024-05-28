@@ -5,10 +5,10 @@ Feature: Bulk Request Batch View workflow Validations
     Given User is able to reach the Bulk Request Batch screen
     Then user is able to search using Batch id
       |batch id|
-      |BATCH-857282-J|
+      |BATCH-440481-O|
     * user can set filter by selecting document initiator
       | document initiator |
-      | OSTTRA-(PB)|
+      |CITIGROUP INC.|
     * user can set filter by selecting document action
       |document action|
       |REMOVE CURRENCY|
@@ -18,7 +18,7 @@ Feature: Bulk Request Batch View workflow Validations
     Given User is able to reach the Bulk Request Batch screen
     When user will search the batch id and set the filters
       |batch id|document initiator|document action|
-      |BATCH-857282-J|OSTTRA-PB|REMOVE CURRENCY|
+      |BATCH-133629-Z|CITIGROUP INC|Bulk Approve|
     Then user can see the batch status
 
 
@@ -26,7 +26,7 @@ Feature: Bulk Request Batch View workflow Validations
     Given User is able to reach the Bulk Request Batch screen
     Then user is able to search using Batch id
       |batch id|
-      |BATCH-241973-C|
+      |BATCH-361751-D|
     And Batch status is submitted
     Then Batch status is updated to completed after scheduler runs
 

@@ -24,7 +24,7 @@ Feature: Validating workflow for Single Edit Documents
       |Draft|
     And Search for document and click on edit button on the all document screen
       |document ID|
-      |4W-493810-A|
+      |4W-841272-A|
     Then Edit popup window should appear
 
 
@@ -41,7 +41,7 @@ Feature: Validating workflow for Single Edit Documents
       |Enforced|
     And Search for document on the all document screen
       |document ID|
-      |4W-513168-A|
+      |4W-860913-A|
     Then Edit button should be visible on the all document screen
 
 
@@ -57,10 +57,10 @@ Feature: Validating workflow for Single Edit Documents
       |enforced|
     And Search for document and click on edit button on the all document screen
       |document ID|
-      |4W-036389-A|
+      |4W-860913-A|
     And User select Acting as in the edit pop up screen
       |acting as|
-      |citic|
+      |citigroup|
     And User select Action type in the edit pop up screen
       |action type|
       |EDIT LEGAL TERMS|
@@ -76,7 +76,7 @@ Feature: Validating workflow for Single Edit Documents
       |rejected|
     And Search for document on the all document screen
       |document ID|
-      |4W-760921-A|
+      |4W-494555-A|
     Then Edit button should not be visible for all the documents on the screen
 
 
@@ -93,7 +93,7 @@ Feature: Validating workflow for Single Edit Documents
       |in-approval|
     And Search for document on the all document screen
       |document ID|
-      |4W-897270-A-001|
+      |4W-515468-A-001|
     Then Edit button should not be visible for all the documents on the screen
 
 
@@ -110,7 +110,7 @@ Feature: Validating workflow for Single Edit Documents
       |approved|
     And Search for document on the all document screen
       |document ID|
-      |4W-926913-A|
+      |4W-093496-A|
     Then Edit button should not be visible for all the documents on the screen
 
 
@@ -126,7 +126,7 @@ Feature: Validating workflow for Single Edit Documents
       |expired|
     And Search for document on the all document screen
       |document ID|
-      |4W-202893-A|
+      |4W-201139-A|
     Then Edit button should not be visible for all the documents on the screen
 
 
@@ -142,7 +142,7 @@ Feature: Validating workflow for Single Edit Documents
       |terminated|
     And Search for document on the all document screen
       |document ID|
-      |DN-718081-A|
+      |4W-409590-A|
     Then Edit button should not be visible for all the documents on the screen
 
 
@@ -155,7 +155,7 @@ Feature: Validating workflow for Single Edit Documents
       |cancelled|
     And Search for document on the all document screen
       |document ID|
-      |4W-801830-A|
+      |4W-201139-A|
     Then Edit button should not be visible for all the documents on the screen
 
 
@@ -174,7 +174,7 @@ Feature: Validating workflow for Single Edit Documents
       |Enforced|
     And Search for document and click on edit button on the all document screen
       |document ID|
-      |4W-127862-A|
+      |4W-860913-A|
     Then Verify User reaches on edit pop up window
     And Current version ID is visible
 #   And Document type is visible
@@ -192,7 +192,7 @@ Feature: Validating workflow for Single Edit Documents
       |Enforced|
     And Search for document and click on edit button on the all document screen
       |document ID|
-      |4W-127862-A|
+      |4W-860913-A|
     And Edit pop up window asking acting as and action type dropdowns should be visible
     And User select Acting as in the edit pop up screen
       | acting as |
@@ -216,7 +216,7 @@ Feature: Validating workflow for Single Edit Documents
       |Enforced|
     And Search for document and click on edit button on the all document screen
       |document ID|
-      |4W-127862-A|
+      |4W-860913-A|
     And Edit pop up window asking acting as and action type dropdowns should be visible
     And User select Acting as in the edit pop up screen
       | acting as |
@@ -240,7 +240,7 @@ Feature: Validating workflow for Single Edit Documents
       |Enforced|
     And Search for document and click on edit button on the all document screen
       |document ID|
-      |4W-127862-A|
+      |4W-860913-A|
     And Edit pop up window asking acting as and action type dropdowns should be visible
     And User select Acting as in the edit pop up screen
       | acting as |
@@ -264,7 +264,7 @@ Feature: Validating workflow for Single Edit Documents
       |Enforced|
     And Search for document and click on edit button on the all document screen
       |document ID|
-      |4W-127862-A|
+      |4W-860913-A|
     And Edit pop up window asking acting as and action type dropdowns should be visible
     And User select Acting as in the edit pop up screen
       | acting as |
@@ -287,7 +287,7 @@ Feature: Validating workflow for Single Edit Documents
       |enforced|
     And Search for document and click on edit button on the all document screen
       |document ID|
-      |4W-127862-A|
+      |4W-860913-A|
     And Edit pop up window asking acting as and action type dropdowns should be visible
     And User select Acting as in the edit pop up screen
       | acting as |
@@ -309,7 +309,7 @@ Feature: Validating workflow for Single Edit Documents
       |draft|
     And Search for document version and click on edit button on the all document screen
       |document version ID|
-      |4W-427133-A-001|
+      |4W-062524-A-001|
     Then All the tabs will be enabled on the edit screen
 
 
@@ -325,10 +325,10 @@ Feature: Validating workflow for Single Edit Documents
       |enforced|
     And Search for document and click on edit button on the all document screen
       |document ID|
-      |4W-427133-A|
+      |4W-201139-A|
     And User select Acting as in the edit pop up screen
       | acting as |
-      | CITIC |
+      | Citigroup |
     And User select Action type in the edit pop up screen
       |action type|
       |EDIT APPROVAL WORKFLOW|
@@ -346,7 +346,7 @@ Feature: Validating workflow for Single Edit Documents
       |draft|
     And Search for document version and click on edit button on the all document screen
       |document version ID|
-      |4W-427133-A-001|
+      |4W-391065-A-001|
     Then User performs approval workflow for the Single edit document and submit
 
 
@@ -362,7 +362,7 @@ Feature: Validating workflow for Single Edit Documents
       |enforced|
     And Search for document and click on edit button on the all document screen
       |document ID|
-      |4W-427133-A|
+      |4W-073468-A|
     And User select Acting as in the edit pop up screen
       | acting as |
       | citigroup |
@@ -382,7 +382,11 @@ Feature: Validating workflow for Single Edit Documents
       |Draft |
     And Search for document version and click on edit button on the all document screen
       |document version ID|
+<<<<<<< HEAD
       |4W-009957-A-001|
+=======
+      |4W-353831-A-001|
+>>>>>>> 697b4f656ed197f20b1bf1ba65b65d94f677579b
     Then User performs Enforcement rules for the Single edit document and submit
 
 
@@ -398,7 +402,11 @@ Feature: Validating workflow for Single Edit Documents
       |enforced|
     And Search for document and click on edit button on the all document screen
       |document ID|
+<<<<<<< HEAD
       |4W-036389-A|
+=======
+      |4W-073468-A|
+>>>>>>> 697b4f656ed197f20b1bf1ba65b65d94f677579b
     And User select Acting as in the edit pop up screen
       | acting as |
       | citic |
@@ -418,7 +426,7 @@ Feature: Validating workflow for Single Edit Documents
       |draft |
     And Search for document version and click on edit button on the all document screen
       |document version ID|
-      |4W-427133-A-001|
+      |4W-841272-A-001|
     Then User performs legal terms for the Single edit document and submit
       |Legal Terms|
       |Sample text|
@@ -435,7 +443,7 @@ Feature: Validating workflow for Single Edit Documents
       |enforced|
     And Search for document and click on edit button on the all document screen
       |document ID|
-      |4W-427133-A|
+      |4W-073468-A|
     And User select Acting as in the edit pop up screen
       | acting as |
       | citigroup |
@@ -456,7 +464,7 @@ Feature: Validating workflow for Single Edit Documents
       |enforced|
     And Search for document and click on edit button on the all document screen
       |document ID|
-      |4W-427133-A|
+      |4W-073468-A|
     And User select Acting as in the edit pop up screen
       | acting as |
       | citigroup |
@@ -478,7 +486,7 @@ Feature: Validating workflow for Single Edit Documents
       |draft |
     And Search for document version and click on edit button on the all document screen
       |document version ID|
-      |4W-427133-A-001|
+      |4W-062524-A-001|
     Then User performs remove currency for the Auth scope in the Single edit document and submit
       |currency list|
       |NOK|
@@ -491,7 +499,7 @@ Feature: Validating workflow for Single Edit Documents
       |draft |
     And Search for document version and click on edit button on the all document screen
       |document version ID|
-      |4W-427133-A-001|
+      |4W-967320-A-005|
     Then User performs add currency for the Auth scope in the Single edit document and submit
       |currency list|
       |JPY|
@@ -506,7 +514,7 @@ Feature: Validating workflow for Single Edit Documents
       |enforced|
     And Search for document and click on edit button on the all document screen
       |document ID|
-      |4W-427133-A|
+      |4W-073468-A|
     And User select Acting as in the edit pop up screen
       | acting as |
       | citigroup |
@@ -526,7 +534,7 @@ Feature: Validating workflow for Single Edit Documents
       |enforced|
     And Search for document and click on edit button on the all document screen
       |document ID|
-      |4W-427133-A|
+      |4W-073468-A|
     And User select Acting as in the edit pop up screen
       | acting as |
       | citigroup |
@@ -544,7 +552,7 @@ Feature: Validating workflow for Single Edit Documents
       |Draft |
     And Search for document version and click on edit button on the all document screen
       |document version ID|
-      |4W-427133-A-001|
+      |4W-976324-A-004|
 #    Then User performs add products for the Limit scope in the Single edit document and submit
     And Click on auth scope
     Then Select asset class in Auth Products
@@ -573,7 +581,7 @@ Feature: Validating workflow for Single Edit Documents
       |Draft |
     And Search for document version and click on edit button on the all document screen
       |document version ID|
-      |4W-427133-A-001|
+      |4W-201139-A-002|
     Then User performs remove products for the Limit scope in the Single edit document and submit
 
 

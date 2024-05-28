@@ -12,13 +12,13 @@ Feature: Workflow of Organization Management Validation
     Given User navigates to the organisation screen
     Then The search results should appear by typing 2 characters
       |search_lei|
-      |BS|
+      |ci|
     And The search should not be case sensitive
     |search_lei|
-    |bSee|
+    |CiT|
     And The Org name can be alphanumeric
     |search_lei|
-    |08PI3RG83G|
+    |XQSBB3|
 
   @TC-1353
   Scenario: Verify the search functionality, where search by organisation name
@@ -38,7 +38,7 @@ Feature: Workflow of Organization Management Validation
     Given User is on the organization Screen
     Then User will be able to see predictive search bar and type for searching LEI id's
     |search lei|
-    |JPMORGAN CHASE & CO.|
+    |citigroup|
     And User will be able to see table consisting of columns LEI id, Name of organization, Address and action
     And User will be able to see update button
     And User will be able to see the pagination
@@ -48,7 +48,7 @@ Feature: Workflow of Organization Management Validation
     Given User is on the organization Screen
     When User will be able to see predictive search bar and type for searching LEI id's
     |search lei|
-    |JPMORGAN CHASE & CO.|
+    |citigroup|
 #    User with permission to update the LEI Orgtype status
     Then User will be able to see the information regarding the LEI on the listing screen
 

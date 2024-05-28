@@ -38,6 +38,7 @@ public class ApprovalgroupsCreateStep extends PageObject {
     public void user_enters_the_data(DataTable table){
         approvalgroupCreatePageObject.user_generates_the_group_name(table);
         approvalgroupCreatePageObject.user_fills_the_organization_name(table);
+        approvalgroupCreatePageObject.user_fills_the_doc_type(table);
         approvalgroupCreatePageObject.user_fills_the_leis(table);
         approvalgroupCreatePageObject.user_fills_the_org_type(table);
     }

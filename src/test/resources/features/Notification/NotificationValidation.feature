@@ -98,10 +98,10 @@ Feature: Workflow for Notification Validations
     Given User is on the User onboarding screen
     When User will set the organization,status,roles filters
       |organisation|status|roles|
-      |JPMORGAN CHASE & CO|Active|4W_DOCUMENT_APPROVER|
+      |citigroup|Active|4W_DOCUMENT_APPROVER|
     And User will search for the User
       |User|
-      |test user2|
+      |test user|
     And User will reach on the Edit Details screen
     Then User is able to see role mapping dropdown
     And User is able to assign a role
@@ -114,10 +114,10 @@ Feature: Workflow for Notification Validations
     Given User is on the User onboarding screen
     When User will set the organization,status,roles filters
       |organisation|status|roles|
-      |JPMORGAN CHASE & CO|Active|4W_ORG_USER|
+      |citigroup|Active|4W_DOCUMENT_APPROVER|
     And User will search for the User
       |User|
-      |test user3|
+      |test user|
     And User will reach on the Edit Details screen
     Then User is able to see role mapping dropdown
     And User is able to remove a role
@@ -133,7 +133,7 @@ Feature: Workflow for Notification Validations
       |CITIGROUP INC.|Active|4W_DOCUMENT_APPROVER|
     And User will search for the User
       |User|
-      |test user7|
+      |test user|
     And User will reach on the Edit Details screen
     Then User checks LEIs,Doc Type and Orgtype dropdowns
     And User is able to select Doc type from Doc type dropdown
@@ -152,7 +152,7 @@ Feature: Workflow for Notification Validations
   Scenario: Verify remove LEI/Org type mapping notification for user
     Given User is on User Management Edit Details screen
       |users|
-      |test user7|
+      |test user|
     Then User will search for LEI org type and remove it on the user management service edit screen
       |Org LEI|Org type|
       |CITIGROUP INC.|PB|
@@ -163,7 +163,7 @@ Feature: Workflow for Notification Validations
     Given User is on the User onboarding screen
     When User will search for the User
       |User|
-      |harsh kaushik|
+      |test user|
     Then User should be able to able the status of toggle button
     Then User will see the notification to change the status of toggle button
 
@@ -187,11 +187,11 @@ Feature: Workflow for Notification Validations
       |In-approval|
     And Search for document version
       |document version ID|
-      |4W-264212-A-001|
+      |4W-557640-A-001|
     Then User will click on approval button
     And User will select the approval group and click approve
       |Approval group|
-      |osttra pb|
+      |dummy01|
     Then User will check the notification for document approval
 
 
@@ -202,11 +202,11 @@ Feature: Workflow for Notification Validations
       |In-approval|
     And Search for document version
       |document version ID|
-      |4W-406048-A-001|
+      |4W-412747-A-001|
     Then User will click on reject icon
     And User will select the approval group and click reject
       |Approval group|
-      |osttra pb|
+      |dummy01|
     Then User will check the notification for document rejected
 
   Scenario: Verify notification for cancelling the document
@@ -216,7 +216,7 @@ Feature: Workflow for Notification Validations
       |In-approval|
     And Search for document version
       |document version ID|
-      |DN-955389-A-001|
+      |4W-155711-A-001|
     Then User will click on cancel icon and select yes
     Then User will check the notification for document cancelled
 
@@ -228,9 +228,9 @@ Feature: Workflow for Notification Validations
       |Enforced|
     And Search for document version
       |document version ID|
-      |DN-680931-A-032|
+      |4W-073468-A-001|
     Then User will click on terminate icon
     And User will select acting as and click submit
       |acting as|
-      |ANAND BHAWAN|
+      |citigroup|
     Then User will check the notification for document terminated

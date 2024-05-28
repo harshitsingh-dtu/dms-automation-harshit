@@ -3,7 +3,7 @@
 @bulkedit
 
 
-@document_type=4-way
+#@document_type=4-way
 Feature: Workflow for Bulk Edit Approval Validation
 
   Scenario: User is able to bulk approve the documents
@@ -15,10 +15,10 @@ Feature: Workflow for Bulk Edit Approval Validation
       | 4 way   |
     Then User will select acting as LEIs for approval
       | Acting as      |
-      |254900SLCV8KI86BHL86 (PB)|
+      |254900SLCV8KI86BHL86 (Client)|
     And User will select approval group for approval
       | Approval Group |
-      |Osttra PB|
+      |dummy01|
     Then User clicks on Next button
     Then User selects all documents that needs to be approved
     And click on Approve button

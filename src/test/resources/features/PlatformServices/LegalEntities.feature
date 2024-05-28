@@ -20,7 +20,7 @@ Feature: Validation of Legal Entities functionality for platform services
     Given User redirects to the Legal Entity screen
     When user types into the search functionality by LEI ID or Legal Entity name
       |LEI ID|
-      |549300O9IZXI7OT9B435|
+      |894500WX4LSGL0DYSX78|
 
 
   Scenario: User is able to use the Legal enity type filter

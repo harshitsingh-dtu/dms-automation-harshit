@@ -24,7 +24,7 @@ Feature: Validation of Legacy organisations functionality for platform services
     Given Verifies the Legacy Organisations Page
     Then User types into search using Legacy organisation name on the legal organisations listing screen
       |search|
-      |360 Bank of Tokyo-Mitsubishi|
+      |0230-00-AUTO1005PB|
 
 
   Scenario: User is able to use the org types filter
@@ -63,16 +63,16 @@ Feature: Validation of Legacy organisations functionality for platform services
     Given Verifies the Legacy Organisations Page
     When User types into search using Legacy organisation name on the legal organisations listing screen
       |search|
-      |0230-00-UA100577PB|
+      |0230-00-AUTO1005PB|
     And User clicks on map parent button on the legal organisations listing screen
     And User types into Search Parent Org Legal Entity on the next screen
       | Search Parent Org / Legal Entity |
-      |PARETURN ABSOLUTE CREDIT|
+      |CITIGROUP INC.|
     And User clicks on search button
     And User will click on select as parent button
     Then User will give confirmation for selecting parent
     And User will select the Legacy users
       |users|
-      |citigroup|
+      |anand bhawan|
     And user will click next button
     And User will click on submit button after viewing user details

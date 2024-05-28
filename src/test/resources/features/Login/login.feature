@@ -48,6 +48,7 @@ Feature: Authentication and authorization of the login screen
     When user go to new tab and try to login
     Then user is already logged in for the new tab
   @smoke @document_type=4-way
+#    this will break
   Scenario: Verify forgot password functionality
     Given User is on the login screen
     When User clicks on the forgot password button
@@ -55,6 +56,7 @@ Feature: Authentication and authorization of the login screen
       |email id|
       |app_svc_user@osttra.com|
   @smoke @document_type=4-way
+    #    this will break
   Scenario: Verify login with enter key
     Given user types in the email id
       |email id|

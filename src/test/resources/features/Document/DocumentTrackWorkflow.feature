@@ -7,6 +7,6 @@ Feature: Workflow for Track Document
     Given User will go to Document screen
     Then User will search the document to be track
       | Document Version ID |
-      |4W-314894-A-011|
+      |4W-776690-A-001|
     Then User will be click on track icon from track status column for the document
     And User is able to verify the current status of the document

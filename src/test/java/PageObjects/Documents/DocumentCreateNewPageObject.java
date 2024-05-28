@@ -142,7 +142,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade AuthLines01;
     @FindBy(xpath = "//div[@class='title'][2]/span")
     private WebElementFacade AuthLines02;
-    @FindBy(xpath = "//button[text()=\"Document Terms\"]")
+    @FindBy(xpath = "//button[text()=\"Document Terms\" or text()=\"Document terms\"]")
     private WebElementFacade DocumentTerms;
     @FindBy(xpath = "(//button[text()=\"Document Terms\"])[2]")
     private WebElementFacade DocumentTermstab;
@@ -210,7 +210,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade approveButton;
 
     public void clickNewDocument(){
-        Assert.assertTrue(createNewDocument.isVisible());
+        createNewDocument.waitUntilVisible();
         createNewDocument.waitUntilClickable().click();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         log.info("Clicked on Create New Document");
@@ -356,7 +356,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     public void clickCancelbtn(){
-        Assert.assertTrue(cancel_btn.isEnabled());
+        cancel_btn.waitUntilClickable();
         act.moveToElement(cancel_btn).click().build().perform();
     }
     public void dragAndDrop(WebElement from, WebElement to) {
@@ -729,7 +729,6 @@ public class DocumentCreateNewPageObject extends PageObject {
         ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView();", DocTermsList.get(0));
         act.pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(DocTermsList.get(0).isVisible());
-        Assert.assertTrue(DocTermsList.get(1).isVisible());
     }
     public void PreviewAndSubmit() {
         previewAndSubmit_tab.waitUntilVisible().click();

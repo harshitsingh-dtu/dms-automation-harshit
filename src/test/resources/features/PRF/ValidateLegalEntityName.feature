@@ -1,4 +1,4 @@
-@document_type=4-way @PRF
+@PRF @document_type=4-way
 @LegalEntityName
 
 Feature: Renaming of 'LEI Name' changed to 'Legal Entity Name' : DMS-1420

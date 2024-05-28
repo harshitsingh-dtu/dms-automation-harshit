@@ -30,6 +30,7 @@ Feature: Validation of Profile Details features/functionality
     And Validate the Reset Password Screen
 
 @TC-1574
+#  this will break
   Scenario: Validate the Reset Passsword functionality
     Given User has logged in using the credentials
     Then User clicks on the profile button

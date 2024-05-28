@@ -43,6 +43,8 @@ public class ProductGroupCreatePageObject extends PageObject {
     private WebElementFacade FXCashFuture;
     @FindBy(xpath = "//div[contains(text(),'Settlement Type')]")
     private WebElementFacade FXCashSpot;
+    @FindBy(xpath = "//div[contains(text(),'Product Group deleted successfully!')]")
+    private WebElementFacade PG_dlt_popUp;
 
     public void clickCreateProductGroup(){
         Assert.assertTrue( createProductGroup.isVisible());
@@ -66,7 +68,7 @@ public class ProductGroupCreatePageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
-            organisation.click();
+            organisation.waitUntilClickable().click();
             act.moveToElement(organisation).click().sendKeys(dataTable.get("Organisation Name")).pause(Duration.ofSeconds(2)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){

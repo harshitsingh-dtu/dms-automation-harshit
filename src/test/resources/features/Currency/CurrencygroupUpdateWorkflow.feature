@@ -96,7 +96,7 @@ Feature: Workflow of Currency group update screen
     Given User is on the Currency screen
     When User searches for the currency group
       |search currency group|
-      |auto_test_currency_group|
+      |test 23|
     And User reaches the update screen
     Then User will change the currency group name
       |group name|

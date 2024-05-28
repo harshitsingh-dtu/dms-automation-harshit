@@ -1,10 +1,8 @@
-@document_type=4-way
-@CreateDocument @MR
+@CreateDocument @MR @document_type=4-way
 Feature: Copying an enforced document and validating the copied data : DMS- 1440
 
 Scenario: TC-1 User creates a draft Document
-    Given User is on Document Page
-    Then User clicks on Create New Document
+    Given User clicks on Create New Document
     Then User select document type,acting as
         | Document Type | Acting As |
         | 4 Way         | PB        |
@@ -15,10 +13,11 @@ Scenario: TC-1 User creates a draft Document
     Then User clicks on Next button
     Then User select rules in Enforcement rule
     Then User clicks on Next button
+    Then User clicks on Next button
     Then User add Auth line in Auth Scope
-    * User will select Auth Product Group
-        | Auth Product Group |
-        | TestAutomationAuth |
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+        | Asset Class | Product Family | Product |
+        | FX          | Exotic Options | Future  |
     And User adds Currencies
     * User will input Auth Tenor value
         | Auth Value |
@@ -30,8 +29,7 @@ Scenario: TC-1 User creates a draft Document
     Then User clicks on Next button
 
 Scenario: TC-2 User creates an enforced document
-    Given User is on Document Page
-    Then User clicks on Create New Document
+    Given User clicks on Create New Document
     Then User select document type,acting as
         | Document Type | Acting As |
         | 4 Way         | PB        |
@@ -42,10 +40,11 @@ Scenario: TC-2 User creates an enforced document
     Then User clicks on Next button
     Then User select rules in Enforcement rule
     Then User clicks on Next button
+    Then User clicks on Next button
     Then User add Auth line in Auth Scope
-    * User will select Auth Product Group
-        | Auth Product Group |
-        | TestAutomationAuth |
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+        | Asset Class | Product Family | Product |
+        | FX          | Exotic Options | Future  |
     And User adds Currencies
     * User will input Auth Tenor value
         | Auth Value |
@@ -73,6 +72,7 @@ Scenario: TC-2 User creates an enforced document
     * User will input Exclude CLS from calculation
         | Exclude CLS |
         | No          |
+    Then User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
     Then User waits for some time, refreshes the page and validates the status
 
