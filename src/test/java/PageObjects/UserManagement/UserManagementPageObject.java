@@ -115,9 +115,11 @@ public class UserManagementPageObject extends PageObject {
 
     public void navigateToUserManagement() {
         try {
-
-            navigation_btn.waitUntilClickable();
+            withAction().pause(Duration.ofSeconds(10)).build().perform();
+            navigation_btn.waitUntilVisible().isVisible();
             navigation_btn.click();
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
+            usermanagement_btn.waitUntilVisible().isVisible();
             withAction().moveToElement(usermanagement_btn).click().pause(Duration.ofSeconds(3)).build().perform();
             log.info("Clicked on user management button");
         }catch (Exception e){
@@ -259,7 +261,7 @@ public class UserManagementPageObject extends PageObject {
         for (int user=1;user<users.size();user++){
             search_added_Users.waitUntilVisible();
             search_added_Users.clear();
-            withAction().moveToElement(search_added_Users).sendKeys(users.get(user)).pause(Duration.ofSeconds(5)).build().perform();
+            withAction().moveToElement(search_added_Users).click().sendKeys(users.get(user)).pause(Duration.ofSeconds(5)).build().perform();
             searched_added_Users.waitUntilVisible();
             log.info(searched_added_Users.getText().trim());
             if (users.get(user).equalsIgnoreCase(searched_emailidColumn.getText().trim())){

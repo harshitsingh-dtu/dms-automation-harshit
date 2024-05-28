@@ -1,6 +1,5 @@
 package stepDefinations.ApprovalMatrix;
 
-import PageObjects.Approval.ApprovalMatrixPageObject;
 import PageObjects.Approval.ApprovalMatrixCreatePageObject;
 import PageObjects.Approval.ApprovalMatrixPageObject;
 import PageObjects.Approval.ApprovalMatrixUpdatePageObject;
@@ -31,7 +30,7 @@ public class ApprovalMatrixStep extends PageObject {
     }
     @Then("user will be able to see create approval matrix button")
     public void user_will_be_able_to_see_create_approval_matrix_button(){
-        Assert.assertTrue( approvalMatrixPageObject.getCreate_btn().isVisible());
+       Assert.assertTrue( approvalMatrixPageObject.getCreate_btn().isVisible());
     }
     @And("user will be able to see search bar")
     public void user_will_be_able_to_see_search_bar(){
@@ -55,10 +54,6 @@ public class ApprovalMatrixStep extends PageObject {
     @Then("^corresponding search is shown on the listing page$")
     public void corresponding_search_is_shown_on_the_listing_page()  {
         approvalMatrixPageObject.check_searchedapprovalMatrix();
-    }
-    @Then("^check if create approval button is visible$")
-    public void check_if_create_approval_button_is_visible()  {
-        approvalMatrixPageObject.checkifcreateApprovalMatrixbtn();
     }
 
     @And("^when clicked, user redirects to the create screen$")

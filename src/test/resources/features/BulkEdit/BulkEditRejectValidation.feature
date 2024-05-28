@@ -1,7 +1,9 @@
 @DMS-990
-@dmsphase1
 @smoke
-#@document_type=4-way
+
+@document_type=4-way
+@bulkedit
+
 Feature: Workflow for Bulk Edit Reject Validation
 
   Scenario: User is able to bulk approve the documents
@@ -20,11 +22,3 @@ Feature: Workflow for Bulk Edit Reject Validation
     Then User clicks on Next button
     Then User selects all documents that needs to be rejected
     And click on Reject button
-
-
-
-
-
-
-
-

@@ -18,7 +18,6 @@ import java.util.Map;
 @Slf4j
 @Data
 public class BulkEditTerminatePageObject extends PageObject {
-
     @FindBy(xpath = "((//div[@class='pop-box'])/li)[4]")
     private WebElementFacade bulkEditTerminate_btn;
 
@@ -89,8 +88,12 @@ public class BulkEditTerminatePageObject extends PageObject {
     }
     public void selectBulkTerminateDocuments() {
         try{
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
             inTerminatePage_bulk.waitUntilVisible();
-            inTerminatePage_checkbox.waitUntilPresent().click();
+            Assert.assertTrue(inTerminatePage_bulk.isVisible());
+            inTerminatePage_checkbox.waitUntilVisible();
+            inTerminatePage_checkbox.click();
+
         }catch (Exception e){
             log.info("Unable to check Bulk Edit Terminate Checkbox" + e);
         }
@@ -106,7 +109,10 @@ public class BulkEditTerminatePageObject extends PageObject {
     }
     public void liteUserPage() {
         try{
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
             liteUser_page.waitUntilVisible();
+            Assert.assertTrue(liteUser_page.isVisible());
+
         }catch (Exception e){
             log.info("Unable to redirected to lite user page" + e);
         }

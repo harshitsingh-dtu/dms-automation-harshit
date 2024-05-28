@@ -13,9 +13,7 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
-
 import java.time.LocalDate;
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -36,7 +34,6 @@ public class CurrencygroupCreateNewPageObject extends PageObject {
     private WebElementFacade currencypairgrp_radio;
     @FindBy(xpath ="//input[@placeholder='Search by currencies group name']")
     private WebElementFacade search;
-
     @FindBy(xpath ="//button[text()='Currencies-pair group']")
     private WebElementFacade currencyPairgrptab;
 

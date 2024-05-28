@@ -1,5 +1,5 @@
 @DMS-376 @DMS-698 @DMS-809 @Document
-@dmsphase1 @document_type=4-way
+ @document_type=4-way
 Feature: Workflow for Track Document
 
   @smoke

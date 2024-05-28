@@ -1,7 +1,7 @@
 @DMS-495
 @smoke @document
 @singleedit
-@dmsphase1 @document_type=4-way
+ @document_type=4-way
 Feature: Validating workflow for Single Edit Documents
 
 
@@ -401,7 +401,7 @@ Feature: Validating workflow for Single Edit Documents
       |4W-073468-A|
     And User select Acting as in the edit pop up screen
       | acting as |
-      | citigroup |
+      | citic |
     And User select Action type in the edit pop up screen
       |action type|
       |EDIT LEGAL TERMS|

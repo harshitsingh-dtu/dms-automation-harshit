@@ -20,8 +20,8 @@ import java.util.List;
 @Data
 public class ApprovalMatrixPageObject extends PageObject {
     Actions act=new Actions(getDriver());
-    String searchmatrix="ORG 10";
     String searched_approval_matrix="JPMORGAN CHASE & CO.";
+
 
     @FindBy(xpath = "//button[text()='+ Create Approval Matrix']")
     private WebElementFacade create_btn;
@@ -31,16 +31,22 @@ public class ApprovalMatrixPageObject extends PageObject {
     private WebElementFacade searchBar;
     @FindBy(xpath = "//div[@class='title']")
     private WebElementFacade approvalMatrix_txt;
+
     @FindBy(xpath = "//th[1]")
     private WebElementFacade organizationName_col;
-    @FindBy(xpath = "//th[2]")
-    private WebElementFacade LEIsName_col;
+
     @FindBy(xpath = "//th[3]")
-    private WebElementFacade orgType_col;
+    private WebElementFacade LEIsName_col;
+
     @FindBy(xpath = "//th[4]")
+    private WebElementFacade orgType_col;
+
+    @FindBy(xpath = "//th[2]")
     private WebElementFacade docType_col;
+
     @FindBy(xpath = "//th[5]")
     private WebElementFacade createdOn_col;
+
     @FindBy(xpath = "//th[6]")
     private WebElementFacade action_col;
     @FindBy(xpath="//div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
@@ -62,6 +68,7 @@ public class ApprovalMatrixPageObject extends PageObject {
 
     public void navigateToApprovalMatrixListingScreen(){
         try {
+            withAction().pause(Duration.ofSeconds(6)).build().perform();
             navigation_btn.waitUntilClickable();
             navigation_btn.click();
             groupstemplate_btn.waitUntilVisible();
@@ -107,20 +114,19 @@ public class ApprovalMatrixPageObject extends PageObject {
         Assert.assertTrue(action_col.isVisible());
         Assert.assertEquals("Action",action_col.getText().trim());
     }
-    public void checkifsearchbar(){
-        Assert.assertTrue(searchBar.isVisible());
-    }
-    public void searchAndValidateOrgType(List<String> approvalMatrix){
-      find(PageElement.containingText("//tr",approvalMatrix.get(1))).findNestedElementsMatching(Button.containingText("Update")).get(0).click();
-        act.pause(Duration.ofSeconds(2)).build().perform();
-    }
 
     public void searchapprovalMatrix(List<String> approvaMatrix){
         searchBar.waitUntilVisible();
         searchBar.typeAndEnter(approvaMatrix.get(1));
         withAction().pause(Duration.ofSeconds(4)).build().perform();
     }
+
+    public void searchAndValidateOrgType(List<String> approvalMatrix){
+        find(PageElement.containingText("//tr",approvalMatrix.get(1))).findNestedElementsMatching(Button.containingText("Update")).get(0).click();
+        act.pause(Duration.ofSeconds(2)).build().perform();
+    }
     public void check_searchedapprovalMatrix(){
+//        String searched_approval_matrix="JPMORGAN CHASE & CO.";
         try {
             if (!noRecordFound_txt.isVisible()){
                 searchedMatrix.isVisible();

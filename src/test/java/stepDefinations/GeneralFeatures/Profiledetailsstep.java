@@ -88,7 +88,5 @@ public class Profiledetailsstep extends PageObject{
     public void Validate_the_Help_and_Support_Screen(){
         profileDetailsPageObject.validateHelpSupportScreen();
     }
-
-
 }
 

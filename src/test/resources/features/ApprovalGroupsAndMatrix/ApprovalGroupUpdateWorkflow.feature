@@ -17,7 +17,7 @@ Feature: Workflow for Approval group update
       |group name|
       |Approval_group_auto_test_|
     Then User will search for the users to be added and add them
-      |user|
+      |users|
       |app_svc_user@osttra.com|
     And User will submit the changes after adding users to the approval group
 

@@ -3,7 +3,7 @@
 @currency
 @smoke
 Feature: Workflow of Currency group update screen
-  @TC-1341 @regression
+  @TC-1341 
   Scenario: user is able to create and update the currency group
     Given User is on the Currency screen
     And User searches for the currency group and delete if present

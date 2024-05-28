@@ -5,8 +5,6 @@ import Utilities.ConfigFileReader;
 import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;
 import lombok.Data;
-import lombok.Getter;
-import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
@@ -62,11 +60,11 @@ public class ApprovalgroupCreatePageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {groupname_box.waitUntilClickable();
-            groupname_box.type(dataTable.get("group name"));
-//            groupname_box.type(dataTable.get("group name")+java.time.LocalTime.now());
-            }
+//            groupname_box.type(dataTable.get("group name")+java.time.LocalTime.now().getHour());
+            withAction().moveToElement(groupname_box).click().sendKeys(dataTable.get("group name")+ LocalDate.now()).pause(Duration.ofSeconds(5)).build().perform();
+        }
         catch (Exception e){log.error("user is unable to input the group name -->"+e);
-        Assert.fail();}
+            Assert.fail();}
     }
     public void user_generates_the_group_name(DataTable groupname){
         List<Map<String, String>> data = groupname.asMaps(String.class, String.class);
@@ -91,20 +89,19 @@ public class ApprovalgroupCreatePageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {organizationname_box.waitUntilClickable();
-            act.moveToElement(organizationname_box).click().sendKeys(dataTable.get("organization name")).pause(Duration.ofSeconds(4)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
-            }
+            withAction().moveToElement(organizationname_box).click().sendKeys(dataTable.get("organisation name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
+        }
         catch (Exception e){
-            log.error("Unable to fill in the organization name -->"+e);
+            log.error("Unable to fill in the organisation name -->"+e);
             Assert.fail();
-            }
+        }
     }
-
 
     public void user_fills_the_doc_type(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try {
+        try {doc_type_box.waitUntilClickable();
             act.moveToElement(doc_type_box).click().sendKeys(dataTable.get("doc type")).pause(Duration.ofSeconds(2)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
         }
         catch (Exception e){
@@ -120,7 +117,7 @@ public class ApprovalgroupCreatePageObject extends PageObject {
         try {leiname_box.waitUntilClickable();
             act.moveToElement(leiname_box).click().pause(Duration.ofSeconds(2)).sendKeys(dataTable.get("LEI's"),Keys.DOWN,Keys.RETURN).build().perform();}
         catch (Exception e){
-            log.warn("Unable to fill in the LEI name -->"+e);
+            log.error("Unable to fill in the LEI name -->"+e);
             Assert.fail();
         }
     }
@@ -131,7 +128,7 @@ public class ApprovalgroupCreatePageObject extends PageObject {
         try {orgtype_box.waitUntilClickable();
             act.moveToElement(orgtype_box).click().pause(Duration.ofSeconds(2)).sendKeys(dataTable.get("org type"),Keys.DOWN,Keys.RETURN).build().perform();}
         catch (Exception e){
-            log.warn("Unable to fill in the Org type -->"+e);
+            log.error("Unable to fill in the Org type -->"+e);
             Assert.fail();
         }
     }

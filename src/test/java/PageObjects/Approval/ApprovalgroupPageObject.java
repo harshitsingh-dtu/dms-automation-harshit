@@ -10,9 +10,6 @@ import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
 import org.openqa.selenium.By;
-import org.openqa.selenium.interactions.Actions;
-import java.time.Duration;
-import java.util.List;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 import java.time.Duration;
@@ -57,8 +54,8 @@ public class ApprovalgroupPageObject extends PageObject {
 
     @FindBy(xpath = "//tr/td[2]")
     private WebElementFacade searchedresult_organisationname;
-    @FindBy(xpath = "//th//div[text()='Legal entity name']")
 
+    @FindBy(xpath = "//th//div[text()='Legal entity name']")
     private WebElementFacade LEIsName_col;
 
     @FindBy(xpath = "//tr/td[3]")
@@ -68,8 +65,8 @@ public class ApprovalgroupPageObject extends PageObject {
 
     @FindBy(xpath = "//tr/td[4]")
     private WebElementFacade searchedresult_orgtypename;
-    @FindBy(xpath = "//th//div[text()='No. of Users']")
 
+    @FindBy(xpath = "//th//div[text()='No. of Users' or text()='No. of users']")
     private WebElementFacade noOfUsers_col;
 
     @FindBy(xpath = "//tr/td[5]")
@@ -86,6 +83,7 @@ public class ApprovalgroupPageObject extends PageObject {
     private WebElementFacade searchedresult_grpname;
     @FindBy(xpath ="//div[normalize-space()='Groups & template']")
     private WebElementFacade groupstemplate_btn;
+
     @FindBy(xpath = "//input[@placeholder='Select LEIs']")
     private WebElementFacade LEI_dropdown;
     public void navigateToApprovalgrpScreen(){
@@ -100,6 +98,7 @@ public class ApprovalgroupPageObject extends PageObject {
     }
     public void checkifonListingPage(){
         try {
+
             Assert.assertTrue(approvalListingPageTxt.containsOnlyText("Approval groups"));}
         catch (AssertionError e){
             log.error("Not able to land on listing screen -->"+e);
@@ -116,6 +115,23 @@ public class ApprovalgroupPageObject extends PageObject {
             Assert.fail();
         }
     }
+    public void checkiflistingpageHeaders(){
+        try {
+            Assert.assertTrue( headersOfApprovalGroup.isVisible());
+            //            Assert.assertTrue((groupname_col.getText()).trim().equalsIgnoreCase("Group name"));
+//            Assert.assertTrue((organizationName_col.getText()).trim().equalsIgnoreCase("Organisation name"));
+//            Assert.assertTrue((LEIsName_col.getText()).trim().equalsIgnoreCase("LEIs Name"));
+//            Assert.assertTrue((OrgType_col.getText()).trim().equalsIgnoreCase("Org type"));
+//            Assert.assertTrue((noOfUsers_col.getText()).trim().equalsIgnoreCase("No. of users"));
+//            Assert.assertTrue((createdOn_col.getText()).trim().equalsIgnoreCase("Created on"));
+//            Assert.assertTrue((action_col.getText()).trim().equalsIgnoreCase("Action"));
+
+        }catch (AssertionError e){
+            log.error("Not all the elements are present on the screen -->"+ e);
+            Assert.fail();
+        }
+    }
+
     public void checkandclickupdatebtn(){
         try {
             update_btn.waitUntilClickable();
@@ -148,6 +164,7 @@ public class ApprovalgroupPageObject extends PageObject {
         }
 
     }
+
     public void checkSearchResults(){
         try {
             withAction().pause(Duration.ofSeconds(4)).build().perform();
@@ -168,7 +185,6 @@ public class ApprovalgroupPageObject extends PageObject {
 
 
     }
-
     public void random_search_LEI(){
         try {
             Random random = new Random();
@@ -184,4 +200,3 @@ public class ApprovalgroupPageObject extends PageObject {
         }
     }
 }
-

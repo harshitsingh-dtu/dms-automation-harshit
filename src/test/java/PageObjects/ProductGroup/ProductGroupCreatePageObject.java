@@ -21,7 +21,7 @@ import java.util.Map;
 @Data
 public class ProductGroupCreatePageObject extends PageObject {
     Actions act=new Actions(getDriver());
-    @FindBy(xpath = "//*[text()='+ Create Product Group']")
+    @FindBy(xpath = "//button[text()='+ Create Product Group']")
     private WebElementFacade createProductGroup;
     @FindBy(xpath = "//input[@placeholder='Enter product group name']")
     private WebElementFacade productGroupName;

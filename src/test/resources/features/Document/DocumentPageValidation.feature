@@ -84,10 +84,10 @@ Feature: Workflow for Document Page Validation
     And User will click on the approve button
     Then User will select Acting as on the Approve confirmation pop up
       |acting as|
-      |osttra|
+      |ANAND BHAWAN|
     And User will select Approval group on the Approve confirmation pop up
       |Approval group|
-      |osttra PB|
+      |test__approval@group|
 #    And User will click submit button on the Approve confirmation pop up
 
 
@@ -113,13 +113,13 @@ Feature: Workflow for Document Page Validation
     And User will click on the reject button
     Then User will select Acting as on the reject confirmation pop up
       |acting as|
-      |osttra|
+      |anand bhawan|
 #   And User will select Action type on the reject confirmation pop up
 #        |action type|
 #        |null|
     And User will select Approval group on the Reject confirmation pop up
       |Approval group|
-      |osttra pb|
+      |test__approval@group|
 #    And User will click submit button on the reject confirmation pop up
 
 
@@ -160,7 +160,7 @@ Feature: Workflow for Document Page Validation
     And User will click on the terminate button
     Then User will select Acting as on the terminate confirmation pop up
       |acting as|
-      |osttra|
+      |ANAND BHAWAN|
 #    And User will select Action type on the terminate confirmation pop up
 #      |action type|
 #      |           |

@@ -10,6 +10,7 @@ import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
 import org.openqa.selenium.interactions.Actions;
 
+import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -60,10 +61,14 @@ public class BulkRequestBatchViewPageObject extends PageObject {
     private WebElementFacade searched_initiator;
     public void navigatetobulkrequestscreen(){
         try {
+            withAction().pause(Duration.ofSeconds(15)).build().perform();
             navigation_btn.waitUntilClickable();
             navigation_btn.click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             documentnavigation_btn.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             bulkrequest_btn.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.error("Unable to rech bulk request screen -->"+e);
             Assert.fail();
@@ -124,4 +129,3 @@ public class BulkRequestBatchViewPageObject extends PageObject {
     }
 
 }
-

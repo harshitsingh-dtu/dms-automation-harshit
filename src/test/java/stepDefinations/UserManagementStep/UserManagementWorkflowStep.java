@@ -30,12 +30,12 @@ public class UserManagementWorkflowStep extends PageObject {
     public void user_clicks_on_user_management() {
         userManagementPageObject.navigateToUserManagement();
     }
+
     @Given("User is on the User onboarding screen")
     public void user_is_on_the_user_onboarding_screen()  {
-//        WebDriverWait w = new WebDriverWait(driver, 30);
-//        w.until(ExpectedConditions.visibilityOf(userManagementPageObject.getNavigation_btn()));
         userManagementPageObject.navigateToUserManagement();
     }
+
     @Then("User can see all the filters")
     public void user_can_see_all_the_filters(){
         userManagementPageObject.checkiffilters();
@@ -137,10 +137,6 @@ public class UserManagementWorkflowStep extends PageObject {
         userManagementEditDetailsPageObject.add_btn();
     }
 
-    @And("^Submit the update user service$")
-    public void submit_the_update_user_service() {
-        userManagementEditDetailsPageObject.getSubmit_btn().click();
-    }
 
     @And("user will submit the changes")
     public void user_will_submit_the_changes() {

@@ -23,7 +23,7 @@ public class DocumentPageStep extends PageObject {
     @Given("^User is on the Dashboard$")
     public void user_is_on_the_dashboard() {
 //        documentPageObject.checkTitle()
-        withAction().pause(Duration.ofSeconds(12)).build().perform();
+        withAction().pause(Duration.ofSeconds(8)).build().perform();
         Assert.assertTrue(documentPageObject.title_text.isVisible());
     }
 
@@ -227,15 +227,6 @@ public class DocumentPageStep extends PageObject {
     public void user_is_able_to_see_acting_as_on_the_approve_confirmation_pop_up()  {
         try {
             Assert.assertTrue(documentPageObject.getConfirmation_pop_up_actingas().isVisible());
-        }catch (Exception e){
-            log.error("Unable to view Acting as");
-        }
-    }
-
-    @And("^User is able to see Action type on the Approve confirmation pop up$")
-    public void user_is_able_to_see_action_type_on_the_approve_confirmation_pop_up() {
-        try {
-            Assert.assertTrue(documentPageObject.getConfirmation_pop_up_approvalgroup().isVisible());
         }catch (Exception e){
             log.error("Unable to view Acting as");
         }

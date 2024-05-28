@@ -1,5 +1,5 @@
 @smoke
-@dmsphase1 @document_type=4-way
+@document_type=4-way
 Feature: Validate the Approval Matrix permissions
   Background: User will reach Admin User's User management screen
     Given User is on the Dashboard
@@ -25,7 +25,7 @@ Feature: Validate the Approval Matrix permissions
       |password|
       |Dummy@123456|
     When User is on the create approval matrix screen
-    And user can see and able to fill organization filter,LEI filter,org type filter,doc type filter in all the fields
+    And User can see and able to fill organization filter LEI filter org type filter doc type filter in all the fields
       | organization filter | LEI filter   | org type filter | doc type filter |
       |CITIGROUP INC.     |CITIGROUP INC.     |PB             |4 Way          |
     Then User organisation name is same as selected organisation name
@@ -73,7 +73,7 @@ Feature: Validate the Approval Matrix permissions
       |password|
       |Dummy@123456|
     When user is on approval matrix listing screen
-    Then user searches for a approval matrix
+    Then user seaches for a approval matrix
       | approval matrix |
       |citigroup|
     And user clicks on the update button
@@ -98,7 +98,7 @@ Feature: Validate the Approval Matrix permissions
       |password|
       |dummy_pass|
     When user is on approval matrix listing screen
-    Then user searches for a approval matrix
+    Then user seaches for a approval matrix
       | approval matrix |
       |citigroup|
     And user clicks on the update button

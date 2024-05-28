@@ -183,10 +183,10 @@ public class UserManagementEditDetailsPageObject extends PageObject {
         try {
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             if (selectedRole_list.getText().contains(dataTable.get("role mapping"))){
-                withAction().moveToElement(find(By.xpath("//div[@class='dms-role-list']//li[text()='"+roledata+"']//button"))).click().build().perform();
+                find(By.xpath("//div[@class='dms-role-list']//li[text()='"+roledata+"']//button")).click();
                 log.info("Removed Successfully");
                 withAction().pause(Duration.ofSeconds(5)).build().perform();
-//                submit_btn.click();
+                submit_btn.click();
             }
             else {
                 log.info("RoleMapping already removed");

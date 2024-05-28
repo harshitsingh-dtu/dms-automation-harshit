@@ -19,7 +19,7 @@ Feature: Validation workflows for Approval matrix listing page
   @TC-1407
   Scenario: validating the search functionality
     Given user is on approval matrix listing screen
-    When user searches for a approval matrix
+    When user seaches for a approval matrix
       |approval matrix|
       |CITIGROUP INC.  |
     Then corresponding search is shown on the listing page
