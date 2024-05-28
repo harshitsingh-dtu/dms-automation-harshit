@@ -1,0 +1,6 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"User Management validation workflows for listing screen","Verify User landing page","SUCCESS","2024-04-25T01:16:22.8362277+05:30[Asia/Calcutta]","0.0","44.63"
+"User Management validation workflows for listing screen","User is able to see all fields on listing screen","SUCCESS","2024-04-25T01:17:08.8799423+05:30[Asia/Calcutta]","0.0","65.76"
+"User Management validation workflows for listing screen","Verify search functionality and validate the details","SUCCESS","2024-04-25T01:18:16.0571154+05:30[Asia/Calcutta]","0.0","50.52"
+"User Management validation workflows for listing screen","Verify pagination","SUCCESS","2024-04-25T01:19:08.0759659+05:30[Asia/Calcutta]","0.0","60.44"
+"User Management validation workflows for listing screen","Verify the toggle button on the User management screen","SUCCESS","2024-04-25T01:20:09.99217+05:30[Asia/Calcutta]","0.0","52.94"

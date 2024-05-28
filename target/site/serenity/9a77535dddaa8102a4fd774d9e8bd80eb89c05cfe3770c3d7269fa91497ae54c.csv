@@ -1,0 +1,5 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"Workflow for Bulk Action Edit remove product validation","Verify back button and its popup","FAILURE","2024-04-24T20:14:19.7187338+05:30[Asia/Calcutta]","0.0","52.13"
+"Workflow for Bulk Action Edit remove product validation","Verify select product","FAILURE","2024-04-24T20:15:13.2818535+05:30[Asia/Calcutta]","0.0","51.73"
+"Workflow for Bulk Action Edit remove product validation","Verify submit for approval button","FAILURE","2024-04-24T20:16:06.4515541+05:30[Asia/Calcutta]","0.0","52.26"
+"Workflow for Bulk Action Edit remove product validation","Verify cancel button","FAILURE","2024-04-24T20:17:00.1374264+05:30[Asia/Calcutta]","0.0","51.95"

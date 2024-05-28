@@ -1,0 +1,4 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"Workflow for Approval Groups Validation","Verify that search box should show respective group when enter value","FAILURE","2024-04-24T19:48:47.8194866+05:30[Asia/Calcutta]","0.0","60.89"
+"Workflow for Approval Groups Validation","Verify details of listed user","FAILURE","2024-04-24T19:50:44.0562285+05:30[Asia/Calcutta]","0.0","62.17"
+"Workflow for Approval Groups Validation","Verify pagination","SUCCESS","2024-04-24T19:51:47.6681279+05:30[Asia/Calcutta]","0.0","61.87"

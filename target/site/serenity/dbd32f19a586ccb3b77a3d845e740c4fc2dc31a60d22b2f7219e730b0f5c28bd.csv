@@ -1,0 +1,5 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"Validate Revised side menu","Verify User is able see osttra details in bottom of menu","SUCCESS","2024-04-24T23:41:12.4539601+05:30[Asia/Calcutta]","0.0","58.72"
+"Validate Revised side menu","Verify renaming of dashboard of overview","SUCCESS","2024-04-24T23:42:12.6019789+05:30[Asia/Calcutta]","0.0","58.43"
+"Validate Revised side menu","Verify about osttra option under help section","SUCCESS","2024-04-24T23:43:12.4241649+05:30[Asia/Calcutta]","0.0","50.14"
+"Validate Revised side menu","Verify about osttra page","SUCCESS","2024-04-24T23:44:03.9794311+05:30[Asia/Calcutta]","0.0","52.62"

@@ -9,7 +9,7 @@ import org.openqa.selenium.WebDriver;
 @RunWith(CucumberSerenityRunner.class)
 @CucumberOptions(features = "src/test/resources/features/DMS_PHASE2",
         plugin = "pretty",
-        tags = "@DMS-1931",
+        tags = "@PRF and not @MR",
         glue = "stepDefinations")
 public class UserManagementRunner extends PageObject {
     @Managed

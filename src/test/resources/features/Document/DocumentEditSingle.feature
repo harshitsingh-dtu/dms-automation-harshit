@@ -382,11 +382,7 @@ Feature: Validating workflow for Single Edit Documents
       |Draft |
     And Search for document version and click on edit button on the all document screen
       |document version ID|
-<<<<<<< HEAD
-      |4W-009957-A-001|
-=======
       |4W-353831-A-001|
->>>>>>> 697b4f656ed197f20b1bf1ba65b65d94f677579b
     Then User performs Enforcement rules for the Single edit document and submit
 
 
@@ -402,11 +398,7 @@ Feature: Validating workflow for Single Edit Documents
       |enforced|
     And Search for document and click on edit button on the all document screen
       |document ID|
-<<<<<<< HEAD
-      |4W-036389-A|
-=======
       |4W-073468-A|
->>>>>>> 697b4f656ed197f20b1bf1ba65b65d94f677579b
     And User select Acting as in the edit pop up screen
       | acting as |
       | citic |

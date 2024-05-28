@@ -1,0 +1,3 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"Workflow of Currency group update screen","User is able to delete existing currency group","FAILURE","2024-04-24T20:31:46.514889+05:30[Asia/Calcutta]","0.0","61.95"
+"Workflow of Currency group update screen","User is able to delete existing currency pair group","SUCCESS","2024-04-24T20:32:49.856466+05:30[Asia/Calcutta]","0.0","56.04"

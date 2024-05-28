@@ -1,0 +1,5 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"Workflow for Approval group update","Verify the update button functionality","SUCCESS","2024-04-24T19:44:38.7441102+05:30[Asia/Calcutta]","0.0","47.68"
+"Workflow for Approval Groups Validation","verify that approval group listing screen is visible","SUCCESS","2024-04-24T19:47:21.1846966+05:30[Asia/Calcutta]","0.0","41.81"
+"Workflow for Approval Groups Validation","verify that Create approval group button is visible on this page","SUCCESS","2024-04-24T19:48:04.4743163+05:30[Asia/Calcutta]","0.0","41.87"
+"Workflow for Approval Groups Validation","Verify pagination","SUCCESS","2024-04-24T19:51:47.6681279+05:30[Asia/Calcutta]","0.0","61.87"

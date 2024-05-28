@@ -1,0 +1,2 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"Empty Approval group and approval matrix validations","User creates an empty approval group and add it to the approval matrix - This Testcase should run after ApprovalMatrix TC-1","FAILURE","2024-04-24T23:05:34.8767373+05:30[Asia/Calcutta]","0.0","68.38"

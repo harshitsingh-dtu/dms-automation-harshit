@@ -1,0 +1,5 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"Validation of Legal Users functionality for platform services","User is able to see all the elements on the legal Users listing screen","FAILURE","2024-04-25T00:07:12.4673327+05:30[Asia/Calcutta]","0.0","75.09"
+"Validation of Legal Users functionality for platform services","User is able to click on the view details button on the legal users listing screen","FAILURE","2024-04-25T00:08:28.9731642+05:30[Asia/Calcutta]","0.0","74.83"
+"Validation of Legal Users functionality for platform services","User is able to see all the elements in the View details screen on the legal users listing screen","FAILURE","2024-04-25T00:09:45.2464183+05:30[Asia/Calcutta]","0.0","74.88"
+"Validation of Legal Users functionality for platform services","User is able to add Legacy user on the legal users listing screen","FAILURE","2024-04-25T00:11:01.5569613+05:30[Asia/Calcutta]","0.0","71.61"

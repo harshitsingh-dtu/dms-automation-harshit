@@ -1,0 +1,2368 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/html">
+
+
+<head>
+    <meta charset="UTF-8"/>
+    <title>Features</title>
+<link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="57x57" href="apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="bootstrap-icons/font/bootstrap-icons.css"><!-- JQuery -->
+<script type="text/javascript" src="scripts/jquery-1.11.1.min.js"></script><!-- Required Stylesheets -->
+<link href="bootstrap-treeview/dist/bootstrap-treeview.min.css" rel="stylesheet">
+
+<!-- Required Javascript -->
+<script src="bootstrap-treeview/dist/bootstrap-treeview.min.js"></script><!-- DataTables -->
+<link type="text/css" href="datatables/1.11.3/datatables.min.css" rel="stylesheet" />
+<script type="text/javascript" src="datatables/1.11.3/datatables.min.js"></script>
+<script type="text/javascript" src="datatables/1.11.3/time-elapsed-dhms.js"></script>
+
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="bootstrap/js/bootstrap.min.js"></script>
+
+
+<script>
+    jQuery.fn.dataTable.ext.type.order['time-elapsed-dhms-pre'] = function(data) {
+
+        var matches = data.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i);
+        var multipliers = {
+            ms: 1,
+            s: 1000,
+            m: 60000,
+            h: 3600000,
+            d: 86400000
+        };
+
+        if (matches) {
+            var multiplier = multipliers[matches[2].toLowerCase()];
+            return parseFloat(matches[1]) * multiplier;
+        } else {
+            return -1;
+        };
+    };
+</script>
+<link rel="stylesheet" href="css/core.css"/>
+<link rel="stylesheet" href="css/link.css"/>
+<link type="text/css" media="screen" href="css/screen.css" rel="Stylesheet"/>
+<!--CHART.JS-->
+<script src="chartjs/chart.js"></script>
+<script src="chartjs/chartjs-plugin-datalabels@2.0.0"></script>
+<script src="chartjs/patternomaly.min.js"></script>
+<script>
+    // Register the plugin to all charts:
+    Chart.register(ChartDataLabels);
+</script>
+<!-- JQuery-UI -->
+<link type="text/css" href="jqueryui/1.11.2-start/jquery-ui.min.css" rel="Stylesheet" />
+<script type="text/javascript" src="jqueryui/1.11.2-start/jquery-ui.min.js"></script><!-- DataTables -->
+<link type="text/css" href="datatables/1.11.3/datatables.min.css" rel="stylesheet" />
+<script type="text/javascript" src="datatables/1.11.3/datatables.min.js"></script>
+<script type="text/javascript" src="datatables/1.11.3/time-elapsed-dhms.js"></script>
+
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="bootstrap/js/bootstrap.min.js"></script>
+
+
+<script>
+    jQuery.fn.dataTable.ext.type.order['time-elapsed-dhms-pre'] = function(data) {
+
+        var matches = data.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i);
+        var multipliers = {
+            ms: 1,
+            s: 1000,
+            m: 60000,
+            h: 3600000,
+            d: 86400000
+        };
+
+        if (matches) {
+            var multiplier = multipliers[matches[2].toLowerCase()];
+            return parseFloat(matches[1]) * multiplier;
+        } else {
+            return -1;
+        };
+    };
+</script>
+
+
+
+
+    <script>
+
+        $(document).ready(function () {
+
+            var scenarioTable = $('.scenario-result-table').DataTable({
+
+                "order": [],
+                "language": {
+                    searchPlaceholder: "Filter",
+                    search: ""
+                }
+            });
+
+            $('.example-table table').DataTable({
+                searching: false,
+                ordering: false,
+                paging: false,
+                info: false
+            });
+
+            $('.example-table-in-scenario table').DataTable({
+                searching: false,
+                ordering: false,
+                paging: false,
+                info: false
+            });
+
+            $('#evidence-table').DataTable(
+                {
+                    searching: false,
+                    ordering: false,
+                    paging: false,
+                    info: false
+                }
+            );
+
+
+            $(".scenario-docs .card-body table").wrap("<div class='table-responsive'></div>");
+
+            $("#requirements-tabs").tabs();
+            $("#test-tabs").tabs();
+
+            var requirementsTree = [{"text":"Workflow for Notification Validations","type":"feature","href":"0d18c32e8bca237a2f7eb7de947af61289dbf435419b1bf38adea1a88522c2c9.html","nodes":[],"selectable":false,"tags":["\u003ca href\u003d\u0027##beforetable\u0027\u003e\u003ci class\u003d\u0027bi bi-x-circle-fill failure-icon \u0027 title\u003d\u0027FAILURE\u0027\u003e\u003c/i\u003e\u003c/a\u003e","\u003cspan class\u003d\u0027feature-count\u0027\u003e16 scenarios\u003c/span\u003e"]}];
+
+            $('#tree').treeview({
+                data: requirementsTree,
+                enableLinks: true,
+                levels: 10,
+                showTags: true,
+                expandIcon: "bi bi-journal-plus",
+                collapseIcon: "bi bi-journal-minus",
+                emptyIcon: "bi bi-journal"
+            });
+
+        });
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            $(".scenario-docs > div > p").html(function () {
+                var text = $(this).text().trim().split(" ");
+                var first = text.shift();
+                return (text.length > 0 ? "<strong>" + first + "</strong> " : first) + text.join(" ");
+            });
+        });
+    </script>
+</head>
+
+
+<body class="results-page">
+<div id="topheader">
+    <div id="topbanner">
+        <div id="logo"><a href="index.html"><img src="images/serenity-logo.png" border="0"/></a></div>
+        <div id="projectname-banner" style="float:right">
+            <span class="projectname">
+                <span class="projecttitle">Serenity BDD Report</span>
+                <span class="projectsubtitle"></span>
+            </span>
+        </div>
+    </div>
+</div>
+
+
+<div class="middlecontent">
+    <div id="contenttop">
+        <div class="middlebg">
+            <span class="breadcrumbs">
+            <a href='index.html'>Home</a> > <a href="capabilities.html">Requirements</a>
+
+                > <a href="5d9025b1c24113ff9c8c0999b4a52d6b2bfe02d25c25659de1b8d7e67f2f96a8.html">Notification</a>
+
+
+                    > <span class="truncate-40">Workflow For Notification Validations</span>
+
+            </span>
+        </div>
+        <div class="rightbg"></div>
+    </div>
+    <div class="clr"></div>
+
+    <!--/* starts second table*/-->
+
+<div>
+    <ul class="nav nav-tabs" role="tablist">
+        <li >
+            <a href="index.html"><i class="bi bi-journal-check"></i> Overall Test Results</a>
+        </li>
+        <li >
+            <a href="capabilities.html"><i class="bi bi-journal-text"></i> Requirements</a>
+        </li>
+        <li >
+            <a href="7ea0a5e2d679b9deeda9910ae4a9bcd3a281e0d908303a9e16e486103e98880c.html"><i class="bi bi-chat-text"></i> Capabilities</a>
+        </li>
+        <li class="active">
+            <a href="#"><i class="bi bi-chat-text"></i> Features</a>
+        </li>
+    </ul>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 24-04-2024 22:28</span>
+    <br style="clear:left"/>
+</div>
+
+    <div class="clr"></div>
+
+    <div id="beforetable"></div>
+    <div id="results-dashboard">
+        <div class="table">
+            <div class=row">
+                <div class="col-sm-12">
+                    <div>
+                        <div clas="table">
+                            <div class="row">
+
+                                   <div class="col-sm-8">
+                                        <span>
+                                            <h2><i class="bi bi-book"></i> Feature: Workflow For Notification Validations</h2>
+                                        </span>
+                                    </div>
+                                        <div class="col-sm-4">
+                                        <span class="feature-tags">
+                                            <p class="tag">
+                                                    <span class="badge feature-tag tag-badge" style="background:default;">
+                                                        <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="65a2df077748f74ccd607af4e962738958bdf672b0d6b0150ae42bcfa475044e.html">smoke (tag)</a>
+                                                    </span>
+                                                    <span class="badge feature-tag tag-badge" style="background:default;">
+                                                        <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="bbd3fc57f2241245fdcc0a800b525f4b44e168d97306ca291643bef413208b1a.html">4-way (document_type)</a>
+                                                    </span>
+                                                    <span class="badge feature-tag tag-badge" style="background:default;">
+                                                        <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="9424565ab7ff1c4d001338e9f38bd49fcdd47d6b3be1d589ccf3ff7a1a278013.html">notifications (tag)</a>
+                                                    </span>
+                                            </p>
+                                        </span>
+                                        </div>
+                                </div>
+                            </div>
+                        </div>
+                            <div class="requirementNarrativeTitle">
+                                
+                            </div>
+
+                    </div>
+                </div>
+
+
+                <div class="row">
+                    <div class="col-sm-12">
+
+                        <!-- Requirements result tabs -->
+                        <ul class="nav nav-tabs">
+                            <li class="active">
+                                <a data-toggle="tab" href="#specs"><i class="bi bi-journal-text"></i> Specifications</a>
+                            </li>
+                            <li>
+                                <a data-toggle="tab" href="#results"><i class="bi bi-speedometer"></i> Test Results</a>
+                            </li>
+                        </ul>
+
+                        <!-- Specifications and Results tabs -->
+                        <div class="card border">
+                            <div class="tab-content" id="pills-tabContent">
+                                <div id="specs" class="tab-pane fade in active">
+                                    <div class="container-fluid">
+                                        <div class="row">
+                                            <div class="col-sm-4">
+                                                <h3>Feature Coverage By Scenario</h3>
+
+                                                <!-- REQUIREMENTS PIE CHART -->
+                                                    <div class="chart-container" style="position: relative; width:30vw">
+                                                        <canvas id="requirementChart" width="300" height="300"></canvas>
+                                                    </div>
+
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <!--- TOC --->
+                                                <div id="toc">
+                                                    <h3>Overview</h3>
+                                                    <table class="table" id="toc-table">
+                                                                    <tr>
+                                                                        <td style="width:95%;" class="toc-title">
+                                                                            <span class="orphan-scenario-toc-entry">
+                                                                                    <a href="#2dbaaca6e6d3f308719659f80049ae6e97d59d84a05b9fb49158fea3625d3e2f"
+                                                                                       title="View scenario details">
+                                                                                        <i class="bi bi-chat-dots"></i> Scenario: User is able to check for notifications
+                                                                                    </a>
+                                                                                </span>
+                                                                        </td>
+                                                                        <td>
+
+                                                                        </td>
+                                                                        <td style="width:5%;">
+                                                                            <table>
+                                                                                <tr>
+                                                                                    <td class="icons-bar">
+                                                                                        <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                           href="180287d12d30d1b671cec302a5ab9987e8847362e833eb1db23a54db1ed02b20.html"
+                                                                                           title="View test results">
+                                                                                            <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                                            </a>
+
+
+                                                                                            <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                               href="180287d12d30d1b671cec302a5ab9987e8847362e833eb1db23a54db1ed02b20.html"
+                                                                                               title="View test results">
+                                                                                                <i class="bi bi-eyeglasses"></i>
+                                                                                            </a>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </table>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td style="width:95%;" class="toc-title">
+                                                                            <span class="orphan-scenario-toc-entry">
+                                                                                    <a href="#a50d829fdc532a7a11e2df40ae5fd144255016262ba86be6ee193c4f366e33f2"
+                                                                                       title="View scenario details">
+                                                                                        <i class="bi bi-chat-dots"></i> Scenario: User is able to verify notification for create currency group
+                                                                                    </a>
+                                                                                </span>
+                                                                        </td>
+                                                                        <td>
+
+                                                                        </td>
+                                                                        <td style="width:5%;">
+                                                                            <table>
+                                                                                <tr>
+                                                                                    <td class="icons-bar">
+                                                                                        <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                           href="b78745ce66151cf71a4f7c11c5afbff8ef94128c677a9941bf9eca54fc149962.html"
+                                                                                           title="View test results">
+                                                                                            <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                                            </a>
+
+
+                                                                                            <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                               href="b78745ce66151cf71a4f7c11c5afbff8ef94128c677a9941bf9eca54fc149962.html"
+                                                                                               title="View test results">
+                                                                                                <i class="bi bi-eyeglasses"></i>
+                                                                                            </a>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </table>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td style="width:95%;" class="toc-title">
+                                                                            <span class="orphan-scenario-toc-entry">
+                                                                                    <a href="#f7f6cdfac19710902943d9168d0858fde5361f85c6c6d7d8cdc12e161cb78109"
+                                                                                       title="View scenario details">
+                                                                                        <i class="bi bi-chat-dots"></i> Scenario: User is able to verify notification for update currency group
+                                                                                    </a>
+                                                                                </span>
+                                                                        </td>
+                                                                        <td>
+
+                                                                        </td>
+                                                                        <td style="width:5%;">
+                                                                            <table>
+                                                                                <tr>
+                                                                                    <td class="icons-bar">
+                                                                                        <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                           href="ac2ca02a5ca20abb4d8e95be16bf1427cc5486d75f4dc652e1fc574fee2a4d27.html"
+                                                                                           title="View test results">
+                                                                                            <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                                            </a>
+
+
+                                                                                            <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                               href="ac2ca02a5ca20abb4d8e95be16bf1427cc5486d75f4dc652e1fc574fee2a4d27.html"
+                                                                                               title="View test results">
+                                                                                                <i class="bi bi-eyeglasses"></i>
+                                                                                            </a>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </table>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td style="width:95%;" class="toc-title">
+                                                                            <span class="orphan-scenario-toc-entry">
+                                                                                    <a href="#ba809267380048491662af712e751732040eb828f8dd33ef8fdd8690096fa821"
+                                                                                       title="View scenario details">
+                                                                                        <i class="bi bi-chat-dots"></i> Scenario: User is able to verify notification for create product group
+                                                                                    </a>
+                                                                                </span>
+                                                                        </td>
+                                                                        <td>
+
+                                                                        </td>
+                                                                        <td style="width:5%;">
+                                                                            <table>
+                                                                                <tr>
+                                                                                    <td class="icons-bar">
+                                                                                        <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                           href="91fdb97b358929d731d6f555ebb57c298a1e820fd90bee46187842a6d9911caf.html"
+                                                                                           title="View test results">
+                                                                                            <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                                            </a>
+
+
+                                                                                            <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                               href="91fdb97b358929d731d6f555ebb57c298a1e820fd90bee46187842a6d9911caf.html"
+                                                                                               title="View test results">
+                                                                                                <i class="bi bi-eyeglasses"></i>
+                                                                                            </a>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </table>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td style="width:95%;" class="toc-title">
+                                                                            <span class="orphan-scenario-toc-entry">
+                                                                                    <a href="#ce4ced479cf264effc0c1ff30659f9b0a4393d1aa37da414bf7379e57daeddbd"
+                                                                                       title="View scenario details">
+                                                                                        <i class="bi bi-chat-dots"></i> Scenario: User is able to verify notification for update product group
+                                                                                    </a>
+                                                                                </span>
+                                                                        </td>
+                                                                        <td>
+
+                                                                        </td>
+                                                                        <td style="width:5%;">
+                                                                            <table>
+                                                                                <tr>
+                                                                                    <td class="icons-bar">
+                                                                                        <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                           href="489edcbe1dbaa1c879b4fe04512e84dcb0dc1719f14c3e80fe7f4a4d9e7702e1.html"
+                                                                                           title="View test results">
+                                                                                            <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                                            </a>
+
+
+                                                                                            <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                               href="489edcbe1dbaa1c879b4fe04512e84dcb0dc1719f14c3e80fe7f4a4d9e7702e1.html"
+                                                                                               title="View test results">
+                                                                                                <i class="bi bi-eyeglasses"></i>
+                                                                                            </a>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </table>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td style="width:95%;" class="toc-title">
+                                                                            <span class="orphan-scenario-toc-entry">
+                                                                                    <a href="#03ee88b0918be409aaf35000dbf1533d24abff8512acfd5fd1ba31d083c7cf46"
+                                                                                       title="View scenario details">
+                                                                                        <i class="bi bi-chat-dots"></i> Scenario: User is able verify notification for document template
+                                                                                    </a>
+                                                                                </span>
+                                                                        </td>
+                                                                        <td>
+
+                                                                        </td>
+                                                                        <td style="width:5%;">
+                                                                            <table>
+                                                                                <tr>
+                                                                                    <td class="icons-bar">
+                                                                                        <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                           href="6fff579707faf694bb371b2cbc05d593f8f5ff3d158045e5a21a722490e4a9a5.html"
+                                                                                           title="View test results">
+                                                                                            <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                                            </a>
+
+
+                                                                                            <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                               href="6fff579707faf694bb371b2cbc05d593f8f5ff3d158045e5a21a722490e4a9a5.html"
+                                                                                               title="View test results">
+                                                                                                <i class="bi bi-eyeglasses"></i>
+                                                                                            </a>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </table>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td style="width:95%;" class="toc-title">
+                                                                            <span class="orphan-scenario-toc-entry">
+                                                                                    <a href="#450d874bfddd9c15a6ef3b642f1c545e0d8efb8c9550ad83df183dbb3a5a6ce1"
+                                                                                       title="View scenario details">
+                                                                                        <i class="bi bi-chat-dots"></i> Scenario: Verify role mapping notification to assign a role to user
+                                                                                    </a>
+                                                                                </span>
+                                                                        </td>
+                                                                        <td>
+
+                                                                        </td>
+                                                                        <td style="width:5%;">
+                                                                            <table>
+                                                                                <tr>
+                                                                                    <td class="icons-bar">
+                                                                                        <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                           href="301b98a38afd512f204a0a912c0ef6cd7d03a9d9e80e869f4cdeaffa3e643480.html"
+                                                                                           title="View test results">
+                                                                                            <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                                            </a>
+
+
+                                                                                            <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                               href="301b98a38afd512f204a0a912c0ef6cd7d03a9d9e80e869f4cdeaffa3e643480.html"
+                                                                                               title="View test results">
+                                                                                                <i class="bi bi-eyeglasses"></i>
+                                                                                            </a>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </table>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td style="width:95%;" class="toc-title">
+                                                                            <span class="orphan-scenario-toc-entry">
+                                                                                    <a href="#351ac43bb1c8a93968c52da1998852ec12b4917703fa844d2beb0e7e493e4ba0"
+                                                                                       title="View scenario details">
+                                                                                        <i class="bi bi-chat-dots"></i> Scenario: Verify role mapping notification to remove a role from user
+                                                                                    </a>
+                                                                                </span>
+                                                                        </td>
+                                                                        <td>
+
+                                                                        </td>
+                                                                        <td style="width:5%;">
+                                                                            <table>
+                                                                                <tr>
+                                                                                    <td class="icons-bar">
+                                                                                        <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                           href="9ac10b8fb1ff4736a36a1a7aaa1a67cf2585d3dba2e365f910cd39b201637c11.html"
+                                                                                           title="View test results">
+                                                                                            <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                                            </a>
+
+
+                                                                                            <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                               href="9ac10b8fb1ff4736a36a1a7aaa1a67cf2585d3dba2e365f910cd39b201637c11.html"
+                                                                                               title="View test results">
+                                                                                                <i class="bi bi-eyeglasses"></i>
+                                                                                            </a>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </table>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td style="width:95%;" class="toc-title">
+                                                                            <span class="orphan-scenario-toc-entry">
+                                                                                    <a href="#982adbdee457095ff897f0f0bfa57713d479813bab9a5fab7b49d702a02b5b95"
+                                                                                       title="View scenario details">
+                                                                                        <i class="bi bi-chat-dots"></i> Scenario: Verify add LEI/Org type mapping notification for user
+                                                                                    </a>
+                                                                                </span>
+                                                                        </td>
+                                                                        <td>
+
+                                                                        </td>
+                                                                        <td style="width:5%;">
+                                                                            <table>
+                                                                                <tr>
+                                                                                    <td class="icons-bar">
+                                                                                        <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                           href="bab9f5381b9a353acb7361bbbda7fd21d702acecfdca5f5fa6086985a3ce676b.html"
+                                                                                           title="View test results">
+                                                                                            <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                                            </a>
+
+
+                                                                                            <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                               href="bab9f5381b9a353acb7361bbbda7fd21d702acecfdca5f5fa6086985a3ce676b.html"
+                                                                                               title="View test results">
+                                                                                                <i class="bi bi-eyeglasses"></i>
+                                                                                            </a>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </table>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td style="width:95%;" class="toc-title">
+                                                                            <span class="orphan-scenario-toc-entry">
+                                                                                    <a href="#05133fbe36dbf1857ae51176db2ad218602d7aa623c7f3b331306eb6e6c3702a"
+                                                                                       title="View scenario details">
+                                                                                        <i class="bi bi-chat-dots"></i> Scenario: Verify remove LEI/Org type mapping notification for user
+                                                                                    </a>
+                                                                                </span>
+                                                                        </td>
+                                                                        <td>
+
+                                                                        </td>
+                                                                        <td style="width:5%;">
+                                                                            <table>
+                                                                                <tr>
+                                                                                    <td class="icons-bar">
+                                                                                        <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                           href="5f7f569678e316c3f0b4557b3f2d383ed5170a1df95cbfd25abcda70bbc5be46.html"
+                                                                                           title="View test results">
+                                                                                            <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                                                                            </a>
+
+
+                                                                                            <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                               href="5f7f569678e316c3f0b4557b3f2d383ed5170a1df95cbfd25abcda70bbc5be46.html"
+                                                                                               title="View test results">
+                                                                                                <i class="bi bi-eyeglasses"></i>
+                                                                                            </a>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </table>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td style="width:95%;" class="toc-title">
+                                                                            <span class="orphan-scenario-toc-entry">
+                                                                                    <a href="#5ae1a6a5668922277500d5aaffd5d71c289bd9dcfe70ef0d09993545c8eb41ca"
+                                                                                       title="View scenario details">
+                                                                                        <i class="bi bi-chat-dots"></i> Scenario: Verify the toggle button notification on the User management screen
+                                                                                    </a>
+                                                                                </span>
+                                                                        </td>
+                                                                        <td>
+
+                                                                        </td>
+                                                                        <td style="width:5%;">
+                                                                            <table>
+                                                                                <tr>
+                                                                                    <td class="icons-bar">
+                                                                                        <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                           href="84aaab4b2a49ac51209a3a865cd39d8d3f989ace0a68b6d1efe60e2e6835faea.html"
+                                                                                           title="View test results">
+                                                                                            <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                                                                            </a>
+
+
+                                                                                            <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                               href="84aaab4b2a49ac51209a3a865cd39d8d3f989ace0a68b6d1efe60e2e6835faea.html"
+                                                                                               title="View test results">
+                                                                                                <i class="bi bi-eyeglasses"></i>
+                                                                                            </a>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </table>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td style="width:95%;" class="toc-title">
+                                                                            <span class="orphan-scenario-toc-entry">
+                                                                                    <a href="#abb9be650d89daca8b03c1ab6f627ff8fffc6102643d2dc4c195235a90f2720d"
+                                                                                       title="View scenario details">
+                                                                                        <i class="bi bi-chat-dots"></i> Scenario: User is able to check notification for new document draft
+                                                                                    </a>
+                                                                                </span>
+                                                                        </td>
+                                                                        <td>
+
+                                                                        </td>
+                                                                        <td style="width:5%;">
+                                                                            <table>
+                                                                                <tr>
+                                                                                    <td class="icons-bar">
+                                                                                        <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                           href="ee05cd727d7119ca3ef394c4776c00bb7cb2c13febcd425687401bbe421a3d28.html"
+                                                                                           title="View test results">
+                                                                                            <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                                            </a>
+
+
+                                                                                            <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                               href="ee05cd727d7119ca3ef394c4776c00bb7cb2c13febcd425687401bbe421a3d28.html"
+                                                                                               title="View test results">
+                                                                                                <i class="bi bi-eyeglasses"></i>
+                                                                                            </a>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </table>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td style="width:95%;" class="toc-title">
+                                                                            <span class="orphan-scenario-toc-entry">
+                                                                                    <a href="#631d8638252f8027786cdb1d7744a886696abb1c1e563ace6eb67f37a8697745"
+                                                                                       title="View scenario details">
+                                                                                        <i class="bi bi-chat-dots"></i> Scenario: Verify notification for approving the document
+                                                                                    </a>
+                                                                                </span>
+                                                                        </td>
+                                                                        <td>
+
+                                                                        </td>
+                                                                        <td style="width:5%;">
+                                                                            <table>
+                                                                                <tr>
+                                                                                    <td class="icons-bar">
+                                                                                        <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                           href="04f7d8a35aacd5fdf0af64d3bcb60d758ad2ebf9b4f9339cd770a91d9cccacc5.html"
+                                                                                           title="View test results">
+                                                                                            <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                                            </a>
+
+
+                                                                                            <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                               href="04f7d8a35aacd5fdf0af64d3bcb60d758ad2ebf9b4f9339cd770a91d9cccacc5.html"
+                                                                                               title="View test results">
+                                                                                                <i class="bi bi-eyeglasses"></i>
+                                                                                            </a>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </table>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td style="width:95%;" class="toc-title">
+                                                                            <span class="orphan-scenario-toc-entry">
+                                                                                    <a href="#efbb75a7dbb9c3ba4e3f8ee2c96caf240204bbd5281fb3b67ae1602ae1eb19bc"
+                                                                                       title="View scenario details">
+                                                                                        <i class="bi bi-chat-dots"></i> Scenario: Verify notification for rejecting the document
+                                                                                    </a>
+                                                                                </span>
+                                                                        </td>
+                                                                        <td>
+
+                                                                        </td>
+                                                                        <td style="width:5%;">
+                                                                            <table>
+                                                                                <tr>
+                                                                                    <td class="icons-bar">
+                                                                                        <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                           href="510f2a3b29b287ef13f3776308f002e5b0abc0c71ef7883f6e6e9fbfe2b1416f.html"
+                                                                                           title="View test results">
+                                                                                            <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                                            </a>
+
+
+                                                                                            <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                               href="510f2a3b29b287ef13f3776308f002e5b0abc0c71ef7883f6e6e9fbfe2b1416f.html"
+                                                                                               title="View test results">
+                                                                                                <i class="bi bi-eyeglasses"></i>
+                                                                                            </a>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </table>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td style="width:95%;" class="toc-title">
+                                                                            <span class="orphan-scenario-toc-entry">
+                                                                                    <a href="#2aac59f495b857f00e8ff977f2bc4c12aaec4f48dd52a1437700dbad74069da8"
+                                                                                       title="View scenario details">
+                                                                                        <i class="bi bi-chat-dots"></i> Scenario: Verify notification for cancelling the document
+                                                                                    </a>
+                                                                                </span>
+                                                                        </td>
+                                                                        <td>
+
+                                                                        </td>
+                                                                        <td style="width:5%;">
+                                                                            <table>
+                                                                                <tr>
+                                                                                    <td class="icons-bar">
+                                                                                        <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                           href="22ccec5d0290867d1a92c15dbce8714c4089e23b1cdebd94d92de72844b6f040.html"
+                                                                                           title="View test results">
+                                                                                            <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                                            </a>
+
+
+                                                                                            <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                               href="22ccec5d0290867d1a92c15dbce8714c4089e23b1cdebd94d92de72844b6f040.html"
+                                                                                               title="View test results">
+                                                                                                <i class="bi bi-eyeglasses"></i>
+                                                                                            </a>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </table>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td style="width:95%;" class="toc-title">
+                                                                            <span class="orphan-scenario-toc-entry">
+                                                                                    <a href="#26beb122f1ba14fa1868423b9471b93a8148a588adcecf13834fd3b17debbae5"
+                                                                                       title="View scenario details">
+                                                                                        <i class="bi bi-chat-dots"></i> Scenario: Verify notification for terminating the document
+                                                                                    </a>
+                                                                                </span>
+                                                                        </td>
+                                                                        <td>
+
+                                                                        </td>
+                                                                        <td style="width:5%;">
+                                                                            <table>
+                                                                                <tr>
+                                                                                    <td class="icons-bar">
+                                                                                        <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                           href="be17d8546920a4f00a83b6f4f649644c4f654ccc810860407ce9d1c92df11f0c.html"
+                                                                                           title="View test results">
+                                                                                            <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                                            </a>
+
+
+                                                                                            <a style="margin-left:0.5em;padding-right: 1.5em;"
+                                                                                               href="be17d8546920a4f00a83b6f4f649644c4f654ccc810860407ce9d1c92df11f0c.html"
+                                                                                               title="View test results">
+                                                                                                <i class="bi bi-eyeglasses"></i>
+                                                                                            </a>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </table>
+                                                                        </td>
+                                                                    </tr>
+                                                    </table>
+                                                </div>
+                                                <!--- END OF TOC --->
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                    <h3>Scenarios</h3>
+
+                                                        <a name="fe1a588e-494f-450d-ab92-1d0effae16ca"></a>
+                                                        <p class="rule-tags inline-tag">
+                                                        </p>
+
+
+                                                            <div class="scenario-docs card" id="2dbaaca6e6d3f308719659f80049ae6e97d59d84a05b9fb49158fea3625d3e2f">
+                                                                <div class="scenario-docs card-header failure" style="min-height:1.5em;">
+                                                                    <div>
+                                                                        <span class="scenario-heading">
+                                                                            <a href="180287d12d30d1b671cec302a5ab9987e8847362e833eb1db23a54db1ed02b20.html"
+                                                                               title="View test results">Scenario: User is able to check for notifications</a>
+                                                                        </span>
+
+                                                                        <span class="example-tags inline-tag">
+                                                                                <span class="badge tag-badge" style="background:default;">
+                                                                                    <i class="bi bi-tag-fill"></i>&nbsp;
+                                                                                    <a class="tagLink" style="background:default;" href="65a2df077748f74ccd607af4e962738958bdf672b0d6b0150ae42bcfa475044e.html">smoke (tag)</a>
+                                                                                </span>
+                                                                        </span>
+
+                                                                        <span class="scenario-result-icon">
+                                                                    
+
+                                                                                <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                        </span>
+                                                                    </div>
+
+                                                                </div>
+                                                                <div class="scenario-docs card-body">
+                                                                        <p>Given User will go to landing screen</p>
+                                                                        <p>Then User will click on notifications icon</p>
+                                                                        <p>Then User will be click on selected or view all notifications</p>
+                                                                        <p>And User is able to verify the notification status</p>
+                                                                    <div class="examples">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="scenario-docs card" id="a50d829fdc532a7a11e2df40ae5fd144255016262ba86be6ee193c4f366e33f2">
+                                                                <div class="scenario-docs card-header failure" style="min-height:1.5em;">
+                                                                    <div>
+                                                                        <span class="scenario-heading">
+                                                                            <a href="b78745ce66151cf71a4f7c11c5afbff8ef94128c677a9941bf9eca54fc149962.html"
+                                                                               title="View test results">Scenario: User is able to verify notification for create currency group</a>
+                                                                        </span>
+
+                                                                        <span class="example-tags inline-tag">
+                                                                        </span>
+
+                                                                        <span class="scenario-result-icon">
+                                                                    
+
+                                                                                <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                        </span>
+                                                                    </div>
+
+                                                                </div>
+                                                                <div class="scenario-docs card-body">
+                                                                        <p>Given User is on the Currency screen</p>
+                                                                        <p>And User go to create new group screen</p>
+                                                                        <p><p>When User types the group name</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>group name</td></tr>
+<tr><td>test_1999_qa</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p><p>And User types the organization name</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>organisation name</td></tr>
+<tr><td>citigroup</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p><p>And User will search for the currency and select them</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>currency list</td></tr>
+<tr><td>AED</td></tr>
+<tr><td>BHD</td></tr>
+<tr><td>BIF</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p>And User will submit the changes</p>
+                                                                        <p>Then User will check the notification for create currency group</p>
+                                                                    <div class="examples">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="scenario-docs card" id="f7f6cdfac19710902943d9168d0858fde5361f85c6c6d7d8cdc12e161cb78109">
+                                                                <div class="scenario-docs card-header failure" style="min-height:1.5em;">
+                                                                    <div>
+                                                                        <span class="scenario-heading">
+                                                                            <a href="ac2ca02a5ca20abb4d8e95be16bf1427cc5486d75f4dc652e1fc574fee2a4d27.html"
+                                                                               title="View test results">Scenario: User is able to verify notification for update currency group</a>
+                                                                        </span>
+
+                                                                        <span class="example-tags inline-tag">
+                                                                        </span>
+
+                                                                        <span class="scenario-result-icon">
+                                                                    
+
+                                                                                <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                        </span>
+                                                                    </div>
+
+                                                                </div>
+                                                                <div class="scenario-docs card-body">
+                                                                        <p>Given User is on the Currency screen</p>
+                                                                        <p><p>And User will search for the new created currency group</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>group name</td></tr>
+<tr><td>test_1999_qa</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p>Then User reaches the update screen</p>
+                                                                        <p><p>And User will search for the currency and select them for the updated screen</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>updated currency list</td></tr>
+<tr><td>cmp</td></tr>
+<tr><td>LVL</td></tr>
+<tr><td>crc</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p><p>And User will remove the currency after searching them</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>remove currency list</td></tr>
+<tr><td>BHD</td></tr>
+<tr><td>BIF</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p>And User will submit the changes</p>
+                                                                        <p>Then User will check the notification for update currency group</p>
+                                                                    <div class="examples">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="scenario-docs card" id="ba809267380048491662af712e751732040eb828f8dd33ef8fdd8690096fa821">
+                                                                <div class="scenario-docs card-header failure" style="min-height:1.5em;">
+                                                                    <div>
+                                                                        <span class="scenario-heading">
+                                                                            <a href="91fdb97b358929d731d6f555ebb57c298a1e820fd90bee46187842a6d9911caf.html"
+                                                                               title="View test results">Scenario: User is able to verify notification for create product group</a>
+                                                                        </span>
+
+                                                                        <span class="example-tags inline-tag">
+                                                                                <span class="badge tag-badge" style="background:default;">
+                                                                                    <i class="bi bi-tag-fill"></i>&nbsp;
+                                                                                    <a class="tagLink" style="background:default;" href="65a2df077748f74ccd607af4e962738958bdf672b0d6b0150ae42bcfa475044e.html">smoke (tag)</a>
+                                                                                </span>
+                                                                        </span>
+
+                                                                        <span class="scenario-result-icon">
+                                                                    
+
+                                                                                <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                        </span>
+                                                                    </div>
+
+                                                                </div>
+                                                                <div class="scenario-docs card-body">
+                                                                        <p>Given User is on the Dashboard page and navigate to Product Group</p>
+                                                                        <p>When User clicks on Create Product Group</p>
+                                                                        <p><p>And Enters the new Product group name</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>Product Group Name</td></tr>
+<tr><td>automation_test6</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p><p>And Select the Organisation Name</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>Organisation Name</td></tr>
+<tr><td>All</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p><p>Then Select asset class in Auth Products</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>Asset Class</td></tr>
+<tr><td>FX</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p><p>Then Select product family in Auth Products</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>Product Family</td></tr>
+<tr><td>Cash</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p><p>And Select product in Auth Product</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>Product</td></tr>
+<tr><td>Spot</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p>Then Click on Add Product Line</p>
+                                                                        <p>And Click on Submit</p>
+                                                                        <p>Then User will check the notification for create product group</p>
+                                                                    <div class="examples">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="scenario-docs card" id="ce4ced479cf264effc0c1ff30659f9b0a4393d1aa37da414bf7379e57daeddbd">
+                                                                <div class="scenario-docs card-header failure" style="min-height:1.5em;">
+                                                                    <div>
+                                                                        <span class="scenario-heading">
+                                                                            <a href="489edcbe1dbaa1c879b4fe04512e84dcb0dc1719f14c3e80fe7f4a4d9e7702e1.html"
+                                                                               title="View test results">Scenario: User is able to verify notification for update product group</a>
+                                                                        </span>
+
+                                                                        <span class="example-tags inline-tag">
+                                                                                <span class="badge tag-badge" style="background:default;">
+                                                                                    <i class="bi bi-tag-fill"></i>&nbsp;
+                                                                                    <a class="tagLink" style="background:default;" href="65a2df077748f74ccd607af4e962738958bdf672b0d6b0150ae42bcfa475044e.html">smoke (tag)</a>
+                                                                                </span>
+                                                                        </span>
+
+                                                                        <span class="scenario-result-icon">
+                                                                    
+
+                                                                                <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                        </span>
+                                                                    </div>
+
+                                                                </div>
+                                                                <div class="scenario-docs card-body">
+                                                                        <p>Given User is on the Dashboard page and navigate to Product Group</p>
+                                                                        <p><p>When User clicks on search for the product group to update</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>Product group</td></tr>
+<tr><td>automation_test6</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p>And Clicks on update button</p>
+                                                                        <p><p>Then User update the asset class, product family, product to update the group</p>
+<table>
+<thead>
+<tr><th>Asset Class</th><th>Product Family</th><th>Product</th></tr>
+</thead>
+<tbody>
+<tr><td>FX</td><td>Vanilla Options</td><td>Vanilla Option</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p>And Clicks on Submit Button</p>
+                                                                        <p>Then User will check the notification for update product group</p>
+                                                                    <div class="examples">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="scenario-docs card" id="03ee88b0918be409aaf35000dbf1533d24abff8512acfd5fd1ba31d083c7cf46">
+                                                                <div class="scenario-docs card-header failure" style="min-height:1.5em;">
+                                                                    <div>
+                                                                        <span class="scenario-heading">
+                                                                            <a href="6fff579707faf694bb371b2cbc05d593f8f5ff3d158045e5a21a722490e4a9a5.html"
+                                                                               title="View test results">Scenario: User is able verify notification for document template</a>
+                                                                        </span>
+
+                                                                        <span class="example-tags inline-tag">
+                                                                                <span class="badge tag-badge" style="background:default;">
+                                                                                    <i class="bi bi-tag-fill"></i>&nbsp;
+                                                                                    <a class="tagLink" style="background:default;" href="65a2df077748f74ccd607af4e962738958bdf672b0d6b0150ae42bcfa475044e.html">smoke (tag)</a>
+                                                                                </span>
+                                                                        </span>
+
+                                                                        <span class="scenario-result-icon">
+                                                                    
+
+                                                                                <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                        </span>
+                                                                    </div>
+
+                                                                </div>
+                                                                <div class="scenario-docs card-body">
+                                                                        <p>Given User will go to Document template screen</p>
+                                                                        <p>Then User will be redirected to create screen after clicking create New template button</p>
+                                                                        <p><p>And User input details to create a new Document Template</p>
+<table>
+<thead>
+<tr><th>Template Name</th><th>Organisation</th><th>Doc Type</th></tr>
+</thead>
+<tbody>
+<tr><td>automation_test6</td><td>OSTTRA</td><td>4 way</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p>And User will click next and gets redirected to other create screen</p>
+                                                                        <p>When User will click on the Approval Workflow tab</p>
+                                                                        <p>Then User will use drag and drop option required for approval sequence and click next</p>
+                                                                        <p>Then User will check the notification for update document template</p>
+                                                                    <div class="examples">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="scenario-docs card" id="450d874bfddd9c15a6ef3b642f1c545e0d8efb8c9550ad83df183dbb3a5a6ce1">
+                                                                <div class="scenario-docs card-header failure" style="min-height:1.5em;">
+                                                                    <div>
+                                                                        <span class="scenario-heading">
+                                                                            <a href="301b98a38afd512f204a0a912c0ef6cd7d03a9d9e80e869f4cdeaffa3e643480.html"
+                                                                               title="View test results">Scenario: Verify role mapping notification to assign a role to user</a>
+                                                                        </span>
+
+                                                                        <span class="example-tags inline-tag">
+                                                                                <span class="badge tag-badge" style="background:default;">
+                                                                                    <i class="bi bi-tag-fill"></i>&nbsp;
+                                                                                    <a class="tagLink" style="background:default;" href="65a2df077748f74ccd607af4e962738958bdf672b0d6b0150ae42bcfa475044e.html">smoke (tag)</a>
+                                                                                </span>
+                                                                        </span>
+
+                                                                        <span class="scenario-result-icon">
+                                                                    
+
+                                                                                <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                        </span>
+                                                                    </div>
+
+                                                                </div>
+                                                                <div class="scenario-docs card-body">
+                                                                        <p>Given User is on the User onboarding screen</p>
+                                                                        <p><p>When User will set the organization,status,roles filters</p>
+<table>
+<thead>
+<tr><th>organisation</th><th>status</th><th>roles</th></tr>
+</thead>
+<tbody>
+<tr><td>citigroup</td><td>Active</td><td>4W_DOCUMENT_APPROVER</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p><p>And User will search for the User</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>User</td></tr>
+<tr><td>test user</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p>And User will reach on the Edit Details screen</p>
+                                                                        <p>Then User is able to see role mapping dropdown</p>
+                                                                        <p><p>And User is able to assign a role</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>role mapping</td></tr>
+<tr><td>4W_ORG_USER</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p>Then User checks the notification for assigning a role to user</p>
+                                                                    <div class="examples">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="scenario-docs card" id="351ac43bb1c8a93968c52da1998852ec12b4917703fa844d2beb0e7e493e4ba0">
+                                                                <div class="scenario-docs card-header failure" style="min-height:1.5em;">
+                                                                    <div>
+                                                                        <span class="scenario-heading">
+                                                                            <a href="9ac10b8fb1ff4736a36a1a7aaa1a67cf2585d3dba2e365f910cd39b201637c11.html"
+                                                                               title="View test results">Scenario: Verify role mapping notification to remove a role from user</a>
+                                                                        </span>
+
+                                                                        <span class="example-tags inline-tag">
+                                                                                <span class="badge tag-badge" style="background:default;">
+                                                                                    <i class="bi bi-tag-fill"></i>&nbsp;
+                                                                                    <a class="tagLink" style="background:default;" href="65a2df077748f74ccd607af4e962738958bdf672b0d6b0150ae42bcfa475044e.html">smoke (tag)</a>
+                                                                                </span>
+                                                                        </span>
+
+                                                                        <span class="scenario-result-icon">
+                                                                    
+
+                                                                                <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                        </span>
+                                                                    </div>
+
+                                                                </div>
+                                                                <div class="scenario-docs card-body">
+                                                                        <p>Given User is on the User onboarding screen</p>
+                                                                        <p><p>When User will set the organization,status,roles filters</p>
+<table>
+<thead>
+<tr><th>organisation</th><th>status</th><th>roles</th></tr>
+</thead>
+<tbody>
+<tr><td>citigroup</td><td>Active</td><td>4W_DOCUMENT_APPROVER</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p><p>And User will search for the User</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>User</td></tr>
+<tr><td>test user</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p>And User will reach on the Edit Details screen</p>
+                                                                        <p>Then User is able to see role mapping dropdown</p>
+                                                                        <p><p>And User is able to remove a role</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>role mapping</td></tr>
+<tr><td>4W_ORG_USER</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p>Then User checks the notification for removing a role from user</p>
+                                                                    <div class="examples">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="scenario-docs card" id="982adbdee457095ff897f0f0bfa57713d479813bab9a5fab7b49d702a02b5b95">
+                                                                <div class="scenario-docs card-header failure" style="min-height:1.5em;">
+                                                                    <div>
+                                                                        <span class="scenario-heading">
+                                                                            <a href="bab9f5381b9a353acb7361bbbda7fd21d702acecfdca5f5fa6086985a3ce676b.html"
+                                                                               title="View test results">Scenario: Verify add LEI/Org type mapping notification for user</a>
+                                                                        </span>
+
+                                                                        <span class="example-tags inline-tag">
+                                                                                <span class="badge tag-badge" style="background:default;">
+                                                                                    <i class="bi bi-tag-fill"></i>&nbsp;
+                                                                                    <a class="tagLink" style="background:default;" href="65a2df077748f74ccd607af4e962738958bdf672b0d6b0150ae42bcfa475044e.html">smoke (tag)</a>
+                                                                                </span>
+                                                                        </span>
+
+                                                                        <span class="scenario-result-icon">
+                                                                    
+
+                                                                                <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                        </span>
+                                                                    </div>
+
+                                                                </div>
+                                                                <div class="scenario-docs card-body">
+                                                                        <p>Given User is on the User onboarding screen</p>
+                                                                        <p><p>When User will set the organization,status,roles filters</p>
+<table>
+<thead>
+<tr><th>organisation</th><th>status</th><th>roles</th></tr>
+</thead>
+<tbody>
+<tr><td>CITIGROUP INC.</td><td>Active</td><td>4W_DOCUMENT_APPROVER</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p><p>And User will search for the User</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>User</td></tr>
+<tr><td>test user</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p>And User will reach on the Edit Details screen</p>
+                                                                        <p>Then User checks LEIs,Doc Type and Orgtype dropdowns</p>
+                                                                        <p><p>And User is able to select Doc type from Doc type dropdown</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>Doc Type</td></tr>
+<tr><td>4 Way</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p><p>And User is able to select LEI from LEIs dropdown</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>LEI</td></tr>
+<tr><td>CITIGROUP INC.</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p><p>And User is able to select Org type from Org type dropdown</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>Org type</td></tr>
+<tr><td>PB</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p>And User is able to add the LEI Org type combination</p>
+                                                                        <p>And user will submit the changes</p>
+                                                                        <p>Then User will check the notification for adding LEI/Org to user</p>
+                                                                    <div class="examples">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="scenario-docs card" id="05133fbe36dbf1857ae51176db2ad218602d7aa623c7f3b331306eb6e6c3702a">
+                                                                <div class="scenario-docs card-header success" style="min-height:1.5em;">
+                                                                    <div>
+                                                                        <span class="scenario-heading">
+                                                                            <a href="5f7f569678e316c3f0b4557b3f2d383ed5170a1df95cbfd25abcda70bbc5be46.html"
+                                                                               title="View test results">Scenario: Verify remove LEI/Org type mapping notification for user</a>
+                                                                        </span>
+
+                                                                        <span class="example-tags inline-tag">
+                                                                        </span>
+
+                                                                        <span class="scenario-result-icon">
+                                                                    
+
+                                                                                <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                                                        </span>
+                                                                    </div>
+
+                                                                </div>
+                                                                <div class="scenario-docs card-body">
+                                                                        <p><p>Given User is on User Management Edit Details screen</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>users</td></tr>
+<tr><td>test user</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p><p>Then User will search for LEI org type and remove it on the user management service edit screen</p>
+<table>
+<thead>
+<tr><th>Org LEI</th><th>Org type</th></tr>
+</thead>
+<tbody>
+<tr><td>CITIGROUP INC.</td><td>PB</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p>And user will submit the changes</p>
+                                                                        <p>Then User will check the notification for removing LEI/Org from user</p>
+                                                                    <div class="examples">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="scenario-docs card" id="5ae1a6a5668922277500d5aaffd5d71c289bd9dcfe70ef0d09993545c8eb41ca">
+                                                                <div class="scenario-docs card-header success" style="min-height:1.5em;">
+                                                                    <div>
+                                                                        <span class="scenario-heading">
+                                                                            <a href="84aaab4b2a49ac51209a3a865cd39d8d3f989ace0a68b6d1efe60e2e6835faea.html"
+                                                                               title="View test results">Scenario: Verify the toggle button notification on the User management screen</a>
+                                                                        </span>
+
+                                                                        <span class="example-tags inline-tag">
+                                                                        </span>
+
+                                                                        <span class="scenario-result-icon">
+                                                                    
+
+                                                                                <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                                                        </span>
+                                                                    </div>
+
+                                                                </div>
+                                                                <div class="scenario-docs card-body">
+                                                                        <p>Given User is on the User onboarding screen</p>
+                                                                        <p><p>When User will search for the User</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>User</td></tr>
+<tr><td>test user</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p>Then User should be able to able the status of toggle button</p>
+                                                                        <p>Then User will see the notification to change the status of toggle button</p>
+                                                                    <div class="examples">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="scenario-docs card" id="abb9be650d89daca8b03c1ab6f627ff8fffc6102643d2dc4c195235a90f2720d">
+                                                                <div class="scenario-docs card-header failure" style="min-height:1.5em;">
+                                                                    <div>
+                                                                        <span class="scenario-heading">
+                                                                            <a href="ee05cd727d7119ca3ef394c4776c00bb7cb2c13febcd425687401bbe421a3d28.html"
+                                                                               title="View test results">Scenario: User is able to check notification for new document draft</a>
+                                                                        </span>
+
+                                                                        <span class="example-tags inline-tag">
+                                                                        </span>
+
+                                                                        <span class="scenario-result-icon">
+                                                                    
+
+                                                                                <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                        </span>
+                                                                    </div>
+
+                                                                </div>
+                                                                <div class="scenario-docs card-body">
+                                                                        <p>Given User is on Document Page</p>
+                                                                        <p>Then User clicks on Create New Document</p>
+                                                                        <p><p>Then User select document type,acting as</p>
+<table>
+<thead>
+<tr><th>Document Type</th><th>Acting As</th></tr>
+</thead>
+<tbody>
+<tr><td>4 Way</td><td>PB</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p><p>When User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>Prime Broker 1</td></tr>
+<tr><td>ANAND BHAWAN</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p>Then User clicks on Next button</p>
+                                                                        <p>Then User is able to check the notification for new document draft</p>
+                                                                    <div class="examples">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="scenario-docs card" id="631d8638252f8027786cdb1d7744a886696abb1c1e563ace6eb67f37a8697745">
+                                                                <div class="scenario-docs card-header failure" style="min-height:1.5em;">
+                                                                    <div>
+                                                                        <span class="scenario-heading">
+                                                                            <a href="04f7d8a35aacd5fdf0af64d3bcb60d758ad2ebf9b4f9339cd770a91d9cccacc5.html"
+                                                                               title="View test results">Scenario: Verify notification for approving the document</a>
+                                                                        </span>
+
+                                                                        <span class="example-tags inline-tag">
+                                                                        </span>
+
+                                                                        <span class="scenario-result-icon">
+                                                                    
+
+                                                                                <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                        </span>
+                                                                    </div>
+
+                                                                </div>
+                                                                <div class="scenario-docs card-body">
+                                                                        <p>Given User is on the all document screen</p>
+                                                                        <p><p>When User set the filter expect in approval</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>filter</td></tr>
+<tr><td>In-approval</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p><p>And Search for document version</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>document version ID</td></tr>
+<tr><td>4W-557640-A-001</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p>Then User will click on approval button</p>
+                                                                        <p><p>And User will select the approval group and click approve</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>Approval group</td></tr>
+<tr><td>dummy01</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p>Then User will check the notification for document approval</p>
+                                                                    <div class="examples">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="scenario-docs card" id="efbb75a7dbb9c3ba4e3f8ee2c96caf240204bbd5281fb3b67ae1602ae1eb19bc">
+                                                                <div class="scenario-docs card-header failure" style="min-height:1.5em;">
+                                                                    <div>
+                                                                        <span class="scenario-heading">
+                                                                            <a href="510f2a3b29b287ef13f3776308f002e5b0abc0c71ef7883f6e6e9fbfe2b1416f.html"
+                                                                               title="View test results">Scenario: Verify notification for rejecting the document</a>
+                                                                        </span>
+
+                                                                        <span class="example-tags inline-tag">
+                                                                        </span>
+
+                                                                        <span class="scenario-result-icon">
+                                                                    
+
+                                                                                <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                        </span>
+                                                                    </div>
+
+                                                                </div>
+                                                                <div class="scenario-docs card-body">
+                                                                        <p>Given User is on the all document screen</p>
+                                                                        <p><p>When User set the filter expect in approval</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>filter</td></tr>
+<tr><td>In-approval</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p><p>And Search for document version</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>document version ID</td></tr>
+<tr><td>4W-412747-A-001</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p>Then User will click on reject icon</p>
+                                                                        <p><p>And User will select the approval group and click reject</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>Approval group</td></tr>
+<tr><td>dummy01</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p>Then User will check the notification for document rejected</p>
+                                                                    <div class="examples">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="scenario-docs card" id="2aac59f495b857f00e8ff977f2bc4c12aaec4f48dd52a1437700dbad74069da8">
+                                                                <div class="scenario-docs card-header failure" style="min-height:1.5em;">
+                                                                    <div>
+                                                                        <span class="scenario-heading">
+                                                                            <a href="22ccec5d0290867d1a92c15dbce8714c4089e23b1cdebd94d92de72844b6f040.html"
+                                                                               title="View test results">Scenario: Verify notification for cancelling the document</a>
+                                                                        </span>
+
+                                                                        <span class="example-tags inline-tag">
+                                                                        </span>
+
+                                                                        <span class="scenario-result-icon">
+                                                                    
+
+                                                                                <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                        </span>
+                                                                    </div>
+
+                                                                </div>
+                                                                <div class="scenario-docs card-body">
+                                                                        <p>Given User is on the all document screen</p>
+                                                                        <p><p>When User set the filter expect in approval</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>filter</td></tr>
+<tr><td>In-approval</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p><p>And Search for document version</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>document version ID</td></tr>
+<tr><td>4W-155711-A-001</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p>Then User will click on cancel icon and select yes</p>
+                                                                        <p>Then User will check the notification for document cancelled</p>
+                                                                    <div class="examples">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="scenario-docs card" id="26beb122f1ba14fa1868423b9471b93a8148a588adcecf13834fd3b17debbae5">
+                                                                <div class="scenario-docs card-header failure" style="min-height:1.5em;">
+                                                                    <div>
+                                                                        <span class="scenario-heading">
+                                                                            <a href="be17d8546920a4f00a83b6f4f649644c4f654ccc810860407ce9d1c92df11f0c.html"
+                                                                               title="View test results">Scenario: Verify notification for terminating the document</a>
+                                                                        </span>
+
+                                                                        <span class="example-tags inline-tag">
+                                                                        </span>
+
+                                                                        <span class="scenario-result-icon">
+                                                                    
+
+                                                                                <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                        </span>
+                                                                    </div>
+
+                                                                </div>
+                                                                <div class="scenario-docs card-body">
+                                                                        <p>Given User is on the all document screen</p>
+                                                                        <p><p>When User set the filter expect in approval</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>filter</td></tr>
+<tr><td>Enforced</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p><p>And Search for document version</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>document version ID</td></tr>
+<tr><td>4W-073468-A-001</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p>Then User will click on terminate icon</p>
+                                                                        <p><p>And User will select acting as and click submit</p>
+<table>
+<thead></thead>
+<tbody>
+<tr><td>acting as</td></tr>
+<tr><td>citigroup</td></tr>
+</tbody>
+</table>
+</p>
+                                                                        <p>Then User will check the notification for document terminated</p>
+                                                                    <div class="examples">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="results" class="tab-pane fade">
+                                    <div class="container-fluid">
+                                        <div class="row">
+                                            <div class="col-sm-4">
+                                                <h3>Feature Coverage By Scenario</h3>
+                                                <!-- TEST RESULT PIE CHART -->
+                                                    <div class="chart-container" style="position: relative; width:30vw">
+                                                        <canvas id="resultChart" width="300" height="300"></canvas>
+                                                    </div>
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <h4><i class="bi bi-check-square"></i> Test Outcomes</h4>
+                                                <!-- Severity bar chart -->
+                                                <div class="chart-container" style="position: relative; width:30vw">
+                                                    <canvas id="severityChart" width="300" height="300"></canvas>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <h4><i class="bi bi-graph-up"></i> Test Performance</h4>
+
+                                                <!-- Duration bar chart -->
+                                                <div class="chart-container" style="position: relative; width:30vw">
+                                                    <canvas id="durationChart" width="300" height="300"></canvas>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="container-fluid">
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <h3><i class="bi bi-gear"></i> Automated Tests</h3>
+
+                                                    <table class="scenario-result-table table"
+                                                           id="scenario-results">
+                                                        <thead>
+                                                        <tr>
+                                                            <th class="test-name-column">Scenario</th>
+                                                            <th>Steps</th>
+                                                            <th>Started</th>
+                                                            <th>Duration</th>
+                                                            <th>Result</th>
+                                                        </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr class="scenario-result FAILURE">
+                                                                <td>
+                                                                        <a href="180287d12d30d1b671cec302a5ab9987e8847362e833eb1db23a54db1ed02b20.html">User is able to check for notifications</a>
+                                                                </td>
+                                                                <td>4</td>
+                                                                <td>22:28:48</td>
+                                                                <td>55s 079ms</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                            style="display:none">FAILURE</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result FAILURE">
+                                                                <td>
+                                                                        <a href="b78745ce66151cf71a4f7c11c5afbff8ef94128c677a9941bf9eca54fc149962.html">User is able to verify notification for create currency group</a>
+                                                                </td>
+                                                                <td>7</td>
+                                                                <td>22:29:44</td>
+                                                                <td>1m 26s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                            style="display:none">FAILURE</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result FAILURE">
+                                                                <td>
+                                                                        <a href="ac2ca02a5ca20abb4d8e95be16bf1427cc5486d75f4dc652e1fc574fee2a4d27.html">User is able to verify notification for update currency group</a>
+                                                                </td>
+                                                                <td>7</td>
+                                                                <td>22:31:11</td>
+                                                                <td>1m 43s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                            style="display:none">FAILURE</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result FAILURE">
+                                                                <td>
+                                                                        <a href="91fdb97b358929d731d6f555ebb57c298a1e820fd90bee46187842a6d9911caf.html">User is able to verify notification for create product group</a>
+                                                                </td>
+                                                                <td>10</td>
+                                                                <td>22:32:56</td>
+                                                                <td>1m 36s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                            style="display:none">FAILURE</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result FAILURE">
+                                                                <td>
+                                                                        <a href="489edcbe1dbaa1c879b4fe04512e84dcb0dc1719f14c3e80fe7f4a4d9e7702e1.html">User is able to verify notification for update product group</a>
+                                                                </td>
+                                                                <td>6</td>
+                                                                <td>22:34:34</td>
+                                                                <td>1m 21s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                            style="display:none">FAILURE</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result FAILURE">
+                                                                <td>
+                                                                        <a href="6fff579707faf694bb371b2cbc05d593f8f5ff3d158045e5a21a722490e4a9a5.html">User is able verify notification for document template</a>
+                                                                </td>
+                                                                <td>7</td>
+                                                                <td>22:35:56</td>
+                                                                <td>1m 20s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                            style="display:none">FAILURE</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result FAILURE">
+                                                                <td>
+                                                                        <a href="301b98a38afd512f204a0a912c0ef6cd7d03a9d9e80e869f4cdeaffa3e643480.html">Verify role mapping notification to assign a role to user</a>
+                                                                </td>
+                                                                <td>7</td>
+                                                                <td>22:37:18</td>
+                                                                <td>1m 26s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                            style="display:none">FAILURE</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result FAILURE">
+                                                                <td>
+                                                                        <a href="9ac10b8fb1ff4736a36a1a7aaa1a67cf2585d3dba2e365f910cd39b201637c11.html">Verify role mapping notification to remove a role from user</a>
+                                                                </td>
+                                                                <td>7</td>
+                                                                <td>22:38:46</td>
+                                                                <td>1m 38s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                            style="display:none">FAILURE</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result FAILURE">
+                                                                <td>
+                                                                        <a href="bab9f5381b9a353acb7361bbbda7fd21d702acecfdca5f5fa6086985a3ce676b.html">Verify add LEI/Org type mapping notification for user</a>
+                                                                </td>
+                                                                <td>11</td>
+                                                                <td>22:40:25</td>
+                                                                <td>2m 3s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                            style="display:none">FAILURE</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result SUCCESS">
+                                                                <td>
+                                                                        <a href="5f7f569678e316c3f0b4557b3f2d383ed5170a1df95cbfd25abcda70bbc5be46.html">Verify remove LEI/Org type mapping notification for user</a>
+                                                                </td>
+                                                                <td>4</td>
+                                                                <td>22:42:29</td>
+                                                                <td>1m 9s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                            style="display:none">SUCCESS</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result SUCCESS">
+                                                                <td>
+                                                                        <a href="84aaab4b2a49ac51209a3a865cd39d8d3f989ace0a68b6d1efe60e2e6835faea.html">Verify the toggle button notification on the User management screen</a>
+                                                                </td>
+                                                                <td>4</td>
+                                                                <td>22:43:39</td>
+                                                                <td>54s 676ms</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                            style="display:none">SUCCESS</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result FAILURE">
+                                                                <td>
+                                                                        <a href="ee05cd727d7119ca3ef394c4776c00bb7cb2c13febcd425687401bbe421a3d28.html">User is able to check notification for new document draft</a>
+                                                                </td>
+                                                                <td>6</td>
+                                                                <td>22:44:35</td>
+                                                                <td>1m 30s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                            style="display:none">FAILURE</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result FAILURE">
+                                                                <td>
+                                                                        <a href="04f7d8a35aacd5fdf0af64d3bcb60d758ad2ebf9b4f9339cd770a91d9cccacc5.html">Verify notification for approving the document</a>
+                                                                </td>
+                                                                <td>6</td>
+                                                                <td>22:46:07</td>
+                                                                <td>1m 21s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                            style="display:none">FAILURE</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result FAILURE">
+                                                                <td>
+                                                                        <a href="510f2a3b29b287ef13f3776308f002e5b0abc0c71ef7883f6e6e9fbfe2b1416f.html">Verify notification for rejecting the document</a>
+                                                                </td>
+                                                                <td>6</td>
+                                                                <td>22:47:29</td>
+                                                                <td>1m 21s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                            style="display:none">FAILURE</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result FAILURE">
+                                                                <td>
+                                                                        <a href="22ccec5d0290867d1a92c15dbce8714c4089e23b1cdebd94d92de72844b6f040.html">Verify notification for cancelling the document</a>
+                                                                </td>
+                                                                <td>5</td>
+                                                                <td>22:48:51</td>
+                                                                <td>1m 21s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                            style="display:none">FAILURE</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                            <tr class="scenario-result FAILURE">
+                                                                <td>
+                                                                        <a href="be17d8546920a4f00a83b6f4f649644c4f654ccc810860407ce9d1c92df11f0c.html">Verify notification for terminating the document</a>
+                                                                </td>
+                                                                <td>6</td>
+                                                                <td>22:50:14</td>
+                                                                <td>1m 19s</td>
+                                                                <td>
+                                                                        <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                            style="display:none">FAILURE</span>
+                                                                                                                                    </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <h3><i class="bi bi-hand-index-thumb"></i> Manual Tests</h3>
+
+                                                    No manual tests were recorded
+
+                                            </div>
+                                        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <h3>Tags</h3>
+                    <div class="card">
+                        <div class="card-body">
+                            <div>
+                                    <a href="65a2df077748f74ccd607af4e962738958bdf672b0d6b0150ae42bcfa475044e.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Smoke&nbsp;&nbsp;&nbsp;16
+                                    </span>
+                                    </a>
+                                    <a href="9424565ab7ff1c4d001338e9f38bd49fcdd47d6b3be1d589ccf3ff7a1a278013.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Notifications&nbsp;&nbsp;&nbsp;16
+                                    </span>
+                                    </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                                <h5 class="card-title">Document Type</h5>
+                            <div>
+                                    <a href="bbd3fc57f2241245fdcc0a800b525f4b44e168d97306ca291643bef413208b1a.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 4-Way&nbsp;&nbsp;&nbsp;16
+                                    </span>
+                                    </a>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-12">
+                    <span class="version">Serenity BDD version 3.3.4</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Chart data -->
+    <!-- PIE CHART -->
+    <script>
+
+        // The results pie chart
+        const outcomeChartCtx = document.getElementById('resultChart');
+
+        // Options define for display value on top of bars
+        const outcomeDetailsReports = [
+            { title: 'Passing Scenarios', link: "7a347ca67e263d5757ad6aed3459603e853e619ad0fa3fae223542356f581e02.html" },
+            { title: 'Pending Scenarios', link: "ca7a93ce8f254ba5d93daebd560fe50c209c18d77c531978d82d7ce9921943a1.html" },
+            { title: 'Ignored Scenarios', link: "0d0deb24bedd200b43abed3032e08747f8b1bf4bced06473445d647fc8ef8655.html" },
+            { title: 'Skipped Scenarios', link: "d8262dabf3d3b4414bc23e328fcd063575b6fbbd6228630b833b0f18ce099c89.html" },
+            { title: 'Aborted Scenarios',  link: "ce3e945d2877cb1b6d8d083dbcfba66f6aaed11a7603683c1fdbe3db943cae24.html"},
+            { title: 'Failed Scenarios', link: "1918fafc4ca39de822b6d1d8127ecaa475eb043e3ec7a3871da65483b4a4f443.html"  },
+            { title: 'Broken Scenarios', link: "7de5b2a11823c924d0deee60849be7ab5a9e52463fbd3bb60418f4f65260e870.html"    },
+            { title: 'Compromised Scenarios',  link: "8068bd45f402fbec25a1b92bd1ad0f56e03698f4eb5ae53ab6df37c3e9b5a42b.html" },
+        ]
+        const outcomeData = {
+            labels: ['Passing Scenarios', 'Pending Scenarios', 'Ignored Scenarios', 'Skipped Scenarios', 'Aborted Scenarios', 'Failed Scenarios', 'Broken Scenarios', 'Compromised Scenarios','Undefined Scenarios'],
+            datasets: [{
+                label: 'Test Results',
+                fill: false,
+                data: [{meta: 'Passing tests', value: 2}, {meta: 'Pending tests', value: 0}, {meta: 'Ignored tests', value: 0}, {meta: 'Skipped tests', value: 0}, {meta: 'Aborted tests', value: 0}, {meta: 'Failing tests', value: 14}, {meta: 'Broken tests', value: 0}, {meta: 'Compromised tests', value: 0}],
+                backgroundColor: ['rgba(153,204,51,0.5)','rgba(165, 199, 238, 0.5)','rgba(168, 168, 168, 0.5)','rgba(238, 224, 152, 0.75)','rgba(255, 153, 102, 0.5)','rgba(255, 22, 49, 0.5)','rgba(255, 97, 8, 0.5)','rgba(255, 104, 255, 0.5)','rgba(83, 50, 168, 0.5)'],
+                borderColor: ['rgba(153,204,51,1)','rgba(165, 199, 238, 1)','rgba(168, 168, 168, 1)','rgba(238, 224, 152, 1)','rgba(255, 153, 102, 1)','rgba(255, 22, 49, 1)','rgba(255, 97, 8, 1)','rgba(255, 104, 255, 1)','rgba(83, 50, 168, 1)'],
+                borderWidth: 1,
+            }]
+        }
+        const outcomeOptions = {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'bottom'
+                },
+                // Change options for ALL labels of THIS CHART
+                datalabels: {
+                    color: '#444444',
+                    'font.weight': 'bold',
+                    formatter: (value, ctx) => {
+                        let sum = 0;
+                        let dataArr = ctx.chart.data.datasets[0].data;
+                        dataArr.map(data => {
+                            sum += data;
+                        });
+                        let percentage = (value * 100 / sum).toFixed(0) + "%";
+                        if (percentage === '0%' || percentage === 'NaN%') {
+                            return '';
+                        } else {
+                            return percentage;
+                        }
+                    },
+                },
+            }
+        }
+
+        const outcomeChart = new Chart(outcomeChartCtx, {
+            type: 'doughnut',
+            data: outcomeData,
+            options: outcomeOptions,
+            plugins: [
+                {
+                    id: 'text',
+                    beforeDraw: function (chart, a, b) {
+                        var width = chart.width,
+                            height = chart.height,
+                            ctx = chart.ctx;
+
+                        ctx.restore();
+                        var fontSize = (height / 200).toFixed(1);
+                        ctx.font = fontSize + "em sans-serif";
+                        ctx.textBaseline = "middle";
+
+                        var text = "13%"
+                        textX = 10 + Math.round((width - ctx.measureText(text).width) / 2);
+                        textY = (height / 2) - 40;
+
+                        ctx.fillText(text, textX, textY);
+                        ctx.save();
+                    }
+                }]
+        });
+
+        function clickHandler(click) {
+            const points = outcomeChart.getElementsAtEventForMode(click, 'nearest', {intersect: true}, true);
+            if (points.length) {
+                const firstPoint = points[0];
+                window.open(outcomeDetailsReports[firstPoint.index].link, "_self")
+
+            }
+        }
+        outcomeChartCtx.onclick = clickHandler;
+    </script>
+    <!-- END PIE CHART -->
+    <!-- PIE CHART -->
+    <script>
+
+        // The results pie chart
+        const requirementsChartCtx = document.getElementById('requirementChart');
+
+        // Options define for display value on top of bars
+        const requirementsOutcomeDetailsReports = [
+            { title: 'Passing Scenarios', link: "7a347ca67e263d5757ad6aed3459603e853e619ad0fa3fae223542356f581e02.html" },
+            { title: 'Pending Scenarios', link: "ca7a93ce8f254ba5d93daebd560fe50c209c18d77c531978d82d7ce9921943a1.html" },
+            { title: 'Ignored Scenarios', link: "0d0deb24bedd200b43abed3032e08747f8b1bf4bced06473445d647fc8ef8655.html" },
+            { title: 'Skipped Scenarios', link: "d8262dabf3d3b4414bc23e328fcd063575b6fbbd6228630b833b0f18ce099c89.html" },
+            { title: 'Aborted Scenarios',  link: "ce3e945d2877cb1b6d8d083dbcfba66f6aaed11a7603683c1fdbe3db943cae24.html"},
+            { title: 'Failed Scenarios', link: "1918fafc4ca39de822b6d1d8127ecaa475eb043e3ec7a3871da65483b4a4f443.html"  },
+            { title: 'Broken Scenarios', link: "7de5b2a11823c924d0deee60849be7ab5a9e52463fbd3bb60418f4f65260e870.html"    },
+            { title: 'Compromised Scenarios',  link: "8068bd45f402fbec25a1b92bd1ad0f56e03698f4eb5ae53ab6df37c3e9b5a42b.html" },
+            { title: 'Undefined Scenarios',  link: "" },
+        ]
+        const requirementsOutcomeData = {
+            labels: ['Passing Scenarios', 'Pending Scenarios', 'Ignored Scenarios', 'Skipped Scenarios', 'Aborted Scenarios', 'Failed Scenarios', 'Broken Scenarios', 'Compromised Scenarios','Undefined Scenarios'],
+            datasets: [{
+                label: 'Feature Coverage',
+                fill: false,
+                data: [{meta: 'Passing tests', value: 2}, {meta: 'Pending tests', value: 0}, {meta: 'Ignored tests', value: 0}, {meta: 'Skipped tests', value: 0}, {meta: 'Aborted tests', value: 0}, {meta: 'Failing tests', value: 14}, {meta: 'Broken tests', value: 0}, {meta: 'Compromised tests', value: 0}],
+                backgroundColor: ['rgba(153,204,51,0.5)','rgba(165, 199, 238, 0.5)','rgba(168, 168, 168, 0.5)','rgba(238, 224, 152, 0.75)','rgba(255, 153, 102, 0.5)','rgba(255, 22, 49, 0.5)','rgba(255, 97, 8, 0.5)','rgba(255, 104, 255, 0.5)','rgba(83, 50, 168, 0.5)'],
+                borderColor: ['rgba(153,204,51,1)','rgba(165, 199, 238, 1)','rgba(168, 168, 168, 1)','rgba(238, 224, 152, 1)','rgba(255, 153, 102, 1)','rgba(255, 22, 49, 1)','rgba(255, 97, 8, 1)','rgba(255, 104, 255, 1)','rgba(83, 50, 168, 1)'],
+                borderWidth: 1,
+            }]
+        }
+        const requirementsOutcomeOptions = {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'bottom'
+                },
+                // Change options for ALL labels of THIS CHART
+                datalabels: {
+                    color: '#444444',
+                    'font.weight': 'bold',
+                    formatter: (value, ctx) => {
+                        let sum = 0;
+                        let dataArr = ctx.chart.data.datasets[0].data;
+                        dataArr.map(data => {
+                            sum += data;
+                        });
+                        let percentage = (value * 100 / sum).toFixed(0) + "%";
+                        if (percentage === '0%' || percentage === 'NaN%') {
+                            return '';
+                        } else {
+                            return percentage;
+                        }
+                    },
+                },
+            }
+        }
+
+        const requirementsChart = new Chart(requirementsChartCtx, {
+            type: 'doughnut',
+            data: requirementsOutcomeData,
+            options: requirementsOutcomeOptions,
+            plugins: [
+                {
+                    id: 'text',
+                    beforeDraw: function (chart, a, b) {
+                        var width = chart.width,
+                            height = chart.height,
+                            ctx = chart.ctx;
+
+                        ctx.restore();
+                        var fontSize = (height / 200).toFixed(1);
+                        ctx.font = fontSize + "em sans-serif";
+                        ctx.textBaseline = "middle";
+
+                        var text = "13%"
+                        textX = 10 + Math.round((width - ctx.measureText(text).width) / 2);
+                        textY = (height / 2) - 40;
+
+                        ctx.fillText(text, textX, textY);
+                        ctx.save();
+                    }
+                }]
+        });
+
+        function reqsClickHandler(click) {
+            const points = requirementsChart.getElementsAtEventForMode(click, 'nearest', {intersect: true}, true);
+            if (points.length && requirementsOutcomeDetailsReports[firstPoint.index].link) {
+                const firstPoint = points[0];
+                window.open(requirementsOutcomeDetailsReports[firstPoint.index].link, "_self")
+
+            }
+        }
+        requirementsChartCtx.onclick = reqsClickHandler;
+    </script>
+    <!-- END PIE CHART -->
+
+    <!-- SUMMARY BAR CHART -->
+    <script>
+
+        // The Severity bar chart
+        const severityChartCtx = document.getElementById('severityChart');
+
+        // Options define for display value on top of bars
+
+        const severityDetailsReports = [
+            { title: 'Passing Scenarios', link: "7a347ca67e263d5757ad6aed3459603e853e619ad0fa3fae223542356f581e02.html" },
+            { title: 'Pending Scenarios', link: "ca7a93ce8f254ba5d93daebd560fe50c209c18d77c531978d82d7ce9921943a1.html" },
+            { title: 'Ignored Scenarios', link: "0d0deb24bedd200b43abed3032e08747f8b1bf4bced06473445d647fc8ef8655.html" },
+            { title: 'Skipped Scenarios', link: "d8262dabf3d3b4414bc23e328fcd063575b6fbbd6228630b833b0f18ce099c89.html" },
+            { title: 'Aborted Scenarios',  link: "ce3e945d2877cb1b6d8d083dbcfba66f6aaed11a7603683c1fdbe3db943cae24.html"},
+            { title: 'Failed Scenarios', link: "1918fafc4ca39de822b6d1d8127ecaa475eb043e3ec7a3871da65483b4a4f443.html"  },
+            { title: 'Broken Scenarios', link: "7de5b2a11823c924d0deee60849be7ab5a9e52463fbd3bb60418f4f65260e870.html"    },
+            { title: 'Compromised Scenarios',  link: "8068bd45f402fbec25a1b92bd1ad0f56e03698f4eb5ae53ab6df37c3e9b5a42b.html" },
+        ]
+        const severityData = {
+            labels: ['Passing', 'Pending', 'Ignored', 'Skipped', 'Aborted', 'Failed', 'Broken', 'Compromised'],
+            datasets: [
+                {
+                    label: 'Automated',
+                    data: [2,0,0,0,0,14,0,0],
+                    backgroundColor: ['rgba(153,204,51,0.5)','rgba(165, 199, 238, 0.5)','rgba(168, 168, 168, 0.5)','rgba(238, 224, 152, 0.75)','rgba(255, 153, 102, 0.5)','rgba(255, 22, 49, 0.5)','rgba(255, 97, 8, 0.5)','rgba(255, 104, 255, 0.5)','rgba(83, 50, 168, 0.5)'],
+                    borderColor: ['rgba(153,204,51,1)','rgba(165, 199, 238, 1)','rgba(168, 168, 168, 1)','rgba(238, 224, 152, 1)','rgba(255, 153, 102, 1)','rgba(255, 22, 49, 1)','rgba(255, 97, 8, 1)','rgba(255, 104, 255, 1)','rgba(83, 50, 168, 1)'],
+                    borderWidth: 1
+                },
+                {
+                    label: 'Manual',
+                    data: [0,0,0,0,0,0,0,0],
+                    backgroundColor: ['rgba(153,204,51,0.25)','rgba(165, 199, 238, 0.25)','rgba(168, 168, 168, 0.25)','rgba(238, 224, 152, 0.375)','rgba(255, 153, 102, 0.25)','rgba(255, 22, 49, 0.25)','rgba(255, 97, 8, 0.25)','rgba(255, 104, 255, 0.25)','rgba(83, 50, 168, 0.25)'],
+                    borderColor: ['rgba(153,204,51,1)','rgba(165, 199, 238, 1)','rgba(168, 168, 168, 1)','rgba(238, 224, 152, 1)','rgba(255, 153, 102, 1)','rgba(255, 22, 49, 1)','rgba(255, 97, 8, 1)','rgba(255, 104, 255, 1)','rgba(83, 50, 168, 1)'],
+                    borderWidth: 1
+                },
+
+            ]
+        }
+        const severityOptions = {
+            responsive: true,
+            skipNull: true,
+            scales: {
+                x: {
+                    stacked: true,
+                },
+                y: {
+                    stacked: true,
+                }
+            },
+            plugins: {
+                // Change options for ALL labels of THIS CHART
+                datalabels: {
+                    color: '#444444',
+                    'font.weight': 'bold',
+                    formatter: (value, ctx) => {
+                        if (value === 0) {
+                            return '';
+                        } else {
+                            return value;
+                        }
+                    },
+                }
+            }
+        }
+        const severityChart = new Chart(severityChartCtx, {
+            type: 'bar',
+            data: severityData,
+            options: severityOptions
+        });
+
+        function clickHandler(click) {
+            const points = severityChart.getElementsAtEventForMode(click, 'nearest', {intersect: true}, true);
+            if (points.length) {
+                const firstPoint = points[0];
+                window.open(severityDetailsReports[firstPoint.index].link, "_self")
+
+            }
+        }
+        severityChartCtx.onclick = clickHandler;
+    </script>
+    <!-- END SUMMARY CHART -->
+
+    <!-- DURATION CHART -->
+    <script>
+
+        // Options define for display value on top of bars
+        const durationDetailsReports = [
+                {title: "Under 1 second", link: "d901baa78fcfd12ec75f8e62e95b5e886265f0cc8f1fc083d0c517ac87707209.html"},
+                {title: "1 to 10 seconds", link: "ecccc84a4fbee4d7478920a993f2d66bf4939229cfaedf5f77bcc83410e757b0.html"},
+                {title: "10 to 30 seconds", link: "80bf8ecac70975e41f4015845dbd61a63c0f96036970fdd0ee55b530d4bfdf7a.html"},
+                {title: "30 to 60 seconds", link: "29160485bf6aa933b294bae0ba96476576ba569e2ef3da395ac164814d047bd6.html"},
+                {title: "1 to 2 minutes", link: "42f768eb5af934c2231004d1f62936c5c64ba93c19f2cafb0110629dbd1872c8.html"},
+                {title: "2 to 5 minutes", link: "1e5bb7cd70704a04e4aa8e6ea9c9214054c27207e9c55062aa58bc4a2501dfeb.html"},
+                {title: "5 to 10 minutes", link: "70806890d039dbd6b34f9576a897ee07f4b96aa589fc4bc4d3f369f7fefd0eff.html"},
+                {title: "10 minutes or over", link: "af5c3f9717476f04f6dede4ed026910e022398045f5e77de650e2d16f6e4de34.html"},
+        ]
+        // The Severity bar chart
+        const durationChartCtx = document.getElementById('durationChart');
+
+        // Options define for display value on top of bars
+
+        const durationData = {
+            labels: ['Under 1 second','1 to 10 seconds','10 to 30 seconds','30 to 60 seconds','1 to 2 minutes','2 to 5 minutes','5 to 10 minutes','10 minutes or over'],
+            datasets: [{
+                label: 'Number of tests per duration',
+                fill: false,
+                data: ['0','0','0','2','13','1','0','0'],
+                backgroundColor: 'rgba(83, 146, 255,0.5)',
+                borderColor: 'rgba(83, 146, 255, 1)',
+            }]
+        }
+        const durationOptions = {
+            responsive: true,
+            plugins: {
+                // Change options for ALL labels of THIS CHART
+                datalabels: {
+                    color: '#444444',
+                    'font.weight': 'bold',
+                    formatter: (value, ctx) => {
+                        if (value > 0) {
+                            return value;
+                        } else {
+                            return '';
+                        }
+                    },
+                },
+                tooltip: {
+                    enabled: true,
+                    usePointStyle: true,
+                    callbacks: {
+                        label: (data) => {
+                            return data.parsed.y + ' tests'
+                        }
+                    },
+                },
+            },
+        }
+
+        const durationChart = new Chart(durationChartCtx, {
+            type: 'bar',
+            data: durationData,
+            options: durationOptions
+        });
+
+        function durationClickHandler(click) {
+            const points = durationChart.getElementsAtEventForMode(click, 'nearest', {intersect: true}, true);
+            if (points.length) {
+                const firstPoint = points[0];
+                window.open(durationDetailsReports[firstPoint.index].link, "_self")
+
+            }
+        }
+
+        durationChartCtx.onclick = durationClickHandler;
+    </script>
+    <!-- END DURATION CHART -->
+</body>
+</html>

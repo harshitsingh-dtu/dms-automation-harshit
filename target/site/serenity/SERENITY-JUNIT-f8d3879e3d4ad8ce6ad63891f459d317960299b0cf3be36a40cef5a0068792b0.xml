@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="5" name="Validation of Profile Details features/functionality" skipped="1" tests="6" time="351.83" timestamp="2024-04-25 12:47:53"><testcase name="Verify User is able to reach the Profile Details screen"><skipped/></testcase><testcase name="Verify if Profile Details button is visible"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.ProfileDetailsPageObject.ProfileDetailsPageObject.checkProfileButton(ProfileDetailsPageObject.java:153)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.GeneralFeatures.Profiledetailsstep.User_should_be_able_to_see_the_Profile_Details_Button(Profiledetailsstep.java:44)&#13;
+✽.User should be able to see the Profile Details Button(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/ProfileDetails/ProfileDetails.feature:15)&#13;
+</system-err></testcase><testcase name="Validate the Profile Details screen"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.ProfileDetailsPageObject.ProfileDetailsPageObject.clickProfileButton(ProfileDetailsPageObject.java:116)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.GeneralFeatures.Profiledetailsstep.User_clicks_on_the_profile_button(Profiledetailsstep.java:29)&#13;
+✽.User clicks on the profile button(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/ProfileDetails/ProfileDetails.feature:20)&#13;
+</system-err></testcase><testcase name="Validate the Reset Password screen"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.ProfileDetailsPageObject.ProfileDetailsPageObject.clickProfileButton(ProfileDetailsPageObject.java:116)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.GeneralFeatures.Profiledetailsstep.User_clicks_on_the_profile_button(Profiledetailsstep.java:29)&#13;
+✽.User clicks on the profile button(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/ProfileDetails/ProfileDetails.feature:28)&#13;
+</system-err></testcase><testcase name="Validate the Reset Passsword functionality"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.ProfileDetailsPageObject.ProfileDetailsPageObject.clickProfileButton(ProfileDetailsPageObject.java:116)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.GeneralFeatures.Profiledetailsstep.User_clicks_on_the_profile_button(Profiledetailsstep.java:29)&#13;
+✽.User clicks on the profile button(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/ProfileDetails/ProfileDetails.feature:36)&#13;
+</system-err></testcase><testcase name="Validate the Help&amp;Support screen"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.ProfileDetailsPageObject.ProfileDetailsPageObject.clickProfileButton(ProfileDetailsPageObject.java:116)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.GeneralFeatures.Profiledetailsstep.User_clicks_on_the_profile_button(Profiledetailsstep.java:29)&#13;
+✽.User clicks on the profile button(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/ProfileDetails/ProfileDetails.feature:46)&#13;
+</system-err></testcase></testsuite>

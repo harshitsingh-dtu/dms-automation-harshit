@@ -1,0 +1,309 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>Screenshots</title>
+
+<link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="57x57" href="apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="bootstrap-icons/font/bootstrap-icons.css"><!-- JQuery -->
+<script type="text/javascript" src="scripts/jquery-1.11.1.min.js"></script><!-- Required Stylesheets -->
+<link href="bootstrap-treeview/dist/bootstrap-treeview.min.css" rel="stylesheet">
+
+<!-- Required Javascript -->
+<script src="bootstrap-treeview/dist/bootstrap-treeview.min.js"></script><!-- DataTables -->
+<link type="text/css" href="datatables/1.11.3/datatables.min.css" rel="stylesheet" />
+<script type="text/javascript" src="datatables/1.11.3/datatables.min.js"></script>
+<script type="text/javascript" src="datatables/1.11.3/time-elapsed-dhms.js"></script>
+
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="bootstrap/js/bootstrap.min.js"></script>
+
+
+<script>
+    jQuery.fn.dataTable.ext.type.order['time-elapsed-dhms-pre'] = function(data) {
+
+        var matches = data.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i);
+        var multipliers = {
+            ms: 1,
+            s: 1000,
+            m: 60000,
+            h: 3600000,
+            d: 86400000
+        };
+
+        if (matches) {
+            var multiplier = multipliers[matches[2].toLowerCase()];
+            return parseFloat(matches[1]) * multiplier;
+        } else {
+            return -1;
+        };
+    };
+</script>
+<link rel="stylesheet" href="css/core.css"/>
+<link rel="stylesheet" href="css/link.css"/>
+<link type="text/css" media="screen" href="css/screen.css" rel="Stylesheet"/>
+<!--CHART.JS-->
+<script src="chartjs/chart.js"></script>
+<script src="chartjs/chartjs-plugin-datalabels@2.0.0"></script>
+<script src="chartjs/patternomaly.min.js"></script>
+<script>
+    // Register the plugin to all charts:
+    Chart.register(ChartDataLabels);
+</script>
+<!-- Nivo Slider -->
+<link rel="stylesheet" href="nivo-slider/3.2/nivo-slider.css" type="text/css" media="screen" />
+<link rel="stylesheet" href="nivo-slider/3.2/themes/default/default.css" type="text/css" media="screen" />
+<script src="nivo-slider/3.2/jquery.nivo.slider.pack.js" type="text/javascript"></script>
+
+    <script type="text/javascript">
+
+        function getUrlVars() {
+            var vars = {};
+            var parts = window.location.href.replace(/[?&]+([^=&]+)=([^&]*)/gi, function (m, key, value) {
+                vars[key] = value;
+            });
+            return vars;
+        }
+
+        var screenshotIndex = getUrlVars()["screenshot"];
+
+        $(window).load(function () {
+            $('#slider').nivoSlider({
+                startSlide: screenshotIndex,
+                effect: 'fade',
+                animSpeed: 200,
+                manualAdvance: true
+            });
+        });
+
+        $(window).keydown(function(e) {
+            switch(e.which) {
+                case 37:
+                    $('a.nivo-prevNav').click();
+                    break;
+                case 39:
+                    $('a.nivo-nextNav').click();
+                    break;
+            }
+        });
+    </script>
+
+</head>
+
+<body>
+<div id="topheader">
+    <div id="topbanner">
+        <div id="logo"><a href="index.html"><img src="images/serenity-logo.png" border="0"/></a></div>
+        <div id="projectname-banner" style="float:right">
+            <span class="projectname">
+                <span class="projecttitle">Serenity BDD Report</span>
+                <span class="projectsubtitle"></span>
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="middlecontent">
+    <div id="contenttop">
+        <div class="middlebg">
+            <span class="breadcrumbs">
+                <a href="index.html">Home</a>
+                > <span class="truncate-40"><a
+                    href="987941ed94de077f95d3946990bc53d3f781f9efd4860a349766a31856116a36.html">Copying An Enforced Document And Validating The Copied Data : DMS- 1440</a></span>
+                > <span class="truncate-60"><a
+                    href="2cc6d062033541b33862c708877126da2e90a6d204f7051c8a1d90bcab0e550a.html">User copies an enforced document and validates the field values - Should run after Documentcreation.feature TC-2 only </a></span>
+                > Screenshots
+            </span>
+        </div>
+        <div class="rightbg"></div>
+    </div>
+
+    <div class="clr"></div>
+
+    <!--/* starts second table*/-->
+<div>
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="active">
+            <a href="#"><i class="bi bi-journal-check"></i> Overall Test Results</a>
+        </li>
+        <li >
+            <a href="capabilities.html"><i class="bi bi-journal-text"></i> Requirements</a>
+        </li>
+        <li >
+            <a href="7ea0a5e2d679b9deeda9910ae4a9bcd3a281e0d908303a9e16e486103e98880c.html"><i class="bi bi-chat-text"></i> Capabilities</a>
+        </li>
+        <li >
+            <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
+        </li>
+    </ul>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 24-04-2024 23:18</span>
+    <br style="clear:left"/>
+</div>
+
+    <div class="clr"></div>
+
+
+    <div id="contentbody">
+        <div class="titlebar">
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td>
+                            <div>
+                                <h3 class="discreet-story-header">
+                                    <i class="fs-2 bi bi-chat-left-quote large-icon"></i>
+                                    <span class="story-header-title">Copying An Enforced Document And Validating The Copied Data : DMS- 1440 </span>
+                                    <span class="badge tag-badge" style="">Feature</span>
+                                </h3>
+
+                                <div class="discreet-requirement-narrative-title">
+                                
+                                </div>
+                            </div>
+
+                        </td>
+                        <td valign="top" align="right">
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="a2da37a0544a8f6fbffebbeb86571630d96771d4506a648ab25fc2c4f54829ea.html">PRF
+                                    (tag)</a>
+                                </span>
+                            </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="bbd3fc57f2241245fdcc0a800b525f4b44e168d97306ca291643bef413208b1a.html">4-Way
+                                    (document_type)</a>
+                                </span>
+                            </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="5209adba6f13c8c6a35d2acd13212fb66a90be9c8aef4a2bc4a6ad4bf4a10b96.html">Copy Document
+                                    (tag)</a>
+                                </span>
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td colspan="2" class="test-title-bar">
+                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon fa-2x' title='ERROR'></i></a></span>
+                            <span class="test-case-title">
+                                <span class="error-color">User copies an enforced document and validates the field values - Should run after Documentcreation.feature TC-2 only
+                                    <span class="related-issue-title">(TC-2)</span>
+                                </span>
+                            </span>
+
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="clr"></div>
+
+
+    <div id="beforetable"></div>
+    <div id="contenttilttle">
+            <div class="screenshotFailure panel panel-danger">
+    <div style="display:block">
+        <div class="table">
+            <div class="row">
+                <div class="col-sm-10" style="padding-left:1.5em; padding-top:0.5em; padding-bottom:0.5em;">
+                    <span class="error-message error-message-title">Timeout exception: Expected condition failed: waiting for DocumentCreateNewPageObject.button_Yes to be displayed (tried for 8 second(s) with 100 milliseconds interval)Build info: version: '4.4.0', revision: 'e5c75ed026a'System info: host: 'AP-G1YKDY3', ip: '192.168.1.3', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.21'Driver info: driver.version: unknownBuild info: version: '4.4.0', revision: 'e5c75ed026a'System info: host: 'AP-G1YKDY3', ip: '192.168.1.3', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.21'Driver info: driver.version: unknown</span>
+                </div>
+                <div class="col-sm-2">
+                    <a class="btn btn-warning details-button" data-toggle="collapse" href="#stacktraceModal-overall"
+                       role="button" aria-expanded="false" aria-controls="multiCollapseExample1"><i class="bi bi-eye"></i> More details</a>
+                </div>
+             </div>
+        </div>
+    <div>
+
+    <!-- Details Section -->
+    <div class="row stacktrace-details">
+      <div class="col">
+        <div class="collapse multi-collapse" id="stacktraceModal-overall">
+            <div class="card">
+                <div class="card-header">
+                    <h4>org.openqa.selenium.TimeoutException </h4>
+                </div>
+                <div class="card-body">
+                    <div>
+                        <pre>PageObjects.Documents.DocumentCreateNewPageObject.clickLimitScope(DocumentCreateNewPageObject.java:636)<br />stepDefinations.Document.DocumentCreateNewPageStep.user_clicks_on_Limit_Scope(DocumentCreateNewPageStep.java:177)<br />io.cucumber.java.Invoker.doInvoke(Invoker.java:66)<br />io.cucumber.java.Invoker.invoke(Invoker.java:24)<br />io.cucumber.java.AbstractGlueDefinition.invokeMethod(AbstractGlueDefinition.java:47)<br />io.cucumber.java.JavaStepDefinition.execute(JavaStepDefinition.java:29)<br />io.cucumber.core.runner.CoreStepDefinition.execute(CoreStepDefinition.java:66)<br />io.cucumber.core.runner.PickleStepDefinitionMatch.runStep(PickleStepDefinitionMatch.java:63)<br />io.cucumber.core.runner.TestStep.executeStep(TestStep.java:85)<br />io.cucumber.core.runner.TestStep.run(TestStep.java:57)<br />io.cucumber.core.runner.PickleStepTestStep.run(PickleStepTestStep.java:51)<br />io.cucumber.core.runner.TestCase.run(TestCase.java:84)<br />io.cucumber.core.runner.Runner.runPickle(Runner.java:75)<br />io.cucumber.core.runtime.CucumberExecutionContext.lambda$runTestCase$5(CucumberExecutionContext.java:129)<br />io.cucumber.core.runtime.RethrowingThrowableCollector.executeAndThrow(RethrowingThrowableCollector.java:23)<br />io.cucumber.core.runtime.CucumberExecutionContext.runTestCase(CucumberExecutionContext.java:129)<br />io.cucumber.junit.FeatureRunner.runChild(FeatureRunner.java:144)<br />io.cucumber.junit.FeatureRunner.runChild(FeatureRunner.java:28)<br />io.cucumber.junit.FeatureRunner.run(FeatureRunner.java:137)<br />io.cucumber.junit.CucumberSerenityRunner.runChild(CucumberSerenityRunner.java:259)<br />io.cucumber.junit.CucumberSerenityRunner.runChild(CucumberSerenityRunner.java:59)<br /></pre>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+                    <div class="panel-body">
+                        <a href="pagesource9908895343021547748.html" target="_blank" class="btn btn-info">HTML Source</a>
+                    </div>
+            </div>
+        <div class="slider-wrapper theme-default">
+            <div id="slider">
+                <img src="1d0f4e911365f4de1250e227f10028f1adc465a37bd3d8097d25ec1b00700450.png" title=" Given User is on Document Page" width="1848"/>
+                <img src="abca4b4295b366396aa6ccce4fcca575051e8a140f1675eab014b430f1af7bc2.png" title=" Given User is on Document Page (completed)" width="1848"/>
+                <img src="1d5078b1eb98b2e9cd85490dd0aa563ff394d9d97b5b6fbee6d1f745b480fc24.png" title=" Then User clicks on Create New Document" width="1848"/>
+                <img src="7e2ff5624d8915df1eeb9963a3869e464a7c31a138661c7e21edc2d1e8e238ee.png" title=" Then User select document type,acting as
+| Document Type | Acting As |
+| 4 Way | PB |" width="1848"/>
+                <img src="cb68548e841ef4856526c0a8b6e90f2e26b546a66865a7f722867ec5625f4707.png" title=" When User select unique parties as Client1,PrimeBroker2
+| Clients 1 | Prime Broker 2 |
+| CHECKOUT PAYMENTS GROUP LIMITED | CHOWGULE AND COMPANY PRIVATE LIMITED |" width="1848"/>
+                <img src="8abf6282aadb6fa6907c6f6a4938dad91cc2ffd2466e36bcc729f01ab43a2b35.png" title=" Then User clicks on Next button" width="1848"/>
+                <img src="22adea246f134b5a4a9c10ef2f25f30e7ec1f6d720930e434c0b1561934488fc.png" title=" Then User clicks on Next button" width="1848"/>
+                <img src="390bdcef739d26aef31c18e69bf765c4f0ed53c761d2b94af58b461e76cefa49.png" title=" Then User select rules in Enforcement rule" width="1848"/>
+                <img src="3e424cc1b58ebb3b12dd8ac659e9990f9403fb25a0e436ab21957dc8853a8406.png" title=" And User will fill the required legal terms
+| Legal Terms |
+| Test text for Document Term |" width="1848"/>
+                <img src="d7a5fb1eb8cdb86b3969166f5a73d6d5f8d7115b581ae84cfcf1da720e378a43.png" title=" Then User clicks on Next button" width="1848"/>
+                <img src="9680241fd2df5225c0652aae10e6e4eefbebb9c21f2069db417ef507095a2960.png" title=" Then User clicks on Auth Scope Tab" width="1848"/>
+                <img src="c41095004697c8d95ff0cd8b63739e68095a5e6be4a5756de9694895c7eed6ee.png" title=" Then User add Auth line in Auth Scope" width="1848"/>
+                <img src="2b35973440a591ecb1b7ada3e94b316ff31bb8b7d437032f125f59252f6a24e9.png" title=" Then User Add Asset Class, Product Family, Product to the Auth Scope
+| Asset Class | Product Family | Product |
+| FX | Exotic Options | Future |" width="1848"/>
+                <img src="413924f23efafcfcad442cfaa3b6339db8852fe393727c9c1128c49009fb48df.png" title=" And User adds Currencies" width="1848"/>
+                <img src="cc592137e96e8d5c02ac3995c67a1821f9999ad08f80012cc44f513d194d97f2.png" title=" * User will input Auth Tenor value
+| Auth Value |
+| 3 |" width="1848"/>
+                <img src="23237483e9b6f368a95b3979401ff5a089a3bcc4bdff46ced26f2dc0bf80cd0e.png" title=" * User will select tenor in Auth Tenor
+| Auth Tenor |
+| Years |" width="1848"/>
+                <img src="a7af08ac2a12f09f86e836b6d6c4ea915e03870367b9cfcda0d75288de152bb8.png" title=" And User clicks on Add Auth Line" width="1848"/>
+                <img src="f4ee5b2ddc37613cb537977c5a8080feaf73d1190334555473819cfe19c85024.png" title=" Then User clicks on Next button" width="1848"/>
+                <img src="56911a7bc5a6928a55409d5797894bb9fec603f9c964cb2c299c14feb17d5f74.png" title=" Then User clicks on Limit Scope: <span class='error-color'>ERROR</span>" width="1848"/>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+<div id="beforefooter"></div>
+<div id="bottomfooter">
+    <span class="version">Serenity BDD version 3.3.4</span>
+</div>
+</body>
+</html>

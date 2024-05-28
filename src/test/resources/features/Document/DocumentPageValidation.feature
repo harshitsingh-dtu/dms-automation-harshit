@@ -80,11 +80,7 @@ Feature: Workflow for Document Page Validation
     Given User is on the all document screen
     When User will search the document to be approved
       |document ID|
-<<<<<<< HEAD
-      |4W-011861-A|
-=======
       |4W-580218-A|
->>>>>>> 697b4f656ed197f20b1bf1ba65b65d94f677579b
     And User will click on the approve button
     Then User will select Acting as on the Approve confirmation pop up
       |acting as|
@@ -100,11 +96,7 @@ Feature: Workflow for Document Page Validation
     Given User is on the all document screen
     When User will search the document to be rejected
       |document ID|
-<<<<<<< HEAD
-      |4W-098542-A|
-=======
       |4W-866120-A|
->>>>>>> 697b4f656ed197f20b1bf1ba65b65d94f677579b
     And User will click on the reject button
     Then User is able to see document details on the reject confirmation pop up
     And User is able to see Acting as on the reject confirmation pop up
@@ -117,11 +109,7 @@ Feature: Workflow for Document Page Validation
     Given User is on the all document screen
     When User will search the document to be rejected
       |document ID|
-<<<<<<< HEAD
-      |4W-098542-A|
-=======
       |4W-866120-A|
->>>>>>> 697b4f656ed197f20b1bf1ba65b65d94f677579b
     And User will click on the reject button
     Then User will select Acting as on the reject confirmation pop up
       |acting as|
@@ -139,11 +127,7 @@ Feature: Workflow for Document Page Validation
     Given User is on the all document screen
     When User will search the document to be cancelled
       |document ID|
-<<<<<<< HEAD
-      |4W-007510-A|
-=======
       |4W-388531-A|
->>>>>>> 697b4f656ed197f20b1bf1ba65b65d94f677579b
     And User will click on the cancel button
     Then User can see the cancel confirmation pop up
 
@@ -151,11 +135,7 @@ Feature: Workflow for Document Page Validation
     Given User is on the all document screen
     When User will search the document to be cancelled
       |document ID|
-<<<<<<< HEAD
-      |4W-007510-A|
-=======
       |4W-388531-A|
->>>>>>> 697b4f656ed197f20b1bf1ba65b65d94f677579b
     And User will click on the cancel button
     Then User will give the confirmation to cancel the document
 
@@ -164,11 +144,7 @@ Feature: Workflow for Document Page Validation
     Given User is on the all document screen
     When User will search the document to be terminated
       | document ID |
-<<<<<<< HEAD
-      |4W-721095-A|
-=======
       |4W-800459-A|
->>>>>>> 697b4f656ed197f20b1bf1ba65b65d94f677579b
     And User will click on the terminate button
     Then User is able to see document details on the terminate confirmation pop up
     And User is able to see Acting as on the terminate confirmation pop up
@@ -180,11 +156,7 @@ Feature: Workflow for Document Page Validation
     Given User is on the all document screen
     When User will search the document to be terminated
       |document ID|
-<<<<<<< HEAD
-      |4W-721095-A|
-=======
       |4W-800459-A|
->>>>>>> 697b4f656ed197f20b1bf1ba65b65d94f677579b
     And User will click on the terminate button
     Then User will select Acting as on the terminate confirmation pop up
       |acting as|
@@ -200,11 +172,7 @@ Feature: Workflow for Document Page Validation
     Given User is on the all document screen
     When User will search the document to be compared
       |document ID|
-<<<<<<< HEAD
-      |4W-675352-A|
-=======
       |4W-308452-A|
->>>>>>> 697b4f656ed197f20b1bf1ba65b65d94f677579b
     And User will click on the compare button
     Then User is on document compare screen
     And User can see the Enforced version of the document

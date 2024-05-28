@@ -1,0 +1,3 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"Product Group Delete functionality with empty and product lines data.","User selects an existing empty product group, delete it and validates the same","ERROR","2024-04-24T23:27:40.3028426+05:30[Asia/Calcutta]","0.0","69.98"
+"Product Group Delete functionality with empty and product lines data.","User selects an existing product group with data, delete it and validates the same","SUCCESS","2024-04-24T23:31:03.0590632+05:30[Asia/Calcutta]","0.0","70.86"

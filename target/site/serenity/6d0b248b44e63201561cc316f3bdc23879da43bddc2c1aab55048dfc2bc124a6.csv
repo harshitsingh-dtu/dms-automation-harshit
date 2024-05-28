@@ -1,0 +1,5 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"Validation of Profile Details edit functionality","Verify User is able to update their Profile Details & successful notification","SUCCESS","2024-04-24T23:36:46.255162+05:30[Asia/Calcutta]","0.0","64.89"
+"Validation of Profile Details edit functionality","Verify error message if there is no change found","SUCCESS","2024-04-24T23:37:52.5801125+05:30[Asia/Calcutta]","0.0","64.85"
+"Validation of Profile Details edit functionality","Verify error message if first name have more then 30 characters","SUCCESS","2024-04-24T23:38:58.8902332+05:30[Asia/Calcutta]","0.0","63.56"
+"Validation of Profile Details edit functionality","Verify error message if last name have more then 30 characters","SUCCESS","2024-04-24T23:40:03.905719+05:30[Asia/Calcutta]","0.0","67.13"

@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8"/>
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Serenity Reports</title>
+
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="57x57" href="apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="bootstrap-icons/font/bootstrap-icons.css"><!-- JQuery -->
+<script type="text/javascript" src="scripts/jquery-1.11.1.min.js"></script><!-- Required Stylesheets -->
+<link href="bootstrap-treeview/dist/bootstrap-treeview.min.css" rel="stylesheet">
+
+<!-- Required Javascript -->
+<script src="bootstrap-treeview/dist/bootstrap-treeview.min.js"></script><!-- DataTables -->
+<link type="text/css" href="datatables/1.11.3/datatables.min.css" rel="stylesheet" />
+<script type="text/javascript" src="datatables/1.11.3/datatables.min.js"></script>
+<script type="text/javascript" src="datatables/1.11.3/time-elapsed-dhms.js"></script>
+
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="bootstrap/js/bootstrap.min.js"></script>
+
+
+<script>
+    jQuery.fn.dataTable.ext.type.order['time-elapsed-dhms-pre'] = function(data) {
+
+        var matches = data.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i);
+        var multipliers = {
+            ms: 1,
+            s: 1000,
+            m: 60000,
+            h: 3600000,
+            d: 86400000
+        };
+
+        if (matches) {
+            var multiplier = multipliers[matches[2].toLowerCase()];
+            return parseFloat(matches[1]) * multiplier;
+        } else {
+            return -1;
+        };
+    };
+</script>
+<link rel="stylesheet" href="css/core.css"/>
+<link rel="stylesheet" href="css/link.css"/>
+<link type="text/css" media="screen" href="css/screen.css" rel="Stylesheet"/>
+<!--CHART.JS-->
+<script src="chartjs/chart.js"></script>
+<script src="chartjs/chartjs-plugin-datalabels@2.0.0"></script>
+<script src="chartjs/patternomaly.min.js"></script>
+<script>
+    // Register the plugin to all charts:
+    Chart.register(ChartDataLabels);
+</script>
+<!-- JQuery-UI -->
+<link type="text/css" href="jqueryui/1.11.2-start/jquery-ui.min.css" rel="Stylesheet" />
+<script type="text/javascript" src="jqueryui/1.11.2-start/jquery-ui.min.js"></script><!-- DataTables -->
+<link type="text/css" href="datatables/1.11.3/datatables.min.css" rel="stylesheet" />
+<script type="text/javascript" src="datatables/1.11.3/datatables.min.js"></script>
+<script type="text/javascript" src="datatables/1.11.3/time-elapsed-dhms.js"></script>
+
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="bootstrap/js/bootstrap.min.js"></script>
+
+
+<script>
+    jQuery.fn.dataTable.ext.type.order['time-elapsed-dhms-pre'] = function(data) {
+
+        var matches = data.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i);
+        var multipliers = {
+            ms: 1,
+            s: 1000,
+            m: 60000,
+            h: 3600000,
+            d: 86400000
+        };
+
+        if (matches) {
+            var multiplier = multipliers[matches[2].toLowerCase()];
+            return parseFloat(matches[1]) * multiplier;
+        } else {
+            return -1;
+        };
+    };
+</script>
+
+
+
+
+    <script class="code" type="text/javascript">$(document).ready(function () {
+
+            $('.scenario-result-table').DataTable({
+                "order": [[0, "asc",], [3, "asc",]],
+                "pageLength": 10,
+                "language": {
+                    searchPlaceholder: "Filter",
+                    search: ""
+                },
+                columnDefs: [
+                    {type: 'time-elapsed-dhms', targets: 4}
+                ]
+            });
+
+            $('.manual-scenario-result-table').DataTable({
+                "order": [[0, "asc",], [3, "asc",]],
+                "pageLength": 10,
+                "language": {
+                    searchPlaceholder: "Filter",
+                    search: ""
+                },
+            });
+            // Results table
+            $('#test-results-table').DataTable({
+                "order": [[0, "asc",], [3, "asc",]],
+                "pageLength": 10,
+                "lengthMenu": [[10, 25, 50, 100, 200, -1], [10, 25, 50, 100, 200, "All"]]
+            });
+
+            $('#evidence-table').DataTable({
+                searching: false,
+                paging: false,
+                info: false
+            });
+
+            $(".feature-coverage-table").DataTable({
+                searching: false,
+                paging: false,
+                info: false
+            });
+
+            $(".feature-coverage-table-with-pagination").DataTable({
+                order: [[0, "asc",]],
+                pageLength: 10,
+                language: {
+                    searchPlaceholder: "Filter",
+                    search: ""
+                }
+            });
+        });
+    </script>
+</head>
+
+<body class="results-page">
+<div id="topheader">
+    <div id="topbanner">
+        <div id="logo"><a href="index.html"><img src="images/serenity-logo.png" border="0"/></a></div>
+        <div id="projectname-banner" style="float:right">
+            <span class="projectname">
+                <span class="projecttitle">Serenity BDD Report</span>
+                <span class="projectsubtitle"></span>
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="middlecontent">
+
+
+    <div id="contenttop">
+        <div class="middlebg">
+        <span class="breadcrumbs"><a href="index.html">Home</a>
+                    > Tag 
+                > <span class="truncate-60">
+                Usermanagement
+            </span>
+        </span>
+        </div>
+        <div class="rightbg"></div>
+    </div>
+
+    <div class="clr"></div>
+    <!--/* starts second table*/-->
+<div>
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="active">
+            <a href="#"><i class="bi bi-journal-check"></i> Overall Test Results</a>
+        </li>
+        <li >
+            <a href="capabilities.html"><i class="bi bi-journal-text"></i> Requirements</a>
+        </li>
+        <li >
+            <a href="7ea0a5e2d679b9deeda9910ae4a9bcd3a281e0d908303a9e16e486103e98880c.html"><i class="bi bi-chat-text"></i> Capabilities</a>
+        </li>
+        <li >
+            <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
+        </li>
+    </ul>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 25-04-2024 01:23:19</span>
+    <br style="clear:left"/>
+</div>
+    <div class="clr"></div>
+    <div id="beforetable"></div>
+    <div id="results-dashboard">
+        <div class="middlb">
+            <div class="table">
+
+                <h2><i class='bi bi-tags'></i> Tag: Usermanagement</h2>
+                <table class='overview'>
+                    <tr>
+                        <td width="375px" valign="top">
+                            <div class="test-count-summary">
+                                <div class="test-count-title">
+                                    15 scenarios 
+                                     |
+                                        <a href="84a359ef0ebc219d0c3a2db7ab70ae84e9f54601ee3050017ce39f5c9b71f733.csv" title="Download CSV"> <i class="bi bi-cloud-arrow-down"
+                                                                                        title="Download CSV"></i></a>
+
+
+                                </div>
+                            </div>
+
+                            <div>
+                                <ul class="nav nav-tabs">
+                                    <li class="active">
+                                        <a data-toggle="tab" href="#summary"><i class="bi bi-house-door"></i>
+                                            Summary</a>
+                                    </li>
+                                    <li>
+                                        <a data-toggle="tab" href="#tests"><i class="bi bi-speedometer"></i> Test
+                                            Results</a>
+                                    </li>
+                                </ul>
+
+
+                                <div class="card border">
+                                    <div class="tab-content" id="pills-tabContent">
+                                        <div id="summary" class="tab-pane fade in active">
+                                            <div class="container-fluid">
+                                                <div class="dashboard-charts row">
+                                                    <div class="col-lg-4 col-md-6 col-sm-9">
+                                                        <!-- PIE CHART -->
+                                                        <h4><i class="bi bi-pie-chart"></i> Overview</h4>
+                                                            <div class="chart-container">
+                                                                <canvas id="resultChart" height="200px"></canvas>
+                                                            </div>
+                                                    </div>
+                                                    <div class="col-lg-4 col-md-6 col-sm-9">
+                                                        <h4><i class="bi bi-check-square"></i> Test Outcomes</h4>
+                                                        <!-- Severity bar chart -->
+                                                        <div class="chart-container">
+                                                            <canvas id="severityChart" height="200px"></canvas>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4 col-md-6 col-sm-9">
+                                                        <h4><i class="bi bi-graph-up"></i> Test Performance</h4>
+
+                                                        <!-- Duration bar chart -->
+                                                        <div class="chart-container">
+                                                            <canvas id="durationChart" height="200px"></canvas>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="container-fluid">
+                                                <div class="row">
+                                                        <div class="col-lg-8 col-md-8 col-sm-9">
+                                                            <!-- High level coverage bar chart -->
+                                                            <div class="chart-container">
+                                                                <h3><i class="bi bi-reception-3"></i> Functional Coverage Overview</h3>
+                                                                <h4>Features</h4>
+                                                                <canvas id="coverageChart"></canvas>
+                                                            </div>
+                                                        </div>
+                                                    <div class="col-lg-4 col-md-4 col-sm-6">
+                                                        <div>
+                                                            <h3><i class="bi bi-speedometer2"></i> Key Statistics</h3>
+                                                            <div>
+                                                                <table class="table table-striped table-hover">
+                                                                    <tbody>
+                                                                    <tr scope="row">
+                                                                        <td>
+                                                                            <i class="bi bi-card-checklist"></i> Number of Scenarios
+                                                                        </td>
+                                                                        <td>15</td>
+                                                                    </tr>
+                                                                    <tr scope="row">
+                                                                        <td>
+                                                                            <i class="bi bi-caret-right"></i> Number of Test Cases
+                                                                        </td>
+                                                                        <td>15</td>
+                                                                    </tr>
+                                                                    <tr scope="row">
+                                                                        <td>
+                                                                            <i class="bi bi-flag-fill"></i> Tests
+                                                                            Started
+                                                                        </td>
+                                                                        <td>Apr 25, 2024 01:05:32</td>
+                                                                    </tr>
+                                                                    <tr scope="row">
+                                                                        <td>
+                                                                            <i class="bi bi-stop-circle"></i> Tests
+                                                                            Finished
+                                                                        </td>
+                                                                        <td>Apr 25, 2024 01:22:04</td>
+                                                                    </tr>
+                                                                    <tr scope="row">
+                                                                        <td>
+                                                                            <i class="bi bi-stopwatch"></i> Total
+                                                                            Duration
+                                                                        </td>
+                                                                        <td> 16m 32s</td>
+                                                                    </tr>
+                                                                    <tr scope="row">
+                                                                        <td>
+                                                                            <i class="bi bi-trophy"></i> Fastest Test
+                                                                        </td>
+                                                                        <td>44s</td>
+                                                                    </tr>
+                                                                    <tr scope="row">
+                                                                        <td>
+                                                                            <i class="bi bi-skip-start"></i> Slowest
+                                                                            Test
+                                                                        </td>
+                                                                        <td> 1m 31s</td>
+                                                                    </tr>
+                                                                    <tr scope="row">
+                                                                        <td>
+                                                                            <i class="bi bi-stopwatch"></i> Average
+                                                                            Execution Time
+                                                                        </td>
+                                                                        <td> 1m 4s</td>
+                                                                    </tr>
+                                                                    <tr scope="row">
+                                                                        <td>
+                                                                            <i class="bi bi-stopwatch-fill"></i> Total
+                                                                            Execution Time
+                                                                        </td>
+                                                                        <td> 16m 12s</td>
+                                                                    </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="container-fluid">
+                                                    <div class="row">
+                                                        <div class="col-sm-11">
+                                                            <h3>Functional Coverage Details</h3>
+
+
+                                                                    <h4>Features</h4>
+
+                                                                    <table class="table feature-coverage-table-with-pagination" id="Feature">
+                                                                        <thead>
+                                                                        <tr>
+                                                                            <th>Feature</th>
+                                                                            <th style="width:1em;">Scenarios</th>
+                                                                            <th style="width:1em;">Test&nbsp;Cases</th>
+                                                                            <th style="width:1em;">%&nbsp;Pass</th>
+                                                                            <th style="width:1em;">Result</th>
+                                                                            <th>Coverage</th>
+                                                                        </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            <tr>
+                                                                                <td>
+                                                                                        <a href="db5e5141855e195e0744a8f54a9876d9d27be0ab4748840c0f1ba3e08bc5482c.html" > User Management validation workflows for listing screen</a>
+                                                                                </td>
+                                                                                <td>6</td>
+                                                                                <td>6</td>
+                                                                                <td>83%</td>
+                                                                                <td>
+                                                                                        <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                                </td>
+                                                                                <td>
+                                                                                    <div class="progress">
+                                                                                            <div class="progress-bar"
+                                                                                                 role="progressbar"
+                                                                                                 style="width: 83.333333%; background-color: #b0cf73"
+                                                                                                 aria-valuenow="5"
+                                                                                                 title="83% success"
+                                                                                                 aria-valuemin="0"
+                                                                                                 aria-valuemax="100">
+                                                                                            </div>
+                                                                                            <div class="progress-bar"
+                                                                                                 role="progressbar"
+                                                                                                 style="width: 16.666667%; background-color: #fd938e"
+                                                                                                 aria-valuenow="1"
+                                                                                                 title="17% failure"
+                                                                                                 aria-valuemin="0"
+                                                                                                 aria-valuemax="100">
+                                                                                            </div>
+                                                                                    </div>
+                                                                                </td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td>
+                                                                                        <a href="59c7c25b6eeaa97f410e2e9fde2ea87252f42b135399003d6ddf43c94e4f3e51.html" > Validation of User Management Edit Details Screen Elements</a>
+                                                                                </td>
+                                                                                <td>9</td>
+                                                                                <td>9</td>
+                                                                                <td>67%</td>
+                                                                                <td>
+                                                                                        <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
+                                                                                </td>
+                                                                                <td>
+                                                                                    <div class="progress">
+                                                                                            <div class="progress-bar"
+                                                                                                 role="progressbar"
+                                                                                                 style="width: 66.666667%; background-color: #b0cf73"
+                                                                                                 aria-valuenow="6"
+                                                                                                 title="67% success"
+                                                                                                 aria-valuemin="0"
+                                                                                                 aria-valuemax="100">
+                                                                                            </div>
+                                                                                            <div class="progress-bar"
+                                                                                                 role="progressbar"
+                                                                                                 style="width: 33.333333%; background-color: #fd938e"
+                                                                                                 aria-valuenow="3"
+                                                                                                 title="33% failure"
+                                                                                                 aria-valuemin="0"
+                                                                                                 aria-valuemax="100">
+                                                                                            </div>
+                                                                                    </div>
+                                                                                </td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="row">
+                                                        <div class="col-lg-6 col-md-6 col-sm-12">
+                                                            <h3>Test Failure Overview</h3>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-lg-6 col-md-6 col-sm-12">
+                                                            <h4>Most Frequent Failures</h4>
+                                                            <table class="table" style="width:40vw;">
+                                                                <tbody>
+                                                                    <tr>
+                                                                        <td class="failure-color top-list-title">
+                                                                            <a href="5dc2ab949914ea069aeeda1f2dda73d0c5fdb6dc077982712627628033736c61.html"><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> Element should be enabled exception</a>
+                                                                        </td>
+                                                                        <td><span
+                                                                                    class="badge failure-badge">2</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td class="failure-color top-list-title">
+                                                                            <a href="a0ace456df350117335ad374e8d62c0d8c978db868ea1469e0c5ba32aac965ea.html"><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> Assertion error</a>
+                                                                        </td>
+                                                                        <td><span
+                                                                                    class="badge failure-badge">2</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                        <div class="col-lg-6 col-md-6 col-sm-12">
+                                                            <h4>Most Unstable Features</h4>
+                                                            <table class="table" style="width:40vw;">
+                                                                <tbody>
+                                                                    <tr>
+                                                                        <td class="failure-color top-list-title">
+                                                                            <a href="59c7c25b6eeaa97f410e2e9fde2ea87252f42b135399003d6ddf43c94e4f3e51.html">Validation of User Management Edit Details Screen Elements</a>
+                                                                        </td>
+                                                                        <td>
+                                                                            <span class="badge failure-badge">33%</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td class="failure-color top-list-title">
+                                                                            <a href="db5e5141855e195e0744a8f54a9876d9d27be0ab4748840c0f1ba3e08bc5482c.html">User Management validation workflows for listing screen</a>
+                                                                        </td>
+                                                                        <td>
+                                                                            <span class="badge failure-badge">16%</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                            </div>
+                                            <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-12">
+                <h3>Tags</h3>
+                    <div class="card">
+                        <div class="card-body">
+                            <div>
+                                    <a href="b87eb5032526d7f6b70b64d39d7a36f52a1fc6a841094aff1b8939d8089ec069.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> DMS-1&nbsp;&nbsp;&nbsp;15
+                                    </span>
+                                    </a>
+                                    <a href="4eaecf8d2335487fcfcfa34f45fb19aee1951caed05c92b7ca3c5cc4e300c140.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-1371&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="4a2e738ca19589bbc8a1b482b7e1ec37a8379d6234ec9f49ac6fb7b6df049fe3.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> DMS-12&nbsp;&nbsp;&nbsp;15
+                                    </span>
+                                    </a>
+                                    <a href="65a2df077748f74ccd607af4e962738958bdf672b0d6b0150ae42bcfa475044e.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Smoke&nbsp;&nbsp;&nbsp;15
+                                    </span>
+                                    </a>
+                                    <a href="626a1db0e6651c9210b5f07336485c8c9276e415cedfea22508f11cd277ba283.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> DMS-278&nbsp;&nbsp;&nbsp;15
+                                    </span>
+                                    </a>
+                                    <a href="84a359ef0ebc219d0c3a2db7ab70ae84e9f54601ee3050017ce39f5c9b71f733.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Usermanagement&nbsp;&nbsp;&nbsp;15
+                                    </span>
+                                    </a>
+                                    <a href="3382235f0b77e39571956a95cd4f7e64d9f4e6db99f7b5f1ec836fbfd2db5c52.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-1376&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="cf42037bd7d1aeaedabe9f3fc97fc97a9d1b24d0d15ecb9bafd211c1c7d42e22.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-1372&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="1d987b5cd24d78eb24cabefca3357a687bb296257b4222aa78b62d007842a29d.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-1380&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="1657bc66d383b8457cc23ce1922da85dff1768d3cee6f8d9e65a4350f720fce1.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-1378&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="efe98bbfe9e168ffaa2d266a8c384aef7ca69bc8497c50505e7cd568480ecde0.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-1377&nbsp;&nbsp;&nbsp;2
+                                    </span>
+                                    </a>
+                                    <a href="ac6a5cc22c34ec6deceef1f67dd5711116c44e54207680660a1d942c2b4e7032.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-1374&nbsp;&nbsp;&nbsp;2
+                                    </span>
+                                    </a>
+                                    <a href="fe892b5e8316e0cebb4e11a1e112e472343f3121d8b705b48ec379b53e1ccdfb.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-1373&nbsp;&nbsp;&nbsp;2
+                                    </span>
+                                    </a>
+                                    <a href="b8464381d720ab25d3abde26099fed52003ec99b8d0e49a72a54f1b7df4eaf99.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-1381&nbsp;&nbsp;&nbsp;2
+                                    </span>
+                                    </a>
+                                    <a href="622047fc924e2e72b6de3704daca28879365a25f68201e1e7af86c756d88cc3e.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-1382&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="ef7574d3ff4b015ee50d2ea91a2dfd4da262505f42f7ae4080b3b2f516ffd54f.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-1364&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="cc2b7607a58498b913a3e9efeac150c662bef49c35afde09f98736cf12ac8e6e.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-1365&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="3e26bdfb53eae53efe2905e882ad40ee969962ef598e7be957da76e978445321.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-1375&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="214412dd4a776a9fda0821f3931cef5b034eb8c5f6ea35007cb405839bf3ae4a.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-1367&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="858af05fb2ae8918aa47e89958719f0897cbfc60ee3265ddd338708a5af9a292.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-1366&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="ae157bf97f9e9e9a338a5eec1e1b033b47b737d37c74f2fe96af8aed2c9a9a99.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-1368&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="a6c657a8c6c8867cf67f68c12ea6392b352867b1b644feaa7d0ea762ba777d48.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-1369&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="1a3eff34a078eb8a644bb7b3d513d34cb111f7b256595d72defd2857b1c50d65.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-1351&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                                <h5 class="card-title">Document Type</h5>
+                            <div>
+                                    <a href="bbd3fc57f2241245fdcc0a800b525f4b44e168d97306ca291643bef413208b1a.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 4-Way&nbsp;&nbsp;&nbsp;15
+                                    </span>
+                                    </a>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </div>
+                                            </div>
+                                        </div>
+                                        <div id="tests" class="tab-pane fade">
+                                            <div class="container-fluid">
+                                                <div class="row">
+                                                    <div class="col-sm-12">
+                                                        <h3><i class="bi bi-gear"></i> Automated Tests</h3>
+
+                                                            <table class="automated-scenario-result-table table"
+                                                                   id="scenario-results">
+                                                                <thead>
+                                                                <tr>
+                                                                    <th>feature</th>
+                                                                    <th class="test-name-column">Scenario</th>
+                                                                    <th>Steps</th>
+                                                                    <th>Started</th>
+                                                                    <th>Duration</th>
+                                                                    <th>Result</th>
+                                                                </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="59c7c25b6eeaa97f410e2e9fde2ea87252f42b135399003d6ddf43c94e4f3e51.html">Validation of User Management Edit Details Screen Elements</a>
+                                                                        </td>
+                                                                        <td>
+                                                                            <a href="00f9b79dcf98dd9315d3b9b59cc94d22e2c69d4c81b4cd668a2bed99cc019b7c.html">User Information should be visible on the Edit screen</a>
+                                                                        </td>
+                                                                        <td>2</td>
+                                                                        <td>01:05:32</td>
+                                                                        <td>1m 4s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span style="display:none">SUCCESS</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="59c7c25b6eeaa97f410e2e9fde2ea87252f42b135399003d6ddf43c94e4f3e51.html">Validation of User Management Edit Details Screen Elements</a>
+                                                                        </td>
+                                                                        <td>
+                                                                            <a href="4a6b3a0aaf23430196f922b0a5de030716eb0d8dcecf415618b6b0612fe76994.html">Verify Edit button of User management service</a>
+                                                                        </td>
+                                                                        <td>4</td>
+                                                                        <td>01:06:37</td>
+                                                                        <td>55s 401ms</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span style="display:none">SUCCESS</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="59c7c25b6eeaa97f410e2e9fde2ea87252f42b135399003d6ddf43c94e4f3e51.html">Validation of User Management Edit Details Screen Elements</a>
+                                                                        </td>
+                                                                        <td>
+                                                                            <a href="9e876600a2912290c6fe20c8fd2ba773d1be85c2892d3520df92c2f21efc31ea.html">verify active button on user service Edit screen</a>
+                                                                        </td>
+                                                                        <td>2</td>
+                                                                        <td>01:07:34</td>
+                                                                        <td>52s 820ms</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span style="display:none">SUCCESS</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="59c7c25b6eeaa97f410e2e9fde2ea87252f42b135399003d6ddf43c94e4f3e51.html">Validation of User Management Edit Details Screen Elements</a>
+                                                                        </td>
+                                                                        <td>
+                                                                            <a href="d41d441668e290c474e229949573ad7010a23d88ed92e4df41d64c702cc38583.html">User should be able to see all the LEI's</a>
+                                                                        </td>
+                                                                        <td>4</td>
+                                                                        <td>01:08:28</td>
+                                                                        <td>1m 6s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span style="display:none">SUCCESS</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result FAILURE">
+                                                                        <td>
+                                                                                <a href="59c7c25b6eeaa97f410e2e9fde2ea87252f42b135399003d6ddf43c94e4f3e51.html">Validation of User Management Edit Details Screen Elements</a>
+                                                                        </td>
+                                                                        <td>
+                                                                            <a href="cb1cd73a1d456618db0a53b5a9584184c833f77ab02cd97676fb01b4fdd6ad5a.html">User will be able to Edit Details of a LEI</a>
+                                                                        </td>
+                                                                        <td>5</td>
+                                                                        <td>01:09:36</td>
+                                                                        <td>1m 19s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span style="display:none">FAILURE</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="59c7c25b6eeaa97f410e2e9fde2ea87252f42b135399003d6ddf43c94e4f3e51.html">Validation of User Management Edit Details Screen Elements</a>
+                                                                        </td>
+                                                                        <td>
+                                                                            <a href="14c8a8a54b14d1bdf8f720d1b71860587e2f5791df177eb13d7293a0b3841723.html">Verify role mapping dropdown on user management service edit screen</a>
+                                                                        </td>
+                                                                        <td>7</td>
+                                                                        <td>01:10:57</td>
+                                                                        <td>1m 11s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span style="display:none">SUCCESS</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="59c7c25b6eeaa97f410e2e9fde2ea87252f42b135399003d6ddf43c94e4f3e51.html">Validation of User Management Edit Details Screen Elements</a>
+                                                                        </td>
+                                                                        <td>
+                                                                            <a href="476816cfc5d3869b67b8432408876ec75d072b6bf9b1dbb08cb82debbdc4c69d.html">Verify remove role mapping dropdown on user management service edit screen</a>
+                                                                        </td>
+                                                                        <td>7</td>
+                                                                        <td>01:12:09</td>
+                                                                        <td>1m 32s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span style="display:none">SUCCESS</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result FAILURE">
+                                                                        <td>
+                                                                                <a href="59c7c25b6eeaa97f410e2e9fde2ea87252f42b135399003d6ddf43c94e4f3e51.html">Validation of User Management Edit Details Screen Elements</a>
+                                                                        </td>
+                                                                        <td>
+                                                                            <a href="b0b3ee52c7f9b5f1930abc3c6c63de095fcccf9fd83244d3f37f593083f96f47.html">verify LEI/Org type mapping on user management service Edit screen</a>
+                                                                        </td>
+                                                                        <td>9</td>
+                                                                        <td>01:13:42</td>
+                                                                        <td>1m 24s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span style="display:none">FAILURE</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result FAILURE">
+                                                                        <td>
+                                                                                <a href="59c7c25b6eeaa97f410e2e9fde2ea87252f42b135399003d6ddf43c94e4f3e51.html">Validation of User Management Edit Details Screen Elements</a>
+                                                                        </td>
+                                                                        <td>
+                                                                            <a href="8ab55058f138efe23d6469095292349a0a3743955beab579ed6ad96290e224aa.html">verify edit/remove for LEI/Org Type on user management service Edit screen</a>
+                                                                        </td>
+                                                                        <td>3</td>
+                                                                        <td>01:15:08</td>
+                                                                        <td>1m 13s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span style="display:none">FAILURE</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="db5e5141855e195e0744a8f54a9876d9d27be0ab4748840c0f1ba3e08bc5482c.html">User Management validation workflows for listing screen</a>
+                                                                        </td>
+                                                                        <td>
+                                                                            <a href="d1c93a8881dd3c5c0091b5fe0c389813d84347d874e9685f8684a13ac1bcf01f.html">Verify User landing page</a>
+                                                                        </td>
+                                                                        <td>3</td>
+                                                                        <td>01:16:22</td>
+                                                                        <td>44s 626ms</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span style="display:none">SUCCESS</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="db5e5141855e195e0744a8f54a9876d9d27be0ab4748840c0f1ba3e08bc5482c.html">User Management validation workflows for listing screen</a>
+                                                                        </td>
+                                                                        <td>
+                                                                            <a href="7445f3981b3a0aff3a6e9e0fa7abd2102e55ed796eeb9597a2cf1b562ff5cd22.html">User is able to see all fields on listing screen</a>
+                                                                        </td>
+                                                                        <td>8</td>
+                                                                        <td>01:17:08</td>
+                                                                        <td>1m 6s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span style="display:none">SUCCESS</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="db5e5141855e195e0744a8f54a9876d9d27be0ab4748840c0f1ba3e08bc5482c.html">User Management validation workflows for listing screen</a>
+                                                                        </td>
+                                                                        <td>
+                                                                            <a href="a2c31211a9f1b32762abb956def5189a2680c6bb215a2529a77208b114f2a242.html">Verify search functionality and validate the details</a>
+                                                                        </td>
+                                                                        <td>3</td>
+                                                                        <td>01:18:16</td>
+                                                                        <td>50s 519ms</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span style="display:none">SUCCESS</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="db5e5141855e195e0744a8f54a9876d9d27be0ab4748840c0f1ba3e08bc5482c.html">User Management validation workflows for listing screen</a>
+                                                                        </td>
+                                                                        <td>
+                                                                            <a href="a75cb18eb386b084cc2deba68451f0868fd6bac14cfefc14dc6e7eab54bc5c13.html">Verify pagination</a>
+                                                                        </td>
+                                                                        <td>6</td>
+                                                                        <td>01:19:08</td>
+                                                                        <td>1m</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span style="display:none">SUCCESS</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="db5e5141855e195e0744a8f54a9876d9d27be0ab4748840c0f1ba3e08bc5482c.html">User Management validation workflows for listing screen</a>
+                                                                        </td>
+                                                                        <td>
+                                                                            <a href="fa465a18cd9a81b3643d1c3da947ebe885ab87187ea8e88fa05a90fe0412d471.html">Verify the toggle button on the User management screen</a>
+                                                                        </td>
+                                                                        <td>3</td>
+                                                                        <td>01:20:09</td>
+                                                                        <td>52s 935ms</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span style="display:none">SUCCESS</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result FAILURE">
+                                                                        <td>
+                                                                                <a href="db5e5141855e195e0744a8f54a9876d9d27be0ab4748840c0f1ba3e08bc5482c.html">User Management validation workflows for listing screen</a>
+                                                                        </td>
+                                                                        <td>
+                                                                            <a href="b73e55418bc9982d7e496c6bb952a2ec1c253a3100875eea3dd24dd16a09b011.html">Verify add new user functionality on user management screen</a>
+                                                                        </td>
+                                                                        <td>2</td>
+                                                                        <td>01:21:04</td>
+                                                                        <td>1m</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span style="display:none">FAILURE</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+
+                                                    </div>
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="col-sm-12">
+                                                        <h3><i class="bi bi-hand-index-thumb"></i> Manual Tests</h3>
+
+                                                            No manual tests were recorded
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="beforefooter"></div>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-sm-12">
+            <span class="version">Serenity BDD version 3.3.4</span>
+        </div>
+    </div>
+</div>
+
+<!-- Chart data -->
+    <!-- PIE CHART -->
+    <script>
+
+        // The results pie chart
+        const outcomeChartCtx = document.getElementById('resultChart');
+
+        // Options define for display value on top of bars
+        const outcomeDetailsReports = [
+            { title: 'Passing Scenarios', link: "0038bfa47852d5e733d5f6ed963aa6d3383e626d0c1dab43fa7a1aee900fef43.html" },
+            { title: 'Pending Scenarios', link: "444fd68c49ce5b70392eb57a03a5f791988ba0915a4aca8b96b9fc2431d71312.html" },
+            { title: 'Ignored Scenarios', link: "308f8b4755f482d0306e8e1985e9fc63b3d4144767bd449d42fbc7a15ce9545a.html" },
+            { title: 'Skipped Scenarios', link: "47150b29feed80b3822c7bffea600a8f1c19b12c6370a8cce26cf8883a4bd7ce.html" },
+            { title: 'Aborted Scenarios',  link: "e35c01895d7a410723fa0bb6e4e70c3a0738b171a84ddee648e172e56b846df9.html"},
+            { title: 'Failed Scenarios', link: "393be092e4248a44f94b90f776b565a548f1ff3d05a4397ea1589d91daf092b0.html"  },
+            { title: 'Broken Scenarios', link: "09ffd82fc8fa9e1066cc7ca051203dd783680a2977b1678abf4a06e400725d31.html"    },
+            { title: 'Compromised Scenarios',  link: "6820885b1d9fa3d58de51fb4354e2f15aa9031b4d7307e91f36eead3cd472dfd.html" },
+        ]
+        const outcomeData = {
+            labels: ['Passing Scenarios', 'Pending Scenarios', 'Ignored Scenarios', 'Skipped Scenarios', 'Aborted Scenarios', 'Failed Scenarios', 'Broken Scenarios', 'Compromised Scenarios','Undefined Scenarios'],
+            datasets: [{
+                label: 'Test Results',
+                fill: false,
+                data: [11,0,0,0,0,4,0,0],
+                backgroundColor: ['rgba(153,204,51,0.5)','rgba(165, 199, 238, 0.5)','rgba(168, 168, 168, 0.5)','rgba(238, 224, 152, 0.75)','rgba(255, 153, 102, 0.5)','rgba(255, 22, 49, 0.5)','rgba(255, 97, 8, 0.5)','rgba(255, 104, 255, 0.5)','rgba(83, 50, 168, 0.5)'],
+                borderColor: ['rgba(153,204,51,1)','rgba(165, 199, 238, 1)','rgba(168, 168, 168, 1)','rgba(238, 224, 152, 1)','rgba(255, 153, 102, 1)','rgba(255, 22, 49, 1)','rgba(255, 97, 8, 1)','rgba(255, 104, 255, 1)','rgba(83, 50, 168, 1)'],
+                borderWidth: 1,
+            }]
+        }
+        const outcomeOptions = {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'bottom'
+                },
+                // Change options for ALL labels of THIS CHART
+                datalabels: {
+                    color: '#444444',
+                    'font.weight': 'bold',
+                    formatter: (value, ctx) => {
+                        let sum = 0;
+                        let dataArr = ctx.chart.data.datasets[0].data;
+                        dataArr.map(data => {
+                            sum += data;
+                        });
+                        let percentage = (value * 100 / sum).toFixed(0) + "%";
+                        if (percentage === '0%' || percentage === 'NaN%') {
+                            return '';
+                        } else {
+                            return percentage;
+                        }
+                    },
+                },
+            }
+        }
+
+        const outcomeChart = new Chart(outcomeChartCtx, {
+            type: 'doughnut',
+            data: outcomeData,
+            options: outcomeOptions,
+            plugins: [
+                {
+                    id: 'text',
+                    beforeDraw: function (chart, a, b) {
+                        var width = chart.width,
+                            height = chart.height,
+                            ctx = chart.ctx;
+
+                        ctx.restore();
+                        var fontSize = (height / 200).toFixed(1);
+                        ctx.font = fontSize + "em sans-serif";
+                        ctx.textBaseline = "middle";
+
+                        var text = "73%"
+                        textX = 10 + Math.round((width - ctx.measureText(text).width) / 2);
+                        textY = (height / 2) - 40;
+
+                        ctx.fillText(text, textX, textY);
+                        ctx.save();
+                    }
+                }]
+        });
+
+        function clickHandler(click) {
+            const points = outcomeChart.getElementsAtEventForMode(click, 'nearest', {intersect: true}, true);
+            if (points.length) {
+                const firstPoint = points[0];
+                window.open(outcomeDetailsReports[firstPoint.index].link, "_self")
+
+            }
+        }
+        outcomeChartCtx.onclick = clickHandler;
+    </script>
+    <!-- END PIE CHART -->
+
+    <!-- SUMMARY BAR CHART -->
+    <script>
+
+        // The Severity bar chart
+        const severityChartCtx = document.getElementById('severityChart');
+
+        // Options define for display value on top of bars
+
+        const severityDetailsReports = [
+            { title: 'Passing Scenarios', link: "0038bfa47852d5e733d5f6ed963aa6d3383e626d0c1dab43fa7a1aee900fef43.html" },
+            { title: 'Pending Scenarios', link: "444fd68c49ce5b70392eb57a03a5f791988ba0915a4aca8b96b9fc2431d71312.html" },
+            { title: 'Ignored Scenarios', link: "308f8b4755f482d0306e8e1985e9fc63b3d4144767bd449d42fbc7a15ce9545a.html" },
+            { title: 'Skipped Scenarios', link: "47150b29feed80b3822c7bffea600a8f1c19b12c6370a8cce26cf8883a4bd7ce.html" },
+            { title: 'Aborted Scenarios',  link: "e35c01895d7a410723fa0bb6e4e70c3a0738b171a84ddee648e172e56b846df9.html"},
+            { title: 'Failed Scenarios', link: "393be092e4248a44f94b90f776b565a548f1ff3d05a4397ea1589d91daf092b0.html"  },
+            { title: 'Broken Scenarios', link: "09ffd82fc8fa9e1066cc7ca051203dd783680a2977b1678abf4a06e400725d31.html"    },
+            { title: 'Compromised Scenarios',  link: "6820885b1d9fa3d58de51fb4354e2f15aa9031b4d7307e91f36eead3cd472dfd.html" },
+        ]
+        const severityData = {
+            labels: ['Passing', 'Pending', 'Ignored', 'Skipped', 'Aborted', 'Failed', 'Broken', 'Compromised'],
+            datasets: [
+                {
+                    label: 'Automated',
+                    data: [11,0,0,0,0,4,0,0],
+                    backgroundColor: ['rgba(153,204,51,0.5)','rgba(165, 199, 238, 0.5)','rgba(168, 168, 168, 0.5)','rgba(238, 224, 152, 0.75)','rgba(255, 153, 102, 0.5)','rgba(255, 22, 49, 0.5)','rgba(255, 97, 8, 0.5)','rgba(255, 104, 255, 0.5)','rgba(83, 50, 168, 0.5)'],
+                    borderColor: ['rgba(153,204,51,1)','rgba(165, 199, 238, 1)','rgba(168, 168, 168, 1)','rgba(238, 224, 152, 1)','rgba(255, 153, 102, 1)','rgba(255, 22, 49, 1)','rgba(255, 97, 8, 1)','rgba(255, 104, 255, 1)','rgba(83, 50, 168, 1)'],
+                    borderWidth: 1
+                },
+                {
+                    label: 'Manual',
+                    data: [0,0,0,0,0,0,0,0],
+                    backgroundColor: ['rgba(153,204,51,0.25)','rgba(165, 199, 238, 0.25)','rgba(168, 168, 168, 0.25)','rgba(238, 224, 152, 0.375)','rgba(255, 153, 102, 0.25)','rgba(255, 22, 49, 0.25)','rgba(255, 97, 8, 0.25)','rgba(255, 104, 255, 0.25)','rgba(83, 50, 168, 0.25)'],
+                    borderColor: ['rgba(153,204,51,1)','rgba(165, 199, 238, 1)','rgba(168, 168, 168, 1)','rgba(238, 224, 152, 1)','rgba(255, 153, 102, 1)','rgba(255, 22, 49, 1)','rgba(255, 97, 8, 1)','rgba(255, 104, 255, 1)','rgba(83, 50, 168, 1)'],
+                    borderWidth: 1
+                },
+
+            ]
+        }
+        const severityOptions = {
+            responsive: true,
+            skipNull: true,
+            scales: {
+                x: {
+                    stacked: true,
+                },
+                y: {
+                    stacked: true,
+                }
+            },
+            plugins: {
+                // Change options for ALL labels of THIS CHART
+                datalabels: {
+                    color: '#444444',
+                    'font.weight': 'bold',
+                    formatter: (value, ctx) => {
+                        if (value === 0) {
+                            return '';
+                        } else {
+                            return value;
+                        }
+                    },
+                }
+            }
+        }
+        const severityChart = new Chart(severityChartCtx, {
+            type: 'bar',
+            data: severityData,
+            options: severityOptions
+        });
+
+        function clickHandler(click) {
+            const points = severityChart.getElementsAtEventForMode(click, 'nearest', {intersect: true}, true);
+            if (points.length) {
+                const firstPoint = points[0];
+                window.open(severityDetailsReports[firstPoint.index].link, "_self")
+
+            }
+        }
+        severityChartCtx.onclick = clickHandler;
+    </script>
+    <!-- END SUMMARY CHART -->
+
+    <!-- DURATION CHART -->
+    <script>
+
+        // Options define for display value on top of bars
+        const durationDetailsReports = [
+                {title: "Under 1 second", link: "2bace21bd298578c59aa1998ee1b4fdc5fc90ee62fdf6336ef93cf8b491b4955.html"},
+                {title: "1 to 10 seconds", link: "afbb85cf0480fe6fb479cb982b09d4461c7eb6586309c01d1362922aa4ae2637.html"},
+                {title: "10 to 30 seconds", link: "ec252159d310d01faf6f9f822e2dab9a5cbe28681f28f183ce3ba0cb80b3674b.html"},
+                {title: "30 to 60 seconds", link: "5239240810eabe35555792223261722455aa944ea3317005edd2818850a12387.html"},
+                {title: "1 to 2 minutes", link: "1cebc0c398f8c89f1102efb3d022ebf20aea798fd3ebda77793ddbac8bc147ea.html"},
+                {title: "2 to 5 minutes", link: "1c81700c2feb8bd3f9227eadaa8f9f3d91305d001132b9ce20f470505801904e.html"},
+                {title: "5 to 10 minutes", link: "514a724aef14f3f79f346befa65cd46e24f442fc05e304136d6fa8e90e8458f3.html"},
+                {title: "10 minutes or over", link: "0b25ea2aad87bdf66e13d9151bf21cd12417b07d0e7a4972c0251cf773a902cd.html"},
+        ]
+        // The Severity bar chart
+        const durationChartCtx = document.getElementById('durationChart');
+
+        // Options define for display value on top of bars
+
+        const durationData = {
+            labels: ['Under 1 second','1 to 10 seconds','10 to 30 seconds','30 to 60 seconds','1 to 2 minutes','2 to 5 minutes','5 to 10 minutes','10 minutes or over'],
+            datasets: [{
+                label: 'Number of tests per duration',
+                fill: false,
+                data: ['0','0','0','5','10','0','0','0'],
+                backgroundColor: 'rgba(83, 146, 255,0.5)',
+                borderColor: 'rgba(83, 146, 255, 1)',
+            }]
+        }
+        const durationOptions = {
+            responsive: true,
+            plugins: {
+                // Change options for ALL labels of THIS CHART
+                datalabels: {
+                    color: '#444444',
+                    'font.weight': 'bold',
+                    formatter: (value, ctx) => {
+                        if (value > 0) {
+                            return value;
+                        } else {
+                            return '';
+                        }
+                    },
+                },
+                tooltip: {
+                    enabled: true,
+                    usePointStyle: true,
+                    callbacks: {
+                        label: (data) => {
+                            return data.parsed.y + ' tests'
+                        }
+                    },
+                },
+            },
+        }
+
+        const durationChart = new Chart(durationChartCtx, {
+            type: 'bar',
+            data: durationData,
+            options: durationOptions
+        });
+
+        function durationClickHandler(click) {
+            const points = durationChart.getElementsAtEventForMode(click, 'nearest', {intersect: true}, true);
+            if (points.length) {
+                const firstPoint = points[0];
+                window.open(durationDetailsReports[firstPoint.index].link, "_self")
+
+            }
+        }
+
+        durationChartCtx.onclick = durationClickHandler;
+    </script>
+    <!-- END DURATION CHART -->
+
+
+
+    <!-- COVERAGE BAR CHART -->
+    <script>
+
+        // The coverage bar chart
+        const coverageChartCtx = document.getElementById('coverageChart');
+
+        // Options define for display value on top of bars
+
+        const coverageReports = [
+            {
+                title: 'User Management validation workflows for listing screen',
+                result: 'FAILURE',
+                link: "db5e5141855e195e0744a8f54a9876d9d27be0ab4748840c0f1ba3e08bc5482c.html"
+            },
+            {
+                title: 'Validation of User Management Edit Details Screen Elements',
+                result: 'FAILURE',
+                link: "59c7c25b6eeaa97f410e2e9fde2ea87252f42b135399003d6ddf43c94e4f3e51.html"
+            },
+            {
+                title: 'Workflow for Updating Product Group',
+                result: 'SUCCESS',
+                link: "0379e00de51fbec3d7c3f240093c1bc62329ddf0854b6a513a48c77def10d471.html"
+            },
+            {
+                title: 'Workflow for Bulk Edit Approval Validation',
+                result: 'SUCCESS',
+                link: "37b36fe0376f6769ec8713b07d0d5a43598cff0f50d0988138583ff8ec5e55cd.html"
+            },
+            {
+                title: 'Validate the Approval group permissions',
+                result: 'SUCCESS',
+                link: "b8d0324b78ef22e154230cb0680aeddeda340fe880a3a627dcd87e529af96d51.html"
+            },
+            {
+                title: 'Workflow for Bulk Edit Terminate Validation',
+                result: 'SUCCESS',
+                link: "1470541eed5c48dc92e04b59e84a369b081d77f7b760781e904b6ff06f92ed14.html"
+            },
+            {
+                title: 'Validate the Approval Matrix permissions',
+                result: 'SUCCESS',
+                link: "0896ab83ae036b13a380b8839292c4751ddc9128a5cee7e6eb69c4c1ffc37412.html"
+            },
+            {
+                title: 'Validation workflows for Approval matrix listing page',
+                result: 'SUCCESS',
+                link: "48651876c3520b8adaff4bec7108543fd1150caa4e296e8a4e9deaf721fe2450.html"
+            },
+            {
+                title: 'Workflow for Lite User Approval Validation',
+                result: 'SUCCESS',
+                link: "689984e56cd58bd896dbea29f5aa1d03d91d39b110eb01ea0d9c5af3e44c5ac0.html"
+            },
+            {
+                title: 'Empty Approval group and approval matrix validations',
+                result: 'SUCCESS',
+                link: "817e37aada021a6f5de3a7139a8db1ddc99d778a5d22f4555e3182fab76decd2.html"
+            },
+            {
+                title: 'Validation of Legacy organisations functionality for platform services',
+                result: 'SUCCESS',
+                link: "cda3e58dd5e5ed181139f35f70fd2961e81be5c8c220d89e6ab358cae08e0756.html"
+            },
+            {
+                title: 'Bulk Request Batch View workflow Validations',
+                result: 'SUCCESS',
+                link: "c7eadaa6625bf3d2f9b796560b836b7cfb301b6dfb65ccc2dab12f25fba76cec.html"
+            },
+            {
+                title: 'Workflow for Track Document',
+                result: 'SUCCESS',
+                link: "bf9438d56fd6a33a37b056a51b07707fe6888c455657c251dc6940f0fb5baed5.html"
+            },
+            {
+                title: 'Workflow for Create new Approval group',
+                result: 'SUCCESS',
+                link: "24b99e9d65f2982fe6a270e31c366f50eda41b8db5ade4e0237c2d01a80f16fd.html"
+            },
+            {
+                title: 'Workflow for Approval group update',
+                result: 'SUCCESS',
+                link: "97834f7bfd3599392b40d0f57784b2aa1b7164d14d62fb4e03dfdad032a7a455.html"
+            },
+            {
+                title: 'Validate the Currency permissions',
+                result: 'SUCCESS',
+                link: "720a4dfe8263dd8df0c90088865c677e2032f07f5f26630597cacd461776e05d.html"
+            },
+            {
+                title: 'Expand All Functionality in Auth Scope - This Script should run after PG_expandAll',
+                result: 'SUCCESS',
+                link: "ca9ac844e9ee9550640b88876df79316fed5284e68b3ed0faab3c79be9ec9f07.html"
+            },
+            {
+                title: 'Workflow for Query Builder Columns Selection',
+                result: 'SUCCESS',
+                link: "569be7cbeb3adf2e260dec478bcb320c2ef9dd2dc8a3ced7b919301f8135073e.html"
+            },
+            {
+                title: 'Workflows for create screen of Approval matrix',
+                result: 'SUCCESS',
+                link: "f47918c9a20b7289894da2a817aeb5a3d6419725b6de1d0dd2820ddf4a1413a8.html"
+            },
+            {
+                title: 'Product Group Delete functionality with empty and product lines data.',
+                result: 'SUCCESS',
+                link: "5cc68c535d6a7cf8961c4d97fb8e86d3d212dc9b4f1cfa3d07783ec9761fbdc5.html"
+            },
+            {
+                title: 'Workflow of Currency group update screen',
+                result: 'SUCCESS',
+                link: "fd0a97832c322a3dd5e5937b90ae77377624d5d8f7e96b55fbbc1b8260315bec.html"
+            },
+            {
+                title: 'Approval matrix update workflow',
+                result: 'SUCCESS',
+                link: "9dc6eab2083ee941de78fda7cd689d15ad48838c0517489c6131ca02846b4de5.html"
+            },
+            {
+                title: 'Workflow of Currency group elements Validation',
+                result: 'SUCCESS',
+                link: "8ae09d093b8195b8a966e5f28e97c8d22f65f81d76f805a3ca54c50360be8ff6.html"
+            },
+            {
+                title: 'Functionality',
+                result: 'SUCCESS',
+                link: "51ff3b28e160fb18271aa5c231018663d9acf364d820d477ee03246a467e6643.html"
+            },
+            {
+                title: 'Workflow for Bulk Action Edit remove currency validation',
+                result: 'SUCCESS',
+                link: "2aaf9a8248afeb3f3e8555c4d0936904cd37cdf051cd90824f08d02f85105a22.html"
+            },
+            {
+                title: 'Validations of Platform services workflows',
+                result: 'SUCCESS',
+                link: "64f97ff274724db72c32a9bff8a9a0b18cdbb6e6ddd8ecd1d910e09b4e5ef20e.html"
+            },
+            {
+                title: 'Workflow for Product Group Validation',
+                result: 'SUCCESS',
+                link: "590f1c7111eb4ac69b40ee52041a3cd31284d70ff663ec382a876379a8525f36.html"
+            },
+            {
+                title: 'Approval matrix data set creation - MR',
+                result: 'SUCCESS',
+                link: "9405a47ecf85ca805656d56a1aba9103a2b6d3cc1336ee68b579d5555442d61e.html"
+            },
+            {
+                title: 'Validation of Platform organisations functionality for platform services',
+                result: 'SUCCESS',
+                link: "2a3278282fcced8d43386afe26e670f51bd0eb4ff97858543453da6772836fef.html"
+            },
+            {
+                title: 'Bug- Validate Product Group created Successfully notification @DMS_1750',
+                result: 'SUCCESS',
+                link: "9b76e8bba656f2cfe119b8415f8122904b797d905fd9d98db6022f4d8eefcf61.html"
+            },
+            {
+                title: 'Workflow for Notification Validations',
+                result: 'SUCCESS',
+                link: "0d18c32e8bca237a2f7eb7de947af61289dbf435419b1bf38adea1a88522c2c9.html"
+            },
+            {
+                title: 'Workflow for Bulk Edit Reject Validation',
+                result: 'SUCCESS',
+                link: "4740cbac01babd687074db559f55ae8428534ed8ec235478ee212d8411e31034.html"
+            },
+            {
+                title: 'Copying an enforced document and validating the copied data : DMS- 1440',
+                result: 'SUCCESS',
+                link: "987941ed94de077f95d3946990bc53d3f781f9efd4860a349766a31856116a36.html"
+            },
+            {
+                title: 'Validate the Document template permissions',
+                result: 'SUCCESS',
+                link: "2e5ebe09afc05497f6ca4d3a4670e45f670883615f8c10950919a31876ce94b4.html"
+            },
+            {
+                title: 'Validation of Legal Users functionality for platform services',
+                result: 'SUCCESS',
+                link: "2112219c32619aa70e9d6181cd2920dee013b44618ea9427f1efb77c6fdfe735.html"
+            },
+            {
+                title: 'Workflow for Basic filtering of Document page',
+                result: 'SUCCESS',
+                link: "773f0ec7c43c7c0cc83c7880f43a1063d8a022dea9291549d5573caf9e35d3e4.html"
+            },
+            {
+                title: 'Validating the new Header Banner - DMS-1761',
+                result: 'SUCCESS',
+                link: "3743c7c90f369df7ab8635763542d3ab88e46c8920280ca67edfe7d8ecd4b738.html"
+            },
+            {
+                title: 'Validate the Product group permissions',
+                result: 'SUCCESS',
+                link: "3719673b48a620991f574c8ce83da2e86579be1fa0a13fb9b624509fa43ae8b5.html"
+            },
+            {
+                title: 'Validation of Legal Entities functionality for platform services',
+                result: 'SUCCESS',
+                link: "eb2eaf6c0e39aa6f528d3863a4afceca5a3c06b89c985d99e060070a1adce26b.html"
+            },
+            {
+                title: 'Validating workflow for Single Edit Documents',
+                result: 'SUCCESS',
+                link: "8c5122f29e857b6e39d344921b4c8f1c15447b4995b449ea925720c7c7ba43a6.html"
+            },
+            {
+                title: 'Validation for Query Builder',
+                result: 'SUCCESS',
+                link: "7a47eab1c98ccb7ba67a416fe284fa5501e44655705532e8243d90c6af26b343.html"
+            },
+            {
+                title: 'Workflow for Document Template Page Validation',
+                result: 'SUCCESS',
+                link: "589cfa08ba0e24972e807add974cb7c7de7bfdcd944809c2b5bbd88f8ae5efb5.html"
+            },
+            {
+                title: 'Document template create new template workflows',
+                result: 'SUCCESS',
+                link: "ce5ecd6744dacf707cecd772cde04ce46bf7cd42ae742aad6370a38a626d57fe.html"
+            },
+            {
+                title: 'Workflow for Creating New Product Group',
+                result: 'SUCCESS',
+                link: "1b302987ce81481794e96a005c02648bdb3cb3226c272053f020101aa80c804e.html"
+            },
+            {
+                title: 'Validate the Organisation permissions',
+                result: 'SUCCESS',
+                link: "77004a89e57636f8035c98bec325f9d6a52646779bded7bdf60bdbd4531999df.html"
+            },
+            {
+                title: 'Validation of Profile Details edit functionality',
+                result: 'SUCCESS',
+                link: "d78afba34eadca9fd7134a363836ada31ecdb0165750b633c7960c63a23f2ca9.html"
+            },
+            {
+                title: 'Workflow for Delete Document',
+                result: 'SUCCESS',
+                link: "8f538eaa4676585ff47a930de44ec283bfd018af0d49639f44c911c96dcadc9c.html"
+            },
+            {
+                title: 'Validation of Platform Users functionality for platform services',
+                result: 'SUCCESS',
+                link: "61057bf30c486c6024ef5b98344a169f5f404f7c27e07fb27932967fd8c28e4c.html"
+            },
+            {
+                title: 'Workflow for Approval Groups Validation',
+                result: 'SUCCESS',
+                link: "45c0445e9cb2224dbd130e2adc37a3a7edf74cc5c796152c0e1c1856b0b509a4.html"
+            },
+            {
+                title: 'Expand All Functionality in Product Group - this script should run after DMS-1750',
+                result: 'SUCCESS',
+                link: "169fdaeace484ae056a4c310d176039f0f79b9a05487c3298dff2ad2c0e0e243.html"
+            },
+            {
+                title: 'Workflow for Document Page Validation',
+                result: 'SUCCESS',
+                link: "b1196029b33dd8fc44a14c2e11c9977c7cee5ea4dda36b4a0375bd04fd7f39e6.html"
+            },
+            {
+                title: 'Workflow of Organization Management Validation',
+                result: 'SUCCESS',
+                link: "90a83bb92e3a964b795db6b422c44c7ec33e72f1c3e50a864f65eab4fe59146a.html"
+            },
+            {
+                title: 'Validate the User permissions',
+                result: 'SUCCESS',
+                link: "3724aed0822cb9deda7264ca5daf097863b503877f9a640b909fb412abdf76c5.html"
+            },
+            {
+                title: 'Workflow for Organization Management Update Functionality',
+                result: 'SUCCESS',
+                link: "f0eba6a4d636d56092e42fdd92293b05ef1a272fda423eb690e424acff0cbf81.html"
+            },
+            {
+                title: 'Renaming of \'Legal Term\' changed to \'Document Terms\' : DMS-1384',
+                result: 'SUCCESS',
+                link: "6adaaeaa0f76a7d60c82cc8accac378ce11f6a0a371d3d13909ba7c6a6924769.html"
+            },
+            {
+                title: 'Email text is been updated for Lite Users : DMS-1418',
+                result: 'SUCCESS',
+                link: "9f5c75e08220ebfac7633bd23e364657b43e6481f27c681e0a45c22abf5abeae.html"
+            },
+            {
+                title: 'Workflow for Bulk Action Edit remove product validation',
+                result: 'SUCCESS',
+                link: "6415da754a9c753ac79c76668258a93aafe5cdd7bc793828fc64cd6e728a8720.html"
+            },
+            {
+                title: 'Document template update workflows',
+                result: 'SUCCESS',
+                link: "a7e0c68327fa154b5abc750f7710b6807042a5ee85706ffe6565335ef579878d.html"
+            },
+            {
+                title: 'Validate Revised side menu',
+                result: 'SUCCESS',
+                link: "07e71006e735e9251373e5b7f2e96118ffac1ef560e73d76a4e6386dc51a1047.html"
+            },
+            {
+                title: 'Workflow for Create New Document',
+                result: 'SUCCESS',
+                link: "30cdc0fc077d98ef28e1e79e493a66b3470f8140b64e848c2f4108f78c3ba11a.html"
+            },
+            {
+                title: 'Renaming of \'LEI Name\' changed to \'Legal Entity Name\' : DMS-1420',
+                result: 'SUCCESS',
+                link: "a8fcf653588a03029fc9b328519258a0616de2e0946c0c1d901957e3b5a82701.html"
+            },
+            {
+                title: 'Workflow for Bulk Action Edit Limit validation',
+                result: 'SUCCESS',
+                link: "4bb5993044d9c3da2d8d843fe1e159b84da998a74505af6577cb0ef561da2b2e.html"
+            },
+        ]
+        const coverageData = {
+            labels: [
+                'User Management validation workflows for listing screen',
+                'Validation of User Management Edit Details Screen Elements',
+                'Workflow for Updating Product Group',
+                'Workflow for Bulk Edit Approval Validation',
+                'Validate the Approval group permissions',
+                'Workflow for Bulk Edit Terminate Validation',
+                'Validate the Approval Matrix permissions',
+                'Validation workflows for Approval matrix listing page',
+                'Workflow for Lite User Approval Validation',
+                'Empty Approval group and approval matrix validations',
+                'Validation of Legacy organisations functionality for platform services',
+                'Bulk Request Batch View workflow Validations',
+                'Workflow for Track Document',
+                'Workflow for Create new Approval group',
+                'Workflow for Approval group update',
+                'Validate the Currency permissions',
+                'Expand All Functionality in Auth Scope - This Script should run after PG_expandAll',
+                'Workflow for Query Builder Columns Selection',
+                'Workflows for create screen of Approval matrix',
+                'Product Group Delete functionality with empty and product lines data.',
+                'Workflow of Currency group update screen',
+                'Approval matrix update workflow',
+                'Workflow of Currency group elements Validation',
+                'Functionality',
+                'Workflow for Bulk Action Edit remove currency validation',
+                'Validations of Platform services workflows',
+                'Workflow for Product Group Validation',
+                'Approval matrix data set creation - MR',
+                'Validation of Platform organisations functionality for platform services',
+                'Bug- Validate Product Group created Successfully notification @DMS_1750',
+                'Workflow for Notification Validations',
+                'Workflow for Bulk Edit Reject Validation',
+                'Copying an enforced document and validating the copied data : DMS- 1440',
+                'Validate the Document template permissions',
+                'Validation of Legal Users functionality for platform services',
+                'Workflow for Basic filtering of Document page',
+                'Validating the new Header Banner - DMS-1761',
+                'Validate the Product group permissions',
+                'Validation of Legal Entities functionality for platform services',
+                'Validating workflow for Single Edit Documents',
+                'Validation for Query Builder',
+                'Workflow for Document Template Page Validation',
+                'Document template create new template workflows',
+                'Workflow for Creating New Product Group',
+                'Validate the Organisation permissions',
+                'Validation of Profile Details edit functionality',
+                'Workflow for Delete Document',
+                'Validation of Platform Users functionality for platform services',
+                'Workflow for Approval Groups Validation',
+                'Expand All Functionality in Product Group - this script should run after DMS-1750',
+                'Workflow for Document Page Validation',
+                'Workflow of Organization Management Validation',
+                'Validate the User permissions',
+                'Workflow for Organization Management Update Functionality',
+                'Renaming of \'Legal Term\' changed to \'Document Terms\' : DMS-1384',
+                'Email text is been updated for Lite Users : DMS-1418',
+                'Workflow for Bulk Action Edit remove product validation',
+                'Document template update workflows',
+                'Validate Revised side menu',
+                'Workflow for Create New Document',
+                'Renaming of \'LEI Name\' changed to \'Legal Entity Name\' : DMS-1420',
+                'Workflow for Bulk Action Edit Limit validation',
+            ],
+            datasets: [
+                {
+                    label: ['Passing Tests'],
+                    data: [5,6,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+                    backgroundColor: [ 'rgba(153,204,51,0.5)' ]
+                },
+                {
+                    label: ['Pending Tests'],
+                    data: [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+                    backgroundColor: [ 'rgba(165, 199, 238, 0.5)' ]
+                },
+                {
+                    label: ['Ignored Tests'],
+                    data: [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+                    backgroundColor: [ 'rgba(168, 168, 168, 0.5)' ]
+                },
+                {
+                    label: ['Skipped Tests'],
+                    data: [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+                    backgroundColor: [ 'rgba(238, 224, 152, 0.75)' ]
+                },
+                {
+                    label: ['Aborted Tests'],
+                    data: [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+                    backgroundColor: [ 'rgba(255, 153, 102, 0.5)' ]
+                },
+                {
+                    label: ['Failed Tests'],
+                    data: [1,3,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+                    backgroundColor: [ 'rgba(255, 22, 49, 0.5)' ]
+                },
+                {
+                    label: ['Errors'],
+                    data: [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+                    backgroundColor: [ 'rgba(255, 97, 8, 0.5)' ]
+                },
+                {
+                    label: ['Compromised Tests'],
+                    data: [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+                    backgroundColor: [ 'rgba(255, 104, 255, 0.5)' ]
+                },
+            ]
+        }
+        const coverageOptions = {
+            responsive: true,
+            indexAxis: 'y',
+            // barPercentage: ,
+            barThickness: 'flex',
+            maxBarThickness: 30,
+            minBarLength: 2,
+            skipNull: true,
+            scales: {
+                x: {
+                    stacked: true,
+                },
+                y: {
+                    stacked: true,
+                }
+            },
+            plugins: {
+                // Change options for ALL labels of THIS CHART
+                datalabels: {
+                    color: '#444444',
+                    'font.weight': 'bold'
+                },
+                tooltip: {
+                    enabled: true,
+                    usePointStyle: true,
+                },
+            },
+        }
+
+        const coverageChart = new Chart(coverageChartCtx, {
+            type: 'bar',
+            data: coverageData,
+            options: coverageOptions
+        });
+
+        function coverageClickHandler(click) {
+            const points = coverageChart.getElementsAtEventForMode(click, 'nearest', {intersect: true}, true);
+            if (points.length) {
+                const firstPoint = points[0];
+                if (coverageReports[firstPoint.index].link) {
+                    window.open(coverageReports[firstPoint.index].link, "_self")
+                }
+            }
+        }
+
+        coverageChartCtx.onclick = coverageClickHandler;
+    </script>
+    <!-- END COVERAGE CHART -->
+
+</body>
+</html>

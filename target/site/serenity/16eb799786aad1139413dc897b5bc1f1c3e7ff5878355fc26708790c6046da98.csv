@@ -1,0 +1,3 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"Workflow for Create New Document","Verify User is able to search Document templates while creating a new document","SUCCESS","2024-04-24T20:55:46.1243501+05:30[Asia/Calcutta]","0.0","86.0"
+"Workflow for Create New Document","Verify reset currency changes in auth scope","SUCCESS","2024-04-24T21:00:39.8561096+05:30[Asia/Calcutta]","0.0","119.86"

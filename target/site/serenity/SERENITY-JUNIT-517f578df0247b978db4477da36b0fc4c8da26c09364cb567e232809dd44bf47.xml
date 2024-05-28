@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="5" name="Authentication and authorization of the login screen" skipped="0" tests="6" time="335.04" timestamp="2024-04-24 10:23:04"><testcase name="Verify successful logout"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.Login.LoginPageObject.clickLogout(LoginPageObject.java:110)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.LoggingAuthenticationStep.LoginStep.click_on_logout_button(LoginStep.java:54)&#13;
+✽.Click on logout button(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/Login/login.feature:32)&#13;
+</system-err></testcase><testcase name="Verify the back button security after logout"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.Login.LoginPageObject.clickLogout(LoginPageObject.java:110)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.LoggingAuthenticationStep.LoginStep.click_on_logout_button(LoginStep.java:54)&#13;
+✽.Click on logout button(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/Login/login.feature:36)&#13;
+</system-err></testcase><testcase name="Verify the back button security after login"/><testcase name="Verify simultaneous login"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.Login.LoginPageObject.redirectTonewtab(LoginPageObject.java:140)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.LoggingAuthenticationStep.LoginStep.user_go_to_new_tab_and_try_to_login(LoginStep.java:93)&#13;
+✽.user go to new tab and try to login(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/Login/login.feature:48)&#13;
+</system-err></testcase><testcase name="Verify forgot password functionality"><failure message="Not able to type username" type="java.lang.AssertionError">Not able to type username</failure><system-err>Not able to type username&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.Login.LoginPageObject.verifyemailandnotification(LoginPageObject.java:270)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.LoggingAuthenticationStep.LoginStep.Verify_if_user_is_able_to_enter_email_id_and_get_a_notification_on_screen(LoginStep.java:163)&#13;
+✽.Verify if user is able to enter email id and get a notification on screen(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/Login/login.feature:55)&#13;
+</system-err></testcase><testcase name="Verify login with enter key"><failure message="Not able to type username" type="java.lang.AssertionError">Not able to type username</failure><system-err>Not able to type username&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.Login.LoginPageObject.typesmail(LoginPageObject.java:63)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.LoggingAuthenticationStep.LoginStep.user_types_in_the_email_id(LoginStep.java:22)&#13;
+✽.user types in the email id(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/Login/login.feature:61)&#13;
+</system-err></testcase></testsuite>

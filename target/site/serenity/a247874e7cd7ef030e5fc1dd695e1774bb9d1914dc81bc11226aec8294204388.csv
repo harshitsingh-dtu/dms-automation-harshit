@@ -1,0 +1,5 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"Workflow for Document Page Validation","Verify approve comfirmation pop-up screen","FAILURE","2024-04-24T22:02:12.0378186+05:30[Asia/Calcutta]","0.0","79.75"
+"Workflow for Document Page Validation","User is able to approve the document","FAILURE","2024-04-24T22:03:33.2482849+05:30[Asia/Calcutta]","0.0","101.83"
+"Workflow for Document Page Validation","Verify reject confirmation pop-up screen","SUCCESS","2024-04-24T22:05:16.5146815+05:30[Asia/Calcutta]","0.0","77.0"
+"Workflow for Document Page Validation","User is able to reject the document","FAILURE","2024-04-24T22:06:34.8778964+05:30[Asia/Calcutta]","0.0","106.39"
