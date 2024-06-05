@@ -33,6 +33,18 @@ Scenario: User creates a new document and verifies Expand/Collapse All functiona
     And User Deletes Product Line to the product group
     And User Deletes Product Line to the product group
     And User validates CollapseAll button should not be there
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+        | Asset Class | Product Family | Product |
+        | FX          | Exotic Options | Future  |
+    And User adds Currencies
+    * User will input Auth Tenor value
+        | Auth Value |
+        | 3          |
+    * User will select tenor in Auth Tenor
+        | Auth Tenor |
+        | Years      |
+    And User clicks on Add Auth Line
+    Then User clicks on Next button
 
 Scenario: Validates the expand All functionality when all attributes are already expanded of Draft Document (Run TC-1 of DocumentCreation before this)
     Given User is on Document Page

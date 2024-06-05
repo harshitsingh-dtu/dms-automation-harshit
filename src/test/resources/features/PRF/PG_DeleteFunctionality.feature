@@ -1,5 +1,5 @@
 @PRF @document_type=4-way
-@ProductGroup @DMS-2109
+@ProductGroupDelete @DMS-2109
 Feature: Product Group Delete functionality with empty and product lines data.
 
 Scenario:User creates an empty product group, delete it and recreates the same
