@@ -1,4 +1,0 @@
-"Story","Title","Result","Date","Stability","Duration (s)"
-"Workflow for Approval group update","Verify the update button functionality","SUCCESS","2024-04-24T19:44:38.7441102+05:30[Asia/Calcutta]","0.0","47.68"
-"Workflow for Approval group update","Verify Add user functionality","FAILURE","2024-04-24T19:45:27.8607926+05:30[Asia/Calcutta]","0.0","54.07"
-"Workflow for Approval group update","Verify remove user functionality","FAILURE","2024-04-24T19:46:23.3665622+05:30[Asia/Calcutta]","0.0","56.43"

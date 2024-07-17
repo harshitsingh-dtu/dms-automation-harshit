@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="2" name="Workflow for Create new Approval group" skipped="0" tests="2" time="100.59" timestamp="2024-04-24 07:42:55"><testcase name="Verify information on Create new Approval group screen"><failure type="java.lang.AssertionError"/><system-err>null&#13;
-Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.Approval.ApprovalgroupCreatePageObject.user_fills_the_organization_name(ApprovalgroupCreatePageObject.java:98)&#13;
-Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.ApprovalGroups.ApprovalgroupsCreateStep.user_fills_the_group_name_organization_name_doc_type_lei_s_org_type(ApprovalgroupsCreateStep.java:32)&#13;
-✽.User fills the group name,organization name,doc type,LEI's,org type(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/ApprovalGroupsAndMatrix/ApprovalGroupCreateWorkflow.feature:11)&#13;
-</system-err></testcase><testcase name="User is able to create new approval group"><failure type="java.lang.AssertionError"/><system-err>null&#13;
-Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.Approval.ApprovalgroupCreatePageObject.user_fills_the_organization_name(ApprovalgroupCreatePageObject.java:98)&#13;
-Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.ApprovalGroups.ApprovalgroupsCreateStep.user_fills_the_group_name_organization_name_doc_type_lei_s_org_type(ApprovalgroupsCreateStep.java:32)&#13;
-✽.User fills the group name,organization name,doc type,LEI's,org type(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/ApprovalGroupsAndMatrix/ApprovalGroupCreateWorkflow.feature:18)&#13;
-</system-err></testcase></testsuite>

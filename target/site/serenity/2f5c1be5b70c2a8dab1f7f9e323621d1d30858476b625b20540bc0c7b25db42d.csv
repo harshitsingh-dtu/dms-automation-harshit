@@ -1,4 +1,0 @@
-"Story","Title","Result","Date","Stability","Duration (s)"
-"Expand All Functionality in Auth Scope - This Script should run after PG_expandAll","Validates the expand All functionality when all attributes are already expanded of Draft Document (Run TC-1 of DocumentCreation before this)","SUCCESS","2024-04-24T23:13:52.6742362+05:30[Asia/Calcutta]","0.0","94.77"
-"Expand All Functionality in Auth Scope - This Script should run after PG_expandAll","Validates the expand All functionality when some attributes are already expanded of Draft Document (Run TC-1 of DocumentCreation before this)","SUCCESS","2024-04-24T23:15:28.8640587+05:30[Asia/Calcutta]","0.0","71.36"
-"Expand All Functionality in Auth Scope - This Script should run after PG_expandAll","Validates the expand All functionality when some attributes are already expanded of Enforced Document","ERROR","2024-04-24T23:16:41.5828957+05:30[Asia/Calcutta]","0.0","88.71"

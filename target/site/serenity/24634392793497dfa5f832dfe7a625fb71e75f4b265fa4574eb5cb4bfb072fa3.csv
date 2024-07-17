@@ -1,6 +1,0 @@
-"Story","Title","Result","Date","Stability","Duration (s)"
-"Validations of Platform services workflows","User is able to reach Parent Organisations Page","SUCCESS","2024-04-25T00:35:35.7128153+05:30[Asia/Calcutta]","0.0","67.37"
-"Validations of Platform services workflows","User is able to reach Legacy Organisations Page","SUCCESS","2024-04-25T00:36:44.4873891+05:30[Asia/Calcutta]","0.0","66.87"
-"Validations of Platform services workflows","User is able to reach Legacy Users Page","FAILURE","2024-04-25T00:37:52.8071443+05:30[Asia/Calcutta]","0.0","73.32"
-"Validations of Platform services workflows","User is able to reach Legal Entity screen","ERROR","2024-04-25T00:39:07.5918686+05:30[Asia/Calcutta]","0.0","68.93"
-"Validations of Platform services workflows","User is able to reach PLatform Users screen","FAILURE","2024-04-25T00:40:17.9757426+05:30[Asia/Calcutta]","0.0","74.26"

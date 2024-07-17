@@ -1,3 +1,0 @@
-"Story","Title","Result","Date","Stability","Duration (s)"
-"Product Group Delete functionality with empty and product lines data.","User creates an empty product group, delete it and recreates the same","IGNORED","2024-04-24T23:27:21.3498431+05:30[Asia/Calcutta]","0.0","17.5"
-"Expand All Functionality in Product Group - this script should run after DMS-1750","User creates a template and validates Expand All button","IGNORED","2024-04-24T23:32:15.3783903+05:30[Asia/Calcutta]","0.0","17.5"

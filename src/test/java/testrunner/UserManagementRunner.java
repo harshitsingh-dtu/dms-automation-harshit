@@ -7,9 +7,10 @@ import org.junit.runner.RunWith;
 import org.openqa.selenium.WebDriver;
 
 @RunWith(CucumberSerenityRunner.class)
-@CucumberOptions(features = "src/test/resources/features/DMS_PHASE2",
+@CucumberOptions(features = "src/test/resources/features/PulseCheck",
         plugin = "pretty",
-        tags = "@PRF and not @MR",
+//        tags = "@PRF and not @MR",
+        tags = "@PulseCheck and not @PRF",
         glue = "stepDefinations")
 public class UserManagementRunner extends PageObject {
     @Managed

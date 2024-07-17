@@ -1,6 +1,0 @@
-"Story","Title","Result","Date","Stability","Duration (s)"
-"Document template create new template workflows","User is able to create a template","SUCCESS","2024-04-24T22:17:18.0039493+05:30[Asia/Calcutta]","0.0","89.56"
-"Document template create new template workflows","User is able to Save as Draft the template","SUCCESS","2024-04-24T22:18:48.9874669+05:30[Asia/Calcutta]","0.0","74.98"
-"Document template update workflows","validate document template update screen","FAILURE","2024-04-24T22:20:05.3956884+05:30[Asia/Calcutta]","0.0","57.92"
-"Document template update workflows","validate approval workflow & enforcement rules elements","FAILURE","2024-04-24T22:21:04.7440053+05:30[Asia/Calcutta]","0.0","55.65"
-"Workflow for Document Template Page Validation","User is able to navigate to Document Template Page","SUCCESS","2024-04-24T22:22:01.8135449+05:30[Asia/Calcutta]","0.0","61.32"
