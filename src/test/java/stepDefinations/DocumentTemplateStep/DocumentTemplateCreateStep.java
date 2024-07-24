@@ -9,6 +9,7 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
+import org.junit.Assert;
 
 import java.time.Duration;
 
@@ -25,6 +26,10 @@ public class DocumentTemplateCreateStep extends PageObject {
         documentPageObject.clickMenuButton();
         documentTemplatePageObject.clickDocumentTemplateTab();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
+    }
+    @And("^User validates Document Template Screen$")
+    public void validate_template_screen() {
+        Assert.assertTrue(documentTemplateCreatePageObject.getCreate_btn().isDisplayed());
     }
 
     @Then("^User will be redirected to create screen after clicking create New template button$")

@@ -22,8 +22,8 @@ Scenario: User creates an approval group with Users and add it to the approval m
         |OSTTRA  |
     Then User validates the org type and clicks on Update button
         |org type|
-        | client |
-    And user validates the update approval matrix screen
+        | Client |
+    And user reaches on the update screen of the approval matrix
     Then user will select document action and approval groups
         | Document Action    | approval groups |
         | New Document       | Automation|

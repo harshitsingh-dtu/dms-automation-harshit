@@ -205,6 +205,7 @@ public class DocumentPageStep extends PageObject {
 
     @And("^User will click on the approve button$")
     public void user_will_click_on_the_approve_button()  {
+        documentPageObject.getDocumentapprove_btn().waitUntilClickable();
         if (documentPageObject.getDocumentapprove_btn().isVisible()){
             documentPageObject.getDocumentapprove_btn().click();
             withAction().pause(Duration.ofSeconds(4)).build().perform();
