@@ -23,7 +23,6 @@ public class DMS_2202Step extends PageObject {
     DMS_2202PageObject dms2202PageObject;
 
     Approval_groups_matrix_PageObject approval_groups_matrix_PageObject;
-
     @And("Click on USP rider template tab under Groups and Template tab")
     public void Click_on_USP_rider_template_tab_under_Groups_and_Template_tab(){
         dms2202PageObject.clickOnUSPRiderTemplateTabUnderGroupsTemplateTab();
@@ -179,5 +178,10 @@ public class DMS_2202Step extends PageObject {
     @And("Only 4 Way related USP Rider Templates will be visible correspondence with update button")
     public void Only_4_Way_related_USP_Rider_Templates_will_be_visible_correspondence_with_update_button(){
         dms2202PageObject.checkFourWayRelatedUSPTemplates();
+    }
+    @And("Validate usp rider listing screen element")
+    public void Validate_usp_rider_listing_screen_element(){
+        dms2202PageObject.Validate_usp_rider_listing_screen_element();
+
     }
 }
