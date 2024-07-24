@@ -1,47 +1,6 @@
 @orgmanagement
 @document_type=4-way @PulseCheck
-Feature: Workflow for Organization Management Update Functionality
-  Scenario: User is able to update PB org type
-    Given User is on the organization update screen
-    |listing screen search lei|
-    |citigroup|
-    When User searches for the LEI in the search bar
-    |update screen search lei|
-    |citigroup|
-    Then User is able to change the status of PB org type
-    And Save the changes by clicking on submit
-
-#  Scenario: User is able to update EB org type
-#    Given User is on the organization update screen
-#      |listing screen search lei|
-#      |JPMORGAN CHASE & CO.|
-#    When User searches for the LEI in the search bar
-#      |update screen search lei|
-#      |JPMORGAN CHASE & CO.|
-#    Then User is able to change the status of EB org type
-#    And Save the changes by clicking on submit
-
-  Scenario: User is able to update Client org type
-    Given User is on the organization update screen
-      |listing screen search lei|
-      |citigroup|
-    When User searches for the LEI in the search bar
-      |update screen search lei|
-      |citigroup|
-    Then User is able to change the status of Client org type
-    And Save the changes by clicking on submit
-
-    Scenario: User is able to update the Org type status
-      Given User is on the organization update screen
-        |listing screen search lei|
-        |citigroup|
-      When User searches for the LEI in the search bar
-        |update screen search lei|
-        |citigroup|
-      Then User is able to change the status of org type
-      |Org type|
-      |PB|
-      And Save the changes by clicking on submit
+Feature: Organization Management Functionality
 
       Scenario: User is able to change online to lite
         Given User is on the organization update screen

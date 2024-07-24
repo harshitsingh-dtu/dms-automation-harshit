@@ -13,9 +13,9 @@ Feature: Verify the Currency Group/Pair creation and deletion
       |citigroup|
     And User will search for the currency and select them
       |currency list|
-      |ZWD|
-      |SIT|
-      |MRO|
+      |AED|
+      |ALL|
+      |BDT|
     And User will submit the changes
     And User will search for the new created currency group
       | group name  |
@@ -32,7 +32,7 @@ Feature: Verify the Currency Group/Pair creation and deletion
     Given User is on the Currency pair screen
     When User go to create new group screen
     And User types the currency pair group name
-      | group name         |
+      | group name     |
       | test_auto_pair_|
     And User types the organization name
       |organisation name|
@@ -45,11 +45,11 @@ Feature: Verify the Currency Group/Pair creation and deletion
     And User will submit the changes
     And User will search for the new created currency  pair group
       | group name      |
-      | auto_test_pair_|
+      | test_auto_pair_|
 
   Scenario: User is able to delete the currency pair group
     Given User is on the Currency pair screen
     When User searches for the currency pair group
       |group name|
-      | auto_test_pair_|
+      | test_auto_pair_|
     Then User is able to delete the existing currency pair group

@@ -1,6 +1,6 @@
 @document_type=4-way @PulseCheck
 
-Feature: Validate Revised side menu
+Feature: Validate side menu
   Scenario: Verify User is able see osttra details in bottom of menu
     Given User has logged in using the credentials
     When  User clicks on Menu bar on Dashboard

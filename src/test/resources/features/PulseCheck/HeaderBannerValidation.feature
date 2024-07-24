@@ -1,7 +1,7 @@
 @document_type=4-way
 @HeaderBanner @PulseCheck
 
-Feature: Validating the new Header Banner - DMS-1761
+Feature: Validating the new Header Banner
   Scenario: Validate the Header banner
 #    Then User validates the QA environment
     Then User validates the App logo

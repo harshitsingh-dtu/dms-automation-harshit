@@ -1,6 +1,6 @@
 @usermanagement
 @document_type=4-way @PulseCheck
-Feature: User Management validation workflows for listing screen
+Feature: User Management validation workflow for listing screen
 
   @TC-1364
   Scenario: Verify User landing page
