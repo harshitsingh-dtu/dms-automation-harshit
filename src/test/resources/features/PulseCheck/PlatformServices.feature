@@ -1,6 +1,6 @@
 @PulseCheck
 @document_type=4-way
-Feature: Validation of Legacy organisations functionality for platform services
+Feature: Validation of platform services and organisation screen
   Background: User redirects to legacy organisation screen
     Given User is on the Dashboard
     When User clicks on Menu bar on Dashboard

@@ -1,6 +1,6 @@
 @document_type=4-way @PulseCheck
 
-Feature: Product Group Delete functionality with empty and product lines data.
+Feature: Product Group creation/Deletion/recreation functionality.
 
 Scenario:User creates a product group with data, delete it and recreates the same
     Given User is on the Dashboard page and navigate to Product Group

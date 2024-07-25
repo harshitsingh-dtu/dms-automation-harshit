@@ -7,7 +7,7 @@ Feature: Approval matrix update workflow
   @TC-1409 @Bug/DMS-1377
   Scenario: Update screen validations
     Given user is on approval matrix listing screen
-    When user seaches for a approval matrix
+    When user searches for a approval matrix
       |approval matrix|
       |CITIGROUP INC.  |
     Then user clicks on the update button
@@ -16,7 +16,7 @@ Feature: Approval matrix update workflow
   @TC-1413
   Scenario: verify information on update/edit approval matrix page
     Given user is on approval matrix listing screen
-    When user seaches for a approval matrix
+    When user searches for a approval matrix
       |approval matrix|
       |CITIGROUP INC.  |
     Then user clicks on the update button
@@ -27,7 +27,7 @@ Feature: Approval matrix update workflow
   @TC-1421
   Scenario: user is able to update approval matrix
     Given user is on approval matrix listing screen
-    When user seaches for a approval matrix
+    When user searches for a approval matrix
       | approval matrix |
       |CITIGROUP INC.  |
     And user clicks on the update button
@@ -39,15 +39,11 @@ Feature: Approval matrix update workflow
 
   Scenario: User can remove approval groups from approval matrix
     Given user is on approval matrix listing screen
-    When user seaches for a approval matrix
+    When user searches for a approval matrix
       | approval matrix |
       |CITIGROUP INC.  |
     And user clicks on the update button
     Then User will search for the approval group to be removed from approval matrix and remove it
       |Document Action|approval groups|
-<<<<<<< HEAD
-      | EDIT LIMIT DECREASE|Approval_group_auto_test_|
-=======
       |NEW DOCUMENT   | Osttra Client|
->>>>>>> temp_realese4
     And user will submit

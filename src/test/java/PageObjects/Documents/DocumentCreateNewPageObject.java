@@ -266,7 +266,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     {
         Random rand = new Random();
         // Generate random integers in range 0 to 5
-        int random = rand.nextInt(5);
+        int random = rand.nextInt(9);
         for(int i=0;i<=random;i++) {
             act.sendKeys(Keys.ARROW_DOWN).build().perform();
         }

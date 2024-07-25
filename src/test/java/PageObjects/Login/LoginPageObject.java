@@ -131,7 +131,7 @@ public class LoginPageObject extends PageObject {
             robot.keyRelease(KeyEvent.VK_CONTROL);
             robot.keyRelease(KeyEvent.VK_T);
             act.pause(Duration.ofSeconds(4)).build().perform();
-            ArrayList<String> tabs = new ArrayList (getDriver().getWindowHandles());
+            ArrayList<String> tabs = new ArrayList<>(getDriver().getWindowHandles());
             getDriver().switchTo().window(tabs.get(1));
             open();//paste the url of the site
             //url check of login should not be present
