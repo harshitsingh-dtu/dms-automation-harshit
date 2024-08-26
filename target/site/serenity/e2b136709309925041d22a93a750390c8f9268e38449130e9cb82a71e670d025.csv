@@ -1,7 +1,0 @@
-"Story","Title","Result","Date","Stability","Duration (s)"
-"Validation of Legal Entities functionality for platform services","User is able to see all the elements on the legal entity listing screen","ERROR","2024-04-25T00:12:14.6113421+05:30[Asia/Calcutta]","0.0","69.39"
-"Validation of Legal Entities functionality for platform services","User is able to use search functionality","ERROR","2024-04-25T00:13:25.4435287+05:30[Asia/Calcutta]","0.0","68.2"
-"Validation of Legal Entities functionality for platform services","User is able to use the Legal enity type filter","ERROR","2024-04-25T00:14:35.1114057+05:30[Asia/Calcutta]","0.0","69.86"
-"Validation of Legal Entities functionality for platform services","User is able to use the Parent org filter","ERROR","2024-04-25T00:15:46.4075479+05:30[Asia/Calcutta]","0.0","70.14"
-"Validation of Legal Entities functionality for platform services","User is able to click on the view details button on the legal entity listing screen","ERROR","2024-04-25T00:16:57.9913812+05:30[Asia/Calcutta]","0.0","67.46"
-"Validation of Legal Entities functionality for platform services","User is able to see all the elements in the View details screen","ERROR","2024-04-25T00:18:06.9000024+05:30[Asia/Calcutta]","0.0","69.28"

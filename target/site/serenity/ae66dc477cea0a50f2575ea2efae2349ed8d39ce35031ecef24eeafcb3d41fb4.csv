@@ -1,6 +1,0 @@
-"Story","Title","Result","Date","Stability","Duration (s)"
-"Empty Approval group and approval matrix validations","User is  able to approve the Document when the User is in Approval group and added in Approval matrix for Document approval","SUCCESS","2024-04-24T23:08:35.7196697+05:30[Asia/Calcutta]","0.0","166.87"
-"Expand All Functionality in Auth Scope - This Script should run after PG_expandAll","User creates a new document and verifies Expand/Collapse All functionality for Auth scope","ERROR","2024-04-24T23:11:24.0154671+05:30[Asia/Calcutta]","0.0","147.23"
-"Copying an enforced document and validating the copied data : DMS- 1440","User copies an enforced document and validates the field values - Should run after Documentcreation.feature TC-2 only","ERROR","2024-04-24T23:18:11.7428139+05:30[Asia/Calcutta]","0.0","131.03"
-"Email text is been updated for Lite Users : DMS-1418","Validate the text change for lite user for new Document","SUCCESS","2024-04-24T23:21:33.6736568+05:30[Asia/Calcutta]","0.0","164.14"
-"Product Group Delete functionality with empty and product lines data.","User creates a product group with data, delete it and recreates the same","SUCCESS","2024-04-24T23:28:51.7369906+05:30[Asia/Calcutta]","0.0","129.92"

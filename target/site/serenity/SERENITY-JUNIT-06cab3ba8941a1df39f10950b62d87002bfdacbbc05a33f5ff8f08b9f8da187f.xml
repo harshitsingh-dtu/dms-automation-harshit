@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="1" name="Workflow for Lite User Approval Validation" skipped="0" tests="1" time="83.52" timestamp="2024-04-24 10:15:53"><testcase name="User is able to create a Document with Lite User"><failure type="java.lang.AssertionError"/><system-err>null&#13;
-Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.Documents.DocumentCreateNewPageObject.clickSelectApprovalWorkflow(DocumentCreateNewPageObject.java:393)&#13;
-Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.LightUserDocumentApprovalPageStep.user_is_able_to_approve_the_document_with_approval_workflow_with_lite_user(LightUserDocumentApprovalPageStep.java:33)&#13;
-✽.User is able to approve the document with approval workflow with Lite User(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/Document/LiteUserApprovalWorkflow.feature:11)&#13;
-</system-err></testcase></testsuite>

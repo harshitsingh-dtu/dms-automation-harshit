@@ -16,13 +16,13 @@ import java.util.List;
 
 public class DMS_2202PageObject extends PageObject {
 
-    @FindBy(xpath="//div[@class='flex space-between flex-gap']//img[@alt='menu-drag-icon']")
+    @FindBy(xpath="//div[@class='flex align-center justify-center pointer sidebar-icon']")
     private WebElementFacade navigation_btn;
 
     @FindBy(xpath ="//div[normalize-space()='Groups & template']")
     private WebElementFacade groupsTemplate_btn;
 
-    @FindBy(xpath ="//div[text()='USP Rider Template']")
+    @FindBy(xpath ="//div[text()='USP Rider']")
     private WebElementFacade uspRiderTemplate_btn;
 
     @FindBy(xpath = "//button[text()='Update']")
@@ -148,10 +148,29 @@ public class DMS_2202PageObject extends PageObject {
     @FindBy(xpath = "//div[text()='4 Way']")
     private List<WebElementFacade> fourWayRelatedUspTemplatesList;
 
+    @FindBy(xpath = "//div[@class='usp-title']")
+    private WebElementFacade usp_title;
+    @FindBy(xpath = "//tr/td[1]")
+    private List<WebElementFacade> list_USP_IDs;
+    @FindBy(xpath = "//tr/td[2]")
+    private List<WebElementFacade> list_USP_with_PBs;
+    @FindBy(xpath = "//div[@class='usp-subtitle']")
+    private WebElementFacade USP_sub_tittle;
+    @FindBy(xpath = "//input[@placeholder='Search by ID']")
+    private WebElementFacade search_box_by_USP_ID;
+    @FindBy(xpath = "//button[text()='+ Create New USP Rider']")
+    private WebElementFacade create_new_USP_template_button;
+    @FindBy(xpath = "//input[@placeholder='PB']")
+    private WebElementFacade PB_dropdown;
+    @FindBy(xpath = "//input[@placeholder='Client']")
+    private WebElementFacade Clients_dropdown;
+    @FindBy(xpath = "//input[@placeholder='Doc type']")
+    private WebElementFacade Doc_type_filter;
+
 
     public void clickOnUSPRiderTemplateTabUnderGroupsTemplateTab(){
         try {
-            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
             navigation_btn.waitUntilClickable().click();
             groupsTemplate_btn.waitUntilClickable().click();
             uspRiderTemplate_btn.waitUntilVisible().click();
@@ -450,4 +469,11 @@ public class DMS_2202PageObject extends PageObject {
             Assert.fail();
         }
     }
+    public void Validate_usp_rider_listing_screen_element(){
+        Assert.assertTrue(usp_title.isVisible());
+        Assert.assertTrue(Doc_type_filter.isVisible());
+        Assert.assertTrue(Clients_dropdown.isVisible());
+        Assert.assertTrue(PB_dropdown.isVisible());
+        Assert.assertTrue(create_new_USP_template_button.isVisible());
+        }
 }

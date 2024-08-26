@@ -7,6 +7,7 @@ import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
+import net.serenitybdd.screenplay.actions.Switch;
 import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
@@ -260,6 +261,72 @@ public class DocumentCreateNewPageObject extends PageObject {
             Assert.fail();
         }
     }
+
+    public void randomLEI()
+    {
+        Random rand = new Random();
+        // Generate random integers in range 0 to 5
+        int random = rand.nextInt(9);
+        for(int i=0;i<=random;i++) {
+            act.sendKeys(Keys.ARROW_DOWN).build().perform();
+        }
+        act.sendKeys(Keys.RETURN).build().perform();
+    }
+    public void selectLEI(DataTable table){
+        try{
+            List<List<String>> leilist = table.asLists();
+            for (List<String> columns : leilist) {
+                System.out.println("Column values "+columns.get(1)+columns.get(0));
+                if(columns.get(1).equalsIgnoreCase("Random"))
+                {
+                      switch(columns.get(0)){
+                        case "Prime Broker 1":
+                            act.moveToElement(selectPB1).click().pause(Duration.ofSeconds(2)).build().perform();
+                            randomLEI();
+                            break;
+                        case "Prime Broker 2":
+                            act.moveToElement(selectPB2).click().pause(Duration.ofSeconds(2)).build().perform();
+                            randomLEI();
+                            break;
+                        case "Client 1":
+                            act.moveToElement(selectClient1).click().pause(Duration.ofSeconds(2)).build().perform();
+                            randomLEI();
+                            break;
+                        case "Client 2":
+                            act.moveToElement(selectClient2).click().pause(Duration.ofSeconds(2)).build().perform();
+                            randomLEI();
+                            break;
+                    }
+                }
+                else {
+                    switch(columns.get(0)){
+                        case "Prime Broker 1":
+                            selectPB1.waitUntilVisible();
+                            act.moveToElement(selectPB1).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
+                            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+                            break;
+                        case "Prime Broker 2":
+                            act.moveToElement(selectPB2).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
+                            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+                            break;
+                        case "Client 1":
+                            act.moveToElement(selectClient1).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
+                            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+                            break;
+                        case "Client 2":
+                            act.moveToElement(selectClient2).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
+                            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+                            break;
+                    }
+                }
+            }
+
+        }catch (Exception e){
+            log.info("Unable to select Parties as PB2-->"+e);
+            Assert.fail();
+        }
+    }
+
     public void clickSelectPartiesAsPB1(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -312,6 +379,7 @@ public class DocumentCreateNewPageObject extends PageObject {
             Assert.fail();
         }
     }
+
     public void generateRandomPB1(){
         try{
             Random rand = new Random();

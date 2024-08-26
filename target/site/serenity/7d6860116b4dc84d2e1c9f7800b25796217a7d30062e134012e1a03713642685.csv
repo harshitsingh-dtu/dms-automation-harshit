@@ -1,6 +1,0 @@
-"Story","Title","Result","Date","Stability","Duration (s)"
-"Authentication and authorization of the login screen","Verify successful logout","FAILURE","2024-04-24T22:23:04.5638192+05:30[Asia/Calcutta]","0.0","49.89"
-"Authentication and authorization of the login screen","Verify the back button security after logout","FAILURE","2024-04-24T22:23:55.979819+05:30[Asia/Calcutta]","0.0","48.12"
-"Authentication and authorization of the login screen","Verify the back button security after login","SUCCESS","2024-04-24T22:24:45.4562489+05:30[Asia/Calcutta]","0.0","55.59"
-"Authentication and authorization of the login screen","Verify simultaneous login","FAILURE","2024-04-24T22:25:42.5010327+05:30[Asia/Calcutta]","0.0","53.82"
-"Authentication and authorization of the login screen","Verify login with enter key","FAILURE","2024-04-24T22:27:49.7024751+05:30[Asia/Calcutta]","0.0","57.17"

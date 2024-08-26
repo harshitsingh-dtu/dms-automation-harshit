@@ -1,6 +1,0 @@
-"Story","Title","Result","Date","Stability","Duration (s)"
-"Validation of Platform Users functionality for platform services","User is able to see all the elements on the Platform Users listing screen","FAILURE","2024-04-25T00:29:18.6237402+05:30[Asia/Calcutta]","0.0","74.77"
-"Validation of Platform Users functionality for platform services","User is able to click on the view details button on the Platform Users listing screen","FAILURE","2024-04-25T00:30:34.8059042+05:30[Asia/Calcutta]","0.0","74.31"
-"Validation of Platform Users functionality for platform services","User is able to see all the elements in the View details screen on the Platform Users listing screen","FAILURE","2024-04-25T00:31:50.5837463+05:30[Asia/Calcutta]","0.0","72.57"
-"Validation of Platform Users functionality for platform services","User is able update parent functionality on Platform User's Details Screen","FAILURE","2024-04-25T00:33:04.5956169+05:30[Asia/Calcutta]","0.0","72.55"
-"Validation of Platform Users functionality for platform services","user is able to add new platform user on Platform User's Details Screen","FAILURE","2024-04-25T00:34:18.5834713+05:30[Asia/Calcutta]","0.0","75.66"
