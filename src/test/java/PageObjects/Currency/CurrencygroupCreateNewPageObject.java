@@ -9,7 +9,6 @@ import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
-import org.junit.Assert;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 
@@ -113,19 +112,4 @@ public class CurrencygroupCreateNewPageObject extends PageObject {
 
     }
 
-    public void typesgrouppname(DataTable table) {
-            List<Map<String, String>> data = table.asMaps(String.class, String.class);
-            Map<String, String> dataTable_map = data.get(0);
-            HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-            try {
-                groupname.waitUntilVisible().click();
-                groupname.clear();
-                typeInto(groupname, dataTable.get("Currency group"));
-                act.pause(Duration.ofSeconds(2)).build().perform();
-            } catch (Exception e) {
-                log.error("unable to type -->" + e);
-                Assert.fail();
-            }
-
-    }
-    }
+}

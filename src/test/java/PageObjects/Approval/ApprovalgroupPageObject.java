@@ -79,9 +79,8 @@ public class ApprovalgroupPageObject extends PageObject {
     @FindBy(xpath = "//th//div[text()='Action']")
     private WebElementFacade action_col;
 
-    @FindBy(xpath = "//table[@class=\"csm_standard_table undefined\"]//child::td")
+    @FindBy(xpath = "(//tr/td[1]")
     private WebElementFacade searchedresult_grpname;
-
     @FindBy(xpath ="//div[normalize-space()='Groups & template']")
     private WebElementFacade groupstemplate_btn;
 
@@ -200,18 +199,4 @@ public class ApprovalgroupPageObject extends PageObject {
 
         }
     }
-
-    public boolean checkSearchResultsstatus(){
-            withAction().pause(Duration.ofSeconds(4)).build().perform();
-            if (searchedresult_grpname.getText().equalsIgnoreCase(Searchbar.getAttribute("value"))){
-                log.info("approval group already exist");
-                return true;
-            }
-            else {
-                return false;
-            }
-
-        }
-
-
-    }
+}

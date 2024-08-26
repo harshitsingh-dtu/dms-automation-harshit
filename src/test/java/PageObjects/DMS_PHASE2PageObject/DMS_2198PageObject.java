@@ -13,7 +13,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.support.FindAll;
-import org.openqa.selenium.support.ui.Select;
 
 import java.time.Duration;
 import java.util.HashMap;
@@ -26,91 +25,76 @@ import java.util.Random;
 
 public class DMS_2198PageObject extends PageObject {
 
-    @FindBy(xpath = "//div[@class='flex align-center justify-center pointer sidebar-icon']")
+    @FindBy(xpath="//div[@class='flex space-between flex-gap']//img[@alt='menu-drag-icon']")
     private WebElementFacade navigation_btn;
 
-    @FindBy(xpath = "//div[text()='Groups & template']")
+    @FindBy(xpath="//div[text()='Groups & template']")
     private WebElementFacade groupsAndTemplate;
 
-    @FindBy(xpath = "//div[text()='USP Rider']")
+    @FindBy(xpath="//div[text()='USP Rider Template']")
     private WebElementFacade USPRiderTemplate;
 
-    @FindBy(xpath = "//div[text()='Showing all USP Rider templates']")
+    @FindBy(xpath="//div[text()='Showing all USP Rider templates']")
     private WebElementFacade USPRiderTemplate_screen;
 
-    @FindBy(xpath = "//button[text()='+ Create New USP Rider']")
+    @FindBy(xpath="//button[text()='+ Create New Template']")
     private WebElementFacade createNewTemplate_btn;
 
-    @FindBy(xpath = "//h3[text()='Create new USP rider template']")
+    @FindBy(xpath="//h3[text()='Create new USP rider template']")
     private WebElementFacade createNewUSPTemplate_screen;
 
-    @FindBy(xpath = "//input[@placeholder=\"Doc type\"]")
+    @FindBy(xpath="//div[@class='MuiFormControl-root MuiFormControl-fullWidth MuiTextField-root css-feqhe6']")
     private WebElementFacade docType_dropdown;
 
-    @FindBy(xpath = "//input[@placeholder=\"Select Doc Type\"]")
-    private WebElementFacade createDocType_dropdown;
-
-    @FindBy(xpath = "//input[@placeholder=\"PB\"]")
+    @FindBy(xpath="//header[text()='Prime Broker*']/following-sibling::div[@class='custom-select-container create-select']")
     private WebElementFacade selectPrimeBroker;
 
-    @FindBy(xpath = "/html/body/div/div/div[3]/div/div/div[2]/div/div[1]/div/div/div/div[1]/div[2]/input")
-    private WebElementFacade selectUSPPB;
-
-    @FindBy(xpath = "/html/body/div/div/div[3]/div/div/div[2]/div/div[2]/div/div/div/div[1]/div[2]/input")
-    private WebElementFacade selectUSP_Client;
-
-    @FindBy(xpath = "//input[@placeholder=\"Client\"]")
-    private WebElementFacade selectUSPClient;
-
-    @FindBy(xpath = "//header[text()='Client*']/following-sibling::div[@class='custom-select-container create-select']")
+    @FindBy(xpath="//header[text()='Client*']/following-sibling::div[@class='custom-select-container create-select']")
     private WebElementFacade selectClient;
 
-    @FindBy(xpath = "//input[@placeholder='Enter contact']")
+    @FindBy(xpath="//input[@placeholder='Enter contact']")
     private WebElementFacade enterPBContact;
 
-    @FindBy(xpath = "//label[@class='clause_checkbox']")
+    @FindBy(xpath="//label[@class='clause_checkbox']")
     private WebElementFacade wordClause_checkbox;
 
-    @FindBy(xpath = "//th[text()='Covered PB counterparty/Class of covered PB counterparties']")
+    @FindBy(xpath="//th[text()='Covered PB counterparty/Class of covered PB counterparties']")
     private WebElementFacade firstColumn_text;
 
-    @FindBy(xpath = "//div[@class='custom-multi-lebel-select-container fund-select cs-single']//input")
+    @FindBy(xpath="//div[@class='custom-multi-lebel-select-container fund-select cs-single']")
     private WebElementFacade searchAndAddFund;
 
-    @FindBy(xpath = "//div[@class=\"lp-copy-sel__menu css-1nmdiq5-menu\"]")
-    private WebElementFacade searchAndAddFund2;
-
-    @FindBy(xpath = "//th[text()='Agreed in writing to (x) oral disclosure of pre-trade mid and basic METs and (y) disclosure for multiple swaps as described in CFTC Rule 23, 402 (f)']")
+    @FindBy(xpath="//th[text()='Agreed in writing to (x) oral disclosure of pre-trade mid and basic METs and (y) disclosure for multiple swaps as described in CFTC Rule 23, 402 (f)']")
     private WebElementFacade secondColumn_text;
 
-    @FindBy(xpath = "//th[text()='Agreed in writing to (x) oral disclosure of pre-trade mid and basic METs and (y) disclosure for multiple swaps as described in CFTC Rule 23, 402 (f)']//following::div[@class='radio-block'][1]")
+    @FindBy(xpath="//th[text()='Agreed in writing to (x) oral disclosure of pre-trade mid and basic METs and (y) disclosure for multiple swaps as described in CFTC Rule 23, 402 (f)']//following::div[@class='radio-block'][1]")
     private WebElementFacade secondColumn_radioBlock;
 
-    @FindBy(xpath = "//th[text()='Agreed in writing to non-disclosure of pre-trade mid in accordance with relief provided in CFTC Letter']")
+    @FindBy(xpath="//th[text()='Agreed in writing to non-disclosure of pre-trade mid in accordance with relief provided in CFTC Letter']")
     private WebElementFacade thirdColumn_text;
 
-    @FindBy(xpath = "//th[text()='No. 12-42']")
+    @FindBy(xpath="//th[text()='No. 12-42']")
     private WebElementFacade firstSubColumn_text;
 
-    @FindBy(xpath = "//th[text()='No. 12-42']//following::div[@class='radio-block'][2]")
+    @FindBy(xpath="//th[text()='No. 12-42']//following::div[@class='radio-block'][2]")
     private WebElementFacade firstSubColumn_radioBlock;
 
-    @FindBy(xpath = "//th[text()='No. 12-58']")
+    @FindBy(xpath="//th[text()='No. 12-58']")
     private WebElementFacade secondSubColumn_text;
 
-    @FindBy(xpath = "//th[text()='No. 12-58']//following::div[@class='radio-block'][3]")
+    @FindBy(xpath="//th[text()='No. 12-58']//following::div[@class='radio-block'][3]")
     private WebElementFacade secondSubColumn_radioBlock;
 
-    @FindBy(xpath = "//th[text()='Additional Relief']")
+    @FindBy(xpath="//th[text()='Additional Relief']")
     private WebElementFacade additionalRelief_text;
 
-    @FindBy(xpath = "//th[text()='Additional Relief']//following::div[@class='radio-block'][4]")
+    @FindBy(xpath="//th[text()='Additional Relief']//following::div[@class='radio-block'][4]")
     private WebElementFacade additionalRelief_radioBlock;
 
-    @FindBy(xpath = "//span[text()='4 Way']")
+    @FindBy(xpath="//span[text()='4 Way']")
     private WebElementFacade fourWay_text;
 
-    @FindBy(xpath = "//span[text()='DN']")
+    @FindBy(xpath="//span[text()='DN']")
     private WebElementFacade DN_text;
 
     @FindBy(xpath = "//div[text()='No options']")
@@ -156,7 +140,7 @@ public class DMS_2198PageObject extends PageObject {
     private WebElementFacade clearIcon;
 
     @FindBy(xpath = "//div[@class='radio-block']")
-    private List<WebElementFacade> radioButtonCombination;
+    private  List<WebElementFacade> radioButtonCombination;
 
     @FindBy(xpath = "//div[@class='alert-msg']")
     private WebElementFacade alertPopup;
@@ -179,137 +163,133 @@ public class DMS_2198PageObject extends PageObject {
     @FindBy(xpath = "//div[@role='alert']")
     private WebElementFacade toastAlert_USPCreateScreen;
 
-    @FindBy(xpath = "//div[@class='lei-org-title']//input[@placeholder='Select Doc Type']")
+    @FindBy(xpath="//div[@class='lei-org-title']//input[@placeholder='Select Doc Type']")
     private WebElementFacade select_DocType_addedLEI;
 
-    @FindBy(xpath = "//div[@class='lei-org-title']//input[@placeholder='Select Org Type']")
+    @FindBy(xpath="//div[@class='lei-org-title']//input[@placeholder='Select Org Type']")
     private WebElementFacade select_OrgType_addedLEI;
 
-    @FindBy(xpath = "//span[@class='lei-name']")
+    @FindBy(xpath="//span[@class='lei-name']")
     private WebElementFacade check_LEIName;
 
-    @FindBy(xpath = "//tbody//button[@class='cross-btn']")
+    @FindBy(xpath="//tbody//button[@class='cross-btn']")
     private WebElementFacade cross_btn;
 
     @FindBy(xpath = "//div[@role='dialog']//button[text()='Yes']")
     private WebElementFacade YES_Btn_confirmation;
 
     @FindBy(xpath = "//tbody//button[@class='cross-btn']")
-    private List<WebElementFacade> crossButtonSize;
-
-    @FindBy(xpath = "//div[@class=\"no-record-found\"]")
-    private List<WebElementFacade> noRecord;
+    private  List<WebElementFacade> crossButtonSize;
 
 
-
-
-
-
-    public void navigateToUSPRiderTemplateScreen() {
-        try {
+    public void navigateToUSPRiderTemplateScreen(){
+        try{
             navigation_btn.waitUntilClickable();
             navigation_btn.click();
             withAction().moveToElement(groupsAndTemplate).click().build().perform();
             withAction().moveToElement(USPRiderTemplate).click().build().perform();
             withAction().pause(Duration.ofSeconds(3)).build().perform();
-        } catch (Exception e) {
-            log.error("Unable to navigate to USP Rider Template screen" + e);
+        }
+        catch (Exception e){
+            log.error("Unable to navigate to USP Rider Template screen" +e);
             Assert.fail();
         }
     }
-
-    public void checkMultiselect_docType() {
-        try {
+    public void checkMultiselect_docType(){
+        try{
             docType_dropdown.click();
-            if (fourWay_text.isVisible() && DN_text.isVisible()) {
-                fourWay_text.click();
-                withAction().pause(Duration.ofSeconds(1)).build().perform();
-                DN_text.click();
-                log.info("Able to select both doc type simultaneously");
-            } else {
-                log.info("4 Way and DN is not visible simultaneously");
-                Assert.fail();
-            }
-        } catch (Exception e) {
-            log.error("Unable to select both doc type simultaneously" + e);
+                if (fourWay_text.isVisible() && DN_text.isVisible()){
+                    fourWay_text.click();
+                    withAction().pause(Duration.ofSeconds(1)).build().perform();
+                    DN_text.click();
+                    log.info("Able to select both doc type simultaneously");
+                }
+                else {
+                    log.info("4 Way and DN is not visible simultaneously");
+                    Assert.fail();
+                }
+        }
+        catch (Exception e){
+            log.error("Unable to select both doc type simultaneously" +e);
             Assert.fail();
         }
     }
-
-    public void check_docTypeDropdown(List<String> docType) {
-        try {
-            for (int begin = 1; begin < docType.size(); begin++) {
-                if (clearIcon.isVisible()) {
+    public void check_docTypeDropdown(List<String> docType){
+        try{
+            for (int begin=1;begin<docType.size();begin++){
+                if (clearIcon.isVisible()){
                     clearIcon.click();
                 }
                 withAction().moveToElement(docType_dropdown).click().sendKeys(docType.get(begin)).pause(Duration.ofSeconds(2)).build().perform();
-                if (fourWay_text.isVisible()) {
+                if (fourWay_text.isVisible()){
                     fourWay_text.click();
                     log.info("Able to select 4 Way Doc type ");
-                } else if (DN_text.isVisible()) {
+                } else if(DN_text.isVisible()){
                     DN_text.click();
                     log.info("Able to select DN Doc type ");
-                } else {
+                } else{
                     log.info("No Options is visible");
                 }
             }
-        } catch (Exception e) {
-            log.error("Unable to select doc type" + e);
+        }
+        catch (Exception e){
+            log.error("Unable to select doc type" +e);
             Assert.fail();
         }
     }
-
-    public void validate_searchAndAddFund() {
-        try {
+    public void validate_searchAndAddFund(){
+        try{
             List<WebElementFacade> infoList = findAll("//div[@class='select-menu-container']");
-            int column_size = infoList.size();
-            log.info("column size on screen is :" + column_size);
+            int column_size= infoList.size();
+            log.info("column size on screen is :" +column_size);
 
-            for (WebElementFacade Info_Text : infoList) {
+            for(WebElementFacade Info_Text : infoList){
 
                 Assert.assertTrue(Info_Text.isVisible());
                 log.info(Info_Text.getText());
 
             }
-            if (column_size == 10) {
+            if (column_size == 10){
                 log.info("By Default list size equals to 10");
-            } else {
+            }
+            else {
                 log.info("By Default list size is not equals to 10");
                 Assert.fail();
             }
             JavascriptExecutor js = (JavascriptExecutor) getDriver();
             js.executeScript("arguments[0].scrollIntoView();", lists_lastLEI);
             withAction().pause(Duration.ofSeconds(5)).build().perform();
-        } catch (Exception e) {
-            log.error("Unable to validate search & add fund dropdown" + e);
+        }
+        catch (Exception e){
+            log.error("Unable to validate search & add fund dropdown" +e);
             Assert.fail();
         }
     }
-
-    public void select_searchAndAddFund(List<String> lei) {
-        try {
+    public void select_searchAndAddFund(List<String> lei){
+        try{
             JavascriptExecutor js = (JavascriptExecutor) getDriver();
             js.executeScript("arguments[0].scrollIntoView();", searchAndAddFund);
             for (int begin = 1; begin < lei.size(); begin++) {
                 withAction().moveToElement(searchAndAddFund).click().sendKeys(Keys.END).keyDown(Keys.SHIFT).sendKeys(Keys.HOME).keyUp(Keys.SHIFT).sendKeys(Keys.DELETE).perform();
                 withAction().moveToElement(searchAndAddFund).click().sendKeys(lei.get(begin)).pause(Duration.ofSeconds(2)).build().perform();
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
-                String SearchedResultText = searchedResult.getText().trim();
-                log.info("Searched result text :" + SearchedResultText);
-                if (SearchedResultText.contains(lei.get(begin))) {
+                String SearchedResultText= searchedResult.getText().trim();
+                log.info("Searched result text :" +SearchedResultText);
+                if (SearchedResultText.contains(lei.get(begin))){
                     log.info("Searched LEI Name or ID is visible");
-                } else {
+                }
+                else {
                     log.info("Searched LEI Name or ID is not visible");
                     Assert.fail();
                 }
             }
-        } catch (Exception e) {
+        }
+        catch (Exception e){
             log.error("Searched LEI Name or ID is not visible");
             Assert.fail();
         }
     }
-
-    public void checkCharacterLengthOfPBContactField() {
+    public void checkCharacterLengthOfPBContactField(){
         try {
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             int length = 150; // Change the length as per your requirement
@@ -325,49 +305,47 @@ public class DMS_2198PageObject extends PageObject {
             int EnteredStringLength = enterPBContact.getAttribute("value").length();
             Assert.assertEquals(100, EnteredStringLength);
 
-        } catch (Exception e) {
-            log.error("Unable to validate length of Character for PB Contact Field" + e);
+        }catch (Exception e){
+            log.error("Unable to validate length of Character for PB Contact Field" +e);
             Assert.fail();
         }
     }
-
-    public void selectDocType() {
+    public void selectDocType(){
         try {
             Random random = new Random();
             int randomNumber = Math.abs(random.nextInt(10));
-            log.info("randomNumber" + randomNumber);
+            log.info("randomNumber"  +  randomNumber);
             withAction().pause(Duration.ofSeconds(3)).build().perform();
-            withAction().moveToElement(createDocType_dropdown).click().build().perform();
+            withAction().moveToElement(docType_dropdown).click().build().perform();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             for (int i = 1; i < randomNumber; i++) {
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
                 withAction().sendKeys(Keys.ARROW_DOWN).build().perform();
             }
             withAction().sendKeys(Keys.RETURN).build().perform();
-        } catch (Exception e) {
-            log.error(" Unable to Select doc type " + e);
+        }catch (Exception e){
+            log.error(" Unable to Select doc type " +e);
             Assert.fail();
         }
     }
-
-    public void validate_PB_ClientDropdown() {
-        try {
+    public void validate_PB_ClientDropdown(){
+        try{
             List<WebElementFacade> infoList = findAll("//div[@class='select-menu-container']");
-            int column_size = infoList.size();
-            log.info("column size on screen is :" + column_size);
+            int column_size= infoList.size();
+            log.info("column size on screen is :" +column_size);
 
-            for (WebElementFacade Info_Text : infoList) {
+            for(WebElementFacade Info_Text : infoList){
 
                 Assert.assertTrue(Info_Text.isVisible());
 
             }
-        } catch (Exception e) {
-            log.error("No list is visible in the dropdown" + e);
+        }
+        catch (Exception e){
+            log.error("No list is visible in the dropdown" +e);
             Assert.fail();
         }
     }
-
-    public void searchLei_PBDropdown(List<String> lei) {
+    public void searchLei_PBDropdown(List<String> lei){
         try {
             boolean skipFirst = true;  // Flag to skip the first item
             for (String listItem : lei) {
@@ -378,20 +356,21 @@ public class DMS_2198PageObject extends PageObject {
                 System.out.println(listItem);  // This will print from the second item onwards
                 withAction().moveToElement(selectPrimeBroker).click().sendKeys(Keys.END).keyDown(Keys.SHIFT).sendKeys(Keys.HOME).keyUp(Keys.SHIFT).sendKeys(Keys.DELETE).perform();
                 withAction().moveToElement(selectPrimeBroker).click().sendKeys(listItem).sendKeys(Keys.ARROW_DOWN).pause(Duration.ofSeconds(3)).build().perform();
-                String SearchedResultText = searchedResult.getText().trim();
-                if (SearchedResultText.contains(listItem.trim())) {
+                String SearchedResultText= searchedResult.getText().trim();
+                if (SearchedResultText.contains(listItem.trim())){
                     searchedResult.click();
-                } else {
+                }
+                else {
                     log.info("No options is visible");
                 }
             }
-        } catch (Exception e) {
-            log.error("Unable to validate search in PB dropdown" + e);
+        }
+        catch (Exception e){
+            log.error("Unable to validate search in PB dropdown" +e);
             Assert.fail();
         }
     }
-
-    public void searchLei_clientDropdown(List<String> lei) {
+    public void searchLei_clientDropdown(List<String> lei){
         try {
             boolean skipFirst = true;  // Flag to skip the first item
             for (String listItem : lei) {
@@ -402,40 +381,41 @@ public class DMS_2198PageObject extends PageObject {
                 System.out.println(listItem);  // This will print from the second item onwards
                 withAction().moveToElement(selectClient).click().sendKeys(Keys.END).keyDown(Keys.SHIFT).sendKeys(Keys.HOME).keyUp(Keys.SHIFT).sendKeys(Keys.DELETE).perform();
                 withAction().moveToElement(selectClient).click().sendKeys(listItem).sendKeys(Keys.ARROW_DOWN).pause(Duration.ofSeconds(3)).build().perform();
-                String SearchedResultText = searchedResult.getText().trim();
-                if (SearchedResultText.contains(listItem.trim())) {
+                String SearchedResultText= searchedResult.getText().trim();
+                if (SearchedResultText.contains(listItem.trim())){
                     searchedResult.click();
-                } else {
+                }
+                else {
                     log.info("No options is visible");
                 }
             }
-        } catch (Exception e) {
-            log.error("Unable to validate search in Client dropdown" + e);
+        }
+        catch (Exception e){
+            log.error("Unable to validate search in Client dropdown" +e);
             Assert.fail();
         }
     }
-
-    public void edit_wordClauseTextBox() {
-        try {
+    public void edit_wordClauseTextBox(){
+        try{
             typeWordClause_field.clear();
             log.info("Able to edit word clause text box");
-        } catch (Exception e) {
-            log.info("Unable to edit word clause text box" + e);
+        }
+        catch (Exception e){
+            log.info("Unable to edit word clause text box" +e);
             Assert.fail();
         }
     }
-
-    public void enterSearchAddFund(List<String> lei) {
-        try {
+    public void enterSearchAddFund(List<String> lei){
+        try{
             JavascriptExecutor js = (JavascriptExecutor) getDriver();
             js.executeScript("arguments[0].scrollIntoView();", searchAndAddFund);
             for (int begin = 1; begin < lei.size(); begin++) {
-                log.info("LEI Size :" + lei.size());
+                log.info("LEI Size :" +lei.size());
                 withAction().moveToElement(searchAndAddFund).click().sendKeys(Keys.END).keyDown(Keys.SHIFT).sendKeys(Keys.HOME).keyUp(Keys.SHIFT).sendKeys(Keys.DELETE).perform();
                 withAction().moveToElement(searchAndAddFund).click().sendKeys(lei.get(begin)).pause(Duration.ofSeconds(2)).build().perform();
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
-                String SearchedResultText = searchedResult.getText().trim();
-                if (SearchedResultText.contains(lei.get(begin))) {
+                String SearchedResultText= searchedResult.getText().trim();
+                if (SearchedResultText.contains(lei.get(begin))){
                     log.info("Searched LEI Name or ID is visible");
                     searchedResult.click();
                 } else if (add_button.isVisible()) {
@@ -445,110 +425,110 @@ public class DMS_2198PageObject extends PageObject {
                     Assert.fail();
                 }
             }
-        } catch (Exception e) {
+        }
+        catch (Exception e){
             log.error("Unable to input search and add fund");
             Assert.fail();
         }
     }
+    public void select_allYesOptions(){
+        try{
+            int column_size= yesRadioButton.size();
+            log.info("column size on screen is :" +column_size);
 
-    public void select_allYesOptions() {
-        try {
-            int column_size = yesRadioButton.size();
-            log.info("column size on screen is :" + column_size);
-
-            for (WebElementFacade yes_RadioButton : yesRadioButton) {
+            for(WebElementFacade yes_RadioButton : yesRadioButton){
 
                 yes_RadioButton.click();
                 log.info("Able to select all YES Radio buttons");
             }
-        } catch (Exception e) {
-            log.error("Unable to select all YES Radio buttons" + e);
+        }
+        catch (Exception e){
+            log.error("Unable to select all YES Radio buttons" +e);
             Assert.fail();
         }
     }
+    public void select_allNOOptions(){
+        try{
+            int column_size= noRadioButton.size();
+            log.info("column size on screen is :" +column_size);
 
-    public void select_allNOOptions() {
-        try {
-            int column_size = noRadioButton.size();
-            log.info("column size on screen is :" + column_size);
-
-            for (WebElementFacade no_radioButton : noRadioButton) {
+            for(WebElementFacade no_radioButton : noRadioButton){
 
                 no_radioButton.click();
                 log.info("Able to select all NO Radio buttons");
             }
-        } catch (Exception e) {
-            log.error("Unable to select all NO Radio buttons" + e);
+        }
+        catch (Exception e){
+            log.error("Unable to select all NO Radio buttons" +e);
             Assert.fail();
         }
     }
+    public void select_randomCombinationYes_NO(){
+        try{
+            int column_size= radioButtonCombination.size();
+            log.info("column size on screen is :" +column_size);
 
-    public void select_randomCombinationYes_NO() {
-        try {
-            int column_size = radioButtonCombination.size();
-            log.info("column size on screen is :" + column_size);
-
-            for (int i = 1; i <= column_size; i++) {
+            for (int i=1 ; i<=column_size ; i++ ){
 
                 final String[] options = {"Yes", "No"};
                 Random random = new Random();
                 int index = random.nextInt(options.length);
                 System.out.println(options[index]);
-                if (index == 1) {
+                if (index == 1){
                     yesButton.click();
-                } else {
+                }
+                else {
                     noButton.click();
                 }
             }
-        } catch (Exception e) {
-            log.error("Unable to select random Radio buttons" + e);
+        }
+        catch (Exception e){
+            log.error("Unable to select random Radio buttons" +e);
             Assert.fail();
         }
     }
-
-    public void enterNonExistingLEI(List<String> lei) {
-        try {
+    public void enterNonExistingLEI(List<String> lei){
+        try{
             JavascriptExecutor js = (JavascriptExecutor) getDriver();
             js.executeScript("arguments[0].scrollIntoView();", searchAndAddFund);
             for (int begin = 1; begin < lei.size(); begin++) {
                 withAction().moveToElement(searchAndAddFund).click().sendKeys(lei.get(begin)).pause(Duration.ofSeconds(2)).build().perform();
             }
-        } catch (Exception e) {
+        }
+        catch (Exception e){
             log.error("Unable to input search and add fund");
             Assert.fail();
         }
     }
-
-    public void enterLEIPBDropdown() {
-        try {
-            Random random = new Random();
-            int randomNumber = Math.abs(random.nextInt(10));
-            log.info("randomNumber" + randomNumber);
-            int randomIndex = random.nextInt(26);
-            char a = (char) (randomIndex + 97);
-            String randomLetter = String.valueOf(a);
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
-            withAction().moveToElement(selectPrimeBroker).click().sendKeys(randomLetter).build().perform();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            for (int i = 1; i < randomNumber; i++) {
+    public void enterLEIPBDropdown(){
+            try {
+                Random random = new Random();
+                int randomNumber = Math.abs(random.nextInt(10));
+                log.info("randomNumber" + randomNumber);
+                int randomIndex = random.nextInt(26);
+                char a = (char) (randomIndex + 97);
+                String randomLetter= String.valueOf(a);
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
-                withAction().sendKeys(Keys.ARROW_DOWN).build().perform();
+                withAction().moveToElement(selectPrimeBroker).click().sendKeys(randomLetter).build().perform();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                for (int i = 1; i < randomNumber; i++) {
+                    withAction().pause(Duration.ofSeconds(1)).build().perform();
+                    withAction().sendKeys(Keys.ARROW_DOWN).build().perform();
+                }
+                withAction().sendKeys(Keys.RETURN).build().perform();
+            } catch (Exception e) {
+                log.error(" Unable to Select LEI in PB dropdown " + e);
+                Assert.fail();
             }
-            withAction().sendKeys(Keys.RETURN).build().perform();
-        } catch (Exception e) {
-            log.error(" Unable to Select LEI in PB dropdown " + e);
-            Assert.fail();
         }
-    }
-
-    public void enterLEIClientDropdown() {
-        try {
+    public void enterLEIClientDropdown(){
+        try{
             Random random = new Random();
             int randomNumber = Math.abs(random.nextInt(10));
             log.info("randomNumber" + randomNumber);
             int randomIndex = random.nextInt(26);
             char a = (char) (randomIndex + 97);
-            String randomLetter = String.valueOf(a);
+            String randomLetter= String.valueOf(a);
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             withAction().moveToElement(selectClient).click().sendKeys(randomLetter).build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
@@ -557,80 +537,80 @@ public class DMS_2198PageObject extends PageObject {
                 withAction().sendKeys(Keys.ARROW_DOWN).build().perform();
             }
             withAction().sendKeys(Keys.RETURN).build().perform();
-        } catch (Exception e) {
-            log.error("Unable to select LEI in Client dropdown" + e);
+        }
+        catch (Exception e){
+            log.error("Unable to select LEI in Client dropdown" +e);
             Assert.fail();
         }
     }
-
-    public void enterPBContact(List<String> contact) {
-        try {
+    public void enterPBContact(List<String> contact){
+        try{
             for (int begin = 1; begin < contact.size(); begin++) {
                 withAction().moveToElement(enterPBContact).click().sendKeys(Keys.END).keyDown(Keys.SHIFT).sendKeys(Keys.HOME).keyUp(Keys.SHIFT).sendKeys(Keys.DELETE).perform();
                 withAction().moveToElement(enterPBContact).click().sendKeys(contact.get(begin)).pause(Duration.ofSeconds(2)).build().perform();
             }
-        } catch (Exception e) {
-            log.error("Unable to enter PB Contact" + e);
+        }
+        catch (Exception e){
+            log.error("Unable to enter PB Contact"  +e);
             Assert.fail();
         }
     }
-
-    public void selectDocType_AndParties() {
-        try {
-            String FirstDocTypeText = inputFirstDocType.getText().trim();
-            String FirstPBLEIText = inputFirstPBLei.getText().trim();
-            String FirstClientLEIText = inputFirstClientLei.getText().trim();
+    public void selectDocType_AndParties(){
+        try{
+           String FirstDocTypeText= inputFirstDocType.getText().trim();
+            String FirstPBLEIText= inputFirstPBLei.getText().trim();
+            String FirstClientLEIText= inputFirstClientLei.getText().trim();
             withAction().moveToElement(createNewTemplate_btn).click().build().perform();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            withAction().moveToElement(docType_dropdown).click().sendKeys(FirstDocTypeText).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            withAction().moveToElement(docType_dropdown).click().sendKeys(FirstDocTypeText).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            withAction().moveToElement(selectPrimeBroker).click().sendKeys(FirstPBLEIText).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            withAction().moveToElement(selectPrimeBroker).click().sendKeys(FirstPBLEIText).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            withAction().moveToElement(selectClient).click().sendKeys(FirstClientLEIText).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            withAction().moveToElement(selectClient).click().sendKeys(FirstClientLEIText).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-        } catch (Exception e) {
-            log.error("Unable to select doc type and LEI in both PB and Client dropdown" + e);
+        }
+        catch (Exception e){
+            log.error("Unable to select doc type and LEI in both PB and Client dropdown" +e);
             Assert.fail();
         }
     }
-
-    public void selectOrgType_USPRider(DataTable table) {
+    public void selectOrgType_USPRider(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String, String> dataTable_map = data.get(0);
+        Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try {
+        try{
             select_OrgType_addedLEI.waitUntilClickable();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             withAction().moveToElement(select_OrgType_addedLEI).doubleClick().sendKeys(Keys.BACK_SPACE).build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             withAction().moveToElement(select_OrgType_addedLEI).click().sendKeys(dataTable.get("org type")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(4)).build().perform();
-            if (check_LEIName.isVisible()) {
-                int column_size = crossButtonSize.size();
-                log.info("column size on screen is :" + column_size);
+            if (check_LEIName.isVisible()){
+                int column_size= crossButtonSize.size();
+                log.info("column size on screen is :" +column_size);
 
-                for (WebElementFacade Cross_Button : crossButtonSize) {
+                for(WebElementFacade Cross_Button : crossButtonSize){
 
                     Cross_Button.click();
                     YES_Btn_confirmation.waitUntilVisible();
                     YES_Btn_confirmation.click();
                 }
             }
-            if (submit_btn.isEnabled()) {
+            if (submit_btn.isEnabled()){
                 submit_btn.click();
                 withAction().pause(Duration.ofSeconds(10)).build().perform();
             }
-        } catch (Exception e) {
-            log.error("Unable to remove DN PB LEI" + e);
+        }
+        catch (Exception e){
+            log.error("Unable to remove DN PB LEI" +e);
             Assert.fail();
         }
     }
-
-    public void selectDocType_OrgType(DataTable table) {
+    public void selectDocType_OrgType(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String, String> dataTable_map = data.get(0);
+        Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try {
+        try{
             select_DocType_addedLEI.waitUntilClickable();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             withAction().moveToElement(select_DocType_addedLEI).doubleClick().sendKeys(Keys.BACK_SPACE).build().perform();
@@ -643,129 +623,19 @@ public class DMS_2198PageObject extends PageObject {
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             withAction().moveToElement(select_OrgType_addedLEI).click().sendKeys(dataTable.get("org type")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(4)).build().perform();
-            if (check_LEIName.isVisible()) {
+            if (check_LEIName.isVisible()){
                 cross_btn.click();
                 YES_Btn_confirmation.waitUntilVisible();
                 YES_Btn_confirmation.click();
             }
-            if (submit_btn.isEnabled()) {
+            if (submit_btn.isEnabled()){
                 submit_btn.click();
                 withAction().pause(Duration.ofSeconds(10)).build().perform();
             }
-        } catch (Exception e) {
-            log.error("Unable to remove DN PB LEI" + e);
+        }
+        catch (Exception e){
+            log.error("Unable to remove DN PB LEI" +e);
             Assert.fail();
         }
     }
-
-    public void select_docTypeDropdown() {
-        try {
-            docType_dropdown.click();
-            withAction().pause(Duration.ofSeconds(4)).build().perform();
-            DN_text.isVisible();
-            DN_text.click();
-        } catch (Exception e) {
-            log.error("Unable to select doc type" + e);
-            Assert.fail();
-        }
-    }
-
-    public void selectPBDropdown(DataTable table) {
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try {
-            withAction().moveToElement(selectUSPPB).click().sendKeys(dataTable.get("LEI")).pause(Duration.ofSeconds(4)).build().perform();
-            withAction().sendKeys(Keys.ARROW_DOWN,Keys.ENTER).build().perform();
-        }catch (Exception e){
-            log.info("unable to input Legal Terms-->"+e);
-            Assert.fail();
-        }
-    }
-
-    public void selectClientDropdown(DataTable table) {
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String, String> dataTable_map = data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try {
-            withAction().moveToElement(selectUSP_Client).click().sendKeys(dataTable.get("Client")).pause(Duration.ofSeconds(4)).build().perform();
-            withAction().sendKeys(Keys.ARROW_DOWN,Keys.ENTER).build().perform();
-        } catch (Exception e) {
-            log.info("unable to input Legal Terms-->" + e);
-            Assert.fail();
-        }
-    }
-    public void select_CreateDocType() {
-        try {
-            createDocType_dropdown.click();
-            withAction().pause(Duration.ofSeconds(4)).build().perform();
-            DN_text.isVisible();
-            DN_text.click();
-        } catch (Exception e) {
-            log.error("Unable to select doc type" + e);
-            Assert.fail();
-        }
-    }
-
-    public void selectLei_PBDropdown(DataTable table) {
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try {
-            withAction().pause(Duration.ofSeconds(4)).build().perform();
-            selectPrimeBroker.waitUntilVisible().click();
-            typeInto(selectPrimeBroker,dataTable.get("LEI"));
-            withAction().pause(Duration.ofSeconds(4)).build().perform();
-            withAction().moveToElement(selectPrimeBroker).sendKeys(Keys.ARROW_DOWN) .sendKeys(Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
-        }catch (Exception e){
-            log.info("unable to select PB dropdown->"+e);
-            Assert.fail();
-        }
-    }
-
-    public void selectLei_ClientDropdown(DataTable table) {
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String, String> dataTable_map = data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try {
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            selectUSPClient.waitUntilVisible().click();
-            typeInto(selectUSPClient, dataTable.get("Client"));
-            withAction().pause(Duration.ofSeconds(4)).build().perform();
-            withAction().moveToElement(selectUSPClient).sendKeys(Keys.ARROW_DOWN).sendKeys(Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
-        } catch (Exception e) {
-            log.info("unable to client dropdown-->" + e);
-            Assert.fail();
-        }
-    }
-
-    public void enterContact(DataTable table) {
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String, String> dataTable_map = data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try {
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            enterPBContact.waitUntilVisible().click();
-            typeInto(enterPBContact, dataTable.get("Contact"));
-
-            }
-         catch (Exception e) {
-            log.error("Unable to enter PB Contact" + e);
-            Assert.fail();
-        }
-    }
-
-    public void addFund() {
-        try {
-            typeInto(searchAndAddFund,"CITIGROUP INC.");
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            withAction().moveToElement(searchAndAddFund2).click().pause(Duration.ofSeconds(2)).build().perform();
-        }
-        catch (Exception e) {
-            log.error("Unable to add fund" + e);
-            Assert.fail();
-        }
-    }
-
-
 }

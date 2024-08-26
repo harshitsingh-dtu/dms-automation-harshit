@@ -21,7 +21,7 @@ public class DMS_1523PageObject extends PageObject {
 
     Actions act=new Actions(getDriver());
 
-    @FindBy(xpath="//div[@class='flex align-center justify-center pointer sidebar-icon']//img[@alt='menu-drag-icon']")
+    @FindBy(xpath="//div[@class='flex space-between flex-gap']//img[@alt='menu-drag-icon']")
     private WebElementFacade navigation_btn;
 
     @FindBy(xpath ="//div[normalize-space()='Groups & template']")
@@ -135,7 +135,7 @@ public class DMS_1523PageObject extends PageObject {
     @FindBy(xpath = "//div[@role='alert']")
     private WebElementFacade alert_popup;
 
-    @FindBy(xpath = "//input[@placeholder='Select Legal entity name']")
+    @FindBy(xpath = "//input[@placeholder='Select LEIs']")
     private WebElementFacade selectLEI;
 
     public void navigateToApprovalMatrixListingScreen(){
