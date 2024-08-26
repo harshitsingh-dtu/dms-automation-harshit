@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="2" name="Approval matrix update workflow" skipped="0" tests="4" time="251.74" timestamp="2024-04-24 07:52:50"><testcase name="Update screen validations"/><testcase name="verify information on update/edit approval matrix page"/><testcase name="user is able to update approval matrix"><failure type="java.lang.AssertionError"/><system-err>null&#13;
-Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.Approval.ApprovalMatrixUpdatePageObject.typeDocumentActionandapprovalgroup(ApprovalMatrixUpdatePageObject.java:76)&#13;
-Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.ApprovalMatrix.ApprovalMatrixUpdateStep.user_will_select_document_action_and_approval_groups(ApprovalMatrixUpdateStep.java:66)&#13;
-✽.user will select document action and approval groups(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/ApprovalGroupsAndMatrix/ApprovalMatrixUpdate.feature:34)&#13;
-</system-err></testcase><testcase name="User can remove approval groups from approval matrix"><failure type="java.lang.AssertionError"/><system-err>null&#13;
-Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.Approval.ApprovalMatrixCreatePageObject.remove_approval_group(ApprovalMatrixCreatePageObject.java:131)&#13;
-Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.ApprovalMatrix.ApprovalMatrixCreateStep.user_will_search_for_the_approval_group_to_be_removed_from_approval_matrix_and_remove_it(ApprovalMatrixCreateStep.java:53)&#13;
-✽.User will search for the approval group to be removed from approval matrix and remove it(file:///C:/Git_PRF+Phase1/dms-automation/src/test/resources/features/ApprovalGroupsAndMatrix/ApprovalMatrixUpdate.feature:46)&#13;
-</system-err></testcase></testsuite>

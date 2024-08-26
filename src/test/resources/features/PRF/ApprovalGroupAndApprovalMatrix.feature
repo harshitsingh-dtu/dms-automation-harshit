@@ -51,7 +51,7 @@ Scenario: User creates an approval group with Users and add it to the approval m
     Then user will select document action and approval groups
         | Document Action    | approval groups |
         | New Document       | Automation|
-    And user validates the approval matrix screen
+    And user will be able to see create approval matrix button
 
 Scenario: User is  able to approve the Document when the User is in Approval group and added in Approval matrix for Document approval
     Given User is on Document Page

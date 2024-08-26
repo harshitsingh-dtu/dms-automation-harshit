@@ -1,3 +1,0 @@
-"Story","Title","Result","Date","Stability","Duration (s)"
-"Workflow of Organization Management Validation","Validation of elements present on the organization screen","SUCCESS","2024-04-24T23:02:33.7735233+05:30[Asia/Calcutta]","0.0","59.2"
-"Workflow of Organization Management Validation","Validation that when a LEI is searched, information is visible on the listing screen","SUCCESS","2024-04-24T23:03:34.4297523+05:30[Asia/Calcutta]","0.0","57.45"

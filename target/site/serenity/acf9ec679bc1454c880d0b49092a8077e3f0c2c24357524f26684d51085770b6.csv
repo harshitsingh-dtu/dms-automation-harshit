@@ -1,6 +1,0 @@
-"Story","Title","Result","Date","Stability","Duration (s)"
-"Workflow of Organization Management Validation","Verify User can reach the Organisation screen","SUCCESS","2024-04-24T23:00:12.4060272+05:30[Asia/Calcutta]","0.0","43.52"
-"Workflow of Organization Management Validation","Verify the search functionality, where search by LEI ID","SUCCESS","2024-04-24T23:00:57.3051671+05:30[Asia/Calcutta]","0.0","82.86"
-"Workflow of Organization Management Validation","Validation of elements present on the organization screen","SUCCESS","2024-04-24T23:02:33.7735233+05:30[Asia/Calcutta]","0.0","59.2"
-"Workflow of Organization Management Validation","Validation that when a LEI is searched, information is visible on the listing screen","SUCCESS","2024-04-24T23:03:34.4297523+05:30[Asia/Calcutta]","0.0","57.45"
-"Workflow of Organization Management Validation","Verify pagination","SUCCESS","2024-04-24T23:04:33.3113045+05:30[Asia/Calcutta]","0.0","60.13"

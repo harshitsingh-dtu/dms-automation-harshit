@@ -1,4 +1,0 @@
-"Story","Title","Result","Date","Stability","Duration (s)"
-"Validating workflow for Single Edit Documents","Verify if edit action is enabled for documents","SUCCESS","2024-04-24T21:03:39.842789+05:30[Asia/Calcutta]","0.0","69.97"
-"Validating workflow for Single Edit Documents","Verify edit popup window for documents","SUCCESS","2024-04-24T21:18:36.506677+05:30[Asia/Calcutta]","0.0","88.48"
-"Validating workflow for Single Edit Documents","Verify edit of approval workflow","ERROR","2024-04-24T21:20:06.4212937+05:30[Asia/Calcutta]","0.0","119.04"

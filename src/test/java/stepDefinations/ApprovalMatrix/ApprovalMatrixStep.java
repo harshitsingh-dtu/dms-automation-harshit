@@ -30,6 +30,7 @@ public class ApprovalMatrixStep extends PageObject {
     }
     @Then("user will be able to see create approval matrix button")
     public void user_will_be_able_to_see_create_approval_matrix_button(){
+        approvalMatrixPageObject.getCreate_btn().waitUntilVisible();
        Assert.assertTrue( approvalMatrixPageObject.getCreate_btn().isVisible());
     }
     @And("user will be able to see search bar")

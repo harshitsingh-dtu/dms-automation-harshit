@@ -1,6 +1,0 @@
-"Story","Title","Result","Date","Stability","Duration (s)"
-"Workflow of Currency group update screen","User is able to update the currency group information","SUCCESS","2024-04-24T20:25:39.9566971+05:30[Asia/Calcutta]","0.0","67.33"
-"Workflow of Currency group update screen","User is able to update the currency pair group","SUCCESS","2024-04-24T20:26:48.6930612+05:30[Asia/Calcutta]","0.0","87.48"
-"Workflow of Currency group update screen","User is able to create new currency group","SUCCESS","2024-04-24T20:28:17.5947456+05:30[Asia/Calcutta]","0.0","112.28"
-"Workflow of Currency group update screen","User is able to create new currency pair group","SUCCESS","2024-04-24T20:30:11.2820554+05:30[Asia/Calcutta]","0.0","93.85"
-"Workflow of Currency group update screen","User is able to delete existing currency group","FAILURE","2024-04-24T20:31:46.514889+05:30[Asia/Calcutta]","0.0","61.95"

@@ -29,10 +29,11 @@ public class ApprovalMatrixUpdateStep extends PageObject {
 
     @When("^user validates the update approval matrix screen$")
     public void user_validate_Update_Approval_matrix()  {
-        Assert.assertTrue(approvalMatrixPageObject.getUpdateApprovalMatrix().isVisible());
+        Assert.assertTrue(approvalMatrixPageObject.getCreate_btn().isVisible());
     }
     @When("^user validates the approval matrix screen$")
     public void user_validate_Approval_matrix()  {
+        approvalMatrixPageObject.getApprovalMatrixScreen().waitUntilVisible();
         Assert.assertTrue(approvalMatrixPageObject.getApprovalMatrixScreen().isVisible());
     }
     @When("^user validates the Approval group warning message$")

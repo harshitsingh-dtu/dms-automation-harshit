@@ -1,4 +1,0 @@
-"Story","Title","Result","Date","Stability","Duration (s)"
-"User Management validation workflows for listing screen","User is able to see all fields on listing screen","SUCCESS","2024-04-25T01:17:08.8799423+05:30[Asia/Calcutta]","0.0","65.76"
-"User Management validation workflows for listing screen","Verify pagination","SUCCESS","2024-04-25T01:19:08.0759659+05:30[Asia/Calcutta]","0.0","60.44"
-"User Management validation workflows for listing screen","Verify add new user functionality on user management screen","FAILURE","2024-04-25T01:21:04.3543012+05:30[Asia/Calcutta]","0.0","60.5"

@@ -1,6 +1,0 @@
-"Story","Title","Result","Date","Stability","Duration (s)"
-"Workflow for Basic filtering of Document page","User is able to see all the filters on the document page","FAILURE","2024-04-24T20:41:20.026824+05:30[Asia/Calcutta]","0.0","67.51"
-"Workflow for Basic filtering of Document page","User is able to set Allowed currency filter on the document screen","FAILURE","2024-04-24T20:42:28.9523094+05:30[Asia/Calcutta]","0.0","68.79"
-"Workflow for Basic filtering of Document page","User is able to set Document type filter on the document screen","FAILURE","2024-04-24T20:43:39.1421943+05:30[Asia/Calcutta]","0.0","67.76"
-"Workflow for Basic filtering of Document page","User is able to set Document initiator filter on the document screen","FAILURE","2024-04-24T20:44:48.3424395+05:30[Asia/Calcutta]","0.0","70.49"
-"Workflow for Basic filtering of Document page","User is able to set Document actions on the document screen","FAILURE","2024-04-24T20:47:11.6749172+05:30[Asia/Calcutta]","0.0","67.27"
