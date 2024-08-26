@@ -50,6 +50,10 @@ public class ProductGroupUpdatePageObject extends PageObject {
     private WebElementFacade warningText;
     @FindBy(xpath = "//div[contains(text(),'No Record Found')]")
     private WebElementFacade noRecordFound;
+    @FindBy(xpath = "//input[@placeholder=\"Search by product name\"]")
+    private WebElementFacade Searchbar;
+    @FindBy(xpath = "//*[@id=\"root\"]/div/div[3]/div/div[1]/table/tbody/tr[1]/td[1]")
+    private WebElementFacade searchedresult_grpname;
 
     public void clickProductGroupSearch_bar(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -144,4 +148,15 @@ public class ProductGroupUpdatePageObject extends PageObject {
     public void deleteIcon(){
         Delete_icon.waitUntilClickable().click();
     }
-}
+
+    public boolean checkresult() {
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            if (searchedresult_grpname.getText().equalsIgnoreCase(Searchbar.getAttribute("value"))){
+                return true;
+            }
+            else {
+                return false;
+            }
+
+        }
+    }

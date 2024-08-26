@@ -1,0 +1,39 @@
+@DMS-958 @document_type=4-way @PulseCheck
+Feature: Validate one time data exists or not
+
+    Scenario: User creates an approval matrix & check if already exist
+        Given Check required approval matrix exist or not
+            |Select LEI    |doc type filter|| org type filter |organisation name|LEI filter| Document Action    | approval groups |
+            |CITIGROUP INC.|     DN	       ||PB	              |CITIGROUP INC.   |CITIGROUP INC.| New Document       | CITIGROUPPB|
+
+   Scenario: User creates an approval group exist or not
+    Given Check required approval group exist or not
+        | group name | organisation name   | doc type | LEI's          | org type | user |
+        |Automation_OT_ApprovalGroup| citigroup inc.      | 4 Way    | CITIGROUP INC. | PB       | pawan.kumar91@osttra.com|
+
+
+    Scenario: User creates an product group & check if already exist
+        Given Check required product group exist or not
+            | Product group | Product Group Name  | Organisation Name  | Asset Class    | Product Family | Product |
+            |Automation_OT_ProductGroup| Automation_OT_ProductGroup  |All  | FX    | Cash   |  Spot    |
+
+    Scenario: User creates an currency group & check if already exist
+        Given Check required currency group exist or not
+            |Currency group||organisation name|
+            |Automation_OT_currencyGroup||citigroup|
+
+    Scenario: User creates an currency pair group & check if already exist
+        Given Check required currency pair group exist or not
+            |Currency group||organisation name|
+            |Automation_OT_CurrencyPairGroup||citigroup|
+
+    Scenario: User creates an document template & check if already exist
+        Given Check required document template exist or not
+            | Template Name  | Organisation | Doc Type | Legal Terms  |
+            | Automation_OT_DocumentTemplate| citigroup       | 4 way    | Test for Legal Term |
+
+    Scenario: User creates an USP rider & check if already exist
+        Given Check required USP rider exist or not
+            |Doc Type|LEI|Client|Contact|
+            |4 Way   |CITIGROUP INC.| 1355 STORM PARKWAY LLC|76543210|
+
