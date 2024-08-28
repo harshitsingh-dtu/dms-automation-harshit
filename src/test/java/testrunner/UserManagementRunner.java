@@ -2,17 +2,15 @@ package testrunner;
 import io.cucumber.junit.CucumberOptions;
 import io.cucumber.junit.CucumberSerenityRunner;
 import net.serenitybdd.core.pages.PageObject;
-import net.thucydides.core.annotations.Managed;
 import org.junit.runner.RunWith;
 import org.openqa.selenium.WebDriver;
 
 @RunWith(CucumberSerenityRunner.class)
-@CucumberOptions(features = "src/test/resources/features/PulseCheck",
+@CucumberOptions(features = "src/test/resources/features/",
         plugin = "pretty",
-//        tags = "@PRF and not @MR",
-        tags = "@PulseCheck and not @PRF",
+//        tags = "@document_type=4-way and not @MR",
+        tags = "@API",
         glue = "stepDefinations")
 public class UserManagementRunner extends PageObject {
-    @Managed
     WebDriver driver;
 }

@@ -20,7 +20,13 @@ public class ApprovalMatrixCreateStep extends PageObject {
         approvalMatrixPageObject.clickcreatebtn();
         Assert.assertTrue(approvalMatrixCreatePageObject.getCreatenewapprovalmatrix_txt().isVisible());
     }
-
+    @Then("user can see and able to fill organization filter,LEI filter,org type filter,doc type filter in all the fields")
+    public void user_will_perform_actionsthen_user_can_see_and_able_to_fill_in_all_the_fields(DataTable table)  {
+        approvalMatrixCreatePageObject.checkiforganizationfilter_and_type(table);
+        approvalMatrixCreatePageObject.checkifDoctypefilter_and_type(table);
+        approvalMatrixCreatePageObject.checkifLEIsfilter_and_type(table);
+        approvalMatrixCreatePageObject.checkifOrgtypefilter_and_type(table);
+    }
     @And("^User can see the cancel button on the create approval matrix screen$")
     public void user_can_see_the_cancel_button_on_the_create_approval_matrix_screen() {
         approvalMatrixCreatePageObject.checkifcancalbtn();

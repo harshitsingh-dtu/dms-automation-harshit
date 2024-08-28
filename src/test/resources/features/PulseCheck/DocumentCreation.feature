@@ -53,4 +53,3 @@ Scenario: User creates an enforced document
     Then User will click submit button on the Approve confirmation pop up
     And User waits for some time, refreshes the page and validates the status
 
-

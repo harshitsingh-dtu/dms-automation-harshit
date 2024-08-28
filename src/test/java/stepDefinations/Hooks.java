@@ -74,18 +74,19 @@ public class Hooks extends PageObject {
 //        typeInto(username,configfileReader.getDataFromConfigFile("username"));
 //        $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
 //        $(submit).click();
-//        log.info("User is able to log into the website");
+        log.info("User is able to log into the website");
     }
     @Before("@bulkedit")
     public void beforeHook_bulkedit() throws IOException {
 
+        System.out.println("Tests are running on " +System.getProperty("ENV"));
         open();
-        List<Cookie> cookies = CookieReader.readCookie();
-
-        getDriver().manage().deleteAllCookies();
-        for (Cookie cookie : cookies) {
-            getDriver().manage().addCookie(cookie);
-        }
+//        List<Cookie> cookies = CookieReader.readCookie();
+//
+//        getDriver().manage().deleteAllCookies();
+//        for (Cookie cookie : cookies) {
+//            getDriver().manage().addCookie(cookie);
+//        }
         act.pause(Duration.ofSeconds(20)).build().perform();
         getDriver().navigate().refresh();
 
