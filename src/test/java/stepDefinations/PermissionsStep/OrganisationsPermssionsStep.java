@@ -6,11 +6,7 @@ import PageObjects.PermissionsPageObject.OrganisationPermissionsPageObject;
 import PageObjects.UserManagement.UserManagementEditDetailsPageObject;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
-import PageObjects.OrgManagement.OrgManagementPageObject;
-import io.cucumber.java.en.And;
-import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
-import org.junit.Assert;
 
 import java.time.Duration;
 import java.util.List;

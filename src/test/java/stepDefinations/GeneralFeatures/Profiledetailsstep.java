@@ -1,6 +1,5 @@
 package stepDefinations.GeneralFeatures;
 
-import PageObjects.Login.LoginPageObject;
 import PageObjects.ProfileDetailsPageObject.ProfileDetailsPageObject;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;

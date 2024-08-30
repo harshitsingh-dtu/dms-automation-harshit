@@ -8,15 +8,15 @@ import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
+
 import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.sql.Connection;
+import java.sql.ResultSet;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
-import java.sql.ResultSet;
 
 @Slf4j
 @Data
@@ -39,7 +39,7 @@ public class LoginPageObject extends PageObject {
     private WebElementFacade profile;
     @FindBy(xpath = "//div[@class='Toastify']//div[@role='alert']")
     private WebElementFacade usernotfound_alert;
-    @FindBy(xpath = "//*[text()='Logout']")
+    @FindBy(xpath = "//div[@class='profile-icon']//*[text()='Logout']")
     private WebElementFacade logout_btn;
     @FindBy(xpath = "//img[@src='/container/latest/a0b505d17aff9f21d1f9c62b50ce977d.svg']")
     private WebElementFacade Main_Page_Logo;
@@ -109,7 +109,7 @@ public class LoginPageObject extends PageObject {
             log.error("Not able to logout -->"+e);
             Assert.fail();
         }
-    }
+}
     public void checkifonLoginscreen(){
         try {
             //url check
@@ -131,7 +131,7 @@ public class LoginPageObject extends PageObject {
             robot.keyRelease(KeyEvent.VK_CONTROL);
             robot.keyRelease(KeyEvent.VK_T);
             act.pause(Duration.ofSeconds(4)).build().perform();
-            ArrayList<String> tabs = new ArrayList<>(getDriver().getWindowHandles());
+            ArrayList<String> tabs = new ArrayList (getDriver().getWindowHandles());
             getDriver().switchTo().window(tabs.get(1));
             open();//paste the url of the site
             //url check of login should not be present
@@ -298,4 +298,5 @@ public class LoginPageObject extends PageObject {
             Assert.fail();
         }
     }
+
 }
