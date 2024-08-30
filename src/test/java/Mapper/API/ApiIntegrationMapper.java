@@ -37,9 +37,6 @@ public class ApiIntegrationMapper {
 
         //Converting the API response to Json
         docData= gson.fromJson(response.body().string(),DocumentPOJO.class);
-        System.out.println("Document version ID is" + docData.getDocumentVersionId());
-        System.out.println("Document ID is" + docData.getDocumentId());
-
         Assert.assertEquals(201,response.code());
 
     }

@@ -144,7 +144,6 @@ public class ApiIntegrationPageObject {
 
     public Response deleteDocumentAPIcall(String docID,String docVersionID) throws IOException {
         try {
-            System.out.println("Inside delete call");
             String url = DELETE_DOCUMENT+docID+"?versionId="+docVersionID+"&userId="+USERID;
 
             Request request = new Request.Builder()
