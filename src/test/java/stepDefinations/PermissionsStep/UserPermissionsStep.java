@@ -2,17 +2,10 @@ package stepDefinations.PermissionsStep;
 
 import PageObjects.UserManagement.UserManagementPageObject;
 import io.cucumber.java.en.And;
-import PageObjects.Login.LoginPageObject;
-import PageObjects.OrgManagement.OrgManagementPageObject;
-import PageObjects.PermissionsPageObject.OrganisationPermissionsPageObject;
 import PageObjects.UserManagement.UserManagementEditDetailsPageObject;
-import io.cucumber.java.en.When;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
-import PageObjects.OrgManagement.OrgManagementPageObject;
-import io.cucumber.java.en.Given;
-import io.cucumber.java.en.Then;
 import org.junit.Assert;
 
 import java.time.Duration;

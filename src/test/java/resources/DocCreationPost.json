@@ -1,0 +1,35 @@
+{
+  "documentTypeId": "2bf00cd5-9056-41a1-a44d-5eb7a555010d",
+  "initiatorId": "3242e8e0-c09c-4853-bdad-c6b303f02745",
+  "allowedCurrency": [
+    "FX",
+    "BULLION"
+  ],
+  "participants": [
+    {
+      "sequence": 1,
+      "sortOrder": 1,
+      "alias": "",
+      "orgTypeId": 1,
+      "leiId": "9845008BSEED6B1A9984",
+      "fundsData": []
+    },
+    {
+      "sequence": 1,
+      "sortOrder": 2,
+      "alias": "",
+      "orgTypeId": 2,
+      "leiId": "254900CRWU5C1N5WSP26",
+      "fundsData": []
+    },
+    {
+      "sequence": 1,
+      "sortOrder": 3,
+      "alias": "",
+      "orgTypeId": 3,
+      "leiId": "5493000GV3I1S3MMF497",
+      "fundsData": []
+    }
+  ],
+  "createdBy": "Surbhi Singh"
+}

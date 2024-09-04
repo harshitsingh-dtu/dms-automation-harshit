@@ -2,7 +2,6 @@ package stepDefinations.UserManagementStep;
 
 import PageObjects.UserManagement.UserManagementEditDetailsPageObject;
 import PageObjects.UserManagement.UserManagementPageObject;
-import com.beust.ah.A;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;

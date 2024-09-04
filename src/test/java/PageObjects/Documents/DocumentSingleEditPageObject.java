@@ -7,7 +7,6 @@ import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
-import net.thucydides.core.annotations.WhenPageOpens;
 import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
@@ -99,7 +98,6 @@ public class DocumentSingleEditPageObject extends PageObject {
     private WebElementFacade auth_tenor_text_box;
 
 
-    @WhenPageOpens
     public boolean waitForPageOpen() {
         return waitForCondition().withTimeout(Duration.ofSeconds(30)).pollingEvery(Duration.ofSeconds(500)).ignoring(Exception.class).until((ExpectedCondition<Boolean>) input -> evaluateJavascript("return typeof jQuery === 'undefined' || $.active == 0;").equals(true));
     }

@@ -1,17 +1,13 @@
 package stepDefinations;
 
-import PageObjects.Login.LoginPageObject;
 import PageObjects.OrgManagement.OrgManagementPageObject;
 import Utilities.ConfigFileReader;
-import Utilities.CookieReader;
-import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
-import org.openqa.selenium.Cookie;
 import org.openqa.selenium.interactions.Actions;
 
 //import javax.activation.DataHandler;
@@ -24,16 +20,10 @@ import org.openqa.selenium.interactions.Actions;
 //import javax.mail.internet.MimeMultipart;
 import java.io.IOException;
 import java.time.Duration;
-import java.util.List;
-import java.util.Properties;
-import java.io.IOException;
-import java.time.Duration;
-import java.util.List;
 
 @Slf4j
 @Data
 public class Hooks extends PageObject {
-    LoginPageObject loginPageObject;
     ConfigFileReader configfileReader = new ConfigFileReader();
     private String Email;
     private String Password;
@@ -74,18 +64,19 @@ public class Hooks extends PageObject {
 //        typeInto(username,configfileReader.getDataFromConfigFile("username"));
 //        $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
 //        $(submit).click();
-//        log.info("User is able to log into the website");
+        log.info("User is able to log into the website");
     }
     @Before("@bulkedit")
     public void beforeHook_bulkedit() throws IOException {
 
+        System.out.println("Tests are running on " +System.getProperty("ENV"));
         open();
-        List<Cookie> cookies = CookieReader.readCookie();
-
-        getDriver().manage().deleteAllCookies();
-        for (Cookie cookie : cookies) {
-            getDriver().manage().addCookie(cookie);
-        }
+//        List<Cookie> cookies = CookieReader.readCookie();
+//
+//        getDriver().manage().deleteAllCookies();
+//        for (Cookie cookie : cookies) {
+//            getDriver().manage().addCookie(cookie);
+//        }
         act.pause(Duration.ofSeconds(20)).build().perform();
         getDriver().navigate().refresh();
 
