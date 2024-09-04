@@ -71,7 +71,7 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     private WebElementFacade fortermination_immediate;
     @FindBy(xpath = "//input[@placeholder='Duration']")
     private WebElementFacade duration_schedule;
-    @FindBy(xpath = "//*[@id=\"editor-container\"]/div/div[2]/div[2]/div")
+    @FindBy(xpath = "//div[@role=\"textbox\"]")
     private WebElementFacade legalTermsTextBox;
     @FindBy(xpath = "//button[text()=\"Submit\"]")
     private WebElementFacade submit_btn;
@@ -98,7 +98,7 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             templateName.waitUntilVisible();
-            withAction().moveToElement(templateName).click().sendKeys(dataTable.get("Template Name")+randomStringGenerator()).pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(templateName).click().sendKeys(dataTable.get("Template Name")).pause(Duration.ofSeconds(2)).build().perform();
         } catch (Exception e) {
             log.info("Unable to input into Template Name-->" + e);
             Assert.fail();

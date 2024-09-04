@@ -64,7 +64,7 @@ public class DMS_1548_PageObject extends PageObject {
     private WebElementFacade select_organisation;
     @FindBy(xpath = "//input[@placeholder='Enter product group name']")
     private WebElementFacade product_group_name_input;
-    @FindBy(xpath = "//div[@class='flex space-between flex-gap']//img[@alt='menu-drag-icon']")
+    @FindBy(xpath = "//div[@class='flex align-center justify-center pointer sidebar-icon']")
 //Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade navigation_btn;
     @FindBy(xpath = "//*[text()='Groups & template']")
