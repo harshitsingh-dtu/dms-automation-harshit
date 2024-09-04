@@ -1,6 +1,7 @@
 @PRF @document_type=4-way
 @HeaderBanner
 
+@TC-2693
 Feature: Validating the new Header Banner - DMS-1761
   Scenario: Validate the Header banner
 #    Then User validates the QA environment

@@ -15,7 +15,7 @@ public class RevisedMenuValidationPage extends PageObject {
         String bottomtext = documentPageObject.getBottomtext().getText();
         Assert.assertEquals("Proprietary and Confidential",bottomtext);
     }
-    @Then("Validate renaming of dashboard to overview")
+    @Then("Validate the dashboard")
     public void Validate_renaming_of_dashboard_to_overview() {
         Assert.assertEquals("Dashboard",documentPageObject.getDashboard().getText());
     }

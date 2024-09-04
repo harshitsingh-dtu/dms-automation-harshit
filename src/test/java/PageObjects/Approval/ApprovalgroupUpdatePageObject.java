@@ -47,6 +47,9 @@ public class ApprovalgroupUpdatePageObject extends PageObject {
     @FindBy(xpath = "//div[@class='ops-list']/p[text()='No Record Found']")
     private WebElementFacade norecordsfoundtxt;
 
+    @FindBy(xpath = "//div[@class='Toastify__toast-body']//div[2]")
+    private WebElementFacade approvalGroupNotification;
+
     public void checkifonupdatescreen(){
         try {
 

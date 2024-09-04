@@ -61,7 +61,7 @@ public class ApprovalgroupCreatePageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {groupname_box.waitUntilClickable();
 //            groupname_box.type(dataTable.get("group name")+java.time.LocalTime.now().getHour());
-            withAction().moveToElement(groupname_box).click().sendKeys(dataTable.get("group name")+ LocalDate.now()).pause(Duration.ofSeconds(5)).build().perform();
+            withAction().moveToElement(groupname_box).click().sendKeys(dataTable.get("group name")+ DocumentTemplateCreatePageObject.randomStringGenerator()).pause(Duration.ofSeconds(5)).build().perform();
         }
         catch (Exception e){log.error("user is unable to input the group name -->"+e);
             Assert.fail();}
