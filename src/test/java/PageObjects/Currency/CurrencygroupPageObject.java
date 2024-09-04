@@ -1,5 +1,7 @@
 package PageObjects.Currency;
 
+import com.google.common.collect.Maps;
+import io.cucumber.datatable.DataTable;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
@@ -12,7 +14,9 @@ import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
 import java.time.LocalDate;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.NoSuchElementException;
 @Slf4j
 @Data
@@ -71,6 +75,9 @@ public class CurrencygroupPageObject extends PageObject {
 
     @FindBy(xpath = "//td//div[text()='No Record Found']")
     private WebElementFacade noRecordFound_txt;
+
+    @FindBy(xpath = "//table[@class=\"csm_standard_table undefined\"]//tbody//tr//td[1]")
+    private WebElementFacade searchedresult_grpname;
 
     public  void navigateToCurrencyscreen(){
         try {
@@ -200,5 +207,29 @@ public class CurrencygroupPageObject extends PageObject {
         }
 
     }
+    public void clickCurrencyGroupSearch_bar(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            search.waitUntilVisible().click();
+            search.clear();
+            typeInto(search,dataTable.get("Currency group"));
+            act.pause(Duration.ofSeconds(2)).build().perform();
+        }catch (Exception e){
+            log.error("Unable to type-->"+e);
+            Assert.fail();
+        }
+    }
 
+    public boolean checkCurrencyResult() {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        if (searchedresult_grpname.getText().equalsIgnoreCase(SearchBar.getAttribute("value"))){
+            return true;
+        }
+        else {
+            return false;
+        }
+
+    }
 }

@@ -132,4 +132,18 @@ public class ProductGroupCreatePageObject extends PageObject {
         Assert.assertTrue( FXCashFuture.isVisible());
         Assert.assertTrue( FXCashSpot.isVisible());
     }
+
+    public void productGroup(DataTable productgroupname){
+        StringBuilder random =  DocumentTemplateCreatePageObject.randomStringGenerator();
+        List<Map<String, String>> data = productgroupname.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            productGroupName.waitUntilVisible();
+            act.moveToElement(productGroupName).click().sendKeys(dataTable.get("Product Group Name")).pause(Duration.ofSeconds(2)).build().perform();
+        }catch (Exception e){
+            log.error("Unable to input product name-->"+e);
+            Assert.fail();
+        }
+    }
 }
