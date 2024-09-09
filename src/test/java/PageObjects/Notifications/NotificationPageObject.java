@@ -65,9 +65,9 @@ public class NotificationPageObject extends PageObject {
     private WebElementFacade checkNotificationUpdate;
     @FindBy(xpath = "//div[@role='alert']//div[text()='Product Group Added Successfully']")
     private WebElementFacade checkNotification;
-    @FindBy(xpath = "//div[@role='alert']//div[text()='Records Updated successfully']")
+    @FindBy(xpath = "//div[text()='Records updated successfully']")
     private WebElementFacade updateGroup_notification;
-    @FindBy(xpath = "//div[@role='alert']//div[text()='Records Created successfully']")
+    @FindBy(xpath = "//div[@role=\"alert\"]//div[text()='Records created successfully']")
     private WebElementFacade createGroup_notification;
     @FindBy(xpath = "//button//img[@alt='Cancel']")
     private WebElementFacade documentcancel_btn;
@@ -88,8 +88,7 @@ public class NotificationPageObject extends PageObject {
     }
     public void checknotificationsforcreatecurrencycurrency(){
         try{
-            createGroup_notification.waitUntilVisible();
-            Assert.assertEquals("Records Created successfully", createGroup_notification.getText().trim());
+            Assert.assertEquals("Records created successfully", createGroup_notification.getText().trim());
             log.info("Get the notification for Currency group created successfully");
         }
         catch (Exception e){
@@ -100,7 +99,8 @@ public class NotificationPageObject extends PageObject {
     public void checknotificationforupdatecurrencygroup(){
         try{
             updateGroup_notification.waitUntilVisible();
-            Assert.assertEquals("Records Updated successfully", updateGroup_notification.getText().trim());
+            act.pause(Duration.ofSeconds(3)).build().perform();
+            Assert.assertEquals("Records updated successfully", updateGroup_notification.getText().trim());
             log.info("Get the notification for Currency group updated successfully");
         }
         catch (Exception e){

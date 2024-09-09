@@ -179,7 +179,7 @@ public class DocumentSingleEditPageObject extends PageObject {
 
     public void select_Actiontype(List<String> actiontype) {
         try {
-            withAction().moveToElement(actiontype_input).click().pause(Duration.ofSeconds(2)).sendKeys(actiontype.get(1), Keys.ARROW_DOWN, Keys.ENTER).pause(Duration.ofSeconds(4)).build().perform();
+            withAction().moveToElement(actiontype_input).click().pause(Duration.ofSeconds(2)).sendKeys(actiontype.get(1), Keys.ARROW_DOWN,Keys.ARROW_DOWN, Keys.ENTER).pause(Duration.ofSeconds(4)).build().perform();
         } catch (Exception e) {
             log.error("Unable to select Action type" + e);
             Assert.fail();
