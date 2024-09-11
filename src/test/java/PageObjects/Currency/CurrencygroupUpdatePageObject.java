@@ -54,6 +54,7 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     private WebElementFacade currency_nodata;
 
 
+
     public void checkifsearchcurrency(List<String > currency){
         searchSelectCurrency.waitUntilVisible();
         searchSelectCurrency.clear();
@@ -175,7 +176,7 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     public void submitChanges(){
         submit_btn.waitUntilClickable();
         withAction().moveToElement(submit_btn).click().build().perform();
-        withAction().pause(Duration.ofSeconds(6)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 
     public void cancelChanges(){

@@ -69,7 +69,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade approvalSeq3;
     @FindBy(xpath = "//tbody/tr[1]/td[5]/div[1]/div[1]")
     private WebElementFacade approvalSeq4;
-    @FindBy(xpath = "//button[text()=\"Enforcement rule\"]")
+    @FindBy(xpath = "//button[text()=\"Enforcement Rule\"]")
     private WebElementFacade approvalEnforcement_btn;
     @FindBy(xpath = "//*[contains(@id, 'Immediate1')]")
     private WebElementFacade enforcenew;
@@ -81,7 +81,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade legalTerms_btn;
     @FindBy(xpath = "//*[@id='editor-container']/div/div[2]/div[2]/div")
     private WebElementFacade textboxLegalTerms;
-    @FindBy(xpath = "//button[text()=\"Auth scope\"]")
+    @FindBy(xpath = "//button[text()=\"Auth Scope\"]")
     private WebElementFacade AuthScope_tab;
     @FindBy(xpath = "//input[@placeholder='Select Product Group']")
     private WebElementFacade AuthProducts_group;
@@ -420,6 +420,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         allowedCurrencyFX.waitUntilVisible();
     }
     public void clickNextbtn(){
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         next_btn.waitUntilClickable().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
