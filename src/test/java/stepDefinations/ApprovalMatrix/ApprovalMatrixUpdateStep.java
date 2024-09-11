@@ -28,36 +28,35 @@ public class ApprovalMatrixUpdateStep extends PageObject {
 
     @When("^user validates the update approval matrix screen$")
     public void user_validate_Update_Approval_matrix()  {
-        Assert.assertTrue(approvalMatrixPageObject.getCreate_btn().isVisible());
+        Assert.assertTrue(approvalMatrixPageObject.getUpdateApprovalMatrix().isVisible());
     }
     @When("^user validates the approval matrix screen$")
     public void user_validate_Approval_matrix()  {
-        approvalMatrixPageObject.getApprovalMatrixScreen().waitUntilVisible();
-        Assert.assertTrue(approvalMatrixPageObject.getApprovalMatrixScreen().isVisible());
+        Assert.assertTrue(approvalMatrixPageObject.getApprovalMatrixScreen().waitUntilVisible().isVisible());
     }
     @When("^user validates the Approval group warning message$")
     public void user_validate_approvalGroupWarningMessage()  {
         Assert.assertTrue(approvalMatrixPageObject.getApprovalGroupWarningMessage().isVisible());
     }
 
-    @Then("^User will see approval matrix information$")
-    public void user_will_see_approval_matrix_information() {
+    @Then("^User validates the approval matrix information$")
+    public void user_validates_approval_matrix_information(DataTable table) {
         Assert.assertTrue(approvalMatrixUpdatePageObject.getOrganisation_name().isVisible());
-        Assert.assertTrue(approvalMatrixUpdatePageObject.getLEIs_name().isVisible());
+        Assert.assertTrue(approvalMatrixUpdatePageObject.getLEI_name().isVisible());
         Assert.assertTrue(approvalMatrixUpdatePageObject.getOrgtype_name().isVisible());
         Assert.assertTrue(approvalMatrixUpdatePageObject.getDoctype_name().isVisible());
-
+        Assert.assertTrue(approvalMatrixUpdatePageObject.validateApprovalMatrixInfo(table));
     }
 
-    @And("^User will see document action dropdown$")
-    public void user_will_see_document_action_dropdown() {
+    @And("^User validates the document action dropdown$")
+    public void user_validate_document_action_dropdown() {
         Assert.assertTrue(approvalMatrixUpdatePageObject.getDocumentAction_filter_txt().isVisible());
         Assert.assertTrue(approvalMatrixUpdatePageObject.getDocumentAction_filter().isVisible());
 
     }
 
-    @And("^User will see approval groups dropdown$")
-    public void user_will_see_approval_groups_dropdown() {
+    @And("^User validates the approval groups dropdown$")
+    public void user_validates_approval_groups_dropdown() {
         Assert.assertTrue(approvalMatrixUpdatePageObject.getApprovalGroups_filter_txt().isVisible());
         Assert.assertTrue(approvalMatrixUpdatePageObject.getApprovalGroups_filter().isVisible());
     }

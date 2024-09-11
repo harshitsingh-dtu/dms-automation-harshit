@@ -3,14 +3,19 @@ Feature: Validate one time data exists or not
 
   Scenario: User creates an approval matrix & check if already exist
     Given Check required approval matrix exist or not
-      |Select LEI    |doc type filter|| org type filter |organisation name|LEI filter| Document Action    | approval groups |
-      |CITIGROUP INC.|     DN	       ||PB	              |CITIGROUP INC.   |CITIGROUP INC.| New Document       | CITIGROUPPB|
+      |Select LEI    |doc type filter| org type filter |organisation name|LEI filter| Document Action    | approval groups |
+      |CITIGROUP INC.|     DN	       |PB	              |CITIGROUP INC.   |CITIGROUP INC.| New Document       | CITIGROUPPB|
+    And Check required approval matrix exist or not
+      |Select LEI    |doc type filter| org type filter |organisation name|LEI filter| Document Action    | approval groups |
+      |CITIGROUP INC.|     4 Way	       |PB	              |CITIGROUP INC.   |CITIGROUP INC.| New Document       | CITIGROUPPB|
 
   Scenario: User creates an approval group exist or not
     Given Check required approval group exist or not
       | group name | organisation name   | doc type | LEI's          | org type | user |
-      |Automation_OT_ApprovalGroup| citigroup inc.      | 4 Way    | CITIGROUP INC. | PB       | pawan.kumar91@osttra.com|
-
+      |Automation_OT_ApprovalGroup_4way| citigroup inc.      | 4 Way | CITIGROUP INC. | PB       |surbhi.singh2+auto@osttra.com|
+    And Check required approval group exist or not
+      | group name | organisation name   | doc type | LEI's          | org type | user |
+      |Automation_OT_ApprovalGroup_DN| citigroup inc.      | DN    | CITIGROUP INC. | PB       | surbhi.singh2+auto@osttra.com|
 
   Scenario: User creates an product group & check if already exist
     Given Check required product group exist or not

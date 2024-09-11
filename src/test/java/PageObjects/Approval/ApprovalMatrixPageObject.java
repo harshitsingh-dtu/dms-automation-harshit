@@ -1,6 +1,8 @@
 package PageObjects.Approval;
 
 
+import com.google.common.collect.Maps;
+import io.cucumber.datatable.DataTable;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
@@ -11,17 +13,18 @@ import net.serenitybdd.core.pages.WebElementFacade;
 import net.serenitybdd.screenplay.ui.Button;
 import net.serenitybdd.screenplay.ui.PageElement;
 import org.junit.Assert;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Slf4j
 @Data
 public class ApprovalMatrixPageObject extends PageObject {
     Actions act=new Actions(getDriver());
-    String searched_approval_matrix="JPMORGAN CHASE & CO.";
-
 
     @FindBy(xpath = "//button[text()='+ Create Approval Matrix']")
     private WebElementFacade create_btn;
@@ -29,6 +32,16 @@ public class ApprovalMatrixPageObject extends PageObject {
     private WebElementFacade update_btn;
     @FindBy(xpath = "//input[contains(@placeholder,'Search by organisation name')]")
     private WebElementFacade searchBar;
+
+    @FindBy(xpath = "//input[contains(@placeholder,'Select Org Type')]")
+    private WebElementFacade selectOrgType;
+
+    @FindBy(xpath = "//input[contains(@placeholder,'Select Legal entity name')]")
+    private WebElementFacade selectLEI;
+
+    @FindBy(xpath = "//input[@placeholder='Select Doc Type']")
+    private WebElementFacade selectDocType;
+
     @FindBy(xpath = "//div[@class='title']")
     private WebElementFacade approvalMatrix_txt;
 
@@ -40,6 +53,8 @@ public class ApprovalMatrixPageObject extends PageObject {
 
     @FindBy(xpath = "//th[4]")
     private WebElementFacade orgType_col;
+    @FindBy(xpath = "//tbody//td[4]")
+    private List<WebElementFacade> orgTypeResults;
 
     @FindBy(xpath = "//th[2]")
     private WebElementFacade docType_col;
@@ -61,10 +76,23 @@ public class ApprovalMatrixPageObject extends PageObject {
     private WebElementFacade groupstemplate_btn;
     @FindBy(xpath = "//div[text()='Update approval matrix']")
     private WebElementFacade UpdateApprovalMatrix;
-    @FindBy(xpath = "//p[contains(text(),'Showing all approval matrix')]")
+    @FindBy(xpath = "//*[contains(text(),'Showing all approval matrix')]")
     private WebElementFacade ApprovalMatrixScreen;
     @FindBy(xpath = "//div[contains(text(),'User not present for approval')]")
     private WebElementFacade approvalGroupWarningMessage;
+
+    @FindBy(xpath = "//div[contains(text(),'Group mapping already exists')]")
+    private WebElementFacade groupMappingAlreadyExists;
+
+    @FindBy(xpath = "//div[@class='notification-wrapper flex space-around align-center pointer']")
+    private WebElementFacade notificationButton;
+    @FindBy(xpath = "//div[@class='nf-item'][1]/div[@class='list']")
+    private WebElementFacade approvalMatrixNotification;
+    @FindBy(xpath = "//div[@class='nf-item'][1]/div[@class='list']/span")
+    private WebElementFacade approvalMatrixNotificationMessage;
+
+
+
 
     public void navigateToApprovalMatrixListingScreen(){
         try {
@@ -81,18 +109,7 @@ public class ApprovalMatrixPageObject extends PageObject {
             Assert.fail();
         }
     }
-    public void OpenApprovalMatrixScreen(){
-        try {
-            navigation_btn.waitUntilClickable();
-            navigation_btn.click();
-            approvalMatrix_btn.waitUntilClickable();
-            approvalMatrix_btn.click();
-            approvalMatrix_txt.waitUntilVisible();
-        }catch (Exception e){
-            log.error("Not able to reach the approval matrix screen -->"+e);
-            Assert.fail();
-        }
-    }
+
     public void checkifcreateApprovalMatrixbtn(){
         Assert.assertTrue(create_btn.isVisible());
     }
@@ -125,17 +142,31 @@ public class ApprovalMatrixPageObject extends PageObject {
         find(PageElement.containingText("//tr",approvalMatrix.get(1))).findNestedElementsMatching(Button.containingText("Update")).get(0).click();
         act.pause(Duration.ofSeconds(2)).build().perform();
     }
-    public void check_searchedapprovalMatrix(){
-//        String searched_approval_matrix="JPMORGAN CHASE & CO.";
-        try {
-            if (!noRecordFound_txt.isVisible()){
-                searchedMatrix.isVisible();
-            }
-        }catch (AssertionError e){
-            log.error("Following error found"+e);
-            Assert.fail();
+
+    public boolean searchApprovalMatrix(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+
+        searchBar.type(dataTable.get("approval matrix"));
+
+        withAction().moveToElement(selectLEI).click().sendKeys(dataTable.get("LEI name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        act.pause(Duration.ofSeconds(2)).build().perform();
+
+        withAction().moveToElement(selectOrgType).click().sendKeys(dataTable.get("org type filter")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        act.pause(Duration.ofSeconds(2)).build().perform();
+
+        withAction().moveToElement(selectDocType).click().sendKeys(dataTable.get("doc type filter")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        act.pause(Duration.ofSeconds(2)).build().perform();
+
+        if (searchedMatrix.getText().equalsIgnoreCase(dataTable.get("approval matrix"))){
+            return true;
+        }
+        else {
+            return false;
         }
     }
+
     public void clickupdatebtn(){
         try {
             update_btn.waitUntilClickable();
@@ -154,7 +185,40 @@ public class ApprovalMatrixPageObject extends PageObject {
             log.error("user is not able to reach Create approval matrix screen"+e);
 
         }
+    }
 
-
+    public boolean ValidateOrgTyperesults(){
+        boolean result=false;
+        for(int i =0; i<orgTypeResults.size();i++)
+        {
+            if(orgTypeResults.get(i).getText().equalsIgnoreCase("PB"))
+            {
+                result= true;
+            }
+            else {
+                result= false;
+                break;
+            }
+        }
+        return result;
+    }
+    public boolean validateNotification(){
+        boolean result = false;
+        notificationButton.click();
+        act.pause(Duration.ofSeconds(3)).build().perform();
+        if(approvalMatrixNotification.getText().equalsIgnoreCase("Approval Matrix notification"))
+        {
+            if(approvalMatrixNotificationMessage.getText().contains("Your Automation_OT_ApprovalGroup_4way was added to the Approval Matrix of 4 Way CITIGROUP INC. PB"))
+            {
+                result= true;
+            }
+            else if(approvalMatrixNotificationMessage.getText().contains("Your Automation_OT_ApprovalGroup_4way was removed from the Approval Matrix of 4 Way CITIGROUP INC. PB")) {
+                result = true;
+            }
+            else {
+                log.error("user is not able to add/remove the approval group in approval matrix");
+            }
+        }
+        return result;
     }
 }

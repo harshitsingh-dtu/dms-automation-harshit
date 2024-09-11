@@ -198,7 +198,7 @@ public class DMS_2198PageObject extends PageObject {
     private List<WebElementFacade> crossButtonSize;
 
     @FindBy(xpath = "//div[@class=\"no-record-found\"]")
-    private List<WebElementFacade> noRecord;
+    private WebElementFacade noRecord;
 
 
 

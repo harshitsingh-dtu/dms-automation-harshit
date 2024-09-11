@@ -50,14 +50,15 @@ public class ApprovalGroupsValidationStep extends PageObject {
         approvalgroupUpdatePageObject.checkifonupdatescreen();
     }
 
-    @When("User searches for group name in the search bar")
+    @When("User searches for group name in the search bar and validates")
     public void user_searches_for_group_name_in_the_search_bar(DataTable groupname){
-        approvalgroupPageObject.checkSearchBar(groupname);
+        Assert.assertTrue(approvalgroupPageObject.checkSearchBar(groupname));
     }
-
-    @Then("Corresponding group name in the list will be shown")
-    public void corresponding_group_name_in_the_list_will_be_shown(){
-        approvalgroupPageObject.checkSearchResults();
+    @Then("User validates the search field")
+    public void validates_the_search_field(){
+        Assert.assertTrue(approvalgroupPageObject.getSearchbar().waitUntilVisible().isDisplayed());
+        Assert.assertTrue(approvalgroupPageObject.getSearchBox().waitUntilVisible().isDisplayed());
+        Assert.assertTrue(approvalgroupPageObject.getSearchIcon().waitUntilVisible().isDisplayed());
     }
     @And("^All the details corresponding to the approval group should be visible$")
     public void all_the_details_corresponding_to_the_approval_group_should_be_visible(){
@@ -71,7 +72,33 @@ public class ApprovalGroupsValidationStep extends PageObject {
             log.error("Not able to verify all the elements"+e);
             Assert.fail();
         }
-
     }
+   @Then("User validates the list of LEIs")
+   public void validates_the_LEIs_list(){
+        approvalgroupPageObject.getSelect_LEI_DropDown().click();
+       Assert.assertTrue(approvalgroupPageObject.getDropDownList().waitUntilVisible().isDisplayed());
+   }
 
+    @Then("User will search for the LEI on Approval Group Listing screen")
+    public void search_for_LEI(List<String> LEIname){
+        approvalgroupPageObject.searchLEI(LEIname);
+    }
+    @Then("User validates the select org type dropdown values")
+    public void select_org_type_dropdown(){
+        approvalgroupPageObject.getOrgType_DropDown().click();
+        Assert.assertTrue(approvalgroupPageObject.checkOrgTypeDropDownValues());
+    }
+    @Then("User will select the Org type on Approval Listing screen")
+    public void select_org_type(List<String> orgType){
+       approvalgroupPageObject.selectOrgType(orgType);
+    }
+    @Then("User validates the doc type dropdown values")
+    public void select_doc_type_dropdown(){
+        approvalgroupPageObject.getDocType_DropDown().click();
+        Assert.assertTrue(approvalgroupPageObject.checkDocTypeDropDownValues());
+    }
+    @Then("User will select the DocType on Approval Group Listing screen")
+    public void select_doc_type(List<String> orgType){
+        approvalgroupPageObject.selectDocType(orgType);
+    }
 }

@@ -9,7 +9,7 @@ import org.openqa.selenium.WebDriver;
 @CucumberOptions(features = "src/test/resources/features/",
         plugin = "pretty",
 //        tags = "@document_type=4-way and not @MR",
-        tags = "@document_type=4-way and @approvalgroup",
+        tags = "@TC-1896",
         glue = "stepDefinations")
 public class UserManagementRunner extends PageObject {
     WebDriver driver;

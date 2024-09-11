@@ -36,7 +36,7 @@ public class ApprovalgroupsCreateStep extends PageObject {
     }
     @When("User generates unique the group name,organization name,LEI's,org type")
     public void user_enters_the_data(DataTable table){
-        approvalgroupCreatePageObject.user_generates_the_group_name(table);
+        approvalgroupCreatePageObject.user_generates_unique_group_name(table);
         approvalgroupCreatePageObject.user_fills_the_organization_name(table);
         approvalgroupCreatePageObject.user_fills_the_doc_type(table);
         approvalgroupCreatePageObject.user_fills_the_leis(table);
@@ -70,7 +70,7 @@ public class ApprovalgroupsCreateStep extends PageObject {
     @When("User validates for the Approval group name")
     public void user_validates_approval_group(List<String> approvalGroup){
        String expected = approvalgroupCreatePageObject.validates_group_name(approvalGroup);
-        Assert.assertEquals(expected,approvalgroupCreatePageObject.getApprovalGroupName().getText());
+        Assert.assertEquals(expected,approvalgroupCreatePageObject.getApprovalGroupName().waitUntilVisible().getText());
     }
 
     @And("clicks on next")

@@ -302,7 +302,7 @@ Feature: As a user, I should be able to receive notifications as per new DocType
     And Click on Update button
     Then User will search for the Approval Group to be removed from Approval Matrix and remove it
       |Document Action|approval groups|
-      |NEW DOCUMENT   | AutomationTest_2Apr |
+      |New Document   | AutomationTest_2Apr |
     And User will click on submit
     Then User search for the organisation name
     And User will select the LEI filter, Doc type and Org type filter on approval matrix listing screen

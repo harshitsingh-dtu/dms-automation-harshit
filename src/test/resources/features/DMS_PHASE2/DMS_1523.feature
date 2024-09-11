@@ -109,6 +109,6 @@ Feature: Approval Matrix DocType UI Change
       And Click on Update button
       Then User will search for the Approval Group to be removed from Approval Matrix and remove it
         |Document Action|approval groups|
-        |NEW DOCUMENT   | Test123Automation|
+        |New Document   | Test123Automation|
       And User will click on submit
 
