@@ -54,6 +54,16 @@ public class ProductGroupUpdatePageObject extends PageObject {
     private WebElementFacade Searchbar;
     @FindBy(xpath = "//*[@id=\"root\"]/div/div[3]/div/div[1]/table/tbody/tr[1]/td[1]")
     private WebElementFacade searchedresult_grpname;
+    @FindBy(xpath = "//div[text()=\"Product group name\"]")
+    private WebElementFacade product_group_name;
+    @FindBy(xpath = "//div[text()=\"Organisation name\"]")
+    private WebElementFacade organisation_name;
+    @FindBy(xpath = "//div[text()=\"Created on\"]")
+    private WebElementFacade createdOn;
+    @FindBy(xpath = "//div[text()=\"Action\"]")
+    private WebElementFacade Action;
+
+
 
     public void clickProductGroupSearch_bar(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -159,4 +169,13 @@ public class ProductGroupUpdatePageObject extends PageObject {
             }
 
         }
+
+    public void checkVisibility() {
+        Assert.assertTrue(product_group_name.isVisible());
+        Assert.assertTrue(organisation_name.isVisible());
+        Assert.assertTrue(createdOn.isVisible());
+        Assert.assertTrue(Action.isVisible());
+        Assert.assertTrue(Action.isVisible());
+        Assert.assertEquals("Search by product name",Searchbar.getAttribute("placeholder"));
     }
+}

@@ -106,7 +106,7 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
         try{
             actingAs_Action.waitUntilVisible();
             withAction().moveToElement(actingAs_Action).click().sendKeys(dataTable.get("Acting as")).pause(Duration.ofSeconds(2)).build().perform();
-            withAction().sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().sendKeys(Keys.ARROW_DOWN,Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.info("Unable to select Acting As LEIs" + e);
         }

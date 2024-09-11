@@ -68,4 +68,9 @@ public class ProductGroupUpdatePageStep extends PageObject {
     public void warning_message() {
         productGroupUpdatePageObject.warningText();
     }
+
+    @Then("User validated product group listing screen")
+    public void User_validated_product_group_listing_screen() {
+        productGroupUpdatePageObject.checkVisibility();
+    }
 }
