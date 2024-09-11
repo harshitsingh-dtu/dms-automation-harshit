@@ -1,3 +1,4 @@
+@currencygroup @CurrencygroupValidationworkflow
 @document_type=4-way
 Feature: Workflow of Currency group update screen
 

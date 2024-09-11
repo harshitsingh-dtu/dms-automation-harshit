@@ -1,7 +1,5 @@
-@DMS-14
-  @currency
+@currencygroup @currencygroupvalidation
 @document_type=4-way
-  @smoke
 Feature: Workflow of Currency group elements Validation
 
     @TC-1340
