@@ -321,6 +321,6 @@ Feature: User Management DocType UI Changes
         Then User will be redirected to documents access request screen
         And User can see Showing Page
         And User can see Records Per Page
-        And User can see Current Read Count
+        And User can see Total record count
         And when the User is on the first page then prev button should be disabled
         And when the User is on the last page then next button should be disabled

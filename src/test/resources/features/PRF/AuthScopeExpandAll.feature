@@ -2,6 +2,7 @@
 @AuthScope_ExpandAll
 Feature: Expand All Functionality in Auth Scope - This Script should run after PG_expandAll
 
+@TC-2573
 Scenario: User creates a new document and verifies Expand/Collapse All functionality for Auth scope
     Given User is on Document Page
     Then User clicks on Create New Document
@@ -49,6 +50,7 @@ Scenario: User creates a new document and verifies Expand/Collapse All functiona
     Then User Final Preview & Submit the Document
     Then User waits for some time, refreshes the page and validates the status
 
+@TC-2574
 Scenario: Validates the expand All functionality when all attributes are already expanded of Draft Document (Run TC-1 of DocumentCreation before this)
     Given User is on Document Page
     Then User clicks on Create New Document
@@ -76,6 +78,7 @@ Scenario: Validates the expand All functionality when all attributes are already
     Then User validates CollapseAll button
     Then User clicks on Next button
 
+@TC-2575
 Scenario: Validates the expand All functionality when some attributes are already expanded of Draft Document (Run TC-1 of DocumentCreation before this)
     Given User is on Document Page
     Then User set the filter for which edit button should be visible
@@ -88,6 +91,7 @@ Scenario: Validates the expand All functionality when some attributes are alread
     And User validates product lines are expanded
     And User validates CollapseAll button
 
+@TC-2577
 Scenario: Validates the expand All functionality when some attributes are already expanded of Enforced Document
     Given User is on Document Page
     Then User set the filter for which edit button should be visible

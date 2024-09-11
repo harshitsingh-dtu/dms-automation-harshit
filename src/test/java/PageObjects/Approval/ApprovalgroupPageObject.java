@@ -14,22 +14,19 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 import java.time.Duration;
 import java.time.LocalDate;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Random;
+import java.util.*;
 
 @Slf4j
 @Data
 public class ApprovalgroupPageObject extends PageObject {
 
-    Actions act=new Actions(getDriver());
-    ConfigFileReader configFileReader=new ConfigFileReader();
+    Actions act = new Actions(getDriver());
+    ConfigFileReader configFileReader = new ConfigFileReader();
 
-    @FindBy(xpath="//div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")
+    @FindBy(xpath = "//div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")
     private WebElementFacade navigation_btn;
 
-    @FindBy(xpath="//div[text()='Approval Group']")
+    @FindBy(xpath = "//div[text()='Approval Group']")
     private WebElementFacade approvalgroup_btn;
 
     @FindBy(xpath = "//div[@class='title']")
@@ -43,6 +40,15 @@ public class ApprovalgroupPageObject extends PageObject {
 
     @FindBy(xpath = "//input[@placeholder='Search by group name']")
     private WebElementFacade Searchbar;
+    @FindBy(xpath = "//div[@class='input-search']")
+    private WebElementFacade SearchBox;
+    @FindBy(xpath = "//div[@class='icon']/*[name()='svg']")
+    private WebElementFacade SearchIcon;
+
+    @FindBy(xpath="//input[@placeholder='Select Legal entity name']")
+    private WebElementFacade Select_LEI_DropDown;
+    @FindBy(xpath = "//div[@role='presentation']")
+    private WebElementFacade dropDownList;
 
     @FindBy(xpath = "(//tr)[1]")
     private WebElementFacade headersOfApprovalGroup;
@@ -60,8 +66,16 @@ public class ApprovalgroupPageObject extends PageObject {
 
     @FindBy(xpath = "//tr/td[3]")
     private WebElementFacade searchedresult_LEIname;
+
     @FindBy(xpath = "//th//div[text()='Org type']")
     private WebElementFacade OrgType_col;
+    @FindBy(xpath="//input[@placeholder='Select Org Type']")
+    private WebElementFacade OrgType_DropDown;
+    @FindBy(xpath="//div[@role='presentation']/child::*")
+    private WebElementFacade dropDownValues;
+
+    @FindBy(xpath="//input[@placeholder='Select Doc Type']")
+    private WebElementFacade DocType_DropDown;
 
     @FindBy(xpath = "//tr/td[4]")
     private WebElementFacade searchedresult_orgtypename;
@@ -79,46 +93,49 @@ public class ApprovalgroupPageObject extends PageObject {
     @FindBy(xpath = "//th//div[text()='Action']")
     private WebElementFacade action_col;
 
-    @FindBy(xpath = "//table[@class=\"csm_standard_table undefined\"]//child::td")
+    @FindBy(xpath = "//table[@class='csm_standard_table undefined']//child::td[1]")
     private WebElementFacade searchedresult_grpname;
 
-    @FindBy(xpath ="//div[normalize-space()='Groups & template']")
+    @FindBy(xpath = "//div[normalize-space()='Groups & template']")
     private WebElementFacade groupstemplate_btn;
 
     @FindBy(xpath = "//input[@placeholder='Select LEIs']")
     private WebElementFacade LEI_dropdown;
-    public void navigateToApprovalgrpScreen(){
+
+    public void navigateToApprovalgrpScreen() {
         try {
             navigation_btn.waitUntilClickable().click();
             groupstemplate_btn.waitUntilVisible().click();
             approvalgroup_btn.waitUntilClickable().click();
-        }catch (Exception e){
-            log.error("Service not found in the navigation menu -->"+e);
-            Assert.fail();
-        }
-    }
-    public void checkifonListingPage(){
-        try {
-
-            Assert.assertTrue(approvalListingPageTxt.containsOnlyText("Approval groups"));}
-        catch (AssertionError e){
-            log.error("Not able to land on listing screen -->"+e);
+        } catch (Exception e) {
+            log.error("Service not found in the navigation menu -->" + e);
             Assert.fail();
         }
     }
 
-    public void checkifcreateapprovalbtn(){
+    public void checkifonListingPage() {
         try {
-            Assert.assertTrue( createapproval_btn.isDisplayed());
-            Assert.assertEquals(true,createapproval_btn.isEnabled());}
-        catch (AssertionError e){
-            log.error("Unable to click and move to next screen -->"+e);
+
+            Assert.assertTrue(approvalListingPageTxt.containsOnlyText("Approval groups"));
+        } catch (AssertionError e) {
+            log.error("Not able to land on listing screen -->" + e);
             Assert.fail();
         }
     }
-    public void checkiflistingpageHeaders(){
+
+    public void checkifcreateapprovalbtn() {
         try {
-            Assert.assertTrue( headersOfApprovalGroup.isVisible());
+            Assert.assertTrue(createapproval_btn.isDisplayed());
+            Assert.assertEquals(true, createapproval_btn.isEnabled());
+        } catch (AssertionError e) {
+            log.error("Unable to click and move to next screen -->" + e);
+            Assert.fail();
+        }
+    }
+
+    public void checkiflistingpageHeaders() {
+        try {
+            Assert.assertTrue(headersOfApprovalGroup.isVisible());
             //            Assert.assertTrue((groupname_col.getText()).trim().equalsIgnoreCase("Group name"));
 //            Assert.assertTrue((organizationName_col.getText()).trim().equalsIgnoreCase("Organisation name"));
 //            Assert.assertTrue((LEIsName_col.getText()).trim().equalsIgnoreCase("LEIs Name"));
@@ -127,66 +144,38 @@ public class ApprovalgroupPageObject extends PageObject {
 //            Assert.assertTrue((createdOn_col.getText()).trim().equalsIgnoreCase("Created on"));
 //            Assert.assertTrue((action_col.getText()).trim().equalsIgnoreCase("Action"));
 
-        }catch (AssertionError e){
-            log.error("Not all the elements are present on the screen -->"+ e);
+        } catch (AssertionError e) {
+            log.error("Not all the elements are present on the screen -->" + e);
             Assert.fail();
         }
     }
 
-    public void checkandclickupdatebtn(){
+    public void checkandclickupdatebtn() {
         try {
             update_btn.waitUntilClickable();
             update_btn.click();
-        }catch (Exception e){
-            log.error("Unable to reach the update screen"+e);
+        } catch (Exception e) {
+            log.error("Unable to reach the update screen" + e);
             Assert.fail();
         }
 
     }
 
-    public void checkSearchBar(DataTable groupname)  {
-        try {
-            List<Map<String, String>> data = groupname.asMaps(String.class, String.class);
-            for (Map<String, String> dataTable_map : data) {
-                HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-                Searchbar.waitUntilClickable();
-                Searchbar.clear();
-                Searchbar.typeAndEnter(dataTable.get("group name")+ LocalDate.now());
-                act.pause(Duration.ofSeconds(3)).build().perform();
-                if (find(By.xpath("//div[text()='No Record Found']")).isVisible()) {
-                    log.info("Group not present");
-                } else {
-                    Assert.assertTrue(searchedresult_grpname.getText().trim().equalsIgnoreCase(dataTable.get("group name")+LocalDate.now()));
-                }
-            }
-        }catch (AssertionError e){
-            log.error("unable to input the group name -->"+e);
-            Assert.fail();
+    public Boolean checkSearchBar(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        Searchbar.waitUntilClickable().clear();
+        Searchbar.typeAndEnter(dataTable.get("group name")).waitUntilVisible();
+        act.pause(Duration.ofSeconds(3)).build().perform();
+        if (searchedresult_grpname.getText().equalsIgnoreCase(dataTable.get("group name"))) {
+            return true;
+        } else {
+            return false;
         }
-
     }
 
-    public void checkSearchResults(){
-        try {
-            withAction().pause(Duration.ofSeconds(4)).build().perform();
-            searchedresult_grpname.waitUntilPresent();
-            searchedresult_grpname.equals(Searchbar.getText());
-            if (!searchedresult_grpname.getText().equalsIgnoreCase(Searchbar.getText())){
-                log.info("continue");
-            }
-            else {
-                searchedresult_grpname.getText().equalsIgnoreCase(Searchbar.getText());
-            }
-
-        }
-        catch (AssertionError e){
-            log.error("group not present -->"+e);
-            Assert.fail();
-        }
-
-
-    }
-    public void random_search_LEI(){
+    public void random_search_LEI() {
         try {
             Random random = new Random();
             int randNumber = Math.abs(random.nextInt(10));
@@ -196,22 +185,49 @@ public class ApprovalgroupPageObject extends PageObject {
                 withAction().sendKeys(Keys.ARROW_DOWN).build().perform();
             }
             withAction().sendKeys(Keys.RETURN).build().perform();
-        }catch (Exception e){
+        } catch (Exception e) {
 
         }
     }
 
-    public boolean checkSearchResultsstatus(){
-            withAction().pause(Duration.ofSeconds(4)).build().perform();
-            if (searchedresult_grpname.getText().equalsIgnoreCase(Searchbar.getAttribute("value"))){
-                log.info("approval group already exist");
-                return true;
-            }
-            else {
-                return false;
-            }
-
-        }
-
-
+    public void searchLEI(List<String> LEIname) {
+        Select_LEI_DropDown.click();
+        Select_LEI_DropDown.sendKeys(LEIname.get(1));
+        withAction().pause(Duration.ofSeconds(4)).sendKeys(Keys.ARROW_DOWN).sendKeys(Keys.RETURN).build().perform();
+        act.pause(Duration.ofSeconds(3)).build().perform();
     }
+    public Boolean checkOrgTypeDropDownValues() {
+        act.pause(Duration.ofSeconds(3)).build().perform();
+        if(dropDownValues.getTextContent().equalsIgnoreCase("PBEBclient")){
+            return true;
+        }
+        else if(dropDownValues.getTextContent().equalsIgnoreCase("PBClient")) {
+            return true;
+        }
+        else {
+            return false;
+        }
+    }
+
+    public void selectOrgType(List OrgType) {
+        OrgType_DropDown.type(OrgType.get(1).toString());
+        OrgType_DropDown.sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
+        act.pause(Duration.ofSeconds(3)).build().perform();
+    }
+
+    public boolean checkDocTypeDropDownValues() {
+        act.pause(Duration.ofSeconds(3)).build().perform();
+        if(dropDownValues.getTextContent().equalsIgnoreCase("4 WayDN")){
+            return true;
+        }
+        else {
+            return false;
+        }
+    }
+
+    public void selectDocType(List OrgType) {
+        DocType_DropDown.type(OrgType.get(1).toString());
+        DocType_DropDown.sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
+        act.pause(Duration.ofSeconds(3)).build().perform();
+    }
+}

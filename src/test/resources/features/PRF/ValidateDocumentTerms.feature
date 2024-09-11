@@ -1,6 +1,7 @@
 @PRF @document_type=4-way
 @DocumentTerms
 
+@TC-2482,2484
 Feature: Renaming of 'Legal Term' changed to 'Document Terms' : DMS-1384
   Scenario: Validate renaming on while 4 Ways Document creation and on submit & preview tab
     Given User is on Document Page
@@ -15,7 +16,6 @@ Feature: Renaming of 'Legal Term' changed to 'Document Terms' : DMS-1384
     Then Verify renaming of Legal term to document terms
     And User clicks on Preview & Submit tab
     Then Verify renaming of Legal term to document terms on final submit & preview
-
 
   Scenario: Validate renaming while editing 4 Ways Document.
     Given User is on Document Page
@@ -34,7 +34,7 @@ Feature: Renaming of 'Legal Term' changed to 'Document Terms' : DMS-1384
     And User will click next and gets redirected to other create screen
     Then Verify renaming of Legal term to document terms
 
-
+  @TC-2487
   Scenario: Validate renaming while Document template updation
     Given User will go to Document template screen
     When User will search for the document template
@@ -43,6 +43,7 @@ Feature: Renaming of 'Legal Term' changed to 'Document Terms' : DMS-1384
     And User will reach the document template update screen
     Then Verify renaming of Legal term to document terms
 
+@TC-2491
   Scenario: Validate renaming while comparing Draft Document.
     Given User is on Document Page
     When User set the filter on the all document screen

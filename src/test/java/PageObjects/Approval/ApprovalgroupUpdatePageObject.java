@@ -29,7 +29,7 @@ import java.util.Map;
 public class ApprovalgroupUpdatePageObject extends PageObject {
     Actions act=new Actions(getDriver());
     @FindBy(xpath = "//div[@class='header'][text()='Update approval group']")
-    private WebElementFacade updateapprocalgrp_txt;
+    private WebElementFacade updateapprovalgrp_txt;
 
     @FindBy(xpath = "//input[@placeholder='Search by Email id' or @placeholder='Search by email id']")
 
@@ -47,12 +47,15 @@ public class ApprovalgroupUpdatePageObject extends PageObject {
     @FindBy(xpath = "//div[@class='ops-list']/p[text()='No Record Found']")
     private WebElementFacade norecordsfoundtxt;
 
+    @FindBy(xpath = "//div[@class='Toastify__toast-body']//div[2]")
+    private WebElementFacade approvalGroupNotification;
+
     public void checkifonupdatescreen(){
         try {
 
             withAction().pause(Duration.ofSeconds(4)).build().perform();
-            updateapprocalgrp_txt.waitUntilVisible();
-            Assert.assertTrue(updateapprocalgrp_txt.isVisible());}
+            updateapprovalgrp_txt.waitUntilVisible();
+            Assert.assertTrue(updateapprovalgrp_txt.isVisible());}
         catch (AssertionError e){
             log.error("Unable to verify whether on the update screen -->"+e);
             Assert.fail();

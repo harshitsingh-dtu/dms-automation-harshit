@@ -2,6 +2,7 @@
 @ProductGroupDelete @DMS-2109
 Feature: Product Group Delete functionality with empty and product lines data.
 
+@TC-2699,TC-2700
 Scenario:User creates an empty product group, delete it and recreates the same
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on Create Product Group
@@ -33,6 +34,7 @@ Scenario:User creates an empty product group, delete it and recreates the same
         | Product group       |
         | Test_Automation_Empty_TBD |
 
+ @TC-2701,2702
 Scenario:User selects an existing empty product group, delete it and validates the same
     Given User is on the Dashboard page and navigate to Product Group
     Then User clicks on search for the product group to update
@@ -96,6 +98,7 @@ Scenario:User creates a product group with data, delete it and recreates the sam
         | Product group             |
         | Test_Automation_TBD       |
 
+@TC-2697,2698
 Scenario:User selects an existing product group with data, delete it and validates the same
     Given User is on the Dashboard page and navigate to Product Group
     Then User clicks on search for the product group to update

@@ -35,7 +35,7 @@ Feature: User Management validation workflows for listing screen
     Given User is on the User onboarding screen
     Then User can see showing page
     And User can see Records per page
-    And User can see Current read count
+    And User can see Total record count
     And when the user is on the first page then prev button should be disabled
     And when the user is on the last page then next button should be disabled
 

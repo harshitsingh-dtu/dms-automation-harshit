@@ -7,6 +7,7 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import net.serenitybdd.core.pages.PageObject;
+import org.junit.Assert;
 
 import java.util.List;
 
@@ -40,6 +41,19 @@ public class ApprovalgroupsUpdateStep extends PageObject {
     @And("User will submit the changes after adding users to the approval group")
     public void user_will_submit_the_changes_after_adding_users_to_the_approval_group()  {
         approvalgroupUpdatePageObject.submitchanges();
+
+    }
+
+    @And("User validates approval group notification and lands on approval group page")
+    public void user_validates_approval_group()  {
+        approvalgroupUpdatePageObject.getApprovalGroupNotification().waitUntilVisible();
+        Assert.assertEquals("User added successfully",approvalgroupUpdatePageObject.getApprovalGroupNotification().getText());
+
+    }
+    @And("User validates approval group created successfully notification")
+    public void user_validates_approval_group_created_successfully()  {
+        approvalgroupUpdatePageObject.getApprovalGroupNotification().waitUntilVisible();
+        Assert.assertEquals("Approval group created successfully",approvalgroupUpdatePageObject.getApprovalGroupNotification().getText());
 
     }
 }

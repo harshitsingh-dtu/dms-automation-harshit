@@ -17,10 +17,10 @@ public class ApprovalMatrixCreateStep extends PageObject {
         approvalMatrixPageObject.navigateToApprovalMatrixListingScreen();
         approvalMatrixPageObject.checkifcreateApprovalMatrixbtn();
         Assert.assertTrue(approvalMatrixPageObject.getCreate_btn().isVisible());
-        approvalMatrixPageObject.clickcreatebtn();
+        approvalMatrixPageObject.getCreate_btn().click();
         Assert.assertTrue(approvalMatrixCreatePageObject.getCreatenewapprovalmatrix_txt().isVisible());
     }
-    @Then("user can see and able to fill organization filter,LEI filter,org type filter,doc type filter in all the fields")
+    @Then("user validates and fills the organization filter,LEI filter,org type filter,doc type filter on create approval matrix screen")
     public void user_will_perform_actionsthen_user_can_see_and_able_to_fill_in_all_the_fields(DataTable table)  {
         approvalMatrixCreatePageObject.checkiforganizationfilter_and_type(table);
         approvalMatrixCreatePageObject.checkifDoctypefilter_and_type(table);
@@ -32,17 +32,20 @@ public class ApprovalMatrixCreateStep extends PageObject {
         approvalMatrixCreatePageObject.checkifcancalbtn();
     }
 
-    @And("^User can see the submit button on the create approval matrix screen$")
-    public void user_can_see_the_submit_button_on_the_create_approval_matrix_screen() {
-        approvalMatrixCreatePageObject.checkifsubmitbtn();
+    @And("^User can see the next button on the create approval matrix screen$")
+    public void user_can_see_the_next_button_on_the_create_approval_matrix_screen() {
+        approvalMatrixCreatePageObject.checkifnextbtn();
     }
     @And("^User can see and click the next button on the create approval matrix screen$")
     public void user_can_see_and_click_the_next_button_on_the_create_approval_matrix_screen()  {
-        approvalMatrixCreatePageObject.checkifsubmitbtn();
         approvalMatrixCreatePageObject.click_next_btn();
     }
     @Then("^User will search for the approval group to be removed from approval matrix and remove it$")
     public void user_will_search_for_the_approval_group_to_be_removed_from_approval_matrix_and_remove_it(DataTable table) {
         approvalMatrixCreatePageObject.remove_approval_group(table);
+    }
+    @Then("^User validates the Approval matrix already exists message$")
+    public void approval_matrix_already_exists() {
+    Assert.assertTrue(approvalMatrixCreatePageObject.getMatrix_already_exists().waitUntilVisible().isDisplayed());
     }
 }

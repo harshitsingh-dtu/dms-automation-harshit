@@ -60,13 +60,12 @@ public class ApprovalgroupCreatePageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {groupname_box.waitUntilClickable();
-//            groupname_box.type(dataTable.get("group name")+java.time.LocalTime.now().getHour());
-            withAction().moveToElement(groupname_box).click().sendKeys(dataTable.get("group name")+ LocalDate.now()).pause(Duration.ofSeconds(5)).build().perform();
+            withAction().moveToElement(groupname_box).click().sendKeys(dataTable.get("group name")).pause(Duration.ofSeconds(5)).build().perform();
         }
         catch (Exception e){log.error("user is unable to input the group name -->"+e);
             Assert.fail();}
     }
-    public void user_generates_the_group_name(DataTable groupname){
+    public void user_generates_unique_group_name(DataTable groupname){
         List<Map<String, String>> data = groupname.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
@@ -81,6 +80,7 @@ public class ApprovalgroupCreatePageObject extends PageObject {
         approvalGroupPage.waitUntilVisible();
         Searchbar.waitUntilClickable().type(approvalgroup.get(1)+randomStr);
         approvalGroupName.waitUntilVisible();
+        act.pause(Duration.ofSeconds(3)).build().perform();
         return(approvalgroup.get(1)+randomStr);
     }
 

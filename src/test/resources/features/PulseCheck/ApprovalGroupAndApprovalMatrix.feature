@@ -16,7 +16,7 @@ Scenario: User creates an approval group with Users and add it to the approval m
     And User validates for the Approval group name
         |group name|
         |Automation|
-    Then user opens approval matrix screen
+    Then user is on approval matrix listing screen
     When user searches for a approval matrix
         |approval matrix|
         |OSTTRA  |
@@ -27,6 +27,7 @@ Scenario: User creates an approval group with Users and add it to the approval m
     Then user will select document action and approval groups
         | Document Action    | approval groups |
         | New Document       | Automation|
+    And user will submit
     And user will be able to see create approval matrix button
 
 

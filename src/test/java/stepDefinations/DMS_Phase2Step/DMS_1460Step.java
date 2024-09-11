@@ -243,10 +243,6 @@ public class DMS_1460Step extends PageObject {
     public void User_can_see_Records_Per_Page(){
         Assert.assertTrue(DMS1460UserManagementDocTypeUIChangesPageObject.getRecords_per_page_value().isVisible());
     }
-    @And("User can see Current Read Count")
-    public void User_can_see_Current_Read_Count(){
-        Assert.assertTrue(DMS1460UserManagementDocTypeUIChangesPageObject.getCurrent_record_page_value().isVisible());
-    }
     @And("when the User is on the first page then prev button should be disabled")
     public void when_the_User_is_on_the_first_page_then_prev_button_should_be_disabled(){
         DMS1460UserManagementDocTypeUIChangesPageObject.check_previous_page_btn();

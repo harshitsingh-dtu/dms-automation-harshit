@@ -8,10 +8,10 @@ Feature: Validate Revised side menu
     When  User clicks on Menu bar on Dashboard
     Then  Validate osttra details in bottom
 
-  Scenario: Verify renaming of dashboard of overview
+  Scenario: Verify the dashboard in side menu
     Given User has logged in using the credentials
     When  User clicks on Menu bar on Dashboard
-    Then  Validate renaming of dashboard to overview
+    Then  Validate the dashboard
 
   Scenario: Verify about osttra option under help section
     Given User has logged in using the credentials

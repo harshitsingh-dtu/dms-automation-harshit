@@ -27,15 +27,26 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
 
     @FindBy(xpath = "//div[text()='Organisation name']")
     private WebElementFacade organisation_name;
+    @FindBy(xpath = "//div[text()='Organisation name']/following-sibling::div")
+    private WebElementFacade orgNameValue;
 
-    @FindBy(xpath = "//div[text()='LEIs']")
-    private WebElementFacade LEIs_name;
+    @FindBy(xpath = "//div[text()='Legal entity name']")
+    private WebElementFacade LEI_name;
+    @FindBy(xpath = "//div[text()='Legal entity name']/following-sibling::div")
+    private WebElementFacade LEI_Value;
 
     @FindBy(xpath = "//div[text()='Org type']")
     private WebElementFacade orgtype_name;
+    @FindBy(xpath = "//div[text()='Org type']/following-sibling::div")
+    private WebElementFacade orgtype_value;
 
     @FindBy(xpath = "//div[text()='Doc type']")
     private WebElementFacade doctype_name;
+    @FindBy(xpath = "//div[text()='Doc type']/following-sibling::div")
+    private WebElementFacade doctype_value;
+
+    @FindBy(xpath = "//div[@class='info-label']")
+    private List<WebElementFacade> approvalmatrixDetails;
 
     @FindBy(xpath = "//tr[1]//button[text()='Update']")
     private WebElementFacade update_btn;
@@ -49,6 +60,8 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
     private WebElementFacade approvalGroups_filter_txt;
     @FindBy(xpath = "//input[@placeholder='Search and select action']")
     private WebElementFacade approvalGroups_filter;
+    @FindBy(xpath = "//div[@class='selected-values-container']//following-sibling::input")
+    private WebElementFacade approvalGroups_tap;
     @FindBy(xpath = "//button[normalize-space()='+Add']")
     private WebElementFacade add_btn;
     @FindBy(xpath = "//button[normalize-space()='Cancel']")
@@ -65,10 +78,9 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
             act.moveToElement(documentAction_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("Document Action")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             approvalGroups_filter_txt.isVisible();
             Assert.assertTrue(approvalGroups_filter_txt.isVisible());
-            act.moveToElement(approvalGroups_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("approval groups")+randomStr).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            act.moveToElement(approvalGroups_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("approval groups")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            approvalGroups_tap.click();
             add_btn();
-            submit_btn.waitUntilVisible().click();
-
         }catch (Exception e){
             log.error("Not able to add Approval groups to Approval matrix"+e);
             Assert.fail();
@@ -114,5 +126,22 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
 
         }
     }
+    public boolean validateApprovalMatrixInfo(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
 
+        if(orgNameValue.getText().equalsIgnoreCase(dataTable.get("Organisation name")))
+        {
+            doctype_value.getText().equalsIgnoreCase(dataTable.get("Doc type"));
+            LEI_Value.getText().equalsIgnoreCase(dataTable.get("Legal entity name"));
+            orgtype_value.getText().equalsIgnoreCase(dataTable.get("Org type"));
+            return true;
+        }
+        else{
+            return false;
+        }
+
+
+    }
 }

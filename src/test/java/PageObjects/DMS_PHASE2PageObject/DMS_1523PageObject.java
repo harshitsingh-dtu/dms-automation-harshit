@@ -44,6 +44,8 @@ public class DMS_1523PageObject extends PageObject {
 
     @FindBy(xpath = "//input[@placeholder='Search by organisation name']")
     private WebElementFacade searchBar;
+    @FindBy(xpath = "//table[@class=\"csm_standard_table undefined\"]//tbody//tr//td[1]")
+    private WebElementFacade searchedresult_grpname;
 
     @FindBy(xpath = "//tr//th//div[text()='Organisation name']")
     private WebElementFacade organizationName_col;

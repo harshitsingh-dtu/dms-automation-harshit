@@ -47,14 +47,13 @@ public class GlobalData extends PageObject {
 
     DMS_1523PageObject dms1523PageObject;
 
+    boolean result =false;
 
     @Given("Check required approval group exist or not")
     public void Check_required_approval_group_exist_or_not(DataTable table) {
             approvalgroupPageObject.navigateToApprovalgrpScreen();
-            approvalgroupPageObject.checkSearchBar(table);
-            boolean result = approvalgroupPageObject.checkSearchResultsstatus();
-           System.out.println(result);
-        if (result==true){
+            result = approvalgroupPageObject.checkSearchBar(table);
+        if (result){
             log.info("Approval group already present");
         }
         else {
@@ -70,15 +69,14 @@ public class GlobalData extends PageObject {
         }
         }
 
-
     @Given("Check required product group exist or not")
     public void Check_required_product_group_exist_or_not(DataTable table) {
         documentPageObject.clickMenuButton();
         productGroupValidationPageObject.clickProductGroupTab();
         act.pause(Duration.ofSeconds(2)).build().perform();
         productGroupUpdatePageObject.clickProductGroupSearch_bar(table);
-        boolean result = productGroupUpdatePageObject.checkresult();
-        if (result==true){
+        result = productGroupUpdatePageObject.checkresult();
+        if (result){
             log.info("product group already present");
         }
         else {
@@ -98,8 +96,8 @@ public class GlobalData extends PageObject {
         currencygroupPageObject.navigateToCurrencyscreen();
         currencygroupPageObject.checkifonCurrencygrpscreen();
         currencygroupPageObject.clickCurrencyGroupSearch_bar(table);
-        boolean result = currencygroupPageObject.checkCurrencyResult();
-        if (result==true){
+        result = currencygroupPageObject.checkCurrencyResult();
+        if (result){
             log.info("currency group already present");
         }
         else {
@@ -116,8 +114,8 @@ public class GlobalData extends PageObject {
         currencygroupPageObject.navigateToCurrencyscreen();
         currencygroupPageObject.navigatetoCurrencyPairgroupscreen();
         currencygroupPageObject.clickCurrencyGroupSearch_bar(table);
-        boolean result = currencygroupPageObject.checkCurrencyResult();
-        if (result==true){
+        result = currencygroupPageObject.checkCurrencyResult();
+        if (result){
             log.info("currency pair group already present");
         }
         else {
@@ -134,9 +132,9 @@ public class GlobalData extends PageObject {
         documentPageObject.clickMenuButton();
         documentTemplatePageObject.clickDocumentTemplateTab();
         documentTemplatePageObject.clickTemplateGroupSearch_bar(table);
-        boolean result = documentTemplatePageObject.checkTemplateResult();
+        result = documentTemplatePageObject.checkTemplateResult();
         System.out.println(result);
-        if (result==true){
+        if (result){
             log.info("Document template already present");
         }
         else {
@@ -166,11 +164,8 @@ public class GlobalData extends PageObject {
         dms2198PageObject.select_docTypeDropdown();
         dms2198PageObject.selectLei_PBDropdown(table);
         dms2198PageObject.selectLei_ClientDropdown(table);
-        boolean result = dms2198PageObject.getNoRecord().contains(containsText("No Record Found"));
-        System.out.println(result);
-        if (result == false) {
-        log.info("Document template already present");
-        } else {
+        result = dms2198PageObject.getNoRecord().containsText("No Record Found");
+        if (result) {
             dms2198PageObject.getCreateNewTemplate_btn().click();
             withAction().pause(Duration.ofSeconds(3)).build().perform();
             dms2198PageObject.select_CreateDocType();
@@ -181,6 +176,8 @@ public class GlobalData extends PageObject {
             dms2198PageObject.addFund();
             dms2198PageObject.select_allYesOptions();
             dms2198PageObject.getSubmit_btn().click();
+        } else {
+            log.info("Document template already present");
         }
     }
 
@@ -190,9 +187,8 @@ public class GlobalData extends PageObject {
         dms1523PageObject.selectLEI(table);
         dms1523PageObject.checkIfOrgTypeFilter_and_type(table);
         dms1523PageObject.checkIfDocTypeFilter_and_type(table);
-        boolean result = dms2198PageObject.getNoRecord().contains(containsText("No Record Found"));
-        System.out.println(result);
-        if (result == false) {
+        result = dms1523PageObject.getSearchedresult_grpname().getText().equalsIgnoreCase(dms1523PageObject.getSelectLEI().getAttribute("value"));
+        if (result) {
             log.info("APPROVAL matrix already present");
         } else {
             approvalMatrixPageObject.clickcreatebtn();
@@ -204,9 +200,6 @@ public class GlobalData extends PageObject {
             dms1523PageObject.getNext_btn().click();
             withAction().pause(Duration.ofSeconds(4)).build().perform();
             approvalMatrixUpdatePageObject.typeDocumentActionandapprovalgroup(table);
-
-
-
         }
     }
 

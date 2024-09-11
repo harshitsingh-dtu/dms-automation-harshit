@@ -3,6 +3,7 @@ package stepDefinations.ApprovalMatrix;
 import PageObjects.Approval.ApprovalMatrixCreatePageObject;
 import PageObjects.Approval.ApprovalMatrixPageObject;
 import PageObjects.Approval.ApprovalMatrixUpdatePageObject;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -20,14 +21,9 @@ public class ApprovalMatrixStep extends PageObject {
     @Given("user is on approval matrix listing screen")
     public void user_is_on_approval_matrix_listing_screen(){
         approvalMatrixPageObject.navigateToApprovalMatrixListingScreen();
-        Assert.assertTrue(approvalMatrixPageObject.getApprovalMatrix_txt().isVisible());
+        Assert.assertTrue(approvalMatrixPageObject.getApprovalMatrix_txt().getText().equalsIgnoreCase("Approval matrix"));
     }
 
-    @Given("user opens approval matrix screen")
-    public void user_opens_approval_matrix_screen(){
-        approvalMatrixPageObject.OpenApprovalMatrixScreen();
-        Assert.assertTrue(approvalMatrixPageObject.getApprovalMatrix_txt().isVisible());
-    }
     @Then("user will be able to see create approval matrix button")
     public void user_will_be_able_to_see_create_approval_matrix_button(){
         approvalMatrixPageObject.getCreate_btn().waitUntilVisible();
@@ -52,14 +48,9 @@ public class ApprovalMatrixStep extends PageObject {
         approvalMatrixPageObject.searchapprovalMatrix(approvaMatrix);
     }
 
-    @Then("^corresponding search is shown on the listing page$")
-    public void corresponding_search_is_shown_on_the_listing_page()  {
-        approvalMatrixPageObject.check_searchedapprovalMatrix();
-    }
-
     @And("^when clicked, user redirects to the create screen$")
     public void when_clicked_user_redirects_to_the_create_screen() {
-        approvalMatrixPageObject.clickcreatebtn();
+        approvalMatrixPageObject.getCreate_btn().click();
         Assert.assertTrue(approvalMatrixCreatePageObject.getCreatenewapprovalmatrix_txt().isVisible());
 
     }
@@ -69,9 +60,26 @@ public class ApprovalMatrixStep extends PageObject {
     }
 
     @And("^when clicked, user redirects to the update screen$")
-    public void when_clicked_user_redirects_to_the_update_screen() throws Throwable {
+    public void when_clicked_user_redirects_to_the_update_screen() {
         approvalMatrixPageObject.clickupdatebtn();
         Assert.assertTrue(approvalMatrixUpdatePageObject.getUpdate_approval_matrix_header_text().isVisible());
 
+    }
+    @And("^user searches for a approval matrix and validates the results$")
+    public void search_and_validate(DataTable table){
+      Assert.assertTrue(approvalMatrixPageObject.searchApprovalMatrix(table));
+    }
+    @And("^User validates all the Approval Matrix for the Org type searched$")
+    public void validateOrgTypeResults(){
+        Assert.assertTrue(approvalMatrixPageObject.ValidateOrgTyperesults());
+    }
+
+    @And("^User validates the approval matrix notification for Approval Group$")
+    public void validateApprovalmatrixNotification(){
+        Assert.assertTrue(approvalMatrixPageObject.validateNotification());
+    }
+    @And("^User gets the notification that group mapping already exist$")
+    public void validateMappingExistsNotification(){
+        Assert.assertTrue(approvalMatrixPageObject.getGroupMappingAlreadyExists().waitUntilVisible().isDisplayed());
     }
 }

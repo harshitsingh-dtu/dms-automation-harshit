@@ -49,7 +49,8 @@ public class ApprovalMatrixCreatePageObject extends PageObject {
     private WebElementFacade next_btn;
     @FindBy(xpath = "//button[normalize-space()='Cancel']")
     private WebElementFacade cancel_btn;
-
+    @FindBy(xpath = "//div[contains(text(),'Approval Matrix already exists. ')]")
+    private WebElementFacade matrix_already_exists;
 
 
     public void checkiforganizationfilter_and_type(DataTable organizationfilter){
@@ -58,7 +59,7 @@ public class ApprovalMatrixCreatePageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             organization_filter_txt.waitUntilVisible();
-            act.moveToElement(organization_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("organisation name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().moveToElement(organization_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("organisation name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.error("unable to input in the organization filter-->"+e);
             Assert.fail();
@@ -71,7 +72,7 @@ public class ApprovalMatrixCreatePageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             LEI_filter_txt.waitUntilVisible();
-            act.moveToElement(LEI_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("LEI filter")).pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().moveToElement(LEI_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("LEI filter")).pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.error("Unable to input in the lei filter-->"+e);
             Assert.fail();
@@ -85,7 +86,7 @@ public class ApprovalMatrixCreatePageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             orgtype_filter_txt.waitUntilVisible();
-            act.moveToElement(orgtype_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("org type filter")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().moveToElement(orgtype_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("org type filter")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.error("Unable to input in the org type filter-->"+e);
             Assert.fail();
@@ -99,7 +100,7 @@ public class ApprovalMatrixCreatePageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             doctype_filter_txt.waitUntilVisible();
-            act.moveToElement(doctype_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("doc type filter")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().moveToElement(doctype_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("doc type filter")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.error("unable to input in the doc type filter-->"+e);
             Assert.fail();
@@ -110,7 +111,7 @@ public class ApprovalMatrixCreatePageObject extends PageObject {
     public void checkifcancalbtn(){
         Assert.assertTrue(cancel_btn.isVisible());
     }
-    public void checkifsubmitbtn(){
+    public void checkifnextbtn(){
         Assert.assertTrue(next_btn.isVisible());
     }
     public void click_next_btn(){
