@@ -270,7 +270,7 @@ public class DMS_1570PageObject extends PageObject {
     @FindBy(xpath = "//div[contains(@class, 'rule-container')][1]//input[@type='number']")
     private WebElementFacade valuefor_fornewdocument_Schedule;
 
-    @FindBy(xpath = "//input[@class=\"duration-value\"]")
+    @FindBy(xpath = "//div[contains(@class, 'rule-container')][2]//input[@type='number']")
     private WebElementFacade valuefor_foramendment_Schedule;
 
     @FindBy(xpath = "//div[contains(@class, 'rule-container')][3]//input[@type='number']")
