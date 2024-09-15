@@ -35,8 +35,8 @@ public class DocumentTemplateUpdatePageObject extends PageObject {
     private WebElementFacade approvalWorkflow_btn;
     @FindBy(xpath = "//button[text()=\"Enforcement rule\"]")
     private WebElementFacade enforcementRules_btn;
-    @FindBy(xpath = "//button[text()='Legal term']")
-    private WebElementFacade LegalTerm_btn;
+    @FindBy(xpath = "//button[text()='Document terms']")
+    private WebElementFacade DocumentTerm_btn;
     @FindBy(xpath = "//*[contains(text(),'For new document')]")
     private WebElementFacade fornewdocument_txt;
     @FindBy(xpath = "//div[@class='rule-container'][1]//div[@class='radio-input']//label[text()='Immediate']")
@@ -74,7 +74,7 @@ public class DocumentTemplateUpdatePageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             searchbydocumentname.waitUntilVisible();
-            withAction().moveToElement(searchbydocumentname).click().sendKeys(dataTable.get("Document Name")+ LocalDate.now()).pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(searchbydocumentname).click().sendKeys(dataTable.get("Document Name")).pause(Duration.ofSeconds(2)).build().perform();
         } catch (Exception e) {
             log.info("Unable to input into Template Name-->" + e);
             Assert.fail();
@@ -163,7 +163,7 @@ public class DocumentTemplateUpdatePageObject extends PageObject {
             Assert.assertEquals("Document template information",documentTemplateInfo.getText().trim());
             Assert.assertTrue(approvalWorkflow_btn.isVisible());
             Assert.assertTrue(enforcementRules_btn.isVisible());
-            Assert.assertTrue(LegalTerm_btn.isVisible());
+            Assert.assertTrue(DocumentTerm_btn.isVisible());
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             log.info("Successfully validated the template update screen");
         }
