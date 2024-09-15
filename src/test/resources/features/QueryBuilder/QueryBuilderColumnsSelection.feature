@@ -1,14 +1,43 @@
-@smoke @querybuildercolumn
-@dmsphase1
+@QueryBuilder @QueryBuilderColumnsSelection
 @document_type=4-way
+
 Feature: Workflow for Query Builder Columns Selection
 
-  Scenario: User is able to validate the Column Selection in Query Builder
+@TC-1569
+Scenario: User is able to validate the Column Selection in Query Builder
+  Given User is on Document Page
+  When User clicks on Column Selection button
+  And User will search for column, selects it if not already selected and validates the same on Document listing screen
+    | Column Name    |
+    | Document Action |
+
+@TC-1939
+  Scenario: Validate the data for doc type 4 way with both org type EB filters from the column selection
     Given User is on Document Page
-    When User is able to select Columns Selections
-    Then User Enter the required column to be selected
-      | Column Text     |
-      | Document action |
-    And User verifies the same column in the document screen
-      | Column Text     |
-      | Document Action |
+    When User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name    |
+      | Document Type  |
+      | EB-1 LEI ID    |
+      | EB-1 Legal Entity Name     |
+    And user will select Column Values on Document listing screen
+      |Column Name            |value               |
+      |Document Type          |4 way               |
+      |EB-1 Legal Entity Name |CITIGROUP INC.      |
+    Then User validates no record found
+
+
+@TC-1940
+  Scenario: Validate the data for doc type DN with both org type EB filters from the column selection
+    Given User is on Document Page
+    When User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name    |
+      | Document Type  |
+      | EB-1 LEI ID    |
+      | EB-1 Legal Entity Name     |
+    And user will select Column Values on Document listing screen
+      |Column Name            |value               |
+      |Document Type          |DN                  |
+      |EB-1 Legal Entity Name |CITIGROUP INC.      |
+    Then User validates results are displayed

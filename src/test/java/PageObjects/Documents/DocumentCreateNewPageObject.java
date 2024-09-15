@@ -209,6 +209,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade approvalGroupDropDown;
     @FindBy(xpath = "//button[text()='Approve']")
     private WebElementFacade approveButton;
+    @FindBy(xpath = "//table[@class='doc-table']//tr[1]//td[2]")
+    private WebElementFacade docVersionID;
 
     public void clickNewDocument(){
         createNewDocument.waitUntilVisible();

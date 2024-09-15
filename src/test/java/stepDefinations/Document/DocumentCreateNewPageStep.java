@@ -40,6 +40,10 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.validateDocType();
         Assert.assertTrue(documentCreateNewPageObject.getDocTypeValue().isDisplayed());
     }
+    @Then("User validates the document version ID")
+    public void user_validate_docVersionID(List<String> docVersionID) {
+        Assert.assertTrue(documentCreateNewPageObject.getDocVersionID().getText().contains(docVersionID.get(1)));
+    }
     @Then("User validate the allowed currency")
     public void user_validate_allowedCurrency() {
         documentCreateNewPageObject.validateAllowedCurrency();

@@ -6,20 +6,32 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
+import org.junit.Assert;
+
 import java.time.Duration;
+import java.util.List;
+
 public class QueryBuilderColumnsStep extends PageObject {
     QueryBuilderColumnsPageObject queryBuilderColumnsPageObject;
-    @When("User is able to select Columns Selections")
+    @When("User clicks on Column Selection button")
     public void user_is_able_to_select_columns_selections() {
-        queryBuilderColumnsPageObject.selectColumns();
+        queryBuilderColumnsPageObject.getColumnsSelection_btn().waitUntilVisible().click();
     }
-    @Then("User Enter the required column to be selected")
-    public void user_enter_the_required_column_to_be_selected(DataTable table) {
+    @Then("User will search for column, selects it if not already selected and validates the same on Document listing screen")
+    public void user_enter_the_required_column_to_be_selected(List<String> columns) {
         queryBuilderColumnsPageObject.selectSearchBar();
-        queryBuilderColumnsPageObject.columnText_search(table);
+        queryBuilderColumnsPageObject.columnText_search(columns);
+        Assert.assertTrue(queryBuilderColumnsPageObject.verifyColumn(columns));
     }
-    @And("User verifies the same column in the document screen")
-    public void user_verifies_the_same_column_in_the_document_screen(DataTable table) {
-        queryBuilderColumnsPageObject.verifyColumn(table);
+    @And("user will select Column Values on Document listing screen")
+    public void user_will_select_LEIsfor_the_filter(DataTable table){
+        queryBuilderColumnsPageObject.filterAndSelectColumnValues(table);
+
+    }
+    @And("User validates results are displayed")
+    public void validate_filter_result(){
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+       Assert.assertTrue(queryBuilderColumnsPageObject.getFilterResults().getText().equalsIgnoreCase("DN"));
+
     }
 }
