@@ -57,7 +57,7 @@ public class DocumentPageStep extends PageObject {
             log.info("Search results is displayed successfully");
 
         }catch (Exception e){
-            if (documentPageObject.getDocument_not_found().isVisible()){
+            if (documentPageObject.getTrack_screen_norecordfound().isVisible()){
 
             }
             else {

@@ -49,9 +49,21 @@ public class BasicFilteringStep extends PageObject {
         basicFilteringPageObject.check_if_filterAllowedcurrency_and_type(datatable);
     }
 
+    @And("^User is validates the Allowed currency filter values$")
+    public void validates_allowed_currency_filter_values() {
+        Assert.assertTrue(basicFilteringPageObject.allowed_currency_values());
+    }
+
     @And("^User is able to type into Document type filter$")
     public void user_is_able_to_type_into_document_type_filter(DataTable datatable) {
         basicFilteringPageObject.check_if_filterDocumenttype_and_type(datatable);
+    }
+
+    @Then("If user enter partial input user should get Output accordingly")
+    public void if_user_enter_partial_input_user_should_get_result_accordingly(DataTable dataTable)
+    {
+        basicFilteringPageObject.Check_doc_type_input_box_case_sensitivity(dataTable);
+
     }
 
     @And("^User is able to type into Document initiator filter$")

@@ -77,8 +77,6 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade enforceammendment;
     @FindBy(xpath = "//*[contains(@id, 'Immediate3')]")
     private WebElementFacade enforcetermination;
-    @FindBy(xpath = "//button[text()=\"Legal term\"]")
-    private WebElementFacade legalTerms_btn;
     @FindBy(xpath = "//*[@id='editor-container']/div/div[2]/div[2]/div")
     private WebElementFacade textboxLegalTerms;
     @FindBy(xpath = "//button[text()=\"Auth Scope\"]")
@@ -774,7 +772,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         Assert.assertEquals("+ Notification recipient email ID",lite_text);
     }
     public void refresh_and_validate(){
-        act.pause(Duration.ofSeconds(60)).build().perform();
+        withAction().pause(Duration.ofSeconds(60)).build().perform();
         getDriver().navigate().refresh();
         act.pause(Duration.ofSeconds(5)).build().perform();
         String doc_status = status.getText();

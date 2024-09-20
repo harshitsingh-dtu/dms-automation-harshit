@@ -28,7 +28,7 @@ public class QueryBuilderColumnsStep extends PageObject {
         queryBuilderColumnsPageObject.filterAndSelectColumnValues(table);
 
     }
-    @And("User validates results are displayed")
+    @And("User validates DN Documents are displayed")
     public void validate_filter_result(){
         withAction().pause(Duration.ofSeconds(3)).build().perform();
        Assert.assertTrue(queryBuilderColumnsPageObject.getFilterResults().getText().equalsIgnoreCase("DN"));

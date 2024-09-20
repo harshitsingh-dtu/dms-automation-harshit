@@ -38,13 +38,16 @@ public class DocumentPageObject extends PageObject {
     @FindBy(xpath = "//div[@class='title']")
     private WebElementFacade document_text;
 
+    @FindBy(xpath = "//tbody//tr[1]/td[1]")
+    private WebElementFacade firstRow;
     @FindBy(xpath = "//button[text()='Bulk Action']")
     private WebElementFacade bulkaction_btn;
     @FindBy(xpath = "//button[text()='+ Create new document']")
     private WebElementFacade createnewdocument_btn;
     @FindBy(xpath = "//div[@class='doc-dt-actions']")
     private WebElementFacade querybuilder_container;
-
+    @FindBy(xpath = "//div[@class='reload-icon-container']")
+    private WebElementFacade refreshButton;
     @FindBy(xpath = "//div[@class='kpi-container']//div//h4[text()='Pending Approval']")
     private WebElementFacade pending_approval_container;
     @FindBy(xpath = "//input[@placeholder='Search with document & version ID']")
@@ -170,8 +173,6 @@ public class DocumentPageObject extends PageObject {
     @FindBy(xpath = "//div[@role='dialog']//button[text()='Yes']")
     private WebElementFacade YES_Btn_confirm_delete_document;
 
-    @FindBy(xpath = "//div[text()='No Record Found']")
-    private WebElementFacade document_not_found;
     @FindBy(xpath = "//div//label[text()='Version Compare']")
     private WebElementFacade comparescreen_title;
     @FindBy(xpath = "//div[@class='preview-container']//span[text()='Enforced version']")
@@ -303,7 +304,7 @@ public class DocumentPageObject extends PageObject {
     public void verifyDocumentText(){
         Serenity.reportThat("Document page is visible and verified with Document Text",
                 () -> Assert.assertTrue(document_text.isVisible()));
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         log.info("User is navigated to document page");
     }
     public void checkifBasicfilters(){

@@ -9,6 +9,7 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import lombok.extern.slf4j.Slf4j;
+import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.interactions.Actions;
@@ -19,7 +20,7 @@ import java.util.List;
 import static net.thucydides.core.webdriver.ThucydidesWebDriverSupport.getDriver;
 
 @Slf4j
-public class DocumentSingleEditStep {
+public class DocumentSingleEditStep extends PageObject {
     Actions act=new Actions(getDriver());
     DocumentPageObject documentPageObject;
     DocumentSingleEditPageObject documentSingleEditPageObject;
@@ -78,6 +79,29 @@ public class DocumentSingleEditStep {
     @And("^Search for document on the all document screen$")
     public void search_for_document_on_the_all_document_screen(DataTable table) {
         documentPageObject.search_document(table);
+    }
+
+    @Then("User deletes the document if it exists")
+    public void user_is_able_to_verify_the_current_status_of_the_document() {
+        if(documentPageObject.getFirstRow().getText().contains("DN-"))
+        {
+            documentPageObject.getDocumentdelete_btn().click();
+            documentPageObject.getYES_Btn_confirm_delete_document().waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            documentPageObject.getTrack_screen_norecordfound().isVisible();
+        }
+        else {
+            log.info("No Record found");
+        }
+    }
+    @Then("^user validates the document is created")
+    public void documentexists()  {
+        Assert.assertTrue(documentPageObject.getFirstRow().getText().contains("DN-"));
+    }
+    @Then("^User refreshes the document screen$")
+    public void refreshDocumentScreen()  {
+        documentPageObject.getRefreshButton().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     @Then("^Edit popup window should appear$")
     public void edit_popup_window_should_appear()  {

@@ -19,7 +19,7 @@ Feature: Validation for Query Builder
       |field|operator|value|
       |Document Type|= |DN|
     Then User clicks on Apply
-    And User validates results are displayed
+    And User validates DN Documents are displayed
 
   @TC-1565
   Scenario: Verify add new query

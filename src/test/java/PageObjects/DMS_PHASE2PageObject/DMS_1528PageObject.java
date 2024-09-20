@@ -336,18 +336,7 @@ public class DMS_1528PageObject extends PageObject{
         }
     }
 
-    public void typetextintoCKEditordocumentcontent(DataTable table){
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try{
-            Assert.assertTrue(Ck_editor.isVisible());
-            withAction().moveToElement(Ck_editor).click().sendKeys(dataTable.get("Document content")).pause(Duration.ofSeconds(2)).build().perform();
-        }catch (Exception e){
-            log.error("Unable to type content in CK Editor-->" + e);
-            Assert.fail();
-        }
-    }
+
 
     public void reachEnforcementrulepage(){
         try{

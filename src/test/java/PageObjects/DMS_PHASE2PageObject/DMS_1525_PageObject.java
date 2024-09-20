@@ -186,26 +186,6 @@ public class DMS_1525_PageObject extends PageObject
         withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
 
-    public void Check_doc_type_input_box_case_sensitivity(DataTable table) {
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String, String> dataTable_map = data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-
-        String partialInputs1;
-        String expectedOutputs1;
-
-        for (int i = 0; i <= 13; i++) {
-            partialInputs1 = dataTable.get("partialInput");
-            expectedOutputs1 = dataTable.get("Output");
-
-            Document_Type_Input.sendKeys(partialInputs1);
-            Assert.assertEquals(expectedOutputs1, SearchedDocType.getText());
-            log.info("Enter value --> " + partialInputs1 + " ---Got output--->");
-            Document_Type_Input.clear();
-        }
-
-    }
-
     public void SearchDocByID(List<String> document_ID) {
 
         withAction().moveToElement(search_documentID).click().sendKeys(document_ID.get(1)).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN).keyDown(Keys.ENTER).build().perform();

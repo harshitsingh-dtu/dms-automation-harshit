@@ -40,4 +40,4 @@ Scenario: User is able to validate the Column Selection in Query Builder
       |Column Name            |value               |
       |Document Type          |DN                  |
       |EB-1 Legal Entity Name |CITIGROUP INC.      |
-    Then User validates results are displayed
+    Then User validates DN Documents are displayed

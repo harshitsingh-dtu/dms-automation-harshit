@@ -71,8 +71,8 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     private WebElementFacade fortermination_immediate;
     @FindBy(xpath = "//input[@placeholder='Duration']")
     private WebElementFacade duration_schedule;
-    @FindBy(xpath = "//div[@role=\"textbox\"]")
-    private WebElementFacade legalTermsTextBox;
+    @FindBy(xpath = "//div[@aria-label='Editor editing area: main']")
+    private WebElementFacade Ck_editor;
     @FindBy(xpath = "//button[text()=\"Submit\"]")
     private WebElementFacade submit_btn;
     @FindBy(xpath = "//button[text()=\"Save as Draft\"]")
@@ -250,29 +250,20 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         next_btn.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(6)).build().perform();
     }
-    public void typeintoLegalTerms(DataTable table) {
+    public void typetextintoCKEditordocumentcontent(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try {
-            withAction().pause(Duration.ofSeconds(6)).build().perform();
-            legalTermsTextBox.waitUntilVisible().click();
-            act.pause(Duration.ofSeconds(2)).build().perform();
-            typeInto(legalTermsTextBox,dataTable.get("Legal Terms"));
-            act.pause(Duration.ofSeconds(2)).build().perform();
-        }catch (Exception e){
-            log.info("unable to input Legal Terms-->"+e);
-            Assert.fail();
-        }
+        withAction().moveToElement(Ck_editor).click().sendKeys(dataTable.get("Document content")).pause(Duration.ofSeconds(2)).build().perform();
     }
     public void validateDocumentTerms() {
         try {
-            legalTermsTextBox.waitUntilVisible().click();
+            Ck_editor.waitUntilVisible().click();
             String inputText = documentTermText.getText();
             Assert.assertEquals("",inputText);
             next_btn.waitUntilClickable().click();
         }catch (Exception e){
-            log.info("unable to input Legal Terms-->"+e);
+            log.info("unable to input Document Terms-->"+e);
             Assert.fail();
         }
     }

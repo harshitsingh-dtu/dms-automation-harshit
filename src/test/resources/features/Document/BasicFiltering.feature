@@ -35,7 +35,7 @@ Feature: Workflow for Basic filtering of Document page
     Given User is on the all document screen
     And User can see the status filter
     Then User is able to type into status filter
-      |filter |
+     |filter |
       |Terminated|
 
   Scenario: User is able to set Document actions on the document screen
