@@ -12,5 +12,4 @@ import org.openqa.selenium.WebDriver;
         tags = "@DocumentCreation",
         glue = "stepDefinations")
 public class UserManagementRunner extends PageObject {
-    WebDriver driver;
 }

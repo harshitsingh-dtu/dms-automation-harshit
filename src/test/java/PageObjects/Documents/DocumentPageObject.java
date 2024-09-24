@@ -124,6 +124,8 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade confirmation_pop_up_approve_btn;
     @FindBy(xpath = "//button[text()='Reject']")
     private WebElementFacade confirmation_pop_up_reject_btn;
+    @FindBy(xpath = "//div[@class='notification-icon profile-icon']")
+    private WebElementFacade notification_icon;
 
     @FindBy(xpath = "//div//label[text()='Document History']")
     private WebElementFacade track_document_history_txt;
@@ -201,7 +203,8 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade aboutpageterms;
     @FindBy(xpath = "//p[text()='Customer support']")
     private WebElementFacade aboutpagesupport;
-
+    @FindBy(xpath = "//div[@class='list']")
+    private WebElementFacade notification_message;
     @FindBy(xpath="//div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")
     private WebElementFacade navigation_btn;
     //    @FindBy(xpath="//input[@placeholder='Select']")
@@ -398,8 +401,8 @@ public class DocumentPageObject extends PageObject {
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             confirmation_pop_up_actingas.click();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            withAction().moveToElement(confirmation_pop_up_actingas).doubleClick().sendKeys(Keys.BACK_SPACE).build().perform();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
+//            withAction().moveToElement(confirmation_pop_up_actingas).doubleClick().sendKeys(Keys.BACK_SPACE).build().perform();
+//            withAction().pause(Duration.ofSeconds(2)).build().perform();
             withAction().moveToElement(confirmation_pop_up_actingas).click().sendKeys(dataTable.get("acting as"),Keys.ARROW_DOWN,Keys.ENTER).pause(Duration.ofSeconds(3)).build().perform();
 //            withAction().pause(Duration.ofSeconds(1)).build().perform();
 //            if (submit_button.isVisible()) {
@@ -511,6 +514,14 @@ public class DocumentPageObject extends PageObject {
             Assert.fail();
         }
     }
+    public void clickNotification_bell(){
+            notification_icon.waitUntilVisible();
+            notification_icon.click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+    public boolean notificationDocumentTerminated_dialogueBox(){
+        return notification_message.getText().contains("Document Terminated Notification");
+        }
 
 //    public void selectActingas(DataTable table){
 //        List<Map<String, String>> data = table.asMaps(String.class, String.class);

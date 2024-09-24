@@ -369,7 +369,14 @@ public class DocumentPageStep extends PageObject {
     public void user_will_select_acting_as_on_the_terminate_confirmation_pop_up(DataTable table){
         documentPageObject.confirmation_popup_actingas(table);
     }
-
+    @And("Click on notification bell icon")
+    public void Click_on_notification_bell_icon(){
+        documentPageObject.clickNotification_bell();
+    }
+    @Then("Check if User will be able to see notification in the dialogue box for terminating the document")
+    public void Check_if_User_will_be_able_to_see_notification_in_the_dialogue_box_for_terminating_the_document(){
+        Assert.assertTrue(documentPageObject.notificationDocumentTerminated_dialogueBox());
+    }
     @And("^User will select Action type on the terminate confirmation pop up$")
     public void user_will_select_action_type_on_the_terminate_confirmation_pop_up(DataTable table){
         documentPageObject.confirmation_popup_actiontype(table);

@@ -69,12 +69,13 @@ public class DocumentCreateNewPageStep extends PageObject {
     @When("User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2")
     public void user_select_parties_as_prime_broker1_client1_prime_broker2_and_client2(DataTable table) {
         documentCreateNewPageObject.clickSelectPartiesAsPB1(table);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         documentCreateNewPageObject.clickSelectPartiesAsClient1(table);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         documentCreateNewPageObject.clickSelectPartiesAsPB2(table);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         documentCreateNewPageObject.clickSelectPartiesAsClient2(table);
-//        documentCreateNewPageObject.randomEnterClient1();
-//        documentCreateNewPageObject.randomEnterPrimeBroker2();
-//        documentCreateNewPageObject.randomEnterClient2();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
     @Then("User clicks on Next button")
     public void user_clicks_on_next_button() {

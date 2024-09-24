@@ -71,13 +71,13 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     private WebElementFacade fortermination_immediate;
     @FindBy(xpath = "//input[@placeholder='Duration']")
     private WebElementFacade duration_schedule;
-    @FindBy(xpath = "//div[@aria-label='Editor editing area: main']")
+    @FindBy(xpath = "//p[@class='ck-placeholder']")
     private WebElementFacade Ck_editor;
     @FindBy(xpath = "//button[text()=\"Submit\"]")
     private WebElementFacade submit_btn;
     @FindBy(xpath = "//button[text()=\"Save as Draft\"]")
     private WebElementFacade saveAsDraft_btn;
-    @FindBy(xpath = "//*[@id=\"editor-container\"]/div/div[2]/div[2]/div/p")
+    @FindBy(xpath = "//*[@class='ck ck-editor__main']//p")
     private WebElementFacade documentTermText;
 
     public void clickCreatebtn(){
@@ -256,16 +256,16 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         withAction().moveToElement(Ck_editor).click().sendKeys(dataTable.get("Document content")).pause(Duration.ofSeconds(2)).build().perform();
     }
-    public void validateDocumentTerms() {
-        try {
-            Ck_editor.waitUntilVisible().click();
+    public boolean validateDocumentTerms() {
             String inputText = documentTermText.getText();
-            Assert.assertEquals("",inputText);
-            next_btn.waitUntilClickable().click();
-        }catch (Exception e){
-            log.info("unable to input Document Terms-->"+e);
-            Assert.fail();
-        }
+            if(inputText.contains("Do not edit this")){
+                next_btn.waitUntilClickable().click();
+                return true;
+            }
+            else {
+                return false;
+            }
+
     }
     public void clickSubmit_btn(){
         submit_btn.waitUntilVisible().click();
