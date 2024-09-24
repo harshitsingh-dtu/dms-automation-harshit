@@ -101,6 +101,15 @@ private WebElementFacade FourWay_PB_Online_button;
     private WebElementFacade side_window;
     @FindBy(xpath = "//div[@role='dialog']//button[text()='Yes']")
     private WebElementFacade confirmation_yes_btn;
+    @FindBy(xpath = "//div[@role='dialog']//button[text()='No']")
+    private WebElementFacade confirmation_no_btn;
+
+    @FindBy(xpath = "//div[text()=\"Are you sure you want to proceed?\"]")
+    private WebElementFacade sureelement;
+    @FindBy(xpath = "//div[contains(text(),'Are you sure you want to proc')]")
+    private WebElementFacade popupelement;
+    @FindBy(xpath = "//div[text()=\"Status Updated successfully\"]")
+    private WebElementFacade successmessage;
 
     @FindBy(xpath = "//div[@class='status-container']//thead//th[1]//button[@value='Lite']")
     private WebElementFacade side_window_PB_Lite_button;
@@ -192,6 +201,7 @@ public void select_doctype_and_checkresult_indoctype_filter(List<String> list){
             Assert.fail();
         }
 }
+
 public void verify_static_information(){
         try {
     List<String> headings= new ArrayList<>();
@@ -289,8 +299,8 @@ public void click_on_random_Organisation_Update_button(){
             else {
                 withAction().moveToElement(FourWay_PB_Lite_button).click().build().perform();
             }
-            confirmation_yes_btn.waitUntilVisible();
-            confirmation_yes_btn.click();
+            confirmation_yes_btn.waitUntilClickable();
+            withAction().moveToElement(confirmation_yes_btn).click().build().perform();
 
         }catch (Exception e){
             log.error(""+e);
@@ -319,8 +329,8 @@ public void click_on_random_Organisation_Update_button(){
             else {
                 withAction().moveToElement(FourWay_Client_Lite_button).click().build().perform();
             }
-            confirmation_yes_btn.waitUntilVisible();
-            confirmation_yes_btn.click();
+            confirmation_yes_btn.waitUntilClickable();
+            withAction().moveToElement(confirmation_yes_btn).click().build().perform();
 
         }catch (Exception e){
             log.error(""+e);
@@ -338,8 +348,9 @@ public void click_on_random_Organisation_Update_button(){
     public void Bulk_update_for_EB_toLite(){
         try {
             withAction().moveToElement(DN_EB_Lite_button).click().build().perform();
-            confirmation_yes_btn.waitUntilVisible();
-            confirmation_yes_btn.click();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            confirmation_yes_btn.waitUntilClickable();
+            withAction().moveToElement(confirmation_yes_btn).click().build().perform();
         }catch (Exception e){
             log.error(""+e);
             Assert.fail();
@@ -379,7 +390,7 @@ public void LEI_changeStatusTo_Online(List<String> list){
             if (doctype_filter.getText().equalsIgnoreCase("DN")){
                 if (list.get(1).trim().equalsIgnoreCase("PB") && DN_PB.getText().equalsIgnoreCase("Online")){
                     withAction().moveToElement(DN_PB).click().build().perform();
-                    confirmation_yes_btn.waitUntilVisible();
+                    confirmation_yes_btn.waitUntilClickable();
                     withAction().moveToElement(confirmation_yes_btn).click().build().perform();
                 } else if (list.get(1).trim().equalsIgnoreCase("EB") && DN_EB.getText().equalsIgnoreCase("Online")) {
                     withAction().moveToElement(DN_EB).click().build().perform();

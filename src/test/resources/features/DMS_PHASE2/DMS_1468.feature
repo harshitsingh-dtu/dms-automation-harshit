@@ -26,6 +26,7 @@ Scenario: Verify Organisation Edit screen
     |doc type|
     |DN      |
     |4 Way|
+
 @TC1623 @TC1626 @TC1627
   Scenario: Validate Displayed Data for Doc type filter
   When User will click on the Update button
@@ -94,7 +95,7 @@ Scenario: validate search functionality for diff doc types 4 way
 #      And Set Doc type filter on Organisation update screen
 #        |doc type|
 #        |4 Way   |
-#      Then for doc type Four Way Org type status column should be contain three further columns Which each will have tabs Online Neutral and Lite
+      Then for doc type Four Way Org type status column should be contain three further columns Which each will have tabs Online Neutral and Lite
 #        |org type|
 #        |PB|
 #        |Client|
@@ -172,6 +173,7 @@ Scenario: validate search functionality for diff doc types 4 way
   And Click on Org type status for individual LEI to Lite
     |org type|
     |PB      |
+
  @TC1643
  Scenario: Verify User is able to change org type status to Online for an indivual LEI for DN doc type EB
    When User will click on random Organisation Update button
