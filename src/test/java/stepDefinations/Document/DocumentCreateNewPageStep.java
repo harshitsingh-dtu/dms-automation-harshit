@@ -40,6 +40,10 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.validateDocType();
         Assert.assertTrue(documentCreateNewPageObject.getDocTypeValue().isDisplayed());
     }
+    @Then("User validates the document version ID")
+    public void user_validate_docVersionID(List<String> docVersionID) {
+        Assert.assertTrue(documentCreateNewPageObject.getDocVersionID().getText().contains(docVersionID.get(1)));
+    }
     @Then("User validate the allowed currency")
     public void user_validate_allowedCurrency() {
         documentCreateNewPageObject.validateAllowedCurrency();
@@ -65,12 +69,13 @@ public class DocumentCreateNewPageStep extends PageObject {
     @When("User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2")
     public void user_select_parties_as_prime_broker1_client1_prime_broker2_and_client2(DataTable table) {
         documentCreateNewPageObject.clickSelectPartiesAsPB1(table);
-        documentCreateNewPageObject.randomEnterClient1();
-        documentCreateNewPageObject.randomEnterPrimeBroker2();
-        documentCreateNewPageObject.randomEnterClient2();
-//        documentCreateNewPageObject.clickSelectPartiesAsClient1(table);
-//        documentCreateNewPageObject.clickSelectPartiesAsPB2(table);
-//        documentCreateNewPageObject.clickSelectPartiesAsClient2(table);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.clickSelectPartiesAsClient1(table);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.clickSelectPartiesAsPB2(table);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.clickSelectPartiesAsClient2(table);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
     @Then("User clicks on Next button")
     public void user_clicks_on_next_button() {
@@ -88,10 +93,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_select_rules_in_enforcement_rule() {
         documentCreateNewPageObject.clickSelectEnforcementRules();
     }
-    @Then("User enters terms in Legal Terms")
-    public void user_enters_terms_in_legal_terms(DataTable table) {
-        documentCreateNewPageObject.clickSelectLegalTerms(table);
-    }
+
     @Then("User add Auth line in Auth Scope")
     public void user_add_auth_line_in_auth_scope() {
         documentCreateNewPageObject.clickSelectAuthScope();
@@ -246,6 +248,13 @@ public class DocumentCreateNewPageStep extends PageObject {
 // Started from hare
 
 
+    @When("User clicks on document terms tab")
+    public void documentTerms()
+    {
+        documentCreateNewPageObject.getDocumentTerms().waitUntilClickable();
+        documentCreateNewPageObject.getDocumentTerms().click();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+    }
     @When("Verify Document templates dropdown")
     public void verify_document_templates_dropdown()
     {

@@ -151,7 +151,7 @@ public class GlobalData extends PageObject {
             documentTemplateCreatePageObject.typeinto_forammendment();
             documentTemplateCreatePageObject.typeinto_fortermination();
             documentTemplateCreatePageObject.clickNext_btn();
-            documentTemplateCreatePageObject.typeintoLegalTerms(table);
+            documentTemplateCreatePageObject.typetextintoCKEditordocumentcontent(table);
             documentTemplateCreatePageObject.clickSubmit_btn();
 
 

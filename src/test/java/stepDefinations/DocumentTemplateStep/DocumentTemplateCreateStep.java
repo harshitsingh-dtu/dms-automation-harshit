@@ -75,13 +75,15 @@ public class DocumentTemplateCreateStep extends PageObject {
         documentTemplateCreatePageObject.typeinto_fortermination();
         documentTemplateCreatePageObject.clickNext_btn();
     }
-    @And("^User will fill the required legal terms$")
-    public void user_will_fill_the_required_legal_terms(DataTable table) {
-        documentTemplateCreatePageObject.typeintoLegalTerms(table);
+    @And("User will click on the CK editor and type text into document content")
+    public void user_will_click_on_the_ck_editor_and_type_text_into_document_content(DataTable dataTable) {
+        Assert.assertTrue(documentTemplateCreatePageObject.getCk_editor().waitUntilVisible().isVisible());
+        documentTemplateCreatePageObject.getCk_editor().click();
+        documentTemplateCreatePageObject.typetextintoCKEditordocumentcontent(dataTable);
     }
     @And("^User validates the Document terms data$")
     public void user_validates_Document_terms() {
-        documentTemplateCreatePageObject.validateDocumentTerms();
+        Assert.assertTrue(documentTemplateCreatePageObject.validateDocumentTerms());
     }
     @And("^Click submit for document template$")
     public void click_submit_for_document_template() {

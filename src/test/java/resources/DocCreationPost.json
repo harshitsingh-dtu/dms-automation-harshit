@@ -1,6 +1,6 @@
 {
   "documentTypeId": "2bf00cd5-9056-41a1-a44d-5eb7a555010d",
-  "initiatorId": "3242e8e0-c09c-4853-bdad-c6b303f02745",
+  "initiatorId": "143d9402-6bc7-42a2-8a6f-927d66de7b71",
   "allowedCurrency": [
     "FX",
     "BULLION"
@@ -11,7 +11,7 @@
       "sortOrder": 1,
       "alias": "",
       "orgTypeId": 1,
-      "leiId": "9845008BSEED6B1A9984",
+      "leiId": "6SHGI4ZSSLCXXQSBB395",
       "fundsData": []
     },
     {
@@ -19,7 +19,7 @@
       "sortOrder": 2,
       "alias": "",
       "orgTypeId": 2,
-      "leiId": "254900CRWU5C1N5WSP26",
+      "leiId": "635400FTZXSGQHOTSO25",
       "fundsData": []
     },
     {
@@ -27,9 +27,9 @@
       "sortOrder": 3,
       "alias": "",
       "orgTypeId": 3,
-      "leiId": "5493000GV3I1S3MMF497",
+      "leiId": "635400FTZXSGQHOTSO25",
       "fundsData": []
     }
   ],
-  "createdBy": "Surbhi Singh"
+  "createdBy": "Automation User"
 }

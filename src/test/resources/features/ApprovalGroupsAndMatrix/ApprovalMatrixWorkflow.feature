@@ -3,7 +3,7 @@
 Feature: Validation workflows for Approval matrix listing page
 
 
-  @TC-1398
+  @TC_ID=1398
   Scenario: verify columns, search and pagination on approval matrix page
     Given user is on approval matrix listing screen
     Then user will be able to see create approval matrix button

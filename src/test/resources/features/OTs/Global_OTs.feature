@@ -42,3 +42,6 @@ Feature: Validate one time data exists or not
       |Doc Type|LEI|Client|Contact|
       |4 Way   |CITIGROUP INC.| 1355 STORM PARKWAY LLC|76543210|
 
+  Scenario: User creates a draft document with API - Dataset for @TC-1565
+    Given User is on the all document screen
+    Then User creates a document through API

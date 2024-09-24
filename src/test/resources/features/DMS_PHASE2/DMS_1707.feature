@@ -95,7 +95,7 @@ Feature: Validation Query Builder changes as per Doc type level
       |EB-1 LEI Name |ANAND BHAWAN |
 
 
-        @TC-1914
+        @TC-1914Duplicate
     #  // value should be same for all Steps
   Scenario: Verify User is able to Create Query block using Document ID field to filter all DN doc type documents
     Given User is on the all document screen
@@ -180,7 +180,7 @@ Scenario: Validate the data for doc type 4 way with both org type EB filters fro
       |Doc type|
       |4 way   |
 
-@TC-1940
+@TC-1940Duplicate
   Scenario: Validate the data for doc type DN with both org type EB filters from the column selection
     Given User is on the all document screen
     When User Click on Column Selection button

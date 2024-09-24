@@ -32,7 +32,12 @@ public class BasicFilteringPageObject extends PageObject{
     private WebElementFacade filter_document_status;
     @FindBy(xpath = "//tr/th[text()='Document Action']//input")
     private WebElementFacade filter_documentactions;
-
+    @FindBy(xpath = "//th[text()='Document Type']//input")
+    private WebElementFacade Document_Type_Input;
+    @FindBy(xpath = "//p[contains(@class,'MuiTypography-root MuiTypography-body1')]")
+    private WebElementFacade SearchedDocType;
+    @FindBy(xpath = "//tr/th[text()='Allowed Currencies']//parent::div//div[@role='presentation']")
+    private WebElementFacade allowedCurrencyValues;
 
     public void check_if_filterAllowedcurrency_and_type(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -47,7 +52,11 @@ public class BasicFilteringPageObject extends PageObject{
             Assert.fail();
         }
     }
-
+    public boolean allowed_currency_values(){
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            withAction().moveToElement(filter_allowedcurrency).click().pause(Duration.ofSeconds(2));
+        return allowedCurrencyValues.getText().equalsIgnoreCase("FX\nBULLION");
+    }
     public void check_if_filterDocumenttype_and_type(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -90,5 +99,24 @@ public class BasicFilteringPageObject extends PageObject{
             log.error("Unable to set the Document actions filter"+e);
             Assert.fail();
         }
+    }
+    public void Check_doc_type_input_box_case_sensitivity(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+
+        String partialInputs1;
+        String expectedOutputs1;
+
+        for (int i = 0; i <= 13; i++) {
+            partialInputs1 = dataTable.get("partialInput");
+            expectedOutputs1 = dataTable.get("Output");
+
+            Document_Type_Input.sendKeys(partialInputs1);
+            Assert.assertEquals(expectedOutputs1, SearchedDocType.getText());
+            log.info("Enter value --> " + partialInputs1 + " ---Got output--->");
+            Document_Type_Input.clear();
+        }
+
     }
 }

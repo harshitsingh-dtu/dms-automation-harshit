@@ -410,17 +410,7 @@ public class DMS_1570PageObject extends PageObject {
             Assert.fail();
         }
     }
-    public void clickNotification_bell(){
-        try{
-            notification_icon.waitUntilVisible();
-            notification_icon.click();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-        }
-        catch (Exception e){
-            log.error("Unable to click on notification icon" +e);
-            Assert.fail();
-        }
-    }
+
     public void notificationAssignRole_dialogueBox(){
         try{
           String notificationMessage_text = notification_message.getText().trim();
@@ -1754,27 +1744,7 @@ public class DMS_1570PageObject extends PageObject {
             Assert.fail();
         }
     }
-    public void notificationDocumentTerminated_dialogueBox(){
-        try{
-            String notificationMessage_text = notification_message.getText().trim();
-            log.info("Message is :" +notificationMessage_text);
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
 
-            if (notificationMessage_text.contains("Document Terminated Notification")){
-
-                log.info("Correct message is visible for terminating the document");
-
-            }
-            else {
-                log.info("Unable to see correct message");
-                Assert.fail();
-            }
-        }
-        catch (Exception e){
-            log.error("Unable to see the message for terminating the document" +e);
-            Assert.fail();
-        }
-    }
     public void notificationDocumentDraft_dialogueBox(){
         try{
             String notificationMessage_text = notification_message.getText().trim();

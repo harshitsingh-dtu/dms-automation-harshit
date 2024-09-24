@@ -18,6 +18,7 @@ import net.thucydides.model.environment.SystemEnvironmentVariables;
 import net.thucydides.model.util.EnvironmentVariables;
 import okhttp3.*;
 import org.apache.commons.io.IOUtils;
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 @Slf4j
@@ -28,14 +29,16 @@ public class ApiIntegrationPageObject {
     private static final String REST_HOST;
     private static final String CREATE_DOCUMENT;
     private static final String GET_DOCUMENT;
-    private static final String DELETE_DOCUMENT;
+    private static final String GENERIC_DOCUMENT;
     private static final String AUTH_Token_API;
     private static final String USER_ROLES;
     private static final String GET_DOC_VERSIONID;
     private static final String USERID;
+    private static final String GET_LIMIT_SCOPE;
 
     final OkHttpClient client = new OkHttpClient();
     Gson gson = new Gson();
+
     static{
         EnvironmentVariables environmentVariables = SystemEnvironmentVariables.createEnvironmentVariables();
 
@@ -60,17 +63,25 @@ public class ApiIntegrationPageObject {
         GET_DOCUMENT = REST_HOST + EnvironmentSpecificConfiguration.from(environmentVariables)
                 .getProperty("DocumentVersionId");
 
-        DELETE_DOCUMENT = WEB_HOST + EnvironmentSpecificConfiguration.from(environmentVariables)
-                .getProperty("deleteDocument");
+        GENERIC_DOCUMENT = WEB_HOST + EnvironmentSpecificConfiguration.from(environmentVariables)
+                .getProperty("GenericDocument");
 
         GET_DOC_VERSIONID = REST_HOST + EnvironmentSpecificConfiguration.from(environmentVariables)
                 .getProperty("DocumentVersionId");
+
+        GET_LIMIT_SCOPE = WEB_HOST + EnvironmentSpecificConfiguration.from(environmentVariables)
+                .getProperty("limitScope");
 
     }
 
     public static String jsonToString(String jsonTxt){
         JSONObject jObj = new JSONObject(jsonTxt);
         return jObj.toString();
+    }
+
+    public static String jsonArrayToString(String jsonTxt){
+        JSONArray jArray = new JSONArray(jsonTxt);
+        return jArray.toString();
     }
     public static String getCookies() throws IOException {
         ObjectMapper objectMapper = new ObjectMapper();
@@ -92,6 +103,14 @@ public class ApiIntegrationPageObject {
         }
     }
 
+    public  RequestBody getAPIArrayBody(String jsonPath) throws IOException {
+            MediaType mediaType = MediaType.get("application/json");
+            InputStream is = Files.newInputStream(Paths.get(jsonPath));
+            String jsonTxt = IOUtils.toString(is, StandardCharsets.UTF_8);
+            String jsonData = jsonArrayToString(jsonTxt);
+            return RequestBody.create(jsonData, mediaType);
+    }
+
     public String  generateAuthToken() throws IOException {
 
             Request request = new Request.Builder()
@@ -110,19 +129,25 @@ public class ApiIntegrationPageObject {
     }
 
     public Response createDocumentAPIcall(DataTable jsonPath) throws IOException {
-        List<String> json = jsonPath.asList(String.class);
-        String jsonPathValue= json.get(1);
+        try{List<String> json = jsonPath.asList(String.class);
+            String jsonPathValue= json.get(1);
 
-        Request request = new Request.Builder()
-                .url(CREATE_DOCUMENT)
-                .post(getAPIBody(jsonPathValue))
-                .addHeader("Authorization", "Bearer "+generateAuthToken())  // Add header
-                .addHeader("Content-Type", "application/json")  // Add another header
-                .addHeader("Userroles", USER_ROLES)
-                .addHeader("Cookie", getCookies())
-                .build();
+            Request request = new Request.Builder()
+                    .url(CREATE_DOCUMENT)
+                    .post(getAPIBody(jsonPathValue))
+                    .addHeader("Authorization", "Bearer "+generateAuthToken())  // Add header
+                    .addHeader("Content-Type", "application/json")  // Add another header
+                    .addHeader("Userroles", USER_ROLES)
+                    .addHeader("Cookie", getCookies())
+                    .build();
+            return client.newCall(request).execute();
+        }
+        catch (Exception e)
+        {
+            log.info("Exception occured :" +e);
+            return null;
+        }
 
-        return client.newCall(request).execute();
     }
 
     //Need to check the feasibility
@@ -144,7 +169,7 @@ public class ApiIntegrationPageObject {
 
     public Response deleteDocumentAPIcall(String docID,String docVersionID) throws IOException {
         try {
-            String url = DELETE_DOCUMENT+docID+"?versionId="+docVersionID+"&userId="+USERID;
+            String url = GENERIC_DOCUMENT+docID+"?versionId="+docVersionID+"&userId="+USERID;
 
             Request request = new Request.Builder()
                     .url(url)
@@ -160,6 +185,61 @@ public class ApiIntegrationPageObject {
             throw new RuntimeException(e);
         }
     }
+    public Response immediateEnforcementRule_4way(String docID,String docVersionID) throws IOException {
+        try {
+            String url = GENERIC_DOCUMENT+docID+"?versionId="+docVersionID+"&userId=undefined";
+
+            Request request = new Request.Builder()
+                    .url(url)
+                    .put(getAPIBody("src/test/java/resources/4way_ImmediateEnforcementRules.json"))
+                    .addHeader("Authorization", "Bearer "+generateAuthToken())  // Add header
+                    .addHeader("Content-Type", "application/json")  // Add another header
+                    .addHeader("Userroles", USER_ROLES)
+                    .addHeader("Cookie", getCookies())
+                    .build();
+
+            return client.newCall(request).execute();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+    public Response generalTerms_4way(String docID,String docVersionID) throws IOException {
+        try {
+            String url = GENERIC_DOCUMENT+docID+"?versionId="+docVersionID+"&userId=undefined";
+
+            Request request = new Request.Builder()
+                    .url(url)
+                    .put(getAPIBody("src/test/java/resources/4way_GeneralTerms.json"))
+                    .addHeader("Authorization", "Bearer "+generateAuthToken())  // Add header
+                    .addHeader("Content-Type", "application/json")  // Add another header
+                    .addHeader("Userroles", USER_ROLES)
+                    .addHeader("Cookie", getCookies())
+                    .build();
+
+            return client.newCall(request).execute();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+    public Response LimitScope_4way(String docID,String docVersionID) throws IOException {
+        try {
+            String url = GET_LIMIT_SCOPE+docID+"/"+docVersionID;
+
+            Request request = new Request.Builder()
+                    .url(url)
+                    .post(getAPIArrayBody("src/test/java/resources/4way_LimitScope.json"))
+                    .addHeader("Authorization", "Bearer "+generateAuthToken())  // Add header
+                    .addHeader("Content-Type", "application/json")  // Add another header
+                    .addHeader("Userroles", USER_ROLES)
+                    .addHeader("Cookie", getCookies())
+                    .build();
+
+            return client.newCall(request).execute();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 }
 
 

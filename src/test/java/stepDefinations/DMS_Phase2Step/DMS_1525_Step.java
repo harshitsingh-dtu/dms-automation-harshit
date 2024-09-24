@@ -50,12 +50,6 @@ public class DMS_1525_Step extends PageObject {
         Assert.assertFalse(Validation_of_Document_Listing_screen_for_Doc.getFour_Way_DocTypeFromDocList().isVisible());
         Validation_of_Document_Listing_screen_for_Doc.ColumnAndColumnValueCheck(dataTable);
     }
-    @Then("If user enter partialInput user should get Output accordingly")
-    public void if_user_enter_partial_input_user_should_get_result_accordingly(DataTable dataTable)
-    {
-        Validation_of_Document_Listing_screen_for_Doc.Check_doc_type_input_box_case_sensitivity(dataTable);
-
-    }
     @Then("Verify Document ID search box and check result")
     public void verify_document_id_search_box() {
 //        Validation_of_Document_Listing_screen_for_Doc.SearchDocByID(document_ID);

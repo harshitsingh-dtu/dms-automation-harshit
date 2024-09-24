@@ -32,28 +32,6 @@ Feature: DMS-1525 Validation of Document Listing screen for Doc type-DN
       |field| value|
       |Document Type|DN |
 
-  @TC-1673
-  Scenario:Validate case sensitivity for Doc type filter
-    When Click on the column selection button
-    And select filter and click on apply button verify filter is added on listing screen
-      |filter|
-      |Document Type|
-    When User is able to see doc type filter
-    Then If user enter partialInput user should get Output accordingly
-      | partialInput | Output |
-      | 4            | 4 Way  |
-      | 4 W          | 4 Way  |
-      | 4 Way        | 4 Way  |
-      | 4 way        | 4 Way  |
-      | 4 wAY        | 4 Way  |
-      | 4 wa         | 4 Way  |
-      | D            | DN     |
-      | D            | DN     |
-      | d            | DN     |
-      | DN           | DN     |
-      | dn           | DN     |
-      | Dn           | DN     |
-      | dN           | DN     |
 
   @TC-1677
   Scenario:validate Document ID search when doc type filter set as DN

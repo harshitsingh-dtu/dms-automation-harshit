@@ -14,7 +14,7 @@ Feature: Document template create new template workflows
     Then User will use drag and drop option required for approval sequence and click next
     When User will click on the enforcement rules tab
     And User will fill the required enforcement rules and click next
-    And User will fill the required legal terms
+    And User will click on the CK editor and type text into document content
       | Legal Terms              |
       | Test for Legal Term |
     And Click submit for document template
