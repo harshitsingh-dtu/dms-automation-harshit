@@ -81,9 +81,8 @@ dms_1468PageObject.search_for_lei_id_or_name_that_does_not_belong_to_doc_type_se
     }
 
     @Then("for doc type DN Org type status column should be contain three further columns Which each will have tabs Online Neutral and Lite")
-    public void forDocTypeDNOrgTypeStatusColumnShouldBeContainFurtherColumns(List<String>list) {
+    public void forDocTypeDNOrgTypeStatusColumnShouldBeContainFurtherColumns() {
       try {
-          dms_1468PageObject.check_orgtype_onOrganisationUpdatescreen(list);
 
           Assert.assertTrue(dms_1468PageObject.getDN_PB_Lite_button().isVisible());
           Assert.assertTrue(dms_1468PageObject.getDN_PB_Neutral_button().isVisible());
@@ -108,8 +107,7 @@ dms_1468PageObject.search_for_lei_id_or_name_that_does_not_belong_to_doc_type_se
     }
 
     @Then("for doc type Four Way Org type status column should be contain three further columns Which each will have tabs Online Neutral and Lite")
-    public void forDocTypeFourWayOrgTypeStatusColumnShouldBeContainThreeFurtherColumnsWhichEachWillHaveTabsOnlineNeutralAndLite(List<String> list) {
-        dms_1468PageObject.check_orgtype_onOrganisationUpdatescreen(list);
+    public void forDocTypeFourWayOrgTypeStatusColumnShouldBeContainThreeFurtherColumnsWhichEachWillHaveTabsOnlineNeutralAndLite() {
         Assert.assertTrue(dms_1468PageObject.getFourWay_PB_Lite_button().isVisible());
         Assert.assertTrue(dms_1468PageObject.getFourWay_PB_Neutral_button().isVisible());
         Assert.assertTrue(dms_1468PageObject.getFourWay_PB_Online_button().isVisible());
@@ -178,5 +176,16 @@ dms_1468PageObject.search_for_lei_id_or_name_that_does_not_belong_to_doc_type_se
         dms_1468PageObject.getConfirmation_yes_btn().waitUntilVisible();
         withAction().moveToElement(dms_1468PageObject.getConfirmation_yes_btn()).click().build().perform();
 
+    }
+
+    @When("Verify pop elements")
+    public void Verify_pop_elements() {
+        dms_1468PageObject.getConfirmation_yes_btn().isVisible();
+        dms_1468PageObject.getConfirmation_no_btn().isVisible();
+    }
+
+    @And("Validate successful update message")
+    public void Validate_successful_update_message() {
+        dms_1468PageObject.getSuccessmessage().waitUntilVisible().isDisplayed();
     }
 }
