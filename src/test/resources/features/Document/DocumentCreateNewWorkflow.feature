@@ -2,7 +2,7 @@
 @document_type=4-way
 Feature: Workflow for Create New Document
 
-@TC=2482
+@TC=2482 @TC=2495 @TC=2498
 Scenario: User creates a 4way document and enforce it
     Given User is on Document Page
     When User clicks on Column Selection button
