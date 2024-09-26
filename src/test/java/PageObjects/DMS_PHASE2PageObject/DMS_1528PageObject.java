@@ -247,6 +247,7 @@ public class DMS_1528PageObject extends PageObject{
         }
     }
 
+
     public void typetextintoCKEditordocumentcontent(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);

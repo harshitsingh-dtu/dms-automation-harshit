@@ -1,5 +1,6 @@
 package PageObjects.QueryBuilder;
 
+import PageObjects.DocumentTemplate.DocumentTemplateCreatePageObject;
 import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;
 import lombok.Data;
@@ -7,6 +8,7 @@ import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
+import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 
@@ -20,22 +22,30 @@ import java.util.Map;
 public class QueryBuilderPageObject extends PageObject {
     @FindBy(xpath = "//button[text()='+ Add/Edit query']")
     private WebElementFacade AddEditQuery_btn;
-    @FindBy(xpath = "//input[@placeholder='Select query']")
-    private  WebElementFacade SelectQuery_dropdown;
+    @FindBy(xpath = "//button[text()='+ Apply more filters']")
+    private WebElementFacade ApplyMoreFilters_btn;
     @FindBy(xpath = "//div[contains(text(),'No options')]")
     private WebElementFacade noOptions;
+    @FindBy(xpath = "//header[text()='Advance filters']")
+    private WebElementFacade AdvFiltersScreen;
     @FindBy(xpath = "//div[@class='query-builder-wrapper']//header")
     private  WebElementFacade AddEdit_title;
-    @FindBy(xpath = "//div[@class='query-builder-wrapper']//input[@placeholder='Select query']")
+    @FindBy(xpath = "//input[@placeholder='Select query']")
     private WebElementFacade AddEdit_selectquery_dropdown;
+    @FindBy(xpath = "//div[@class='report-action']//button[@title='Clear']")
+    private WebElementFacade clear_selectquery_dropdown;
+    @FindBy(xpath = "//span[contains(text(),'enforced')]")
+    private WebElementFacade enforced_document;
     @FindBy(xpath = "//div[@class='query-builder-wrapper']//input[@placeholder='Enter query name']")
     private WebElementFacade queryname;
     @FindBy(xpath = "//input[@placeholder='Select field']")
     private WebElementFacade AddEdit_Documentfield;
     @FindBy(xpath = "//input[@placeholder='Operators']")
     private WebElementFacade AddEdit_Documentoperator;
-    @FindBy(xpath = "//input[@placeholder='Enter value']")
+    @FindBy(xpath = "//input[@placeholder='Select value']")
     private  WebElementFacade AddEdit_Documentvalue;
+    @FindBy(xpath = "//input[@placeholder='Enter value']")
+    private  WebElementFacade AddEdit_DocumentIDValue;
     @FindBy(xpath = "//div[@class='query-builder-wrapper']//button[text()='+ Add query block']")
     private  WebElementFacade addquery_btn;
     @FindBy(xpath = "//div[@class='query-builder-wrapper']//button[text()='Cancel']")
@@ -54,6 +64,53 @@ public class QueryBuilderPageObject extends PageObject {
     private  WebElementFacade AddEdit_error_msg;
     @FindBy(xpath = "//div[@role='alert']")
     private WebElementFacade Alert_addEdit;
+
+    @FindBy(xpath = "//input[@placeholder='Select family']")
+    private WebElementFacade auth_ProductFamily;
+    @FindBy(xpath = "//input[@placeholder='Select product']")
+    private WebElementFacade auth_Product;
+    @FindBy(xpath = "//input[@placeholder='Enter value']")
+    private WebElementFacade auth_Tenor;
+    @FindBy(xpath = "//input[@placeholder='Select tenor']")
+    private WebElementFacade auth_SelectTenor;
+    @FindBy(xpath = "//div[@class='select-filter']//div[@role='presentation']")
+    private WebElementFacade auth_TenorValues;
+    @FindBy(xpath = "//div[@class='auth-header']//div[@class='btn-clear clear-disabled']")
+    private WebElementFacade clearFilter;
+    @FindBy(xpath = "//h4[text()='Auth Currencies']")
+    private WebElementFacade authCurrencies;
+    @FindBy(xpath = "//button[text()='Currencies']")
+    private WebElementFacade currenciesTab;
+    @FindBy(xpath = "//button[text()='Currencies pair']")
+    private WebElementFacade currenciesPairTab;
+    @FindBy(xpath = "//div[text()='Select currencies']")
+    private WebElementFacade selectCurrencies;
+    @FindBy(xpath = "//div[text()='Selected currencies']")
+    private WebElementFacade selectedCurrencies;
+    @FindBy(xpath = "//h4[text()='Limit Scope']")
+    private WebElementFacade limitScope;
+    @FindBy(xpath = "//label[text()='Calculation type']")
+    private WebElementFacade calculationTypeLabel;
+    @FindBy(xpath = "//label[text()='Calculation type']//parent::div//input[@placeholder='Select']")
+    private WebElementFacade calculationType;
+    @FindBy(xpath = "//label[text()='Calculation type']//parent::div//div[@role='presentation']")
+    private WebElementFacade calculationTypeValues;
+    @FindBy(xpath = "//input[@placeholder='$ Enter value']")
+    private WebElementFacade limitValue;
+    @FindBy(xpath = "//label[text()='Netting type']//parent::div//input[@placeholder='Select']")
+    private WebElementFacade NettingType;
+    @FindBy(xpath = "//label[text()='Bullion Trades']//parent::div//input[@placeholder='Select']")
+    private WebElementFacade bullionTrades;
+    @FindBy(xpath = "//label[text()='Bullion Trades']//parent::div//div[@role='presentation']")
+    private WebElementFacade bullionTradesValues;
+    @FindBy(xpath = "//label[text()='Delta']//parent::div//input[@placeholder='Select']")
+    private WebElementFacade delta;
+    @FindBy(xpath = "//label[text()='Delta']//parent::div//div[@role='presentation']")
+    private WebElementFacade deltaValues;
+    @FindBy(xpath = "//label[text()='Exclude CLS from calculation']//parent::div//input[@placeholder='Select']")
+    private WebElementFacade excludeCLS;
+    @FindBy(xpath = "//label[text()='Exclude CLS from calculation']//parent::div//div[@role='presentation']")
+    private WebElementFacade excludeCLSValues;
 
     public void select_existing_query(DataTable table){
         try {
@@ -91,11 +148,12 @@ public class QueryBuilderPageObject extends PageObject {
         }
     }
     public void AddEdit_queryname(DataTable table){
+        StringBuilder random =  DocumentTemplateCreatePageObject.randomStringGenerator();
         try {
             List<Map<String, String>> data = table.asMaps(String.class, String.class);
             Map<String, String> dataTable_map = data.get(0);
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-            withAction().moveToElement(queryname).click().sendKeys(dataTable.get("query name")).build().perform();
+            withAction().moveToElement(queryname).click().sendKeys(dataTable.get("query name")+random).build().perform();
         }catch (Exception e) {
             log.error("Unable to name query");
         }
@@ -109,8 +167,13 @@ public class QueryBuilderPageObject extends PageObject {
             withAction().moveToElement(AddEdit_Documentfield).click().sendKeys(dataTable.get("field")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             AddEdit_Documentoperator.waitUntilVisible();
             withAction().moveToElement(AddEdit_Documentoperator).click().sendKeys(dataTable.get("operator")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-            withAction().moveToElement(AddEdit_Documentvalue).click().sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-
+            if((dataTable.get("field").equalsIgnoreCase("Document Version ID")) ||(dataTable.get("field").equalsIgnoreCase("Limit Value"))||(dataTable.get("field").equalsIgnoreCase("Document ID")) )
+            {
+                withAction().moveToElement(AddEdit_DocumentIDValue).click().sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            }
+            else {
+                withAction().moveToElement(AddEdit_Documentvalue).click().sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            }
         }catch (Exception e) {
             log.error("Unable to make query"+e);
         }
@@ -126,12 +189,10 @@ public class QueryBuilderPageObject extends PageObject {
             withAction().moveToElement(find(By.xpath("//div[@class='query-builder-rule']["+block+"]//input[@placeholder='Select field']"))).click().sendKeys(row.get("field")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             AddEdit_Documentoperator.waitUntilVisible();
             withAction().moveToElement(find(By.xpath("//div[@class='query-builder-rule']["+block+"]//input[@placeholder='Operators']"))).click().sendKeys(row.get("operator")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-            withAction().moveToElement(find(By.xpath("//div[@class='query-builder-rule']["+block+"]//input[@placeholder='Enter value']"))).click().sendKeys(row.get("value")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().moveToElement(find(By.xpath("//div[@class='query-builder-rule']["+block+"]//input[@placeholder='Select value']"))).click().sendKeys(row.get("value")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             if (row.get("condition").equalsIgnoreCase("and")){
                 add_queryblock.click();
-                //add and
-                withAction().moveToElement(find(By.xpath("//div[@role='group']["+block+"]//button[text()='AND']"))).click().build().perform();
-                block++;
+                 block++;
             } else if (row.get("condition").equalsIgnoreCase("or")) {
                 add_queryblock.click();
                 //add or
@@ -143,6 +204,45 @@ public class QueryBuilderPageObject extends PageObject {
             }
         }
     }
-
+    public boolean verifyAdvanceFilterFields(){
+        boolean result =false;
+        //Auth Scope
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        auth_ProductFamily.waitUntilVisible();
+        auth_Product.waitUntilVisible();
+        auth_Tenor.waitUntilVisible();
+        auth_SelectTenor.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(auth_TenorValues.getText().equalsIgnoreCase("Calendar Days\nBusiness Days\nMonths\nYears"));
+        auth_SelectTenor.waitUntilVisible().click();
+        clearFilter.waitUntilVisible();
+        //Auth Currencies
+        authCurrencies.waitUntilVisible();
+        currenciesTab.waitUntilVisible();
+        currenciesPairTab.waitUntilVisible();
+        selectCurrencies.waitUntilVisible();
+        selectedCurrencies.waitUntilVisible();
+        //Limit Scope
+        calculationTypeLabel.waitUntilVisible();
+        calculationType.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(calculationTypeValues.getText().equalsIgnoreCase("NOP\nDSL"));
+        limitValue.waitUntilVisible();
+        NettingType.waitUntilVisible();
+        bullionTrades.click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(bullionTradesValues.getText().equalsIgnoreCase("Include Metals\nExclude Metals\nOnly Metals"));
+        bullionTrades.click();
+        delta.click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(deltaValues.getText().equalsIgnoreCase("No\nYes"));
+        delta.click();
+        excludeCLS.click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        result= excludeCLSValues.getText().equalsIgnoreCase("No\nYes");
+        excludeCLS.click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        return result;
+    }
 
 }

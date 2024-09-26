@@ -37,13 +37,13 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade selectDocType;
     @FindBy(xpath = "//*[@placeholder='Select Orgtype']")
     private WebElementFacade selectActingAs;
-    @FindBy(xpath = "//*[@id='react-select-2-placeholder']")
+    @FindBy(xpath = "//*[text()='Select Prime Broker - 1']")
     private WebElementFacade selectPB1;
-    @FindBy(xpath = "//*[@id='react-select-3-placeholder' or text()='Select Client - 1']")
+    @FindBy(xpath = "//*[text()='Select Client - 1']")
     private WebElementFacade selectClient1;
-    @FindBy(xpath = "//*[@id='react-select-4-placeholder']")
+    @FindBy(xpath = "//*[text()='Select Prime Broker - 2']")
     private WebElementFacade selectPB2;
-    @FindBy(xpath = "//*[@id='react-select-5-placeholder']")
+    @FindBy(xpath = "//*[text()='Select Client - 2']")
     private WebElementFacade selectClient2;
     @FindBy(xpath = "//button[text()='Next']")
     private WebElementFacade next_btn;
@@ -77,8 +77,6 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade enforceammendment;
     @FindBy(xpath = "//*[contains(@id, 'Immediate3')]")
     private WebElementFacade enforcetermination;
-    @FindBy(xpath = "//button[text()=\"Legal term\"]")
-    private WebElementFacade legalTerms_btn;
     @FindBy(xpath = "//*[@id='editor-container']/div/div[2]/div[2]/div")
     private WebElementFacade textboxLegalTerms;
     @FindBy(xpath = "//button[text()=\"Auth Scope\"]")
@@ -209,6 +207,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade approvalGroupDropDown;
     @FindBy(xpath = "//button[text()='Approve']")
     private WebElementFacade approveButton;
+    @FindBy(xpath = "//table[@class='doc-table']//tr[1]//td[2]")
+    private WebElementFacade docVersionID;
 
     public void clickNewDocument(){
         createNewDocument.waitUntilVisible();
@@ -546,9 +546,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             act.pause(Duration.ofSeconds(2)).build().perform();
             String Auth01 = AuthLines01.getText();
-            Assert.assertEquals("FX Cash Future",Auth01);
-            String Auth02 = AuthLines02.getText();
-            Assert.assertEquals("FX Cash Spot",Auth02);
+            Assert.assertEquals("FX Exotic Options",Auth01);
             }catch (Exception e){
             log.error("Unable to click Auth Scope-->"+e);
             Assert.fail();
@@ -758,8 +756,8 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
             Assert.assertTrue(AuthScoperow.isVisible());
-            Assert.assertEquals("NOP",Auth_cal_type.getText());
-            Assert.assertEquals("$ 2",Auth_Limit_Val.getText());
+            Assert.assertEquals("DSL",Auth_cal_type.getText());
+            Assert.assertEquals("$ 234",Auth_Limit_Val.getText());
 
         }catch (Exception e){
             log.info("Approval Workflow value validation failed--> "+e);
@@ -772,7 +770,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         Assert.assertEquals("+ Notification recipient email ID",lite_text);
     }
     public void refresh_and_validate(){
-        act.pause(Duration.ofSeconds(60)).build().perform();
+        withAction().pause(Duration.ofSeconds(60)).build().perform();
         getDriver().navigate().refresh();
         act.pause(Duration.ofSeconds(5)).build().perform();
         String doc_status = status.getText();

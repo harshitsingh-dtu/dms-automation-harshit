@@ -48,10 +48,7 @@ public class DMS_1570Step extends PageObject {
     public void User_types_in_the_email_id_and_password_whose_role_has_been_updated(DataTable table){
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.enterEmailAndPass(table);
     }
-    @And("Click on notification bell icon")
-    public void Click_on_notification_bell_icon(){
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.clickNotification_bell();
-    }
+
     @Then("Check if User will be able to see the notification in the dialogue box for assigning a role")
     public void Check_if_User_will_be_able_to_see_the_notification_in_the_dialogue_box_for_assigning_a_role(){
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.notificationAssignRole_dialogueBox();
@@ -398,10 +395,7 @@ public class DMS_1570Step extends PageObject {
         Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getCheck_Notification().isVisible());
         withAction().pause(Duration.ofSeconds(6)).build().perform();
     }
-    @Then("Check if User will be able to see notification in the dialogue box for terminating the document")
-    public void Check_if_User_will_be_able_to_see_notification_in_the_dialogue_box_for_terminating_the_document(){
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.notificationDocumentTerminated_dialogueBox();
-    }
+
     @And("User will click on Save As Draft button")
     public void User_will_click_on_Save_As_Draft_button(){
         if (DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getSaveAsDraft_btn().isEnabled()){

@@ -16,6 +16,7 @@ Feature: Document template create new template workflows
       |4 Way   |
       |DN      |
 
+
   @TC-1668
   Scenario:Validate case sensitivity for Doc type dropdown
     Given User will go to Document template screen

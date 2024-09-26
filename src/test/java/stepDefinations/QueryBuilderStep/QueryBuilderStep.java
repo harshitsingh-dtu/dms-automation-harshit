@@ -6,10 +6,13 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import lombok.extern.slf4j.Slf4j;
+import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
 
+import java.time.Duration;
+
 @Slf4j
-public class QueryBuilderStep {
+public class QueryBuilderStep extends PageObject {
     QueryBuilderPageObject queryBuilderPageObject;
     @And("User can see Add Edit query button")
     public void user_can_see_add_edit_query_button(){
@@ -24,7 +27,7 @@ public class QueryBuilderStep {
     @And("User can see select query dropdown")
     public void user_can_see_select_query_dropdown(){
         try {
-            Assert.assertTrue(queryBuilderPageObject.getSelectQuery_dropdown().isVisible());
+            Assert.assertTrue(queryBuilderPageObject.getAddEdit_selectquery_dropdown().isVisible());
         }
         catch (AssertionError e){
             log.error("Select dropdown is not visible on the screen"+e);
@@ -106,6 +109,7 @@ public class QueryBuilderStep {
     @When("^User will select a existing query from Add Edit screen$")
     public void user_will_select_a_existing_query_from_add_edit_screen(DataTable table){
         queryBuilderPageObject.select_existing_query_ADDEditScreen(table);
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
 
     @And("^User will be able to remove a query block$")
@@ -115,8 +119,9 @@ public class QueryBuilderStep {
     @When("^User will select a existing query from select query dropdown on document screen$")
     public void user_will_select_a_existing_query_from_select_query_dropdown_on_document_screen(DataTable table) {
         queryBuilderPageObject.select_existing_query(table);
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
-    @When("^User gives the query name on Add Edit screen$")
+    @When("^User gives the unique query name on Add Edit screen$")
     public void user_gives_the_query_name_on_add_edit_screen(DataTable table){
         queryBuilderPageObject.AddEdit_queryname(table);
     }
@@ -127,6 +132,7 @@ public class QueryBuilderStep {
     @Then("^User clicks on Apply$")
     public void user_clicks_on_apply() {
         queryBuilderPageObject.getApply_btn().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     @And("^User gets an error on the Add Edit screen$")
     public void user_gets_an_error_on_the_add_edit_screen(){
@@ -145,6 +151,7 @@ public class QueryBuilderStep {
     @Then("^User clicks on save and apply$")
     public void user_clicks_on_save_and_apply() {
         queryBuilderPageObject.getSave_and_apply_btn().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
 
     @And("^User selects the field operator and value$")
@@ -154,5 +161,31 @@ public class QueryBuilderStep {
     @And("^User performs multiple Add query block$")
     public void user_performs_multiple_add_query_block(DataTable table) {
         queryBuilderPageObject.AddEdit_multiple_queryblock_details(table);
+    }
+    @And("User will click on Add button for another query line")
+    public void clickonAddbuttonToAddquery() {
+        queryBuilderPageObject.getAdd_queryblock().click();
+    }
+    @And("User removes the query applied")
+    public void remove_query_block() {
+        queryBuilderPageObject.getClear_selectquery_dropdown().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        Assert.assertTrue(queryBuilderPageObject.getAddEdit_selectquery_dropdown().isVisible());
+    }
+    @And("User validates query is removed")
+    public void validate_query_block_removed() {
+        Assert.assertTrue(queryBuilderPageObject.getEnforced_document().isVisible());
+    }
+    @And("User will click on Apply More Filters")
+    public void click_Apply_More_Filters() {
+        queryBuilderPageObject.getApplyMoreFilters_btn().click();
+    }
+    @And("User will be redirected to Advance Filters Screen")
+    public void advanceFilterScreens() {
+        Assert.assertTrue(queryBuilderPageObject.getAdvFiltersScreen().waitUntilVisible().isVisible());
+    }
+    @And("User validates the fields on the filter screen")
+    public void validateAdvanceFilterScreen() {
+       Assert.assertTrue(queryBuilderPageObject.verifyAdvanceFilterFields());
     }
 }

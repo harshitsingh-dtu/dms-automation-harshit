@@ -9,6 +9,7 @@ import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedCondition;
 
@@ -18,32 +19,37 @@ import java.util.List;
 @Slf4j
 @Data
 public class OrgManagementPageObject extends PageObject {
-//    @WhenPageOpens
+    //    @WhenPageOpens
 //    public boolean waitForPageOpen() {
 //        withAction().pause(Duration.ofSeconds(4)).build().perform();
 //        return waitForCondition().withTimeout(Duration.ofSeconds(30)).pollingEvery(Duration.ofSeconds(500)).ignoring(Exception.class).until((ExpectedCondition<Boolean>) input -> evaluateJavascript("return typeof jQuery === 'undefined' || $.active == 0;").equals(true));
 //    }
-    Actions act=new Actions(getDriver());
-    String predictiveSearchBarText="JPMORGAN CHASE & CO.";
+    Actions act = new Actions(getDriver());
+    String predictiveSearchBarText = "JPMORGAN CHASE & CO.";
 
 
-    @FindBy(xpath="//div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    @FindBy(xpath = "//div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")
+//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade navigation_btn;
 
-    @FindBy(xpath="//div[normalize-space()='Organisations']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    @FindBy(xpath = "//div[normalize-space()='Organisations']")
+//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade organization_btn;
 
-    @FindBy(xpath="//div[@class='content-header']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    @FindBy(xpath = "//div[@class='content-header']")
+//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade organization_text;
 
 
-    @FindBy(xpath="//button[text()='Update']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    @FindBy(xpath = "//button[text()='Update']")
+//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade update_btn;
 
-    @FindBy(xpath="//input[@placeholder]")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    @FindBy(xpath = "//input[@placeholder]")
+//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade searchbar_listingPage;
 
-    @FindBy(xpath ="//body[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[2]/div[2]/table[1]/thead[1]/tr[1]/th['+i+']/div[1]")
+    @FindBy(xpath = "//body[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[2]/div[2]/table[1]/thead[1]/tr[1]/th['+i+']/div[1]")
     private WebElementFacade commonxpathTableheaders;
 
     @FindBy(xpath = "//th/div[text()='LEI id']")
@@ -94,36 +100,41 @@ public class OrgManagementPageObject extends PageObject {
     @FindBy(xpath = "//span[@class='page-size-num']")
     private WebElementFacade current_record_page_value;
 
-    @FindBy(xpath ="//div[@class='btn-container']//button[1]")
+    @FindBy(xpath = "//div[@class='btn-container']//button[1]")
     private WebElementFacade previous_page_button;
 
-    @FindBy(xpath ="//div[@class='btn-container']//button[2]")
+    @FindBy(xpath = "//div[@class='btn-container']//button[2]")
     private WebElementFacade next_page_button;
 
-    public void navigateToOrganizationScreen(){
+    @FindBy(xpath = "//input[@placeholder='Select Doc Type']")
+    private WebElementFacade doctype_filter;
+
+    @FindBy(xpath = "/html/body/div[4]/div[3]/div/div[2]/button[2]")
+    private WebElementFacade warningYes;
+
+    public void navigateToOrganizationScreen() {
         try {
             navigation_btn.isVisible();
             navigation_btn.waitUntilClickable();
             navigation_btn.click();
             organization_btn.waitUntilClickable();
             organization_btn.click();
-        }catch (Exception e){
-            log.error("User not navigated to Organization screen"+e);
+        } catch (Exception e) {
+            log.error("User not navigated to Organization screen" + e);
             Assert.fail();
         }
     }
 
-    public void typeInPredictiveSearchBar(List<String> lei){
+    public void typeInPredictiveSearchBar(List<String> lei) {
         try {
-            for (int begin=1;begin<lei.size();begin++){
+            for (int begin = 1; begin < lei.size(); begin++) {
                 Assert.assertTrue(searchbar_listingPage.isVisible());
                 searchbar_listingPage.clear();
                 searchbar_listingPage.typeAndEnter(lei.get(begin));
                 act.pause(Duration.ofSeconds(3)).build().perform();
-                if (norecordfound_txt.isVisible()){
+                if (norecordfound_txt.isVisible()) {
                     log.info("No entry found corresponding to the searched entity");
-                }
-                else {
+                } else {
                     searchedLEIID.containsText(lei.get(begin));
                 }
             }
@@ -133,110 +144,131 @@ public class OrgManagementPageObject extends PageObject {
 //            if (norecordfound_txt.isVisible()){
 //                log.info("No entry found corresponding to the searched entity");
 //            }
-        }catch (Exception e){
-            log.error("Not able to interact with predictive search bar"+e);
+        } catch (Exception e) {
+            log.error("Not able to interact with predictive search bar" + e);
             Assert.fail();
         }
 
     }
-    public void checkPredictiveSearchBarVisible(){
+
+    public void checkPredictiveSearchBarVisible() {
 
         try {
             Assert.assertTrue(searchbar_listingPage.isVisible());
-        }catch (AssertionError e){
+        } catch (AssertionError e) {
             log.error("predictive search bar not visible");
         }
     }
 
-    public void checkifonOrganizationscreen(){
+    public void checkifonOrganizationscreen() {
         try {
 //            waitForPageOpen();
-            Assert.assertTrue(organization_text.getText().trim().equalsIgnoreCase("Organisations"));}
-        catch (AssertionError e){
+            Assert.assertTrue(organization_text.getText().trim().equalsIgnoreCase("Organisations"));
+        } catch (AssertionError e) {
             log.error("Not able to reach organization screen");
             Assert.fail();
         }
     }
-    public void checkAllelementsonOrganizationscreen(){
+
+    public void checkAllelementsonOrganizationscreen() {
         try {
             Assert.assertTrue(LEIID_col.isVisible());
             Assert.assertTrue(nameoforganization_col.isVisible());
             Assert.assertTrue(address_col.isVisible());
-            Assert.assertTrue(action_col.isVisible());}
-        catch (AssertionError e){
+            Assert.assertTrue(action_col.isVisible());
+        } catch (AssertionError e) {
             log.error("Not all the columns are visible");
             Assert.fail();
         }
     }
 
-    public void checkAllinformationregardinglei(){
+    public void checkAllinformationregardinglei() {
         try {
             Assert.assertTrue(searchedLEIID.isVisible());
             Assert.assertTrue(searchednameofOrganization.isVisible());
             Assert.assertTrue(searched_address.isVisible());
             Assert.assertTrue(update_btn.isVisible());
-        }catch (AssertionError e){
-            if (norecordfound_txt.isVisible()){
+        } catch (AssertionError e) {
+            if (norecordfound_txt.isVisible()) {
                 log.info("No enrty corresponding to the input found");
-            }
-            else {
-                log.error("Error while validating the LEI information"+e);
+            } else {
+                log.error("Error while validating the LEI information" + e);
                 Assert.fail();
             }
 
         }
 
     }
-    public void checkUpdatebtn(){
+
+    public void checkUpdatebtn() {
         try {
             Assert.assertTrue(update_btn.isVisible());
-        }catch (AssertionError e){
+        } catch (AssertionError e) {
             log.error("Not able to interact with update button");
             Assert.fail();
         }
 
     }
-    public void clickupdate_btn(){
+
+    public void clickupdate_btn() {
         try {
             update_btn.waitUntilClickable();
             update_btn.click();
-        }catch (Exception e){
-            log.error("Not able to interact with update button"+e);
+        } catch (Exception e) {
+            log.error("Not able to interact with update button" + e);
             Assert.fail();
         }
-        }
+    }
 
-        public void check_previous_page_btn(){
+    public void check_previous_page_btn() {
         try {
-            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", pagination_container);
+            ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView(true);", pagination_container);
             Assert.assertTrue(previous_page_button.isVisible());
-            if (showing_page_page_number.getAttribute("value").equals("1")){
+            if (showing_page_page_number.getAttribute("value").equals("1")) {
                 Assert.assertFalse(previous_page_button.isEnabled());
 //                Assert.assertTrue(next_page_button.isEnabled());
-            }
-            else {
+            } else {
                 Assert.assertTrue(previous_page_button.isEnabled());
             }
-        }catch (Exception e){
-            log.error("Unable to verify whether previous page button is enabled or not"+e);
+        } catch (Exception e) {
+            log.error("Unable to verify whether previous page button is enabled or not" + e);
             Assert.fail();
         }
 
-        }
-        public void check_next_page_btn(){
+    }
+
+    public void check_next_page_btn() {
         try {
             Assert.assertTrue(next_page_button.isVisible());
-            String last_page=showing_page_total_page.getText();
-            last_page=last_page.substring(last_page.length()-1);
+            String last_page = showing_page_total_page.getText();
+            last_page = last_page.substring(last_page.length() - 1);
             showing_page_page_number.clear();
-            typeInto(showing_page_page_number,last_page);
+            typeInto(showing_page_page_number, last_page);
             withAction().pause(Duration.ofSeconds(5)).build().perform();
             Assert.assertTrue(next_page_button.isDisabled());
 //            Assert.assertTrue(previous_page_button.isEnabled());
-        }catch (AssertionError e){
+        } catch (AssertionError e) {
             log.error("Unable to verify whether next page button is visible or not");
         }
+    }
+
+    public void Selectdoctype() {
+        try {
+            doctype_filter.clear();
+            withAction().moveToElement(doctype_filter).click().pause(Duration.ofSeconds(1)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        } catch (Exception e) {
+            log.error("Not able to select dn doc type" + e);
+            Assert.fail();
         }
+    }
+    public void selectYesWarning() {
+        try {
+            withAction().moveToElement(warningYes).click().build().perform();
+        } catch (Exception e) {
+            log.error("Select yes on warning " + e);
+            Assert.fail();
+        }
+    }
 }
 
 

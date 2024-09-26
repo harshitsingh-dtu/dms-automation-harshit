@@ -23,7 +23,7 @@ public class ProfileDetailsPageObject extends PageObject {
     Actions act=new Actions(getDriver());
     @FindBy(xpath = "//div[@class='profile-icon']")
     private WebElementFacade Profileicon;
-    @FindBy(xpath = "//li//div//span[text()=' Profile details']")
+    @FindBy(xpath = "//li[text()='View Profile']")
     private WebElementFacade ProfiledetailsButton;
     @FindBy(xpath = "//div//header")
     private WebElementFacade ProfileScreenHeader;
@@ -31,34 +31,34 @@ public class ProfileDetailsPageObject extends PageObject {
     @FindBy(xpath = "//div//div[@class='title']")
     private WebElementFacade DocumentHeader;
 
-    @FindBy(xpath = "(//div//div//header[@class='pf-header'])[1]")
+    @FindBy(xpath = "//div[@class=\"user-details\"]//div")
     private WebElementFacade OrganisationNameHeader;
 
-    @FindBy(xpath = "//div//span[text()='Logout']")
+    @FindBy(xpath = "//li[text()='Sign Out']")
     private WebElementFacade LogoutButton;
 
-    @FindBy(xpath = "//div//ul//li[text()='Profile details']")
+    @FindBy(xpath = "//li[@data-link=\"profile-details\"]")
     private WebElementFacade ProfileDetailsTab;
 
-    @FindBy(xpath = "//div//ul//li[text()='Reset password']")
+    @FindBy(xpath = "//li[@data-link=\"reset-password\"]")
     private WebElementFacade ResetPasswordTab;
 
-    @FindBy(xpath = "//div//ul//li[text()='Help & Support']")
+    @FindBy(xpath = "//li[@data-link=\"help-and-support\"]")
     private WebElementFacade HelpSupportTab;
 
     @FindBy(xpath = "//div//h3[text()='Profile details']")
     private WebElementFacade ProfileDetailsHeader;
 
-    @FindBy(xpath = "//div//div[text()=\"User's name\"]")
+    @FindBy(xpath = "//div//div[text()=\"User's Name\"]")
     private WebElementFacade UserName;
 
-    @FindBy(xpath = "//div//div[text()=\"User's email id\"]")
+    @FindBy(xpath = "//div//div[text()=\"User's Email id\"]")
     private WebElementFacade UserEmail;
 
-    @FindBy(xpath = "//div//div[text()='Contact number']")
+    @FindBy(xpath = "//div//div[text()='Contact Number']")
     private WebElementFacade ContactNumber;
 
-    @FindBy(xpath = "//div//div[text()='Organisation name']")
+    @FindBy(xpath = "//div//div[text()='Organisation Name']")
     private WebElementFacade OrganisationName;
 
     @FindBy(xpath = "//div//div[text()='Roles']")
@@ -67,7 +67,7 @@ public class ProfileDetailsPageObject extends PageObject {
     @FindBy(xpath = "(//div//div//h4)[5]")
     private WebElementFacade RolesList;
 
-    @FindBy(xpath = "//div//h3[text()='Mapped legal entities & org type']")
+    @FindBy(xpath = "//div//h3[text()='Mapped Legal entities & Org type']")
     private WebElementFacade MappedLegalEntity;
 
     @FindBy(xpath = "//div[@class='detail-entities pf-border']")
@@ -180,19 +180,19 @@ public class ProfileDetailsPageObject extends PageObject {
       try {
           Assert.assertEquals("Profile details", ProfileDetailsHeader.getText().trim());
           withAction().pause(Duration.ofSeconds(1)).build().perform();
-          Assert.assertEquals("User's name", UserName.getText().trim());
+          Assert.assertEquals("User's Name", UserName.getText().trim());
           withAction().pause(Duration.ofSeconds(1)).build().perform();
-          Assert.assertEquals("User's email id", UserEmail.getText().trim());
+          Assert.assertEquals("User's Email id", UserEmail.getText().trim());
           withAction().pause(Duration.ofSeconds(1)).build().perform();
-          Assert.assertEquals("Contact number", ContactNumber.getText().trim());
+          Assert.assertEquals("Contact Number", ContactNumber.getText().trim());
           withAction().pause(Duration.ofSeconds(1)).build().perform();
-          Assert.assertEquals("Organisation name", OrganisationName.getText().trim());
+          Assert.assertEquals("Organisation Name", OrganisationName.getText().trim());
           withAction().pause(Duration.ofSeconds(1)).build().perform();
           Assert.assertEquals("Roles", Roles.getText().trim());
           withAction().pause(Duration.ofSeconds(1)).build().perform();
           Assert.assertTrue(RolesList.isVisible());
           withAction().pause(Duration.ofSeconds(1)).build().perform();
-          Assert.assertEquals("Mapped legal entities & org type", MappedLegalEntity.getText().trim());
+          Assert.assertEquals("Mapped Legal entities & Org type", MappedLegalEntity.getText().trim());
           withAction().pause(Duration.ofSeconds(1)).build().perform();
           Assert.assertTrue(LegalEntityList.isVisible());
           withAction().pause(Duration.ofSeconds(1)).build().perform();

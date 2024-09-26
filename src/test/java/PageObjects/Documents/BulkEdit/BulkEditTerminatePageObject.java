@@ -33,7 +33,7 @@ public class BulkEditTerminatePageObject extends PageObject {
     private WebElementFacade inTerminatePage_bulk;
     @FindBy(xpath = "(//input[@type=\"checkbox\"])[1]")
     private WebElementFacade inTerminatePage_checkbox;
-    @FindBy(xpath = "//button[text()=\"Terminate\"]")
+    @FindBy(xpath = "//button[@aria-label='Terminate']")
     private WebElementFacade terminate_btn;
     @FindBy(xpath = "//div[text()=\"Lite users alert\"]")
     private WebElementFacade liteUser_page;
