@@ -1,3 +1,4 @@
+@regression
 @documenttemplate @DocumentTemplateUpdate
 @document_type=4-way
 
@@ -13,7 +14,7 @@ Feature: Document template update workflows
     Then User can see all the elements on the screen
 
   @TC-1352
-  Scenario: validate DOcument template update functionality
+  Scenario: validate Document template update functionality
     Given User will go to Document template screen
     And User will search for the document template
       | Document Name    |

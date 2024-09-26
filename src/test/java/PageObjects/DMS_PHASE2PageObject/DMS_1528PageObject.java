@@ -62,7 +62,7 @@ public class DMS_1528PageObject extends PageObject{
     private WebElementFacade doctype_text;
     @FindBy(xpath = "//button[text()='Approval workflow']")
     private WebElementFacade approval_workflowTab;
-    @FindBy(xpath = "//button[text()='Enforcement rule']")
+    @FindBy(xpath = "//button[text()='Enforcement rules']")
     private WebElementFacade enforcement_ruleTab;
     @FindBy(xpath = "//button[text()='Document terms']")
     private WebElementFacade legal_termTab;

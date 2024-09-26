@@ -258,7 +258,6 @@ public class DMS_1570Step extends PageObject {
     public void User_will_select_Enforcement_rule_for_new_document_for_amendment_and_for_termination(DataTable table){
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.provideEnforcementrulefornewdoctype(table);
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.provideEnforcementrulesforamendment(table);
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.provideEnforcementrulesfortermination(table);
     }
     @And("User will click on the next button and reached the Legal term Screen")
     public void User_will_click_on_the_next_button_and_reached_the_Legal_term_Screen(){
