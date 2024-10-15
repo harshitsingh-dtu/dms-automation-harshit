@@ -12,12 +12,7 @@ import java.util.List;
 public class LightUserDocumentApprovalPageStep extends PageObject {
     DocumentPageObject documentPageObject;
     DocumentCreateNewPageObject documentCreateNewPageObject;
-    @Given("User is on the Dashboard page and navigate to Create Document Page")
-    public void user_is_on_the_dashboard_page_and_navigate_to_create_document_page() {
-        documentPageObject.clickMenuButton();
-        documentPageObject.clickDocumentTab();
-        documentCreateNewPageObject.clickNewDocument();
-    }
+
     @Then("User is able to create a Document with Lite User as Participants")
     public void user_is_able_to_create_a_document_with_lite_user_as_participants(DataTable table) {
         documentCreateNewPageObject.user_select_document_type(table);

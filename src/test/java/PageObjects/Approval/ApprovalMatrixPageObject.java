@@ -208,11 +208,11 @@ public class ApprovalMatrixPageObject extends PageObject {
         act.pause(Duration.ofSeconds(3)).build().perform();
         if(approvalMatrixNotification.getText().equalsIgnoreCase("Approval Matrix notification"))
         {
-            if(approvalMatrixNotificationMessage.getText().contains("Your Automation_OT_ApprovalGroup_4way was added to the Approval Matrix of 4 Way CITIGROUP INC. PB"))
+            if(approvalMatrixNotificationMessage.getText().contains("Your Automation_OT_ApprovalGroup_4way_Osttra was added to the Approval Matrix of 4 Way CITIGROUP INC. PB"))
             {
                 result= true;
             }
-            else if(approvalMatrixNotificationMessage.getText().contains("Your Automation_OT_ApprovalGroup_4way was removed from the Approval Matrix of 4 Way CITIGROUP INC. PB")) {
+            else if(approvalMatrixNotificationMessage.getText().contains("Your Automation_OT_ApprovalGroup_4way_Osttra was removed from the Approval Matrix of 4 Way CITIGROUP INC. PB")) {
                 result = true;
             }
             else {

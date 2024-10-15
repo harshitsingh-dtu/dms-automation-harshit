@@ -66,6 +66,8 @@ public class DMS_1528PageObject extends PageObject{
     private WebElementFacade enforcement_ruleTab;
     @FindBy(xpath = "//button[text()='Document terms']")
     private WebElementFacade legal_termTab;
+    @FindBy(xpath = "//button[text()='Discard']")
+    private WebElementFacade DiscardButton;
     @FindBy(xpath = "//button[text()='Cancel']")
     private WebElementFacade CancelButton;
     @FindBy(xpath = "//button[text()='Save as Draft']")

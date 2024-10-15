@@ -1,5 +1,5 @@
 @productgroup @ProductGroupValidation
-@document_type=4-way
+@Regression
 Feature: Workflow for Product Group Validation
 
   @TC-2541

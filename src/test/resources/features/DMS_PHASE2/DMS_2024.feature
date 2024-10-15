@@ -7,7 +7,7 @@ Feature: Validate User should be able to add fund/s to a new document for every 
   @TC-2210
   Scenario: Verify Add Funds option is visible on Create New Document screen with DN Doc type
     Given User is on Document Page
-    When User will click on Create new document button and redirected to Create new document screen
+    When User clicks on Create New Document
     And User will Enter input for Document type
       |Doc Type |
       |DN   |
@@ -20,7 +20,7 @@ Feature: Validate User should be able to add fund/s to a new document for every 
     @TC-2211
   Scenario: Verify Add Funds option is visible on Create New Document screen with 4 Way Doc type
     Given User is on Document Page
-    When User will click on Create new document button and redirected to Create new document screen
+    When User clicks on Create New Document
     And User will Enter input for Document type
       |Doc Type |
       |4 Way   |
@@ -33,7 +33,7 @@ Feature: Validate User should be able to add fund/s to a new document for every 
   @TC-2212
   Scenario: Verify User is able to click Add Funds button
     Given User is on Document Page
-    When User will click on Create new document button and redirected to Create new document screen
+    When User clicks on Create New Document
     And User will Enter input for Document type
       |Doc Type |
       |4 Way   |
@@ -46,7 +46,7 @@ Feature: Validate User should be able to add fund/s to a new document for every 
   @TC-2213
   Scenario: Verify user is able to see all the Elements on Funds side window
     Given User is on Document Page
-    When User will click on Create new document button and redirected to Create new document screen
+    When User clicks on Create New Document
     And User will Enter input for Document type
       |Doc Type |
       |4 Way   |
@@ -61,7 +61,7 @@ Feature: Validate User should be able to add fund/s to a new document for every 
   @TC-2214
   Scenario: Verify User is able to Search using LEI ID on Funds side window
     Given User is on Document Page
-    When User will click on Create new document button and redirected to Create new document screen
+    When User clicks on Create New Document
     And User will Enter input for Document type
       |Doc Type |
       |4 Way   |
@@ -78,7 +78,7 @@ Feature: Validate User should be able to add fund/s to a new document for every 
     @TC-2215
   Scenario: Verify User is able to Search using LEI NAME on Funds side window
     Given User is on Document Page
-    When User will click on Create new document button and redirected to Create new document screen
+    When User clicks on Create New Document
     And User will Enter input for Document type
       |Doc Type |
       |4 Way   |
@@ -95,7 +95,7 @@ Feature: Validate User should be able to add fund/s to a new document for every 
   @TC-2216
   Scenario: Verify User is able to select multiple Funds in Search box
     Given User is on Document Page
-    When User will click on Create new document button and redirected to Create new document screen
+    When User clicks on Create New Document
     And User will Enter input for Document type
       |Doc Type |
       |4 Way   |
@@ -110,7 +110,7 @@ Feature: Validate User should be able to add fund/s to a new document for every 
     @TC-2217
   Scenario: Verify User is able to see Funds list in Search box
     Given User is on Document Page
-    When User will click on Create new document button and redirected to Create new document screen
+    When User clicks on Create New Document
     And User will Enter input for Document type
       |Doc Type |
       |4 Way   |
@@ -124,7 +124,7 @@ Feature: Validate User should be able to add fund/s to a new document for every 
   @TC-2218
   Scenario: Verify No Record Found is displayed when no Funds are added
     Given User is on Document Page
-    When User will click on Create new document button and redirected to Create new document screen
+    When User clicks on Create New Document
     And User will Enter input for Document type
       |Doc Type |
       |4 Way   |
@@ -140,7 +140,7 @@ Feature: Validate User should be able to add fund/s to a new document for every 
     @TC-2219
   Scenario: Verify user is able to see Add button visible while adding new Funds in Search box
     Given User is on Document Page
-    When User will click on Create new document button and redirected to Create new document screen
+    When User clicks on Create New Document
     And User will Enter input for Document type
       |Doc Type |
       |4 Way   |
@@ -157,7 +157,7 @@ Feature: Validate User should be able to add fund/s to a new document for every 
   @TC-2220
   Scenario: Verify User is able to see added Funds list in Side Window
     Given User is on Document Page
-    When User will click on Create new document button and redirected to Create new document screen
+    When User clicks on Create New Document
     And User will Enter input for Document type
       |Doc Type |
       |4 Way   |
@@ -172,7 +172,7 @@ Feature: Validate User should be able to add fund/s to a new document for every 
   @TC-2221
   Scenario: Verify User is able to add Funds
     Given User is on Document Page
-    When User will click on Create new document button and redirected to Create new document screen
+    When User clicks on Create New Document
     And User will Enter input for Document type
       |Doc Type |
       |4 Way   |
@@ -192,7 +192,7 @@ Feature: Validate User should be able to add fund/s to a new document for every 
   @TC-2222
   Scenario: Verify User is able to Remove Funds
     Given User is on Document Page
-    When User will click on Create new document button and redirected to Create new document screen
+    When User clicks on Create New Document
     And User will Enter input for Document type
       |Doc Type |
       |4 Way   |
@@ -216,7 +216,7 @@ Feature: Validate User should be able to add fund/s to a new document for every 
   @TC-2223
   Scenario: Verify Add/Remove Funds of one client shouldn't affect the funds for other client
     Given User is on Document Page
-    When User will click on Create new document button and redirected to Create new document screen
+    When User clicks on Create New Document
     And User will Enter input for Document type
       |Doc Type |
       |4 Way   |
@@ -237,7 +237,7 @@ Feature: Validate User should be able to add fund/s to a new document for every 
   @TC-2224
   Scenario: Verify changing doc type should Reset Funds
     Given User is on Document Page
-    When User will click on Create new document button and redirected to Create new document screen
+    When User clicks on Create New Document
     And User will Enter input for Document type
       |Doc Type |
       |DN   |
@@ -260,7 +260,7 @@ Feature: Validate User should be able to add fund/s to a new document for every 
   @TC-2225
   Scenario: Verify changing Acting As should NOT Reset Funds
     Given User is on Document Page
-    When User will click on Create new document button and redirected to Create new document screen
+    When User clicks on Create New Document
     And User will Enter input for Document type
       |Doc Type |
       |DN   |
@@ -303,7 +303,7 @@ Feature: Validate User should be able to add fund/s to a new document for every 
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on Document Page
-    When User will click on Create new document button and redirected to Create new document screen
+    When User clicks on Create New Document
     And User will Enter input for Document type
       |Doc Type |
       |DN   |
@@ -345,7 +345,7 @@ Feature: Validate User should be able to add fund/s to a new document for every 
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on Document Page
-    When User will click on Create new document button and redirected to Create new document screen
+    When User clicks on Create New Document
     And User will Enter input for Document type
       |Doc Type |
       |DN   |
@@ -391,7 +391,7 @@ Feature: Validate User should be able to add fund/s to a new document for every 
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on Document Page
-    When User will click on Create new document button and redirected to Create new document screen
+    When User clicks on Create New Document
     And User will Enter input for Document type
       |Doc Type |
       |4 Way   |
@@ -433,7 +433,7 @@ Feature: Validate User should be able to add fund/s to a new document for every 
       |Email |Password|
       |surbhi.gupta@bluepi.in|Dummy@123456|
     And User is on Document Page
-    When User will click on Create new document button and redirected to Create new document screen
+    When User clicks on Create New Document
     And User will Enter input for Document type
       |Doc Type |
       |4 Way   |
@@ -546,7 +546,7 @@ Feature: Validate User should be able to add fund/s to a new document for every 
   @TC-2236
   Scenario: Verify User is able to Search using LEI ID in Added Funds List
     Given User is on Document Page
-    When User will click on Create new document button and redirected to Create new document screen
+    When User clicks on Create New Document
     And User will Enter input for Document type
       |Doc Type |
       |4 Way   |
@@ -560,7 +560,7 @@ Feature: Validate User should be able to add fund/s to a new document for every 
   @TC-2237
   Scenario: Verify User is able to Search using LEI Name in Added Funds List
     Given User is on Document Page
-    When User will click on Create new document button and redirected to Create new document screen
+    When User clicks on Create New Document
     And User will Enter input for Document type
       |Doc Type |
       |4 Way   |

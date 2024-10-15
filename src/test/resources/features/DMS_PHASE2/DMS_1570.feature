@@ -1,5 +1,4 @@
 @smoke
-@regression
 @document_type=4-way
 @document_type=3-way
 @notifications
@@ -330,7 +329,7 @@ Feature: As a user, I should be able to receive notifications as per new DocType
     When User types in the email id and password whose role has been updated
       |email id||password|
       |app_svc_user@osttra.com||dummy_pass|
-    Then User will click on Create new document button and redirected to Create new document screen
+    Then User clicks on Create New Document
     And User will Enter input for Document type
       |Doc Type |
       |DN   |
@@ -372,7 +371,7 @@ Feature: As a user, I should be able to receive notifications as per new DocType
     When User types in the email id and password whose role has been updated
       |email id||password|
       |app_svc_user@osttra.com||dummy_pass|
-    Then User will click on Create new document button and redirected to Create new document screen
+    Then User clicks on Create New Document
     And User will Enter input for Document type
       |Doc Type |
       |DN   |

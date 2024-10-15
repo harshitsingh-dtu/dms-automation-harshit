@@ -24,7 +24,7 @@ public class DMS_1571Step extends PageObject{
         dms1571PageObject.Filtereddoctype(doctype);
     }
 
-    @When("User will click on Create new document button and redirected to Create new document screen.")
+    @When("User clicks on Create New Document.")
     public void User_will_click_on_Create_new_document_button_and_redirected_to_Create_new_document_screen(){
         withAction().pause(Duration.ofSeconds(4)).build().perform();
         Assert.assertTrue(dms1571PageObject.getCreateNewDocument_Button().isVisible());
@@ -190,17 +190,7 @@ public class DMS_1571Step extends PageObject{
         Assert.assertTrue(dms1571PageObject.getCalculationtype_dropdown().isVisible());
     }
 
-    @And("User will be able to See all the Information like all dropdowns and buttons")
-    public void user_will_be_able_to_see_all_the_information_like_all_dropdowns_and_buttons() {
-        Assert.assertTrue(dms1571PageObject.getCalculationtype_dropdown().isVisible());
-        Assert.assertTrue(dms1571PageObject.getNettingType_dropdown().isVisible());
-        Assert.assertTrue(dms1571PageObject.getExcludeCLSfromcalculation_dropdown().isVisible());
-        Assert.assertTrue(dms1571PageObject.getDelta_dropdown().isVisible());
-        Assert.assertTrue(dms1571PageObject.getLimitvalue_dropdown().isVisible());
-        Assert.assertTrue(dms1571PageObject.getAddlimit_button().isVisible());
-        Assert.assertTrue(dms1571PageObject.getSelectproductfamily_filter().isVisible());
-        dms1571PageObject.limitscopecheck();
-    }
+
 
 
 

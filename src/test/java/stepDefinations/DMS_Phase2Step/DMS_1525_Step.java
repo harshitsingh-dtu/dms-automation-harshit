@@ -184,11 +184,7 @@ Validation_of_Document_Listing_screen_for_Doc.verify_filters_List_From_columns_s
         Validation_of_Document_Listing_screen_for_Doc.click_On_Add_query_block_btn();
     }
 
-    @Then("Click on select field dropdown verify filters are present")
-    public void clickOnSelectFieldDropdownVerifyFiltersArePresent(List<String> filters)
-    {
-        Validation_of_Document_Listing_screen_for_Doc.verify_select_field_filters(filters);
-    }
+
     @And("Enter Query name")
     public void enterQueryName(DataTable table)
     {

@@ -1,5 +1,5 @@
 @approvalMatrixWorkflow @ApprovalMatrix
-@document_type=4-way
+@Regression
 Feature: Validation workflows for Approval matrix listing page
 
 
@@ -16,8 +16,8 @@ Feature: Validation workflows for Approval matrix listing page
     And when the user is on the first page then prev button should be disabled
     And when the user is on the last page then next button should be disabled
     And user searches for a approval matrix and validates the results
-      |approval matrix|LEI name |org type filter|doc type filter|
-      |CITIGROUP INC.  |CITIGROUP INC.  |PB            |DN             |
+      |approval matrix |LEI name  |org type filter|doc type filter|
+      |OSTTRA          |OSTTRA    |PB             |DN          |
 
 #    Bug in the App this will be fixed, hence failure is expected
   @TC-1662
@@ -34,13 +34,13 @@ Feature: Validation workflows for Approval matrix listing page
       |PB  |
     And User validates all the Approval Matrix for the Org type searched
 
-
+#Validation isn't working properly. This should have failed
   @TC-1664
   Scenario: Validate org type dropdown data when doc type- 4 way
     Given user is on approval matrix listing screen
     Then user searches for a approval matrix and validates the results
-      |approval matrix|LEI name |org type filter|doc type filter|
-      |CITIGROUP INC.  |CITIGROUP INC.|PB            |4 Way             |
+      |approval matrix |LEI name  |org type filter|doc type filter|
+      |OSTTRA          |OSTTRA    |PB             |4 Way          |
     Then User validates the select org type dropdown values
 
   @TC-1665
@@ -48,5 +48,5 @@ Feature: Validation workflows for Approval matrix listing page
     Given User is on the create approval matrix screen
     Then user validates and fills the organization filter,LEI filter,org type filter,doc type filter on create approval matrix screen
       | organisation name | LEI filter   | org type filter | doc type filter |
-      |CITIGROUP INC.      |CITIGROUP INC.       |PB         |DN         |
+      |CITIGROUP INC.      |OSTTRA       |PB         |DN         |
     Then User validates the select org type dropdown values

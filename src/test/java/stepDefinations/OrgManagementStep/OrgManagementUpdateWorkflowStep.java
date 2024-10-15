@@ -39,7 +39,10 @@ public class OrgManagementUpdateWorkflowStep extends PageObject {
     public void user_should_be_able_to_see_all_the_details_of_the_organization() {
         orgManagementUpdatePageObject.checkifuserinfocol();
     }
-
+    @Then("Select data for Doc type filter and Corresponding result should be visible in the doc type filter")
+    public void selectDataFromDocTypeFilterOnOrganisationUpdateScreenCorrespondingResultShouldBeVisibleInTheDocTypeFilter(List<String>list) {
+        orgManagementUpdatePageObject.select_doctype_and_checkresult_indoctype_filter(list);
+    }
 
     @And("User should be able to see predictive search bar")
     public void user_should_be_able_to_see_predictive_search_bar() {
@@ -49,6 +52,11 @@ public class OrgManagementUpdateWorkflowStep extends PageObject {
     @And("User should be able to see LEI org type status table")
     public void user_should_be_able_to_see_lei_org_type_status_table() {
         orgManagementUpdatePageObject.checkifLEIorgtypestatustable();
+    }
+    @When("Set Doc type filter on Organisation update screen")
+    public void set_doc_type_filter_on_organisation_update_screen(List<String> list) {
+        orgManagementUpdatePageObject.getDoctype_filter().waitUntilVisible();
+        orgManagementUpdatePageObject.select_doctype_and_checkresult_indoctype_filter(list);
     }
 
     @And("User should be able to see cancel button")

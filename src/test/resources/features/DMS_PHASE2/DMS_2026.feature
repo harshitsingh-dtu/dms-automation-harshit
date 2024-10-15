@@ -50,7 +50,7 @@ Feature: DMS-2026 Add general terms and the list of funds to the pdf version of 
   @TC-2265
   Scenario: Create New Document- Validate User is able to view General Terms in as pdf for preview/submit tab
     Given User is on the all document screen
-    When User will click on Create new document button and redirected to Create new document screen
+    When User clicks on Create New Document
     Then User will Enter input for Document type
       |Doc Type |
       |DN   |

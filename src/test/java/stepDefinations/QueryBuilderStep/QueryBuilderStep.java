@@ -170,7 +170,7 @@ public class QueryBuilderStep extends PageObject {
     public void remove_query_block() {
         queryBuilderPageObject.getClear_selectquery_dropdown().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
-        Assert.assertTrue(queryBuilderPageObject.getAddEdit_selectquery_dropdown().isVisible());
+        Assert.assertTrue(queryBuilderPageObject.getBlank_selectquery_dropdown().isVisible());
     }
     @And("User validates query is removed")
     public void validate_query_block_removed() {

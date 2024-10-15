@@ -81,7 +81,7 @@ Feature: Verify User should be able to add an already existing USP Rider to a do
     Given User will be on Profile details of user
     Then Check User should have Osttra Admin role perform operation for USP Rider
     And User is on Document Page
-    When User will click on Create new document button and redirected to Create new document screen
+    When User clicks on Create New Document
     And User will Enter input for Document type
       |Doc Type |
       |DN   |
@@ -104,7 +104,7 @@ Feature: Verify User should be able to add an already existing USP Rider to a do
     Given User will be on Profile details of user
     Then Check User should have Osttra Admin role perform operation for USP Rider
     And User is on Document Page
-    When User will click on Create new document button and redirected to Create new document screen
+    When User clicks on Create New Document
     And User will Enter input for Document type
       |Doc Type |
       |4 Way   |
@@ -125,7 +125,7 @@ Feature: Verify User should be able to add an already existing USP Rider to a do
     @TC-2342
   Scenario: Validate USP Rider Tab is visible to the User, While Creating Documents
     Given User is on Document Page
-    When User will click on Create new document button and redirected to Create new document screen
+    When User clicks on Create New Document
     And User will Enter input for Document type
       |Doc Type |
       |4 Way   |

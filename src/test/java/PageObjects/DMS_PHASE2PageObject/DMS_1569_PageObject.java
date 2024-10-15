@@ -147,7 +147,7 @@ public class DMS_1569_PageObject extends PageObject
 
 
 //#    Checking req.---------------------------------
-    @FindBy(xpath = "//div[contains(@class, 'rule-container')][1]//input[@type='number']")
+    @FindBy(xpath = "/div[contains(@class, 'rule-container')][1]//input[@type='number']/")
     private WebElementFacade valuefor_fornewdocument_Schedule;
     @FindBy(xpath = "//div[contains(@class, 'rule-container')][2]//input[@type='number']")
     private WebElementFacade valuefor_foramendment_Schedule;
@@ -362,25 +362,7 @@ public class DMS_1569_PageObject extends PageObject
         submit_for_approval_btn.click();
         withAction().pause(Duration.ofSeconds(10)).build().perform();
     }
-    public void provde_Enforcement_rule_for_new_doc_type(DataTable table){
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try {
-                withAction().pause(Duration.ofSeconds(3)).build().perform();
-                for_new_document_Schedule_Radio_button.waitUntilClickable().click();
-                withAction().pause(Duration.ofSeconds(3)).build().perform();
 
-                withAction().moveToElement(valuefor_fornewdocument_Schedule).click().sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(3)).build().perform();
-                withAction().pause(Duration.ofSeconds(3)).build().perform();
-                withAction().moveToElement(Durationfor_fornewdocument_Schedule).click().sendKeys(dataTable.get("Duration")).pause(Duration.ofSeconds(3)).sendKeys(Keys.DOWN,Keys.ENTER).build().perform();
-
-            }
-        catch (Exception e) {
-            log.error("unable to provide Enforcement rule for new document" + e);
-            Assert.fail();
-        }
-    }
 
     public void EnterTextInCK_Editor()
     {

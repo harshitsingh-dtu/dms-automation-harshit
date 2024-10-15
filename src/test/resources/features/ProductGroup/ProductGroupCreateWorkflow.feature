@@ -1,5 +1,6 @@
 @productgroup @ProductGroupCreateWorkflow
-@document_type=4-way
+@Regression
+
 Feature: Workflow for Creating New Product Group
 
   @TC-2697, @TC-2698

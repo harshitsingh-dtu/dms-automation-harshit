@@ -1,22 +1,23 @@
-@ApprovalGroupAndApprovalMatrix @document_type=4-way
+@ApprovalGroupAndApprovalMatrix
+a4a3fdac-1be4-4f64-a6f2-b788fda40c67ssion
 Feature: Empty Approval group and approval matrix validations
 
 @TC-1339
 Scenario: edit approval matrix and add the Approval Group - DN
     Given user is on approval matrix listing screen
     When user searches for a approval matrix and validates the results
-        |approval matrix |LEI name          |org type filter|doc type filter|
-        |CITIGROUP INC.  |CITIGROUP INC.    |PB             |DN             |
+        |approval matrix |LEI name  |org type filter|doc type filter|
+        |OSTTRA          |OSTTRA    |PB             |DN             |
     Then user clicks on the update button
     And user reaches on the update screen of the approval matrix
     Then User validates the approval matrix information
         |Organisation name|Doc type|Legal entity name|Org type|
-        |CITIGROUP INC.  |DN       |CITIGROUP INC.   |PB      |
+        |OSTTRA           |DN      |OSTTRA   |PB      |
     And User validates the document action dropdown
     And User validates the approval groups dropdown
     Then user will select document action and approval groups
         | Document Action     | approval groups  |
-        | EDIT LIMIT DECREASE | Automation_OT_ApprovalGroup_DN|
+        | EDIT LIMIT DECREASE | Automation_OT_ApprovalGroup_DN_Osttra|
     And user will submit
     And user validates the approval matrix screen
 
@@ -24,12 +25,12 @@ Scenario: edit approval matrix and add the Approval Group - DN
 Scenario: User can remove approval groups from approval matrix
     Given user is on approval matrix listing screen
     When user searches for a approval matrix and validates the results
-        |approval matrix|LEI name |org type filter|doc type filter|
-        |CITIGROUP INC.  |CITIGROUP INC.|PB            |DN             |
+        |approval matrix |LEI name  |org type filter|doc type filter|
+        |OSTTRA          |OSTTRA    |PB             |DN             |
     And user clicks on the update button
     Then User will search for the approval group to be removed from approval matrix and remove it
         | Document Action     | approval groups  |
-        | Edit Limit Decrease | Automation_OT_ApprovalGroup_DN|
+        | Edit Limit Decrease | Automation_OT_ApprovalGroup_DN_Osttra|
     And user will submit
     And user validates the approval matrix screen
 
@@ -37,8 +38,8 @@ Scenario: User can remove approval groups from approval matrix
 Scenario: DN - Validate that User is not able to add an Approval group with no users in an existing Approval matrix and gets the error message "User not present for Approval group --"
     Given user is on approval matrix listing screen
     When user searches for a approval matrix and validates the results
-        |approval matrix|LEI name |org type filter|doc type filter|
-        |CITIGROUP INC.  |CITIGROUP INC.|PB            |DN             |
+        |approval matrix |LEI name  |org type filter|doc type filter|
+        |OSTTRA          |OSTTRA    |PB             |DN             |
     Then user clicks on the update button
     And user validates the update approval matrix screen
     Then user will select document action and approval groups
@@ -51,13 +52,13 @@ Scenario: DN - Validate that User is not able to add an Approval group with no u
 Scenario: 4way -Approval Group which the user belongs to is added to Approval Matrix
     Given user is on approval matrix listing screen
     When user searches for a approval matrix and validates the results
-        |approval matrix|LEI name |org type filter|doc type filter|
-        |CITIGROUP INC.  |CITIGROUP INC.|PB            |4 Way             |
+        |approval matrix |LEI name  |org type filter|doc type filter|
+        |OSTTRA          |OSTTRA    |PB             |4 Way          |
     Then user clicks on the update button
     And user validates the update approval matrix screen
     Then user will select document action and approval groups
         | Document Action    | approval groups                 |
-        | New Document       | Automation_OT_ApprovalGroup_4way|
+        | New Document       | Automation_OT_ApprovalGroup_4way_Osttra|
     And user will submit
     And user validates the approval matrix screen
 
@@ -65,25 +66,25 @@ Scenario: 4way -Approval Group which the user belongs to is added to Approval Ma
 Scenario: Updating an Approval Matrix for Doc type 4way- Validate the message if group mapping already exists
     Given user is on approval matrix listing screen
     When user searches for a approval matrix and validates the results
-        |approval matrix|LEI name |org type filter|doc type filter|
-        |CITIGROUP INC.  |CITIGROUP INC.|PB            |4 Way             |
+        |approval matrix |LEI name  |org type filter|doc type filter|
+        |OSTTRA          |OSTTRA    |PB             |4 Way          |
     Then user clicks on the update button
     And user validates the update approval matrix screen
     Then user will select document action and approval groups
         | Document Action    | approval groups                 |
-        | New Document       | Automation_OT_ApprovalGroup_4way|
+        | New Document       | Automation_OT_ApprovalGroup_4way_Osttra|
     And User gets the notification that group mapping already exist
 
 @TC-1800
 Scenario: 4way - Approval Group which the user belongs to is removed from Approval Matrix
     Given user is on approval matrix listing screen
     When user searches for a approval matrix and validates the results
-        |approval matrix|LEI name |org type filter|doc type filter|
-        |CITIGROUP INC.  |CITIGROUP INC.|PB            |4 Way             |
+        |approval matrix |LEI name  |org type filter|doc type filter|
+        |OSTTRA          |OSTTRA    |PB             |4 Way          |
     Then user clicks on the update button
     Then User will search for the approval group to be removed from approval matrix and remove it
         | Document Action     | approval groups  |
-        | New Document        | Automation_OT_ApprovalGroup_4way|
+        | New Document        | Automation_OT_ApprovalGroup_4way_Osttra|
     And user will submit
     And user is on approval matrix listing screen
     And User validates the approval matrix notification for Approval Group

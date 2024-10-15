@@ -196,17 +196,17 @@ public class ApprovalgroupPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(4)).sendKeys(Keys.ARROW_DOWN).sendKeys(Keys.RETURN).build().perform();
         act.pause(Duration.ofSeconds(3)).build().perform();
     }
-    public Boolean checkOrgTypeDropDownValues() {
+    public Boolean check4wayOrgTypeDropDownValues() {
         act.pause(Duration.ofSeconds(3)).build().perform();
-        if(dropDownValues.getTextContent().equalsIgnoreCase("PBEBclient")){
-            return true;
-        }
-        else if(dropDownValues.getTextContent().equalsIgnoreCase("PBClient")) {
-            return true;
-        }
-        else {
-            return false;
-        }
+        OrgType_DropDown.type("4 Way").sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
+        act.pause(Duration.ofSeconds(1)).build().perform();
+        return dropDownValues.getTextContent().equalsIgnoreCase("PBClient");
+    }
+    public Boolean checkDNOrgTypeDropDownValues() {
+        act.pause(Duration.ofSeconds(3)).build().perform();
+        OrgType_DropDown.type("DN").sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
+        act.pause(Duration.ofSeconds(1)).build().perform();
+        return dropDownValues.getTextContent().equalsIgnoreCase("PBEBClient");
     }
 
     public void selectOrgType(List OrgType) {
@@ -217,12 +217,7 @@ public class ApprovalgroupPageObject extends PageObject {
 
     public boolean checkDocTypeDropDownValues() {
         act.pause(Duration.ofSeconds(3)).build().perform();
-        if(dropDownValues.getTextContent().equalsIgnoreCase("4 WayDN")){
-            return true;
-        }
-        else {
-            return false;
-        }
+        return dropDownValues.getTextContent().equalsIgnoreCase("4 WayDN");
     }
 
     public void selectDocType(List OrgType) {

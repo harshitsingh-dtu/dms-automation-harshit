@@ -254,7 +254,7 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        withAction().moveToElement(Ck_editor).click().sendKeys(dataTable.get("Document content")).pause(Duration.ofSeconds(2)).build().perform();
+        withAction().moveToElement(Ck_editor).click().sendKeys(dataTable.get("Content")).pause(Duration.ofSeconds(2)).build().perform();
     }
     public boolean validateDocumentTerms() {
             String inputText = documentTermText.getText();

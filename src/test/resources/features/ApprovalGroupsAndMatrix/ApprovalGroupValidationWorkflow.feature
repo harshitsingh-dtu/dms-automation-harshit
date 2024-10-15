@@ -1,4 +1,4 @@
-@ApprovalGroup @approvalGroupValidation @document_type=4-way
+@ApprovalGroup @approvalGroupValidation @Regression
 Feature: Workflow for Approval Groups Validation
 
   @TC-1387
@@ -7,14 +7,14 @@ Feature: Workflow for Approval Groups Validation
     When User validates the search field
     When User searches for group name in the search bar and validates
       |group name|
-      |Automation_OT_ApprovalGroup_DN|
+      |Automation_OT_ApprovalGroup_DN_Osttra|
 
   @TC-1718
   Scenario:Verify search functionality for 4way doc type on Approval Group Listing screen
     Given User is on Approval group screen
     Then User searches for group name in the search bar and validates
       |group name|
-      |Automation_OT_ApprovalGroup_4way|
+      |Automation_OT_ApprovalGroup_4way_Osttra|
 
   @TC-1894
   Scenario:Validate LEIs filter on Approval Group Listing screen
@@ -22,10 +22,10 @@ Feature: Workflow for Approval Groups Validation
     Then User validates the list of LEIs
     Then User will search for the LEI on Approval Group Listing screen
     |LEI name|
-    |citigroup inc.  |
+    |OSTTRA  |
     And User searches for group name in the search bar and validates
       |group name|
-      |Automation_OT_ApprovalGroup_DN|
+      |Automation_OT_ApprovalGroup_DN_Osttra|
 
   @TC-1895
   Scenario:Validate Org type filter on Approval Group Listing screen
@@ -36,7 +36,7 @@ Feature: Workflow for Approval Groups Validation
       |PB  |
     And User searches for group name in the search bar and validates
       |group name|
-      |Automation_OT_ApprovalGroup_DN|
+      |Automation_OT_ApprovalGroup_DN_Osttra|
 
 
   @TC-1896
@@ -48,7 +48,7 @@ Feature: Workflow for Approval Groups Validation
       |4 Way |
     And User searches for group name in the search bar and validates
       |group name|
-      |Automation_OT_ApprovalGroup_4way|
+      |Automation_OT_ApprovalGroup_4way_Osttra|
 
 
   @TC-1388

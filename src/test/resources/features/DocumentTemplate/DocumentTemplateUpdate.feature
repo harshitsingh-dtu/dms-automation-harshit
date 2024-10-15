@@ -1,6 +1,5 @@
-@regression
+@Regression
 @documenttemplate @DocumentTemplateUpdate
-@document_type=4-way
 
 Feature: Document template update workflows
 

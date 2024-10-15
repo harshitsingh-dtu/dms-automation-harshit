@@ -199,14 +199,6 @@ public class DMS_1570Step extends PageObject {
     public void Check_if_User_will_be_able_to_see_notification_in_the_dialogue_box_for_removing_the_approval_group_from_the_approval_matrix(){
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.notificationRemoveApprovalGroup_ApprovalMatrix_dialogueBox();
     }
-    @Then("User will click on Create new document button and redirected to Create new document screen")
-    public void User_will_click_on_Create_new_document_button_and_redirected_to_Create_new_document_screen(){
-        withAction().pause(Duration.ofSeconds(4)).build().perform();
-        Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getCreateNewDocument_Button().isVisible());
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getCreateNewDocument_Button().click();
-        withAction().pause(Duration.ofSeconds(4)).build().perform();
-        Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getCreateNewDocument_text().isVisible());
-    }
     @And("User will Enter input for Document type")
     public void user_will_enter_input_for_document_type(DataTable table) {
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.EnterDocType(table);
@@ -256,13 +248,13 @@ public class DMS_1570Step extends PageObject {
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.provideEnforcementrulefornewdoctype(table);
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.provideEnforcementrulesforamendment(table);
     }
-    @And("User will click on the next button and reached the Legal term Screen")
-    public void User_will_click_on_the_next_button_and_reached_the_Legal_term_Screen(){
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getNext_button().click();
-        withAction().pause(Duration.ofSeconds(10)).build().perform();
-        getDMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject().getTextBoxLegalTerms().waitUntilVisible();
-        Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getTextBoxLegalTerms().isVisible());
-    }
+//    @And("User will click on the next button and reached the Legal term Screen")
+//    public void User_will_click_on_the_next_button_and_reached_the_Legal_term_Screen(){
+//        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getNext_button().click();
+//        withAction().pause(Duration.ofSeconds(10)).build().perform();
+//        getDMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject().gettextboxDocumentTerms().waitUntilVisible();
+//        Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.gettextboxDocumentTerms().isVisible());
+//    }
     @And("User will click on preview and submit button")
     public void User_will_click_on_preview_and_submit_button(){
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.click_previewSubmit();
@@ -328,10 +320,6 @@ public class DMS_1570Step extends PageObject {
     @And("User set the filter for Doc type")
     public void User_set_the_filter_for_Doc_type(DataTable table){
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.enter_docType(table);
-    }
-    @And("Search for document version ID")
-    public void Search_for_document_version_ID(DataTable table){
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.search_document_using_version_id(table);
     }
     @And("User will select Acting as on Approve confirmation popup")
     public void User_will_select_Acting_as_on_Approve_confirmation_popup(){
@@ -422,10 +410,10 @@ public class DMS_1570Step extends PageObject {
     public void User_will_select_Action_type_and_click_submit(DataTable table){
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.selectActionType_Edit(table);
     }
-    @Then("User will search for document version ID")
-    public void User_will_search_for_document_version_ID(DataTable table){
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.search_document_using_version_id(table);
-    }
+//    @Then("User will search for document version ID")
+//    public void User_will_search_for_document_version_ID(DataTable table){
+//        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.search_document_using_version_id(table);
+//    }
     @And("User should see the document in approved state")
     public void User_should_see_the_document_in_approved_state(){
         Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getApproved_state().isVisible());

@@ -1,6 +1,6 @@
 {
   "documentTypeId": "4dcb345e-4611-4a3c-931f-b5325c3df722",
-  "initiatorId": "d5c7d70c-28a9-4939-ab53-8504a47be1fb",
+  "initiatorId": "a4a3fdac-1be4-4f64-a6f2-b788fda40c67",
   "allowedCurrency": [
     "FX",
     "BULLION"
@@ -39,5 +39,5 @@
       "fundsData": []
     }
   ],
-  "createdBy": "Automation User"
+  "createdBy": "Automation Profile"
 }

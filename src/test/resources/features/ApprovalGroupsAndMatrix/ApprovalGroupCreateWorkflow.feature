@@ -1,4 +1,4 @@
-@document_type=4-way
+@Regression
 @ApprovalGroup @ApprovalGroupCreateWorkflow
 Feature: Workflow for Create new Approval group
 
@@ -8,7 +8,7 @@ Feature: Workflow for Create new Approval group
     Then User is able to see filters of group name, organisation name, LEI, org type and next button
     And User generates unique the group name,organization name,LEI's,org type
       | group name | organisation name   | doc type | LEI's          | org type |
-      | Approval_group_auto_test_ | CITIGROUP INC.      | DN    | CITIGROUP INC. | PB       |
+      | Approval_group_auto_test_ | OSTTRA     | DN    | OSTTRA | PB       |
     Then clicks on next
     And User validates approval group created successfully notification
 
@@ -18,12 +18,12 @@ Feature: Workflow for Create new Approval group
     Given User is on create new approval group screen
     When User generates unique the group name,organization name,LEI's,org type
       | group name | organisation name   | doc type | LEI's          | org type |
-      |Approval_group_Auto_test_| citigroup inc.      | 4 Way    | CITIGROUP INC. | PB       |
+      |Approval_group_Auto_test_| OSTTRA      | 4 Way    | OSTTRA | PB       |
     Then clicks on next
     And user is redirected to second screen for new approval screen
     And User will search for the users to be added and add them
       |user|
-      |surbhi.singh2+auto@osttra.com|
+      |surbhi.singh2+osttra@osttra.com|
     And  User will submit the changes after adding users to the approval group
     And  User validates approval group notification and lands on approval group page
 

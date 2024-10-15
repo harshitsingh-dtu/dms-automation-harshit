@@ -4,7 +4,8 @@
 Feature: Workflow for Lite User Approval Validation
 
   Scenario: User is able to create a Document with Lite User
-    Given User is on the Dashboard page and navigate to Create Document Page
+    Given User is on Document Page
+    Then User clicks on Create New Document
     Then User is able to create a Document with Lite User as Participants
       | Document Type | Acting As | Prime Broker 1 | Clients 1                       | Prime Broker 2        | Clients 2            |
       | 4 Way         | Client        |checkout|osttra|apple|bank|

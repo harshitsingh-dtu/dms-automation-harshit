@@ -1,6 +1,5 @@
-@regression
+@Regression
 @documenttemplate @DocumentTemplateCreateWorkflow
-@document_type=4-way
 
 Feature: Document template create new template workflows
 

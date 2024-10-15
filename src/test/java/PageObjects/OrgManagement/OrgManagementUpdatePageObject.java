@@ -95,6 +95,10 @@ public class OrgManagementUpdatePageObject extends PageObject {
 
     @FindBy(xpath = "//button[text()='Yes']")
     private WebElementFacade confirmation_popup_yes;
+    @FindBy(xpath = "//input[@placeholder='Select Doc Type']")
+    private WebElementFacade doctype_filter;
+    @FindBy(xpath = "//div[@role='presentation']")
+    private WebElementFacade dropDownList;
 
     public void checkifonupdatescreen(){
         try{
@@ -284,6 +288,20 @@ public class OrgManagementUpdatePageObject extends PageObject {
             log.error("Can't change the status -->"+e);
             Assert.fail();
         }
+    }
+    public void select_doctype_and_checkresult_indoctype_filter(List<String> list){
+        boolean skipFirst = true;
+
+            for(String item: list) {
+                if (skipFirst) {
+                    skipFirst = false;  // Unset the flag after skipping the first item
+                    continue;           // Continue to the next iteration
+                }
+                doctype_filter.clear();
+                doctype_filter.typeAndEnter(item);
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                Assert.assertTrue(dropDownList.isVisible());
+            }
     }
     public void changetoggle_litetoonline(DataTable orgtype){
         List<Map<String, String>> data = orgtype.asMaps(String.class, String.class);

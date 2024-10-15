@@ -1,5 +1,5 @@
 @Global_MRs @document_type=4-way
-
+@CreateDocumentTemplate
 Feature: Document template create new template workflows
 
   Scenario: Validate Document template functionality
