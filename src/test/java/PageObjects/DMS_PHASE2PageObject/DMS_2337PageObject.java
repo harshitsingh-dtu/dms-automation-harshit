@@ -1,6 +1,7 @@
 package PageObjects.DMS_PHASE2PageObject;
 
 
+import PageObjects.Documents.DocumentPageObject;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
@@ -20,7 +21,17 @@ import java.util.Random;
 @Data
 public class DMS_2337PageObject extends PageObject
 {
-    @FindBy(xpath = "//input[@placeholder='Select doc type']")
+    DocumentPageObject documentPageObject;
+
+    @FindBy(xpath = "(//input[@placeholder=\"Search\"])[2]")
+    private WebElementFacade inputDocumentversionID;
+    @FindBy(xpath = "//*[@id=\"scroll-container\"]/div/div/div/table/tbody/tr/td[3]")
+    private WebElementFacade documentversionID;
+    @FindBy(xpath = "//button[text()='Close']")
+    private WebElementFacade closebutton;
+    @FindBy(xpath = "//span[@class=\"link\"]")
+    private WebElementFacade hyperlinkusp;
+    @FindBy(xpath = "//input[@placeholder='Doc type']")
     private WebElementFacade Doc_type_filter;
     @FindBy(xpath = "//div[@class='docCount']")
     private WebElementFacade docCount;
@@ -62,6 +73,17 @@ public class DMS_2337PageObject extends PageObject
     private WebElementFacade impacted_doc_screen_apply_button;
     @FindBy(xpath = "//div[@class='usp-title']//following::tr//td[6]")
     private List<WebElementFacade> list_word_clause_USP_template_screen;
+    @FindBy(xpath = "//div[@class='impacted-subheading']//following::tr//td[6]//span")
+    private List<WebElementFacade> list_USP_update_status_impacted_document_screen;
+    @FindBy(xpath = "//p[text()='Version Compare']")
+    private WebElementFacade USP_Version_Compare_popup_heading;
+
+    @FindBy(xpath = "//header[text()='Current Version']")
+    private WebElementFacade current_Version_section_on_Compare_popup;
+    @FindBy(xpath = "//header[text()='New Version']")
+    private WebElementFacade new_Version_section_on_Compare_popup;
+    @FindBy(xpath = "//p[text()='Version Compare']//following::button[text()='Close']")
+    private WebElementFacade close_button_on_Compare_popup;
     public void select_doc_type_from_USP_listing_screen(List<String> filters) {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         if (Doc_type_filter.isVisible())
@@ -442,5 +464,17 @@ public class DMS_2337PageObject extends PageObject
                Assert.fail();
             }
         }
+    }
+
+    public void getverisonID() {
+        String versionID = documentversionID.getText().trim();
+        closebutton.click();
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
+        documentPageObject.clickMenuButton();
+        documentPageObject.clickDocumentTab();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().moveToElement(inputDocumentversionID).click().sendKeys(versionID).build().perform();
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
+        documentPageObject.getDocumentedit_btn().click();
     }
 }

@@ -1,6 +1,8 @@
 package PageObjects.DMS_PHASE2PageObject;
 
 
+import com.google.common.collect.Maps;
+import io.cucumber.datatable.DataTable;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
@@ -19,7 +21,7 @@ import java.util.*;
 @Data
 public class DMS_2204_PageObject extends PageObject
 {
-    @FindBy(xpath = "//div[text()='USP Rider Template']")
+    @FindBy(xpath = "//div[text()='USP Rider']")
     private WebElementFacade USP_rider_Template_tab;
     @FindBy(xpath = "//div[@class='usp-title']")
     private WebElementFacade usp_title;
@@ -33,13 +35,13 @@ public class DMS_2204_PageObject extends PageObject
     private WebElementFacade USP_sub_tittle;
     @FindBy(xpath = "//input[@placeholder='Search by ID']")
     private WebElementFacade search_box_by_USP_ID;
-    @FindBy(xpath = "//button[text()='+ Create New Template']")
+    @FindBy(xpath = "//button[text()='+ Create New USP Rider']")
     private WebElementFacade create_new_USP_template_button;
-    @FindBy(xpath = "//input[@placeholder='Select PB']")
+    @FindBy(xpath = "//input[@placeholder='PB']")
     private WebElementFacade PB_dropdown;
-    @FindBy(xpath = "//input[@placeholder='Select client']")
+    @FindBy(xpath = "//input[@placeholder=\"Client\"]")
     private WebElementFacade Clients_dropdown;
-    @FindBy(xpath = "//input[@placeholder='Select doc type']")
+    @FindBy(xpath = "//input[@placeholder='Doc type']")
     private WebElementFacade Doc_type_filter;
 
     @FindBy(xpath = "//div[text()='ID']")
@@ -69,9 +71,9 @@ public class DMS_2204_PageObject extends PageObject
     private List<WebElementFacade> list_USP_Last_Updated_By;
     @FindBy(xpath = "//tr/td[8]")
     private List<WebElementFacade> list_USP_Last_Updated_On;
-    @FindBy(xpath = "//input[@placeholder='Select PB']//following::ul[@role='listbox']/li")
+    @FindBy(xpath = "//input[@@role=presentation']//div]")
     private List<WebElementFacade> PB_dropdown_list;
-    @FindBy(xpath = "//input[@placeholder='Select client']//following::ul[@role='listbox']/li")
+    @FindBy(xpath = "//input[@aria-activedescendant=\"mui-161-option-9\"]")
     private List<WebElementFacade> Client_dropdown_list;
     @FindBy(xpath = "//tr/td[3]")
     private List<WebElementFacade> list_USP_with_Clients;
@@ -203,10 +205,12 @@ withAction().pause(Duration.ofSeconds(3)).build().perform();
             Assert.fail();
         }
     }
-    public int check_default_list_under_PB_dropdown(){
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
+    public void check_default_list_under_PB_dropdown(){
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         PB_dropdown.click();
-        return PB_dropdown_list.size();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().sendKeys(Keys.ARROW_UP).build().perform();
+        Assert.assertTrue(getPB_dropdown().getAttribute("aria-activedescendant").contains("option-9"));
     }
     public void verify_search_functionality_by_PB()
     {
@@ -224,10 +228,12 @@ withAction().pause(Duration.ofSeconds(3)).build().perform();
         }
     }
 
-    public int check_default_list_under_client_dropdown(){
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
+    public void check_default_list_under_client_dropdown(){
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         Clients_dropdown.click();
-        return Client_dropdown_list.size();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().sendKeys(Keys.ARROW_UP).build().perform();
+        Assert.assertTrue(getClients_dropdown().getAttribute("aria-activedescendant").contains("option-9"));
     }
     public void verify_search_functionality_by_Client()
     {
@@ -509,5 +515,32 @@ withAction().pause(Duration.ofSeconds(3)).build().perform();
             }
 
         }
+    }
+
+    public void SelectUSPPB(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            withAction().moveToElement(PB_dropdown).click().sendKeys(dataTable.get("PB Name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.ENTER).build().perform();
+        } catch (Exception e) {
+            log.error("Unable to input PB Name-->" + e);
+            Assert.fail();
+        }
+
+    }
+    public void SelectUSPclient(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            withAction().moveToElement(Clients_dropdown).click().sendKeys(dataTable.get("Client Name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.ENTER).build().perform();
+        } catch (Exception e) {
+            log.error("Unable to input PB Name-->" + e);
+            Assert.fail();
+        }
+
     }
 }
