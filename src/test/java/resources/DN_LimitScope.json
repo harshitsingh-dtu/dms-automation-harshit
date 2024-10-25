@@ -1,0 +1,19 @@
+[
+    {
+        "productFamily": [
+            "ab3e71d5-1f14-4718-aef6-77808b5e3035",
+            "9b1aae4d-9bb4-4430-a9c6-c5baaf03aa4e"
+        ],
+        "delta": true,
+        "nettingType": "GROSS_INCLUDING_USD",
+        "excludeCLS": true,
+        "calculationType": "DSL",
+        "limitValue": "234",
+        "uuid": "25c9e5a4-3baa-484e-8fa6-efb383900f9f",
+        "isEdit": false,
+        "isUpdated": false,
+        "isDeleted": false,
+        "error": false,
+        "bullionTrades": "EXCLUDE_METALS"
+    }
+]

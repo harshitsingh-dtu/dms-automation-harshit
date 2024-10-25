@@ -37,7 +37,7 @@ Feature: Verify user should be available with a apply USP Action to define the r
     Given User will be on Profile details of user
     Then Check User should have Osttra Admin role perform operation for USP Rider
     And User is on Document Page
-    When User will click on Create new document button and redirected to Create new document screen
+    When User clicks on Create New Document
     And User will Select input for Document type
     And User will Select input for Acting As
     Then User is able to see Selected Parties and filters according to DocType

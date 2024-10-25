@@ -295,11 +295,7 @@ public class DMS_1569_Step extends PageObject
         single_edit_document_doc_type_dn_pageObject.drag_and_drop_for_approval_workflow(dataTable);
     }
 
-    @And("Set the ENFORCEMENT RULES")
-    public void setTheENFORCEMENT_RULES(DataTable table)
-    {
-        single_edit_document_doc_type_dn_pageObject.provde_Enforcement_rule_for_new_doc_type(table);
-    }
+
 
     @And("click on ck Editor Type into all document content")
     public void clickOnCkEditorTypeIntoAllDocumentContent()

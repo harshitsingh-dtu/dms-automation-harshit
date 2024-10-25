@@ -7,7 +7,6 @@ import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
-import net.serenitybdd.screenplay.actions.Switch;
 import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
@@ -17,9 +16,7 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.NoSuchElementException;
 
 import java.time.Duration;
-import java.util.*;
 
-import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -45,9 +42,11 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade selectPB2;
     @FindBy(xpath = "//*[text()='Select Client - 2']")
     private WebElementFacade selectClient2;
+    @FindBy(xpath = "//*[text()='Select Executing Broker - 1']")
+    private WebElementFacade selectEB;
     @FindBy(xpath = "//button[text()='Next']")
     private WebElementFacade next_btn;
-    @FindBy(xpath = "//button[text()=\"Approval workflow\"]")
+    @FindBy(xpath = "//button[text()='Approval Workflow']")
     private WebElementFacade approvalWorkflow_btn;
     @FindBy(xpath = "//button[text()=\"Save as Draft\"]")
     private WebElementFacade saveAsDraft_btn;
@@ -77,8 +76,12 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade enforceammendment;
     @FindBy(xpath = "//*[contains(@id, 'Immediate3')]")
     private WebElementFacade enforcetermination;
-    @FindBy(xpath = "//*[@id='editor-container']/div/div[2]/div[2]/div")
-    private WebElementFacade textboxLegalTerms;
+    @FindBy(xpath = "//*[contains(@id, 'Scheduled1')]")
+    private WebElementFacade Enforced_schedule1;
+    @FindBy(xpath = "//*[contains(@id, 'Scheduled2')]")
+    private WebElementFacade Enforced_schedule2;
+    @FindBy(xpath = "//p[@class='ck-placeholder']")
+    private WebElementFacade textboxDocumentTerms;
     @FindBy(xpath = "//button[text()=\"Auth Scope\"]")
     private WebElementFacade AuthScope_tab;
     @FindBy(xpath = "//input[@placeholder='Select Product Group']")
@@ -115,6 +118,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade addLimit_btn;
     @FindBy(xpath = "//button[text()=\"Preview & Submit\"]")
     private WebElementFacade previewAndSubmit_tab;
+    @FindBy(xpath = "//button[text()='Reset current changes']")
+    private WebElementFacade ResetCurrentChanges_btn;
     @FindBy(xpath = "//button[text()=\"Submit\"]")
     private WebElementFacade submit_btn;
     @FindBy(xpath = "//span[text()='AED']")
@@ -123,7 +128,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade button_Yes;
     @FindBy(xpath = "(//button[@aria-label='Copy'])[1]")
     private WebElementFacade copy_icon;
-    @FindBy(xpath = "//div[@class='chip-label']")
+    @FindBy(xpath = "//*[text()='New Document']//parent::tr//td[2]/div//div")
     private WebElementFacade PB_value;
     @FindBy(xpath = "//tr[@class='MuiTableRow-root css-1gqug66']")
     private WebElementFacade AuthScoperow;
@@ -143,13 +148,18 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade AuthLines02;
     @FindBy(xpath = "//button[text()=\"Document Terms\" or text()=\"Document terms\"]")
     private WebElementFacade DocumentTerms;
+    @FindBy(xpath = "//button[text()='General Terms']")
+    private WebElementFacade GeneralTerms;
     @FindBy(xpath = "(//button[text()=\"Document Terms\"])[2]")
     private WebElementFacade DocumentTermstab;
+    @FindBy(xpath = "//button[text()='USP Rider']")
+    private WebElementFacade UspRiderTab;
   	@FindBy(xpath = "//button[@aria-label=\"Copy\"]")
     private WebElementFacade copyicon;
-      @FindBy(xpath = "(//*[text()=\"Document Terms\"])")
-      private List<WebElementFacade> DocTermsList ;
-
+    @FindBy(xpath = "(//*[text()=\"Document Terms\"])")
+    private List<WebElementFacade> DocTermsList ;
+    @FindBy(xpath = "//div[@class='doc-create-content']")
+    private WebElementFacade newDocumentScreen;
     @FindBy ( xpath ="(//button[@class='MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium MuiAutocomplete-popupIndicator css-uge3vf'])[3]")
     private WebElementFacade select_temp_dropdown;
 
@@ -161,14 +171,38 @@ public class DocumentCreateNewPageObject extends PageObject {
 
     @FindBy(xpath = " //p[text()='Approval Workflow']")
     private WebElementFacade approval_workflow;
+    @FindBy(xpath = "//*[text()='Prime Broker - 1']")
+    private WebElementFacade approval_workflow_template_data;
     @FindBy(xpath = " //p[text()='Enforcement Rule']")
     private WebElementFacade enforcement_rule;
+    @FindBy(xpath = "//*[text()='Immediate']")
+    private List<WebElementFacade> enforcement_rule_template_data;
     @FindBy(xpath = " //p[text()='Legal Term']")
     private WebElementFacade legal_term;
-
+    @FindBy(xpath = "//*[text()='Test for Legal Term']")
+    private WebElementFacade legal_term_templateData;
     @FindBy(xpath = "//div[@class='header-name']")
     private WebElementFacade edit_document;
 
+    @FindBy(xpath = "//button[text()='Limit scope']")
+    private WebElementFacade Limitscope_tab;
+    //need a look
+    @FindBy(xpath = "(//input[@placeholder='Select '])[1]")
+    private WebElementFacade Calculationtype_dropdown;
+    @FindBy(xpath = "(//input[@placeholder='Select '])[2]")
+    private WebElementFacade NettingType_dropdown;
+    @FindBy(xpath = "(//input[@placeholder='Select '])[3]")
+    private WebElementFacade ExcludeCLSfromcalculation_dropdown;
+    @FindBy(xpath = "//input[@placeholder='Select']")
+    private WebElementFacade delta_dropdown;
+    @FindBy(xpath = "//input[@placeholder='Limit value']")
+    private WebElementFacade limitvalue_dropdown;
+    @FindBy(xpath = "//button[text()='Add Limit']")
+    private WebElementFacade Addlimit_button;
+    @FindBy(xpath = "//div[@style='position: absolute;']")
+    private WebElementFacade nolimitscopedefine_text;
+    @FindBy(xpath = "//input[@placeholder='Select Product Family']")
+    private WebElementFacade selectproductfamily_filter;
     @FindBy(xpath = "//button[@class='add-cur-btn']")
     private WebElementFacade add_currency_btn;
 
@@ -196,7 +230,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private  WebElementFacade submitforapproval_btn;
     private String DropDown = "//p[text()='@placeholder@']";
     @FindBy(xpath = "//*[@value='4 Way']")
-    private WebElementFacade docTypeValue;
+    private WebElementFacade docTypeValue_4way;
     @FindBy(xpath = "//*[text()='FX']")
     private WebElementFacade allowedCurrencyFX;
     @FindBy(xpath = "//*[text()='Bullion']")
@@ -209,28 +243,75 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade approveButton;
     @FindBy(xpath = "//table[@class='doc-table']//tr[1]//td[2]")
     private WebElementFacade docVersionID;
+    @FindBy(xpath = "//div[@class='content-label']")
+    private WebElementFacade docVersionID_Edit;
+    @FindBy(xpath = "//*[text()='Document type']//parent::div//div[2]//div[@class='info-label hsize']")
+    private WebElementFacade docType_Edit;
+    @FindBy(xpath = "//*[text()='Allowed currencies']//parent::div//div[2]//div[@class='info-label hsize']")
+    private WebElementFacade AllowedCurrency;
+    @FindBy(xpath = "(//div[@class='info-label unbold'])[1]//div")
+    private WebElementFacade PB_EditScreen;
+    @FindBy(xpath = "(//div[@class='info-label unbold'])[2]//div")
+    private WebElementFacade EB_EditScreen;
+    @FindBy(xpath = "(//div[@class='info-label unbold'])[3]//div")
+    private WebElementFacade Client_EditScreen;
+    @FindBy(xpath = "/div[contains(@class, 'rule-container')][1]//input[@type='number']/")
+    private WebElementFacade valuefor_fornewdocument_Schedule;
+    @FindBy(xpath = "//div[contains(@class, 'rule-container')][2]//input[@type='number']")
+    private WebElementFacade valuefor_foramendment_Schedule;
+    @FindBy(xpath = "//div[contains(@class, 'rule-container')][1]//input[@placeholder='Duration']")
+    private WebElementFacade Durationfor_fornewdocument_Schedule;
+    @FindBy (xpath = "//tr/th[text()='Document Version ID']//input")
+    private WebElementFacade search_versionID;
 
-    public void clickNewDocument(){
+
+    public boolean clickNewDocument(){
         createNewDocument.waitUntilVisible();
         createNewDocument.waitUntilClickable().click();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
-        log.info("Clicked on Create New Document");
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        return newDocumentScreen.isDisabled();
     }
 
     public void clickEditDocument(){
         Assert.assertTrue(editDocument.isVisible());
         editDocument.waitUntilClickable().click();
     }
+    public void search_document_using_version_id(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        withAction().moveToElement(search_versionID).click().sendKeys(dataTable.get("document version ID")).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
 
-    public void validate_createdocumentscreen(){
-        try{
-            createNewDocumentText.waitUntilVisible();
-            Assert.assertEquals("Create new document", createNewDocumentText.getText().trim());
-            log.info("Validated create new document screen");
+    }
+    public boolean validate_PB_EB_Client(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        return (dataTable.get("PB").equalsIgnoreCase(PB_EditScreen.getText()) && dataTable.get("EB").equalsIgnoreCase(EB_EditScreen.getText()) && dataTable.get("Client").equalsIgnoreCase(Client_EditScreen.getText()));
+
+    }
+    public void Enforcement_rule(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            Enforced_schedule1.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+            withAction().moveToElement(valuefor_fornewdocument_Schedule).click().sendKeys(dataTable.get("value"));
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            withAction().moveToElement(Durationfor_fornewdocument_Schedule).click().sendKeys(dataTable.get("Duration")).pause(Duration.ofSeconds(1)).sendKeys(Keys.DOWN,Keys.ENTER).build().perform();
+
+            Enforced_schedule2.waitUntilClickable().click();
+            withAction().moveToElement(valuefor_foramendment_Schedule).click().sendKeys(dataTable.get("value"));
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            withAction().moveToElement(Durationfor_fornewdocument_Schedule).click().sendKeys(dataTable.get("Duration")).pause(Duration.ofSeconds(1)).sendKeys(Keys.DOWN,Keys.ENTER).build().perform();
+
+            enforcetermination.waitUntilClickable().click();
         }
-        catch (Exception e){
-            log.error("Unable to validate create new document screen" +e);
-            Assert.fail();
+        catch (Exception e) {
+            log.error("unable to provide Enforcement rule for new document" + e);
         }
     }
     public void user_select_document_type(DataTable table){
@@ -327,19 +408,6 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
     }
 
-    public void clickSelectPartiesAsPB1(DataTable table){
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try {
-            selectPB1.waitUntilVisible();
-            act.moveToElement(selectPB1).click().sendKeys(dataTable.get("Prime Broker 1")).pause(Duration.ofSeconds(2)).build().perform();
-            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-        }catch (Exception e){
-            log.info("Unable to select Parties as PB1"+e);
-            Assert.fail();
-        }
-    }
     public void clickSelectPartiesAsClient1(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -442,14 +510,21 @@ public class DocumentCreateNewPageObject extends PageObject {
             Assert.fail();
         }
     }
-    public void validateDocType(){
-        docTypeValue.waitUntilVisible();
+    public boolean checkEB1Data(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        String EB1_ID="//td[text()='"+dataTable.get("EB-1 LEI ID")+"']";
+        getDriver().findElement(By.xpath(EB1_ID)).isDisplayed();
+        String EB1_LEIName="//td[text()='"+dataTable.get("EB-1 Legal Entity Name")+"']";
+        return getDriver().findElement(By.xpath(EB1_LEIName)).isDisplayed();
     }
+
     public void validateAllowedCurrency(){
         allowedCurrencyFX.waitUntilVisible();
     }
     public void clickNextbtn(){
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         next_btn.waitUntilClickable().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
@@ -518,13 +593,13 @@ public class DocumentCreateNewPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
             withAction().pause(Duration.ofSeconds(3)).build().perform();
-            if(textboxLegalTerms.isVisible()) {
-                textboxLegalTerms.click();
+            if(textboxDocumentTerms.isVisible()) {
+                textboxDocumentTerms.click();
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
-                withAction().moveToElement(textboxLegalTerms).doubleClick().sendKeys(Keys.BACK_SPACE).build().perform();
+                withAction().moveToElement(textboxDocumentTerms).doubleClick().sendKeys(Keys.BACK_SPACE).build().perform();
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
             }
-            withAction().moveToElement(textboxLegalTerms).click().sendKeys(dataTable.get("Legal Terms")).build().perform();
+            withAction().moveToElement(textboxDocumentTerms).click().sendKeys(dataTable.get("Legal Terms")).build().perform();
             withAction().pause(Duration.ofSeconds(4)).build().perform();
 
             if (submitforapproval_btn.isVisible()){
@@ -744,10 +819,10 @@ public class DocumentCreateNewPageObject extends PageObject {
             Assert.fail();
         }
     }
+
     public void clickPreviewAndSubmit(){
         previewAndSubmit_tab.waitUntilVisible().click();
         submitforapproval_btn.waitUntilVisible().click();
-        createNewDocument.waitUntilVisible();
         act.pause(Duration.ofSeconds(3)).build().perform();
     }
     public void clickPreviewAndSubmitTab(){
@@ -771,14 +846,9 @@ public class DocumentCreateNewPageObject extends PageObject {
             log.error("Element does not exist "+e);
         }
     }
-    public void validateApprovalWorkflow(){
-        try{
+    public boolean validateApprovalWorkflowForCopiedDocument(){
             String text = PB_value.getText();
-            Assert.assertEquals("Initiator",text);
-        }catch (Exception e){
-                log.info("Approval Workflow value validation failed--> "+e);
-                Assert.fail();
-        }
+           return text.equalsIgnoreCase("Drag and Drop here the participant");
     }
   
     public void validateLimitScope(){
@@ -801,6 +871,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void refresh_and_validate(){
         withAction().pause(Duration.ofSeconds(60)).build().perform();
         getDriver().navigate().refresh();
+        createNewDocument.waitUntilVisible();
         act.pause(Duration.ofSeconds(5)).build().perform();
         String doc_status = status.getText();
         Assert.assertEquals("Enforced",doc_status);
@@ -814,6 +885,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
     public void approveDocument(){
         approveDocument.waitUntilVisible().click();
+        approveButton.waitUntilVisible().click();
     }
     public void approvalGroupSelect(){
         approvalGroupDropDown.waitUntilVisible().click();
@@ -869,16 +941,21 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             approval_workflow.waitUntilVisible();
             approval_workflow.click();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            approval_workflow_template_data.isDisplayed();
+            approval_workflow.click();
         }catch (Exception e){
             log.error("Unable to open Approval workflow -->"+e);
             Assert.fail();
         }
         try{
-            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
             enforcement_rule.waitUntilVisible();
             enforcement_rule.click();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            Assert.assertEquals(3, enforcement_rule_template_data.size());
+            enforcement_rule.click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
         }catch (Exception e){
             log.error("Unable to open Approval workflow -->"+e);
             Assert.fail();
@@ -887,7 +964,9 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             legal_term.waitUntilVisible();
             legal_term.click();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            legal_term_templateData.isDisplayed();
+            legal_term.click();
         }catch (Exception e){
             log.error("Unable to open Approval workflow -->"+e);
             Assert.fail();

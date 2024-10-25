@@ -50,7 +50,7 @@ public class ApprovalGroupsValidationStep extends PageObject {
         approvalgroupUpdatePageObject.checkifonupdatescreen();
     }
 
-    @When("User searches for group name in the search bar and validates")
+    @When("User searches for Approval group name in the search bar and validates")
     public void user_searches_for_group_name_in_the_search_bar(DataTable groupname){
         Assert.assertTrue(approvalgroupPageObject.checkSearchBar(groupname));
     }
@@ -85,8 +85,8 @@ public class ApprovalGroupsValidationStep extends PageObject {
     }
     @Then("User validates the select org type dropdown values")
     public void select_org_type_dropdown(){
-        approvalgroupPageObject.getOrgType_DropDown().click();
-        Assert.assertTrue(approvalgroupPageObject.checkOrgTypeDropDownValues());
+        Assert.assertTrue(approvalgroupPageObject.check4wayOrgTypeDropDownValues());
+        Assert.assertTrue(approvalgroupPageObject.checkDNOrgTypeDropDownValues());
     }
     @Then("User will select the Org type on Approval Listing screen")
     public void select_org_type(List<String> orgType){
@@ -100,5 +100,12 @@ public class ApprovalGroupsValidationStep extends PageObject {
     @Then("User will select the DocType on Approval Group Listing screen")
     public void select_doc_type(List<String> orgType){
         approvalgroupPageObject.selectDocType(orgType);
+    }
+
+    @Then("User deletes the added user in the Approval Group")
+    public void delete_user(){
+        Assert.assertTrue(approvalgroupPageObject.getDeleteUserIcon().isDisplayed());
+        approvalgroupPageObject.getDeleteUserIcon().click();
+        Assert.assertTrue(approvalgroupPageObject.getNoRecordFound().waitUntilVisible().isDisplayed());
     }
 }

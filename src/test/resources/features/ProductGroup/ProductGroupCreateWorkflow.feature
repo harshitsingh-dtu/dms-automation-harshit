@@ -1,8 +1,9 @@
 @productgroup @ProductGroupCreateWorkflow
-@document_type=4-way
+@Regression
+
 Feature: Workflow for Creating New Product Group
 
-  @TC-2697, @TC-2698
+  @TC-2697 @TC-2698 @Sanity
   Scenario:User creates a product group with data, delete it and recreates the same
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on Create Product Group
@@ -57,7 +58,7 @@ Feature: Workflow for Creating New Product Group
     And verifies the Product Group deleted notification pop up
 
 
-  @TC-2699,@TC-2700
+  @TC-2699 @TC-2700
   Scenario:User creates an empty product group, delete it and recreates the same
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on Create Product Group

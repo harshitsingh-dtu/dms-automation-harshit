@@ -1,6 +1,6 @@
 {
   "documentTypeId": "4dcb345e-4611-4a3c-931f-b5325c3df722",
-  "initiatorId": "d5c7d70c-28a9-4939-ab53-8504a47be1fb",
+  "initiatorId": "a4a3fdac-1be4-4f64-a6f2-b788fda40c67",
   "allowedCurrency": [
     "FX",
     "BULLION"
@@ -11,7 +11,7 @@
       "sortOrder": 1,
       "alias": "",
       "orgTypeId": 1,
-      "leiId": "6SHGI4ZSSLCXXQSBB395",
+      "leiId": "254900SLCV8KI86BHL86",
       "fundsData": []
     },
     {
@@ -19,7 +19,7 @@
       "sortOrder": 2,
       "alias": "",
       "orgTypeId": 3,
-      "leiId": "254900SLCV8KI86BHL86",
+      "leiId": "6SHGI4ZSSLCXXQSBB395",
       "fundsData": []
     },
     {
@@ -27,7 +27,7 @@
       "sortOrder": 3,
       "alias": "",
       "orgTypeId": 1,
-      "leiId": "254900SLCV8KI86BHL86",
+      "leiId": "6SHGI4ZSSLCXXQSBB395",
       "fundsData": []
     },
     {
@@ -35,9 +35,9 @@
       "sortOrder": 4,
       "alias": "",
       "orgTypeId": 3,
-      "leiId": "6SHGI4ZSSLCXXQSBB395",
+      "leiId": "254900SLCV8KI86BHL86",
       "fundsData": []
     }
   ],
-  "createdBy": "Automation User"
+  "createdBy": "Automation Profile"
 }

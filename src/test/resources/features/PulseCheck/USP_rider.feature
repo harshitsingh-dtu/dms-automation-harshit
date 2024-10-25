@@ -1,4 +1,4 @@
-@USP_rider
+@USP_rider @PulseCheck
 Feature: As a user, I should be able to view/edit an existing USP Rider template
 
   Scenario: User is able to view/edit an existing USP Rider template

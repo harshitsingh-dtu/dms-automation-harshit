@@ -32,6 +32,8 @@ public class QueryBuilderPageObject extends PageObject {
     private  WebElementFacade AddEdit_title;
     @FindBy(xpath = "//input[@placeholder='Select query']")
     private WebElementFacade AddEdit_selectquery_dropdown;
+    @FindBy(xpath = "//input[@placeholder='Select query' and @value='']")
+    private WebElementFacade Blank_selectquery_dropdown;
     @FindBy(xpath = "//div[@class='report-action']//button[@title='Clear']")
     private WebElementFacade clear_selectquery_dropdown;
     @FindBy(xpath = "//span[contains(text(),'enforced')]")

@@ -177,12 +177,6 @@ public class DMS_1570PageObject extends PageObject {
     @FindBy(xpath = "//input[@placeholder='Select LEIs']")
     private WebElementFacade selectLEI_approvalMatrix;
 
-    @FindBy(xpath = "//button[text()='+ Create new document']")
-    private WebElementFacade CreateNewDocument_Button;
-
-    @FindBy(xpath = "//div[@class='new-heading']")
-    private WebElementFacade createNewDocument_text;
-
     @FindBy(xpath = "//input[@placeholder='Select Doc type']")
     private WebElementFacade documentTypeFilter;
 
@@ -295,7 +289,7 @@ public class DMS_1570PageObject extends PageObject {
     private WebElementFacade previewAndSubmit_tab;
 
     @FindBy(xpath = "//div[@class='ck ck-editor__main']//div")
-    private WebElementFacade textBoxLegalTerms;
+    private WebElementFacade textboxDocumentTerms;
 
     @FindBy(xpath = "//input[@placeholder='Select Product Group']")
     private WebElementFacade AuthProducts_group;
@@ -1422,13 +1416,13 @@ public class DMS_1570PageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             withAction().pause(Duration.ofSeconds(3)).build().perform();
-            if (textBoxLegalTerms.isVisible()) {
-                textBoxLegalTerms.click();
+            if (textboxDocumentTerms.isVisible()) {
+                textboxDocumentTerms.click();
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
-                withAction().moveToElement(textBoxLegalTerms).doubleClick().sendKeys(Keys.BACK_SPACE).build().perform();
+                withAction().moveToElement(textboxDocumentTerms).doubleClick().sendKeys(Keys.BACK_SPACE).build().perform();
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
             }
-            withAction().moveToElement(textBoxLegalTerms).click().sendKeys(dataTable.get("Legal Terms")).build().perform();
+            withAction().moveToElement(textboxDocumentTerms).click().sendKeys(dataTable.get("Legal Terms")).build().perform();
             withAction().pause(Duration.ofSeconds(4)).build().perform();
 
             if (submitForApproval.isVisible()) {
@@ -1585,18 +1579,7 @@ public class DMS_1570PageObject extends PageObject {
             Assert.fail();
         }
     }
-    public void search_document_using_version_id(DataTable table){
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try {
-            withAction().moveToElement(search_versionID).click().sendKeys(dataTable.get("document version ID")).build().perform();
-            withAction().pause(Duration.ofSeconds(4)).build().perform();
-        }catch (Exception e){
-            log.error("Unable to search the document ID"+e);
-            Assert.fail();
-        }
-    }
+
     public void confirmation_popup_actingAs(){
         try {
             withAction().pause(Duration.ofSeconds(1)).build().perform();

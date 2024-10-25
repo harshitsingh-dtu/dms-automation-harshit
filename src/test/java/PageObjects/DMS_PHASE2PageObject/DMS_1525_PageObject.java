@@ -412,24 +412,6 @@ public class DMS_1525_PageObject extends PageObject
         Add_query_block_btn.click();
     }
 
-    public void verify_select_field_filters(List<String> filters)
-    {
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-        Select_input_field.click();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-
-        try {
-            for (int begin = 1; begin < filters.size(); begin++) {
-                withAction().moveToElement(Select_input_field).click().sendKeys(filters.get(begin)).build().perform();
-                withAction().pause(Duration.ofSeconds(2)).build().perform();
-                Assert.assertEquals(filters.get(begin), searched_select_field_result.getText());
-                Select_input_field.clear();
-            }
-        } catch (Exception e) {
-            log.error("Expected filters is not present");
-            Assert.fail();
-        }
-    }
 
     public void Enter_query_name(DataTable table)
     {

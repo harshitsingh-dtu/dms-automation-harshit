@@ -68,6 +68,10 @@ public class DocumentTemplateCreateStep extends PageObject {
     public void validates_enforcement_data() {
         documentTemplateCreatePageObject.validate_enforcement_data();
     }
+    @When("^User validates the enforcement data as immediate$")
+    public void validates_enforcement_data_immediate() {
+        Assert.assertFalse(documentTemplateCreatePageObject.getDuration_schedule().isVisible());
+    }
     @And("^User will fill the required enforcement rules and click next$")
     public void user_will_fill_the_required_enforcement_rules_and_click_next() {
         documentTemplateCreatePageObject.typeinto_fornewdocument();

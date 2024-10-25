@@ -45,7 +45,7 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     //@FindBy(xpath = "//*[text()='Prime Broker (PB) - 1']")
     // private WebElementFacade PB1_participant;
 
-    @FindBy(xpath="//div[contains(text(),'Prime Broker - 1')]")
+    @FindBy(xpath="//div[@class='dragBox']//div[contains(text(),'Prime Broker - 1')]")
     private WebElementFacade PB1_participant;
     @FindBy(xpath = "//div[@class='drag-box  ' and text()='Client - 1']")
     private WebElementFacade Client1_participant;
@@ -169,16 +169,12 @@ public class DocumentTemplateCreatePageObject extends PageObject {
                 + "simulateHTML5DragAndDrop(source,destination);", from, to);
     }
     public void selectApprovalWorkflow() {
-        try{
             approvalWorkflow_btn.waitUntilPresent();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             dragAndDrop(PB1_participant, approvalSeq1);
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             next_btn.waitUntilVisible().click();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-        }catch (Exception e){
-            log.info("unable to Select approval Workflow-->"+e);
-            Assert.fail();
-        }
     }
     public void createApprovalWorkflow(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -254,7 +250,7 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        withAction().moveToElement(Ck_editor).click().sendKeys(dataTable.get("Document content")).pause(Duration.ofSeconds(2)).build().perform();
+        withAction().moveToElement(Ck_editor).click().sendKeys(dataTable.get("Content")).pause(Duration.ofSeconds(2)).build().perform();
     }
     public boolean validateDocumentTerms() {
             String inputText = documentTermText.getText();

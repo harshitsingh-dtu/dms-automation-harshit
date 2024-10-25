@@ -22,7 +22,7 @@ Feature: Workflow of Organization Management Validation
     Given User is on the organization Screen
     When User will be able to see predictive search bar and type for searching LEI id's
     |search lei|
-    |citigroup|
+    |OSTTRA|
     And User will be able to see table consisting of columns LEI id, Name of organization, Address and action
     And User will be able to see update button
     Then User will be able to see the pagination
@@ -48,7 +48,7 @@ Feature: Workflow of Organization Management Validation
       |doc type|
       |DN      |
       |4 Way|
-    And Select data from Doc type filter on Organisation update screen Corresponding result of selecting doc type should be visible on Organisation update screen
+    And Select data for Doc type filter and Corresponding result should be visible in the doc type filter
       |doc type|
       |DN      |
       |4 Way|
@@ -59,7 +59,7 @@ Feature: Workflow of Organization Management Validation
   Scenario: Validate case sensitivity for Doc type filter
     Given User will reach the Organization section
     And User is on the update screen
-    Then Select data from Doc type filter on Organisation update screen Corresponding result should be visible in the doc type filter
+    Then Select data for Doc type filter and Corresponding result should be visible in the doc type filter
       |doc type|
       |4 way   |
       |4 wAY   |

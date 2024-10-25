@@ -1,6 +1,6 @@
-@regression
+@Regression
 @userprofile
-@document_type=4-way
+
 Feature: Validation of Profile Details features/functionality
 
   @TC-2501 @TC-2503

@@ -111,6 +111,7 @@ private WebElementFacade FourWay_PB_Online_button;
     @FindBy(xpath = "//div[text()=\"Status Updated successfully\"]")
     private WebElementFacade successmessage;
 
+
     @FindBy(xpath = "//div[@class='status-container']//thead//th[1]//button[@value='Lite']")
     private WebElementFacade side_window_PB_Lite_button;
     @FindBy(xpath = "//div[@class='status-container']//thead//th[1]//button[text()='Neutral']")
@@ -183,24 +184,7 @@ public void select_doc_type_and_checkresult_inLEImappingtable(List<String> list)
 
     }
 }
-public void select_doctype_and_checkresult_indoctype_filter(List<String> list){
-    boolean skipFirst = true;
-    try {
-            for(String item: list) {
-                if (skipFirst) {
-                    skipFirst = false;  // Unset the flag after skipping the first item
-                    continue;           // Continue to the next iteration
-                }
-                doctype_filter.clear();
-                doctype_filter.typeAndEnter(item);
-                withAction().pause(Duration.ofSeconds(5)).build().perform();
-        }
-    }
-        catch (Exception e){
-            log.error("Doc types not found"+e);
-            Assert.fail();
-        }
-}
+
 
 public void verify_static_information(){
         try {

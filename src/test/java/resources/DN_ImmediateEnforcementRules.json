@@ -1,0 +1,23 @@
+{
+  "enforcementRules": [
+    {
+      "actionTypeId": "1",
+      "scheduleDuration": null,
+      "scheduled": false,
+      "scheduledType": null
+    },
+    {
+      "actionTypeId": "2",
+      "scheduleDuration": null,
+      "scheduled": false,
+      "scheduledType": null
+    },
+    {
+      "actionTypeId": "3",
+      "scheduleDuration": null,
+      "scheduled": false,
+      "scheduledType": null
+    }
+  ],
+  "documentTypeId": "2bf00cd5-9056-41a1-a44d-5eb7a555010d"
+}

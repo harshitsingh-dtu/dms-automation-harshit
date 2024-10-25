@@ -318,20 +318,6 @@ public class DMS_1571PageObject extends PageObject{
         }
     }
 
-    public void limitscopecheck(){
-       try {
-           nolimitscopedefine_text.waitUntilVisible();
-           if (nolimitscopedefine_text.isVisible()) {
-               Assert.assertTrue(nolimitscopedefine_text.isVisible());
-               log.info("There is no limit scope define ");
-           } else {
-               log.info("Define limit scope is available ");
-           }
-       }catch (Exception e){
-           log.error("Unable to find information about available limitscope " + e);
-           Assert.fail();
-       }
-    }
 
     public void statuscheckforselectedparties(){
         try {

@@ -3,6 +3,7 @@ package stepDefinations.Document;
 import PageObjects.Documents.DocumentCreateNewPageObject;
 import PageObjects.Documents.DocumentPageObject;
 import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -23,11 +24,79 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User clicks on Create New Document")
     public void user_clicks_on_create_new_document() {
-        documentCreateNewPageObject.clickNewDocument();
+        Assert.assertTrue(documentCreateNewPageObject.clickNewDocument());
     }
     @Then("User clicks on edit icon")
     public void user_click_on_edit_icon() {
         documentCreateNewPageObject.clickEditDocument();
+    }
+    @And("Search for document version ID")
+    public void Search_for_document_version_ID(DataTable table){
+        documentCreateNewPageObject.search_document_using_version_id(table);
+    }
+
+    @Then("User validates the document version ID on Edit screen")
+    public void user_validates_document_version_ID(List<String> docVersionID) {
+        Assert.assertTrue(documentCreateNewPageObject.getDocVersionID_Edit().getText().contains(docVersionID.get(1)));
+    }
+
+    @Then("User validates document type on Edit screen")
+    public void user_validates_document_Type(List<String> docVersionID) {
+        Assert.assertTrue(documentCreateNewPageObject.getDocType_Edit().getText().contains(docVersionID.get(1)));
+    }
+
+    @Then("User validates allowed currency on edit screen")
+    public void user_validates_allowedCurrency(List<String> docVersionID) {
+        Assert.assertTrue(documentCreateNewPageObject.getAllowedCurrency().getText().contains(docVersionID.get(1)));
+    }
+    @Then("User validates the PB,EB and Client on edit screen")
+    public void user_validates_PB_EB_Client(DataTable table) {
+        Assert.assertTrue(documentCreateNewPageObject.validate_PB_EB_Client(table));
+    }
+    @Then("User validates the tabs on edit screen")
+    public void user_validates_all_Tabs() {
+        Assert.assertTrue(documentCreateNewPageObject.getApprovalWorkflow_btn().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getApprovalEnforcement_btn().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getDocumentTerms().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getGeneralTerms().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getAuthScope_tab().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getLimitScope_tab().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getUspRiderTab().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getPreviewAndSubmit_tab().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getCancel_btn().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getSaveAsDraft_btn().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getNext_btn().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getResetCurrentChanges_btn().isVisible());
+    }
+
+    @Then("User validates the enforcement screen")
+    public void user_validates_enforcement_screen() {
+        Assert.assertTrue(documentCreateNewPageObject.getEnforcenew().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getEnforceammendment().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getEnforcetermination().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getEnforced_schedule1().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getEnforced_schedule2().isVisible());
+    }
+    @And("Set the ENFORCEMENT RULES")
+    public void setTheENFORCEMENT_RULES(DataTable table)
+    {
+        documentCreateNewPageObject.Enforcement_rule(table);
+    }
+    @And("User validates Document terms screen")
+    public void Validate_Document_screen()
+    {
+        Assert.assertTrue(documentCreateNewPageObject.getTextboxDocumentTerms().isVisible());
+    }
+    @And("User will be able to See all the Information like all dropdowns and buttons")
+    public void user_will_be_able_to_see_all_the_information_like_all_dropdowns_and_buttons() {
+        Assert.assertTrue(documentCreateNewPageObject.getCalculationtype_dropdown().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getNettingType_dropdown().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getExcludeCLSfromcalculation_dropdown().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getDelta_dropdown().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getLimitvalue_dropdown().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getAddlimit_button().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getSelectproductfamily_filter().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getNolimitscopedefine_text().isVisible());
     }
 
     @Then("User select document type,acting as")
@@ -37,12 +106,15 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User validates document type")
     public void user_validate_doc_type() {
-        documentCreateNewPageObject.validateDocType();
-        Assert.assertTrue(documentCreateNewPageObject.getDocTypeValue().isDisplayed());
+        Assert.assertTrue(documentCreateNewPageObject.getDocTypeValue_4way().isDisplayed());
     }
     @Then("User validates the document version ID")
     public void user_validate_docVersionID(List<String> docVersionID) {
         Assert.assertTrue(documentCreateNewPageObject.getDocVersionID().getText().contains(docVersionID.get(1)));
+    }
+    @Then("User validates the EB-1 Data")
+    public void user_validate_EB_LEI(DataTable table) {
+        Assert.assertTrue(documentCreateNewPageObject.checkEB1Data(table));
     }
     @Then("User validate the allowed currency")
     public void user_validate_allowedCurrency() {
@@ -60,6 +132,19 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.clickSelectPartiesAsClient1(table);
         documentCreateNewPageObject.clickSelectPartiesAsPB2(table);
         documentCreateNewPageObject.generateRandomClient2();
+    }
+    @When("User validates the PB and Client")
+    public void validate_PB_Client() {
+        Assert.assertTrue(documentCreateNewPageObject.getSelectPB1().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getSelectPB2().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getSelectClient1().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getSelectClient2().isVisible());
+    }
+    @When("User validates the PB,EB and Client")
+    public void validatePB_EB_Client() {
+        Assert.assertTrue(documentCreateNewPageObject.getSelectPB1().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getSelectEB().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getSelectClient1().isVisible());
     }
 
     @When("User select the LEIs")
@@ -96,6 +181,7 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User add Auth line in Auth Scope")
     public void user_add_auth_line_in_auth_scope() {
+        Assert.assertTrue(documentCreateNewPageObject.getAuthProducts_group().isVisible());
         documentCreateNewPageObject.clickSelectAuthScope();
     }
     @Then("User will select Auth Product Group")
@@ -194,9 +280,9 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_validates_no_copy_icon() {
         documentCreateNewPageObject.noCopyIcon();
     }
-    @Then("User validates participants in Approval workflow")
+    @Then("User validates participants in Approval workflow in copied document")
     public void user_validates_participants_in_approval_workflow() {
-        documentCreateNewPageObject.validateApprovalWorkflow();
+        Assert.assertTrue(documentCreateNewPageObject.validateApprovalWorkflowForCopiedDocument());
         documentCreateNewPageObject.clickNextbtn();
     }
     @Then("User validates participants in Limit Scope")

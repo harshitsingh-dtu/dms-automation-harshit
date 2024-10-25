@@ -1,11 +1,9 @@
-@regression
+@Regression
 @revisedmenu
-@document_type=4-way
-
 
 Feature: Validate Revised side menu
 
-  @TC-2665,@TC-2666
+  @TC-2665 @TC-2666
   Scenario: Verify User is able see osttra details in bottom of menu
     Given User has logged in using the credentials
     When  User clicks on Menu bar on Dashboard
@@ -18,7 +16,7 @@ Feature: Validate Revised side menu
     And  Validate the dashboard
     Then Validate Env details beside X icon
 
-  @TC-2673,@TC-2675,@TC-2675,@TC-2676
+  @TC-2673 @TC-2675 @TC-2675 @TC-2676
   Scenario: Validate the Header banner
     Given User validates the App logo
     When User validates the Messages in header section

@@ -43,17 +43,7 @@ public class DMS_1468Step extends PageObject {
         dms_1468PageObject.getDoctype_filter().click();
     }
 
-    @And("Select data from Doc type filter on Organisation update screen Corresponding result of selecting doc type should be visible on Organisation update screen")
-    public void selectDataFromDocTypeFilterOnOrganisationUpdateScreen(List<String> list) {
-        dms_1468PageObject.select_doc_type_and_checkresult_inLEImappingtable(list);
 
-    }
-
-
-    @Then("Select data from Doc type filter on Organisation update screen Corresponding result should be visible in the doc type filter")
-    public void selectDataFromDocTypeFilterOnOrganisationUpdateScreenCorrespondingResultShouldBeVisibleInTheDocTypeFilter(List<String>list) {
-     dms_1468PageObject.select_doctype_and_checkresult_indoctype_filter(list);
-    }
 
     @Then("Verify the static information on Organisation update screen by changing the filter")
     public void verifyTheStaticInformationOnOrganisationUpdateScreenByChangingTheFilter() {
@@ -64,11 +54,7 @@ public class DMS_1468Step extends PageObject {
         dms_1468PageObject.click_on_random_Organisation_Update_button();
     }
 
-    @When("Set Doc type filter on Organisation update screen")
-    public void set_doc_type_filter_on_organisation_update_screen(List<String> list) {
-        dms_1468PageObject.getDoctype_filter().waitUntilVisible();
-        dms_1468PageObject.select_doctype_and_checkresult_indoctype_filter(list);
-    }
+
 
     @When("Search for LEI ID or name that belongs to doc type searched")
     public void search_for_lei_id_or_name_that_belongs_to_doc_type_searched() {

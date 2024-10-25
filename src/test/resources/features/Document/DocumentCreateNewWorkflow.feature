@@ -1,8 +1,8 @@
 @DocumentCreation @Regression
-@document_type=4-way
+@document_type=4-way @Sanity
 Feature: Workflow for Create New Document
 
-@TC=2482 @TC=2495 @TC=2498
+@TC=2482 @TC=2495 @TC=2498 @TC=1748
 Scenario: User creates a 4way document and enforce it
     Given User is on Document Page
     When User clicks on Column Selection button
@@ -15,17 +15,18 @@ Scenario: User creates a 4way document and enforce it
     Then User creates a document through API
       |Payload path|
       |src/test/java/resources/DocCreation_4way.json|
-    Then User adds immediate enforcement rules via API
-    Then User adds General Terms via API
-    Then User adds LimitScope via API
+    Then User adds immediate enforcement rules via API for 4way Document or Document Framework
+    Then User adds General Terms via API for 4way Document
+    Then User adds LimitScope via API for Document or Document Framework
     Then User refreshes the document screen
     And user will select Column Values on Document listing screen
-      |Column Name                   |value                        |
-      |PB-1 Legal Entity Name        |CITIGROUP INC.               |
-      |Client-1 Legal Entity Name    |Osttra                       |
-      |PB-2 Legal Entity Name        |Osttra                       |
-      |Client-2 Legal Entity Name    |CITIGROUP INC.               |
+      |Column Name                   |value                |
+      |PB-1 Legal Entity Name        |Osttra               |
+      |Client-1 Legal Entity Name    |CITIGROUP INC.       |
+      |PB-2 Legal Entity Name        |CITIGROUP INC.       |
+      |Client-2 Legal Entity Name    |Osttra               |
     Then User clicks on edit icon
+    Then User will use drag and drop option required for approval sequence and click next
     Then User clicks on document terms tab
     Then User will click on the CK editor and type text into document content
     | Document content             |
@@ -48,25 +49,28 @@ Scenario: User creates a 4way document and enforce it
     Then User Final Preview & Submit the Document
     Then User waits for some time, refreshes the page and validates the status
 
-@TC=2515 @TC=2522 @TC=2525 @TC=2526 @TC=2527
-Scenario: User copies the above document and terminates it.
+@TC=2515 @TC=2522 @TC=2525 @TC=2526 @TC=2527 @TC-1751 @TC-2519 @TC-2521 @TC=2518 @TC=2520 @TC=2523 @TC=2524
+Scenario: User copies the above document.
     Given User is on Document Page
-    Then user will select Column Values on Document listing screen
-      |Column Name                   |value                        |
-      |PB-1 Legal Entity Name        |CITIGROUP INC.               |
-      |Client-1 Legal Entity Name    |Osttra                       |
-      |PB-2 Legal Entity Name        |Osttra                       |
-      |Client-2 Legal Entity Name    |CITIGROUP INC.                 |
+    And user will select Column Values on Document listing screen
+      |Column Name                   |value                |
+      |PB-1 Legal Entity Name        |Osttra               |
+      |Client-1 Legal Entity Name    |CITIGROUP INC.       |
+      |PB-2 Legal Entity Name        |CITIGROUP INC.       |
+      |Client-2 Legal Entity Name    |Osttra               |
     Then User validates the Copy icon and clicks on it
     Then User select acting as
       | Acting As |
       | PB        |
+    Then User validates document type
     Then User validate the allowed currency
     Then Verifies the Document Template field
     Then User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
       | Prime Broker 1 | Clients 1    | Prime Broker 2 |Clients 2                              |
-      |CITIGROUP INC.  |Osttra        |  CITIC Capital China Partners III, L.P.        |CITIC Capital China Partners III, L.P. |
+      |Osttra          |Osttra  |  CITIC Capital China Partners III, L.P.|CITIC Capital China Partners III, L.P.|
     Then User clicks on Next button
+    Then User validates participants in Approval workflow in copied document
+    Then User validates the enforcement data as immediate
     Then User clicks on document terms tab
     Then User validates the Document terms data
     Then User clicks on Auth Scope Tab
@@ -81,11 +85,11 @@ Scenario: User copies the above document and terminates it.
   Scenario: User terminates both the documents
     Given User is on Document Page
     Then user will select Column Values on Document listing screen
-      |Column Name                   |value                        |
-      |PB-1 Legal Entity Name        |CITIGROUP INC.               |
-      |Client-1 Legal Entity Name    |Osttra                       |
-      |PB-2 Legal Entity Name        |Osttra                       |
-      |Client-2 Legal Entity Name    |CITIGROUP INC.                 |
+      |Column Name                   |value                |
+      |PB-1 Legal Entity Name        |Osttra               |
+      |Client-1 Legal Entity Name    |CITIGROUP INC.       |
+      |PB-2 Legal Entity Name        |CITIGROUP INC.       |
+      |Client-2 Legal Entity Name    |Osttra               |
     And User clicks on Terminate button
     Then User will select Acting as on the terminate confirmation pop up
       |acting as|
@@ -96,7 +100,7 @@ Scenario: User copies the above document and terminates it.
     And User refreshes the document screen
     Then user will select Column Values on Document listing screen
       |Column Name                   |value                        |
-      |PB-1 Legal Entity Name        |CITIGROUP INC.               |
+      |PB-1 Legal Entity Name        |Osttra                       |
       |Client-1 Legal Entity Name    |Osttra                       |
       |PB-2 Legal Entity Name        |CITIC Capital China Partners III, L.P.               |
       |Client-2 Legal Entity Name    |CITIC Capital China Partners III, L.P.               |

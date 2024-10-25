@@ -1,9 +1,9 @@
 @QueryBuilder @QueryBuilderColumnsSelection
-@document_type=4-way
+@Regression
 
 Feature: Workflow for Query Builder Columns Selection
 
-@TC-1569
+@TC-1569 @Sanity
 Scenario: User is able to validate the Column Selection in Query Builder
   Given User is on Document Page
   When User clicks on Column Selection button
@@ -23,7 +23,7 @@ Scenario: User is able to validate the Column Selection in Query Builder
     And user will select Column Values on Document listing screen
       |Column Name            |value               |
       |Document Type          |4 way               |
-      |EB-1 Legal Entity Name |CITIGROUP INC.      |
+      |EB-1 Legal Entity Name |OSTTRA              |
     Then User validates no record found
 
 
@@ -39,5 +39,5 @@ Scenario: User is able to validate the Column Selection in Query Builder
     And user will select Column Values on Document listing screen
       |Column Name            |value               |
       |Document Type          |DN                  |
-      |EB-1 Legal Entity Name |CITIGROUP INC.      |
+      |EB-1 Legal Entity Name |OSTTRA              |
     Then User validates DN Documents are displayed

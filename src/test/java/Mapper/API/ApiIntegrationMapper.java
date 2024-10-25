@@ -39,6 +39,13 @@ public class ApiIntegrationMapper {
         Assert.assertEquals(201,response.code());
     }
 
+    public void createDFPostCall(DataTable table) throws IOException {
+        Response response = apiIntegration.createDocumentFrameworkAPIcall(table);
+        //Converting the API response to Json
+        docData= gson.fromJson(response.body().string(),DocumentPOJO.class);
+        Assert.assertEquals(201,response.code());
+    }
+
     public void getDocumentAPIcall(DataTable table) throws IOException {
 //        apiIntegration.getDocumentAPIcall(table);
 //
@@ -57,7 +64,7 @@ public class ApiIntegrationMapper {
         Assert.assertEquals(200,response.code());
         Assert.assertEquals("Document Version Updated",response.body().string());
     }
-    public void immEnforcementRule() throws IOException {
+    public void immEnforcementRule_4way() throws IOException {
         Response response = apiIntegration.immediateEnforcementRule_4way(docData.getDocumentId(),docData.getDocumentVersionId());
         Assert.assertEquals(200,response.code());
     }
@@ -67,6 +74,14 @@ public class ApiIntegrationMapper {
     }
     public void LimitScope_4way() throws IOException {
         Response response = apiIntegration.LimitScope_4way(docData.getDocumentId(),docData.getDocumentVersionId());
+        Assert.assertEquals(200,response.code());
+    }
+    public void immEnforcementRule_DN() throws IOException {
+        Response response = apiIntegration.immediateEnforcementRule_DN(docData.getDocumentId(),docData.getDocumentVersionId());
+        Assert.assertEquals(200,response.code());
+    }
+    public void generalTerms_DN() throws IOException {
+        Response response = apiIntegration.generalTerms_DN(docData.getDocumentId(),docData.getDocumentVersionId());
         Assert.assertEquals(200,response.code());
     }
 }

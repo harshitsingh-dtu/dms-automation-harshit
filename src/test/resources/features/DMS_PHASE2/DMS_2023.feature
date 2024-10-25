@@ -6,7 +6,7 @@ Feature: DMS-2023 As a User I should be able to view/Edit general terms in a doc
   @TC-2206
   Scenario: Validate General Tab is saved, after moving to next tab
     Given User is on the all document screen
-    When User will click on Create new document button and redirected to Create new document screen
+    When User clicks on Create New Document
     Then User will Enter input for Document type
       |Doc Type |
       |DN   |

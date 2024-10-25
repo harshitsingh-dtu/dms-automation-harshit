@@ -77,6 +77,11 @@ public class ApprovalgroupPageObject extends PageObject {
     @FindBy(xpath="//input[@placeholder='Select Doc Type']")
     private WebElementFacade DocType_DropDown;
 
+    @FindBy(xpath="//div[@class='cross-icon ']")
+    private WebElementFacade DeleteUserIcon;
+    @FindBy(xpath="//div[@class='no-record-found']']")
+    private WebElementFacade NoRecordFound;
+
     @FindBy(xpath = "//tr/td[4]")
     private WebElementFacade searchedresult_orgtypename;
 
@@ -103,14 +108,9 @@ public class ApprovalgroupPageObject extends PageObject {
     private WebElementFacade LEI_dropdown;
 
     public void navigateToApprovalgrpScreen() {
-        try {
             navigation_btn.waitUntilClickable().click();
             groupstemplate_btn.waitUntilVisible().click();
             approvalgroup_btn.waitUntilClickable().click();
-        } catch (Exception e) {
-            log.error("Service not found in the navigation menu -->" + e);
-            Assert.fail();
-        }
     }
 
     public void checkifonListingPage() {
@@ -196,17 +196,17 @@ public class ApprovalgroupPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(4)).sendKeys(Keys.ARROW_DOWN).sendKeys(Keys.RETURN).build().perform();
         act.pause(Duration.ofSeconds(3)).build().perform();
     }
-    public Boolean checkOrgTypeDropDownValues() {
+    public Boolean check4wayOrgTypeDropDownValues() {
         act.pause(Duration.ofSeconds(3)).build().perform();
-        if(dropDownValues.getTextContent().equalsIgnoreCase("PBEBclient")){
-            return true;
-        }
-        else if(dropDownValues.getTextContent().equalsIgnoreCase("PBClient")) {
-            return true;
-        }
-        else {
-            return false;
-        }
+        OrgType_DropDown.type("4 Way").sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
+        act.pause(Duration.ofSeconds(1)).build().perform();
+        return dropDownValues.getTextContent().equalsIgnoreCase("PBClient");
+    }
+    public Boolean checkDNOrgTypeDropDownValues() {
+        act.pause(Duration.ofSeconds(3)).build().perform();
+        OrgType_DropDown.type("DN").sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
+        act.pause(Duration.ofSeconds(1)).build().perform();
+        return dropDownValues.getTextContent().equalsIgnoreCase("PBEBClient");
     }
 
     public void selectOrgType(List OrgType) {
@@ -217,12 +217,7 @@ public class ApprovalgroupPageObject extends PageObject {
 
     public boolean checkDocTypeDropDownValues() {
         act.pause(Duration.ofSeconds(3)).build().perform();
-        if(dropDownValues.getTextContent().equalsIgnoreCase("4 WayDN")){
-            return true;
-        }
-        else {
-            return false;
-        }
+        return dropDownValues.getTextContent().equalsIgnoreCase("4 WayDN");
     }
 
     public void selectDocType(List OrgType) {

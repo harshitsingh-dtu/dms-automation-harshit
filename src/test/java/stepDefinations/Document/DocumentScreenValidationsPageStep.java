@@ -9,6 +9,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
+import org.junit.Assert;
 
 import java.util.List;
 
@@ -26,7 +27,7 @@ public class DocumentScreenValidationsPageStep extends PageObject {
     }
     @Then("User will be able to see all the elements on the Create New Document screen")
     public void user_will_be_able_to_see_all_the_elements_on_the_create_new_document_screen() {
-        documentCreateNewPageObject.clickNewDocument();
+        Assert.assertTrue(documentCreateNewPageObject.clickNewDocument());
     }
     @Then("User is able to type into all the fields")
     public void user_is_able_to_type_into_all_the_fields(List<String> PrimeBroker1, List<String> PrimeBroker2, List<String> Client1, List<String> Client2) {

@@ -66,6 +66,8 @@ public class DMS_1528PageObject extends PageObject{
     private WebElementFacade enforcement_ruleTab;
     @FindBy(xpath = "//button[text()='Document terms']")
     private WebElementFacade legal_termTab;
+    @FindBy(xpath = "//button[text()='Discard']")
+    private WebElementFacade DiscardButton;
     @FindBy(xpath = "//button[text()='Cancel']")
     private WebElementFacade CancelButton;
     @FindBy(xpath = "//button[text()='Save as Draft']")
@@ -135,11 +137,6 @@ public class DMS_1528PageObject extends PageObject{
     private WebElementFacade Ck_editor;
     @FindBy(xpath = "//button[text()='Submit']")
     private WebElementFacade submitbutton;
-
-
-
-
-
 
     public void Entertemplatename(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);

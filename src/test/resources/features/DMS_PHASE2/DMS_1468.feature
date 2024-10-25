@@ -32,7 +32,7 @@ Scenario: Verify Organisation Edit screen
   When User will click on the Update button
   Then Below the Organisation information section Doc type Filter By default Doc type filter will be set as four way
   When Click on Doc type filter on Organisation update screen
-  And Select data from Doc type filter on Organisation update screen Corresponding result of selecting doc type should be visible on Organisation update screen
+  And Select data for Doc type filter and Corresponding result should be visible in the doc type filter
     |doc type|
     |DN      |
     |4 Way|

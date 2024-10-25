@@ -1,5 +1,5 @@
 @currencygroup @currencygroupvalidation
-@document_type=4-way
+@Regression
 Feature: Workflow of Currency group elements Validation
 
     @TC-1340

@@ -1,6 +1,5 @@
-@regression
+@Regression
 @documenttemplate @DocumentTemplateCreateWorkflow
-@document_type=4-way
 
 Feature: Document template create new template workflows
 
@@ -34,7 +33,7 @@ Feature: Document template create new template workflows
       |4 wAy |
       |43rsf |
 
-  @TC-1760 @TC-1761 @1762 @1763
+  @TC-1760 @TC-1761 @1762 @1763 @Sanity
   Scenario: validate create new template functionality for Doc type DN
     Given User will go to Document template screen
     And User will click on create new template button and get redirected to create new document template screen
@@ -52,14 +51,15 @@ Feature: Document template create new template workflows
     And User will select Enforcement rule for new document for amendment and for termination
       |For new document   |For amendment      |value |Duration |
       |Immediate          |Schedule        |1     |hour  |
-    And User will click on the next button and reached the Legal term Screen
+    Then User clicks on Next button
+    Then User validates Document terms screen
     And user will be able to see no.of connected user and CK editor
     And User will click on the CK editor and type text into document content
       |Document content|
       | testing     |
     And User will click on Submit button and redirect to Document template listing screen
 
-  @TC-196 @TC-197 @TC-198
+  @TC-196 @TC-197 @TC-198 @Sanity
   Scenario: Validate approval workflow functionality for Doctype 4 way
     Given User will go to Document template screen
     And User will click on create new template button and get redirected to create new document template screen
@@ -76,7 +76,8 @@ Feature: Document template create new template workflows
     And User will select Enforcement rule for new document for amendment and for termination
       |For new document   |For amendment      |value |Duration |
       |Immediate          |Schedule        |1     |hour  |
-    And User will click on the next button and reached the Legal term Screen
+    Then User clicks on Next button
+    Then User validates Document terms screen
     And user will be able to see no.of connected user and CK editor
     And User will click on the CK editor and type text into document content
       |Document content|

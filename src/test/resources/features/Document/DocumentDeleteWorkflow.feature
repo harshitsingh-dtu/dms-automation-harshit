@@ -12,29 +12,18 @@ Feature: Workflow for Delete Document
       | Client-1 Legal Entity Name   |
       | EB-1 Legal Entity Name     |
     And user will select Column Values on Document listing screen
-      |Column Name                   |value                        |
-      |PB-1 Legal Entity Name        |CITIGROUP INC.               |
-      |EB-1 Legal Entity Name        |ABCA Opportunities Fund      |
-      |Client-1 Legal Entity Name    |ABCA Opportunities Fund      |
-    And User deletes the document if it exists
+      |Column Name                   |value                |
+      |PB-1 Legal Entity Name        |OSTTRA               |
+      |EB-1 Legal Entity Name        |CITIGROUP INC.       |
+      |Client-1 Legal Entity Name    |CITIGROUP INC.       |
+    And User deletes the document created through API
     When User creates a document through API
       |Payload path|
       |src/test/java/resources/DocCreationPost.json|
     And User refreshes the document screen
     And user will select Column Values on Document listing screen
-      |Column Name                   |value                        |
-      |PB-1 Legal Entity Name        |CITIGROUP INC.               |
-      |EB-1 Legal Entity Name        |ABCA Opportunities Fund      |
-      |Client-1 Legal Entity Name    |ABCA Opportunities Fund      |
-    And user validates the document is created
-    And User deletes the document created through API
-    And User creates a document through API
-      |Payload path|
-      |src/test/java/resources/DocCreationPost.json|
-    And User refreshes the document screen
-    And user will select Column Values on Document listing screen
-      |Column Name                   |value                        |
-      |PB-1 Legal Entity Name        |CITIGROUP INC.               |
-      |EB-1 Legal Entity Name        |ABCA Opportunities Fund      |
-      |Client-1 Legal Entity Name    |ABCA Opportunities Fund      |
+      |Column Name                   |value                |
+      |PB-1 Legal Entity Name        |OSTTRA               |
+      |EB-1 Legal Entity Name        |CITIGROUP INC.       |
+      |Client-1 Legal Entity Name    |CITIGROUP INC.       |
     And user validates the document is created

@@ -1,5 +1,6 @@
 @QueryBuilder @QueryBuilderValidation
-@document_type=4-way
+@Regression
+
 Feature: Validation for Query Builder
 
   @TC-1562
@@ -21,7 +22,7 @@ Feature: Validation for Query Builder
     Then User clicks on Apply
     And User validates DN Documents are displayed
 
-  @TC-1565
+  @TC-1565 @Sanity
   Scenario: Verify add new query
     Given User is on the all document screen
     And User will click on the Add Edit query button
@@ -48,6 +49,7 @@ Feature: Validation for Query Builder
       |status|
       |Draft |
 
+#Needs to be fixed
   @TC-1568
   Scenario: Add query block to a existing query
     Given User is on the all document screen
@@ -110,9 +112,28 @@ Feature: Validation for Query Builder
     Then User removes the query applied
     Then User validates query is removed
 
-  @TC-1570
+  @TC-1570 @Sanity
   Scenario: Verify Advance Filter screen
     Given User is on the all document screen
     And User will click on Apply More Filters
     And User will be redirected to Advance Filters Screen
     Then User validates the fields on the filter screen
+
+  @TC-1696 @TC-1700 @TC-1701
+  Scenario: Validate select field dropdown values for Query builder -Data created by API
+    Given User is on the all document screen
+    When User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name    |
+      | EB-1 LEI ID  |
+      | EB-1 Legal Entity Name  |
+    And User will click on the Add Edit query button
+    And User will be redirected to Add Edit query screen
+    And User clicks on Add query block
+    And User selects the field operator and value
+      |field        |operator  |value |
+      |EB-1 LEI ID  |=         |635400FTZXSGQHOTSO25|
+    Then User clicks on Apply
+    Then User validates the EB-1 Data
+    |EB-1 LEI ID|EB-1 Legal Entity Name|
+    |635400FTZXSGQHOTSO25|ABCA Opportunities Fund|

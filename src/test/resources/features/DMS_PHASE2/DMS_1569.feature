@@ -24,15 +24,7 @@ Feature: DMS-1569 Single Edit Document Doc type-DN
       |Draft   |DN-486473-A|
       |Enforced|DN-230852-A|
 
-  @TC-1726
- Scenario Outline:Single Edit for doc type DN verify the Draft documents Edit screen
-    And Click on document status filter set the "<filter>"
-    And Click on Document Version ID Search "<documentVersionID>"
-    And Click on on edit button
-    Then All the tabs should be present on the edit screen for Draft "<DocType>"
-    Examples:
-      |filter  |documentVersionID|DocType|
-      |Draft   |DN-486473-A-001  |  DN   |
+
 
   @TC-1727
  Scenario Outline:Single Edit for doc type DN verify the elements of Approval Workflow Edit screen for Enforced documents

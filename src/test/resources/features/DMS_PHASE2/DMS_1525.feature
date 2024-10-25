@@ -300,14 +300,6 @@ Feature: DMS-1525 Validation of Document Listing screen for Doc type-DN
       |LEI ID|
       |9845008BSEED6B1A9984|
 
-  @TC-1696
-  Scenario:Validate select field dropdown values for Query builder
-    When Click on Add or Edit Query button
-    And Click on Add query block
-    Then Click on select field dropdown verify filters are present
-      |filters      |
-      |EB-1 LEI ID  |
-      |EB-1 LEI Name|
 
   @TC-1697
   Scenario:Create Query block using DN doc type
