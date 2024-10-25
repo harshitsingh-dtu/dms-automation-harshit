@@ -32,7 +32,7 @@ public class DMS_2199PageObject extends PageObject {
     private WebElementFacade EditButton;
     @FindBy(xpath = "//div[text()='Edit Document']")
     private WebElementFacade EditDocument_text;
-    @FindBy(xpath = "//button[text()='USP rider']")
+    @FindBy(xpath = "//button[text()='USP Rider']")
     private WebElementFacade USPRider_button;
     @FindBy(xpath = "(//div[@class='usp-rider-header-container'])[1]")
     private WebElementFacade USPRiderContainer;
@@ -50,6 +50,8 @@ public class DMS_2199PageObject extends PageObject {
     private WebElementFacade SubmitButtonONEDIT_POPUP;
     @FindBy(xpath = "//div[@class='Toastify__toast-body']")
     private WebElementFacade Successmessage;
+    @FindBy(xpath = "//table/tbody/tr[11]/td[1]")
+    private WebElementFacade USPApprovalmatrix;
     @FindBy(xpath = "//div[@class='content-label']")
     private WebElementFacade Document_Version_ID_text;
     @FindBy(xpath = "//th[text()='Document Version ID']//input")
@@ -129,6 +131,12 @@ public class DMS_2199PageObject extends PageObject {
     private WebElementFacade Submit_forApproval_Button;
     @FindBy(xpath = "//div[@class='detail-pf ']//h4")
     private WebElementFacade AssignedRoles_For_loggedIN_USER;
+    @FindBy(xpath = "//input[@type=\"checkbox\"]")
+    private WebElementFacade datepickercheckbox;
+    @FindBy(xpath = "//input[@value=\"Select Date\"]")
+    private WebElementFacade datepicker;
+
+
 
 
 

@@ -408,19 +408,6 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
     }
 
-    public void clickSelectPartiesAsPB1(DataTable table){
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try {
-            selectPB1.waitUntilVisible();
-            act.moveToElement(selectPB1).click().sendKeys(dataTable.get("Prime Broker 1")).pause(Duration.ofSeconds(2)).build().perform();
-            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-        }catch (Exception e){
-            log.info("Unable to select Parties as PB1"+e);
-            Assert.fail();
-        }
-    }
     public void clickSelectPartiesAsClient1(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -447,6 +434,19 @@ public class DocumentCreateNewPageObject extends PageObject {
             Assert.fail();
         }
     }
+    public void clickSelectPartiesAsPB1(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            selectPB1.waitUntilVisible();
+            act.moveToElement(selectPB1).click().sendKeys(dataTable.get("Prime Broker 1")).pause(Duration.ofSeconds(2)).build().perform();
+            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        }catch (Exception e){
+            log.info("Unable to select Parties as PB1-->"+e);
+            Assert.fail();
+        }
+    }
     public void clickSelectPartiesAsClient2(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -468,6 +468,22 @@ public class DocumentCreateNewPageObject extends PageObject {
             int random = rand.nextInt(5);
             selectPB1.waitUntilVisible();
             act.moveToElement(selectPB1).click().pause(Duration.ofSeconds(2)).build().perform();
+            for(int i=0;i<=random;i++) {
+                act.sendKeys(Keys.ARROW_DOWN).build().perform();
+            }
+            act.sendKeys(Keys.RETURN).build().perform();
+        }catch (Exception e){
+            log.info("Unable to select Parties as PB2-->"+e);
+            Assert.fail();
+        }
+    }
+    public void generateRandomPB2(){
+        try{
+            Random rand = new Random();
+            // Generate random integers in range 0 to 999
+            int random = rand.nextInt(5);
+            selectPB2.waitUntilVisible();
+            act.moveToElement(selectPB2).click().pause(Duration.ofSeconds(2)).build().perform();
             for(int i=0;i<=random;i++) {
                 act.sendKeys(Keys.ARROW_DOWN).build().perform();
             }

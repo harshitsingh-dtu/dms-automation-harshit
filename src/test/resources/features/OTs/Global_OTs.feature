@@ -44,4 +44,24 @@ Feature: Validate one time data exists or not
   Scenario: User creates an USP rider & check if already exist
     Given Check required USP rider exist or not
       |Doc Type|LEI|Client|Contact|
-      |4 Way   |OSTTRA| 1355 STORM PARKWAY LLC|76543210|
+      |4 Way   |CITIGROUP INC.| 1355 STORM PARKWAY LLC|76543210|
+
+  Scenario: User creates a draft document with API - Dataset for @TC-1565
+    Given User is on the all document screen
+    Then User creates a document through API
+
+  Scenario: User creates a USP rider between PB & client
+    Given User is on USP Rider Template screen
+    And Clicks on Create New Template button
+    Then User should be redirected to create new USP Rider Template screen
+    And User will select doc type on Create USP Template screen
+    And User will select PB and client dropdown on Create USP Template screen
+      |PB Name|Client Name|
+      |CitiGroup INC.|OSTTRA |
+    And User will enter LEI in search and add fund
+      |Lei|
+      |Automation_test|
+    And User will select all YES options for PB counterparties added
+    And Clicks on Submit Button of Create USP Template screen
+    And Click on No button of popup
+    Then User should be redirected to USP Rider Template listing screen and success message of creation should be visible

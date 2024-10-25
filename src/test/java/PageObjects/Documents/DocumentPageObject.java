@@ -96,7 +96,7 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade documentapprove_btn;
     @FindBy(xpath = "//button//img[@alt='Reject']")
     private WebElementFacade documentreject_btn;
-    @FindBy(xpath = "//button//img[@alt='Cancel']")
+    @FindBy(xpath = "//button[text()=\"Cancel\"]")
     private WebElementFacade documentcancel_btn;
     @FindBy(xpath = "//button//img[@alt='Compare']")
     private WebElementFacade documentcompare_btn;

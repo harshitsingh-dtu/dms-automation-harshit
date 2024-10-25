@@ -1,19 +1,19 @@
 package PageObjects.DMS_PHASE2PageObject;
 
+import PageObjects.Documents.DocumentPageObject;
 import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;
-import net.bytebuddy.utility.RandomString;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.WebElementFacade;
+import org.apache.commons.lang3.RandomStringUtils;
 import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
-import org.openqa.selenium.support.FindAll;
-import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
 import java.util.HashMap;
@@ -25,6 +25,22 @@ import java.util.Random;
 @Data
 
 public class DMS_2198PageObject extends PageObject {
+    DocumentPageObject documentPageObject;
+    Actions act=new Actions(getDriver());
+    @FindBy(xpath = "//*[@placeholder='Select Orgtype']")
+    private WebElementFacade selectActingAs;
+
+    @FindBy(xpath = "//*[text()='+Create new document' or text()='+ Create new document']")
+    private WebElementFacade createNewDocument;
+    @FindBy(xpath = "//input[@placeholder=\"Select Doc type\"]")
+    private WebElementFacade selectDocType;
+
+    @FindBy(xpath = "//div[normalize-space()='Document']")
+    private WebElementFacade document_tab;
+    @FindBy(xpath = "//*[text()='All documents']")
+    private WebElementFacade allDocument_tab;
+    @FindBy(xpath = "//div[@class='flex align-center justify-center pointer sidebar-icon']")
+    private WebElementFacade menu_btn;
 
     @FindBy(xpath = "//div[@class='flex align-center justify-center pointer sidebar-icon']")
     private WebElementFacade navigation_btn;
@@ -35,22 +51,22 @@ public class DMS_2198PageObject extends PageObject {
     @FindBy(xpath = "//div[text()='USP Rider']")
     private WebElementFacade USPRiderTemplate;
 
-    @FindBy(xpath = "//div[text()='Showing all USP Rider templates']")
+    @FindBy(xpath = "//div[text()='Showing all USP Rider']")
     private WebElementFacade USPRiderTemplate_screen;
 
     @FindBy(xpath = "//button[text()='+ Create New USP Rider']")
     private WebElementFacade createNewTemplate_btn;
 
-    @FindBy(xpath = "//h3[text()='Create new USP rider template']")
+    @FindBy(xpath = "//h3[text()='Create New USP Rider']")
     private WebElementFacade createNewUSPTemplate_screen;
 
-    @FindBy(xpath = "//input[@placeholder=\"Doc type\"]")
+    @FindBy(xpath = "//h4[text()=\"Document type*\"]")
     private WebElementFacade docType_dropdown;
 
     @FindBy(xpath = "//input[@placeholder=\"Select Doc Type\"]")
     private WebElementFacade createDocType_dropdown;
 
-    @FindBy(xpath = "//input[@placeholder=\"PB\"]")
+    @FindBy(xpath = "//*[@id=\"react-select-2-input\"]")
     private WebElementFacade selectPrimeBroker;
 
     @FindBy(xpath = "/html/body/div/div/div[3]/div/div/div[2]/div/div[1]/div/div/div/div[1]/div[2]/input")
@@ -59,7 +75,7 @@ public class DMS_2198PageObject extends PageObject {
     @FindBy(xpath = "/html/body/div/div/div[3]/div/div/div[2]/div/div[2]/div/div/div/div[1]/div[2]/input")
     private WebElementFacade selectUSP_Client;
 
-    @FindBy(xpath = "//input[@placeholder=\"Client\"]")
+    @FindBy(xpath = "//header[text()=\"Client*\"]")
     private WebElementFacade selectUSPClient;
 
     @FindBy(xpath = "//header[text()='Client*']/following-sibling::div[@class='custom-select-container create-select']")
@@ -77,7 +93,7 @@ public class DMS_2198PageObject extends PageObject {
     @FindBy(xpath = "//div[@class='custom-multi-lebel-select-container fund-select cs-single']//input")
     private WebElementFacade searchAndAddFund;
 
-    @FindBy(xpath = "//div[@class=\"lp-copy-sel__menu css-1nmdiq5-menu\"]")
+    @FindBy(xpath = "//div[text()='Search & add fund']")
     private WebElementFacade searchAndAddFund2;
 
     @FindBy(xpath = "//th[text()='Agreed in writing to (x) oral disclosure of pre-trade mid and basic METs and (y) disclosure for multiple swaps as described in CFTC Rule 23, 402 (f)']")
@@ -119,7 +135,7 @@ public class DMS_2198PageObject extends PageObject {
     @FindBy(xpath = "(//div[@class='select-menu-container'])[10]")
     private WebElementFacade lists_lastLEI;
 
-    @FindBy(xpath = "//div[@id='react-select-4-listbox']")
+    @FindBy(xpath = "//div[@id='react-select-2-listbox']")
     private WebElementFacade searchedResult;
 
     @FindBy(xpath = "//button[text()='Cancel']")
@@ -164,11 +180,11 @@ public class DMS_2198PageObject extends PageObject {
     @FindBy(xpath = "//button[text()='No']")
     private WebElementFacade alertPopup_NoBtn;
 
-    @FindBy(xpath = "//div[text()='USP Rider template created']")
+    @FindBy(xpath = "//div[text()='USP Rider created']")
     private WebElementFacade USPTemplateCreate_toastMessage;
 
-    @FindBy(xpath = "(//tr/td)[4]")
-    private WebElementFacade inputFirstDocType;
+    @FindBy(xpath = "(//tr/td)[4]/div")
+    private static WebElementFacade inputFirstDocType;
 
     @FindBy(xpath = "(//tr/td)[2]")
     private WebElementFacade inputFirstPBLei;
@@ -176,7 +192,7 @@ public class DMS_2198PageObject extends PageObject {
     @FindBy(xpath = "(//tr/td)[3]")
     private WebElementFacade inputFirstClientLei;
 
-    @FindBy(xpath = "//div[@role='alert']")
+    @FindBy(xpath = "//*[@role=\"alert\"]/div[2]")
     private WebElementFacade toastAlert_USPCreateScreen;
 
     @FindBy(xpath = "//div[@class='lei-org-title']//input[@placeholder='Select Doc Type']")
@@ -191,6 +207,10 @@ public class DMS_2198PageObject extends PageObject {
     @FindBy(xpath = "//tbody//button[@class='cross-btn']")
     private WebElementFacade cross_btn;
 
+    @FindBy(xpath = "//div[@class=\"lp-copy-sel__indicator lp-copy-sel__clear-indicator css-1xc3v61-indicatorContainer\"]")
+    private WebElementFacade cross_icon;
+
+
     @FindBy(xpath = "//div[@role='dialog']//button[text()='Yes']")
     private WebElementFacade YES_Btn_confirmation;
 
@@ -200,8 +220,22 @@ public class DMS_2198PageObject extends PageObject {
     @FindBy(xpath = "//div[@class=\"no-record-found\"]")
     private WebElementFacade noRecord;
 
+    @FindBy(xpath = "//*[text()='Select Prime Broker - 1']")
+    private WebElementFacade selectPB1;
+    @FindBy(xpath = "//*[text()='Select Client - 1']")
+    private WebElementFacade selectClient1;
+    @FindBy(xpath = "//*[text()='Select Prime Broker - 2']")
+    private WebElementFacade selectPB2;
+    @FindBy(xpath = "//*[text()='Select Client - 2']")
+    private WebElementFacade selectClient2;
+    @FindBy(xpath = "//button[text()='Next']")
+    private WebElementFacade next_btn;
 
+    @FindBy(xpath = "//th[text()='CreditLink Sync Status']")
+    private WebElementFacade creditLinkStatus;
 
+    @FindBy(xpath = "//button[text()='+ Create new document']")
+    private WebElementFacade CreateNewDocument_Button;
 
 
 
@@ -341,9 +375,24 @@ public class DMS_2198PageObject extends PageObject {
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             for (int i = 1; i < randomNumber; i++) {
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
-                withAction().sendKeys(Keys.ARROW_DOWN).build().perform();
+                withAction().sendKeys(Keys.ARROW_DOWN).click().build().perform();
             }
             withAction().sendKeys(Keys.RETURN).build().perform();
+        } catch (Exception e) {
+            log.error(" Unable to Select doc type " + e);
+            Assert.fail();
+        }
+    }
+
+    public void selectDoc() {
+        try {
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            withAction().moveToElement(createDocType_dropdown).click().build().perform();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            withAction().sendKeys(Keys.ARROW_DOWN).build().perform();
+            withAction().sendKeys(Keys.ENTER).build().perform();
+            withAction().sendKeys(Keys.ARROW_DOWN).build().perform();
+            withAction().sendKeys(Keys.ENTER).build().perform();
         } catch (Exception e) {
             log.error(" Unable to Select doc type " + e);
             Assert.fail();
@@ -372,15 +421,13 @@ public class DMS_2198PageObject extends PageObject {
             boolean skipFirst = true;  // Flag to skip the first item
             for (String listItem : lei) {
                 if (skipFirst) {
-                    skipFirst = false;  // Unset the flag after skipping the first item
-                    continue;           // Continue to the next iteration
+                    skipFirst = false;
+                    continue;
                 }
-                System.out.println(listItem);  // This will print from the second item onwards
-                withAction().moveToElement(selectPrimeBroker).click().sendKeys(Keys.END).keyDown(Keys.SHIFT).sendKeys(Keys.HOME).keyUp(Keys.SHIFT).sendKeys(Keys.DELETE).perform();
                 withAction().moveToElement(selectPrimeBroker).click().sendKeys(listItem).sendKeys(Keys.ARROW_DOWN).pause(Duration.ofSeconds(3)).build().perform();
-                String SearchedResultText = searchedResult.getText().trim();
+                String SearchedResultText = searchedResult.getText();
                 if (SearchedResultText.contains(listItem.trim())) {
-                    searchedResult.click();
+                    withAction().moveToElement(selectPrimeBroker).sendKeys(Keys.ENTER).pause(Duration.ofSeconds(1)).build().perform();
                 } else {
                     log.info("No options is visible");
                 }
@@ -399,7 +446,8 @@ public class DMS_2198PageObject extends PageObject {
                     skipFirst = false;  // Unset the flag after skipping the first item
                     continue;           // Continue to the next iteration
                 }
-                System.out.println(listItem);  // This will print from the second item onwards
+                System.out.println(listItem);
+                withAction().pause(Duration.ofSeconds(2)).build().perform();// This will print from the second item onwards
                 withAction().moveToElement(selectClient).click().sendKeys(Keys.END).keyDown(Keys.SHIFT).sendKeys(Keys.HOME).keyUp(Keys.SHIFT).sendKeys(Keys.DELETE).perform();
                 withAction().moveToElement(selectClient).click().sendKeys(listItem).sendKeys(Keys.ARROW_DOWN).pause(Duration.ofSeconds(3)).build().perform();
                 String SearchedResultText = searchedResult.getText().trim();
@@ -581,13 +629,13 @@ public class DMS_2198PageObject extends PageObject {
             String FirstPBLEIText = inputFirstPBLei.getText().trim();
             String FirstClientLEIText = inputFirstClientLei.getText().trim();
             withAction().moveToElement(createNewTemplate_btn).click().build().perform();
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
-            withAction().moveToElement(docType_dropdown).click().sendKeys(FirstDocTypeText).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(createDocType_dropdown).click().sendKeys(FirstDocTypeText).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.ENTER).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             withAction().moveToElement(selectPrimeBroker).click().sendKeys(FirstPBLEIText).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             withAction().moveToElement(selectClient).click().sendKeys(FirstClientLEIText).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
         } catch (Exception e) {
             log.error("Unable to select doc type and LEI in both PB and Client dropdown" + e);
             Assert.fail();
@@ -767,5 +815,52 @@ public class DMS_2198PageObject extends PageObject {
         }
     }
 
-
+    public void filterAndSelectValues()
+    {
+        try {
+            DMS_2198PageObject dmsObject = new DMS_2198PageObject();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+                WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + "CITIGROUP INC" + "']//input"));
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", creditLinkStatus);
+                getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
+                filterOnListingScreen.click();
+                filterOnListingScreen.clear();
+                withAction().pause(Duration.ofSeconds(1)).sendKeys("CITIGROUP INC").pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
+            }
+        catch (Exception e)
+        {
+            log.error("failed to create document with usp participants " + e);
+        }
+    }
+    public void enterPBDropdown(DataTable table)
+    {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            selectPrimeBroker.waitUntilClickable();
+            Assert.assertTrue(selectPrimeBroker.isVisible());
+            withAction().moveToElement(selectPrimeBroker).click().sendKeys(dataTable.get("PB Name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.ENTER).build().perform();
+        } catch (Exception e) {
+            log.error("Unable to input PB Name-->" + e);
+            Assert.fail();
+        }
+    }
+    public void enterClientDropdown(DataTable table)
+    {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            selectClient.waitUntilClickable();
+            Assert.assertTrue(selectClient.isVisible());
+            withAction().moveToElement(selectClient).click().sendKeys(dataTable.get("Client Name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.ENTER).build().perform();
+        } catch (Exception e) {
+            log.error("Unable to input PB Name-->" + e);
+            Assert.fail();
+        }
+    }
 }
