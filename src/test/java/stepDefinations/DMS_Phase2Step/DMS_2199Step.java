@@ -54,7 +54,7 @@ public class DMS_2199Step extends PageObject {
         }
         Assert.assertTrue(dms2199pageobject.getUSPRider_button().isVisible());
         dms2199pageobject.getUSPRider_button().click();
-        withAction().pause(Duration.ofSeconds(7)).build().perform();
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
         Assert.assertTrue(dms2199pageobject.getUSPRiderContainer().isVisible());
     }
 
@@ -95,7 +95,7 @@ public class DMS_2199Step extends PageObject {
     public void user_will_click_on_next_button_and_get_Success_message_then_redirected_to_edit_document_screen(){
         Assert.assertTrue(dms1571PageObject.getNext_button().isVisible());
         dms1571PageObject.getNext_button().click();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
         if (dms2199pageobject.getSuccessmessage().getText().contains("Document Created.")){
             Assert.assertTrue(dms2199pageobject.getSuccessmessage().getText().contains("Document Created."));
         } else {
@@ -103,7 +103,9 @@ public class DMS_2199Step extends PageObject {
             log.info("The Document already exist with this combination please try with another combination");
         }
         withAction().pause(Duration.ofSeconds(5)).build().perform();
-        Assert.assertTrue(dms1571PageObject.getEditdocument_text().isVisible());
+        Assert.assertTrue(dms2199pageobject.getUSPApprovalmatrix().containsText("Apply USP Rider"));
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+
     }
 
     @Then("User is able to see all the Information on USP Rider Template")
@@ -133,6 +135,11 @@ public class DMS_2199Step extends PageObject {
     @And("User is able to see template combination according to Document type")
     public void User_is_able_to_see_template_combination_according_to_Document_type(){
         dms2199pageobject.CheckUSPRiderTemplateCount();
+    }
+    @And("User able to verify datepicker")
+    public void User_able_to_verify_datepicker(){
+        dms2199pageobject.getDatepickercheckbox().click();
+        Assert.assertTrue(dms2199pageobject.getDatepicker().isVisible());
     }
 
     @Then("user is able to see Select parties section section with respective parties filters")

@@ -175,6 +175,23 @@ public class DMS_2337Step extends PageObject
     {
         DMS_2337.check_word_clause_USP_template_screen();
     }
+    @And("Verify hyperlink on Impacted Documents screen")
+    public void verifyhyperlinkOnImpactedDocumentsScreen()
+    {
+
+        Assert.assertTrue(DMS_2337.getHyperlinkusp().isVisible());
+    }
+    @And("User click on hyperlink")
+    public void userClickOnHyperlink()
+    {
+        DMS_2337.getHyperlinkusp().click();
+    }
+
+    @And ("Select Document verison ID & apply filter on document listing screen")
+      public void Select_document_versio_apply_filter()
+      {
+      DMS_2337.getverisonID();
+      }
 
 
 }

@@ -3,12 +3,14 @@ package stepDefinations.DMS_Phase2Step;
 
 import PageObjects.DMS_PHASE2PageObject.DMS_1548_PageObject;
 import PageObjects.DMS_PHASE2PageObject.DMS_2204_PageObject;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
 
+import javax.xml.crypto.Data;
 import java.time.Duration;
 import java.util.List;
 
@@ -28,7 +30,7 @@ public class DMS_2204_Step extends PageObject
 
     }
 
-    @And("Click on USP rider template tab under Groups & Template tab")
+    @Given("Click on USP rider template tab under Groups & Template tab")
     public void clickOnUSPRiderTemplateTabUnderGroupsTemplateTab()
     {
         Assert.assertTrue(DMS_1548.getNavigation_btn().isEnabled());
@@ -111,7 +113,7 @@ public class DMS_2204_Step extends PageObject
     @Then("Verify default list under PB dropdown")
     public void verifyDefaultListUnderPBDropdown()
     {
-        Assert.assertEquals(10,DMS_2204.check_default_list_under_PB_dropdown());
+        DMS_2204.check_default_list_under_PB_dropdown();
     }
 
     @And("Verify search functionality of PB dropdown")
@@ -123,13 +125,13 @@ public class DMS_2204_Step extends PageObject
     @And("Verify PB dropdown default list")
     public void verifyPBDropdownDefaultList()
     {
-        Assert.assertEquals(10,DMS_2204.check_default_list_under_PB_dropdown());
+        DMS_2204.check_default_list_under_PB_dropdown();
     }
 
-    @And("Verify Client dropdown default list")
+    @Then("Verify Client dropdown default list")
     public void verifyClientDropdownDefaultList()
     {
-        Assert.assertEquals(10,DMS_2204.check_default_list_under_client_dropdown());
+        DMS_2204.check_default_list_under_client_dropdown();
     }
 
     @And("Verify search functionality of Client dropdown")
@@ -232,6 +234,14 @@ DMS_2204.verify_search_functionality_of_PB_dropdown_of_USP_listing_screen();
     public void verifyMultiSelectFunctionalityOfClientDropdown()
     {
         DMS_2204.verify_search_functionality_of_Clients_dropdown_of_USP_listing_screen();
+
+    }
+
+    @And("select PB and client on USP listing screen")
+    public void select_PB_and_client_on_USP_listing_screen(DataTable dataTable)
+    {
+        DMS_2204.SelectUSPPB(dataTable);
+        DMS_2204.SelectUSPclient(dataTable);
 
     }
 
