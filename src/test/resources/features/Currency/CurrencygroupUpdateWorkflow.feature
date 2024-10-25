@@ -38,14 +38,14 @@ Feature: Workflow of Currency group update screen
     And User will submit the changes
     Then User will check the notification for create currency group
 
-  @TC-1342 @TC-6152
+  @TC-1342 @TC-6187
   Scenario: User is able to remove all the currencies
     Given User is one the currency group update screen
       |search currency group|
       |test_auto|
     And Verify if the User is able to deselect all the currencies at the same time using 'Remove All'
 
-  @TC-1342
+  @TC-1342 @TC-6187
   Scenario: User is able to remove all the currencies pair
     Given User is on the Currency pair screen
     When User searches for the currency pair group
@@ -54,7 +54,7 @@ Feature: Workflow of Currency group update screen
     And User reaches the update screen
     Then Verify if the User is able to deselect all the currencies at the same time using 'Remove All'
 
-  @TC-6191
+  @TC-6191 @TC-6187
   Scenario: User is able to update the currency group
     Given User is on the Currency screen
     When User searches for the currency group
@@ -72,7 +72,7 @@ Feature: Workflow of Currency group update screen
       |BYN|
     And User will submit the changes
 
-@TC-6191
+@TC-6191 @TC-6187
   Scenario: User is able to update the currency pair group
     Given User is on the Currency pair screen
     When User searches for the currency pair group
@@ -91,14 +91,15 @@ Feature: Workflow of Currency group update screen
     And User will submit the changes
 
 
-  @TC-1343
-  Scenario: User is able to delete existing currency /currency pair
+  @TC-1343 @TC-6152
+  Scenario: User is able to delete existing currency pair
     Given User is on the Currency screen
     When User searches for the currency group
       |search currency group|
       |test_auto_|
     And User is able to delete the existing currency group
 
+  @TC-1343 @TC-6152
   Scenario: User is able to delete existing currency pair
     Given User is on the Currency pair screen
     When User searches for the currency pair group

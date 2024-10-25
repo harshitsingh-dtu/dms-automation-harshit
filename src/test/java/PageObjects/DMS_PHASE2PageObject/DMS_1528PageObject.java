@@ -138,11 +138,6 @@ public class DMS_1528PageObject extends PageObject{
     @FindBy(xpath = "//button[text()='Submit']")
     private WebElementFacade submitbutton;
 
-
-
-
-
-
     public void Entertemplatename(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);

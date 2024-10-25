@@ -122,16 +122,10 @@ public class ApprovalMatrixCreatePageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try {
             withAction().pause(Duration.ofSeconds(5)).build().perform();
             String document_action=dataTable.get("Document Action");
             String group=dataTable.get("approval groups");
             withAction().moveToElement(find(By.xpath("//td[text()='"+document_action+"']//parent::tr//child::td[2]//div//div//child::span[text()='"+group+"']//following-sibling::div"))).click().pause(Duration.ofSeconds(4)).build().perform();
-        }catch (Exception e){
-            log.error("Unable to remove approval groups"+e);
-            Assert.fail();
-        }
+
     }
-
-
 }

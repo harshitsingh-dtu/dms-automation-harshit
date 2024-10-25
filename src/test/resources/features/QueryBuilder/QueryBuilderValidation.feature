@@ -22,7 +22,7 @@ Feature: Validation for Query Builder
     Then User clicks on Apply
     And User validates DN Documents are displayed
 
-  @TC-1565
+  @TC-1565 @Sanity
   Scenario: Verify add new query
     Given User is on the all document screen
     And User will click on the Add Edit query button
@@ -112,7 +112,7 @@ Feature: Validation for Query Builder
     Then User removes the query applied
     Then User validates query is removed
 
-  @TC-1570
+  @TC-1570 @Sanity
   Scenario: Verify Advance Filter screen
     Given User is on the all document screen
     And User will click on Apply More Filters

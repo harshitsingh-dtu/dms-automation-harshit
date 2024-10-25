@@ -3,7 +3,7 @@
 
 Feature: Workflow for Query Builder Columns Selection
 
-@TC-1569
+@TC-1569 @Sanity
 Scenario: User is able to validate the Column Selection in Query Builder
   Given User is on Document Page
   When User clicks on Column Selection button

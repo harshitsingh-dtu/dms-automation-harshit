@@ -1,19 +1,23 @@
 @Global_OTs @document_type=4-way
 Feature: Validate one time data exists or not
 
-  Scenario: User creates an approval matrix & check if already exist
+  Scenario: User creates an approval matrix & check if already exist for DN
     Given Check required approval matrix exist or not
       |Select LEI    |doc type filter| org type filter |organisation name|LEI filter| Document Action    | approval groups |
       |OSTTRA       |     DN	       |PB	           |OSTTRA           |OSTTRA    | New Document       | OSTTRAPB|
+
+  Scenario: User creates an approval matrix & check if already exist for 4 way
     And Check required approval matrix exist or not
       |Select LEI |doc type filter| org type filter |organisation name|LEI filter| Document Action    | approval groups |
       |OSTTRA     |     4 Way	       |PB	              |OSTTRA        |OSTTRA    | New Document       | OSTTRAPB|
 
-  Scenario: User creates an approval group exist or not
+  Scenario: User creates an approval group exist or not for 4 Way
     Given Check required approval group exist or not
       | group name                       | organisation name | doc type  | LEI's    | org type | user |
       |Automation_OT_ApprovalGroup_4way_Osttra  | OSTTRA            | 4 Way     | OSTTRA   | PB       |surbhi.singh2+osttra@osttra.com|
-    And Check required approval group exist or not
+
+  Scenario: User creates an approval group exist or not for DN
+    Given Check required approval group exist or not
       | group name                    | organisation name   | doc type | LEI's          | org type | user |
       |Automation_OT_ApprovalGroup_DN_Osttra | OSTTRA              | DN       | OSTTRA  | PB       | surbhi.singh2+osttra@osttra.com|
 

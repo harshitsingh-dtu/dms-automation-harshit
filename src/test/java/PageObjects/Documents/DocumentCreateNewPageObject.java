@@ -508,7 +508,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         allowedCurrencyFX.waitUntilVisible();
     }
     public void clickNextbtn(){
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         next_btn.waitUntilClickable().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
@@ -807,7 +807,6 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void clickPreviewAndSubmit(){
         previewAndSubmit_tab.waitUntilVisible().click();
         submitforapproval_btn.waitUntilVisible().click();
-        createNewDocument.waitUntilVisible();
         act.pause(Duration.ofSeconds(3)).build().perform();
     }
     public void clickPreviewAndSubmitTab(){
@@ -856,6 +855,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void refresh_and_validate(){
         withAction().pause(Duration.ofSeconds(60)).build().perform();
         getDriver().navigate().refresh();
+        createNewDocument.waitUntilVisible();
         act.pause(Duration.ofSeconds(5)).build().perform();
         String doc_status = status.getText();
         Assert.assertEquals("Enforced",doc_status);
@@ -869,6 +869,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
     public void approveDocument(){
         approveDocument.waitUntilVisible().click();
+        approveButton.waitUntilVisible().click();
     }
     public void approvalGroupSelect(){
         approvalGroupDropDown.waitUntilVisible().click();

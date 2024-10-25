@@ -60,7 +60,7 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
     private WebElementFacade approvalGroups_filter_txt;
     @FindBy(xpath = "//input[@placeholder='Search and select action']")
     private WebElementFacade approvalGroups_filter;
-    @FindBy(xpath = "//div[@class='selected-values-container']//following-sibling::input")
+    @FindBy(xpath = "//div[@class='group-select']//button[@title='Close']")
     private WebElementFacade approvalGroups_tap;
     @FindBy(xpath = "//button[normalize-space()='+Add']")
     private WebElementFacade add_btn;
@@ -73,18 +73,12 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try {
             documentAction_filter_txt.isVisible();
             act.moveToElement(documentAction_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("Document Action")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-            approvalGroups_filter_txt.isVisible();
             Assert.assertTrue(approvalGroups_filter_txt.isVisible());
             act.moveToElement(approvalGroups_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("approval groups")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             approvalGroups_tap.click();
-            add_btn();
-        }catch (Exception e){
-            log.error("Not able to add Approval groups to Approval matrix"+e);
-            Assert.fail();
-        }
+            add_btn.click();
 
     }
     public void typeDocumentAction(List<String> documentAction){
@@ -97,15 +91,7 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
         Assert.assertTrue(approvalGroups_filter_txt.isVisible());
         act.moveToElement(approvalGroups_filter).click().pause(Duration.ofSeconds(3)).sendKeys(approvalGroups.get(1)).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
     }
-    public void add_btn(){
-        if (add_btn.isEnabled()){
-            act.moveToElement(add_btn).click().build().perform();
-        }
-        else {
-            log.info("Unable to verify add approval group");
-        }
 
-    }
     public void clickSubmit(){
         if(submit_btn.isEnabled()){
             act.moveToElement(submit_btn).click().build().perform();

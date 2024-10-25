@@ -33,6 +33,7 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade menu_btn;
     @FindBy(xpath = "//div[normalize-space()='Document']")
     private WebElementFacade document_tab;
+
     @FindBy(xpath = "//*[text()='All documents']")
     private WebElementFacade allDocument_tab;
     @FindBy(xpath = "//div[@class='title']")
@@ -239,14 +240,9 @@ public class DocumentPageObject extends PageObject {
     }
     public void clickMenuButton(){
         try {
-
-//            navigation_btn.waitUntilVisible();
-//            navigation_btn.waitUntilClickable();
-//            navigation_btn.click();
-
-            act.pause(Duration.ofSeconds(5)).build().perform();
+            act.pause(Duration.ofSeconds(1)).build().perform();
             menu_btn.waitUntilVisible().click();
-            act.pause(Duration.ofSeconds(2)).build().perform();
+            act.pause(Duration.ofSeconds(1)).build().perform();
 
         }catch (Exception e) {
             log.error("Unable to click Menu button-->" + e);

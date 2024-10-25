@@ -83,6 +83,8 @@ public class ApprovalMatrixPageObject extends PageObject {
 
     @FindBy(xpath = "//div[contains(text(),'Group mapping already exists')]")
     private WebElementFacade groupMappingAlreadyExists;
+    @FindBy(xpath = "(//button[normalize-space()='Submit'])[2]")
+    private WebElementFacade submitButton_Matrix;
 
     @FindBy(xpath = "//div[@class='notification-wrapper flex space-around align-center pointer']")
     private WebElementFacade notificationButton;
@@ -153,18 +155,13 @@ public class ApprovalMatrixPageObject extends PageObject {
         withAction().moveToElement(selectLEI).click().sendKeys(dataTable.get("LEI name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         act.pause(Duration.ofSeconds(2)).build().perform();
 
-        withAction().moveToElement(selectOrgType).click().sendKeys(dataTable.get("org type filter")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-        act.pause(Duration.ofSeconds(2)).build().perform();
-
         withAction().moveToElement(selectDocType).click().sendKeys(dataTable.get("doc type filter")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         act.pause(Duration.ofSeconds(2)).build().perform();
 
-        if (searchedMatrix.getText().equalsIgnoreCase(dataTable.get("approval matrix"))){
-            return true;
-        }
-        else {
-            return false;
-        }
+        withAction().moveToElement(selectOrgType).click().sendKeys(dataTable.get("org type filter")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        act.pause(Duration.ofSeconds(2)).build().perform();
+
+        return searchedMatrix.getText().equalsIgnoreCase(dataTable.get("approval matrix"));
     }
 
     public void clickupdatebtn(){

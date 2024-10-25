@@ -22,6 +22,10 @@ public class ApiCall extends PageObject {
     public void apiPostCall(DataTable table) throws IOException {
         apiIntegration.createDocPostCall(table);
     }
+    @When("User creates a document framework through API")
+    public void apiPostCall_DF(DataTable table) throws IOException {
+        apiIntegration.createDFPostCall(table);
+    }
     @When("User gets the document details through API")
     public void apiGetCall(DataTable table) throws IOException {
         apiIntegration.getDocumentAPIcall(table);
@@ -35,16 +39,24 @@ public class ApiCall extends PageObject {
         fileObj.writeConfigFile(testID);
         fileObj.readConfigFile();
     }
-    @When("User adds immediate enforcement rules via API")
-    public void immediateEnforcementRules() throws IOException {
-        apiIntegration.immEnforcementRule();
+    @When("User adds immediate enforcement rules via API for 4way Document or Document Framework")
+    public void immediateEnforcementRules_4wayDoc() throws IOException {
+        apiIntegration.immEnforcementRule_4way();
     }
-    @When("User adds General Terms via API")
-    public void generalTerms() throws IOException {
+    @When("User adds General Terms via API for 4way Document")
+    public void generalTerms_4wayDoc() throws IOException {
         apiIntegration.generalTerms_4way();
     }
-    @When("User adds LimitScope via API")
-    public void addLimitScope() throws IOException {
+    @When("User adds LimitScope via API for Document or Document Framework")
+    public void addLimitScope_4wayDoc() throws IOException {
         apiIntegration.LimitScope_4way();
+    }
+    @When("User adds immediate enforcement rules via API for DN Document or Document Framework")
+    public void immediateEnforcementRules() throws IOException {
+        apiIntegration.immEnforcementRule_DN();
+    }
+    @When("User adds General Terms via API for DN Document Framework")
+    public void generalTerms() throws IOException {
+        apiIntegration.generalTerms_DN();
     }
 }

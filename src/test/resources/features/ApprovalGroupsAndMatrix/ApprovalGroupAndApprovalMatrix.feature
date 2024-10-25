@@ -1,8 +1,8 @@
 @ApprovalGroupAndApprovalMatrix
-a4a3fdac-1be4-4f64-a6f2-b788fda40c67ssion
+@Regression
 Feature: Empty Approval group and approval matrix validations
 
-@TC-1339
+@TC-1339 @Sanity
 Scenario: edit approval matrix and add the Approval Group - DN
     Given user is on approval matrix listing screen
     When user searches for a approval matrix and validates the results
@@ -21,7 +21,7 @@ Scenario: edit approval matrix and add the Approval Group - DN
     And user will submit
     And user validates the approval matrix screen
 
-@TC-1747
+@TC-1747 @Sanity
 Scenario: User can remove approval groups from approval matrix
     Given user is on approval matrix listing screen
     When user searches for a approval matrix and validates the results

@@ -35,6 +35,7 @@ public class ApiIntegrationPageObject {
     private static final String GET_DOC_VERSIONID;
     private static final String USERID;
     private static final String GET_LIMIT_SCOPE;
+    private static final String CREATE_DOCUMENT_FRAMEWORK;
 
     final OkHttpClient client = new OkHttpClient();
     Gson gson = new Gson();
@@ -59,6 +60,9 @@ public class ApiIntegrationPageObject {
 
         CREATE_DOCUMENT = WEB_HOST + EnvironmentSpecificConfiguration.from(environmentVariables)
                 .getProperty("createDocument");
+
+        CREATE_DOCUMENT_FRAMEWORK = WEB_HOST + EnvironmentSpecificConfiguration.from(environmentVariables)
+                .getProperty("Create_DocumentFramework");
 
         GET_DOCUMENT = REST_HOST + EnvironmentSpecificConfiguration.from(environmentVariables)
                 .getProperty("DocumentVersionId");
@@ -134,6 +138,27 @@ public class ApiIntegrationPageObject {
 
             Request request = new Request.Builder()
                     .url(CREATE_DOCUMENT)
+                    .post(getAPIBody(jsonPathValue))
+                    .addHeader("Authorization", "Bearer "+generateAuthToken())  // Add header
+                    .addHeader("Content-Type", "application/json")  // Add another header
+                    .addHeader("Userroles", USER_ROLES)
+                    .addHeader("Cookie", getCookies())
+                    .build();
+            return client.newCall(request).execute();
+        }
+        catch (Exception e)
+        {
+            log.info("Exception occured :" +e);
+            return null;
+        }
+
+    }
+
+    public Response createDocumentFrameworkAPIcall(DataTable jsonPath) throws IOException {
+        try{List<String> json = jsonPath.asList(String.class);
+            String jsonPathValue= json.get(1);
+            Request request = new Request.Builder()
+                    .url(CREATE_DOCUMENT_FRAMEWORK)
                     .post(getAPIBody(jsonPathValue))
                     .addHeader("Authorization", "Bearer "+generateAuthToken())  // Add header
                     .addHeader("Content-Type", "application/json")  // Add another header
@@ -228,6 +253,41 @@ public class ApiIntegrationPageObject {
             Request request = new Request.Builder()
                     .url(url)
                     .post(getAPIArrayBody("src/test/java/resources/4way_LimitScope.json"))
+                    .addHeader("Authorization", "Bearer "+generateAuthToken())  // Add header
+                    .addHeader("Content-Type", "application/json")  // Add another header
+                    .addHeader("Userroles", USER_ROLES)
+                    .addHeader("Cookie", getCookies())
+                    .build();
+
+            return client.newCall(request).execute();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }public Response immediateEnforcementRule_DN(String docID,String docVersionID) throws IOException {
+        try {
+            String url = GENERIC_DOCUMENT+docID+"?versionId="+docVersionID+"&userId=undefined";
+
+            Request request = new Request.Builder()
+                    .url(url)
+                    .put(getAPIBody("src/test/java/resources/4way_ImmediateEnforcementRules.json"))
+                    .addHeader("Authorization", "Bearer "+generateAuthToken())  // Add header
+                    .addHeader("Content-Type", "application/json")  // Add another header
+                    .addHeader("Userroles", USER_ROLES)
+                    .addHeader("Cookie", getCookies())
+                    .build();
+
+            return client.newCall(request).execute();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+    public Response generalTerms_DN(String docID,String docVersionID) throws IOException {
+        try {
+            String url = GENERIC_DOCUMENT+docID+"?versionId="+docVersionID+"&userId=undefined";
+
+            Request request = new Request.Builder()
+                    .url(url)
+                    .put(getAPIBody("src/test/java/resources/4way_GeneralTerms.json"))
                     .addHeader("Authorization", "Bearer "+generateAuthToken())  // Add header
                     .addHeader("Content-Type", "application/json")  // Add another header
                     .addHeader("Userroles", USER_ROLES)

@@ -5,14 +5,14 @@ Feature: Workflow for Approval Groups Validation
   Scenario: Verify that search box should show respective group when enter value
     Given User is on Approval group screen
     When User validates the search field
-    When User searches for group name in the search bar and validates
+    When User searches for Approval group name in the search bar and validates
       |group name|
       |Automation_OT_ApprovalGroup_DN_Osttra|
 
   @TC-1718
   Scenario:Verify search functionality for 4way doc type on Approval Group Listing screen
     Given User is on Approval group screen
-    Then User searches for group name in the search bar and validates
+    Then User searches for Approval group name in the search bar and validates
       |group name|
       |Automation_OT_ApprovalGroup_4way_Osttra|
 
@@ -23,7 +23,7 @@ Feature: Workflow for Approval Groups Validation
     Then User will search for the LEI on Approval Group Listing screen
     |LEI name|
     |OSTTRA  |
-    And User searches for group name in the search bar and validates
+    And User searches for Approval group name in the search bar and validates
       |group name|
       |Automation_OT_ApprovalGroup_DN_Osttra|
 
@@ -34,7 +34,7 @@ Feature: Workflow for Approval Groups Validation
     Then User will select the Org type on Approval Listing screen
       |Org Type|
       |PB  |
-    And User searches for group name in the search bar and validates
+    And User searches for Approval group name in the search bar and validates
       |group name|
       |Automation_OT_ApprovalGroup_DN_Osttra|
 
@@ -46,7 +46,7 @@ Feature: Workflow for Approval Groups Validation
     Then User will select the DocType on Approval Group Listing screen
       |Doc Type|
       |4 Way |
-    And User searches for group name in the search bar and validates
+    And User searches for Approval group name in the search bar and validates
       |group name|
       |Automation_OT_ApprovalGroup_4way_Osttra|
 

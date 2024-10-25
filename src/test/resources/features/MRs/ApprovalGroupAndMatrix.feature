@@ -39,3 +39,16 @@ Scenario: User creates an Empty Approval Group - Dataset for TC-2683
       | New Document        | Automation_MR_AG_with_User_|
     And user will submit
     And user validates the approval matrix screen
+
+  Scenario: User adds an approval Group to approval matrix - Dataset for DF
+    Given user is on approval matrix listing screen
+    When user searches for a approval matrix and validates the results
+      |approval matrix |LEI name  |org type filter|doc type filter|
+      |OSTTRA          |OSTTRA    |PB             |DN             |
+    And user clicks on the update button
+    Then user will select document action and approval groups
+      | Document Action    | approval groups                 |
+      | New Document       | Automation_OT_ApprovalGroup_DN_Osttra|
+    And user will submit
+    And user will click on submit button on Approval matrix Confirmation screen
+    And user validates the approval matrix screen

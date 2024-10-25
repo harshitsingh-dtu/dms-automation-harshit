@@ -77,6 +77,11 @@ public class ApprovalgroupPageObject extends PageObject {
     @FindBy(xpath="//input[@placeholder='Select Doc Type']")
     private WebElementFacade DocType_DropDown;
 
+    @FindBy(xpath="//div[@class='cross-icon ']")
+    private WebElementFacade DeleteUserIcon;
+    @FindBy(xpath="//div[@class='no-record-found']']")
+    private WebElementFacade NoRecordFound;
+
     @FindBy(xpath = "//tr/td[4]")
     private WebElementFacade searchedresult_orgtypename;
 
@@ -103,14 +108,9 @@ public class ApprovalgroupPageObject extends PageObject {
     private WebElementFacade LEI_dropdown;
 
     public void navigateToApprovalgrpScreen() {
-        try {
             navigation_btn.waitUntilClickable().click();
             groupstemplate_btn.waitUntilVisible().click();
             approvalgroup_btn.waitUntilClickable().click();
-        } catch (Exception e) {
-            log.error("Service not found in the navigation menu -->" + e);
-            Assert.fail();
-        }
     }
 
     public void checkifonListingPage() {
