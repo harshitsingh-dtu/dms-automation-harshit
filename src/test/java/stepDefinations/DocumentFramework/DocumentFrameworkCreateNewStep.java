@@ -27,6 +27,10 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getDocument_Framework_Page().isDisplayed());
     }
+    @And("Click on create New Document Framework button")
+    public void click_on_create_new_document_framework(){
+        DocumentFrameworkPageObject.getCreate_New_DF().click();
+    }
     @And("user will select Column Values on Document Framework screen")
     public void user_will_select_LEIsfor_the_filter(DataTable table){
         DocumentFrameworkPageObject.filterAndSelectColumnValues_DF(table);
@@ -79,6 +83,11 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     @And("Validate the LifeCycle status of DF")
     public void LifeCycleStatus(DataTable table){
         Assert.assertTrue(DocumentFrameworkPageObject.LifeCycleStatus(table));
+    }
+    @And("validate the document type value as DN")
+    public void documentType_DN(){
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(DocumentFrameworkPageObject.getDocument_type_DN().waitUntilVisible().isVisible());
     }
 
 }

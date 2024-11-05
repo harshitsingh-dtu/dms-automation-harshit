@@ -201,7 +201,7 @@ Feature: Validation of USP rider creation
     Then Verify only Apply USP Rider is present under action type column
 
 
-  @TC-2727 @sanity
+  @TC-2727 @Sanity
   Scenario:Verify update journey when clicked Yes on pop-up after submit button
     Given User is on document screen
     And Click on USP rider template tab under Groups & Template tab
@@ -215,7 +215,7 @@ Feature: Validation of USP rider creation
     And Click on Submit button on lite user alert screen
     Then Verify user is on bulk request screen
 
-  @sanity @TC-2596 @TC-2594
+  @Sanity @TC-2596 @TC-2594
   Scenario:Verify USP rider update functionality
     Given Click on USP rider template tab under Groups & Template tab
    Then Select doc type on USP listing screen

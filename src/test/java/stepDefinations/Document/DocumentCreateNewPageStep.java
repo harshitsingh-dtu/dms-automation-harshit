@@ -174,6 +174,12 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_select_participants_in_approval_workflow() {
         documentCreateNewPageObject.clickSelectApprovalWorkflow();
     }
+    @Then("User clicks on enforcement rules tab")
+    public void User_clicks_on_enforcement_rules_tab_on_document_template_update_screen(){
+        documentCreateNewPageObject.getEnforcementRuleTab_documentTemplateScreen().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getRedirected_enforcementRuleTab().waitUntilVisible();
+    }
     @Then("User select rules in Enforcement rule")
     public void user_select_rules_in_enforcement_rule() {
         documentCreateNewPageObject.clickSelectEnforcementRules();
@@ -419,6 +425,10 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.generateRandomPB2();
         documentCreateNewPageObject.generateRandomClient2();
     }
-
-
+    @Then("User validates document Copied successfully pop-up")
+    public void verify_Document_Created_popUp()
+    {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getDocCreatedSuccessfully().isDisplayed());
+    }
 }

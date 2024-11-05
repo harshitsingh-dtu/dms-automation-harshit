@@ -280,11 +280,6 @@ public class DocumentPageStep extends PageObject {
 //        documentPageObject.getYES_Btn_confirm_delete_document().click();
     }
 
-    @And("^User will click on the delete button$")
-    public void user_will_click_on_the_delete_button() {
-        documentPageObject.getDocumentdelete_btn().click();
-    }
-
     @When("^User will search the document to be terminated$")
     public void user_will_search_the_document_to_be_terminated(DataTable table){
         documentPageObject.search_document(table);

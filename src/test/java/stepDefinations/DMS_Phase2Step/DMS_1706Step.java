@@ -94,10 +94,4 @@ public class DMS_1706Step extends PageObject {
     public void Search_for_random_document_template_on_document_template_listing_screen_and_click_update(){
         dms1706AuthenticateDocumentTypeWiseRolePageObject.searchRandom_documentTemplate();
     }
-    @Then("User clicks on enforcement rules tab on document template update screen")
-    public void User_clicks_on_enforcement_rules_tab_on_document_template_update_screen(){
-        dms1706AuthenticateDocumentTypeWiseRolePageObject.getEnforcementRuleTab_documentTemplateScreen().click();
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
-        dms1706AuthenticateDocumentTypeWiseRolePageObject.getRedirected_enforcementRuleTab().waitUntilVisible();
-    }
 }

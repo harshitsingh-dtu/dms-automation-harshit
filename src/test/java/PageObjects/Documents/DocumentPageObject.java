@@ -86,8 +86,6 @@ public class DocumentPageObject extends PageObject {
     @FindBy(xpath = "//tr/th[text()='Action']")
     private WebElementFacade action_col;
 
-    @FindBy(xpath = "//img[@alt='Delete']")
-    private WebElementFacade documentdelete_btn;
     @FindBy(xpath = "//img[@alt='Edit']")
     private WebElementFacade documentedit_btn;
     @FindBy(xpath = "//td//div[text()='Track']")

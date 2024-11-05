@@ -46,10 +46,19 @@ public class NotificationPageObject extends PageObject {
     private WebElementFacade documentterminate_btn;
     @FindBy(xpath="//div//button[text()='Submit']")
     private WebElementFacade submit_button;
+    @FindBy(xpath="(//div[text()='Add document draft for participant'])[1]")
+    private WebElementFacade DraftDocument_Notification;
+    @FindBy(xpath="//*[contains(text(),'Approval sequence notification')]/span")
+    private WebElementFacade In_approval_Notification;
+    @FindBy(xpath="//*[contains(text(),'Document Enforced Notification')]")
+    private WebElementFacade Approved_DF_Notification;
+    @FindBy(xpath="//*[contains(text(),'Document Terminated Notification')]")
+    private WebElementFacade Terminated_DF_Notification;
+    @FindBy(xpath="//*[contains(text(),'Edit document draft for participant')]")
+    private WebElementFacade Edited_DF_Notification;
+    @FindBy(xpath="//div[contains(text(),'expired')]")
+    private WebElementFacade No_Notification_ForExpired_DF;
 
-    public WebElementFacade getNotificationIcon() {  return notificationIcon; }
-    public WebElementFacade getAllNotifications() {  return allNotifications; }
-    public WebElementFacade getAllNotificationsText() {  return allNotificationsText; }
     @FindBy(xpath ="//div[@role='alert']//div[text()='DMS User Status updated to in-active']")
     private WebElementFacade InactiveUser_notification;
     @FindBy(xpath ="//div[@role='alert']//div[text()='Updated Successfully']")
@@ -203,42 +212,7 @@ public class NotificationPageObject extends PageObject {
             Assert.fail();
         }
     }
-    public void checkNotificationfornewdocumentdraft(){
-        try {
-            documentCreateNewPageObject.getApprovalWorkflow_btn().waitUntilPresent();
-            documentCreateNewPageObject.dragAndDrop(PB1_participant, approvalSeq1);
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            saveAsDraft_btn.waitUntilVisible();
-            saveAsDraft_btn.waitUntilClickable().click();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            Assert.assertEquals("Document workflow updated successfully", checkNotification_documentDraft.getText().trim());
-            log.info("Get the notification for new document draft");
-        }
-        catch (Exception e){
-            log.error("Unable to get the notification for new document draft");
-            Assert.fail();
-        }
-    }
-    public void checkNotificationforApprove(){
-        try{
-            Assert.assertTrue(check_Notifications.isVisible());
-            log.info("Get the notification for approve document");
-        }
-        catch (Exception e){
-            log.error("Unable to get the notification for approve document" +e);
-            Assert.fail();
-        }
-    }
-    public void checkNotificationforReject(){
-        try{
-            Assert.assertTrue(check_Notifications.isVisible());
-            log.info("Get the notification for reject document");
-        }
-        catch (Exception e){
-            log.error("Unable to get the notification for reject document" +e);
-            Assert.fail();
-        }
-    }
+
     public void checkNotification_canceldocument(){
         try{
             checkNotification_cancelButton.waitUntilVisible();
@@ -251,42 +225,7 @@ public class NotificationPageObject extends PageObject {
             Assert.fail();
         }
     }
-    public void checkNotificationforTerminate(){
-        try{
-            submit_button.waitUntilVisible();
-            submit_button.waitUntilClickable().click();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            Assert.assertTrue(check_Notifications.isVisible());
-            log.info("Get the notification for terminate the document");
-        }
-        catch (Exception e){
-            log.error("Unable to get the notification for terminate the document" +e);
-            Assert.fail();
-        }
-    }
-//    public void clickApproval_btn(){
-//        try{
-//            documentapprove_btn.waitUntilVisible();
-//            documentapprove_btn.waitUntilClickable().click();
-//            log.info("Clicked on approval icon");
-//        }
-//        catch (Exception e){
-//            log.error("Unable to click on approval icon" +e);
-//            Assert.fail();
-//        }
-//    }
 
-    //    public void clickrejecticon(){
-//        try {
-//            documentreject_btn.waitUntilVisible();
-//            documentreject_btn.waitUntilClickable().click();
-//            log.info("Clicked on reject icon");
-//        }
-//        catch (Exception e){
-//            log.error("Unable to click on reject icon" +e);
-//            Assert.fail();
-//        }
-//    }
     public void clickcancelicon(){
         try{
             documentcancel_btn.waitUntilVisible();

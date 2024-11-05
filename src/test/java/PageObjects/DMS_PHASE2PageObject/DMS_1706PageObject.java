@@ -60,12 +60,6 @@ public class DMS_1706PageObject extends PageObject {
     @FindBy(xpath = "//input[@placeholder='Search by template name']")
     private WebElementFacade searchDocumentTemplate_documentTemplateScreen;
 
-    @FindBy(xpath = "//button[text()='Enforcement rule']")
-    private WebElementFacade enforcementRuleTab_documentTemplateScreen;
-
-    @FindBy(xpath = "//div[text()='For new document']")
-    private WebElementFacade redirected_enforcementRuleTab;
-
     public void user_fills_the_organization_name(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);

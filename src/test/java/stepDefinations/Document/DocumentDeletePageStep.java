@@ -12,7 +12,7 @@ public class DocumentDeletePageStep extends PageObject {
     public void user_will_search_the_document_to_be_deleted(DataTable table) {
         documentDeletePageObject.searchDocument(table);
     }
-    @Then("User will be click on delete icon from action column for the document")
+    @Then("User will click on delete icon from action column for the document")
     public void user_will_be_click_on_delete_icon_from_action_column_for_the_document() {
         documentDeletePageObject.clickDeleteBtn();
     }
