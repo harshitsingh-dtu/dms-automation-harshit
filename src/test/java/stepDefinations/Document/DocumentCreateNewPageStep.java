@@ -396,7 +396,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @When("User select unique parties as Client1,PrimeBroker1")
     public void user_select_parties_as_PB1_client1(DataTable table) {
-        documentCreateNewPageObject.clickSelectPB1(table);
+        documentCreateNewPageObject.clickSelectPartiesAsPB1(table);
         documentCreateNewPageObject.clickSelectPartiesAsClient1(table);
         documentCreateNewPageObject.generateRandomPB2();
         documentCreateNewPageObject.generateRandomClient2();

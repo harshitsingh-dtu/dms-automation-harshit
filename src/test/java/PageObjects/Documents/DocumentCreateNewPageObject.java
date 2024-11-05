@@ -434,19 +434,6 @@ public class DocumentCreateNewPageObject extends PageObject {
             Assert.fail();
         }
     }
-    public void clickSelectPartiesAsPB1(DataTable table){
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try{
-            selectPB1.waitUntilVisible();
-            act.moveToElement(selectPB1).click().sendKeys(dataTable.get("Prime Broker 1")).pause(Duration.ofSeconds(2)).build().perform();
-            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-        }catch (Exception e){
-            log.info("Unable to select Parties as PB1-->"+e);
-            Assert.fail();
-        }
-    }
     public void clickSelectPartiesAsClient2(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
