@@ -355,11 +355,6 @@ public class DMS_2198Step extends PageObject {
         log.info("No Options is visible");
     }
 
-    @When("Create a document with same PB and client of usp rider")
-    public void Create_a_document_with_same_PB_and_client_of_usp_rider() {
-//        dms2198PageObject.createDocumentUSP();
-    }
-
     @And("user will select Column Values")
     public void user_will_select_Column_Values() {
         dms2198PageObject.filterAndSelectValues();
