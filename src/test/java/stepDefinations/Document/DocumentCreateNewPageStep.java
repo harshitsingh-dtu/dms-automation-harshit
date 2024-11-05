@@ -307,6 +307,24 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_approves_document() {
         documentCreateNewPageObject.approveDocument();
     }
+
+    @Then("User will click on Submit Button")
+    public void submitButton() {
+        documentCreateNewPageObject.getSubmit_btn().waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+    }
+    @Then("User clicks on Terminate button")
+    public void terminateButton() {
+        documentCreateNewPageObject.getTerminate_btn().waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+    @And("Click on Yes button of popup")
+    public void clickOnYesButtonOfPopup()
+    {
+        Assert.assertTrue(documentCreateNewPageObject.getPopup_Yes_btn().isVisible());
+        documentCreateNewPageObject.getPopup_Yes_btn().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+    }
     @Then("User select the approval group")
     public void user_select_approval_group() {
         documentCreateNewPageObject.approvalGroupSelect();
@@ -396,7 +414,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @When("User select unique parties as Client1,PrimeBroker1")
     public void user_select_parties_as_PB1_client1(DataTable table) {
-        documentCreateNewPageObject.clickSelectPB1(table);
+        documentCreateNewPageObject.clickSelectPartiesAsPB1(table);
         documentCreateNewPageObject.clickSelectPartiesAsClient1(table);
         documentCreateNewPageObject.generateRandomPB2();
         documentCreateNewPageObject.generateRandomClient2();

@@ -40,13 +40,6 @@ public class DMS_2495Step extends PageObject {
         DMS_2495.getPopup_No_btn().click();
     }
 
-    @And("Click on Yes button of popup")
-    public void clickOnYesButtonOfPopup()
-    {
-        Assert.assertTrue(DMS_2495.getPopup_Yes_btn().isVisible());
-        DMS_2495.getPopup_Yes_btn().click();
-    }
-
     @And("Click on submit button on lite_user_alert_screen")
     public void clickOnSubmitButtonOnLite_user_alert_screen()
     {

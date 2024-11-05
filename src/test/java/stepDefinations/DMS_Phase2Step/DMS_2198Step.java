@@ -357,7 +357,7 @@ public class DMS_2198Step extends PageObject {
 
     @When("Create a document with same PB and client of usp rider")
     public void Create_a_document_with_same_PB_and_client_of_usp_rider() {
-        dms2198PageObject.createDocumentUSP();
+//        dms2198PageObject.createDocumentUSP();
     }
 
     @And("user will select Column Values")

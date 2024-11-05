@@ -125,7 +125,7 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade confirmation_pop_up_approve_btn;
     @FindBy(xpath = "//button[text()='Reject']")
     private WebElementFacade confirmation_pop_up_reject_btn;
-    @FindBy(xpath = "//div[@class='notification-icon profile-icon']")
+    @FindBy(xpath = "//span[text()='Messages']")
     private WebElementFacade notification_icon;
 
     @FindBy(xpath = "//div//label[text()='Document History']")
@@ -518,6 +518,10 @@ public class DocumentPageObject extends PageObject {
     public boolean notificationDocumentTerminated_dialogueBox(){
         return notification_message.getText().contains("Document Terminated Notification");
         }
+
+    public boolean notificationDocumentRejected_dialogueBox(){
+        return notification_message.getText().contains("Document Rejected Notification");
+    }
 
 //    public void selectActingas(DataTable table){
 //        List<Map<String, String>> data = table.asMaps(String.class, String.class);

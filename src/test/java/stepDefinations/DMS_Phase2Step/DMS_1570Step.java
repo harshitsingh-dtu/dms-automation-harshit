@@ -68,13 +68,7 @@ public class DMS_1570Step extends PageObject {
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.selectOrgType(table);
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.click_Add_btn();
     }
-    @And("User will click on Submit Button")
-    public void User_will_click_on_Submit_Button(){
-        if (DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getSubmit_btn().isEnabled()) {
-            DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getSubmit_btn().click();
-            withAction().pause(Duration.ofSeconds(8)).build().perform();
-        }
-    }
+    
     @Then("Check if User will be able to see the notification in the dialogue box for adding a LEI")
     public void Check_if_User_will_be_able_to_see_the_notification_in_the_dialogue_box_for_adding_a_LEI(){
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.notificationAddLEI_dialogueBox();

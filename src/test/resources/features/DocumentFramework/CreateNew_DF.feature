@@ -1,10 +1,10 @@
 @DocumentFramework @Regression
-@Sanity
 
-Feature: Workflow for Create,Approve,Terminare of Document FrameWork
 
-  @TC-6599 @TC-6612 @TC-6613
-Scenario: User creates a DN DocumentFramework and enforce it
+Feature: Workflow for Create,Edit,Reject Document FrameWork
+
+  @TC-6599 @TC-6612 @TC-6613 @Sanity
+Scenario: User creates a DN DocumentFramework and approves it
     Given User is on Document Framework Page
     Then User creates a document framework through API
       |Payload path|
@@ -17,7 +17,7 @@ Scenario: User creates a DN DocumentFramework and enforce it
       |PB Name       |Osttra               |
       |EB Name       |CITIGROUP INC.       |
     Then User clicks on edit icon
-    Then User will use drag and drop option required for approval sequence in DF
+    Then User will use drag and drop PB1 to approval Seq 1 in DF
     Then User clicks on Next button
     And User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
@@ -30,3 +30,7 @@ Scenario: User creates a DN DocumentFramework and enforce it
     And User is able to see the Terminate button
     Then User clicks on the download button
     Then User validates the file is downloaded
+    And User clicks on Terminate button
+    And Click on Yes button of popup
+    And User deletes the document created through API
+
