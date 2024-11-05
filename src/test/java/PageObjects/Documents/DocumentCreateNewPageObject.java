@@ -266,6 +266,13 @@ public class DocumentCreateNewPageObject extends PageObject {
     @FindBy (xpath = "//tr/th[text()='Document Version ID']//input")
     private WebElementFacade search_versionID;
 
+    @FindBy(xpath = "//button[text()='Enforcement Rules for DN']")
+    private WebElementFacade enforcementRuleTab_documentTemplateScreen;
+    @FindBy(xpath = "//div[text()='For new document']")
+    private WebElementFacade redirected_enforcementRuleTab;
+    @FindBy(xpath = "//div[text()='Document Created.']")
+    private WebElementFacade DocCreatedSuccessfully;
+
 
     public boolean clickNewDocument(){
         createNewDocument.waitUntilVisible();
@@ -398,6 +405,10 @@ public class DocumentCreateNewPageObject extends PageObject {
                             break;
                         case "Client 2":
                             act.moveToElement(selectClient2).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
+                            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+                            break;
+                        case "EB 1":
+                            act.moveToElement(selectEB).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
                             act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
                             break;
                     }
@@ -566,7 +577,7 @@ public class DocumentCreateNewPageObject extends PageObject {
             ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
             enforcetermination.waitUntilClickable().click();
             next_btn.waitUntilVisible().click();
-            withAction().pause(Duration.ofSeconds(6)).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             if (submitforapproval_btn.isVisible()){
                 submitforapproval_btn.click();
@@ -820,7 +831,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
     public void clickLimitScope(){
         LimitScope_tab.waitUntilVisible().click();
-        button_Yes.waitUntilVisible().click();
+//        button_Yes.waitUntilVisible().click();
     }
     public void clickCopyIcon(){
         copy_icon.waitUntilVisible().click();

@@ -16,6 +16,8 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import net.serenitybdd.core.pages.PageObject;
+import org.junit.Assert;
+
 public class NotificationValidationPageStep extends PageObject {
     NotificationPageObject notificationPageObject;
     DocumentCreateNewPageObject documentCreateNewPageObject;
@@ -83,10 +85,7 @@ public class NotificationValidationPageStep extends PageObject {
     public void User_will_see_the_notification_to_change_the_status_of_toggle_button(){
         notificationPageObject.checkNotificationfortogglebutton();
     }
-    @Then("User is able to check the notification for new document draft")
-    public void User_is_able_to_check_the_notification_for_new_document_draft(){
-        notificationPageObject.checkNotificationfornewdocumentdraft();
-    }
+
     @Then("^User will click on approval button$")
     public void User_will_click_on_approval_button(){
 //        notificationPageObject.clickApproval_btn();
@@ -96,10 +95,7 @@ public class NotificationValidationPageStep extends PageObject {
     public void User_will_select_the_approval_group_and_click_approve(DataTable table){
         documentPageObject.confirmation_popup_Approval_Group(table);
     }
-    @Then("^User will check the notification for document approval$")
-    public void User_will_check_the_notification_for_document_approval(){
-        notificationPageObject.checkNotificationforApprove();
-    }
+
     @Then("^User will click on reject icon$")
     public void User_will_click_on_reject_icon(){
 //        notificationPageObject.clickrejecticon();
@@ -109,10 +105,7 @@ public class NotificationValidationPageStep extends PageObject {
     public void User_will_select_the_approval_group_and_click_reject(DataTable table){
         documentPageObject.selectapprovalgroup_reject(table);
     }
-    @Then("^User will check the notification for document rejected$")
-    public void User_will_check_the_notification_for_document_rejected(){
-        notificationPageObject.checkNotificationforReject();
-    }
+
     @Then("^User will click on cancel icon and select yes$")
     public void User_will_click_on_cance_icon_an_select_yes(){
         notificationPageObject.clickcancelicon();
@@ -126,15 +119,11 @@ public class NotificationValidationPageStep extends PageObject {
 //        notificationPageObject.clickterminateicon();
         withAction().moveToElement(notificationPageObject.getDocumentterminate_btn()).click().build().perform();
     }
-    @Then("^User will select acting as and click submit$")
+    @Then("^User will select acting as for edit document$")
     public void User_will_select_acting_as_and_click_submit(DataTable table){
         documentPageObject.confirmation_popup_actingas(table);
     }
-    @Then("^User will check the notification for document terminated$")
-    public void User_will_check_the_notification_for_document_terminated(){
-        notificationPageObject.checkNotificationforTerminate();
 
-    }
     @And("^Search for document version$")
     public void Search_for_document_version(DataTable table){
         documentPageObject.search_document_using_versionid(table);
@@ -154,4 +143,31 @@ public class NotificationValidationPageStep extends PageObject {
         int time = Integer.parseInt(dur);
         notificationPageObject.waitTime(time);
     }
+    @Then("User is able to check the notification for new draft DF")
+    public void User_is_able_to_check_the_notification_for_new_document_draft(){
+        Assert.assertTrue(notificationPageObject.getDraftDocument_Notification().isVisible());
+    }
+    @Then("^User will check the notification for in approval DF$")
+    public void User_will_check_the_notification_for_document_approval(){
+        Assert.assertTrue(notificationPageObject.getIn_approval_Notification().isVisible());
+        Assert.assertTrue(notificationPageObject.getIn_approval_Notification().getText().contains("for OSTTRA needs your review and approval"));
+    }
+    @Then("^User is able to check the notification for approved DF$")
+    public void User_will_check_the_notification_for_approved_DF(){
+        Assert.assertTrue(notificationPageObject.getApproved_DF_Notification().isVisible());
+        }
+
+    @Then("^User is able to check the notification for terminated DF$")
+    public void User_will_check_the_notification_for_Terminated_DF(){
+        Assert.assertTrue(notificationPageObject.getTerminated_DF_Notification().isVisible());
+    }
+    @Then("^User is able to check the notification for edited DF$")
+    public void User_will_check_the_notification_for_edited_DF(){
+        Assert.assertTrue(notificationPageObject.getEdited_DF_Notification().isVisible());
+    }
+    @Then("^validate that No notification is sent for expired DF$")
+    public void No_notification_for_expired_DF(){
+        Assert.assertFalse(notificationPageObject.getNo_Notification_ForExpired_DF().isVisible());
+    }
+
 }

@@ -1,9 +1,9 @@
 @DocumentFramework @Regression
 @RejectionReason
 
-Feature: Workflow for Create,Edit,Reject Document FrameWork
+Feature: Reject Document FrameWork with Rejection reason and validate same
 
-  @Sanity @6627 @6793 @6794
+  @Sanity @TC=6627 @TC=6793 @TC=6794 @TC=6579 @TC=6581
   Scenario: User creates a DN DocumentFramework and reject it
     Given User is on Document Framework Page
     Then User creates a document framework through API
@@ -38,7 +38,7 @@ Feature: Workflow for Create,Edit,Reject Document FrameWork
       |Status|
       |Rejected|
 
-  @6790
+  @TC=6790
 Scenario: Validate that user is able to capture the rejection reason in General terms(without data) when rejecting a DF
     Given User is on Document Framework Page
     Then User creates a document framework through API
@@ -69,7 +69,7 @@ Scenario: Validate that user is able to capture the rejection reason in General 
     |Status|
     |Rejected|
 
-  @6791
+  @TC=6791
   Scenario: Validate that user is able to reject a DF without Rejection reason
     Given User is on Document Framework Page
     Then User creates a document framework through API

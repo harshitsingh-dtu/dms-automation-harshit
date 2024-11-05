@@ -24,8 +24,13 @@ public class DocumentFrameworkPageObject extends PageObject {
 
     @FindBy(xpath = "//a/div[text()='Document Framework']")
     private WebElementFacade Document_Framework_tab;
+    @FindBy(xpath = "//button[text()='+ Create new Document Framework']")
+    private WebElementFacade Create_New_DF;
     @FindBy(xpath = "//div/div[text()='Document Framework']")
     private WebElementFacade Document_Framework_Page;
+    @FindBy(xpath = "//*[@value='DN']")
+    private WebElementFacade Document_type_DN;
+
     @FindBy(xpath = "//*[text()='Allowed Currency']")
     private WebElementFacade AllowedCurrency;
     @FindBy(xpath = "//table[@class='doc-table']//tbody//tr//td[3]//span")

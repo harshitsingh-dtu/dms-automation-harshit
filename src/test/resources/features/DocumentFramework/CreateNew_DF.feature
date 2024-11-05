@@ -1,10 +1,10 @@
 @DocumentFramework @Regression
+@CreateNewDF
 
+Feature: Workflow for Create,Edit,Delete Document FrameWork
 
-Feature: Workflow for Create,Edit,Reject Document FrameWork
-
-  @TC-6599 @TC-6612 @TC-6613 @Sanity
-Scenario: User creates a DN DocumentFramework and approves it
+  @TC=6599 @TC=6612 @TC=6613 @TC=6574 @TC=6576 @Sanity
+  Scenario: User creates a DN DocumentFramework and approves it
     Given User is on Document Framework Page
     Then User creates a document framework through API
       |Payload path|
@@ -21,6 +21,8 @@ Scenario: User creates a DN DocumentFramework and approves it
     Then User clicks on Next button
     And User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
+    And Click on notification bell icon
+    Then User will check the notification for in approval DF
     And user will select Column Values on Document Framework screen
       |Column Name   |value                |
       |PB Name       |Osttra               |
@@ -32,5 +34,6 @@ Scenario: User creates a DN DocumentFramework and approves it
     Then User validates the file is downloaded
     And User clicks on Terminate button
     And Click on Yes button of popup
+    Then Click on notification bell icon
+    And User is able to check the notification for terminated DF
     And User deletes the document created through API
-
