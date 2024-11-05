@@ -120,12 +120,14 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade previewAndSubmit_tab;
     @FindBy(xpath = "//button[text()='Reset current changes']")
     private WebElementFacade ResetCurrentChanges_btn;
-    @FindBy(xpath = "//button[text()=\"Submit\"]")
+    @FindBy(xpath = "//button[text()='Submit']")
     private WebElementFacade submit_btn;
+    @FindBy(xpath = "//button[@aria-label='Terminate']")
+    private WebElementFacade terminate_btn;
     @FindBy(xpath = "//span[text()='AED']")
     private WebElementFacade add_AED;
-    @FindBy(xpath = "//button[text()=\"Yes\"]")
-    private WebElementFacade button_Yes;
+    @FindBy(xpath="//button[text()='Yes']")
+    private WebElementFacade popup_Yes_btn;
     @FindBy(xpath = "(//button[@aria-label='Copy'])[1]")
     private WebElementFacade copy_icon;
     @FindBy(xpath = "//*[text()='New Document']//parent::tr//td[2]/div//div")

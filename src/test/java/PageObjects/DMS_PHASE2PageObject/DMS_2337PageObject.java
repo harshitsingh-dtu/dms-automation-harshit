@@ -301,7 +301,10 @@ public class DMS_2337PageObject extends PageObject
         }
 
     }
-
+    @FindBy(xpath = "//div[@class='impacted-subheading']//following::tr//td[6]//span")
+    private List<WebElementFacade> list_USP_update_status_impacted_document_screen;
+    @FindBy(xpath = "//p[text()='Version Compare']")
+    private WebElementFacade USP_Version_Compare_popup_heading;
     public void check_USP_update_under_USP_Update_Status_column()
     {
         withAction().pause(Duration.ofSeconds(4)).build().perform();
@@ -329,6 +332,12 @@ public class DMS_2337PageObject extends PageObject
             }
         }
     }
+    @FindBy(xpath = "//header[text()='Current Version']")
+    private WebElementFacade current_Version_section_on_Compare_popup;
+    @FindBy(xpath = "//header[text()='New Version']")
+    private WebElementFacade new_Version_section_on_Compare_popup;
+    @FindBy(xpath = "//p[text()='Version Compare']//following::button[text()='Close']")
+    private WebElementFacade close_button_on_Compare_popup;
     public void check_compare_popup_element_for_new_update()
     {
         withAction().pause(Duration.ofSeconds(4)).build().perform();

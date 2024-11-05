@@ -77,4 +77,4 @@ Feature: Validation of Profile Details features/functionality
     And   User enter first & last name
       | First Name | Last Name |
       | name       |    Reset   |
-    And   User click on submit button
+    And User click on submit button

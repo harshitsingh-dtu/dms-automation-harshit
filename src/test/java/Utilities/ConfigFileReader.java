@@ -1,7 +1,9 @@
 package Utilities;
 
+import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.model.environment.EnvironmentSpecificConfiguration;
+import net.serenitybdd.core.pages.PageObject;
 import net.thucydides.model.environment.SystemEnvironmentVariables;
 import net.thucydides.model.util.EnvironmentVariables;
 
@@ -12,8 +14,10 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.Properties;
+
 @Slf4j
-public class ConfigFileReader {
+@Data
+public class ConfigFileReader extends PageObject {
 
     File configFile = new File("serenity.conf");
     Properties prop = new Properties();

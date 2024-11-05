@@ -38,6 +38,28 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade PB1_participant;
     @FindBy(xpath = "(//div[text()='Drag and Drop here the participant'])[1]")
     private WebElementFacade approvalSeq1;
+    @FindBy(xpath = "//td[text()='Edit Document Framework']/..//td[2]/div[1]/div")
+    private WebElementFacade approvalSeq2;
+    @FindBy(xpath = "//button[text()='Reject']")
+    private WebElementFacade RejectButton;
+    @FindBy(xpath = "//p[text()='Reject']")
+    private WebElementFacade RejectionHeader;
+    @FindBy(xpath = "//textarea[@class='rejection-reason-text']")
+    private WebElementFacade RejectionReasonBox;
+    @FindBy(xpath = "//div[@class='lp-copy-sel__input-container css-19bb58m']")
+    private WebElementFacade ActingAs_Input_ONEDIT_POPUP;
+    @FindBy(xpath = "//table[@class='doc-table']//tbody//tr[1]/td[2]/div")
+    private WebElementFacade DF_on_listingScreen;
+
+    @FindBy(xpath = "//span[text()='Life cycle status:']")
+    private WebElementFacade LifeCycleStatusInPreviewVisible;
+    @FindBy(xpath = "//span[text()='Life cycle status:']/..")
+    private WebElementFacade LifeCycleStatusValue;
+
+    @FindBy(xpath = "//div[text()='Rejection Reason']")
+    private WebElementFacade RejectionReasonVisible;
+
+
 
     public void filterAndSelectColumnValues_DF(DataTable table)
     {
@@ -60,9 +82,49 @@ public class DocumentFrameworkPageObject extends PageObject {
         String doc_status = status.getText();
         Assert.assertTrue(doc_status.equalsIgnoreCase("Approved"));
     }
-    public void selectApprovalWorkflow() {
+    public void selectApprovalWorkflowPB1toSeq1() {
         approvalWorkflowForDF_btn.waitUntilPresent();
         act.dragAndDrop(PB1_participant, approvalSeq1);
         act.pause(Duration.ofSeconds(2)).build().perform();
+    }
+    //This isn't working need to debug line no.85
+    public void selectApprovalWorkflowPB1ToSeq2() {
+        approvalWorkflowForDF_btn.waitUntilPresent();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", approvalSeq2);
+        getJavascriptExecutorFacade().executeScript("window.scrollBy(-20,10)");
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        act.dragAndDrop(PB1_participant, approvalSeq2);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+    public void enterRejectionReason(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        withAction().moveToElement(RejectionReasonBox).click().sendKeys(dataTable.get("Rejection Reason")).build().perform();
+    }
+    public void actingAs_Edit_pop_Up(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        withAction().moveToElement(ActingAs_Input_ONEDIT_POPUP).click().sendKeys(dataTable.get("Acting As")).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+    public boolean validateRejectionReasonInDFPreview() {
+        DF_on_listingScreen.click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", LifeCycleStatusInPreviewVisible);
+        return RejectionReasonVisible.isDisplayed();
+    }
+    public boolean NoRejectionReasonInDFPreview() {
+        DF_on_listingScreen.click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", LifeCycleStatusInPreviewVisible);
+        return RejectionReasonVisible.isDisplayed();
+    }
+    public boolean LifeCycleStatus(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        return dataTable.get("status").equalsIgnoreCase(LifeCycleStatusValue.getText());
     }
 }

@@ -74,14 +74,6 @@ public class DMS_2199Step extends PageObject {
 
     }
 
-    @And("User will Select Acting As to Edit Enforced Document")
-    public void User_will_Select_Acting_As_to_Edit_Enforced_Document(){
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
-        Assert.assertTrue(dms2199pageobject.getActingAs_Input_ONEDIT_POPUP().isVisible());
-        dms2199pageobject.getActingAs_Input_ONEDIT_POPUP().click();
-        withAction().sendKeys(Keys.ARROW_DOWN,Keys.RETURN).pause(Duration.ofSeconds(2)).build().perform();
-    }
-
     @And("User will Select Action type then Click on submit Button and Redirected to Edit Document Screen")
     public void User_will_Select_Action_type_then_Click_on_submit_Button_and_Redirected_to_Edit_Document_Screen(DataTable dataTable){
         dms2199pageobject.SelectActionType(dataTable);
