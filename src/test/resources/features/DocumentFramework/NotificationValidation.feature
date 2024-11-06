@@ -40,7 +40,7 @@ Scenario: Validate if restriction is created and in Draft state then the in app 
     And User is able to check the notification for edited DF
     And validate that No notification is sent for expired DF
 
-    Scenario : Resetting the above data
+  Scenario: Resetting the above data
       Given User is on Document Framework Page
       And user will select Column Values on Document Framework screen
         |Column Name   |value                |
