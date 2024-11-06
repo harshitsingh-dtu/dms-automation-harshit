@@ -102,6 +102,8 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade documentterminate_btn;
     @FindBy(xpath = "//button//img[@alt='Download']")
     private WebElementFacade documentdownload_btn;
+    @FindBy(xpath = "//button[@aria-label='Delete']//img[@alt='Delete']")
+    private WebElementFacade Documentdelete_btn;
 
     @FindBy(xpath = "//h2//p")
     private WebElementFacade confirmation_pop_up_title;
