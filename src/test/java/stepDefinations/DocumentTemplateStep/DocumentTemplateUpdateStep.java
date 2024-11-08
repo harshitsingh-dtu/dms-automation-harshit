@@ -33,4 +33,18 @@ public class DocumentTemplateUpdateStep extends PageObject {
     public void click_submit_for_document_template() throws Throwable {
         documentTemplateUpdatePageObject.clickSubmit_btn();
     }
+    @And("User select the document template for 4 Way & check all tabs in preview")
+    public void userSelectTheDocumentTemplateFor4WayCheckAllTabsInPreview() {
+        documentTemplateUpdatePageObject.validatedocdocumenttemplate();
+    }
+
+    @And("User select the document template for DN Way & check all tabs in preview")
+    public void userSelectTheDocumentTemplateForDNWayCheckAllTabsInPreview() {
+        documentTemplateUpdatePageObject.validateDNdocumenttemplate();
+    }
+
+    @And("User clear the doc type")
+    public void userClearTheDocType() {
+        documentTemplateUpdatePageObject.cleardoctype();
+    }
 }
