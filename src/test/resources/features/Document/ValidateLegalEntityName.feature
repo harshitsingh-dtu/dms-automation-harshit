@@ -2,17 +2,27 @@
 
 Feature: Renaming of 'LEI Name' changed to 'Legal Entity Name'
 
-  @TC-2496
+  @TC-2496 @TC=6656
   Scenario:Validate renaming on approval group column
     Given User is on Document Page
     When User is on Approval group screen
     Then User should be able to see headers of approval Group table
+    Then User searches for Approval group name in the search bar and validates
+      |group name|
+      |Automation_MR_AG_Empty_|
+    Then User clicks on update button
+    And User validates the renaming at approval group update page
 
-  @TC-2497
+  @TC-2497 @TC=6657
   Scenario:Validate renaming on approval matrix column
     Given User is on Document Page
     When user is on approval matrix listing screen
     Then user will be able to see organization name, LEIs name, org type, doc type, created on, action
+    When user searches for a approval matrix and validates the results
+      |approval matrix |LEI name  |org type filter|doc type filter|
+      |OSTTRA          |OSTTRA    |PB             |DN             |
+    And user clicks on the update button
+    Then User validates the renaming at approval matrix update page
 
   @TC-2499
   Scenario: Verify renaming on add/edit query in documents.

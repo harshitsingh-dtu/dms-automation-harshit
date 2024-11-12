@@ -31,6 +31,11 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     public void click_on_create_new_document_framework(){
         DocumentFrameworkPageObject.getCreate_New_DF().click();
     }
+    @And("Validate renaming on Document Framework create screen")
+    public void validate_on_document_framework_create_screen(){
+        DocumentFrameworkPageObject.getRenaming_on_DF_createScreen().click();
+    }
+
     @And("user will select Column Values on Document Framework screen")
     public void user_will_select_LEIsfor_the_filter(DataTable table){
         DocumentFrameworkPageObject.filterAndSelectColumnValues_DF(table);
@@ -77,8 +82,13 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     }
     @And("User validates that NO Rejection reason is displayed in the preview")
     public void No_Rejection_Reason_in_preview(){
-        Assert.assertTrue(DocumentFrameworkPageObject.getDF_on_listingScreen().isVisible());
         Assert.assertFalse(DocumentFrameworkPageObject.NoRejectionReasonInDFPreview());
+    }
+    @And("User clicks on Preview of DF")
+    public void click_on_DF_preview(){
+        Assert.assertTrue(DocumentFrameworkPageObject.getDF_on_listingScreen().isVisible());
+        DocumentFrameworkPageObject.getDF_on_listingScreen().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     @And("Validate the LifeCycle status of DF")
     public void LifeCycleStatus(DataTable table){
@@ -88,6 +98,111 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     public void documentType_DN(){
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getDocument_type_DN().waitUntilVisible().isVisible());
+    }
+    @And("user selects the lifecycle status filter value for DF")
+    public void lifeCycleStatus_DF(DataTable table){
+        DocumentFrameworkPageObject.LifeCycleStatusFilter(table);
+    }
+    @And("User validates the DF version ID in the preview")
+    public void lifeCycleStatus_DF(){
+        Assert.assertTrue(DocumentFrameworkPageObject.getDF_VersionID_Preview().waitUntilVisible().isVisible());
+    }
+    @And("User Validates the DocumentType, Allowed Currencies, PB & EB")
+    public void validate_header(){
+        Assert.assertTrue(DocumentFrameworkPageObject.getDF_DocType_Preview().waitUntilVisible().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getDF_AllowedCurrencies_Preview().waitUntilVisible().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getDF_PB_Preview().waitUntilVisible().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getDF_EB_Preview().waitUntilVisible().isVisible());
+        Assert.assertFalse(DocumentFrameworkPageObject.getDF_Client_Preview().waitUntilVisible().isVisible());
+    }
+    @And("User Validates the approval Wokflow for DF and actions")
+    public void approval_Workflow_DF(){
+        Assert.assertTrue(DocumentFrameworkPageObject.getApprovalWF_for_DF_Preview().waitUntilVisible().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getNewDF_tab().waitUntilVisible().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getEditDF_tab().waitUntilVisible().isVisible());
+    }
+    @And("User validates the approval Wokflow for DN")
+    public void approval_Workflow_DN(){
+        Assert.assertTrue(DocumentFrameworkPageObject.getApprovalWF_for_DN_Preview().waitUntilVisible().isVisible());
+    }
+    @And("User validates the enforcement rule for DN")
+    public void enforcementRule_DF(){
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", DocumentFrameworkPageObject.getEnforcementRule_for_DN_Preview());
+        getJavascriptExecutorFacade().executeScript("window.scrollBy(-20,10)");
+        Assert.assertTrue(DocumentFrameworkPageObject.getEnforcementRule_for_DN_Preview().waitUntilVisible().isVisible());
+    }
+    @And("User validates the general terms")
+    public void generalTerms_DF(){
+        Assert.assertTrue(DocumentFrameworkPageObject.getGeneralTerms_for_DN_Preview().waitUntilVisible().isVisible());
+    }
+    @And("User validates the Auth Scope")
+    public void AuthScope_DF(){
+        Assert.assertTrue(DocumentFrameworkPageObject.getAuthScope_for_DN_Preview().waitUntilVisible().isVisible());
+    }
+    @And("User validates the limit scope")
+    public void LimitScope_DF(){
+        Assert.assertTrue(DocumentFrameworkPageObject.getLimitScope_for_DN_Preview().waitUntilVisible().isVisible());
+    }
+    @And("User clicks on close button")
+    public void closeButton_DF(){
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        DocumentFrameworkPageObject.getCloseButton().click();
+    }
+    @And("User clicks on cross icon")
+    public void crossIcon_DF(){
+        DocumentFrameworkPageObject.getCrossIcon().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+
+    @And("Validate user is on Document Framework Screen")
+    public void validateDFScreen(){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(DocumentFrameworkPageObject.getDocument_Framework_Page().isVisible());
+    }
+    @And("User validates the renaming to showing all DF on listing screen")
+    public void renaming_to_showing_all_DF(){
+        Assert.assertTrue(DocumentFrameworkPageObject.getShowing_all_DF().waitUntilVisible().isVisible());
+    }
+    @And("Validate renaming of ID, VersionID, Status to DF respectively")
+    public void renaming_to_DF(){
+        Assert.assertTrue(DocumentFrameworkPageObject.getDF_ID().waitUntilVisible().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getDF_VersionID().waitUntilVisible().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getLifeCycle_Status().waitUntilVisible().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getDF_Status().waitUntilVisible().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getDF_AssociatedDocCount().waitUntilVisible().isVisible());
+    }
+    @And("Validate the abbreviation of DocumentFramework on Document Version & ID")
+    public void abbreviation_to_DF(){
+        Assert.assertTrue(DocumentFrameworkPageObject.getDF_Abbreviation_ID().waitUntilVisible().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getDF_Abbreviation_VersionID().waitUntilVisible().isVisible());
+    }
+    @And("Validate renaming of ApprovalWorkflow and actions under it on Draft Screen")
+    public void renaming_of_ApprovalWorkflow_DraftScreen(){
+        Assert.assertTrue(DocumentFrameworkPageObject.getApprovalWorkflowForDF_btn().waitUntilVisible().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getNewDF_tab().waitUntilVisible().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getEditDF_tab().waitUntilVisible().isVisible());
+    }
+    @And("Validate renaming of ApprovalWorkflow and actions under it on Preview and submit Screen")
+    public void renaming_of_ApprovalWorkflow_PreviewAndSubmit_Screen(){
+        Assert.assertTrue(DocumentFrameworkPageObject.getApprovalWorkflowForDF_Preview_Submit_Tab().waitUntilVisible().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getNewDF_tab().waitUntilVisible().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getEditDF_tab().waitUntilVisible().isVisible());
+    }
+    @And("Validate renaming of edit pop up for DF")
+    public void renaming_edit_PopUp(){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(DocumentFrameworkPageObject.getEditPopUp().waitUntilVisible().isVisible());
+    }
+    @And("Validate renaming at copy DF screen")
+    public void renaming_copy_DF_screen(){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(DocumentFrameworkPageObject.getCopy_DF().waitUntilVisible().isVisible());
+    }
+    @And("User validates the DF abbreviation in notification")
+    public void abbreviation_in_notification(){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(DocumentFrameworkPageObject.getApproved_DF_Notification().getText().contains("DF-"));
+        Assert.assertTrue(DocumentFrameworkPageObject.getDraft_DF_Notification().getText().contains("DF-"));
     }
 
 }

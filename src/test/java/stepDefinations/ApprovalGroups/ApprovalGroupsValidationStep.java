@@ -11,6 +11,7 @@ import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
 
+import java.time.Duration;
 import java.util.List;
 @Slf4j
 public class ApprovalGroupsValidationStep extends PageObject {
@@ -54,6 +55,7 @@ public class ApprovalGroupsValidationStep extends PageObject {
     public void user_searches_for_group_name_in_the_search_bar(DataTable groupname){
         Assert.assertTrue(approvalgroupPageObject.checkSearchBar(groupname));
     }
+
     @Then("User validates the search field")
     public void validates_the_search_field(){
         Assert.assertTrue(approvalgroupPageObject.getSearchbar().waitUntilVisible().isDisplayed());
@@ -106,6 +108,13 @@ public class ApprovalGroupsValidationStep extends PageObject {
     public void delete_user(){
         Assert.assertTrue(approvalgroupPageObject.getDeleteUserIcon().isDisplayed());
         approvalgroupPageObject.getDeleteUserIcon().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(approvalgroupPageObject.getNoRecordFound().waitUntilVisible().isDisplayed());
     }
+    @Then("User validates the renaming at approval group update page")
+    public void renaming_On_UpdatePage(){
+        Assert.assertTrue(approvalgroupPageObject.getRename_UpdateScreen().waitUntilVisible().isDisplayed());
+    }
+
+
 }

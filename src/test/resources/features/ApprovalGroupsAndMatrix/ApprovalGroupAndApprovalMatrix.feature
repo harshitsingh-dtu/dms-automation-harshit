@@ -17,8 +17,9 @@ Scenario: edit approval matrix and add the Approval Group - DN
     And User validates the approval groups dropdown
     Then user will select document action and approval groups
         | Document Action     | approval groups  |
-        | EDIT LIMIT DECREASE | Automation_OT_ApprovalGroup_DN_Osttra|
+        | Edit Document Terms | Automation_OT_ApprovalGroup_DN_Osttra|
     And user will submit
+    And user will click on Submit button of confirmation pop-up
     And user validates the approval matrix screen
 
 @TC-1747 @Sanity
@@ -30,8 +31,9 @@ Scenario: User can remove approval groups from approval matrix
     And user clicks on the update button
     Then User will search for the approval group to be removed from approval matrix and remove it
         | Document Action     | approval groups  |
-        | Edit Limit Decrease | Automation_OT_ApprovalGroup_DN_Osttra|
+        | Edit Document Terms | Automation_OT_ApprovalGroup_DN_Osttra|
     And user will submit
+    And user will click on Submit button of confirmation pop-up
     And user validates the approval matrix screen
 
 @TC-2683
@@ -46,6 +48,7 @@ Scenario: DN - Validate that User is not able to add an Approval group with no u
         | Document Action    | approval groups |
         | New Document       | Automation_MR_AG_Empty_|
     And user will submit
+    And user will click on Submit button of confirmation pop-up
     And user validates the Approval group warning message
 
 @TC-1799
@@ -60,6 +63,7 @@ Scenario: 4way -Approval Group which the user belongs to is added to Approval Ma
         | Document Action    | approval groups                 |
         | New Document       | Automation_OT_ApprovalGroup_4way_Osttra|
     And user will submit
+    And user will click on Submit button of confirmation pop-up
     And user validates the approval matrix screen
 
 @TC-2355
@@ -86,5 +90,6 @@ Scenario: 4way - Approval Group which the user belongs to is removed from Approv
         | Document Action     | approval groups  |
         | New Document        | Automation_OT_ApprovalGroup_4way_Osttra|
     And user will submit
+    And user will click on Submit button of confirmation pop-up
     And user is on approval matrix listing screen
     And User validates the approval matrix notification for Approval Group

@@ -30,6 +30,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User clicks on edit icon")
     public void user_click_on_edit_icon() {
         documentCreateNewPageObject.clickEditDocument();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     @And("Search for document version ID")
     public void Search_for_document_version_ID(DataTable table){
@@ -268,6 +269,11 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_final_preview_submit_the_document() {
         documentCreateNewPageObject.clickPreviewAndSubmit();
     }
+    @Then("User refreshes the browser")
+    public void RefreshBrowser(){
+        getDriver().navigate().refresh();
+        withAction().pause(Duration.ofSeconds(8)).build().perform();
+    }
 
     @Then("User clicks on Preview & Submit tab")
     public void user_clicks_on_preview_submit_tab() {
@@ -284,6 +290,10 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.clickCopyIcon();
     }
 
+    @Then("User clicks on Discard button")
+    public void user_clicks_on_Discard() {
+        documentCreateNewPageObject.getDiscard_btn().click();
+    }
     @Then("user validates copy icon should not be there")
     public void user_validates_no_copy_icon() {
         documentCreateNewPageObject.noCopyIcon();
@@ -331,7 +341,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     {
         Assert.assertTrue(documentCreateNewPageObject.getPopup_Yes_btn().isVisible());
         documentCreateNewPageObject.getPopup_Yes_btn().click();
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        withAction().pause(Duration.ofSeconds(7)).build().perform();
     }
     @Then("User select the approval group")
     public void user_select_approval_group() {
@@ -352,10 +362,6 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("Verify renaming of Legal term to document terms on final submit & preview")
     public void Verify_renaming_of_Legal_term_to_document_terms_on_final_submit_and_preview() {
         documentCreateNewPageObject.CheckDocumentTermsTab();
-    }
-    @When("^User click on copy icon$")
-    public void user_click_on_copy_icon() {
-        documentCreateNewPageObject.getCopyicon().click();
     }
 // Started from hare
 

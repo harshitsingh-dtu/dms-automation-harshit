@@ -50,7 +50,7 @@ public class NotificationPageObject extends PageObject {
     private WebElementFacade DraftDocument_Notification;
     @FindBy(xpath="//*[contains(text(),'Approval sequence notification')]/span")
     private WebElementFacade In_approval_Notification;
-    @FindBy(xpath="//*[contains(text(),'Document Enforced Notification')]")
+    @FindBy(xpath="//*[contains(text(),'Document Approved Notification')]")
     private WebElementFacade Approved_DF_Notification;
     @FindBy(xpath="//*[contains(text(),'Document Terminated Notification')]")
     private WebElementFacade Terminated_DF_Notification;

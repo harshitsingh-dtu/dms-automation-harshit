@@ -50,6 +50,7 @@ public class ApiIntegrationMapper extends PageObject {
         Response response = apiIntegration.deleteDocumentAPIcall(docData.getDocumentId(),docData.getDocumentVersionId());
 
         //Converting the API response to Json
+        System.out.println("response body"+ response.body().string());
         Assert.assertEquals(200,response.code());
         Assert.assertEquals("Document Version Updated",response.body().string());
     }

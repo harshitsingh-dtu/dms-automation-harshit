@@ -45,7 +45,7 @@ Feature: User should be able to add general terms based on selected participants
     And User will select Enforcement rule for new document for amendment and for termination
       |For new document   |For amendment    |For termination    |value |Duration |
       |Immediate          |Schedule        |Schedule           |1     |hour  |
-    And User will click on the next button and reached the Legal term Screen
+    And User will click on the next button and reached the document term Screen
     And user will be able to see no.of connected user and CK editor
     And User will click on the CK editor and type text into document content
       |Document content|

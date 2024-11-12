@@ -38,6 +38,8 @@ public class ApprovalMatrixPageObject extends PageObject {
 
     @FindBy(xpath = "//input[contains(@placeholder,'Select Legal entity name')]")
     private WebElementFacade selectLEI;
+    @FindBy(xpath = "//*[text()='Legal entity name']")
+    private WebElementFacade rename_LEI_UpdateScreen;
 
     @FindBy(xpath = "//input[@placeholder='Select Doc Type']")
     private WebElementFacade selectDocType;

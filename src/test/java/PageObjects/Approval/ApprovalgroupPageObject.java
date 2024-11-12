@@ -63,6 +63,8 @@ public class ApprovalgroupPageObject extends PageObject {
 
     @FindBy(xpath = "//th//div[text()='Legal entity name']")
     private WebElementFacade LEIsName_col;
+    @FindBy(xpath = "//*[text()='Legal entity name']")
+    private WebElementFacade Rename_UpdateScreen;
 
     @FindBy(xpath = "//tr/td[3]")
     private WebElementFacade searchedresult_LEIname;
@@ -79,7 +81,7 @@ public class ApprovalgroupPageObject extends PageObject {
 
     @FindBy(xpath="//div[@class='cross-icon ']")
     private WebElementFacade DeleteUserIcon;
-    @FindBy(xpath="//div[@class='no-record-found']']")
+    @FindBy(xpath="//div[@class='no-record-found']")
     private WebElementFacade NoRecordFound;
 
     @FindBy(xpath = "//tr/td[4]")

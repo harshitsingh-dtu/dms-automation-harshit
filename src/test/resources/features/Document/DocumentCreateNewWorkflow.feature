@@ -95,8 +95,6 @@ Scenario: User copies the above document.
       |acting as|
       |CITIGROUP INC.|
     Then User will click on Submit Button
-    And Click on notification bell icon
-    Then Check if User will be able to see notification in the dialogue box for terminating the document
     And User refreshes the document screen
     Then user will select Column Values on Document listing screen
       |Column Name                   |value                        |
@@ -109,5 +107,6 @@ Scenario: User copies the above document.
       |acting as|
       |CITIGROUP INC.|
     Then User will click on Submit Button
+    And User refreshes the browser
     And Click on notification bell icon
     Then Check if User will be able to see notification in the dialogue box for terminating the document

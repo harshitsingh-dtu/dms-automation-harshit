@@ -35,7 +35,7 @@ public class BulkActionEditRemoveCurrencyValidationPageStep extends PageObject
     public void userSelectsEditButton() {
         bulkEditApprovePageObject.clickBulkEditBtn();
     }
-    @And("User clicks on editButton")
+    @And("User clicks on editButton for BulkEdit")
     public void User_clicks_on_editButton()
     {
         bulkActionEditRemoveCurrencyPageObject.clickOnBulkActionEditButton();

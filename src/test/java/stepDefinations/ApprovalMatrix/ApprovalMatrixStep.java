@@ -82,4 +82,9 @@ public class ApprovalMatrixStep extends PageObject {
     public void validateMappingExistsNotification(){
         Assert.assertTrue(approvalMatrixPageObject.getGroupMappingAlreadyExists().waitUntilVisible().isDisplayed());
     }
+    @And("^User validates the renaming at approval matrix update page$")
+    public void validateRenamingUpdateScreen(){
+        Assert.assertTrue(approvalMatrixPageObject.getRename_LEI_UpdateScreen().waitUntilVisible().isDisplayed());
+    }
+
 }

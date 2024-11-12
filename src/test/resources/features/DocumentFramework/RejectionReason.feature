@@ -31,12 +31,14 @@ Feature: Reject Document FrameWork with Rejection reason and validate same
       |Rejection Reason|
       | Rejected for Sanity TestCase|
     And User clicks on Reject button and validates the DF screen
-    And Click on notification bell icon
-    Then Check if User will be able to see notification in the dialogue box for Rejecting the document
     Then User validates the Rejection reason in the preview on DF listing screen
     And Validate the LifeCycle status of DF
       |Status|
-      |Rejected|
+      |REJECTED|
+    And User clicks on close button
+    And User refreshes the browser
+    And Click on notification bell icon
+    Then Check if User will be able to see notification for Rejecting the document
 
   @TC=6790
 Scenario: Validate that user is able to capture the rejection reason in General terms(without data) when rejecting a DF
@@ -69,7 +71,7 @@ Scenario: Validate that user is able to capture the rejection reason in General 
     |Status|
     |Rejected|
 
-  @TC=6791
+  @TC=6791 @TC=6571 @TC=6567 @TC=6570
   Scenario: Validate that user is able to reject a DF without Rejection reason
     Given User is on Document Framework Page
     Then User creates a document framework through API
@@ -89,10 +91,28 @@ Scenario: Validate that user is able to capture the rejection reason in General 
       |Column Name   |value        |
       |PB Name       |Osttra       |
       |EB Name       |Osttra       |
+    Then User clicks on Preview of DF
+    Then User Validates the DocumentType, Allowed Currencies, PB & EB
+    Then User Validates the approval Wokflow for DF and actions
+    Then User validates the approval Wokflow for DN
+    Then User validates the enforcement rule for DN
+    Then User clicks on cross icon
     Then User will click on reject icon
     Then User validates the rejection reason pop-up
     And User clicks on Reject button and validates the DF screen
+    Then User clicks on Preview of DF
+    Then User validates the DF version ID in the preview
+    Then User Validates the DocumentType, Allowed Currencies, PB & EB
+    Then User Validates the approval Wokflow for DF and actions
+    Then User validates the approval Wokflow for DN
+    Then User validates the enforcement rule for DN
+    Then User validates the general terms
     Then User validates that NO Rejection reason is displayed in the preview
     And Validate the LifeCycle status of DF
       |Status|
       |Rejected|
+    Then User validates the Auth Scope
+    Then User validates the limit scope
+    Then User clicks on close button
+    And Validate user is on Document Framework Screen
+

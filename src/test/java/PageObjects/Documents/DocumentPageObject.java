@@ -204,7 +204,7 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade aboutpageterms;
     @FindBy(xpath = "//p[text()='Customer support']")
     private WebElementFacade aboutpagesupport;
-    @FindBy(xpath = "//div[@class='list']")
+    @FindBy(xpath = "(//div[@class='list'])[1]")
     private WebElementFacade notification_message;
     @FindBy(xpath="//div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")
     private WebElementFacade navigation_btn;
