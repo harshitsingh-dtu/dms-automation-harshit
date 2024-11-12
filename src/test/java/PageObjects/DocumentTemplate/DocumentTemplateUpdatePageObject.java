@@ -63,6 +63,18 @@ public class DocumentTemplateUpdatePageObject extends PageObject {
     private WebElementFacade legalTermsTextBox;
     @FindBy(xpath = "//div[@class='select-container']//div[text()='Document template information']")
     private WebElementFacade documentTemplateInfo;
+    @FindBy(xpath = "//input[@placeholder=\"Select Template\"]")
+    private WebElementFacade documenttemplatedropdown;
+    @FindBy(xpath = "//p[text()='Approval Workflow']")
+    private WebElementFacade documenttemplateapproval;
+    @FindBy(xpath = "//p[text()='Enforcement Rules']")
+    private WebElementFacade documenttemplateenforcement;
+    @FindBy(xpath = "//p[text()='Document Terms']")
+    private WebElementFacade documenttemplatedocumentterms;
+    @FindBy(xpath = "//*[@placeholder='Select Doc type']")
+    private WebElementFacade selectDocType;
+
+
     public void clickupdate_btn(){
         update_btn.isVisible();
         update_btn.click();
@@ -171,5 +183,32 @@ public class DocumentTemplateUpdatePageObject extends PageObject {
             log.error("Unable to validate the template update screen" +e);
             Assert.fail();
         }
+    }
+
+    public void validatedocdocumenttemplate() {
+        documenttemplatedropdown.click();
+        documenttemplatedropdown.sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        Assert.assertTrue(documenttemplateapproval.isDisplayed());
+        Assert.assertTrue(documenttemplateenforcement.isDisplayed());
+        Assert.assertTrue(documenttemplatedocumentterms.isDisplayed());
+
+
+    }
+
+    public void validateDNdocumenttemplate() {
+        documenttemplatedropdown.click();
+        documenttemplatedropdown.sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        Assert.assertFalse(documenttemplateapproval.isVisible());
+        Assert.assertFalse(documenttemplateenforcement.isVisible());
+        Assert.assertTrue(documenttemplatedocumentterms.isDisplayed());
+    }
+
+    public void cleardoctype() {
+        selectDocType.click();
+        selectDocType.sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+
     }
 }
