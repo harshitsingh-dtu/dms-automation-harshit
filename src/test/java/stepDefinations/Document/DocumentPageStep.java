@@ -372,7 +372,7 @@ public class DocumentPageStep extends PageObject {
     public void Check_if_User_will_be_able_to_see_notification_in_the_dialogue_box_for_terminating_the_document(){
         Assert.assertTrue(documentPageObject.notificationDocumentTerminated_dialogueBox());
     }
-    @Then("Check if User will be able to see notification in the dialogue box for Rejecting the document")
+    @Then("Check if User will be able to see notification for Rejecting the document")
     public void Rejection_notification(){
         Assert.assertTrue(documentPageObject.notificationDocumentRejected_dialogueBox());
     }

@@ -28,7 +28,7 @@ Scenario: User creates an Empty Approval Group - Dataset for TC-2683
       |user|
       |surbhi.singh2+osttra@osttra.com|
     And  User will submit the changes after adding users to the approval group
-    And  User validates approval group notification and lands on approval group page
+    And  Validates User added successfully notification and lands on approval group page
     Then user is on approval matrix listing screen
     When user searches for a approval matrix and validates the results
       |approval matrix |LEI name  |org type filter|doc type filter|

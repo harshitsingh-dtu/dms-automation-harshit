@@ -3,7 +3,7 @@
 
 Feature: Workflow for Create,Edit,Delete Document FrameWork
 
-  @TC=6599 @TC=6612 @TC=6613 @TC=6574 @TC=6576 @Sanity
+  @TC=6599 @TC=6574 @TC=6576 @Sanity
   Scenario: User creates a DN DocumentFramework and approves it
     Given User is on Document Framework Page
     Then User creates a document framework through API
@@ -21,8 +21,6 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork
     Then User clicks on Next button
     And User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
-    And Click on notification bell icon
-    Then User will check the notification for in approval DF
     And user will select Column Values on Document Framework screen
       |Column Name   |value                |
       |PB Name       |Osttra               |
@@ -34,6 +32,9 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork
     Then User validates the file is downloaded
     And User clicks on Terminate button
     And Click on Yes button of popup
+    And User will click on delete icon from action column for the document
+#    And User deletes the document created through API
     Then Click on notification bell icon
     And User is able to check the notification for terminated DF
-    And User deletes the document created through API
+    Then User is able to check the notification for approved DF
+    Then User will check the notification for in approval DF

@@ -44,11 +44,18 @@ public class ApprovalgroupsUpdateStep extends PageObject {
 
     }
 
-    @And("User validates approval group notification and lands on approval group page")
+    @And("Validates User added successfully notification and lands on approval group page")
     public void user_validates_approval_group()  {
         approvalgroupUpdatePageObject.getApprovalGroupNotification().waitUntilVisible();
         Assert.assertEquals("User added successfully",approvalgroupUpdatePageObject.getApprovalGroupNotification().getText());
+        Assert.assertTrue(approvalgroupPageObject.getCreateapproval_btn().isDisplayed());
+    }
 
+    @And("Validates User removed successfully notification and lands on approval group page")
+    public void user_validates_remove_user_notification()  {
+        approvalgroupUpdatePageObject.getApprovalGroupNotification().waitUntilVisible();
+        Assert.assertEquals("User removed successfully",approvalgroupUpdatePageObject.getApprovalGroupNotification().getText());
+        Assert.assertTrue(approvalgroupPageObject.getCreateapproval_btn().isDisplayed());
     }
     @And("User validates approval group created successfully notification")
     public void user_validates_approval_group_created_successfully()  {

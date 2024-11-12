@@ -13,7 +13,7 @@ Feature: Workflow for Create new Approval group
     And User validates approval group created successfully notification
 
 
-  @TC-1333 @TC-1395 @Sanity
+  @TC-1333 @TC-1395 @TC=1389 @TC=6105 @Sanity
   Scenario: User is able to create new approval group for 4-way and add user to it
     Given User is on create new approval group screen
     When User generates unique the group name,organization name,LEI's,org type
@@ -25,17 +25,15 @@ Feature: Workflow for Create new Approval group
       |user|
       |surbhi.singh2+osttra@osttra.com|
     And  User will submit the changes after adding users to the approval group
-    And  User validates approval group notification and lands on approval group page
-
-  @TC=1389 @TC=6105 @Sanity
-  Scenario: Update existing approval group
-    Given User is on Approval group screen
-    Then User searches for Approval group name in the search bar and validates
+    And  Validates User added successfully notification and lands on approval group page
+    Then User validates for the Approval group name
       |group name|
       |Automation_AG_with_User_|
     Then User clicks on update button
     Then User should be redirected to another screen
     Then User deletes the added user in the Approval Group
-    And  User validates approval group notification and lands on approval group page
+    Then User will click on Submit Button
+    And Validates User removed successfully notification and lands on approval group page
+
 
 

@@ -97,7 +97,7 @@ public class QueryBuilderPageObject extends PageObject {
     private WebElementFacade calculationType;
     @FindBy(xpath = "//label[text()='Calculation type']//parent::div//div[@role='presentation']")
     private WebElementFacade calculationTypeValues;
-    @FindBy(xpath = "//input[@placeholder='$ Enter value']")
+    @FindBy(xpath = "//input[@placeholder='$ Limit value']")
     private WebElementFacade limitValue;
     @FindBy(xpath = "//label[text()='Netting type']//parent::div//input[@placeholder='Select']")
     private WebElementFacade NettingType;
@@ -229,6 +229,7 @@ public class QueryBuilderPageObject extends PageObject {
         calculationType.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(calculationTypeValues.getText().equalsIgnoreCase("NOP\nDSL"));
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         limitValue.waitUntilVisible();
         NettingType.waitUntilVisible();
         bullionTrades.click();

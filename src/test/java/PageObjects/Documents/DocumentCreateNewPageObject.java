@@ -130,6 +130,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade popup_Yes_btn;
     @FindBy(xpath = "(//button[@aria-label='Copy'])[1]")
     private WebElementFacade copy_icon;
+    @FindBy(xpath = "//*[text()='Discard']")
+    private WebElementFacade discard_btn;
     @FindBy(xpath = "//*[text()='New Document']//parent::tr//td[2]/div//div")
     private WebElementFacade PB_value;
     @FindBy(xpath = "//tr[@class='MuiTableRow-root css-1gqug66']")
@@ -156,8 +158,6 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade DocumentTermstab;
     @FindBy(xpath = "//button[text()='USP Rider']")
     private WebElementFacade UspRiderTab;
-  	@FindBy(xpath = "//button[@aria-label=\"Copy\"]")
-    private WebElementFacade copyicon;
     @FindBy(xpath = "(//*[text()=\"Document Terms\"])")
     private List<WebElementFacade> DocTermsList ;
     @FindBy(xpath = "//div[@class='doc-create-content']")
@@ -543,7 +543,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
     public void clickCancelbtn(){
         cancel_btn.waitUntilClickable();
-        act.moveToElement(cancel_btn).click().build().perform();
+        cancel_btn.click();
     }
     public void dragAndDrop(WebElement from, WebElement to) {
         JavascriptExecutor js = (JavascriptExecutor) getDriver();
@@ -1104,6 +1104,5 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
 
     }
-
 }
 

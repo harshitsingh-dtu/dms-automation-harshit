@@ -6,7 +6,7 @@ Feature: Workflow for Bulk Action Edit remove currency validation
     Given User is on DocumentPage
     Then User clicks on BulkAction button
     And User selects edit button
-    And User clicks on editButton
+    And User clicks on editButton for BulkEdit
 
   Scenario: Verify search functionality by Document ID
     Then User will select doc type for edit

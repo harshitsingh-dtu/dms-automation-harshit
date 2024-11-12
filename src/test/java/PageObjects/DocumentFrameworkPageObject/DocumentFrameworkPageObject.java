@@ -28,8 +28,29 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade Create_New_DF;
     @FindBy(xpath = "//div/div[text()='Document Framework']")
     private WebElementFacade Document_Framework_Page;
+    @FindBy(xpath = "//div[text()='Create Document Framework']")
+    private WebElementFacade Renaming_on_DF_createScreen;
     @FindBy(xpath = "//*[@value='DN']")
     private WebElementFacade Document_type_DN;
+    @FindBy(xpath = "//*[text()='Lifecycle status']/div/div")
+    private WebElementFacade lifecycle_Filter;
+    @FindBy(xpath = "//*[text()='Showing all Document Frameworks']")
+    private WebElementFacade showing_all_DF;
+    @FindBy(xpath = "//*[text()='Document Framework ID']")
+    private WebElementFacade DF_ID;
+    @FindBy(xpath = "//*[text()='Lifecycle status']")
+    private WebElementFacade LifeCycle_Status;
+    @FindBy(xpath = "//*[text()='Document Framework Version ID']")
+    private WebElementFacade DF_VersionID;
+    @FindBy(xpath = "//*[text()='Document Framework Status']")
+    private WebElementFacade DF_Status;
+    @FindBy(xpath = "//*[text()='Associated Doc Count']")
+    private WebElementFacade DF_AssociatedDocCount;
+    @FindBy(xpath = "(//td[contains(text(),'DF-')])[1]")
+    private WebElementFacade DF_Abbreviation_ID;
+    @FindBy(xpath = "(//div[contains(text(),'DF-')])[1]")
+    private WebElementFacade DF_Abbreviation_VersionID;
+
 
     @FindBy(xpath = "//*[text()='Allowed Currency']")
     private WebElementFacade AllowedCurrency;
@@ -39,6 +60,10 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade document_tab;
     @FindBy(xpath = "//button[text()='Approval Workflow for Document Framework']")
     private WebElementFacade approvalWorkflowForDF_btn;
+    @FindBy(xpath = "//td[contains(text(),'New Document Framework')]")
+    private WebElementFacade NewDF_tab;
+    @FindBy(xpath = "//td[contains(text(),'Edit Document Framework')]")
+    private WebElementFacade EditDF_tab;
     @FindBy(xpath="//div[@class='dragBox']//div[contains(text(),'Prime Broker - 1')]")
     private WebElementFacade PB1_participant;
     @FindBy(xpath = "(//div[text()='Drag and Drop here the participant'])[1]")
@@ -58,11 +83,50 @@ public class DocumentFrameworkPageObject extends PageObject {
 
     @FindBy(xpath = "//span[text()='Life cycle status:']")
     private WebElementFacade LifeCycleStatusInPreviewVisible;
-    @FindBy(xpath = "//span[text()='Life cycle status:']/..")
+    @FindBy(xpath = "//span[text()='Life cycle status:']/parent::p")
     private WebElementFacade LifeCycleStatusValue;
+    @FindBy(xpath = "//h2[contains(text(),'DF-')]")
+    private WebElementFacade DF_VersionID_Preview;
+    @FindBy(xpath = "//div[contains(text(),'Document type')]")
+    private WebElementFacade DF_DocType_Preview;
+    @FindBy(xpath = "//div[contains(text(),'Allowed currencies')]")
+    private WebElementFacade DF_AllowedCurrencies_Preview;
+    @FindBy(xpath = "//div[@class='info-container']//div[contains(text(),'Prime Broker')]")
+    private WebElementFacade DF_PB_Preview;
+    @FindBy(xpath = "//div[@class='info-container']//div[contains(text(),'Executing Broker')]")
+    private WebElementFacade DF_EB_Preview;
+    @FindBy(xpath = "//div[@class='info-container']//div[contains(text(),'Client')]")
+    private WebElementFacade DF_Client_Preview;
+    @FindBy(xpath = "//*[text()='Approval Workflow for Document Framework']")
+    private WebElementFacade ApprovalWF_for_DF_Preview;
+    @FindBy(xpath = "//*[text()='Approval Workflow for DN']")
+    private WebElementFacade ApprovalWF_for_DN_Preview;
+    @FindBy(xpath = "//*[text()='Enforcement Rules for DN']")
+    private WebElementFacade EnforcementRule_for_DN_Preview;
+    @FindBy(xpath = "//*[text()='General Terms']")
+    private WebElementFacade GeneralTerms_for_DN_Preview;
+    @FindBy(xpath = "//*[text()='Auth Scope']")
+    private WebElementFacade AuthScope_for_DN_Preview;
+    @FindBy(xpath = "//*[text()='Limit Scope']")
+    private WebElementFacade LimitScope_for_DN_Preview;
+    @FindBy(xpath = "//div[@class='preview-wrapper']//button[text()='Approval Workflow for Document Framework']")
+    private WebElementFacade approvalWorkflowForDF_Preview_Submit_Tab;
 
     @FindBy(xpath = "//div[text()='Rejection Reason']")
     private WebElementFacade RejectionReasonVisible;
+    @FindBy(xpath = "//button[text()='Close']")
+    private WebElementFacade closeButton;
+    @FindBy(xpath = "//div[@class='preview-header']/*[name()='svg']")
+    private WebElementFacade crossIcon;
+    @FindBy(xpath = "//input[@value='Edit Document Framework']")
+    private WebElementFacade EditPopUp;
+    @FindBy(xpath = "//div[text()='Copy Document Framework']")
+    private WebElementFacade Copy_DF;
+
+    @FindBy(xpath = "(//div[@class='list'])[1]/span")
+    private WebElementFacade approved_DF_Notification;
+    @FindBy(xpath = "(//div[@class='list'])[2]/span")
+    private WebElementFacade Draft_DF_Notification;
 
 
 
@@ -121,8 +185,6 @@ public class DocumentFrameworkPageObject extends PageObject {
         return RejectionReasonVisible.isDisplayed();
     }
     public boolean NoRejectionReasonInDFPreview() {
-        DF_on_listingScreen.click();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", LifeCycleStatusInPreviewVisible);
         return RejectionReasonVisible.isDisplayed();
     }
@@ -130,6 +192,13 @@ public class DocumentFrameworkPageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        return dataTable.get("status").equalsIgnoreCase(LifeCycleStatusValue.getText());
+        return LifeCycleStatusValue.getText().contains(dataTable.get("status"));
+    }
+    public void LifeCycleStatusFilter(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        withAction().moveToElement(lifecycle_Filter).click().sendKeys(dataTable.get("lifeCycle status")).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 }

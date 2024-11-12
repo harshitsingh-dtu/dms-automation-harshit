@@ -33,7 +33,7 @@ Feature: Document template create new template workflows
       |4 wAy |
       |43rsf |
 
-  @TC-1760 @TC-1761 @1762 @1763 @Sanity
+  @TC-1760 @TC-1761 @1762 @1763
   Scenario: validate create new template functionality for Doc type DN
     Given User will go to Document template screen
     And User will click on create new template button and get redirected to create new document template screen
@@ -59,7 +59,7 @@ Feature: Document template create new template workflows
       | testing     |
     And User will click on Submit button and redirect to Document template listing screen
 
-  @TC-196 @TC-197 @TC-198 @Sanity
+  @TC-196 @TC-197 @TC-198
   Scenario: Validate approval workflow functionality for Doctype 4 way
     Given User will go to Document template screen
     And User will click on create new template button and get redirected to create new document template screen

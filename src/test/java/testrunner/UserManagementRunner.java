@@ -8,8 +8,8 @@ import org.openqa.selenium.WebDriver;
 @RunWith(CucumberSerenityRunner.class)
 @CucumberOptions(features = "src/test/resources/features/",
         plugin = "pretty",
-//        tags = "@document_type=4-way and not @MR",
-        tags = "@Sanity",
+//        tags = "@TC=6627",
+        tags = "@TC=6627",
         glue = "stepDefinations")
 public class UserManagementRunner extends PageObject {
 }

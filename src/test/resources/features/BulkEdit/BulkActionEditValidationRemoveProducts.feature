@@ -6,7 +6,7 @@ Feature: Workflow for Bulk Action Edit remove product validation
     Given User is on DocumentPage
     Then User clicks on BulkAction button
     And User selects edit button
-    And User clicks on editButton
+    And User clicks on editButton for BulkEdit
 
 
   Scenario: Verify back button and its popup

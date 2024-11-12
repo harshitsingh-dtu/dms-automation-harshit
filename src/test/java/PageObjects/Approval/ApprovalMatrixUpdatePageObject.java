@@ -68,6 +68,8 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
     private WebElementFacade cancel_btn;
     @FindBy(xpath = "//button[normalize-space()='Submit']")
     private WebElementFacade submit_btn;
+    @FindBy(xpath = "(//button[normalize-space()='Submit'])[2]")
+    private WebElementFacade Confirmation_submit_btn;
 
     public void typeDocumentActionandapprovalgroup(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -92,19 +94,6 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
         act.moveToElement(approvalGroups_filter).click().pause(Duration.ofSeconds(3)).sendKeys(approvalGroups.get(1)).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
     }
 
-    public void clickSubmit(){
-        if(submit_btn.isEnabled()){
-            act.moveToElement(submit_btn).click().build().perform();
-            withAction().pause(Duration.ofSeconds(5)).build().perform();
-        }
-        else {
-            log.error("There were no changes made");
-        }
-    }
-    public void clickCancel(){
-        Assert.assertTrue(cancel_btn.isEnabled());
-        act.moveToElement(cancel_btn).click().build().perform();
-    }
     public void removeApprovalgroup(){
         try {
             //   //tr//td[1][text()='Edit Enforcement Rules']//following-sibling::td//div//span[text()='test_auto14:27:00.615839700']
