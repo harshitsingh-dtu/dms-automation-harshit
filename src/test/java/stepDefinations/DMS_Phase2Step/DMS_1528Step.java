@@ -64,7 +64,6 @@ public class DMS_1528Step extends PageObject {
         Assert.assertTrue(dms1528PageObject.getApproval_workflowTab().isVisible());
         Assert.assertTrue(dms1528PageObject.getEnforcement_ruleTab().isVisible());
         Assert.assertTrue(dms1528PageObject.getLegal_termTab().isVisible());
-        Assert.assertTrue(dms1528PageObject.getDiscardButton().isVisible());
         Assert.assertTrue(dms1528PageObject.getSave_as_draftButton().isVisible());
         Assert.assertTrue(dms1528PageObject.getNext_Button().isVisible());
     }

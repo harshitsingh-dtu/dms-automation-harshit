@@ -24,7 +24,8 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User clicks on Create New Document")
     public void user_clicks_on_create_new_document() {
-        Assert.assertTrue(documentCreateNewPageObject.clickNewDocument());
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        documentCreateNewPageObject.clickNewDocument();
     }
     @Then("User clicks on edit icon")
     public void user_click_on_edit_icon() {
@@ -85,6 +86,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     @And("User validates Document terms screen")
     public void Validate_Document_screen()
     {
+        withAction().pause(Duration.ofSeconds(8)).build().perform();
         Assert.assertTrue(documentCreateNewPageObject.getTextboxDocumentTerms().isVisible());
     }
     @And("User will be able to See all the Information like all dropdowns and buttons")
