@@ -176,6 +176,12 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_select_participants_in_approval_workflow() {
         documentCreateNewPageObject.clickSelectApprovalWorkflow();
     }
+    @Then("User clicks on enforcement rules tab")
+    public void User_clicks_on_enforcement_rules_tab_on_document_template_update_screen(){
+        documentCreateNewPageObject.getEnforcementRuleTab_documentTemplateScreen().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getRedirected_enforcementRuleTab().waitUntilVisible();
+    }
     @Then("User select rules in Enforcement rule")
     public void user_select_rules_in_enforcement_rule() {
         documentCreateNewPageObject.clickSelectEnforcementRules();
@@ -309,6 +315,24 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_approves_document() {
         documentCreateNewPageObject.approveDocument();
     }
+
+    @Then("User will click on Submit Button")
+    public void submitButton() {
+        documentCreateNewPageObject.getSubmit_btn().waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+    }
+    @Then("User clicks on Terminate button")
+    public void terminateButton() {
+        documentCreateNewPageObject.getTerminate_btn().waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+    @And("Click on Yes button of popup")
+    public void clickOnYesButtonOfPopup()
+    {
+        Assert.assertTrue(documentCreateNewPageObject.getPopup_Yes_btn().isVisible());
+        documentCreateNewPageObject.getPopup_Yes_btn().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+    }
     @Then("User select the approval group")
     public void user_select_approval_group() {
         documentCreateNewPageObject.approvalGroupSelect();
@@ -398,10 +422,15 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @When("User select unique parties as Client1,PrimeBroker1")
     public void user_select_parties_as_PB1_client1(DataTable table) {
+        documentCreateNewPageObject.clickSelectPartiesAsPB1(table);
         documentCreateNewPageObject.clickSelectPartiesAsClient1(table);
         documentCreateNewPageObject.generateRandomPB2();
         documentCreateNewPageObject.generateRandomClient2();
     }
-
-
+    @Then("User validates document Copied successfully pop-up")
+    public void verify_Document_Created_popUp()
+    {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getDocCreatedSuccessfully().isDisplayed());
+    }
 }

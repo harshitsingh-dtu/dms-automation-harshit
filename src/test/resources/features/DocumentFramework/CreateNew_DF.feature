@@ -1,10 +1,10 @@
 @DocumentFramework @Regression
-@Sanity
+@CreateNewDF
 
-Feature: Workflow for Create,Approve,Terminare of Document FrameWork
+Feature: Workflow for Create,Edit,Delete Document FrameWork
 
-  @TC-6599 @TC-6612 @TC-6613
-Scenario: User creates a DN DocumentFramework and enforce it
+  @TC=6599 @TC=6612 @TC=6613 @TC=6574 @TC=6576 @Sanity
+  Scenario: User creates a DN DocumentFramework and approves it
     Given User is on Document Framework Page
     Then User creates a document framework through API
       |Payload path|
@@ -17,10 +17,12 @@ Scenario: User creates a DN DocumentFramework and enforce it
       |PB Name       |Osttra               |
       |EB Name       |CITIGROUP INC.       |
     Then User clicks on edit icon
-    Then User will use drag and drop option required for approval sequence in DF
+    Then User will use drag and drop PB1 to approval Seq 1 in DF
     Then User clicks on Next button
     And User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
+    And Click on notification bell icon
+    Then User will check the notification for in approval DF
     And user will select Column Values on Document Framework screen
       |Column Name   |value                |
       |PB Name       |Osttra               |
@@ -30,3 +32,8 @@ Scenario: User creates a DN DocumentFramework and enforce it
     And User is able to see the Terminate button
     Then User clicks on the download button
     Then User validates the file is downloaded
+    And User clicks on Terminate button
+    And Click on Yes button of popup
+    Then Click on notification bell icon
+    And User is able to check the notification for terminated DF
+    And User deletes the document created through API

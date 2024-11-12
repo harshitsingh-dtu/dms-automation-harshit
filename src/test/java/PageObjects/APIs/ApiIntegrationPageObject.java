@@ -1,18 +1,13 @@
 package PageObjects.APIs;
-import java.io.File;
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.util.List;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.Gson;
 import io.cucumber.datatable.DataTable;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.extern.slf4j.Slf4j;
+import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.model.environment.EnvironmentSpecificConfiguration;
 import net.thucydides.model.environment.SystemEnvironmentVariables;
 import net.thucydides.model.util.EnvironmentVariables;
@@ -21,9 +16,18 @@ import org.apache.commons.io.IOUtils;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.List;
+
+@EqualsAndHashCode(callSuper = true)
 @Slf4j
 @Data
-public class ApiIntegrationPageObject {
+public class ApiIntegrationPageObject extends PageObject {
 
     private static final String WEB_HOST;
     private static final String REST_HOST;
@@ -198,7 +202,7 @@ public class ApiIntegrationPageObject {
 
             Request request = new Request.Builder()
                     .url(url)
-                    .put(getAPIBody("src/test/java/resources/DocDeletionPut.json"))
+                    .put(getAPIBody("resources/DocDeletion_DN.json"))
                     .addHeader("Authorization", "Bearer "+generateAuthToken())  // Add header
                     .addHeader("Content-Type", "application/json")  // Add another header
                     .addHeader("Userroles", USER_ROLES)

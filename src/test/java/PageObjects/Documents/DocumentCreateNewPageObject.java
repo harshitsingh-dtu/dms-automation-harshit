@@ -120,12 +120,14 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade previewAndSubmit_tab;
     @FindBy(xpath = "//button[text()='Reset current changes']")
     private WebElementFacade ResetCurrentChanges_btn;
-    @FindBy(xpath = "//button[text()=\"Submit\"]")
+    @FindBy(xpath = "//button[text()='Submit']")
     private WebElementFacade submit_btn;
+    @FindBy(xpath = "//button[@aria-label='Terminate']")
+    private WebElementFacade terminate_btn;
     @FindBy(xpath = "//span[text()='AED']")
     private WebElementFacade add_AED;
-    @FindBy(xpath = "//button[text()=\"Yes\"]")
-    private WebElementFacade button_Yes;
+    @FindBy(xpath="//button[text()='Yes']")
+    private WebElementFacade popup_Yes_btn;
     @FindBy(xpath = "(//button[@aria-label='Copy'])[1]")
     private WebElementFacade copy_icon;
     @FindBy(xpath = "//*[text()='New Document']//parent::tr//td[2]/div//div")
@@ -264,6 +266,13 @@ public class DocumentCreateNewPageObject extends PageObject {
     @FindBy (xpath = "//tr/th[text()='Document Version ID']//input")
     private WebElementFacade search_versionID;
 
+    @FindBy(xpath = "//button[text()='Enforcement Rules for DN']")
+    private WebElementFacade enforcementRuleTab_documentTemplateScreen;
+    @FindBy(xpath = "//div[text()='For new document']")
+    private WebElementFacade redirected_enforcementRuleTab;
+    @FindBy(xpath = "//div[text()='Document Created.']")
+    private WebElementFacade DocCreatedSuccessfully;
+
 
     public boolean clickNewDocument(){
         createNewDocument.waitUntilVisible();
@@ -398,6 +407,10 @@ public class DocumentCreateNewPageObject extends PageObject {
                             act.moveToElement(selectClient2).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
                             act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
                             break;
+                        case "EB 1":
+                            act.moveToElement(selectEB).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
+                            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+                            break;
                     }
                 }
             }
@@ -421,19 +434,6 @@ public class DocumentCreateNewPageObject extends PageObject {
             Assert.fail();
         }
     }
-    public void clickSelectPartiesAsPB2(DataTable table){
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try{
-            selectPB2.waitUntilVisible();
-            act.moveToElement(selectPB2).click().sendKeys(dataTable.get("Prime Broker 2")).pause(Duration.ofSeconds(2)).build().perform();
-            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-        }catch (Exception e){
-            log.info("Unable to select Parties as PB2-->"+e);
-            Assert.fail();
-        }
-    }
     public void clickSelectPartiesAsPB1(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -444,6 +444,19 @@ public class DocumentCreateNewPageObject extends PageObject {
             act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.info("Unable to select Parties as PB1-->"+e);
+            Assert.fail();
+        }
+    }
+    public void clickSelectPartiesAsPB2(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            selectPB2.waitUntilVisible();
+            act.moveToElement(selectPB2).click().sendKeys(dataTable.get("Prime Broker 2")).pause(Duration.ofSeconds(2)).build().perform();
+            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        }catch (Exception e){
+            log.info("Unable to select Parties as PB2-->"+e);
             Assert.fail();
         }
     }
@@ -577,7 +590,7 @@ public class DocumentCreateNewPageObject extends PageObject {
             ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
             enforcetermination.waitUntilClickable().click();
             next_btn.waitUntilVisible().click();
-            withAction().pause(Duration.ofSeconds(6)).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             if (submitforapproval_btn.isVisible()){
                 submitforapproval_btn.click();
@@ -831,7 +844,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
     public void clickLimitScope(){
         LimitScope_tab.waitUntilVisible().click();
-        button_Yes.waitUntilVisible().click();
+//        button_Yes.waitUntilVisible().click();
     }
     public void clickCopyIcon(){
         copy_icon.waitUntilVisible().click();

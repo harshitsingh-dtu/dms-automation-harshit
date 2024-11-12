@@ -280,11 +280,6 @@ public class DocumentPageStep extends PageObject {
 //        documentPageObject.getYES_Btn_confirm_delete_document().click();
     }
 
-    @And("^User will click on the delete button$")
-    public void user_will_click_on_the_delete_button() {
-        documentPageObject.getDocumentdelete_btn().click();
-    }
-
     @When("^User will search the document to be terminated$")
     public void user_will_search_the_document_to_be_terminated(DataTable table){
         documentPageObject.search_document(table);
@@ -377,6 +372,11 @@ public class DocumentPageStep extends PageObject {
     public void Check_if_User_will_be_able_to_see_notification_in_the_dialogue_box_for_terminating_the_document(){
         Assert.assertTrue(documentPageObject.notificationDocumentTerminated_dialogueBox());
     }
+    @Then("Check if User will be able to see notification in the dialogue box for Rejecting the document")
+    public void Rejection_notification(){
+        Assert.assertTrue(documentPageObject.notificationDocumentRejected_dialogueBox());
+    }
+
     @And("^User will select Action type on the terminate confirmation pop up$")
     public void user_will_select_action_type_on_the_terminate_confirmation_pop_up(DataTable table){
         documentPageObject.confirmation_popup_actiontype(table);

@@ -94,7 +94,7 @@ Scenario: User copies the above document.
     Then User will select Acting as on the terminate confirmation pop up
       |acting as|
       |CITIGROUP INC.|
-    Then click on submit button
+    Then User will click on Submit Button
     And Click on notification bell icon
     Then Check if User will be able to see notification in the dialogue box for terminating the document
     And User refreshes the document screen
@@ -108,6 +108,6 @@ Scenario: User copies the above document.
      Then User will select Acting as on the terminate confirmation pop up
       |acting as|
       |CITIGROUP INC.|
-    Then click on submit button
+    Then User will click on Submit Button
     And Click on notification bell icon
     Then Check if User will be able to see notification in the dialogue box for terminating the document
