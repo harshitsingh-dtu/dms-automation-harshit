@@ -84,10 +84,14 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade textboxDocumentTerms;
     @FindBy(xpath = "//button[text()=\"Auth Scope\"]")
     private WebElementFacade AuthScope_tab;
+    @FindBy(xpath = "(//button[text()='Auth Scope'])[2]")
+    private WebElementFacade AuthScope_InPreview;
     @FindBy(xpath = "//input[@placeholder='Select Product Group']")
     private WebElementFacade AuthProducts_group;
     @FindBy(xpath = "//button[text()='+ Add currencies']")
     private WebElementFacade authCurrencies;
+    @FindBy(xpath = "//button[text()='Currencies-pair']")
+    private WebElementFacade CurrenciesPair;
     @FindBy(xpath = "//*[@placeholder='Currencies Group']")
     private WebElementFacade currenciesGroup;
     @FindBy(xpath = "//input[@placeholder='Value']")
@@ -126,6 +130,10 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade terminate_btn;
     @FindBy(xpath = "//span[text()='AED']")
     private WebElementFacade add_AED;
+    @FindBy(xpath = "//span[text()='XAG']")
+    private WebElementFacade add_XAG;
+    @FindBy(xpath = "//span[text()='EUR-XAU']")
+    private WebElementFacade add_EUR_XAU;
     @FindBy(xpath="//button[text()='Yes']")
     private WebElementFacade popup_Yes_btn;
     @FindBy(xpath = "(//button[@aria-label='Copy'])[1]")
@@ -164,10 +172,21 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade newDocumentScreen;
     @FindBy ( xpath ="(//button[@class='MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium MuiAutocomplete-popupIndicator css-uge3vf'])[3]")
     private WebElementFacade select_temp_dropdown;
+    @FindBy(xpath = "//div[@class='auth-product-name'][1]")
+    private WebElementFacade VolatilitySwap_inPreview;
+    @FindBy(xpath = "//div[@class='auth-product-name'][1]")
+    private WebElementFacade BullionExotic_inPreview;
+    @FindBy(xpath = "//div[@class='auth-product-name'][1]")
+    private WebElementFacade BullionVanilla_inPreview;
 
+    @FindBy(xpath = "//button[text()='View as PDF']")
+    private WebElementFacade viewAsPDF_btn;
+    @FindBy(xpath = "(//img[@title='Delete'])[1]")
+    private List<WebElementFacade> AuthScope_Delete_Icon;
     @FindBy(xpath = "//input[@placeholder='Select Template']")
     private WebElementFacade select_temp_input_box;
-
+    @FindBy(xpath = "//*[text()='Document is terminated']")
+    private WebElementFacade Doc_terminated_Notification;
     @FindBy(xpath = " //div[text()='Template Preview']")
     private WebElementFacade temp_preview;
 
@@ -212,10 +231,15 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade searchSelectCurrency;
     @FindBy(xpath ="//div[@class='card ']")
     private WebElementFacade searchedCurrency;
+    @FindBy(xpath ="//div[text()='Define it from above section.']")
+    private WebElementFacade No_Auth_lines;
 
     @FindBy(xpath = "//div[text()='No Data']")
     private WebElementFacade currency_nodata;
-
+    @FindBy(xpath = "//img[@title='Copy']")
+    private WebElementFacade Copy_AuthLine;
+    @FindBy(xpath = "//button[text()='Reset current changes']")
+    private WebElementFacade reset_Current_Changes;
     @FindBy(xpath ="//div[contains(@class,'filter')]//input[contains(@placeholder,'Search currencies')]")
     private WebElementFacade searchRemoveCurrency;
     @FindBy(xpath ="//div[contains(@class,'card card-select')]")
@@ -247,6 +271,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade docVersionID;
     @FindBy(xpath = "//div[@class='content-label']")
     private WebElementFacade docVersionID_Edit;
+    @FindBy(xpath = "//div[contains(text(),'DN-')]")
+    private WebElementFacade DN_doc_Listing_screen;
     @FindBy(xpath = "//*[text()='Document type']//parent::div//div[2]//div[@class='info-label hsize']")
     private WebElementFacade docType_Edit;
     @FindBy(xpath = "//*[text()='Allowed currencies']//parent::div//div[2]//div[@class='info-label hsize']")
@@ -272,6 +298,12 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade redirected_enforcementRuleTab;
     @FindBy(xpath = "//div[text()='Document Created.']")
     private WebElementFacade DocCreatedSuccessfully;
+    @FindBy(xpath = "//th[text()='Document Status']//input")
+    private WebElementFacade DocumentStatus_Column_Input;
+    @FindBy(xpath = "//div[text()='Enter a non-zero value']")
+    private WebElementFacade Non_ZeroValidation;
+    @FindBy(xpath = "//img[@title='Edit']")
+    private WebElementFacade Edit_In_Auth_Line;
 
 
     public boolean clickNewDocument(){
@@ -428,6 +460,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             selectClient1.waitUntilVisible();
             act.moveToElement(selectClient1).click().sendKeys(dataTable.get("Clients 1")).pause(Duration.ofSeconds(2)).build().perform();
+            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(3)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.info("Unable to select Parties as Client1-->"+e);
@@ -454,6 +487,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             selectPB2.waitUntilVisible();
             act.moveToElement(selectPB2).click().sendKeys(dataTable.get("Prime Broker 2")).pause(Duration.ofSeconds(2)).build().perform();
+            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(1)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.info("Unable to select Parties as PB2-->"+e);
@@ -467,6 +501,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             selectClient2.waitUntilVisible();
             act.moveToElement(selectClient2).click().sendKeys(dataTable.get("Clients 2")).pause(Duration.ofSeconds(2)).build().perform();
+            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(1)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.info("Unable to select Parties as Client2-->"+e);
@@ -636,16 +671,7 @@ public class DocumentCreateNewPageObject extends PageObject {
 
         }
     }
-    public void clickSelectAuthScope(){
-        try{
-            AuthScope_tab.waitUntilVisible();
-            AuthScope_tab.waitUntilClickable().click();
-            withAction().pause(Duration.ofSeconds(3)).build().perform();
-        }catch (Exception e){
-            log.error("Unable to click Auth Scope-->"+e);
-            Assert.fail();
-        }
-    }
+
     public void clickSelectAuthProductGroup(DataTable AuthProductGroup){
         List<Map<String, String>> data = AuthProductGroup.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -663,7 +689,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             act.pause(Duration.ofSeconds(2)).build().perform();
             String Auth01 = AuthLines01.getText();
-            Assert.assertEquals("FX Exotic Options",Auth01);
+            Assert.assertEquals("FX Volatility Volatility Swap",Auth01);
             }catch (Exception e){
             log.error("Unable to click Auth Scope-->"+e);
             Assert.fail();
@@ -699,6 +725,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
+            authTenorValue.waitUntilClickable().clear();
             withAction().moveToElement(authTenorValue).click().sendKeys(dataTable.get("Auth Value")).pause(Duration.ofSeconds(3)).build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
@@ -1104,5 +1131,24 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
 
     }
+    public void selectDocumentStatus(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+            DocumentStatus_Column_Input.waitUntilVisible();
+            DocumentStatus_Column_Input.clear();
+            act.moveToElement(DocumentStatus_Column_Input).click().sendKeys(dataTable.get("Document Status")).pause(Duration.ofSeconds(2)).build().perform();
+            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+    }
+
+    public void deleteAuthLines(){
+        for(WebElementFacade Dlt : AuthScope_Delete_Icon)
+        {
+            Dlt.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+        }
+
+    }
+
 }
 

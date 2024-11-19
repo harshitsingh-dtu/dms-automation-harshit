@@ -16,11 +16,15 @@ Feature: Workflow for Delete Document
       |PB-1 Legal Entity Name        |OSTTRA               |
       |EB-1 Legal Entity Name        |CITIGROUP INC.       |
       |Client-1 Legal Entity Name    |CITIGROUP INC.       |
-    And User deletes the document created through API
-    When User creates a document through API
-      |Payload path|
-      |src/test/java/resources/DocCreationPost.json|
-    And User refreshes the document screen
+    And User will click on delete icon from action column for the document
+    Then User clicks on Create New Document
+    And User select the LEIs
+      | Prime Broker 1   |  OSTTRA           |
+      | EB 1             |  CITIGROUP INC.   |
+      |Client 1          |CITIGROUP INC.     |
+    Then User clicks on Next button
+    And User is able to see approval workflow tab
+    And User clicks on Cancel button
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
       |PB-1 Legal Entity Name        |OSTTRA               |

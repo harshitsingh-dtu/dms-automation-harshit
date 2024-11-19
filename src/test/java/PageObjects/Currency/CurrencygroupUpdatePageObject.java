@@ -52,7 +52,8 @@ public class CurrencygroupUpdatePageObject extends PageObject {
 
     @FindBy(xpath = "//div[text()='No Data']")
     private WebElementFacade currency_nodata;
-
+    @FindBy(xpath = "//label[text()='Bullion']")
+    private WebElementFacade BullionCheckbox;
 
 
     public void checkifsearchcurrency(List<String > currency){

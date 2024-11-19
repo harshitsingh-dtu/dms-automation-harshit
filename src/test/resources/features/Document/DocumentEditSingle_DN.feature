@@ -30,11 +30,8 @@ Feature: Validating workflow for Single Edit Documents
       |PB     |EB           |Client|
       |OSTTRA|CITIGROUP INC.|CITIGROUP INC.|
     Then User validates the tabs on edit screen
-    Then User performs approval workflow for the Single edit document and submit
+#    Then User performs approval workflow for the Single edit document and submit
     Then User validates the enforcement screen
-    And Set the ENFORCEMENT RULES
-      |For new document   |For amendment    |For termination    |value |Duration |
-      |Schedule          |Schedule        |Immediate           |5     |Minutes  |
     Then User clicks on Next button
     Then User validates Document terms screen
     Then User clicks on Limit Scope

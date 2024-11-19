@@ -113,6 +113,9 @@ public class QueryBuilderPageObject extends PageObject {
     private WebElementFacade excludeCLS;
     @FindBy(xpath = "//label[text()='Exclude CLS from calculation']//parent::div//div[@role='presentation']")
     private WebElementFacade excludeCLSValues;
+    @FindBy(xpath = "//button[text()='Apply filters']")
+    private WebElementFacade ApplyFilters;
+
 
     public void select_existing_query(DataTable table){
         try {
@@ -247,5 +250,13 @@ public class QueryBuilderPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         return result;
     }
-
+    public void AddAuthScopeValuesInAdvanceFilters(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        withAction().moveToElement(auth_ProductFamily).click().sendKeys(dataTable.get("Product Family")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        withAction().moveToElement(auth_ProductFamily).click().sendKeys(dataTable.get("Product")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        withAction().moveToElement(auth_ProductFamily).click().sendKeys(dataTable.get("Tenor Value")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        withAction().moveToElement(auth_ProductFamily).click().sendKeys(dataTable.get("Tenor")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+    }
 }

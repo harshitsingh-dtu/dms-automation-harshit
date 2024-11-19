@@ -100,7 +100,7 @@ Feature: Workflow for Creating New Product Group
       | Test_Automation_Empty_TBD |
     And User validates no record found
 
-  @TC-2702 @TC-2712
+  @TC-2702 @TC-2712 @TC=6255 @TC=6261
   Scenario:User creates a product group with data, delete it and recreates the same
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on Create Product Group
@@ -109,16 +109,26 @@ Feature: Workflow for Creating New Product Group
       | Test_Automation_Empty_TBD        |
     And Select the Organisation Name
       | Organisation Name |
-      | All               |
+      | Osttra               |
     Then Select asset class in Auth Products
       | Asset Class |
       | FX          |
     Then Select product family in Auth Products
       | Product Family |
-      | Cash           |
+      | Bullion        |
     And Select product in Auth Product
       | Product |
-      | Spot    |
+      | Bullion Spot or Forward    |
+    Then Click on Add Product Line
+    Then Select asset class in Auth Products
+      | Asset Class |
+      | FX          |
+    Then Select product family in Auth Products
+      | Product Family |
+      | Volatility     |
+    And Select product in Auth Product
+      | Product |
+      | Volatility Swap    |
     Then Click on Add Product Line
     And Click on Submit
     And verifies the Product Group created notification pop up
@@ -134,7 +144,7 @@ Feature: Workflow for Creating New Product Group
       | Test_Automation_Empty_TBD        |
     And Select the Organisation Name
       | Organisation Name |
-      | All               |
+      | Osttra               |
     Then Select asset class in Auth Products
       | Asset Class |
       | FX          |

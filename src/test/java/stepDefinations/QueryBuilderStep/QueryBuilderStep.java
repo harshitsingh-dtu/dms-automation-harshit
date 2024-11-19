@@ -188,4 +188,14 @@ public class QueryBuilderStep extends PageObject {
     public void validateAdvanceFilterScreen() {
        Assert.assertTrue(queryBuilderPageObject.verifyAdvanceFilterFields());
     }
+    @And("^User enters Auth Scope values in Advance filters$")
+    public void user_enter_advanceFilter(DataTable table) {
+        queryBuilderPageObject.AddAuthScopeValuesInAdvanceFilters(table);
+    }
+    @And("^Click on Apply Filters$")
+    public void user_advanceFilter() {
+        queryBuilderPageObject.getApplyFilters().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+
 }

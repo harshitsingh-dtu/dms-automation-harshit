@@ -42,9 +42,6 @@ public class DMS_2026PageObject extends PageObject {
     @FindBy(xpath = "//div[text()='Final Preview']")
     private WebElementFacade finalPreview;
 
-    @FindBy(xpath = "//button[text()='View as PDF']")
-    private WebElementFacade viewAsPDF_btn;
-
     @FindBy(xpath = "//h1[@class='apppendix-1']")
     private WebElementFacade appendix_section;
 

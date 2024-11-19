@@ -51,8 +51,8 @@ public class DocumentTemplateCreateStep extends PageObject {
     public void user_will_click_on_the_approval_workflow_tab() {
         documentTemplateCreatePageObject.clickApprovalWorkflow_btn();
     }
-    @Then("^User will use drag and drop option required for approval sequence and click next$")
-    public void user_will_use_drag_and_drop_option_required_for_approval_sequence_and_click_next() {
+    @Then("^User will use drag and drop PB1 to approval Seq 1 in Document and Click on next button$")
+    public void user_will_use_drag_and_drop() {
         documentTemplateCreatePageObject.selectApprovalWorkflow();
     }
 

@@ -12,7 +12,7 @@ Feature: Verify User should be able to add an already existing USP Rider to a do
       |Column Name|
       |Document Status|
       |Document Action|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Draft|
     And user will select value for Document Action filter
@@ -26,7 +26,7 @@ Feature: Verify User should be able to add an already existing USP Rider to a do
       |Column Name|
       |Document Status|
       |Document Action|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Draft|
     And user will select value for Document Action filter
@@ -43,7 +43,7 @@ Feature: Verify User should be able to add an already existing USP Rider to a do
       |Column Name|
       |Document Status|
       |Document Action|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     And user will select value for Document Action filter
@@ -61,7 +61,7 @@ Feature: Verify User should be able to add an already existing USP Rider to a do
       |Column Name|
       |Document Status|
       |Document Action|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     And user will select value for Document Action filter
@@ -150,7 +150,7 @@ Feature: Verify User should be able to add an already existing USP Rider to a do
       |Column Name|
       |Document Status|
       |Document Action|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Draft|
     And user will select value for Document Action filter
@@ -175,7 +175,7 @@ Feature: Verify User should be able to add an already existing USP Rider to a do
       |Column Name|
       |Document Status|
       |Document Action|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     And user will select value for Document Action filter
@@ -201,7 +201,7 @@ Feature: Verify User should be able to add an already existing USP Rider to a do
       |Column Name|
       |Document Status|
       |Document Action|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Draft|
     And user will select value for Document Action filter
@@ -220,7 +220,7 @@ Feature: Verify User should be able to add an already existing USP Rider to a do
       |Column Name|
       |Document Status|
       |Document Action|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     And user will select value for Document Action filter
@@ -236,7 +236,7 @@ Feature: Verify User should be able to add an already existing USP Rider to a do
     Then User is able to see all the Information on USP Rider Template
     And User is able to see Create New Button for USP Rider when PB is online and not able to see in case of PB lite
     Then User Will Navigate Back to Listing Screen
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Draft|
     And user will select value for Document Action filter
@@ -258,7 +258,7 @@ Feature: Verify User should be able to add an already existing USP Rider to a do
       |Column Name|
       |Document Status|
       |Document Action|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Draft|
     And user will select value for Document Action filter

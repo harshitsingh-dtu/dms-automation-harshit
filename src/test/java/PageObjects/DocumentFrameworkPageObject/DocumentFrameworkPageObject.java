@@ -141,7 +141,7 @@ public class DocumentFrameworkPageObject extends PageObject {
             getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
             filterOnListingScreen.click();
             filterOnListingScreen.clear();
-            withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(3)).build().perform();
         }
     }
@@ -152,7 +152,7 @@ public class DocumentFrameworkPageObject extends PageObject {
         Assert.assertTrue(doc_status.equalsIgnoreCase("Approved"));
     }
     public void selectApprovalWorkflowPB1toSeq1() {
-        approvalWorkflowForDF_btn.waitUntilPresent();
+//        approvalWorkflowForDF_btn.waitUntilPresent();
         act.dragAndDrop(PB1_participant, approvalSeq1);
         act.pause(Duration.ofSeconds(2)).build().perform();
     }
@@ -192,7 +192,7 @@ public class DocumentFrameworkPageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        return LifeCycleStatusValue.getText().contains(dataTable.get("status"));
+        return LifeCycleStatusValue.getText().contains(dataTable.get("Status"));
     }
     public void LifeCycleStatusFilter(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);

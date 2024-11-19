@@ -86,7 +86,7 @@ Feature: DMS-2517 As a OSTTRA OPS & PS user I should be having only USP_VIEW_ALL
         |doc_action|
         |New Document|
         |Edit Documents|
-      And user will select value for Document Status filter
+      And user will select value for Document Status filter value
         |Document Status|
         |Enforced|
       And Click on on edit button
@@ -140,7 +140,7 @@ Feature: DMS-2517 As a OSTTRA OPS & PS user I should be having only USP_VIEW_ALL
       |doc_action|
       |New Document|
       |Edit Documents|
-    And user will select value for Document Status filter
+    And user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     And Click on on edit button

@@ -84,7 +84,7 @@ Feature: Validate the Currency permissions
     When User searches for the currency group
       |search currency group|
       |123_tst|
-    Then User reaches the update screen
+    Then User clicks on the update button for Currency
 
   Scenario: verify EDIT_ALL permission. If EDIT_ALL permission is granted,
   then User will be able to Edit currency for all LEIs
@@ -109,7 +109,7 @@ Feature: Validate the Currency permissions
     When User searches for the currency group
       |search currency group|
       |123_tst|
-    Then User reaches the update screen
+    Then User clicks on the update button for Currency
 
   Scenario: verify VIEW_OWN permission. If VIEW_OWN permission is granted,
   then User will only be able to view currency of it's own lei

@@ -134,40 +134,14 @@ public class DocumentPageObject extends PageObject {
 //    private WebElementFacade document_compare;
     @FindBy(xpath = "//img[@alt='copy']")
     private WebElementFacade document_copy;
-//    @FindBy(xpath = "//img[@alt='teminate']")
-//    private WebElementFacade document_teminate;
-//    @FindBy(xpath = "//img[@alt='approve']")
-//    private WebElementFacade document_approve;
-//    @FindBy(xpath = "//img[@alt='reject]")
-//    private WebElementFacade document_reject;
-//    @FindBy(xpath = "//img[@alt='cancel']")
-//    private WebElementFacade document_cancel;
-//    @FindBy(xpath = "//img[@alt='download']")
-//    private WebElementFacade document_download;
+
 
     @FindBy(xpath = "//div[@class='paginate-wrapper']")
     private WebElementFacade pagination_container;
 
     @FindBy(xpath = "//div[@class='icon-wrapper']")
     private WebElementFacade icon_container;
-//    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Edit\"]")
-//    private WebElementFacade icon_edit;
-//    @FindBy(xpath = "//img[@alt='Approve']")
-//    private WebElementFacade icon_approve;
-//    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Reject\"]")
-//    private WebElementFacade icon_reject;
-//    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Copy\"]")
-//    private WebElementFacade icon_copy;
-//    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Cancel\"]")
-//    private WebElementFacade icon_cancel;
-//    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Compare\"]")
-//    private WebElementFacade icon_compare;
-//    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Delete\"]")
-//    private WebElementFacade icon_delete;
-//    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Terminate\"]")
-//    private WebElementFacade icon_terminate;
-//    @FindBy(xpath = "//div[@class='icon-list']//img[@alt=\"Download\"]")
-//    private WebElementFacade icon_download;
+
 
     @FindBy(xpath = "//div[text()='Confirmation']")
     private WebElementFacade msg_confirm_delete_document;
@@ -208,24 +182,11 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade notification_message;
     @FindBy(xpath="//div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")
     private WebElementFacade navigation_btn;
-    //    @FindBy(xpath="//input[@placeholder='Select']")
-//    private WebElementFacade select_approvalGroup;
-//    @FindBy(xpath="//div//button[text()='Approve']")
-//    private WebElementFacade approve_btn;
-//    @FindBy(xpath="//img[@alt='Reject']")
-//    private WebElementFacade reject_icon;
-//    @FindBy(xpath="//div//button[text()='Reject']")
-//    private WebElementFacade reject_btn;
-//    @FindBy(xpath="//img[@alt='Cancel']")
-//    private WebElementFacade cancel_icon;
-//    @FindBy(xpath="//div//button[text()='Yes']")
-//    private WebElementFacade yes_button;
-//    @FindBy(xpath="//img[@alt='Terminate']")
-//    private WebElementFacade terminate_icon;
-//    @FindBy(xpath="//div[@class=' css-b62m3t-container']//div[text()='Select']")
-//    private WebElementFacade select_ActingAs;
+
     @FindBy(xpath="//div//button[text()='Submit']")
     private WebElementFacade submit_button;
+    @FindBy(xpath="//button[text()='Approval Workflow']")
+    private WebElementFacade ApprovalWorkflowTab;
 
 
 
