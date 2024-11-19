@@ -80,10 +80,10 @@ public class DocumentTemplateCreateStep extends PageObject {
         documentTemplateCreatePageObject.clickNext_btn();
     }
     @And("User will click on the CK editor and type text into document content")
-    public void user_will_click_on_the_ck_editor_and_type_text_into_document_content(DataTable dataTable) {
+    public void user_will_click_on_the_ck_editor_and_type_text_into_document_content() {
         Assert.assertTrue(documentTemplateCreatePageObject.getCk_editor().waitUntilVisible().isVisible());
         documentTemplateCreatePageObject.getCk_editor().click();
-        documentTemplateCreatePageObject.typetextintoCKEditordocumentcontent(dataTable);
+        documentTemplateCreatePageObject.typetextintoCKEditordocumentcontent();
     }
     @And("^User validates the Document terms data$")
     public void user_validates_Document_terms() {
@@ -92,5 +92,17 @@ public class DocumentTemplateCreateStep extends PageObject {
     @And("^Click submit for document template$")
     public void click_submit_for_document_template() {
         documentTemplateCreatePageObject.clickSubmit_btn();
+    }
+    @And("User will able to see Document Template information and not able to see Approval Workflow tab Enforcement Rules tab")
+    public void User_will_able_to_see_Document_Template_information_and_not_able_to_see_Approval_Workflow_tab_Enforcement_Rules_tab(){
+        Assert.assertTrue(documentTemplateCreatePageObject.getDocument_template_information_text().isVisible());
+        Assert.assertTrue(documentTemplateCreatePageObject.getTemplatename_text().isVisible());
+        Assert.assertTrue(documentTemplateCreatePageObject.getOrganization_text().isVisible());
+        Assert.assertTrue(documentTemplateCreatePageObject.getDoctype_text().isVisible());
+        Assert.assertFalse(documentTemplateCreatePageObject.getApproval_workflowTab().isVisible());
+        Assert.assertFalse(documentTemplateCreatePageObject.getEnforcement_ruleTab().isVisible());
+        Assert.assertTrue(documentTemplateCreatePageObject.getLegal_termTab().isVisible());
+        Assert.assertTrue(documentTemplateCreatePageObject.getSubmitbutton().isVisible());
+        Assert.assertTrue(documentTemplateCreatePageObject.getCancelButton().isVisible());
     }
 }

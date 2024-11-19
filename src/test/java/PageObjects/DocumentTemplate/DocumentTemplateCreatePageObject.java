@@ -80,6 +80,59 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     @FindBy(xpath = "//*[@class='ck ck-editor__main']//p")
     private WebElementFacade documentTermText;
 
+    //Document template screen
+    @FindBy(xpath = "//button[text()='+ Create New Template']")
+    private WebElementFacade Create_New_Template_Btn;
+    @FindBy(xpath = "//div[text()='Document templates']")
+    private WebElementFacade Documenttemplate_text;
+
+    //Create new Document template Screen
+    @FindBy(xpath = "//div[text()='Create new document template']")
+    private WebElementFacade CreateNewDocumentTemplate_Txt;
+    @FindBy(xpath = "//input[@placeholder='Enter template name']")
+    private WebElementFacade EnterTemplateName;
+    @FindBy(xpath = "//input[@placeholder='Select Organisation']")
+    private WebElementFacade OrganisationDropdown;
+    @FindBy(xpath = "//input[@placeholder='Select Doc Type']")
+    private WebElementFacade doctypeDropdown;
+    @FindBy(xpath = "//p[@class='MuiTypography-root MuiTypography-body1 css-9l3uo3']")
+    private WebElementFacade filtereddoctype;
+
+    @FindBy(xpath = "//p[text()='4 Way']")
+    private WebElementFacade fourWaydoctypefromdropdown;
+    @FindBy(xpath = "//p[text()='DN']")
+    private WebElementFacade DNdoctypefromdropdown;
+    @FindBy(xpath = "//div[text()='No options']")
+    private WebElementFacade nooptionfordoctype;
+    @FindBy(xpath = "//button[text()='Next']")
+    private WebElementFacade Next_Button;
+
+    //Update Document template screen
+    @FindBy(xpath = "//button[text()='Submit']")
+    private WebElementFacade submitbutton;
+    @FindBy(xpath = "//div[text()='Update document template']")
+    private WebElementFacade Update_document_template_text;
+    @FindBy(xpath = "//div[text()='Document template information']")
+    private WebElementFacade Document_template_information_text;
+    @FindBy(xpath = "//div[text()='Template name*']")
+    private WebElementFacade templatename_text;
+    @FindBy(xpath = "//div[text()='Organisation']")
+    private WebElementFacade organization_text;
+    @FindBy(xpath = "//div[text()='Doc type']")
+    private WebElementFacade doctype_text;
+    @FindBy(xpath = "//button[text()='Approval workflow']")
+    private WebElementFacade approval_workflowTab;
+    @FindBy(xpath = "//button[text()='Enforcement rules']")
+    private WebElementFacade enforcement_ruleTab;
+    @FindBy(xpath = "//button[text()='Document terms']")
+    private WebElementFacade legal_termTab;
+    @FindBy(xpath = "//button[text()='Discard']")
+    private WebElementFacade DiscardButton;
+    @FindBy(xpath = "//button[text()='Cancel']")
+    private WebElementFacade CancelButton;
+    @FindBy(xpath = "//button[text()='Save as Draft']")
+    private WebElementFacade save_as_draftButton;
+
     public void clickCreatebtn(){
         create_btn.waitUntilVisible().click();
     }
@@ -245,11 +298,10 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         next_btn.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(6)).build().perform();
     }
-    public void typetextintoCKEditordocumentcontent(DataTable table){
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        withAction().moveToElement(Ck_editor).click().sendKeys(dataTable.get("Content")).pause(Duration.ofSeconds(2)).build().perform();
+    public void typetextintoCKEditordocumentcontent(){
+        withAction().pause(Duration.ofSeconds(6)).build().perform();
+        Ck_editor.sendKeys("Hello world");
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     public boolean validateDocumentTerms() {
             String inputText = documentTermText.getText();

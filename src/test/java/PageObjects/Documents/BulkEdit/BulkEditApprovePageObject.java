@@ -35,6 +35,8 @@ public class BulkEditApprovePageObject extends PageObject {
     private WebElementFacade inApprovalPage_checkbox;
     @FindBy(xpath = "//button[text()=\"Approve\"]")
     private WebElementFacade approve_btn;
+    @FindBy(xpath = "//*[text()='Error to CreditLink']")
+    private WebElementFacade bulkErrorCL_btn;
     public void clickBulkEditBtn(){
         try{
             bulkAction_btn.click();
@@ -42,7 +44,7 @@ public class BulkEditApprovePageObject extends PageObject {
             log.info("Unable to click Bulk Edit button" + e);
         }
     }
-    public void clickBulkEditApproveAction(){
+    public void clickBulkEditApproveAction (){
         try{
             bulkEditApprove_btn.click();
         }catch (Exception e){
@@ -109,4 +111,5 @@ public class BulkEditApprovePageObject extends PageObject {
             log.info("Unable to click Approve Button" + e);
         }
     }
+
 }
