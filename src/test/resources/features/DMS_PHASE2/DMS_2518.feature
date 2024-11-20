@@ -58,7 +58,7 @@ Feature: Verify user should be available with a apply USP Action to define the r
       |Column Name|
       |Document Status|
       |Document Action|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     And user will select value for Document Action filter
@@ -71,7 +71,7 @@ Feature: Verify user should be available with a apply USP Action to define the r
       |Edit Documents|
     Then User will able to see Apply USP Rider under Document Action
     And User Will Navigate Back to Listing Screen
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Draft|
     And user will select value for Document Action filter
@@ -89,7 +89,7 @@ Feature: Verify user should be available with a apply USP Action to define the r
     And User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
       |Column Name|
       |Document Status|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     Then User will click on Edit Button and able to see Edit Popup
@@ -107,7 +107,7 @@ Feature: Verify user should be available with a apply USP Action to define the r
     And User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
       |Column Name|
       |Document Status|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     Then User will click on Edit Button and able to see Edit Popup
@@ -130,7 +130,7 @@ Feature: Verify user should be available with a apply USP Action to define the r
       And User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
         |Column Name|
         |Document Status|
-      When user will select value for Document Status filter
+      When user will select value for Document Status filter value
         |Document Status|
         |Enforced|
       Then User will click on Edit Button and able to see Edit Popup
@@ -154,7 +154,7 @@ Feature: Verify user should be available with a apply USP Action to define the r
     And User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
       |Column Name|
       |Document Status|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     Then User will click on Edit Button and able to see Edit Popup

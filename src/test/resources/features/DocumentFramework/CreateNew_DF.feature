@@ -3,7 +3,7 @@
 
 Feature: Workflow for Create,Edit,Delete Document FrameWork
 
-  @TC=6599 @TC=6574 @TC=6576 @Sanity
+  @TC=6599 @TC=6574 @TC=6576 @TC=6599 @TC6602 @Sanity
   Scenario: User creates a DN DocumentFramework and approves it
     Given User is on Document Framework Page
     Then User creates a document framework through API
@@ -15,7 +15,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork
     And user will select Column Values on Document Framework screen
       |Column Name   |value                |
       |PB Name       |Osttra               |
-      |EB Name       |CITIGROUP INC.       |
+      |EB Name       |A1 Fund SPC       |
     Then User clicks on edit icon
     Then User will use drag and drop PB1 to approval Seq 1 in DF
     Then User clicks on Next button
@@ -24,7 +24,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork
     And user will select Column Values on Document Framework screen
       |Column Name   |value                |
       |PB Name       |Osttra               |
-      |EB Name       |CITIGROUP INC.       |
+      |EB Name       |A1 Fund SPC      |
     Then User approves the document
     Then User validates the Document Framework status as approved
     And User is able to see the Terminate button

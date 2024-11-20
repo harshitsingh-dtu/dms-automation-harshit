@@ -31,7 +31,7 @@ Feature: Workflow for Bulk Action Edit remove product validation
     |product|
     |Future|
     And Verify remove product line button
-    And verify back button
+    And Verify and click back button
     And verify Confirmation popup
 
 

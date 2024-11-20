@@ -103,6 +103,12 @@ public class DocumentSingleEditStep extends PageObject {
         documentPageObject.getRefreshButton().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
+    @Then("^User is able to see approval workflow tab$")
+    public void Validate_Approval_Workflow()  {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+       Assert.assertTrue(documentPageObject.getApprovalWorkflowTab().isVisible());
+    }
+
     @Then("^Edit popup window should appear$")
     public void edit_popup_window_should_appear()  {
         documentSingleEditPageObject.check_editScreen_columns();
@@ -363,12 +369,6 @@ public class DocumentSingleEditStep extends PageObject {
         documentSingleEditPageObject.getTab_limiscope().click();
     }
 
-    @When("Click on auth scope")
-    public void click_on_auth_scope()
-    {
-        Assert.assertTrue(documentSingleEditPageObject.getTab_authscope().isVisible());
-        documentSingleEditPageObject.getTab_authscope().click();
-    }
     @Then("Click on + Add currencies")
     public void click_on_add_currencies() {
         Assert.assertTrue(documentSingleEditPageObject.getAdd_currency_button().isVisible());

@@ -31,7 +31,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
     And User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
       |Column Name|
       |Document Type|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     And user will select Doctype for Document type filter
@@ -74,7 +74,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
     And User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
       |Column Name|
       |Document Type|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     And user will select Doctype for Document type filter
@@ -117,7 +117,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
     And User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
       |Column Name|
       |Document Type|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     And user will select Doctype for Document type filter
@@ -160,7 +160,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
     And User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
       |Column Name|
       |Document Type|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     And user will select Doctype for Document type filter
@@ -203,7 +203,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
     And User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
       |Column Name|
       |Document Type|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     And user will select Doctype for Document type filter
@@ -245,7 +245,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
     And User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
       |Column Name|
       |Document Type|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     And user will select Doctype for Document type filter
@@ -289,7 +289,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
     And User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
       |Column Name|
       |Document Type|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     And user will select Doctype for Document type filter
@@ -332,7 +332,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
     And User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
       |Column Name|
       |Document Type|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     And user will select Doctype for Document type filter
@@ -373,7 +373,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
     And User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
       |Column Name|
       |Document Type|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     And user will select Doctype for Document type filter
@@ -412,7 +412,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
     And User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
       |Column Name|
       |Document Type|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     And user will select Doctype for Document type filter
@@ -457,7 +457,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
     And User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
       |Column Name|
       |Document Type|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     And user will select Doctype for Document type filter
@@ -502,7 +502,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
     And User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
       |Column Name|
       |Document Type|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     And user will select Doctype for Document type filter
@@ -547,7 +547,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
     And User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
       |Column Name|
       |Document Type|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     And user will select Doctype for Document type filter
@@ -592,7 +592,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
     And User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
       |Column Name|
       |Document Type|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     And user will select Doctype for Document type filter
@@ -637,7 +637,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
     And User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
       |Column Name|
       |Document Type|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     And user will select Doctype for Document type filter
@@ -682,7 +682,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
     And User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
       |Column Name|
       |Document Type|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     And user will select Doctype for Document type filter
@@ -727,7 +727,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
     And User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
       |Column Name|
       |Document Type|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     Then User will click on Edit Button and able to see Edit Popup
@@ -773,7 +773,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
     And User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
       |Column Name|
       |Document Type|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     Then User will click on Edit Button and able to see Edit Popup
@@ -809,7 +809,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
     And User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
       |Column Name|
       |Document Action|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Draft|
     And user will select value for Document Action filter
@@ -851,7 +851,7 @@ Feature: Validate user is able to view/edit the list of funds associated with an
     And User will search for column and select it if it is not already selected and able to see Selected Column on all Document Screen
       |Column Name|
       |Document Type|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Draft|
     Then User will click on Edit Button and Redirected to Edit Document Screen

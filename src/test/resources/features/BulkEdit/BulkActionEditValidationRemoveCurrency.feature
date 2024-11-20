@@ -128,5 +128,5 @@ Feature: Workflow for Bulk Action Edit remove currency validation
       |Document ID|
       |4W-776690-A|
     And Verify next button and click
-    And verify back button
+    And Verify and click back button
     And verify Confirmation popup

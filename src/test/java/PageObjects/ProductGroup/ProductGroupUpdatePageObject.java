@@ -24,7 +24,7 @@ public class ProductGroupUpdatePageObject extends PageObject {
     String AssetClass="FX";
     String ProductFamily="Vanilla Options";
     String Product="Swap";
-    @FindBy(xpath = "//*[@placeholder='Search by product name']")
+    @FindBy(xpath = "//*[@placeholder='Search by product group name']")
     private WebElementFacade productGroupSearch_bar;
     @FindBy(xpath = "//button[text()='Update']")
     private WebElementFacade productGroupUpdate_btn;
@@ -70,10 +70,7 @@ public class ProductGroupUpdatePageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
-            productGroupSearch_bar.waitUntilVisible().click();
-            productGroupSearch_bar.clear();
-            typeInto(productGroupSearch_bar,dataTable.get("Product group"));
-            act.pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(productGroupSearch_bar).click().sendKeys(dataTable.get("Product group")).pause(Duration.ofSeconds(3)).build().perform();
         }catch (Exception e){
             log.error("Unable to click search bar-->"+e);
             Assert.fail();

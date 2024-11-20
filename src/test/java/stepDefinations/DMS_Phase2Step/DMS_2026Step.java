@@ -52,12 +52,7 @@ public class DMS_2026Step extends PageObject {
         withAction().pause(Duration.ofSeconds(8)).build().perform();
         Assert.assertTrue(DMS2026AddGeneraltermsandthelistoffundstothepdfversionofthedocumentPageObject.getFinalPreview().isVisible());
     }
-    @And("Click on view as PDF button")
-    public void Click_on_view_as_PDF_button(){
-        DMS2026AddGeneraltermsandthelistoffundstothepdfversionofthedocumentPageObject.getViewAsPDF_btn().waitUntilVisible();
-        DMS2026AddGeneraltermsandthelistoffundstothepdfversionofthedocumentPageObject.getViewAsPDF_btn().click();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-    }
+
     @And("User will enter general terms details and click next")
     public void User_will_enter_general_terms_details_and_click_next(DataTable table){
         DMS2026AddGeneraltermsandthelistoffundstothepdfversionofthedocumentPageObject.enterAddress(table);

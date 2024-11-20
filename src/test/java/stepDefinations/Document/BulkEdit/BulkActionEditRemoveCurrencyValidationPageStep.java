@@ -106,7 +106,7 @@ public class BulkActionEditRemoveCurrencyValidationPageStep extends PageObject
         Assert.assertTrue(bulkActionEditRemoveCurrencyPageObject.getCancel_btn().isVisible());
         bulkActionEditRemoveCurrencyPageObject.Click_cancel_button();
     }
-    @Then("verify back button")
+    @Then("Verify and click back button")
     public void verify_back_button()
     {
         Assert.assertTrue(bulkActionEditRemoveCurrencyPageObject.getBack_btn().isVisible());

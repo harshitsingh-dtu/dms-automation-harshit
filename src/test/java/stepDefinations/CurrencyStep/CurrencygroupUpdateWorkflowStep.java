@@ -35,6 +35,10 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
     public void user_will_search_for_the_currency_and_select_them(List<String> selectcurrencyList){
         currencygroupUpdatePageObject.updated_search_for_the_currency_and_select_them(selectcurrencyList);
     }
+    @Then("User selects the Bullion checkbox")
+    public void user_select_bullion_checkbox(){
+        currencygroupUpdatePageObject.getBullionCheckbox().waitUntilVisible().click();
+    }
 
     @And("User will search for the currency and select them for the updated screen")
     public void user_will_search_for_the_currency_and_select_them_for_the_updated_screen(List<String> updated_currencyList){
@@ -46,7 +50,7 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
         currencygroupUpdatePageObject.update_search_for_the_currency_pair_and_select_them(updatedcurrencyList);
     }
 
-    @And("User reaches the update screen")
+    @And("User clicks on the update button for Currency")
     public void user_reaches_the_update_screen(){
         currencygroupPageObject.navigateToCurrencygroupUpdatescreen();
     }

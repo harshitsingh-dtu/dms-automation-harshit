@@ -28,10 +28,6 @@ public class DMS_2199Step extends PageObject {
     DMS_1571PageObject dms1571PageObject;
     DMS_1553PageObject dms1553PageObject;
 
-    @When("user will select value for Document Status filter")
-    public void user_will_select_value_for_Document_Status_filter(List<String> DocumentStatus){
-        dms2199pageobject.Selectitemfor_DocumentStatus_Column(DocumentStatus);
-    }
 
     @And("user will select value for Document Action filter")
     public void user_will_select_value_for_Document_Action_filter(List<String> DocumentAction){

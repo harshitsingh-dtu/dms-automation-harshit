@@ -3,7 +3,7 @@
 
 Feature: Reject Document FrameWork with Rejection reason and validate same
 
-  @Sanity @TC=6627 @TC=6793 @TC=6794 @TC=6579 @TC=6581
+  @Sanity @TC=6627 @TC=6793 @TC=6794 @TC=6579 @TC=6581 @TC=6595
   Scenario: User creates a DN DocumentFramework and reject it
     Given User is on Document Framework Page
     Then User creates a document framework through API
@@ -40,7 +40,7 @@ Feature: Reject Document FrameWork with Rejection reason and validate same
     And Click on notification bell icon
     Then Check if User will be able to see notification for Rejecting the document
 
-  @TC=6790
+  @TC=6790 @TC=6596
 Scenario: Validate that user is able to capture the rejection reason in General terms(without data) when rejecting a DF
     Given User is on Document Framework Page
     Then User creates a document framework through API

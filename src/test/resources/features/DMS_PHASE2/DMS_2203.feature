@@ -78,7 +78,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
     Then User will enter data in USP Rider filter on Document Listing screen
       |USP Rider|
       |New Update|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
       |Draft|
@@ -136,7 +136,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
     And User will able to see Selected field and Value for Respective field
       |field| value|
       |USP Rider Status|New Update|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
       |Draft|
@@ -163,7 +163,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
     And User will able to see Selected field and Value for Respective field
       |field| value|
       |USP Rider Status|New Update|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     Then User will click on Edit Button and able to see Edit Popup
@@ -175,7 +175,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
     Then User will enter data in USP Rider filter on Document Listing screen
       |USP Rider|
       |New Update|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Draft|
     Then User will Click on EditButton and redirect to Edit Screen and able to see popup for updated USP Rider
@@ -199,7 +199,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
     And User will able to see Selected field and Value for Respective field
       |field| value|
       |USP Rider Status|New Update|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     Then User will click on Edit Button and able to see Edit Popup
@@ -211,7 +211,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
     Then User will enter data in USP Rider filter on Document Listing screen
       |USP Rider|
       |New Update|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Draft|
     Then User will Click on EditButton and redirect to Edit Screen and able to see popup with all the element for updated USP Rider
@@ -235,7 +235,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
     And User will able to see Selected field and Value for Respective field
       |field| value|
       |USP Rider Status|Up To Date|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     Then User will click on Edit Button and able to see Edit Popup
@@ -247,7 +247,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
     Then User will enter data in USP Rider filter on Document Listing screen
       |USP Rider|
       |Up To Date|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Draft|
     Then User will Click on EditButton and redirect to Edit Screen and not able to see popup for updated USP Rider
@@ -271,7 +271,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
     And User will able to see Selected field and Value for Respective field
       |field| value|
       |USP Rider Status|N/A|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     Then User will click on Edit Button and able to see Edit Popup
@@ -283,7 +283,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
     Then User will enter data in USP Rider filter on Document Listing screen
       |USP Rider|
       |N/A|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Draft|
     Then User will Click on EditButton and redirect to Edit Screen and not able to see popup for updated USP Rider
@@ -307,7 +307,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
     And User will able to see Selected field and Value for Respective field
       |field| value|
       |USP Rider Status|New Update|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     Then User will click on Edit Button and able to see Edit Popup
@@ -333,7 +333,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
     And User will able to see Selected field and Value for Respective field
       |field| value|
       |USP Rider Status|New Update|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     Then User will click on Edit Button and able to see Edit Popup
@@ -362,7 +362,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
     And User will able to see Selected field and Value for Respective field
       |field| value|
       |USP Rider Status|New Update|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     Then User will click on Edit Button and able to see Edit Popup
@@ -393,7 +393,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
     And User will able to see Selected field and Value for Respective field
       |field| value|
       |USP Rider Status|New Update|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Draft|
     Then User will Click on EditButton and redirect to Edit Screen and able to see popup with all the element for updated USP Rider
@@ -418,7 +418,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
     And User will able to see Selected field and Value for Respective field
       |field| value|
       |USP Rider Status|New Update|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Draft|
     Then User will Click on EditButton and redirect to Edit Screen and able to see popup with all the element for updated USP Rider
@@ -445,7 +445,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
     And User will able to see Selected field and Value for Respective field
       |field| value|
       |USP Rider Status|New Update|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     Then User will click on Edit Button and able to see Edit Popup
@@ -475,7 +475,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
     And User will able to see Selected field and Value for Respective field
       |field| value|
       |USP Rider Status|New Update|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Draft|
     Then User will Click on EditButton and redirect to Edit Screen and able to see popup with all the element for updated USP Rider
@@ -501,7 +501,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
     And User will able to see Selected field and Value for Respective field
       |field| value|
       |USP Rider Status|New Update|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     Then User will click on Edit Button and able to see Edit Popup
@@ -532,7 +532,7 @@ Feature: Verify that user is should be able to view and apply changes in a USP r
     And User will able to see Selected field and Value for Respective field
       |field| value|
       |USP Rider Status|New Update|
-    When user will select value for Document Status filter
+    When user will select value for Document Status filter value
       |Document Status|
       |Enforced|
     Then User will click on Edit Button and able to see Edit Popup

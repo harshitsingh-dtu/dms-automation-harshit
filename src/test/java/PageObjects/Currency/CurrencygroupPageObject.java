@@ -79,6 +79,7 @@ public class CurrencygroupPageObject extends PageObject {
     @FindBy(xpath = "//table[@class=\"csm_standard_table undefined\"]//tbody//tr//td[1]")
     private WebElementFacade searchedresult_grpname;
 
+
     public  void navigateToCurrencyscreen(){
         try {
             navigation_btn.waitUntilVisible();
@@ -157,7 +158,7 @@ public class CurrencygroupPageObject extends PageObject {
     public void navigateToCurrencygroupUpdatescreen(){
         // update_btn.waitUntilClickable();
         update_btn.click();
-        withAction().pause(Duration.ofSeconds(10)).build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     public void checkifCreatenewbtn(){
         Assert.assertTrue(createnewgroup_btn.isVisible());

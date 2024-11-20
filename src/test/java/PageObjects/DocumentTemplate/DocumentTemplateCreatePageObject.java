@@ -40,7 +40,7 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     private WebElementFacade organisation;
     @FindBy(xpath = "//input[@placeholder=\"Select Doc Type\"]")
     private WebElementFacade doctype;
-    @FindBy(xpath = "//button[text()=\"Approval workflow\"]")
+    @FindBy(xpath = "//button[text()=\"Approval Workflow\"]")
     private WebElementFacade approvalWorkflow_btn;
     //@FindBy(xpath = "//*[text()='Prime Broker (PB) - 1']")
     // private WebElementFacade PB1_participant;
@@ -223,8 +223,7 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     }
     public void selectApprovalWorkflow() {
             approvalWorkflow_btn.waitUntilPresent();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            dragAndDrop(PB1_participant, approvalSeq1);
+            act.dragAndDrop(PB1_participant, approvalSeq1);
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             next_btn.waitUntilVisible().click();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
