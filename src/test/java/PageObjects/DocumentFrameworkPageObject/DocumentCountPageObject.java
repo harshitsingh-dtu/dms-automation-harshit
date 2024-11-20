@@ -1,0 +1,212 @@
+package PageObjects.DocumentFrameworkPageObject;
+
+import com.google.common.collect.Maps;
+import io.cucumber.datatable.DataTable;
+import lombok.Data;
+import lombok.extern.slf4j.Slf4j;
+import net.serenitybdd.core.annotations.findby.FindBy;
+import net.serenitybdd.core.pages.WebElementFacade;
+import net.thucydides.core.pages.PageObject;
+import org.junit.Assert;
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.interactions.Actions;
+
+import java.time.Duration;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+@Slf4j
+@Data
+public class DocumentCountPageObject extends PageObject {
+    Actions act=new Actions(getDriver());
+
+    @FindBy(xpath = "//a/div[text()='Document Framework']")
+    private WebElementFacade Document_Framework_tab;
+    @FindBy(xpath = "//button[text()='+ Create new Document Framework']")
+    private WebElementFacade Create_New_DF;
+    @FindBy(xpath = "//div/div[text()='Document Framework']")
+    private WebElementFacade Document_Framework_Page;
+    @FindBy(xpath = "//div[text()='Create Document Framework']")
+    private WebElementFacade Renaming_on_DF_createScreen;
+    @FindBy(xpath = "//*[@value='DN']")
+    private WebElementFacade Document_type_DN;
+    @FindBy(xpath = "//*[text()='Lifecycle status']/div/div")
+    private WebElementFacade lifecycle_Filter;
+    @FindBy(xpath = "//*[text()='Showing all Document Frameworks']")
+    private WebElementFacade showing_all_DF;
+    @FindBy(xpath = "//*[text()='Document Framework ID']")
+    private WebElementFacade DF_ID;
+    @FindBy(xpath = "//*[text()='Lifecycle status']")
+    private WebElementFacade LifeCycle_Status;
+    @FindBy(xpath = "//*[text()='Document Framework Version ID']")
+    private WebElementFacade DF_VersionID;
+    @FindBy(xpath = "//*[text()='Document Framework Status']")
+    private WebElementFacade DF_Status;
+    @FindBy(xpath = "//*[text()='Associated Doc Count']")
+    private WebElementFacade DF_AssociatedDocCount;
+    @FindBy(xpath = "(//td[contains(text(),'DF-')])[1]")
+    private WebElementFacade DF_Abbreviation_ID;
+    @FindBy(xpath = "(//div[contains(text(),'DF-')])[1]")
+    private WebElementFacade DF_Abbreviation_VersionID;
+
+
+    @FindBy(xpath = "//*[text()='Allowed Currency']")
+    private WebElementFacade AllowedCurrency;
+    @FindBy(xpath = "//table[@class='doc-table']//tbody//tr//td[3]//span")
+    private WebElementFacade status;
+    @FindBy(xpath = "//div[normalize-space()='Document']")
+    private WebElementFacade document_tab;
+    @FindBy(xpath = "//button[text()='Approval Workflow for Document Framework']")
+    private WebElementFacade approvalWorkflowForDF_btn;
+    @FindBy(xpath = "//td[contains(text(),'New Document Framework')]")
+    private WebElementFacade NewDF_tab;
+    @FindBy(xpath = "//td[contains(text(),'Edit Document Framework')]")
+    private WebElementFacade EditDF_tab;
+    @FindBy(xpath="//div[@class='dragBox']//div[contains(text(),'Prime Broker - 1')]")
+    private WebElementFacade PB1_participant;
+    @FindBy(xpath = "(//div[text()='Drag and Drop here the participant'])[1]")
+    private WebElementFacade approvalSeq1;
+    @FindBy(xpath = "//td[text()='Edit Document Framework']/..//td[2]/div[1]/div")
+    private WebElementFacade approvalSeq2;
+    @FindBy(xpath = "//button[text()='Reject']")
+    private WebElementFacade RejectButton;
+    @FindBy(xpath = "//p[text()='Reject']")
+    private WebElementFacade RejectionHeader;
+    @FindBy(xpath = "//textarea[@class='rejection-reason-text']")
+    private WebElementFacade RejectionReasonBox;
+    @FindBy(xpath = "//div[@class='lp-copy-sel__input-container css-19bb58m']")
+    private WebElementFacade ActingAs_Input_ONEDIT_POPUP;
+    @FindBy(xpath = "//table[@class='doc-table']//tbody//tr[1]/td[2]/div")
+    private WebElementFacade DF_on_listingScreen;
+
+    @FindBy(xpath = "//span[text()='Life cycle status:']")
+    private WebElementFacade LifeCycleStatusInPreviewVisible;
+    @FindBy(xpath = "//span[text()='Life cycle status:']/parent::p")
+    private WebElementFacade LifeCycleStatusValue;
+    @FindBy(xpath = "//h2[contains(text(),'DF-')]")
+    private WebElementFacade DF_VersionID_Preview;
+    @FindBy(xpath = "//div[contains(text(),'Document type')]")
+    private WebElementFacade DF_DocType_Preview;
+    @FindBy(xpath = "//div[contains(text(),'Allowed currencies')]")
+    private WebElementFacade DF_AllowedCurrencies_Preview;
+    @FindBy(xpath = "//div[@class='info-container']//div[contains(text(),'Prime Broker')]")
+    private WebElementFacade DF_PB_Preview;
+    @FindBy(xpath = "//div[@class='info-container']//div[contains(text(),'Executing Broker')]")
+    private WebElementFacade DF_EB_Preview;
+    @FindBy(xpath = "//div[@class='info-container']//div[contains(text(),'Client')]")
+    private WebElementFacade DF_Client_Preview;
+    @FindBy(xpath = "//*[text()='Approval Workflow for Document Framework']")
+    private WebElementFacade ApprovalWF_for_DF_Preview;
+    @FindBy(xpath = "//*[text()='Approval Workflow for DN']")
+    private WebElementFacade ApprovalWF_for_DN_Preview;
+    @FindBy(xpath = "//*[text()='Enforcement Rules for DN']")
+    private WebElementFacade EnforcementRule_for_DN_Preview;
+    @FindBy(xpath = "//*[text()='General Terms']")
+    private WebElementFacade GeneralTerms_for_DN_Preview;
+    @FindBy(xpath = "//*[text()='Auth Scope']")
+    private WebElementFacade AuthScope_for_DN_Preview;
+    @FindBy(xpath = "//*[text()='Limit Scope']")
+    private WebElementFacade LimitScope_for_DN_Preview;
+    @FindBy(xpath = "//div[@class='preview-wrapper']//button[text()='Approval Workflow for Document Framework']")
+    private WebElementFacade approvalWorkflowForDF_Preview_Submit_Tab;
+
+
+    @FindBy(xpath = "//button[text()='Close']")
+    private WebElementFacade closeButton;
+    @FindBy(xpath = "//div[@class='preview-header']/*[name()='svg']")
+    private WebElementFacade crossIcon;
+    @FindBy(xpath = "//input[@value='Edit Document Framework']")
+    private WebElementFacade EditPopUp;
+
+
+    @FindBy(xpath = "//th[text()='Next Approval Entity']")
+    private WebElementFacade nextapprovalentity;
+    @FindBy(xpath = "//div[@class=\'impacted-heading\']")
+    private WebElementFacade associateddrawer;
+    @FindBy(xpath = "//div[@class=\'link document-count\']")
+    private WebElementFacade doccounthyperlink;
+
+    @FindBy(xpath = "//th[text()='Document id']")
+    private WebElementFacade documentID;
+    @FindBy(xpath = "//th[text()='Document Version Id']")
+    private WebElementFacade documentVersionID;
+    @FindBy(xpath = "//th[text()='Document Type']")
+    private WebElementFacade documentType;
+    @FindBy(xpath = "//th[text()='Updated By']")
+    private WebElementFacade updatedBy;
+    @FindBy(xpath = "//th[text()='Updated On']")
+    private WebElementFacade updatedOn;
+    @FindBy(xpath = "//th[text()='Status']")
+    private WebElementFacade docStatus;
+    @FindBy(xpath = "//*[@id=\"scroll-container\"]/div/table/tbody/tr/td[1]")
+    private WebElementFacade documentId;
+    @FindBy(xpath = "//*[@id=\"scroll-container\"]/div/table/tbody/tr/td[2]")
+    private WebElementFacade documentVerID;
+
+    @FindBy(xpath = "//input[@placeholder=\"Search with document ID\"]")
+    private WebElementFacade searchDocumentId;
+    @FindBy(xpath = "//input[@placeholder=\"Search with document version ID\"]")
+    private WebElementFacade searchDocumentVerID;
+    @FindBy(xpath = "//div[@class=\"link\"]")
+    private WebElementFacade versionID;
+    @FindBy(xpath = "//button[text()='Associated DNs']")
+    private WebElementFacade associatedDN;
+    @FindBy(xpath = "//*[@aria-label=\"Edit\"]")
+    private WebElementFacade editicon;
+    @FindBy(xpath = "//button[text()='Submit']")
+    private WebElementFacade submitButton;
+
+    @FindBy(xpath = "//div[@class='lp-copy-sel__value-container css-hlgwow']")
+    private WebElementFacade actingAs;
+    @FindBy(xpath = "//span[text()='Active']")
+    private WebElementFacade lifecyclestatus;
+    @FindBy(xpath = "//button[text()='Cancel']")
+    private WebElementFacade cancelButton;
+
+
+
+
+
+
+
+
+
+    public void userClicksOnDocCount() {
+       Assert.assertTrue(doccounthyperlink.isEnabled());
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", nextapprovalentity);
+        getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
+        doccounthyperlink.click();
+
+    }
+
+    public void associatedDrawer() {
+        Assert.assertTrue(associateddrawer.isVisible());
+        Assert.assertTrue(docStatus.isVisible());
+        Assert.assertTrue(updatedOn.isVisible());
+        Assert.assertTrue(updatedBy.isVisible());
+        Assert.assertTrue(documentType.isVisible());
+        Assert.assertTrue(documentVersionID.isVisible());
+        Assert.assertTrue(documentID.isVisible());
+    }
+
+    public void checkDocIDAndVersion() {
+        String documentID = documentId.getText();
+        String documentVersion = documentVerID.getText();
+        searchDocumentId.sendKeys(documentID);
+        searchDocumentVerID.sendKeys(documentVersion);
+        act.pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertEquals(documentId.getText(),documentID);
+        Assert.assertEquals(documentVerID.getText(),documentVersion);
+    }
+
+    public void selectActingAs() {
+        withAction().moveToElement(actingAs).click().sendKeys(Keys.ENTER).pause(Duration.ofSeconds(1)).build().perform();
+    }
+
+    public void lifeCycleStatus() {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", nextapprovalentity);
+       Assert.assertTrue(lifecyclestatus.isDisplayed());
+    }
+}
