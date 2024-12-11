@@ -9,6 +9,8 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 
 import java.time.Duration;
 import java.util.List;
@@ -39,6 +41,7 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User validates the document version ID on Edit screen")
     public void user_validates_document_version_ID(List<String> docVersionID) {
+        documentCreateNewPageObject.getDocVersionID_Edit().waitUntilVisible();
         Assert.assertTrue(documentCreateNewPageObject.getDocVersionID_Edit().getText().contains(docVersionID.get(1)));
     }
 
@@ -166,6 +169,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User clicks on Next button")
     public void user_clicks_on_next_button() {
         documentCreateNewPageObject.clickNextbtn();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     @Then("User clicks on Cancel button")
     public void user_clicks_on_cancel_button() {
@@ -184,6 +188,167 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User select rules in Enforcement rule")
     public void user_select_rules_in_enforcement_rule() {
         documentCreateNewPageObject.clickSelectEnforcementRules();
+    }
+    @Then("User clicks on General Terms Tab")
+    public void user_click_on_GeneralTerms() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getGeneralTerms().click();
+    }
+    @Then("User clicks on General Terms Tab Preview tab")
+    public void user_click_on_GeneralTerms_Preview() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getGeneralTermsOnPreview().click();
+    }
+    @Then("User verifies Physically Settled Bullion is displayed")
+    public void user_Verify_physically_settled_bullion() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getPhysicallySettledBullion().isVisible());
+    }
+    @Then("User selects the Physically Settled Bullion checkbox")
+    public void user_clicks_physically_settled_bullion() {
+        documentCreateNewPageObject.getPhysicallySettledBullion_checkbox().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+    @Then("validate the Physically Settled Bullion is true")
+    public void user_validate_physically_settled_bullion_true() {
+        Assert.assertTrue(documentCreateNewPageObject.getPhysicallySettledBullion_True().isDisplayed());
+    }
+    @Then("User validates the documents are displayed with Physically bullion value as True")
+    public void user_validate_Documents_True() {
+        Assert.assertEquals(documentCreateNewPageObject.getDocumentsWithValueAsTrue().size(),10);
+    }
+    @Then("User validates the documents are displayed with Physically bullion value as False")
+    public void user_validate_Documents_False() {
+        Assert.assertEquals(documentCreateNewPageObject.getDocumentsWithValueAsFalse().size(),10);
+    }
+
+    @Then("User enters the current issue date")
+    public void user_enters_current_issue_date() {
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getCurrentDate_picker());
+        documentCreateNewPageObject.getCurrentDate_picker().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getDate_value().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+    @Then("User enters the Reference date")
+    public void user_enters_reference_date() {
+        documentCreateNewPageObject.getReferenceDate_picker().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getDate_value().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+    @Then("User enters the First Issue date")
+    public void user_enters_FirstIssue_date() {
+        documentCreateNewPageObject.getFirstIssue_picker().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getDate_value().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+    @Then("User enter the Current Enforcement Time")
+    public void user_enters_CurrentEnfrcmntTime() {
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getCurrentEnforcementTime_picker());
+        documentCreateNewPageObject.getCurrentEnforcementTime_picker().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getDate_value().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+    @Then("User enters the Current Return Time")
+    public void user_enters_current_ReturnTime() {
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getCurrentReturnTime_picker());
+        documentCreateNewPageObject.getCurrentReturnTime_picker().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getDate_value().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+    @Then("User edits the bullion dates")
+    public void user_edits_bullion_dates() {
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getCurrentEnforcementTime_picker());
+        documentCreateNewPageObject.getCurrentDate_picker().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getUpdateDate_value().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getCurrentEnforcementTime_picker().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getUpdateDate_value().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getCurrentReturnTime_picker().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getUpdateDate_value().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getFirstIssue_picker().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getUpdateDate_value().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getReferenceDate_picker().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getUpdateDate_value().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+    @Then("User validates Notes are visible for Prime Broker and not for Client")
+    public void user_Validates_Notes_for_PB() {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getPB_Notes());
+        Assert.assertTrue(documentCreateNewPageObject.getPB_Notes().isVisible());
+        documentCreateNewPageObject.getPB_Notes().click();
+        documentCreateNewPageObject.getPB_Notes().sendKeys("This is dummy PB Notes");
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getClient_Notes());
+        Assert.assertFalse(documentCreateNewPageObject.getClient_Notes().isVisible());
+    }
+    @Then("Common notes section should be displayed and enter dummy text")
+    public void user_Validates_common_notes() {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getCommon_Notes());
+        Assert.assertTrue(documentCreateNewPageObject.getCommon_Notes().isVisible());
+        documentCreateNewPageObject.getCommon_Notes().click();
+        documentCreateNewPageObject.getCommon_Notes().sendKeys("This is dummy Common Notes");
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+    @Then("User validates PB notes data in preview")
+    public void user_Validates_PB_notes_data(String Notes) {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getPB_Notes_Preview());
+        Assert.assertEquals(documentCreateNewPageObject.getPB_Notes_Preview().getText(),Notes);
+    }
+    @Then("User validate Common notes data in preview")
+    public void user_Validates_common_notes_data(String Notes) {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getCommon_Notes_data());
+        Assert.assertEquals(documentCreateNewPageObject.getCommon_Notes_data().getText(),Notes);
+    }
+    @Then("Validate the Address max character limit is 100")
+    public void user_Validates_Address_field_limit() {
+        Assert.assertTrue(documentCreateNewPageObject.getAddress_field_PB().isVisible());
+        documentCreateNewPageObject.getAddress_field_PB().click();
+        documentCreateNewPageObject.getAddress_field_PB().sendKeys("qwertyuiopadfghjklzxcvbm1qwertyuiopadfghjklzxcvbm2qwertyuiopadfghjklzxcvbm3qwertyuiopadfghjklzxcvbm4NO");
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertEquals(documentCreateNewPageObject.getAddress_field_PB().getText().length(),100);
+    }
+    @Then("Validate the Contact max character limit is 100")
+    public void user_Validates_contact_field_limit() {
+        Assert.assertTrue(documentCreateNewPageObject.getContact_field_PB().isVisible());
+        documentCreateNewPageObject.getContact_field_PB().click();
+        documentCreateNewPageObject.getContact_field_PB().sendKeys("qwertyuiopadfghjklzxcvbm1qwertyuiopadfghjklzxcvbm2qwertyuiopadfghjklzxcvbm3qwertyuiopadfghjklzxcvbm4NO");
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertEquals(documentCreateNewPageObject.getContact_field_PB().getText().length(),100);
+    }
+    @Then("Validate Contact is reset to blank")
+    public void user_Validates_contact_field() {
+        Assert.assertTrue(documentCreateNewPageObject.getEmpty_Contact_field_PB().isVisible());
+    }
+
+    @Then("Validate the Notes max character limit is 1000")
+    public void user_Validates_Notes_field_limit() {
+        Assert.assertTrue(documentCreateNewPageObject.getCommon_Notes().isVisible());
+        Assert.assertEquals(documentCreateNewPageObject.Validate_CommonNotes(),1000);
+    }
+
+    @Then("User navigate to Relationship Status and its values")
+    public void user_Validates_relationShip_status() {
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getRelationship_PB());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getRelationship_PB().isVisible());
+        documentCreateNewPageObject.getRelationship_PB().click();
+        Assert.assertTrue(documentCreateNewPageObject.getRelationship_PB().getText().equalsIgnoreCase("NA\nActing through\nOperating through"));
     }
 
     @Then("User will select Auth Product Group")
@@ -227,21 +392,21 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User validates No Auth Lines are there")
     public void no_authLines_exists() {
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
-        Assert.assertTrue(documentCreateNewPageObject.getNo_Auth_lines().isDisplayed());
-    }
+        Assert.assertTrue(documentCreateNewPageObject.NoAuthlines());
+         }
 
-    @Then("User deletes the Auth lines created")
+    @Then("User deletes the lines created")
     public void user_Deleted_AuthLines() {
         documentCreateNewPageObject.deleteAuthLines();
     }
-    @Then("User clicks on copy icon for auth scope")
+    @Then("User clicks on copy icon for lines to be copied")
     public void user_copy_AuthLines() {
         documentCreateNewPageObject.getCopy_AuthLine().waitUntilVisible().click();
     }
     @Then("User clicks on Reset Current Changes button")
     public void click_on_Reset_Current_Changes() {
         documentCreateNewPageObject.getReset_Current_Changes().waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     @Then("User clicks on Auth Scope Tab in Final Preview")
     public void user_click_on_Auth_Scope_inPReview() {
@@ -289,6 +454,12 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(documentCreateNewPageObject.getCalculationType_tab().isVisible());
     }
+    @Then("User clicks on Limit Scope Tab in Final Preview")
+    public void user_Validates_LimitScopeInPreview() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getLimitscope_tabInPreview().isVisible());
+        documentCreateNewPageObject.getLimitscope_tabInPreview().click();
+    }
     @Then("User select limits in Limit Scope")
     public void user_select_limits_in_limit_scope() {
         documentCreateNewPageObject.clickSelectLimitScope();
@@ -317,6 +488,12 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_will_input_exclude_cls_from_calculation(DataTable table) {
         documentCreateNewPageObject.clickSelectExcludeCLS(table);
     }
+    @Then("User enter Bullion Trades in Limit Scope")
+    public void user_will_enterBullionTrade(List<String> bullion) {
+        documentCreateNewPageObject.getBullionTrade_inputField().waitUntilVisible();
+        withAction().moveToElement(documentCreateNewPageObject.getBullionTrade_inputField()).click().sendKeys(bullion.get(0)).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+    }
+
     @Then("User Final Preview & Submit the Document")
     public void user_final_preview_submit_the_document() {
         documentCreateNewPageObject.clickPreviewAndSubmit();
@@ -355,7 +532,7 @@ public class DocumentCreateNewPageStep extends PageObject {
         Assert.assertTrue(documentCreateNewPageObject.validateApprovalWorkflowForCopiedDocument());
         documentCreateNewPageObject.clickNextbtn();
     }
-    @Then("User validates participants in Limit Scope")
+    @Then("User validates data in Limit Scope")
     public void user_validates_participants_in_Limit_workflow() {
         documentCreateNewPageObject.validateLimitScope();
         documentCreateNewPageObject.clickNextbtn();
@@ -510,15 +687,24 @@ public class DocumentCreateNewPageStep extends PageObject {
     @When("User validates the BullionTrade and Volatility Swap in Preview")
     public void Verify_Bullion_And_Volatility() {
         Assert.assertTrue(documentCreateNewPageObject.getVolatilitySwap_inPreview().getText().contains("Volatility Swap"));
-        Assert.assertTrue(documentCreateNewPageObject.getBullionExotic_inPreview().getText().contains("Volatility Swap"));
-        Assert.assertTrue(documentCreateNewPageObject.getBullionVanilla_inPreview().getText().contains("Volatility Swap"));
+        Assert.assertTrue(documentCreateNewPageObject.getBullionExotic_inPreview().getText().contains("Bullion Exotic"));
+        Assert.assertTrue(documentCreateNewPageObject.getBullionVanilla_inPreview().getText().contains("Bullion Vanilla"));
     }
     @When("User validates the BullionTrade and Volatility Swap in view as PDF")
     public void BullionTradeAndVolatilitySwapInPDF() {
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getVolatilitySwap_inPreview());
         Verify_Bullion_And_Volatility();
     }
-
+    @When("User validates the BullionTrade in Preview in DF")
+    public void BullionTradeInPDF_DF() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getBullionVanilla_inPreview().getText().contains("Bullion Vanilla"));
+    }
+    @When("User validates the BullionTrade in Preview in DF in view as PDF")
+    public void BullionTradeInPDF_InDF() {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getBullionVanilla_inPreview());
+        Assert.assertTrue(documentCreateNewPageObject.getBullionVanilla_inPreview().getText().contains("Bullion Vanilla"));
+    }
     @When("User clicks on view as PDF button")
     public void Click_view_as_pdf() {
         documentCreateNewPageObject.getViewAsPDF_btn().waitUntilVisible().click();
@@ -526,6 +712,16 @@ public class DocumentCreateNewPageStep extends PageObject {
     @When("User validates the DN document on listing screen")
     public void ValidateDocument() {
         Assert.assertTrue(documentCreateNewPageObject.getDN_doc_Listing_screen().isVisible());
+    }
+    @When("User validates the Bullion in Limit Line in Preview in DF")
+    public void BullionLimitLineIn_DF() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getBullionLimitLine_inPreview().isDisplayed());
+    }
+    @When("User validates the Bullion in Limit Line in view as PDF")
+    public void BullionLimitLineIn_PDF_DF() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getBullionLimitLine_inPDF().isDisplayed());
     }
 
 }

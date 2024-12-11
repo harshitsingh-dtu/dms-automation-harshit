@@ -75,14 +75,6 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
     @FindBy(xpath ="//button[text()='Yes']")
     private WebElementFacade Confirmation_popup_yes_btn;
 
-
-
-
-
-
-
-
-
     public void clickOnBulkActionEditButton(){
         edit_btn.click();
     }

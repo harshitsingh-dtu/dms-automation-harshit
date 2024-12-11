@@ -37,12 +37,25 @@ Feature: Validating workflow for Single Edit Documents
     Then User clicks on Limit Scope
     And User will be able to See all the Information like all dropdowns and buttons
 
+@TC=6819
+Scenario: Edit enforced Document and validate the scenarios
+  Given User is on the all document screen
+  And User will search for column, selects it if not already selected and validates the same on Document listing screen
+    | Column Name    |
+    | PB-1 Legal Entity Name  |
+    | Client-1 Legal Entity Name   |
+    | EB-1 Legal Entity Name     |
+  And user will select Column Values on Document listing screen
+    |Column Name                   |value                |
+    |PB-1 Legal Entity Name        |OSTTRA               |
+    |EB-1 Legal Entity Name        |CITIGROUP INC.       |
+    |Client-1 Legal Entity Name    |CITIGROUP INC.       |
+  Then User clicks on edit icon
+  And User clicks on General Terms Tab
+  And User verifies Physically Settled Bullion is displayed
+  And User selects the Physically Settled Bullion checkbox
+  And User clicks on Preview & Submit tab
+  Then User Final Preview & Submit the Document
+  Then User waits for some time, refreshes the page and validates the status
+  Then User clicks on edit icon
 
-
-
-
-#    Then User performs remove currency for the Auth scope in the Single edit document and submit
-#      |currency list|
-#      |NOK|
-#      |NZD|
-#

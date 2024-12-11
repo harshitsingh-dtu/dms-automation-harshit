@@ -68,6 +68,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     public void EnterRejectionReason(DataTable table) {
         DocumentFrameworkPageObject.enterRejectionReason(table);
     }
+
     @And("User will Select Acting As to Edit Enforced Document")
     public void User_will_Select_Acting_As_to_Edit_Enforced_Document(DataTable table){
         withAction().pause(Duration.ofSeconds(3)).build().perform();
