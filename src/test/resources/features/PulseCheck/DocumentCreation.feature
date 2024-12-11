@@ -47,6 +47,7 @@ Scenario: User creates an enforced document
     * User will input Exclude CLS from calculation
         | Exclude CLS |
         | No          |
+    And User clicks on Next button
     Then User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
     Then User will click on the approve button

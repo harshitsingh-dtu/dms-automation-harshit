@@ -50,6 +50,7 @@ Scenario: User copies an enforced document and validates the field values - Shou
     * User will input Exclude CLS from calculation
         | Exclude CLS |
         | No          |
+    And User clicks on Next button
     And User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
     Then User waits for some time, refreshes the page and validates the status
@@ -71,7 +72,7 @@ Scenario: User copies an enforced document and validates the field values - Shou
     Then User clicks on Auth Scope Tab
     Then User validates Auth Scope data
     Then User clicks on Next button
-    Then User validates participants in Limit Scope
+    Then User validates data in Limit Scope
     And User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
     Then User waits for some time, refreshes the page and validates the status

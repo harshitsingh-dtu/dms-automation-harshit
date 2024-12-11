@@ -111,6 +111,7 @@ public class BulkActionEditRemoveCurrencyValidationPageStep extends PageObject
     {
         Assert.assertTrue(bulkActionEditRemoveCurrencyPageObject.getBack_btn().isVisible());
         bulkActionEditRemoveCurrencyPageObject.Click_back_button();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     @Then("verify Confirmation popup")
     public void verify_Confirmation_popup()

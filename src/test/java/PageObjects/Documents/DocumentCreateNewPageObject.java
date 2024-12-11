@@ -7,6 +7,7 @@ import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
+import org.apache.commons.lang3.RandomStringUtils;
 import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
@@ -82,7 +83,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade Enforced_schedule2;
     @FindBy(xpath = "//p[@class='ck-placeholder']")
     private WebElementFacade textboxDocumentTerms;
-    @FindBy(xpath = "//button[text()=\"Auth Scope\"]")
+    @FindBy(xpath = "(//button[text()='Auth Scope'])[1]")
     private WebElementFacade AuthScope_tab;
     @FindBy(xpath = "(//button[text()='Auth Scope'])[2]")
     private WebElementFacade AuthScope_InPreview;
@@ -104,8 +105,10 @@ public class DocumentCreateNewPageObject extends PageObject {
     private List<WebElementFacade> ExpandAuthLine;
     @FindBy(xpath = "//div[contains(text(),'No attributes available')]")
     private WebElementFacade FXCashFuture;
-    @FindBy(xpath = "//button[text()=\"Limit scope\"]")
+    @FindBy(xpath = "(//button[text()='Limit Scope'])[1]")
     private WebElementFacade LimitScope_tab;
+    @FindBy(xpath = "(//button[text()='Limit Scope'])[2]")
+    private WebElementFacade Limitscope_tabInPreview;
     @FindBy(xpath = "//div[text()='Calculation Type']//following-sibling::div//child::input")
     private WebElementFacade calculationType_tab;
     @FindBy(xpath = "//*[@placeholder='Limit value']")
@@ -160,8 +163,10 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade AuthLines02;
     @FindBy(xpath = "//button[text()=\"Document Terms\" or text()=\"Document terms\"]")
     private WebElementFacade DocumentTerms;
-    @FindBy(xpath = "//button[text()='General Terms']")
+    @FindBy(xpath = "(//button[text()='General Terms'])[1]")
     private WebElementFacade GeneralTerms;
+    @FindBy(xpath = "(//button[text()='General Terms'])[2]")
+    private WebElementFacade GeneralTermsOnPreview;
     @FindBy(xpath = "(//button[text()=\"Document Terms\"])[2]")
     private WebElementFacade DocumentTermstab;
     @FindBy(xpath = "//button[text()='USP Rider']")
@@ -178,10 +183,54 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade BullionExotic_inPreview;
     @FindBy(xpath = "//div[@class='auth-product-name'][1]")
     private WebElementFacade BullionVanilla_inPreview;
+    @FindBy(xpath = "//span[text()='True']")
+    private List<WebElementFacade> DocumentsWithValueAsTrue;
+    @FindBy(xpath = "//span[text()='False']")
+    private List<WebElementFacade> DocumentsWithValueAsFalse;
+
+    //General Terms
+    @FindBy(xpath = "//label[text()=' Physically Settled Bullion']")
+    private WebElementFacade PhysicallySettledBullion;
+    @FindBy(xpath = "//input[@name='checkbox']")
+    private WebElementFacade PhysicallySettledBullion_checkbox;
+    @FindBy(xpath = "//div[text()='Physically Settled Bullion']/following-sibling::div[text()='True']")
+    private WebElementFacade PhysicallySettledBullion_True;
+    @FindBy(xpath = "//div[text()='Current Issue Date']//..//img")
+    private WebElementFacade CurrentDate_picker;
+    @FindBy(xpath = "//div[@class='react-datepicker']//*[text()='24']")
+    private WebElementFacade Date_value;
+    @FindBy(xpath = "//div[@class='react-datepicker']//*[text()='26']")
+    private WebElementFacade UpdateDate_value;
+    @FindBy(xpath = "//div[text()='Reference Date']//..//img")
+    private WebElementFacade ReferenceDate_picker;
+    @FindBy(xpath = "//div[text()='First Issue Date']//..//img")
+    private WebElementFacade FirstIssue_picker;
+    @FindBy(xpath = "//div[text()='Current Return Time']//..//img")
+    private WebElementFacade CurrentReturnTime_picker;
+    @FindBy(xpath = "//div[text()='Current Enforcement Time']//..//img")
+    private WebElementFacade CurrentEnforcementTime_picker;
+    @FindBy(xpath = "//div[text()='Prime Broker']//..//..//div[text()='Notes']")
+    private WebElementFacade PB_Notes;
+    @FindBy(xpath = "//div[text()='Prime Broker (PB)  ']//..//..//div[text()='Notes']/following-sibling::div")
+    private WebElementFacade PB_Notes_Preview;
+    @FindBy(xpath = "//div[text()='Client']//..//..//div[text()='Notes']")
+    private WebElementFacade Client_Notes;
+    @FindBy(xpath = "//div[@class='common-notes']")
+    private WebElementFacade Common_Notes;
+    @FindBy(xpath = "//b[text()='Notes']//..//div[@class='gt-field2']")
+    private WebElementFacade Common_Notes_data;
+    @FindBy(xpath = "(//div[text()='Address'])[1]/following-sibling::input")
+    private WebElementFacade Address_field_PB;
+    @FindBy(xpath = "(//div[text()='Contact'])[1]/following-sibling::input")
+    private WebElementFacade Contact_field_PB;
+    @FindBy(xpath = "(//div[text()='Contact'])[1]/following-sibling::input[@value='']")
+    private WebElementFacade Empty_Contact_field_PB;
+    @FindBy(xpath = "(//div[text()='Relationship'])[1]/..//div[@role='presentation']")
+    private WebElementFacade Relationship_PB;
 
     @FindBy(xpath = "//button[text()='View as PDF']")
     private WebElementFacade viewAsPDF_btn;
-    @FindBy(xpath = "(//img[@title='Delete'])[1]")
+    @FindBy(xpath = "//img[@title='Delete']")
     private List<WebElementFacade> AuthScope_Delete_Icon;
     @FindBy(xpath = "//input[@placeholder='Select Template']")
     private WebElementFacade select_temp_input_box;
@@ -205,8 +254,6 @@ public class DocumentCreateNewPageObject extends PageObject {
     @FindBy(xpath = "//div[@class='header-name']")
     private WebElementFacade edit_document;
 
-    @FindBy(xpath = "//button[text()='Limit scope']")
-    private WebElementFacade Limitscope_tab;
     //need a look
     @FindBy(xpath = "(//input[@placeholder='Select '])[1]")
     private WebElementFacade Calculationtype_dropdown;
@@ -226,6 +273,12 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade selectproductfamily_filter;
     @FindBy(xpath = "//button[@class='add-cur-btn']")
     private WebElementFacade add_currency_btn;
+    @FindBy(xpath = "//div[text()='Delta']/..//input[@placeholder='Select']")
+    private WebElementFacade DeltaInLimitScope;
+    @FindBy(xpath = "(//tbody//td[text()='Bullion'])[1]")
+    private WebElementFacade BullionLimitLine_inPreview;
+    @FindBy(xpath = "(//tbody//td[text()='Bullion'])[2]")
+    private WebElementFacade BullionLimitLine_inPDF;
 
     @FindBy(xpath ="//div[@class='currency-card']//input")
     private WebElementFacade searchSelectCurrency;
@@ -291,6 +344,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade Durationfor_fornewdocument_Schedule;
     @FindBy (xpath = "//tr/th[text()='Document Version ID']//input")
     private WebElementFacade search_versionID;
+    @FindBy (xpath = "//div[text()='Bullion Trades']/..//input")
+    private WebElementFacade BullionTrade_inputField;
 
     @FindBy(xpath = "//button[text()='Enforcement Rules for DN']")
     private WebElementFacade enforcementRuleTab_documentTemplateScreen;
@@ -375,6 +430,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
             selectActingAs.waitUntilVisible();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
             typeInto(selectActingAs,dataTable.get("Acting As"));
             String ActAs = DropDown.replace("@placeholder@",dataTable.get("Acting As"));
             getDriver().findElement(By.xpath(ActAs)).click();
@@ -579,6 +635,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void clickCancelbtn(){
         cancel_btn.waitUntilClickable();
         cancel_btn.click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     public void dragAndDrop(WebElement from, WebElement to) {
         JavascriptExecutor js = (JavascriptExecutor) getDriver();
@@ -734,7 +791,9 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
     }
     public void clickOnAuthScopeTab(){
+        getJavascriptExecutorFacade().executeScript("window.scrollTo(0, 0);");
         AuthScope_tab.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     public void clickOnExpandIcon(){
         ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
@@ -839,6 +898,8 @@ public class DocumentCreateNewPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
+            productFamily_tab.click();
+            productFamily_tab.clear();
             withAction().moveToElement(productFamily_tab).click().sendKeys(dataTable.get("Product Family")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.error("Unable to input Product Family-->"+e);
@@ -852,8 +913,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             withAction().moveToElement(excludeCLS_tab).click().sendKeys(dataTable.get("Exclude CLS")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             addLimit_btn.waitUntilVisible().click();
-            next_btn.waitUntilVisible().click();
-            withAction().pause(Duration.ofSeconds(10)).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.error("Unable to input Exclude CLS-->"+e);
             Assert.fail();
@@ -868,6 +928,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void clickPreviewAndSubmitTab(){
         previewAndSubmit_tab.waitUntilVisible();
         previewAndSubmit_tab.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     public void clickLimitScope(){
         LimitScope_tab.waitUntilVisible().click();
@@ -1058,6 +1119,7 @@ public class DocumentCreateNewPageObject extends PageObject {
                 continue;
             }
         }
+
     }
 
     public void validate_EmailPopup(DataTable table){
@@ -1145,9 +1207,27 @@ public class DocumentCreateNewPageObject extends PageObject {
         for(WebElementFacade Dlt : AuthScope_Delete_Icon)
         {
             Dlt.waitUntilVisible().click();
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
         }
 
+    }
+    public boolean NoAuthlines(){
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        boolean authDisplay = false;
+        try {
+            allowedCurrencyBullion.isDisplayed();
+        }
+        catch (NoSuchElementException exception)
+        {
+            authDisplay = true;
+        }
+        return authDisplay;
+    }
+    public int Validate_CommonNotes(){
+        String randomString = RandomStringUtils.randomAlphanumeric(1002);
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", Common_Notes);
+        act.moveToElement(Common_Notes).click().sendKeys(randomString).pause(Duration.ofSeconds(2)).build().perform();
+        return Common_Notes.getText().length();
     }
 
 }

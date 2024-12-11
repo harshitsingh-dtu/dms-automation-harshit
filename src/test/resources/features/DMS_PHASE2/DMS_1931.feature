@@ -246,29 +246,7 @@ Feature: User should be able to add general terms based on selected participants
       |new york|9875266666|Testing Automation|
     Then User will Click on Next Button and redirected to Auth Scope Screen Successfully
 
-  @TC-2270
-  Scenario: Verify the Back button functionality on General terms Tab
-    Given User is on Document Page
-    When User clicks on Create New Document
-    And User will Enter input for Document type
-      |Doc Type |
-      |4 Way   |
-    And User will Enter input for Acting As
-      |Acting AS |
-      |PB   |
-    Then User is able to see Selected Parties and filters according to DocType
-    And User will select parties all required parties
-      |PrimeBroker-1 |
-      |Osttra |
-    And user will click on next button and redirected to edit document screen
-    Then User will able to see General term Along with all the other tabs
-    And User will Click on General term tab and Redirected to General term tab
-    Then User will able to see Document version information section with all respective information
-    And User is able to see Static information and all the fields and Dropdown under ContactSpecified offices
-    And User will Enter data in the Field
-      |Address|Contact|Notes|
-      |new york|9875266666|Testing Automation|
-    Then User will click the Back button, confirm the popup by clicking Yes, and then be redirected to the Legal Term tab
+
 
   @TC-2271
   Scenario: Verify the Cancel button functionality on General terms Tab

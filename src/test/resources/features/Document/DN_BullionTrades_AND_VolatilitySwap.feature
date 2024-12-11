@@ -174,6 +174,6 @@ Feature: Validating Bullion Trades & Volatility Swap (Dataset is getting created
       |Document Version ID|
       | DN-|
     And User clicks on Auth Scope Tab
-    And User deletes the Auth lines created
+    And User deletes the lines created
     And User clicks on Save As Draft button
     And User validates No Auth Lines are there
