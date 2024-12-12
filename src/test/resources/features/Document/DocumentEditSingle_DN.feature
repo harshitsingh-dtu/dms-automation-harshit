@@ -51,6 +51,10 @@ Scenario: Edit enforced Document and validate the scenarios
     |EB-1 Legal Entity Name        |CITIGROUP INC.       |
     |Client-1 Legal Entity Name    |CITIGROUP INC.       |
   Then User clicks on edit icon
+  Then User will use drag and drop PB1 to approval Seq 1 in DF
+  And Validates that approval workflow is read only
+  And User clicks on Next button
+  And Validate that Enforcement Rule is read only
   And User clicks on General Terms Tab
   And User verifies Physically Settled Bullion is displayed
   And User selects the Physically Settled Bullion checkbox
@@ -58,4 +62,14 @@ Scenario: Edit enforced Document and validate the scenarios
   Then User Final Preview & Submit the Document
   Then User waits for some time, refreshes the page and validates the status
   Then User clicks on edit icon
-
+  Then User will Select Acting As to Edit Enforced Document
+    | Acting As |
+    | OSTTRA       |
+  Then User will Select Action Type to Edit Enforced Document
+    |Action Type|
+    |Edit Approval Workflow|
+  Then Validate No Option should be displayed
+  Then User will Select Action Type to Edit Enforced Document
+    |Action Type|
+    |Edit Enforcement Rules|
+  Then Validate No Option should be displayed

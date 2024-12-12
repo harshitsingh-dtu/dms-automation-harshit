@@ -723,5 +723,13 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(documentCreateNewPageObject.getBullionLimitLine_inPDF().isDisplayed());
     }
-
+    @And("Validate that Enforcement Rule is read only")
+    public void User_validate_read_only_enforcementRule(){
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        Assert.assertFalse(documentCreateNewPageObject.getEnforcenew().isVisible());
+    }
+    @Then("^Validates that approval workflow is read only$")
+    public void approval_workflow_read_only() {
+        Assert.assertTrue(documentCreateNewPageObject.getApprovalSeq1().isVisible());
+    }
 }
