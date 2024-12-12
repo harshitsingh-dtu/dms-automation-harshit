@@ -52,6 +52,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     public void drag_PB1_to_seq2() {
         DocumentFrameworkPageObject.selectApprovalWorkflowPB1ToSeq2();
     }
+
     @Then("^User validates the rejection reason pop-up$")
     public void reject_window() {
         Assert.assertTrue(DocumentFrameworkPageObject.getRejectionHeader().waitUntilVisible().isVisible());
@@ -74,8 +75,20 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getActingAs_Input_ONEDIT_POPUP().isVisible());
         DocumentFrameworkPageObject.actingAs_Edit_pop_Up(table);
-
     }
+    @And("User will Select Action Type to Edit Enforced Document")
+    public void User_will_Select_ActionType_to_Edit_Enforced_Document(DataTable table){
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        Assert.assertTrue(DocumentFrameworkPageObject.getActingtype_Input_ONEDIT_POPUP().isVisible());
+        DocumentFrameworkPageObject.actionType_Edit_pop_Up(table);
+    }
+
+    @And("Validate No Option should be displayed")
+    public void User_will_validate_NoOptionsDisplayed(DataTable table){
+        Assert.assertEquals(DocumentFrameworkPageObject.getActingtype_NoOptions().getText(), "No options");
+        DocumentFrameworkPageObject.actionType_Edit_pop_Up(table);
+    }
+
     @And("User validates the Rejection reason in the preview on DF listing screen")
     public void validate_preview_in_DF_listing_screen(){
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_on_listingScreen().isVisible());

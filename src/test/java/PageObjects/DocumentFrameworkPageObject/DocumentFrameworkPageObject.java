@@ -78,8 +78,12 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade RejectionReasonBox;
     @FindBy(xpath = "//div[@class='lp-copy-sel__input-container css-19bb58m']")
     private WebElementFacade ActingAs_Input_ONEDIT_POPUP;
+    @FindBy(xpath = "//label[text()='Action type']/following::input")
+    private WebElementFacade Actingtype_Input_ONEDIT_POPUP;
     @FindBy(xpath = "//table[@class='doc-table']//tbody//tr[1]/td[2]/div")
     private WebElementFacade DF_on_listingScreen;
+    @FindBy(xpath = "//div[@role='presentation']")
+    private WebElementFacade Actingtype_NoOptions;
 
     @FindBy(xpath = "//span[text()='Life cycle status:']")
     private WebElementFacade LifeCycleStatusInPreviewVisible;
@@ -176,6 +180,13 @@ public class DocumentFrameworkPageObject extends PageObject {
         Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         withAction().moveToElement(ActingAs_Input_ONEDIT_POPUP).click().sendKeys(dataTable.get("Acting As")).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+    public void actionType_Edit_pop_Up(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        withAction().moveToElement(Actingtype_Input_ONEDIT_POPUP).click().sendKeys(dataTable.get("Action Type")).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
     public boolean validateRejectionReasonInDFPreview() {
