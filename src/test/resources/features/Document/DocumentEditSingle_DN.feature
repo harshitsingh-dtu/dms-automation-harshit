@@ -59,6 +59,7 @@ Scenario: Edit enforced Document and validate the scenarios
   And User verifies Physically Settled Bullion is displayed
   And User selects the Physically Settled Bullion checkbox
   And User clicks on Preview & Submit tab
+  And Validate approval workflow client option
   Then User Final Preview & Submit the Document
   Then User waits for some time, refreshes the page and validates the status
   Then User clicks on edit icon

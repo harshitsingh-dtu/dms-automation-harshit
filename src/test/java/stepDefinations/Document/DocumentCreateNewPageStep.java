@@ -730,6 +730,13 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("^Validates that approval workflow is read only$")
     public void approval_workflow_read_only() {
+        Assert.assertTrue(documentCreateNewPageObject.getRead_Only_Tiles().isVisible());
+        Assert.assertFalse(documentCreateNewPageObject.getClient().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getDrag_DropValidation().isVisible());
         Assert.assertTrue(documentCreateNewPageObject.getApprovalSeq1().isVisible());
+    }
+    @And("Validate approval workflow client option")
+    public void validateApprovalWorkflowClientOption() {
+        Assert.assertFalse(documentCreateNewPageObject.getClient().isVisible());
     }
 }
