@@ -359,6 +359,13 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade Non_ZeroValidation;
     @FindBy(xpath = "//img[@title='Edit']")
     private WebElementFacade Edit_In_Auth_Line;
+    @FindBy(xpath = "//div[@class=\'drag-box onDrag  read-only\']")
+    private WebElementFacade Read_Only_Tiles;
+    @FindBy(xpath = "//div[@class=\"dragBox\"]//div[text()='Client - 1']")
+    private WebElementFacade Client;
+    @FindBy(xpath = "//div[@style=\"opacity: 0.5; pointer-events: none;\"]")
+    private WebElementFacade Drag_DropValidation;
+
 
 
     public boolean clickNewDocument(){
