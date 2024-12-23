@@ -37,6 +37,7 @@ Feature: Validating workflow for Single Edit Documents
     Then User clicks on Limit Scope
     And User will be able to See all the Information like all dropdowns and buttons
 
+
 #@TC=6819 (choose another combination for enforced document)
 #Scenario: Edit enforced Document and validate the scenarios
 #  Given User is on the all document screen
