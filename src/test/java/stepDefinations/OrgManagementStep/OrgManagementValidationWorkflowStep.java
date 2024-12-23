@@ -70,11 +70,26 @@ public class OrgManagementValidationWorkflowStep extends PageObject {
     public void user_can_see_records_per_page() {
         Assert.assertTrue(orgManagementPageObject.getRecords_per_page_value().isVisible());
     }
+    @And("^Validate total number of records returned remains same when user switch to next page$")
+    public void total_number_of_records_next_page() {
+        Assert.assertTrue(orgManagementPageObject.getCurrent_record_page_value().isVisible());
+        Assert.assertEquals(orgManagementPageObject.getCurrent_record_page_value().getText(),orgManagementPageObject.firstPageCount());
+    }
 
     @And("^User can see Total record count$")
     public void total_record_count()  {
         Assert.assertTrue(orgManagementPageObject.getCurrent_record_page_value().isVisible());
     }
+
+    @And("^User validates the Total record count text$")
+    public void total_record_count_text()  {
+        Assert.assertTrue(orgManagementPageObject.getTotal_record_count_text().isVisible());
+    }
+    @And("Verify the Total Record Count")
+    public void total_record_count_text(List<String> expected)  {
+        Assert.assertEquals(orgManagementPageObject.getCurrent_record_page_value().getText(),expected.get(0));
+    }
+
     @And("^when the user is on the first page then prev button should be disabled$")
     public void when_the_user_is_on_the_first_page_then_prev_button_should_be_disabled() {
         orgManagementPageObject.check_previous_page_btn();

@@ -1,4 +1,4 @@
-@regression
+@Regression
 @USP_rider
 @document_type=4-way
 

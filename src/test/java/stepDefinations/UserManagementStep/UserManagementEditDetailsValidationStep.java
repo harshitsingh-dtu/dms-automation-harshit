@@ -42,6 +42,10 @@ public class UserManagementEditDetailsValidationStep {
     public void User_will_search_for_the_Org_LEI(DataTable table){
         userManagementEditDetailsPageObject.search_addedLEI(table);
     }
+    @When("User will search the LEI on the User management screen")
+    public void User_will_search_for_the_Org(DataTable table){
+        userManagementEditDetailsPageObject.search_AllOrg(table);
+    }
 
     @And("User will search org type on the screen Org type")
     public void user_will_search_for_the_org_type(DataTable table){
