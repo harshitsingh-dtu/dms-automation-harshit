@@ -1,7 +1,4 @@
-@DMS-1 @DMS-12 @DMS-278
-@smoke
-@usermanagement
-@document_type=4-way
+
 Feature: Validation of User Management Edit Details Screen Elements
 
   @TC-1371

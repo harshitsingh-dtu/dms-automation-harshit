@@ -86,7 +86,8 @@ public class UserManagementEditDetailsPageObject extends PageObject {
 
     @FindBy(xpath ="//div[@class='info-content']//div[text()='Organisation name']")
     private WebElementFacade organizationId;
-
+    @FindBy(xpath ="//input[@placeholder='All Organisations']")
+    private WebElementFacade All_Org;
     @FindBy(xpath = "//button[text()='+ Add']")
     private WebElementFacade add_btn;
 
@@ -262,13 +263,12 @@ public class UserManagementEditDetailsPageObject extends PageObject {
             Assert.fail();
         }
     }
-    public void clickCancel_btn(){
-        try {
-            cancel_btn.waitUntilClickable();
-            cancel_btn.click();
-        }catch (Exception e){
-            log.info("cancel button not interactable");
-        }
+    public void search_AllOrg(DataTable Org){
+        List<Map<String, String>> data = Org.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        act.moveToElement(All_Org).click().sendKeys(dataTable.get("Organisation")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 
     public void clickSubmit_btn(){

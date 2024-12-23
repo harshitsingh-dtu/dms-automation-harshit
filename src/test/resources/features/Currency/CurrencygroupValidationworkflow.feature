@@ -2,7 +2,7 @@
 @Regression
 Feature: Workflow of Currency group elements Validation
 
-    @TC-1340
+@TC-1340
   Scenario: Validation of Currency /currency pair group elements on the screen
     Given User is on the Currency screen
     Then Create new group button is visible to the User

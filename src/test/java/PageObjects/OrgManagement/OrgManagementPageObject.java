@@ -94,8 +94,8 @@ public class OrgManagementPageObject extends PageObject {
     @FindBy(xpath = "//select[@class='page-row-size']")
     private WebElementFacade records_per_page_value;
 
-    @FindBy(xpath = "//span[text()='Current record count : ']")
-    private WebElementFacade current_record_page;
+    @FindBy(xpath = "//span[text()='Total record count']")
+    private WebElementFacade Total_record_count_text;
 
     @FindBy(xpath = "//span[@class='page-size-num']")
     private WebElementFacade current_record_page_value;
@@ -268,6 +268,12 @@ public class OrgManagementPageObject extends PageObject {
             log.error("Select yes on warning " + e);
             Assert.fail();
         }
+    }
+    public String firstPageCount() {
+        String first= current_record_page_value.getText();
+        next_page_button.click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        return first;
     }
 }
 
