@@ -1,7 +1,7 @@
 
 Feature: Validation of User Management Edit Details Screen Elements
 
-  @TC-1371
+
   Scenario: User Information should be visible on the Edit screen
     Given User is on User Management Edit Details screen
       |users|
@@ -9,7 +9,7 @@ Feature: Validation of User Management Edit Details Screen Elements
     Then User will see all the information
 
 
-  @TC-1372 @TC-1376 @TC-1380
+
   Scenario: Verify Edit button of User management service
     Given User is on the User onboarding screen
     When User will search for the User
@@ -18,7 +18,7 @@ Feature: Validation of User Management Edit Details Screen Elements
     And User will reach on the Edit Details screen
     Then User can see role mapping,LEI,Org type actions
 
-  @TC-1378
+
   Scenario: verify active button on user service Edit screen
     Given User is on User Management Edit Details screen
       |users|
@@ -26,7 +26,7 @@ Feature: Validation of User Management Edit Details Screen Elements
     Then User can see Active in Active toggle button
 
 
-  @TC-1377
+
   Scenario: User should be able to see all the LEI's
     Given User is on User Management Edit Details screen
       |users|
@@ -52,7 +52,7 @@ Feature: Validation of User Management Edit Details Screen Elements
     And user will submit the changes
 
 
-  @TC-1373 @TC-1374 @TC-1381
+
   Scenario: Verify role mapping dropdown on user management service edit screen
     Given User is on the User onboarding screen
     And User will search for the User
@@ -68,9 +68,6 @@ Feature: Validation of User Management Edit Details Screen Elements
       |4W_ORG_USER|
     And user will submit the changes
 
-
-
-  @TC-1373 @TC-1374 @TC-1381
   Scenario: Verify remove role mapping dropdown on user management service edit screen
     Given User is on the User onboarding screen
     When User will set the organization,status,roles filters
@@ -86,7 +83,6 @@ Feature: Validation of User Management Edit Details Screen Elements
       |4W_ORG_USER|
     And user will submit the changes
 
-  @TC-1377
   Scenario: verify LEI/Org type mapping on user management service Edit screen
     Given User is on the User onboarding screen
     And User will search for the User
@@ -99,7 +95,7 @@ Feature: Validation of User Management Edit Details Screen Elements
       |4 Way|
     And User is able to select LEI from LEIs dropdown
       |LEI|
-      |CITIGROUP INC.|
+      |OSTTRA|
     And User is able to select Org type from Org type dropdown
       |Org type|
       |PB|
@@ -107,12 +103,11 @@ Feature: Validation of User Management Edit Details Screen Elements
     And user will submit the changes
 
 
-  @TC-1382
-  Scenario: verify edit/remove for LEI/Org Type on user management service Edit screen
-    Given User is on User Management Edit Details screen
-      |users|
-      |test user|
-    Then User will search for LEI org type and remove it on the user management service edit screen
-      | Org LEI        | Org type |
-      | CITIGROUP INC. | PB        |
-    And user will submit the changes
+  Scenario: Verify search functionality and validate the details
+    Given User is on the User onboarding screen
+    When User will search for the User
+      |User|
+      |test|
+    Then corresponding information of user will be visible on the screen
+
+

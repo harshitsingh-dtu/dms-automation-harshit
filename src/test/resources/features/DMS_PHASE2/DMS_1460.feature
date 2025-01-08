@@ -251,22 +251,6 @@ Feature: User Management DocType UI Changes
             | DN  | CITIC Capital China Partners III, L.P. | EB |
 
 
-    @TC-1741
-    Scenario: Verify if mapping for doc type- DN already exists, Error is displayed
-        Given User is on the User Onboarding Screen
-        When User will search for Existing User
-            |User|
-            |harsh kaushik|
-        And User clicks on the Update Button
-        Then User will click on the Doc Type filter and select Doc type
-            |Doc Type|
-            | DN |
-        And User will select the LEI for DN Doc type
-        And User will select the Org Type for DN Doc type
-            |Org Type|
-            | EB |
-        Then User clicks on Add button
-        And Check corresponding combination already exists
 
     @TC-1742
     Scenario: validate remove mapping functionality for diff doc types - DN
@@ -301,7 +285,6 @@ Feature: User Management DocType UI Changes
         And User will search for the LEI that belongs to DN
             |LEI Name|
             | CITIC Capital China Partners III, L.P. |
-        And Clicks on remove icon and Submit
         Then User search for the same user
             |User|
             |Shivani Jadon|

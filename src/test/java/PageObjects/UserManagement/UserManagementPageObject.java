@@ -100,7 +100,7 @@ public class UserManagementPageObject extends PageObject {
     @FindBy(xpath = "//button[text()='Add']")
     private WebElementFacade new_user_add_btn;
 
-    @FindBy(xpath = "//div[@role='alert']//div[text()='User already exists in DMS']")
+    @FindBy(xpath = "//div[text()='User already exists. ']")
     private WebElementFacade userExists_alert;
 
     @FindBy(xpath ="//div[@class='user-onboarding-heading']")
@@ -108,9 +108,8 @@ public class UserManagementPageObject extends PageObject {
 
     @FindBy(xpath ="//tbody//td//button")
     private WebElementFacade button;
-
-
-
+    @FindBy(xpath = "//div[text()='No Record Found']")
+    private WebElementFacade noRecordFound_text;
 
     public void navigateToUserManagement() {
         try {
@@ -297,32 +296,21 @@ public class UserManagementPageObject extends PageObject {
     public void change_toggle_status(){
         try {
             status_btn.waitUntilVisible();
-            if (status_btn.isEnabled()){
                 withAction().moveToElement(status_btn).click().pause(Duration.ofSeconds(3)).build().perform();
                 log.info("Changed the status of Status button");
-            }
         }catch (Exception e){
             log.error("Unable to change toggle button status"+e);
             Assert.fail();
         }
     }
 
-    public void search_new_users_and_add(List<String> users){
-        try {
-            search_newUsers.waitUntilVisible();
-            search_newUsers.click();
-            typeInto(search_newUsers,users.get(1));
-            withAction().pause(Duration.ofSeconds(5)).build().perform();
-            new_user_add_btn.click();
-
-            if (userExists_alert.isVisible()){
-                log.info("User already present");
-            }
-
-        }catch (Exception e){
-            log.error("Unable to verify add new User functionality");
-            Assert.fail();
-        }
+    public boolean search_new_users_and_add(List<String> users){
+        search_newUsers.waitUntilVisible();
+        search_newUsers.click();
+        typeInto(search_newUsers,users.get(1));
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().moveToElement(new_user_add_btn).click().pause(Duration.ofSeconds(3)).build().perform();
+        return userExists_alert.isVisible();
     }
 
 
