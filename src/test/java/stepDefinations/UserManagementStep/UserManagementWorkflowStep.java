@@ -72,6 +72,10 @@ public class UserManagementWorkflowStep extends PageObject {
         userManagementPageObject.rolesFilter(table);
 
     }
+    @And("User validates no record found should Not be displayed")
+    public void No_record_Found_ISNOT_Displayed(){
+        Assert.assertFalse(userManagementPageObject.getNoRecordFound_text().isDisplayed());
+    }
 
     @Then("User will perform role mapping,Doc type,LEI,Org type actions")
     public void user_will_perform_actions(DataTable table){
@@ -131,12 +135,19 @@ public class UserManagementWorkflowStep extends PageObject {
     public void user_is_able_to_select_org_type_from_org_type_dropdown(DataTable table)  {
         userManagementEditDetailsPageObject.searchOrgType(table);
     }
+    @And("^Validate EB does not exists$")
+    public void EB_doesNot_exists(DataTable table)  {
+        Assert.assertTrue(userManagementEditDetailsPageObject.EBDoesNotExists(table).equalsIgnoreCase("No options"));
+    }
+
     @And("^User is able to add the LEI Org type combination$")
     public void user_is_able_to_add_the_lei_org_type_combination() {
         userManagementEditDetailsPageObject.add_btn();
     }
-
-
+    @And("^User gets the Mapping already exists warning$")
+    public void MappingAlreadyExists() {
+        Assert.assertTrue(userManagementEditDetailsPageObject.getAlert_popup().isDisplayed());
+    }
     @And("user will submit the changes")
     public void user_will_submit_the_changes() {
         userManagementEditDetailsPageObject.clickSubmit_btn();
@@ -146,9 +157,9 @@ public class UserManagementWorkflowStep extends PageObject {
     public void user_should_be_able_to_able_the_status_of_toggle_button(){
         userManagementPageObject.change_toggle_status();
     }
-    @When("^user will search in find and add user and click on Add$")
+    @When("^user will search in find and add user and click on Add and Verify User already exists$")
     public void user_will_search_in_find_and_add_user_and_click_on_add(List<String> users){
-        userManagementPageObject.search_new_users_and_add(users);
+       Assert.assertTrue(userManagementPageObject.search_new_users_and_add(users));
     }
 
 

@@ -205,20 +205,11 @@ public class DMS_1460Step extends PageObject {
             withAction().pause(Duration.ofSeconds(2)).build().perform();
         }
     }
-    @And("Check corresponding combination already exists")
-    public void Check_corresponding_combination_already_exists(){
-        DMS1460UserManagementDocTypeUIChangesPageObject.getAlert_popup().waitUntilVisible();
-        Assert.assertEquals("Mapping already exists", DMS1460UserManagementDocTypeUIChangesPageObject.getAlert_popup().getText().trim());
-        log.info("Mapping already exists");
-    }
     @Then("User will set doc type filter as DN")
     public void User_will_set_doc_type_filter_as_DN(DataTable table){
         DMS1460UserManagementDocTypeUIChangesPageObject.docType_addedLEI(table);
     }
-    @And("Clicks on remove icon and Submit")
-    public void Clicks_on_remove_icon_and_Submit(){
-        DMS1460UserManagementDocTypeUIChangesPageObject.click_removeIcon();
-    }
+
     @Then("User search for the same user")
     public void User_search_for_the_same_user(DataTable table){
         DMS1460UserManagementDocTypeUIChangesPageObject.searchUser(table);

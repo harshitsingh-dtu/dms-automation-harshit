@@ -1,55 +1,125 @@
-@DMS-1 @DMS-12 @DMS-278
-@smoke
-@usermanagement
-@document_type=4-way
+@Regression @UserManagement
+@UserManagementValidationsWorkflow
 Feature: User Management validation workflows for listing screen
 
-  @TC-1364
-  Scenario: Verify User landing page
+  @TC-1369 @TC-1371 @TC-1375 @TC-1367 @1366 @TC-1365
+  Scenario: Verify User,search, values & toggle functionality for a user
     Given User has logged in
     When User clicks on User management
     Then User reaches the User Management screen
-
-  @TC-1365
-  Scenario: User is able to see all fields on listing screen
-    Given User is on the User onboarding screen
-    Then User can see all the filters
-    And User can see the column names
-    And User can search for the existing user
-    And User can search for new user
-    And User can see the edit button
-    And User can see the status button
-    And User will be able to see the pagination
-
-  @TC-1366 @TC-1367 @TC-1375
-  Scenario: Verify search functionality and validate the details
-    Given User is on the User onboarding screen
+    When user will search in find and add user and click on Add and Verify User already exists
+      |user|
+      |jack.jeffreys@osttra.com|
     When User will search for the User
       |User|
-      |test|
-    Then corresponding information of user will be visible on the screen
-
-
-  @TC-1368
-  Scenario: Verify pagination
-    Given User is on the User onboarding screen
-    Then User can see showing page
-    And User can see Records per page
-    And User can see Total record count
-    And when the user is on the first page then prev button should be disabled
-    And when the user is on the last page then next button should be disabled
-
-  @TC-1369
-  Scenario: Verify the toggle button on the User management screen
-    Given User is on the User onboarding screen
-    When User will search for the User
-      |User|
-      |test|
+      |jack.jeffreys@osttra.com|
+    Then User will see all the information
+    |Name     |Email ID                |MobileNo      |Org   |
+    |Odc Admin|jack.jeffreys@osttra.com|+91 0000000000|OSTTRA|
+    And User can see Active in Active toggle button
+    And user will be able to see update button
+    Then User should be able to able the status of toggle button
     Then User should be able to able the status of toggle button
 
-  @TC-1351
-  Scenario: Verify add new user functionality on user management screen
+  @TC-1739
+  Scenario: Edit User details screen - 4 Way
     Given User is on the User onboarding screen
-    When user will search in find and add user and click on Add
-      |user|
-      |@osttra.com|
+    When User will search for the User
+      |User|
+      |jack.jeffreys@osttra.com|
+    Then User clicks on update button
+    Then User can see role mapping,LEI,Org type actions
+    And User is able to select Doc type from Doc type dropdown
+      |Doc Type|
+      |4 Way|
+    And User is able to select LEI from LEIs dropdown
+      |LEI|
+      |OSTTRA|
+    And User is able to select Org type from Org type dropdown
+      |Org type|
+      |PB|
+    And User is able to select Org type from Org type dropdown
+      |Org type|
+      |Client|
+    And Validate EB does not exists
+      |Org type|
+      |EB|
+
+  @TC-1740 @TC-1377
+  Scenario: Edit User details screen - DN
+    Given User is on the User onboarding screen
+    When User will search for the User
+      |User|
+      |jack.jeffreys@osttra.com|
+    Then User clicks on update button
+    Then User can see role mapping,LEI,Org type actions
+    And User is able to select Doc type from Doc type dropdown
+      |Doc Type|
+      |DN|
+    And User is able to select LEI from LEIs dropdown
+      |LEI|
+      |OSTTRA|
+    And User is able to select Org type from Org type dropdown
+      |Org type|
+      |PB|
+    And User is able to select Org type from Org type dropdown
+      |Org type|
+      |Client|
+    And User is able to select Org type from Org type dropdown
+      |Org type|
+      |EB|
+
+  @TC-1741 @TC-1377
+  Scenario: Mapping Already exists error
+    Given User is on the User onboarding screen
+    When User will search for the User
+      |User|
+      |jack.jeffreys@osttra.com|
+    Then User clicks on update button
+    Then User can see role mapping,LEI,Org type actions
+    And User is able to select Doc type from Doc type dropdown
+      |Doc Type|
+      |DN|
+    And User is able to select LEI from LEIs dropdown
+      |LEI|
+      |OSTTRA|
+    And User is able to select Org type from Org type dropdown
+      |Org type|
+      |PB|
+    And User is able to add the LEI Org type combination
+    And User gets the Mapping already exists warning
+
+  @TC=1742 @TC=2709 @TC-1616
+  Scenario: Verify Removing/Adding of the LEIs
+    Given User is on User Management Edit Details screen
+      |users|
+      |jack.jeffreys@osttra.com|
+    Then User will search for LEI org type and remove it on the user management service edit screen
+      | Org LEI       |Doc Type| Org type |
+      | OSTTRA        |DN      | PB       |
+    And user will submit the changes
+    And User reaches the User Management screen
+    Then User will search for the User
+      |User|
+      |jack.jeffreys@osttra.com|
+    Then User clicks on update button
+    And User is able to select Doc type from Doc type dropdown
+      |Doc Type|
+      |DN|
+    And User is able to select LEI from LEIs dropdown
+      |LEI|
+      |OSTTRA|
+    And User is able to select Org type from Org type dropdown
+      |Org type|
+      |PB|
+    And User is able to add the LEI Org type combination
+    And user will submit the changes
+    And User reaches the User Management screen
+
+  @TC-1365
+  Scenario: Verify features on the page
+    Given User is on the User onboarding screen
+    When User will set the organization,status,roles filters
+      | organisation  | status | roles       |
+      |OSTTRA         | Active | OSTTRA_PSUSER |
+    Then User validates no record found should Not be displayed

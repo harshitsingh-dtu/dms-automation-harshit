@@ -157,6 +157,8 @@ public class DocumentFrameworkPageObject extends PageObject {
     }
     public void selectApprovalWorkflowPB1toSeq1() {
 //        approvalWorkflowForDF_btn.waitUntilPresent();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", approvalSeq1);
+        getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-20)");
         act.dragAndDrop(PB1_participant, approvalSeq1);
         act.pause(Duration.ofSeconds(2)).build().perform();
     }

@@ -143,11 +143,6 @@ public class DMS_1460PageObject extends PageObject {
     @FindBy(xpath = "//p[@class='MuiTypography-root MuiTypography-body1 css-9l3uo3']")
     private WebElementFacade SearchedDocType;
 
-    @FindBy(xpath = "//div[@role='alert']//div[text()='Mapping already exists']")
-    private WebElementFacade alert_popup;
-
-    @FindBy(xpath = "//div[@class='lei-org-table-container']//td//button[@class='cross-btn']")
-    private WebElementFacade remove_btn;
 
     @FindBy(xpath="//button[text()='Submit']")
     private WebElementFacade submit_button;
@@ -399,23 +394,7 @@ public class DMS_1460PageObject extends PageObject {
             Assert.fail();
         }
     }
-    public void click_removeIcon(){
-        try{
-            remove_btn.waitUntilClickable();
-            remove_btn.click();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            confirmation_YES_btn.waitUntilVisible();
-            confirmation_YES_btn.click();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            submit_button.isEnabled();
-            submit_button.click();
-            withAction().pause(Duration.ofSeconds(3)).build().perform();
-        }
-        catch (Exception e){
-            log.error("Unable to remove and submit" +e);
-            Assert.fail();
-        }
-    }
+
     public void click_selectOrgType(){
         try{
             select_OrgType.waitUntilClickable();

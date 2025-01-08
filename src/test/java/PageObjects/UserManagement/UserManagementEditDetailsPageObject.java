@@ -56,6 +56,9 @@ public class UserManagementEditDetailsPageObject extends PageObject {
 
     @FindBy(xpath ="//input[@placeholder='Select Role']")
     private WebElementFacade   rolemappingDropbox;
+    @FindBy(xpath = "//div[@class='lei-org-table-container']//td//button[@class='cross-btn']")
+    private WebElementFacade remove_btn;
+
 
     @FindBy(xpath = "//div[@class='dms-role-list']//ul")
     private WebElementFacade selectedRole_list;
@@ -65,41 +68,50 @@ public class UserManagementEditDetailsPageObject extends PageObject {
     @FindBy(xpath = "//div[@class='dms-role-list']//li[text()='']")
     private WebElementFacade role_name;
 
-    @FindBy(xpath ="//div[@class='info-content']//div[text()='First name']")
-    private WebElementFacade firstName;
-
     @FindBy(xpath ="//div[@class='info-content']//div[text()='Last name']")
     private WebElementFacade lastName;
 
     @FindBy(xpath = "//th//div[text()=\"User's name\"]")
     private  WebElementFacade username;
+    @FindBy(xpath = "//tr//td[1]")
+    private  WebElementFacade usernameValue;
 
-    @FindBy(xpath ="//div[@class='info-content']//div[text()='Email']")
+    @FindBy(xpath ="//th//div[text()=\"Email id\"]")
     private WebElementFacade email;
+    @FindBy(xpath ="//tr//td[2]")
+    private WebElementFacade emailValue;
 
-    @FindBy(xpath ="//div[@class='info-content']//div[text()='Mobile no.']")
+    @FindBy(xpath ="//th//div[text()='Mobile no']")
     private WebElementFacade mobile;
+    @FindBy(xpath ="//tr//td[3]")
+    private WebElementFacade mobileValue;
+
     @FindBy(xpath = "//th//div[text()='Status']")
     private  WebElementFacade status;
     @FindBy(xpath = "//th//div[text()='Action']")
     private  WebElementFacade action;
 
-    @FindBy(xpath ="//div[@class='info-content']//div[text()='Organisation name']")
-    private WebElementFacade organizationId;
+    @FindBy(xpath ="//th//div[text()='Name of organisations']")
+    private WebElementFacade organizationName;
+    @FindBy(xpath ="//tr//td[4]")
+    private WebElementFacade organizationValue;
+
     @FindBy(xpath ="//input[@placeholder='All Organisations']")
     private WebElementFacade All_Org;
     @FindBy(xpath = "//button[text()='+ Add']")
     private WebElementFacade add_btn;
 
+    @FindBy(xpath = "//div[@role='alert']//div[text()='Mapping already exists']")
+    private WebElementFacade alert_popup;
+
     @FindBy(xpath = "//input[@placeholder='Search by LEI name']")
     private WebElementFacade search_addedLEI;
     @FindBy(xpath = "//div[@class='lei-org-table-container']//input[@placeholder='Select Org Type']")
     private WebElementFacade search_addedOrgtype;
+    @FindBy(xpath = "//div[@class='lei-org-table-container']//input[@placeholder='Select Doc Type']")
+    private WebElementFacade search_Doctype;
     @FindBy(xpath = "//div[@class='lei-org-table-container']//tbody//tr")
     private WebElementFacade serached_addedLEI;
-
-    @FindBy(xpath = "//div[@class='lei-org-table-container']//td//button[@class='cross-btn']")
-    private WebElementFacade remove_btn;
 
     @FindBy(xpath = "//div[@class='lei-org-table-container']//tbody//td[text()='Resource not available']")
     private WebElementFacade nodatafound_txt;
@@ -115,6 +127,8 @@ public class UserManagementEditDetailsPageObject extends PageObject {
     private WebElementFacade AddedLEIsOrgtype_Doctype_list;
     @FindBy(xpath = "//div[@role='alert']")
     private WebElementFacade alert_toast;
+    @FindBy(xpath = "//div[@role='presentation']")
+    private WebElementFacade NoOptions;
 
     public void typerolemapping(DataTable rolemapping){
         List<Map<String, String>> data = rolemapping.asMaps(String.class, String.class);
@@ -235,13 +249,19 @@ public class UserManagementEditDetailsPageObject extends PageObject {
             Assert.fail();
         }
     }
-
-    public void remove_LEIOrgtype(DataTable table){
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+    public String EBDoesNotExists(DataTable orgtype) {
+        List<Map<String, String>> data = orgtype.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+            act.moveToElement(search_orgType).pause(Duration.ofSeconds(2)).click().sendKeys(dataTable.get("Org type")).pause(Duration.ofSeconds(2)).build().perform();
+            return NoOptions.getText();
+
+    }
+
+    public void remove_LEIOrgtype(DataTable table){
         try {
             search_addedLEI(table);
+            select_DocType(table);
             setSearch_addedOrgType(table);
             remove_btn.click();
             confirmation_YES_btn.waitUntilVisible().click();
@@ -263,6 +283,12 @@ public class UserManagementEditDetailsPageObject extends PageObject {
             Assert.fail();
         }
     }
+    public void select_DocType(DataTable orgtype) {
+        List<Map<String, String>> data = orgtype.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        act.moveToElement(search_Doctype).click().sendKeys(dataTable.get("Doc Type")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+    }
     public void search_AllOrg(DataTable Org){
         List<Map<String, String>> data = Org.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -281,19 +307,22 @@ public class UserManagementEditDetailsPageObject extends PageObject {
             Assert.fail("Unable to click on submit button"+e);
         }
     }
-    public void userInformation(){
+    public void userInformation(DataTable UserInfo){
+        List<Map<String, String>> data = UserInfo.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            Assert.assertTrue(firstName.isVisible());
             withAction().pause(Duration.ofSeconds(2)).build().perform();
+            Assert.assertTrue(username.isVisible());
             Assert.assertTrue(email.isVisible());
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
             Assert.assertTrue(mobile.isVisible());
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            Assert.assertTrue(organizationId.isVisible());
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            Assert.assertTrue(lastName.isVisible());
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
-            log.info("All User Info is visible");
+            Assert.assertTrue(organizationName.isVisible());
+            Assert.assertTrue(status.isVisible());
+            Assert.assertTrue(action.isVisible());
+            Assert.assertEquals(usernameValue.getText(),dataTable.get("Name"));
+            Assert.assertEquals(emailValue.getText(),dataTable.get("Email ID"));
+            Assert.assertEquals(mobileValue.getText(),dataTable.get("MobileNo "));
+            Assert.assertEquals(organizationValue.getText(),dataTable.get("Org"));
 
         }catch (AssertionError e){
             log.info("some elements are not visible");
@@ -312,5 +341,6 @@ public class UserManagementEditDetailsPageObject extends PageObject {
         add_btn.waitUntilEnabled();
         add_btn.waitUntilClickable();
         add_btn.click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 }

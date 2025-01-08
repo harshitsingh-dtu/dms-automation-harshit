@@ -1,6 +1,6 @@
 @Regression @Documents
 @TotalRecordCount
-Feature: Validation of Total Record Count for User Management
+Feature: Validation of Total Record Count for Document Dashboard
 
   @TC-2452 @TC-2456
   Scenario: Total Record count should be visible on Document Dashboard
@@ -17,6 +17,7 @@ Feature: Validation of Total Record Count for User Management
   Scenario: Total record count after applying filter on Document Dashboard
     Given User will go to Document screen
     And User will click on the Add Edit query button
+    And User clicks on Add query block
     And User performs multiple Add query block
     |field|operator|value|condition|
     |Document Status |=       |Draft |AND|
@@ -24,5 +25,6 @@ Feature: Validation of Total Record Count for User Management
     |EB-1 Legal Entity Name|= |CITIGROUP INC.|AND|
     |Client-1 Legal Entity Name|= |CITIGROUP INC.|AND|
     |Document Type|= |DN|null|
+    Then User clicks on Apply
     And Verify the Total Record Count
     |1|

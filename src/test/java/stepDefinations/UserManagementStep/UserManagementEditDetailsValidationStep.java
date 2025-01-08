@@ -25,9 +25,10 @@ public class UserManagementEditDetailsValidationStep {
         userManagementPageObject.searchUser(users);
         userManagementPageObject.clickEditDeatils_btn();
     }
+
     @Then("User will see all the information")
-    public void user_will_see_all_the_information()  {
-        userManagementEditDetailsPageObject.userInformation();
+    public void user_will_see_all_the_information(DataTable table)  {
+        userManagementEditDetailsPageObject.userInformation(table);
     }
     @Then("^User can see Active in Active toggle button$")
     public void user_can_see_active_in_active_toggle_button(){
