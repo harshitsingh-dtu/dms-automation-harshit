@@ -1,8 +1,8 @@
 @currencygroup @CurrencygroupValidationworkflow
-@Regression @Sanity
+@Regression
 Feature: Workflow of Currency group update screen
 
-  @TC=1341 @TC=6138
+  @TC=1341 @TC=6138 @Sanity
   Scenario: User is able to create new currency group
     Given User is on the Currency screen
     When User go to create new group screen
@@ -20,7 +20,7 @@ Feature: Workflow of Currency group update screen
     And User will submit the changes
     Then User will check the notification for create currency group
 
-    @TC-1341 @TC=6138
+    @TC-1341 @TC=6138 @Sanity
     Scenario: User is able to create new currency pair group
     Given User is on the Currency pair screen
     When User go to create new group screen

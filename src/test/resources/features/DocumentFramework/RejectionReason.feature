@@ -3,7 +3,7 @@
 
 Feature: Reject Document FrameWork with Rejection reason and validate same
 
-  @Sanity @TC=6627 @TC=6793 @TC=6794 @TC=6579 @TC=6581 @TC=6595
+  @TC=6627 @TC=6793 @TC=6794 @TC=6579 @TC=6581 @TC=6595
   Scenario: User creates a DN DocumentFramework and reject it
     Given User is on Document Framework Page
     Then User creates a document framework through API

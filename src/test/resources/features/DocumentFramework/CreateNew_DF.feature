@@ -3,7 +3,7 @@
 
 Feature: Workflow for Create,Edit,Delete Document FrameWork
 
-  @TC=6599 @TC=6574 @TC=6576 @TC=6599 @TC6602 @Sanity
+  @TC=6599 @TC=6574 @TC=6576 @TC=6599 @TC6602
   Scenario: User creates a DN DocumentFramework and approves it
     Given User is on Document Framework Page
     Then User creates a document framework through API
@@ -51,3 +51,4 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork
     And User is able to check the notification for terminated DF
     Then User is able to check the notification for approved DF
     Then User will check the notification for in approval DF
+

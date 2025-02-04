@@ -29,6 +29,10 @@ public class DocumentTemplateUpdateStep extends PageObject {
         documentTemplateUpdatePageObject.checkEnforcementRulesForAmendment();
         documentTemplateUpdatePageObject.checkEnforcementRulesFortermination();
     }
+    @And("^User validate enforcement rules screen is visible$")
+    public void user_validate_enforcement_rules() throws Throwable {
+        documentTemplateUpdatePageObject.getFornewdocument_txt().waitUntilVisible().isDisplayed();
+    }
     @And("^click submit for document template$")
     public void click_submit_for_document_template() throws Throwable {
         documentTemplateUpdatePageObject.clickSubmit_btn();

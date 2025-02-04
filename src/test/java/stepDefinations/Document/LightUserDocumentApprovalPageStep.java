@@ -27,10 +27,7 @@ public class LightUserDocumentApprovalPageStep extends PageObject {
     public void user_is_able_to_approve_the_document_with_approval_workflow_with_lite_user() {
         documentCreateNewPageObject.clickSelectApprovalWorkflow();
     }
-    @Then("User is able to fill the enforcement rules")
-    public void user_is_able_to_fill_the_enforcement_rules() {
-        documentCreateNewPageObject.clickSelectEnforcementRules();
-    }
+
     @Then("User preview and submit the Document")
     public void user_preview_and_submit_the_document() {
         documentCreateNewPageObject.clickPreviewAndSubmit();

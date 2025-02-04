@@ -131,7 +131,30 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade approved_DF_Notification;
     @FindBy(xpath = "(//div[@class='list'])[2]/span")
     private WebElementFacade Draft_DF_Notification;
-
+    @FindBy(xpath = "//div[text()='Master Agreement ISDA']")
+    private WebElementFacade MSDA_text;
+    @FindBy(xpath = "//div[text()='Master Agreement ISDA']/..//input[@value='Select Date']")
+    private WebElementFacade MSDA_date_input;
+    @FindBy(xpath = "(//div[@class='react-datepicker__week'])[1]/div[1]")
+    private WebElementFacade date_selection;
+    @FindBy(xpath = "//div[text()='Master Agreement Give-up']")
+    private WebElementFacade MasterGiveUp_text;
+    @FindBy(xpath = "//div[text()='Master Agreement Give-up']/..//input[@value='Select Date']")
+    private WebElementFacade MasterGiveUp_date_input;
+    @FindBy(xpath = "//div[text()='EMTA']")
+    private WebElementFacade EMTA_text;
+    @FindBy(xpath = "//div[text()='EMTA']/..//input[@value='Select Date']")
+    private WebElementFacade EMTA_date_input;
+    @FindBy(xpath = "//input[@value='Select Date']")
+    private WebElementFacade selectDatetext;
+    @FindBy(xpath = "//div[@role='alert']")
+    private WebElementFacade toastMessage_alert;
+    @FindBy(xpath = "(//div[text()='EMTA'])[2]")
+    private WebElementFacade EMTA_text_inPDF;
+    @FindBy(xpath = "(//div[text()='Master Agreement Give-Up'])[2]")
+    private WebElementFacade MasterGiveUp_text_inPDF;
+    @FindBy(xpath = "(//div[text()='Master Agreement ISDA'])[2]")
+    private WebElementFacade ISDA_text_inPDF;
 
 
     public void filterAndSelectColumnValues_DF(DataTable table)

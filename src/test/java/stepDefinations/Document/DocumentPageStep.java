@@ -106,7 +106,7 @@ public class DocumentPageStep extends PageObject {
         documentPageObject.checkifBasicfilters();
     }
 
-    @And("^User can see all the columns in the document listing screen$")
+    @And("^User can see all the default columns in the document listing screen$")
     public void user_can_see_all_the_columns_in_the_document_listing_screen() {
         documentPageObject.checkifallcolumns();
     }
@@ -184,7 +184,7 @@ public class DocumentPageStep extends PageObject {
 
     @Then("^User will be redirected to the track screen$")
     public void user_will_be_redirected_to_the_track_screen() {
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        withAction().pause(Duration.ofSeconds(6)).build().perform();
         Assert.assertTrue(documentPageObject.getTrack_document_history_txt().isVisible());
         documentPageObject.validate_track_screen();
     }

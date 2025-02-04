@@ -65,3 +65,17 @@ Scenario: User creates a draft document from DocumentFramework
 #    Given User rights data into the file
 #    |TC ID|
 #    |TC-API  |
+
+@DraftDF
+Scenario: Validating General Terms date in DF
+    Given User is on Document Framework Page
+    And Click on create New Document Framework button
+    And validate the document type value as DN
+    Then User select acting as
+        | Acting As |
+        | PB        |
+    And User select the LEIs
+        |PB Name       |Osttra          |
+        |EB Name       |ABC ARBITRAGE   |
+    Then User clicks on Next button
+    Then User clicks on Cancel button

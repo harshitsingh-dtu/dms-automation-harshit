@@ -7,11 +7,23 @@ Below are the minimum requirements to make this framework up & running:
     E.g.  tags = "@addyouTagHere"
 4) To Run TestCases, run the following lifecycle configurations of maven in the order mentioned:
     a) clean
-    b) compile
+    b) test
     c) verify
-5) Firstly, run the scripts with Tag @MR followed by @PRF because the scripts with @MR tag are creating data for some scripts in @PRF.
+
+For Sanity:
+    1)Update the tag in "UserManagementRunner.java" under "tags":
+          tags = "@Sanity"
+    2) Update the cookies.json file under src/test/java/resources with latest
+
+    3) To Run TestCases, run the following lifecycle configurations of maven in the order mentioned:
+           a) clean
+           b) test
+           c) verify
+    4) Click on the index.html report link to see results.
 
 Note:
-1) In Order to run on specific environment add the following in the vm arguments of the configuration:
+1) For a new Environment, run the scripts with Tag @Global_OTs, @Global_MRs followed by respective feature files because the OTs & MRs are creating data for other scripts.
+
+2) In Order to run on specific environment add the following in the vm arguments of the configuration:
     E.g. -Denvironment=qa
-2) "maven verify" will run the Testcases & will generate the index.html report.
+

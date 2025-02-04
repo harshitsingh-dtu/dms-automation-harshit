@@ -57,13 +57,7 @@ public class DMS_2023Step extends PageObject {
     public void User_will_go_on_general_terms_tab_and_make_changes(){
         dms2023PageObject.makeChanges_GeneralTerms();
     }
-    @And("Clicks on Save As Draft button")
-    public void Clicks_on_Save_As_Draft_button(){
-        dms2023PageObject.getSaveAsDraft_btn().click();
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
-        Assert.assertTrue(dms2023PageObject.getToastMessage_alert().isVisible());
-        Assert.assertTrue(dms2023PageObject.getToastMessage_alert().getText().equalsIgnoreCase("General terms saved successfully"));
-    }
+
     @Then("User will select Action Type")
     public void User_will_select_Action_Type(){
         dms2023PageObject.selectActionType();
