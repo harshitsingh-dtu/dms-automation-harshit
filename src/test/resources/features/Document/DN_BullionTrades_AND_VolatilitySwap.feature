@@ -29,7 +29,7 @@ Feature: Validating Bullion Trades & Volatility Swap (Dataset is getting created
     Then User validate the list of currencies for bullion
     Then User clicks on Currencies-Pair and validates the values
 
-  @TC=6258 @TC=6249 @TC=6250 @TC=6251 @TC=6258
+  @TC=6258 @TC=6249 @TC=6250 @TC=6251 @TC=6258 @TC=6232
   Scenario: Validate preview/view as pdf of Bullion products & currency/currency pair for DN or 4 Ways doc type.
     Given User is on the all document screen
     And user will select Column Values on Document listing screen
@@ -145,7 +145,7 @@ Feature: Validating Bullion Trades & Volatility Swap (Dataset is getting created
     Then User clicks on Preview of DF
     And User validates the BullionTrade and Volatility Swap in view as PDF
 
-  @TC-6260
+  @TC-6260 @TC=6207 @TC=6235
   Scenario: Verify Advance Filter screen
     Given User is on the all document screen
     And User will click on Apply More Filters

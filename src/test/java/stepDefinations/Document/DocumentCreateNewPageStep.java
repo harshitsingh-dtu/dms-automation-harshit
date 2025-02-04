@@ -411,6 +411,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User clicks on Auth Scope Tab in Final Preview")
     public void user_click_on_Auth_Scope_inPReview() {
         documentCreateNewPageObject.getAuthScope_InPreview().waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
 
     @Then("User clicks on Expand Icon")
@@ -459,11 +460,20 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(documentCreateNewPageObject.getLimitscope_tabInPreview().isVisible());
         documentCreateNewPageObject.getLimitscope_tabInPreview().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
     @Then("User select limits in Limit Scope")
     public void user_select_limits_in_limit_scope() {
         documentCreateNewPageObject.clickSelectLimitScope();
     }
+
+    @Then("User validates Bullion Trades in Preview")
+    public void BullionTrades_inPreview() {
+        Assert.assertTrue(documentCreateNewPageObject.getBullionTrade_includeMetals().isPresent());
+        Assert.assertTrue(documentCreateNewPageObject.getBullionTrade_excludeMetals().isPresent());
+        Assert.assertTrue(documentCreateNewPageObject.getBullionTrade_OnlyMetals().isPresent());
+    }
+
     @Then("User will input Calculation Type")
     public void user_will_input_calculation_type(DataTable table) {
         documentCreateNewPageObject.clickSelectCalculationType(table);
@@ -487,6 +497,19 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User will input Exclude CLS from calculation")
     public void user_will_input_exclude_cls_from_calculation(DataTable table) {
         documentCreateNewPageObject.clickSelectExcludeCLS(table);
+    }
+    @Then("User enters values in Copied limit line")
+    public void user_enters_values_in_copied_line(DataTable table) {
+        documentCreateNewPageObject.copyLimitLine(table);
+    }
+    @Then("User click on save icon for limit line")
+    public void click_On_Save_Icon() {
+        documentCreateNewPageObject.getSave_Icon().click();
+    }
+    @And("User validates limit scope saved successfully is displayed")
+    public void GeneralTermsNotification(){
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getToastMessage_alert().getText().equalsIgnoreCase("General terms saved successfully"));
     }
     @Then("User enter Bullion Trades in Limit Scope")
     public void user_will_enterBullionTrade(List<String> bullion) {
@@ -712,6 +735,10 @@ public class DocumentCreateNewPageStep extends PageObject {
     @When("User validates the DN document on listing screen")
     public void ValidateDocument() {
         Assert.assertTrue(documentCreateNewPageObject.getDN_doc_Listing_screen().isVisible());
+    }
+    @When("User validates the 4Way document on listing screen")
+    public void Way4_ValidateDocument() {
+        Assert.assertTrue(documentCreateNewPageObject.getWay4_doc_Listing_screen().isVisible());
     }
     @When("User validates the Bullion in Limit Line in Preview in DF")
     public void BullionLimitLineIn_DF() {

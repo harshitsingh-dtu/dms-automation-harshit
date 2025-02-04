@@ -111,10 +111,24 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade Limitscope_tabInPreview;
     @FindBy(xpath = "//div[text()='Calculation Type']//following-sibling::div//child::input")
     private WebElementFacade calculationType_tab;
-    @FindBy(xpath = "//*[@placeholder='Limit value']")
+    @FindBy(xpath = "//*[@placeholder='$ Limit value']")
     private WebElementFacade limitValue_tab;
+    @FindBy(xpath = "//*[@placeholder='Limit value']")
+    private WebElementFacade limitValue_tab_copy;
+
+    @FindBy(xpath = "//td[text()='include metals']")
+    private WebElementFacade BullionTrade_includeMetals;
+    @FindBy(xpath = "//td[text()='only metals']")
+    private WebElementFacade BullionTrade_OnlyMetals;
+    @FindBy(xpath = "//td[text()='exclude metals']")
+    private WebElementFacade BullionTrade_excludeMetals;
+
+    @FindBy(xpath = "//*[@title='Save']")
+    private WebElementFacade Save_Icon;
     @FindBy(xpath = "//div[text()='Netting Type']//following-sibling::div//child::input")
     private WebElementFacade nettingType_tab;
+    @FindBy(xpath = "//input[contains(@value, 'Metals')]")
+    private WebElementFacade BullionTradeCopied;
     @FindBy(xpath = "//div[text()='Delta']//following-sibling::div//child::input")
     private WebElementFacade delta_tab;
     @FindBy(xpath = "//div[text()='Product family']//following-sibling::div//child::input")
@@ -123,6 +137,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade excludeCLS_tab;
     @FindBy(xpath = "//button[text()=\"Add Limit\"]")
     private WebElementFacade addLimit_btn;
+
     @FindBy(xpath = "//button[text()=\"Preview & Submit\"]")
     private WebElementFacade previewAndSubmit_tab;
     @FindBy(xpath = "//button[text()='Reset current changes']")
@@ -326,6 +341,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade docVersionID_Edit;
     @FindBy(xpath = "//div[contains(text(),'DN-')]")
     private WebElementFacade DN_doc_Listing_screen;
+    @FindBy(xpath = "//div[contains(text(),'4W-')]")
+    private WebElementFacade Way4_doc_Listing_screen;
     @FindBy(xpath = "//*[text()='Document type']//parent::div//div[2]//div[@class='info-label hsize']")
     private WebElementFacade docType_Edit;
     @FindBy(xpath = "//*[text()='Allowed currencies']//parent::div//div[2]//div[@class='info-label hsize']")
@@ -347,6 +364,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     @FindBy (xpath = "//div[text()='Bullion Trades']/..//input")
     private WebElementFacade BullionTrade_inputField;
 
+    @FindBy(xpath = "//div[@role='alert']")
+    private WebElementFacade toastMessage_alert;
     @FindBy(xpath = "//button[text()='Enforcement Rules for DN']")
     private WebElementFacade enforcementRuleTab_documentTemplateScreen;
     @FindBy(xpath = "//div[text()='For new document']")
@@ -926,6 +945,19 @@ public class DocumentCreateNewPageObject extends PageObject {
             Assert.fail();
         }
     }
+    public void copyLimitLine(DataTable ExcludeCLS){
+        List<Map<String, String>> data = ExcludeCLS.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            limitValue_tab_copy.waitUntilVisible().click();
+            typeInto(limitValue_tab_copy,dataTable.get("Limit Value"));
+            withAction().moveToElement(BullionTradeCopied).click().sendKeys(dataTable.get("Bullion Trades")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        }catch (Exception e){
+            log.error("Unable to input Exclude CLS-->"+e);
+            Assert.fail();
+        }
+    }
 
     public void clickPreviewAndSubmit(){
         previewAndSubmit_tab.waitUntilVisible().click();
@@ -985,6 +1017,8 @@ public class DocumentCreateNewPageObject extends PageObject {
         Assert.assertEquals("Enforced",doc_status);
     }
     public void validate_document_status(){
+        status.click();
+        status.clear();
         status.waitUntilVisible();
     }
     public void CheckDocumentTerms(){

@@ -1,5 +1,5 @@
 @DocumentCreation @Regression
-@document_type=4-way @Sanity
+@document_type=4-way
 Feature: Workflow for Create New Document
 
 @TC=2482 @TC=2495 @TC=2498 @TC=1748 @TC=6248
@@ -119,3 +119,79 @@ Scenario: User copies the above document.
     Then User validates the notification for Document Termination
     And Click on notification bell icon
     Then Check if User will be able to see notification in the dialogue box for terminating the document
+
+  @DraftDocument4Way
+  Scenario: User creates a 4way document, enforce it and searches via query for bullion trade
+    Given User is on Document Page
+    When User clicks on Create New Document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | 4 Way         | PB        |
+    Then User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
+      | Prime Broker 1 | Clients 1    | Prime Broker 2 |Clients 2     |
+      |Osttra          |Osttra        |  ABC ARBITRAGE |ABC ARBITRAGE |
+    Then User clicks on Next button
+    Then User will use drag and drop PB1 to approval Seq 1 in DF
+    Then User clicks on Next button
+    Then User select rules in Enforcement rule
+    And User clicks on Limit Scope
+    And User will input Calculation Type
+      |Calculation Type|
+      |DSL|
+    And User will input Limit Value
+      |Limit Value|
+      |999999999999999|
+    And User will input Netting Type
+      |Netting Type|
+      |Greater L/S |
+    Then User will input Product family
+      |Product Family|
+      | Bullion      |
+    Then User will input Delta
+      |Delta|
+      |Yes  |
+    Then User enter Bullion Trades in Limit Scope
+      |Exclude Metals|
+    Then User will input Exclude CLS from calculation
+      |Exclude CLS|
+      |Yes        |
+    And User clicks on copy icon for lines to be copied
+    And User enters values in Copied limit line
+    |Limit Value|Bullion Trades|
+    |25697456    |Include Metals|
+    And User click on save icon for limit line
+    And User clicks on copy icon for lines to be copied
+    And User enters values in Copied limit line
+      |Limit Value|Bullion Trades|
+      |1          |Only Metals|
+    And User click on save icon for limit line
+    And User clicks on Save As Draft button
+    And User validates limit scope saved successfully is displayed
+
+  @TC=6200 @TC=6240 @TC=6243
+  Scenario: User creates a 4way document, enforce it and searches via query for bullion trade
+    Given User is on Document Page
+    And User can see Add Edit query button
+    And User will click on the Add Edit query button
+    And User will be redirected to Add Edit query screen
+    When User gives the unique query name on Add Edit screen
+      |query name|
+      |Automation_Regression|
+    And User clicks on Add query block
+    And User performs multiple Add query block
+      |field|operator|value|condition|
+      |Document Status |=       |Draft |AND|
+      |Prime Broker 1 |= |OSTTRA  |AND|
+      |Prime Broker 2 |= |ABC ARBITRAGE|AND|
+      |Limit Value    |= |999999999999999|AND|
+      |Bullion Trades |= |only metals|null|
+    Then User clicks on save and apply
+    Then User validates the 4Way document on listing screen
+    And User clicks on edit icon
+    Then User clicks on Preview & Submit tab
+    Then User clicks on Limit Scope Tab in Final Preview
+    Then User validates Bullion Trades in Preview
+    And User clicks on Auth Scope Tab in Final Preview
+    And User clicks on view as PDF button
+    And User validates Bullion Trades in Preview
+

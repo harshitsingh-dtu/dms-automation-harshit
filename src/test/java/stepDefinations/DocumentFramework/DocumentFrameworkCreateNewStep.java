@@ -27,6 +27,11 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getDocument_Framework_Page().isDisplayed());
     }
+    @ And("Validate User is on Document Framework Screen")
+    public void Validate_user_is_on_document_Framework_page() {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        Assert.assertTrue(DocumentFrameworkPageObject.getDocument_Framework_Page().isDisplayed());
+    }
     @And("Click on create New Document Framework button")
     public void click_on_create_new_document_framework(){
         DocumentFrameworkPageObject.getCreate_New_DF().click();
@@ -149,6 +154,41 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     public void generalTerms_DF(){
         Assert.assertTrue(DocumentFrameworkPageObject.getGeneralTerms_for_DN_Preview().waitUntilVisible().isVisible());
     }
+    @And("User validates ISDA dates is visible and select random date")
+    public void generalTerms_ISDADate(){
+        Assert.assertTrue(DocumentFrameworkPageObject.getMSDA_text().waitUntilVisible().isVisible());
+        DocumentFrameworkPageObject.getMSDA_date_input().click();
+        DocumentFrameworkPageObject.getDate_selection().click();
+    }
+    @And("User validates MasterAgreement dates is visible and select random date")
+    public void generalTerms_MasterAgreement(){
+        Assert.assertTrue(DocumentFrameworkPageObject.getMasterGiveUp_text().waitUntilVisible().isVisible());
+        DocumentFrameworkPageObject.getMasterGiveUp_date_input().click();
+        DocumentFrameworkPageObject.getDate_selection().click();
+    }
+    @And("User validates EMTA dates is visible and select random date")
+    public void generalTerms_EMTA(){
+        Assert.assertTrue(DocumentFrameworkPageObject.getEMTA_text().waitUntilVisible().isVisible());
+        DocumentFrameworkPageObject.getEMTA_date_input().click();
+        DocumentFrameworkPageObject.getDate_selection().click();
+    }
+    @And("User validates the Dates in preview screen")
+    public void generalTerms_dates(){
+        Assert.assertTrue(DocumentFrameworkPageObject.getEMTA_text().waitUntilVisible().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getMasterGiveUp_text().waitUntilVisible().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getMSDA_text().waitUntilVisible().isVisible());
+    }
+    @When("User validates the Dates in Preview in DF in view as PDF")
+    public void BullionTradeInPDF_InDF() {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", DocumentFrameworkPageObject.getEMTA_text_inPDF());
+        Assert.assertTrue(DocumentFrameworkPageObject.getEMTA_text_inPDF().isDisplayed());
+        Assert.assertTrue(DocumentFrameworkPageObject.getMasterGiveUp_text_inPDF().isDisplayed());
+        Assert.assertTrue(DocumentFrameworkPageObject.getISDA_text_inPDF().isDisplayed());
+    }
+    @And("User validates select date is visible")
+    public void selectDate_isVisible(){
+        Assert.assertTrue(DocumentFrameworkPageObject.getSelectDatetext().isDisplayed());
+    }
     @And("User validates the Auth Scope")
     public void AuthScope_DF(){
         Assert.assertTrue(DocumentFrameworkPageObject.getAuthScope_for_DN_Preview().waitUntilVisible().isVisible());
@@ -217,6 +257,11 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getApproved_DF_Notification().getText().contains("DF-"));
         Assert.assertTrue(DocumentFrameworkPageObject.getDraft_DF_Notification().getText().contains("DF-"));
+    }
+    @And("validate General Terms saved successfully message is displayed")
+    public void GeneralTermsNotification(){
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        Assert.assertTrue(DocumentFrameworkPageObject.getToastMessage_alert().getText().equalsIgnoreCase("Limit scope updated successfully"));
     }
 
 }

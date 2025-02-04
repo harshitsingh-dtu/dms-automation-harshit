@@ -55,9 +55,6 @@ public class DMS_2023PageObject extends PageObject {
     @FindBy(xpath = "//button[text()='Save as Draft']")
     private WebElementFacade SaveAsDraft_btn;
 
-    @FindBy(xpath = "//div[@role='alert']")
-    private WebElementFacade toastMessage_alert;
-
     @FindBy(xpath = "//div//label[text()='Action type']//following::input")
     private WebElementFacade select_ActionType;
 

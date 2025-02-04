@@ -1,9 +1,9 @@
 @DocumentFramework @Regression
-@Notification
+@Notification @GeneralTermsValidation
 
 Feature: Notifications for Document FrameWork actions
 
-@TC=6573 @TC=6575
+@TC=6573 @TC=6575 @Sanity
 Scenario: Validate if restriction is created and in Draft state then the in app notification is send
   Given User is on Document Framework Page
   And Click on create New Document Framework button
