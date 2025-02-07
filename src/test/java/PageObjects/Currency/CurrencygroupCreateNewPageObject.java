@@ -1,5 +1,6 @@
 package PageObjects.Currency;
 
+import PageObjects.DocumentTemplate.DocumentTemplateCreatePageObject;
 import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;
 import lombok.Data;
@@ -51,10 +52,11 @@ public class CurrencygroupCreateNewPageObject extends PageObject {
     }
     public void typesgrpname(List<String> currencygroupname){
         try {
+            StringBuilder randomStr =  DocumentTemplateCreatePageObject.randomStringGenerator();
             groupname.waitUntilVisible();
             groupname.clear();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-            withAction().moveToElement(groupname).click().sendKeys(currencygroupname.get(1)+ LocalDate.now()).build().perform();
+            withAction().moveToElement(groupname).click().sendKeys(currencygroupname.get(1)+ LocalDate.now()+randomStr).build().perform();
 //            +java.time.LocalTime.now()
         }catch (Exception e){
             log.error("Not able to type in the group name");

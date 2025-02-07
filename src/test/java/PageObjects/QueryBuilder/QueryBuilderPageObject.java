@@ -85,8 +85,8 @@ public class QueryBuilderPageObject extends PageObject {
     private WebElementFacade currenciesTab;
     @FindBy(xpath = "//button[text()='Currencies pair']")
     private WebElementFacade currenciesPairTab;
-    @FindBy(xpath = "//div[text()='Select currencies']")
-    private WebElementFacade selectCurrencies;
+    @FindBy(xpath = "//div[text()='Available currencies']")
+    private WebElementFacade AvailableCurrencies;
     @FindBy(xpath = "//div[text()='Selected currencies']")
     private WebElementFacade selectedCurrencies;
     @FindBy(xpath = "//h4[text()='Limit Scope']")
@@ -225,7 +225,7 @@ public class QueryBuilderPageObject extends PageObject {
         authCurrencies.waitUntilVisible();
         currenciesTab.waitUntilVisible();
         currenciesPairTab.waitUntilVisible();
-        selectCurrencies.waitUntilVisible();
+        AvailableCurrencies.waitUntilVisible();
         selectedCurrencies.waitUntilVisible();
         //Limit Scope
         calculationTypeLabel.waitUntilVisible();

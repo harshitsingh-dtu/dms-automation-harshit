@@ -11,6 +11,7 @@ import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 
 import java.time.Duration;
@@ -216,16 +217,16 @@ public class DMS_1570PageObject extends PageObject {
     @FindBy(xpath = "//div[text()='Participants']")
     private WebElementFacade Participants_text;
 
-    @FindBy(xpath = "//div[@class='drag-box  '][text()='Initiator']")
+    @FindBy(xpath = "//div[@class='drag-box onDrag  '][text()='Initiator']")
     private WebElementFacade Initiator_button;
 
-    @FindBy(xpath = "//div[@class='drag-box  '][text()='Prime Broker - 1']")
+    @FindBy(xpath = "//div[@class='drag-box onDrag  '][text()='Prime Broker - 1']")
     private WebElementFacade PrimeBroker1_button;
 
-    @FindBy(xpath = "//div[@class='drag-box  '][text()='Executing Broker - 1']")
+    @FindBy(xpath = "//div[@class='drag-box onDrag  '][text()='Executing Broker - 1']")
     private WebElementFacade ExecutingBroker1_button;
 
-    @FindBy(xpath = "//div[@class='drag-box  '][text()='Client - 1']")
+    @FindBy(xpath = "//div[@class='drag-box onDrag  '][text()='Client - 1']")
     private WebElementFacade Client1_button;
 
     @FindBy(xpath = "//table[@class='workflow-table']")
@@ -1330,6 +1331,7 @@ public class DMS_1570PageObject extends PageObject {
                 Assert.assertTrue(foramendment_ScheduleRadio.isVisible());
                 foramendment_ScheduleRadio.waitUntilClickable().click();
                 withAction().pause(Duration.ofSeconds(3)).build().perform();
+                ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView(true);", valuefor_foramendment_Schedule);
                 Assert.assertTrue(valuefor_foramendment_Schedule.isVisible());
                 valuefor_foramendment_Schedule.waitUntilClickable().click();
 //                valuefor_foramendment_Schedule.clear();

@@ -8,15 +8,15 @@ Feature: Workflow of Currency group update screen
     When User go to create new group screen
     And User types the group name
       | group name    |
-      |test_auto_|
+      |Automation_Sanity_|
     And User types the organization name
       |organisation name|
       |OSTTRA|
     And User will search for the currency and select them
       |currency list|
-      |BDT|
-      |AFN|
-      |ALL|
+      |BBD|
+      |AUD|
+      |KZT|
     And User will submit the changes
     Then User will check the notification for create currency group
 
@@ -26,14 +26,14 @@ Feature: Workflow of Currency group update screen
     When User go to create new group screen
     And User types the currency pair group name
       | group name         |
-      | test_auto_pair_|
+      | Automation_Sanity_pair_|
     And User types the organization name
       |organisation name|
       |OSTTRA|
     And User will search for the currency pair and select them
       |currency list|
       |AUD-DKK|
-      |AUD-ISk|
+      |AUD-ISK|
       |AUD-JPY|
     And User will submit the changes
     Then User will check the notification for create currency group

@@ -1,10 +1,8 @@
 @Regression
 @USP_rider
-@document_type=4-way
-
 Feature: Validation of USP rider flow
 
-@TC-2332 @Sanity
+@TC-2332 @TC-5910 @Sanity
 Scenario: Validate User is able to create USP Rider template With only mandatory fields
 Given User is on USP Rider Template screen
 When User is redirected to USP Rider Template listing screen

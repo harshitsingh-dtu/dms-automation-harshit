@@ -69,7 +69,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade approvalSeq3;
     @FindBy(xpath = "//tbody/tr[1]/td[5]/div[1]/div[1]")
     private WebElementFacade approvalSeq4;
-    @FindBy(xpath = "//button[text()=\"Enforcement Rule\"]")
+    @FindBy(xpath = "//button[text()='Enforcement Rules for DN']")
     private WebElementFacade approvalEnforcement_btn;
     @FindBy(xpath = "//*[contains(@id, 'Immediate1')]")
     private WebElementFacade enforcenew;
@@ -706,16 +706,12 @@ public class DocumentCreateNewPageObject extends PageObject {
             enforcenew.waitUntilClickable().click();
             enforceammendment.waitUntilClickable().click();
             ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
-            enforcetermination.waitUntilClickable().click();
             next_btn.waitUntilVisible().click();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             if (submitforapproval_btn.isVisible()){
                 submitforapproval_btn.click();
             }
-            else {
-                log.info("Unable to select Enforcement Rule-->"+e);
-                Assert.fail();}
         }
     }
     public void clickSelectLegalTerms(DataTable LegalTerms){

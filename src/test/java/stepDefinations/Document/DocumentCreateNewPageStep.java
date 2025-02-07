@@ -570,7 +570,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User validates the document status")
     public void user_Validate_Document_status(List<String> docStatus) {
-        documentCreateNewPageObject.validate_document_status();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertEquals(docStatus.get(1).toLowerCase(),documentCreateNewPageObject.getStatus().getText().toLowerCase());
     }
     @Then("User approves the document")

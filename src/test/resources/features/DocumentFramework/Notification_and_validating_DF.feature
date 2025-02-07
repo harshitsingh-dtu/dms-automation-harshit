@@ -1,9 +1,9 @@
 @DocumentFramework @Regression
-@Notification @GeneralTermsValidation
+@Notification_and_validating_DF @GeneralTermsValidation
 
 Feature: Notifications for Document FrameWork actions
 
-@TC=6573 @TC=6575 @Sanity
+@TC=6573 @TC=6575
 Scenario: Validate if restriction is created and in Draft state then the in app notification is send
   Given User is on Document Framework Page
   And Click on create New Document Framework button
@@ -79,6 +79,7 @@ Scenario: Validate if restriction is created and in Draft state then the in app 
     Then User validates the Auth Scope
     Then User validates the limit scope
 
+  @Resetting_Data
   Scenario: Resetting the above data
       Given User is on Document Framework Page
       And user will select Column Values on Document Framework screen
