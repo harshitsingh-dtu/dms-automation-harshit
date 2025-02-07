@@ -1,7 +1,5 @@
 @Regression
 @USP_rider
-@document_type=4-way
-
 Feature: Validation of USP rider creation
 
 
@@ -201,8 +199,8 @@ Feature: Validation of USP rider creation
     Then Verify only Apply USP Rider is present under action type column
 
 
-  @TC-2727 @Sanity
-  Scenario:Verify update journey when clicked Yes on pop-up after submit button
+#  @TC-2727 @TC-6165  @Sanity
+  Scenario:Verify update journey when clicked Yes on pop-up after submit button -Bulk Request Screen
     Given User is on document screen
     And Click on USP rider template tab under Groups & Template tab
     And select one usp template with impacted documents
@@ -215,8 +213,8 @@ Feature: Validation of USP rider creation
     And Click on Submit button on lite user alert screen
     Then Verify user is on bulk request screen
 
-  @Sanity @TC-2596 @TC-2594
-  Scenario:Verify USP rider update functionality
+  @Sanity @TC-2596 @TC-2594 @TC-5912
+  Scenario:Verify USP rider update functionality - Enforced Document
     Given Click on USP rider template tab under Groups & Template tab
    Then Select doc type on USP listing screen
     |filters|

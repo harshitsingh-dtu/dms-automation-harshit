@@ -1,4 +1,5 @@
-@documenttemplate1
+@Regression
+@documenttemplate @DocumentTemplateCreateWorkflow
 
 Feature: Document template create new template workflows
 
@@ -43,10 +44,11 @@ Feature: Document template create new template workflows
     And user will click on next button and redirected Update screen of Template screen
     And user will able to see Document Template information and Approval Workflow tab Enforcement Rules tab Legal Terms tab Discard  button Save as Draft button Next button
     And user is able to see approval workflow tab and their respective information
-    And User will Drag participants and arrange them in approval sequence correspondence to their document action
-      |Participants      |Document_Action           |Approval_sequence|
-      |Prime Broker - 1  |New Document              |1                |
-      |Initiator         |Edit Approval Workflow    |1                |
+#    And User will Drag participants and arrange them in approval sequence correspondence to their document action
+#      |Participants      |Document_Action           |Approval_sequence|
+#      |Prime Broker - 1  |New Document              |1                |
+#      |Initiator         |Edit Approval Workflow    |1                |
+    Then User will use drag and drop PB1 to approval Seq 1 in DF
     And user will click on next button and redirected to Enforcement rule tab
     And User will select Enforcement rule for new document for amendment and for termination
       |For new document   |For amendment      |value |Duration |

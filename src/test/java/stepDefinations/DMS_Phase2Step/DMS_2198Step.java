@@ -274,12 +274,12 @@ public class DMS_2198Step extends PageObject {
         dms2198PageObject.getSubmit_btn().waitUntilEnabled();
         dms2198PageObject.getSubmit_btn().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(dms2198PageObject.getUSPTemplateCreate_toastMessage().isVisible());
     }
 
     @Then("User should be redirected to USP Rider Template listing screen and success message of creation should be visible")
     public void User_should_be_redirected_to_USP_Rider_Template_listing_screen_and_success_message_of_creation_should_be_visible() {
-        Assert.assertTrue(dms2198PageObject.getUSPTemplateCreate_toastMessage().isVisible());
-        withAction().pause(Duration.ofSeconds(7)).build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         if (dms2198PageObject.getAlertPopup().isVisible()) {
             dms2198PageObject.getAlertPopup_NoBtn().click();
         }

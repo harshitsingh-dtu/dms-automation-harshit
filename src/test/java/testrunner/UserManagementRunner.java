@@ -9,7 +9,7 @@ import org.openqa.selenium.WebDriver;
 @CucumberOptions(features = "src/test/resources/features/",
         plugin = "pretty",
 //        tags = "@TC=6627",
-        tags = "@Sanity and @currencygroup",
+        tags = "@Sanity and @TC-5910",
         glue = "stepDefinations")
 public class UserManagementRunner extends PageObject {
 }
