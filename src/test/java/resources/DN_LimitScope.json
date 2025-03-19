@@ -13,6 +13,7 @@
         "isUpdated": false,
         "isDeleted": false,
         "error": false,
+        "isEnabled": true,
         "bullionTrades": "INCLUDE_METALS",
         "limitValue": 0
     }

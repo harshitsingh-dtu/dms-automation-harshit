@@ -45,6 +45,39 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     public void user_will_select_LEIsfor_the_filter(DataTable table){
         DocumentFrameworkPageObject.filterAndSelectColumnValues_DF(table);
     }
+    @And("User navigates to Associated Doc Count Column")
+    public void associated_doc_count_filter(){
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", DocumentFrameworkPageObject.getDF_AssociatedDocCount());
+        getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
+        Assert.assertTrue(DocumentFrameworkPageObject.getDF_AssociatedDocCount().isVisible());
+    }
+    @And("User click on Associated Doc Count")
+    public void click_on_Accociated_doc_count(){
+        Assert.assertTrue(DocumentFrameworkPageObject.getDF_AssociatedDocCountLink().isVisible());
+        DocumentFrameworkPageObject.getDF_AssociatedDocCountLink().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+    }
+    @And("User validates Associated Doc Count pop-up")
+    public void validate_Accociated_doc_count_pop_Up(){
+        Assert.assertTrue(DocumentFrameworkPageObject.getAssociated_Doc_Count_pop_up().isVisible());
+    }
+    @And("Validate the Components on Associated Doc Count Screen")
+    public void validate_Accociated_doc_count_Screen_Components(){
+        Assert.assertTrue(DocumentFrameworkPageObject.getDoc_Count_doc_id().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getDoc_Count_doc_Version_id().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getDoc_Count_doc_TypeId().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getDoc_Count_Updated_By().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getDoc_Count_Updated_On().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getDoc_Count_Status().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getDoc_Count_DataRow().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getAssociated_Doc_Search_with_DocID().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getAssociated_Doc_Search_with_DocVersionID().isVisible());
+    }
+    @And("User validates the Associated DNs tab")
+    public void validates_Associted_DN_button(){
+        Assert.assertTrue(DocumentFrameworkPageObject.getAssociatedDNs_Button().isVisible());
+    }
+
     @Then("User validates the Document Framework status as approved")
     public void user_refresh_and_Validate() {
         DocumentFrameworkPageObject.refresh_and_validateStatus();
@@ -202,6 +235,12 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         DocumentFrameworkPageObject.getCloseButton().click();
     }
+    @And("User validates Close button")
+    public void Validate_closeButton_DF(){
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(DocumentFrameworkPageObject.getCloseButton().isVisible());
+    }
+
     @And("User clicks on cross icon")
     public void crossIcon_DF(){
         DocumentFrameworkPageObject.getCrossIcon().click();
@@ -262,6 +301,16 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     public void GeneralTermsNotification(){
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getToastMessage_alert().getText().equalsIgnoreCase("Limit scope updated successfully"));
+    }
+    @And("User validates the Framework status")
+    public void Framework_status(List<String> DF_status){
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", DocumentFrameworkPageObject.getDF_Status());
+        getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
+        Assert.assertEquals(DF_status.get(1),DocumentFrameworkPageObject.getDF_status_Value().getText());
+    }
+    @And("User validates the searching functionality")
+    public void validates_searching_Functionality(){
+        Assert.assertTrue(DocumentFrameworkPageObject.ValidateSearchFunctionality());
     }
 
 }

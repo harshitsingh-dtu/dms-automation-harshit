@@ -7,7 +7,9 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
+import org.junit.Assert;
 
+import java.time.Duration;
 import java.util.List;
 
 public class CurrencygroupCreateStep extends PageObject {
@@ -61,6 +63,34 @@ public class CurrencygroupCreateStep extends PageObject {
     public void user_types_the_currency_pair_group_name(List<String> groupname){
         currencygroupCreateNewPageObject.typesgrpname(groupname);
 //        currencygroupCreateNewPageObject.selectcurrencypairgrp();
-
+    }
+    @And("User clicks on Currency group pair radio button")
+    public void user_click_currency_group_pair(){
+        Assert.assertTrue(currencygroupCreateNewPageObject.getCurrencypairgrp_radio().isVisible());
+        currencygroupCreateNewPageObject.getCurrencypairgrp_radio().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+    @And("User clicks on Currency group radio button")
+    public void user_click_currency_group(){
+        Assert.assertTrue(currencygroupCreateNewPageObject.getCurrencygrp_radio().isVisible());
+        currencygroupCreateNewPageObject.getCurrencypairgrp_radio().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+    @And("User validates deliverable and Non_deliverable on create currency group page")
+    public void deliverable_and_non_Deliverable_in_available_currencies(){
+        Assert.assertEquals(currencygroupCreateNewPageObject.getDeliverable().size(),2);
+        Assert.assertEquals(currencygroupCreateNewPageObject.getNon_deliverable().size(),2);
+    }
+    @And("User validates the currencies available")
+    public void available_currencies(){
+        Assert.assertEquals(currencygroupCreateNewPageObject.getAvailable_currencies().size(),89);
+    }
+    @And("User validates the available Bullion currencies for currency group pair")
+    public void available_Bullion_currencies_currency_group_pair(){
+        Assert.assertEquals(currencygroupCreateNewPageObject.getAvailable_currencies().size(),32);
+    }
+    @And("User validates the available Bullion currencies for currency group")
+    public void available_Bullion_currencies_currency_group(){
+        Assert.assertEquals(currencygroupCreateNewPageObject.getAvailable_currencies().size(),4);
     }
 }

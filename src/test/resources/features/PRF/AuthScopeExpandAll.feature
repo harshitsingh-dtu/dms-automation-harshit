@@ -16,7 +16,6 @@ Scenario: User creates a new document and verifies Expand/Collapse All functiona
     Then User clicks on Next button
     Then User select rules in Enforcement rule
     Then User clicks on Auth Scope Tab
-    Then User add Auth line in Auth Scope
     * User will select Auth Product Group
         | Auth Product Group |
         | TestAutomationAuth |
@@ -36,7 +35,7 @@ Scenario: User creates a new document and verifies Expand/Collapse All functiona
     And User validates CollapseAll button should not be there
     Then User Add Asset Class, Product Family, Product to the Auth Scope
         | Asset Class | Product Family | Product |
-        | FX          | Exotic Options | Future  |
+        | FX          | Exotic Options | Double Barrier  |
     And User adds Currencies
     * User will input Auth Tenor value
         | Auth Value |
@@ -62,7 +61,6 @@ Scenario: Validates the expand All functionality when all attributes are already
         |CHECKOUT PAYMENTS GROUP LIMITED |  Acuitas Group Holdings LLC    |
     Then User clicks on Next button
     Then User clicks on Auth Scope Tab
-    Then User add Auth line in Auth Scope
     * User will select Auth Product Group
         | Auth Product Group |
         | TestAutomationAuth |

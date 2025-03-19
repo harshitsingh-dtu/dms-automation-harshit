@@ -34,7 +34,7 @@ Scenario: User creates a draft document from DocumentFramework
 #    |TC ID|
 #    |TC-API  |
 
-@DocumentFrameworkCreation
+@DocumentFrameworkCreation2
 Scenario: User creates a DN DocumentFramework and approves it
     Given User is on Document Framework Page
     Then User creates a document framework through API
@@ -48,7 +48,27 @@ Scenario: User creates a DN DocumentFramework and approves it
         |PB Name       |Osttra               |
         |EB Name       |3G Fund, L.P.        |
     Then User clicks on edit icon
-    And User clicks on Preview & Submit tab
+    And User clicks on Auth Scope Tab
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+        | Asset Class | Product Family | Product |
+        | FX          | Exotic Options | Basket Option  |
+    And Click on + Add currencies
+    And User will search for the currency and select them
+        |currency list|
+        |AED|
+        |CLF|
+        |COP|
+        |CRC|
+        |ISK|
+    And User will submit the changes
+    * User will input Auth Tenor value
+        | Auth Value |
+        | 3          |
+    * User will select tenor in Auth Tenor
+        | Auth Tenor |
+        | Years      |
+    And User clicks on Add Auth Line
+    Then User clicks on Next button
     Then User Final Preview & Submit the Document
     And user will select Column Values on Document Framework screen
         |Column Name   |value                |
@@ -56,7 +76,7 @@ Scenario: User creates a DN DocumentFramework and approves it
         |EB Name       |3G Fund, L.P.        |
     Then User validates the Document Framework status as approved
 
-@DraftDocument
+@DraftDocument2
 Scenario: User creates a draft document from DocumentFramework
     When User creates a document through API
         |Payload path|
@@ -67,7 +87,7 @@ Scenario: User creates a draft document from DocumentFramework
 #    |TC-API  |
 
 @DraftDF
-Scenario: Validating General Terms date in DF
+Scenario: Creating Draft DF
     Given User is on Document Framework Page
     And Click on create New Document Framework button
     And validate the document type value as DN

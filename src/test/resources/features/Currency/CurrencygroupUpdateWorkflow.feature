@@ -2,7 +2,7 @@
 @Regression
 Feature: Workflow of Currency group update screen
 
-  @TC=1341 @TC=6138 @Sanity
+  @TC=1341 @TC=6138 @TC=6844 @Sanity
   Scenario: User is able to create new currency group
     Given User is on the Currency screen
     When User go to create new group screen
@@ -15,12 +15,12 @@ Feature: Workflow of Currency group update screen
     And User will search for the currency and select them
       |currency list|
       |BBD|
-      |AUD|
+      |CLF|
       |KZT|
     And User will submit the changes
     Then User will check the notification for create currency group
 
-    @TC-1341 @TC=6138 @Sanity
+    @TC-1341 @TC=6138 @TC=6845 @TC=6846 @Sanity
     Scenario: User is able to create new currency pair group
     Given User is on the Currency pair screen
     When User go to create new group screen
@@ -33,8 +33,8 @@ Feature: Workflow of Currency group update screen
     And User will search for the currency pair and select them
       |currency list|
       |AUD-DKK|
-      |AUD-ISK|
-      |AUD-JPY|
+      |USD-SEK|
+      |GPB-OMR|
     And User will submit the changes
     Then User will check the notification for create currency group
 

@@ -1,0 +1,11 @@
+@document_type=4-way
+@HeaderBanner @PulseCheck
+
+Feature: Validating the new Header Banner
+  Scenario: Validate the Header banner
+#    Then User validates the QA environment
+    Then User validates the App logo
+    Then User validates the Messages in header section
+    Then User validates the User Details in header section
+    Then User validates the Help in header section
+

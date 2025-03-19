@@ -19,10 +19,9 @@ Scenario: User copies an enforced document and validates the field values - Shou
         | Test text for Document Term |
     Then User clicks on Next button
     Then User clicks on Auth Scope Tab
-    Then User add Auth line in Auth Scope
     Then User Add Asset Class, Product Family, Product to the Auth Scope
         | Asset Class | Product Family | Product |
-        | FX          | Exotic Options | Future  |
+        | FX          | Exotic Options | Double Barrier  |
     And User adds Currencies
     * User will input Auth Tenor value
         | Auth Value |
