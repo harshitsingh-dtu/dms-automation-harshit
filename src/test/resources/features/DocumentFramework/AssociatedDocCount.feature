@@ -34,3 +34,27 @@ Feature: Associated Doc Count validation
     Then User validates the Framework status
     |Status|
     |Active|
+
+@TC=6787 @TC=6825
+  Scenario: Validate Associated DN button is visible on DF edit
+    Given User is on Document Framework Page
+    And user will select Column Values on Document Framework screen
+      |Column Name         |value             |
+      |PB Name             |Osttra            |
+      |EB Name             |3G Fund, L.P.     |
+      |Lifecycle status    |Approved          |
+    And User Click on edit icon then submit button
+    Then User validates the Associated DNs tab
+    And User clicks on Next button
+    Then User validates the Associated DNs tab
+    And User clicks on Next button
+    Then User validates the Associated DNs tab
+    And User clicks on Cancel button
+    Then user will select Column Values on Document Framework screen
+      |Column Name         |value             |
+      |PB Name             |Osttra            |
+      |EB Name             |3G Fund, L.P.     |
+      |Lifecycle status    |Draft          |
+    And Validate Associated Doc count value
+      |Doc Count Value|
+      |0              |

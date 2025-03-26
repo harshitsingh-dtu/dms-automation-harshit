@@ -43,7 +43,9 @@ public class DocumentCountNewStep extends PageObject {
     @And("User Click on edit icon then submit button")
     public void userClickOnEditIconThenSubmitButton() {
         documentCountPageObject.getEditicon().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         documentCountPageObject.getSubmitButton().waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     @And("User Click on edit icon then select acting as")
     public void userClickOnEditIconThenSelectActingAs() {

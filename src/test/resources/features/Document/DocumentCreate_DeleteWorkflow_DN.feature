@@ -33,3 +33,13 @@ Feature: Workflow for Delete Document
       |EB-1 Legal Entity Name        |CITIGROUP INC.       |
       |Client-1 Legal Entity Name    |CITIGROUP INC.       |
     And user validates the document is created
+
+    @US=DMGS-4499
+Scenario: User is able to delete a Document
+  Given User will go to Document screen
+  When User clicks on Column Selection button
+  And user will select Column Values on Document listing screen
+    |Column Name                   |value                |
+    |PB-1 Legal Entity Name        |OSTTRA               |
+    |EB-1 Legal Entity Name        |CITIGROUP INC.       |
+    |Client-1 Legal Entity Name    |CITIGROUP INC.       |

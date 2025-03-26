@@ -312,5 +312,11 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     public void validates_searching_Functionality(){
         Assert.assertTrue(DocumentFrameworkPageObject.ValidateSearchFunctionality());
     }
+    @And("Validate Associated Doc count value")
+    public void AssociatedDocCountValue(List<String> DF_status){
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", DocumentFrameworkPageObject.getDF_AssociatedDocCount());
+        getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
+        Assert.assertEquals(DF_status.get(1),DocumentFrameworkPageObject.getDF_AssociatedDocCountLink().getText());
+    }
 
 }

@@ -1,0 +1,234 @@
+package PageObjects.ApprovalAgreement;
+
+import PageObjects.DocumentTemplate.DocumentTemplateCreatePageObject;
+import Utilities.ConfigFileReader;
+import com.google.common.collect.Maps;
+import io.cucumber.datatable.DataTable;
+import lombok.Data;
+import lombok.extern.slf4j.Slf4j;
+import net.serenitybdd.core.annotations.findby.FindBy;
+import net.serenitybdd.core.pages.PageObject;
+import net.serenitybdd.core.pages.WebElementFacade;
+import org.junit.Assert;
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.interactions.Actions;
+
+import java.time.Duration;
+import java.util.*;
+
+@Slf4j
+@Data
+public class ApprovalAgreementCreatePageObject extends PageObject {
+    Actions act=new Actions(getDriver());
+    ConfigFileReader configFileReader=new ConfigFileReader();
+
+    @FindBy(xpath = "//div[text()='Approval agreement']")
+    private WebElementFacade ApprovalAgreementTab;
+    @FindBy(xpath = "//div[text()='Showing all Approval Agreements']")
+    private WebElementFacade ApprovalAgreementDashboard;
+    @FindBy(xpath = "//button[text()='+ Create New Approval Agreement']")
+    private WebElementFacade CreateNewApprovalAgreementButton;
+    @FindBy(xpath = "//div[text()='Select Prime Broker']")
+    private WebElementFacade selectPB;
+    @FindBy(xpath = "//div[text()='Select Executing Broker']")
+    private WebElementFacade selectEB;
+    @FindBy(xpath = "//div[text()='Traiana Approval language terms']")
+    private WebElementFacade Traiana_Approval_language;
+    @FindBy(xpath = "//div[text()='Traiana Approval language terms']/..//div[@class='clause-textarea']//p")
+    List<WebElementFacade>  Traiana_Approval_language_text;
+    @FindBy(xpath = "//div[text()='Osttra Approval language terms']")
+    private WebElementFacade Osttra_Approval_language;
+    @FindBy(xpath = "//div[text()='Osttra Approval language terms']/..//div[@class='clause-textarea']//p")
+    List<WebElementFacade> Osttra_Approval_language_text;
+    @FindBy(xpath = "//input[@value='Agreement Signed Externally']//parent::span")
+    private WebElementFacade Agreement_Signed_Externally_radioButton;
+    @FindBy(xpath = "//input[@value='Agreement Signed Externally']/ancestor::span[contains(@class,'Mui-checked')]")
+    private WebElementFacade Agreement_Signed_Externally_radioButton_Checked;
+    @FindBy(xpath = "//input[@value='Electronic Signature']//parent::span")
+    private WebElementFacade Electronic_Signature_radioButton;
+    @FindBy(xpath = "//input[@value='Electronic Signature']/ancestor::span[contains(@class,'Mui-checked')]")
+    private WebElementFacade Electronic_Signature_radioButton_Checked;
+
+    @FindBy(xpath = "//table[@class='doc-table']//th[text()='Agreement Id']")
+    private WebElementFacade AgreementID;
+    @FindBy(xpath = "//table[@class='doc-table']//th[text()='PB Legal Entity Name']")
+    private WebElementFacade PBLegalEntityName;
+    @FindBy(xpath = "//table[@class='doc-table']//th[text()='PB LEI ID']")
+    private WebElementFacade PBLEI_ID;
+    @FindBy(xpath = "//table[@class='doc-table']//th[text()='EB Legal Entity Name']")
+    private WebElementFacade EBLegalEntityName;
+    @FindBy(xpath = "//table[@class='doc-table']//th[text()='EB LEI ID']")
+    private WebElementFacade EBLEI_ID;
+    @FindBy(xpath = "//table[@class='doc-table']//th[text()='Status']")
+    private WebElementFacade Status;
+    @FindBy(xpath = "//table[@class='doc-table']//th[text()='Action']")
+    private WebElementFacade Action;
+    @FindBy(xpath = "//table[@class='doc-table']//th[text()='Last Updated By']")
+    private WebElementFacade LastUpdatedBy;
+    @FindBy(xpath = "//table[@class='doc-table']//th[text()='Last Updated On']")
+    private WebElementFacade LastUpdatedOn;
+
+    @FindBy(xpath = "//div[@class='approval-creation-approvers'][1]//input[@role='combobox']")
+    private WebElementFacade PBApproversCount;
+    @FindBy(xpath = "//div[@class='approval-creation-approvers'][2]//input[@role='combobox']")
+    private WebElementFacade EBApproversCount;
+    @FindBy(xpath = "//div[@role='presentation']")
+    private WebElementFacade ListOfApproversCount;
+    @FindBy(xpath = "//div[text()='Please fill all required details for Approver details']")
+    private WebElementFacade Validation_Warning;
+    @FindBy(xpath = "//div[text()='Approval Agreement created']")
+    private WebElementFacade Approval_Agreement_created_succesfully;
+    @FindBy(xpath = "//div[text()='Approval Agreement updated']")
+    private WebElementFacade Approval_Agreement_Updated;
+    @FindBy(xpath = "//button[@aria-label='Disable']")
+    private WebElementFacade Disable_button;
+    @FindBy(xpath = "//div[text()='Agreement Disabled successfully']")
+    private WebElementFacade Agreement_disabled_succesfully;
+    @FindBy(xpath = "//button[text()='Approve']")
+    private WebElementFacade ApproveButton;
+    @FindBy(xpath = "//button[text()='Disapprove']")
+    private WebElementFacade DisapproveButton;
+
+    @FindBy(xpath = "//tbody//td[2]")
+    private WebElementFacade PB_ApprovalAgreements;
+    @FindBy(xpath = "//tbody//td[4]")
+    private WebElementFacade EB_ApprovalAgreements;
+    @FindBy(xpath = "//tbody//td[6]/span")
+    private WebElementFacade Status_ApprovalAgreements;
+
+    @FindBy(xpath = "(//button[@aria-label='Audit'])[1]")
+    private WebElementFacade AuditButton;
+    @FindBy(xpath = "//div[text()='Agreement History']")
+    private WebElementFacade AgreementHistory;
+    @FindBy(xpath = "//div[text()=': Approve']")
+    private WebElementFacade ApproveStatusInAudit;
+    @FindBy(xpath = "//div[@class='preview-container audit']//tbody//td[5]")
+    List<WebElementFacade> AgreementDateInAudit;
+
+    public void filterAndSelectColumnValues(DataTable table)
+    {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> dataTable_map : data) {
+            HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+            WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", filterOnListingScreen);
+            //Scrolls page to right by 30 pixels
+            getJavascriptExecutorFacade().executeScript("window.scrollBy(0,-100)");
+            filterOnListingScreen.click();
+            filterOnListingScreen.clear();
+            withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+        }
+    }
+
+    public void selectLEI(DataTable table) {
+        List<List<String>> leilist = table.asLists();
+        for (List<String> columns : leilist) {
+            switch (columns.get(0)) {
+                case "Prime Broker":
+                    selectPB.waitUntilVisible();
+                    act.moveToElement(selectPB).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
+                    act.sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+                    break;
+                case "Executing Broker":
+                    act.moveToElement(selectEB).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
+                    act.sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+                    break;
+            }
+        }
+    }
+    public void PBApproversDetails(DataTable table) {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> dataTable_map : data) {
+            HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+            WebElementFacade filterOnListingScreen = find(By.xpath("(//input[@name='" + dataTable.get("Field Name") + "'])[1]"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", filterOnListingScreen);
+            getJavascriptExecutorFacade().executeScript("window.scrollBy(-100,0)");
+            filterOnListingScreen.click();
+            filterOnListingScreen.clear();
+            withAction().sendKeys(dataTable.get("Values")).build().perform();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+        }
+    }
+    public void EBApproversDetails(DataTable table) {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> dataTable_map : data) {
+            HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+            WebElementFacade filterOnListingScreen = find(By.xpath("(//input[@name='" + dataTable.get("Field Name") + "'])[2]"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", filterOnListingScreen);
+            getJavascriptExecutorFacade().executeScript("window.scrollBy(-20,0)");
+            filterOnListingScreen.click();
+            filterOnListingScreen.clear();
+            withAction().sendKeys(dataTable.get("Values")).build().perform();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+        }
+    }
+    public Boolean TrianaApprovalLanguage()
+    {
+        boolean result = false;
+        StringBuilder actual = new StringBuilder();
+        String expected="Notwithstanding any provision contained under any master give-up agreement (\"MGUP\") between (1) the Dealer and/or the Executing Broker, as applicable, and (2) the Prime Broker governing the issuance of a Designation Notice (as defined below) which purpose is for the Prime Broker to designate a counterparty (\"Designated Party\") to enter into transactions on its behalf with the Dealer and/or the Executing Broker, as applicable, and applying the specified trading parameters applicable to such Designated Party, the Prime Broker and the Dealer and/or the Executing Broker, as applicable, hereby agree and acknowledge that to the extent that a Designation Notice is issued through the CreditLink DNM platform operated by Traiana Harmony TM for the purposes of Designation Notice issuance and management (the \"System\"), the Designation Notice's terms described under the MGUP are hereby restated by the applicable Designation Notice's terms under the System. The parties using the System hereby agree, by accepting the following terms and conditions, that to the extent a Designation Notice is issued through the System, the parties consent to amend their MGUP in relation to the Designation Notice by applying the issuance and notification process as provided by the System's terms and conditions, and hereby waive any requirement under their MGUP by which any amendment to the MGUP has to be agreed in writing or be delivered in a specified manner or to a specified destination. Notwithstanding the foregoing, the parties agree that any purported amendments to the MGUP made outside the System shall be made pursuant to the terms of the relevant MGUP." +
+                "\"Designation Notice\" means (i) a notice substantially in the form described under the MGUP with the Dealer and/or the Executing Broker, as applicable, (\"Paper DN\"), and/or (ii) an electronic designation notice (\"EDN\") transmitted from the Prime Broker to the Dealer and/or the Executing Broker, as applicable, via the System, each or both as may be amended from time to time in accordance with the terms of the MGUP. For the avoidance of doubt, the Prime Broker and the Dealer and/or the Executing Broker, as applicable, hereby agree that an EDN shall constitute a legally binding and enforceable agreement between the parties. For the further avoidance of doubt, the Prime Broker and the Dealer and/or the Executing Broker, as applicable, agree that a Designation Notice may be (i) sent as, (ii) amended by or (iii) terminated by, a Paper DN and/or an EDN, and in the event of any inconsistency between a Paper DN and an EDN, the Designation Notice issued later in time shall prevail with respect to the term(s) being established or amended." +
+                "\"Prime Broker\" means the party designated as \"PB\" in the System that is the party under the MGUP designating a Designated Party to enter into transactions on its behalf with a Dealer or Executing Broker." +
+                "\"Dealer or Executing Broker\" means the party designated as \"EB\" in the System that is the party under the MGUP designated to enter into transactions with certain counterparties designated by the Prime Broker as Designated Parties.";
+
+        for(int i =0;i<Traiana_Approval_language_text.size();i++){
+            actual.append(Traiana_Approval_language_text.get(i).getText());
+        }
+        if(expected.equalsIgnoreCase(String.valueOf(actual))){
+            result = true;
+    }
+    return result;
+    }
+    public Boolean OsttraApprovalLanguage()
+    {
+        boolean result = false;
+        StringBuilder actual = new StringBuilder();
+        String expected="Notwithstanding any provision contained under any master give-up agreement (\"MGUP\") between (1) the Dealer and/or the Executing Broker, as applicable, and (2) the Prime Broker governing the issuance of a Designation Notice (as defined below) which purpose is for the Prime Broker to designate a counterparty (\"Designated Party\") to enter into transactions on its behalf with the Dealer and/or the Executing Broker, as applicable, and applying the specified trading parameters applicable to such Designated Party, the Prime Broker and the Dealer and/or the Executing Broker, as applicable, hereby agree and acknowledge that to the extent that a Designation Notice is issued through the Osttra Documentation Center platform for the purposes of Designation Notice issuance and management (the \"System\"), the Designation Notice's terms described under the MGUP are hereby restated by the applicable Designation Notice's terms under the System. The parties using the System hereby agree, by accepting the following terms and conditions, that to the extent a Designation Notice is issued through the System, the parties consent to amend their MGUP in relation to the Designation Notice by applying the issuance and notification process as provided by the System's terms and conditions, and hereby waive any requirement under their MGUP by which any amendment to the MGUP has to be agreed in writing or be delivered in a specified manner or to a specified destination. Notwithstanding the foregoing, the parties agree that any purported amendments to the MGUP made outside the System shall be made pursuant to the terms of the relevant MGUP." +
+                "\"Designation Notice\" means (i) a notice substantially in the form described under the MGUP with the Dealer and/or the Executing Broker, as applicable, (\"Paper DN\"), and/or (ii) an electronic designation notice (\"EDN\") transmitted from the Prime Broker to the Dealer and/or the Executing Broker, as applicable, via the System, each or both as may be amended from time to time in accordance with the terms of the MGUP. For the avoidance of doubt, the Prime Broker and the Dealer and/or the Executing Broker, as applicable, hereby agree that an EDN shall constitute a legally binding and enforceable agreement between the parties. For the further avoidance of doubt, the Prime Broker and the Dealer and/or the Executing Broker, as applicable, agree that a Designation Notice may be (i) sent as, (ii) amended by or (iii) terminated by, a Paper DN and/or an EDN, and in the event of any inconsistency between a Paper DN and an EDN, the Designation Notice issued later in time shall prevail with respect to the term(s) being established or amended." +
+                "\"Prime Broker\" means the party designated as \"PB\" in the System that is the party under the MGUP designating a Designated Party to enter into transactions on its behalf with a Dealer or Executing Broker." +
+                "\"Dealer or Executing Broker\" means the party designated as \"EB\" in the System that is the party under the MGUP designated to enter into transactions with certain counterparties designated by the Prime Broker as Designated Parties.";
+        for(int i =0;i<Osttra_Approval_language_text.size();i++){
+            actual.append(Osttra_Approval_language_text.get(i).getText());
+        }
+        if(expected.equalsIgnoreCase(String.valueOf(actual))){
+            result = true;
+        }
+        return result;
+    }
+    public boolean AuditAndUserDetails(DataTable table) {
+        boolean result =false;
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> dataTable_map : data) {
+            HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+            WebElementFacade auditEvent = find(By.xpath("(//tbody//td[text()='" + dataTable.get("Audit Event") + "']"));
+            WebElementFacade User = find(By.xpath(auditEvent+"//following-sibling::td[text()='" + dataTable.get("User") + "']"));
+            if (auditEvent.isDisplayed()&&User.isDisplayed())
+            {
+                result= true;
+            }
+
+        }
+        return result;
+    }
+    public static String theMonth(int month){
+        String[] monthNames = {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"};
+        return monthNames[month];
+    }
+
+    public boolean validateDate(){
+        boolean result =false;
+        Calendar cal= Calendar.getInstance();
+        String date = cal.get(Calendar.DATE)+ theMonth((cal.get(Calendar.MONTH)+1))+cal.get(Calendar.YEAR);
+        for(WebElementFacade Agreementdate : AgreementDateInAudit) {
+            if (Agreementdate.getText().contains(date))
+                result= true;
+        }
+        return result;
+    }
+}
