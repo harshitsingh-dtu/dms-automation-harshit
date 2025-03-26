@@ -44,18 +44,48 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade DF_VersionID;
     @FindBy(xpath = "//*[text()='Document Framework Status']")
     private WebElementFacade DF_Status;
-    @FindBy(xpath = "//*[text()='Associated Doc Count']")
-    private WebElementFacade DF_AssociatedDocCount;
+    @FindBy(xpath = "//table[@class='doc-table']//tbody//tr//td[7]//span")
+    private WebElementFacade DF_status_Value;
     @FindBy(xpath = "(//td[contains(text(),'DF-')])[1]")
     private WebElementFacade DF_Abbreviation_ID;
     @FindBy(xpath = "(//div[contains(text(),'DF-')])[1]")
     private WebElementFacade DF_Abbreviation_VersionID;
 
+    @FindBy(xpath = "//*[text()='Associated Doc Count']")
+    private WebElementFacade DF_AssociatedDocCount;
+    @FindBy(xpath = "//button[@class='link document-count']")
+    private WebElementFacade DF_AssociatedDocCountLink;
+    @FindBy(xpath = "//div[contains(text(),'Associated Documents for')]")
+    private WebElementFacade Associated_Doc_Count_pop_up;
+    @FindBy(xpath = "//th[contains(text(),'Document id')]")
+    private WebElementFacade Doc_Count_doc_id;
+    @FindBy(xpath = "//th[contains(text(),'Document Version Id')]")
+    private WebElementFacade Doc_Count_doc_Version_id;
+    @FindBy(xpath = "//th[contains(text(),'Document Type')]")
+    private WebElementFacade Doc_Count_doc_TypeId;
+    @FindBy(xpath = "//th[contains(text(),'Updated By')]")
+    private WebElementFacade Doc_Count_Updated_By;
+    @FindBy(xpath = "//th[contains(text(),'Updated On')]")
+    private WebElementFacade Doc_Count_Updated_On;
+    @FindBy(xpath = "//th[contains(text(),'Status')]")
+    private WebElementFacade Doc_Count_Status;
+    @FindBy(xpath = "//table[@class='custom-batch-table']//tbody//tr[1]")
+    private WebElementFacade Doc_Count_DataRow;
+    @FindBy(xpath = "//input[@placeholder='Search with document ID']")
+    private WebElementFacade Associated_Doc_Search_with_DocID;
+    @FindBy(xpath = "//input[@placeholder='Search with document version ID']")
+    private WebElementFacade Associated_Doc_Search_with_DocVersionID;
+    @FindBy(xpath = "//button[text()='Associated DNs']")
+    private WebElementFacade AssociatedDNs_Button;
+    @FindBy(xpath = "//table[@class='custom-batch-table']//tbody//tr[1]//td[2]")
+    private WebElementFacade AssociatedDoc_VersionID_Value;
+    @FindBy(xpath = "//table[@class='custom-batch-table']//tbody//tr[1]//td[1]")
+    private WebElementFacade AssociatedDoc_Value;
 
     @FindBy(xpath = "//*[text()='Allowed Currency']")
     private WebElementFacade AllowedCurrency;
     @FindBy(xpath = "//table[@class='doc-table']//tbody//tr//td[3]//span")
-    private WebElementFacade status;
+    private WebElementFacade Life_cycle_status;
     @FindBy(xpath = "//div[normalize-space()='Document']")
     private WebElementFacade document_tab;
     @FindBy(xpath = "//button[text()='Approval Workflow for Document Framework']")
@@ -175,7 +205,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     public void refresh_and_validateStatus(){
         Document_Framework_Page.waitUntilVisible().isDisplayed();
         act.pause(Duration.ofSeconds(2)).build().perform();
-        String doc_status = status.getText();
+        String doc_status = Life_cycle_status.getText();
         Assert.assertTrue(doc_status.equalsIgnoreCase("Approved"));
     }
     public void selectApprovalWorkflowPB1toSeq1() {
@@ -237,4 +267,21 @@ public class DocumentFrameworkPageObject extends PageObject {
         withAction().moveToElement(lifecycle_Filter).click().sendKeys(dataTable.get("lifeCycle status")).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
+    public boolean ValidateSearchFunctionality() {
+        boolean result=false;
+        String searchVersionID= AssociatedDoc_VersionID_Value.getText();
+        withAction().moveToElement(Associated_Doc_Search_with_DocVersionID).click().sendKeys(searchVersionID).build().perform();
+        if(Doc_Count_DataRow.isDisplayed())
+        {
+            String searchDocID= AssociatedDoc_Value.getText();
+            withAction().moveToElement(Associated_Doc_Search_with_DocID).click().sendKeys(searchDocID).build().perform();
+            if(Doc_Count_DataRow.isDisplayed())
+            {
+                result = true;
+            }
+        }
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        return result;
+    }
+
 }

@@ -29,6 +29,8 @@ public class ProductGroupAddNewPageObject extends PageObject {
     private WebElementFacade SelectProductFamily;
     @FindBy(xpath = "//*[@placeholder='Select Product']")
     private WebElementFacade SelectProduct;
+    @FindBy(xpath = "//button[@title='Close']")
+    private WebElementFacade Drop_down_Close;
     @FindBy(xpath = "//button[text()='Add Product Line']")
     private WebElementFacade AddProductLine_btn;
     @FindBy(xpath = "//button[text()='Submit']")

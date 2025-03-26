@@ -1,0 +1,687 @@
+-------------------------------------------------------------------------------
+Test set: testrunner.UserManagementRunner
+-------------------------------------------------------------------------------
+Tests run: 182, Failures: 48, Errors: 52, Skipped: 0, Time elapsed: 10,438.111 s <<< FAILURE! - in testrunner.UserManagementRunner
+Empty Approval group and approval matrix validations.4way - Approval Group which the user belongs to is removed from Approval Matrix  Time elapsed: 70.772 s  <<< FAILURE!
+java.lang.AssertionError
+
+Workflow for Create new Approval group.User is able to create new approval group for 4-way and add user to it  Time elapsed: 98.947 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Expected condition failed: waiting for ApprovalgroupUpdatePageObject.approvalGroupNotification to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Caused by: org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for ApprovalgroupUpdatePageObject.approvalGroupNotification to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Workflow for Approval Groups Validation.Validate Org type filter on Approval Group Listing screen  Time elapsed: 23.298 s  <<< FAILURE!
+java.lang.AssertionError
+
+Validation workflows for Approval matrix listing page.Validate Org type filter on Approval Matrix Listing screen  Time elapsed: 27.111 s  <<< FAILURE!
+java.lang.AssertionError
+
+Validation workflows for Approval matrix listing page.Validate org type dropdown data when doc type- 4 way  Time elapsed: 42.827 s  <<< FAILURE!
+java.lang.AssertionError
+
+Validation workflows for Approval matrix listing page.Validate org type dropdown data when doc type- DN  Time elapsed: 53.958 s  <<< FAILURE!
+java.lang.AssertionError
+
+Workflow of Currency group update screen.User is able to remove all the currencies pair  Time elapsed: 38.223 s  <<< ERROR!
+net.thucydides.core.webdriver.exceptions.ElementShouldBeEnabledException: Expected enabled element was not enabled
+Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for CurrencygroupPageObject.update_btn to be enabled (tried for 8 second(s) with 100 milliseconds interval)
+Caused by: org.openqa.selenium.NoSuchElementException: 
+Timed out after 5 seconds. Element not found
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Workflow of Currency group update screen.User is able to update the currency group  Time elapsed: 40.405 s  <<< ERROR!
+net.thucydides.core.webdriver.exceptions.ElementShouldBeEnabledException: Expected enabled element was not enabled
+Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for CurrencygroupPageObject.update_btn to be enabled (tried for 8 second(s) with 100 milliseconds interval)
+Caused by: org.openqa.selenium.NoSuchElementException: 
+Timed out after 5 seconds. Element not found
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Workflow of Currency group update screen.User is able to update the currency pair group  Time elapsed: 40.904 s  <<< ERROR!
+net.thucydides.core.webdriver.exceptions.ElementShouldBeEnabledException: Expected enabled element was not enabled
+Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for CurrencygroupPageObject.update_btn to be enabled (tried for 8 second(s) with 100 milliseconds interval)
+Caused by: org.openqa.selenium.NoSuchElementException: 
+Timed out after 5 seconds. Element not found
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Workflow of Currency group update screen.User is able to delete existing currency pair #1  Time elapsed: 40.737 s  <<< ERROR!
+net.thucydides.core.webdriver.exceptions.ElementShouldBeEnabledException: Expected enabled element was not enabled
+Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for CurrencygroupPageObject.delete_btn to be enabled (tried for 8 second(s) with 100 milliseconds interval)
+Caused by: org.openqa.selenium.NoSuchElementException: 
+Timed out after 5 seconds. Element not found
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Workflow of Currency group update screen.User is able to delete existing currency pair #2  Time elapsed: 38.424 s  <<< ERROR!
+net.thucydides.core.webdriver.exceptions.ElementShouldBeEnabledException: Expected enabled element was not enabled
+Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for CurrencygroupPageObject.delete_btn to be enabled (tried for 8 second(s) with 100 milliseconds interval)
+Caused by: org.openqa.selenium.NoSuchElementException: 
+Timed out after 5 seconds. Element not found
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Workflow of Currency group update screen.User is able to create new currency group for Bullion trade  Time elapsed: 63.178 s  <<< FAILURE!
+java.lang.AssertionError
+
+Workflow of Currency group update screen.User is able to create new currency group Pair for Bullion trade  Time elapsed: 121.539 s  <<< FAILURE!
+java.lang.AssertionError
+
+Workflow of Currency group elements Validation.Verify that User is able to see Deliverable , Non-Deliverable, bullion & both deliverable Non-deliverable  under currency groups in Groups & templates  Time elapsed: 36.807 s  <<< FAILURE!
+java.lang.AssertionError: expected:<0> but was:<2>
+
+Workflow for Basic filtering of Document page #1.Validate case sensitivity for Doc type filter  Time elapsed: 32.091 s  <<< FAILURE!
+java.lang.AssertionError
+
+Workflow for Basic filtering of Document page #1.Validate Document Listing screen filters  Time elapsed: 103.811 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Expected condition failed: waiting for DocumentCreateNewPageObject.docVersionID_Edit to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Caused by: org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for DocumentCreateNewPageObject.docVersionID_Edit to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Workflow for Basic filtering of Document page #1.Verify item list for Acting as & select parties dropdown when doc type = 4 way/DN #1  Time elapsed: 46.35 s  <<< FAILURE!
+java.lang.AssertionError
+
+Workflow for Basic filtering of Document page #1.Verify item list for Acting as & select parties dropdown when doc type = 4 way/DN #2  Time elapsed: 53.146 s  <<< FAILURE!
+java.lang.AssertionError
+
+Validating Bullion Trades & Volatility Swap .Validate Bullion products can be specified separately when creating a DN or 4 Ways agreement.(Validating Bullion Trades & Volatility Swap   Time elapsed: 86.868 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Expected condition failed: waiting for DocumentCreateNewPageObject.docVersionID_Edit to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Caused by: org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for DocumentCreateNewPageObject.docVersionID_Edit to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Validating Bullion Trades & Volatility Swap .Validate preview/view as pdf of Bullion products & currency/currency pair for DN or 4 Ways doc type.(Validating Bullion Trades & Volatility Swap   Time elapsed: 59.774 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Expected condition failed: waiting for DocumentCreateNewPageObject.docVersionID_Edit to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Caused by: org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for DocumentCreateNewPageObject.docVersionID_Edit to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Validating Bullion Trades & Volatility Swap .Validate query builder for volatility Swap for DN(Validating Bullion Trades & Volatility Swap   Time elapsed: 79.507 s  <<< FAILURE!
+java.lang.AssertionError
+
+Validating Bullion Trades & Volatility Swap .Validate query builder for Bullion products & currency/currency pair for DN #1(Validating Bullion Trades & Volatility Swap   Time elapsed: 82.503 s  <<< FAILURE!
+java.lang.AssertionError
+
+Validating Bullion Trades & Volatility Swap .Validate query builder for Bullion products & currency/currency pair for DN #2(Validating Bullion Trades & Volatility Swap   Time elapsed: 77.614 s  <<< FAILURE!
+java.lang.AssertionError
+
+Validating Bullion Trades & Volatility Swap .Verify Advance Filter screen(Validating Bullion Trades & Volatility Swap   Time elapsed: 49.15 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Timed out after 5 seconds. Element not found
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Validating Bullion Trades & Volatility Swap .Validate Auth scope when editing the draft document in Dashboard.(Validating Bullion Trades & Volatility Swap   Time elapsed: 61.949 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Expected condition failed: waiting for DocumentCreateNewPageObject.docVersionID_Edit to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Caused by: org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for DocumentCreateNewPageObject.docVersionID_Edit to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Workflow for Create New Document.User creates a 4way document and enforce it  Time elapsed: 173.165 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Timed out after 5 seconds. Element not found
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Workflow for Create New Document.User copies the above document.  Time elapsed: 64.776 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Expected condition failed: waiting for DocumentCreateNewPageObject.copy_icon to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Caused by: org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for DocumentCreateNewPageObject.copy_icon to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Workflow for Create New Document.User terminates both the documents  Time elapsed: 67.653 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Expected condition failed: waiting for DocumentCreateNewPageObject.terminate_btn to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Caused by: org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for DocumentCreateNewPageObject.terminate_btn to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Workflow for Create New Document.User creates a 4way document, enforce it and searches via query for bullion trade #1  Time elapsed: 76.101 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Timed out after 5 seconds. Element not found
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Workflow for Create New Document.User creates a 4way document, enforce it and searches via query for bullion trade #2  Time elapsed: 44.237 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+no such element: Unable to locate element: {"method":"xpath","selector":"//div[@class='query-builder-rule'][2]//input[@placeholder='Operators']"}
+  (Session info: MicrosoftEdge=134.0.3124.72)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: org.openqa.selenium.edge.EdgeDriver
+Command: [778a75c65066e553e045b9618e35a363, findElement {using=xpath, value=//div[@class='query-builder-rule'][2]//input[@placeholder='Operators']}]
+Capabilities {acceptInsecureCerts: false, browserName: MicrosoftEdge, browserVersion: 134.0.3124.72, fedcm:accounts: true, ms:edgeOptions: {debuggerAddress: localhost:50960}, msedge: {msedgedriverVersion: 134.0.3124.72 (c81e2c3854de..., userDataDir: C:/Users/SurbhiSingh/AppDat...}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:50960/devtoo..., se:cdpVersion: 134.0.3124.72, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 778a75c65066e553e045b9618e35a363
+
+Workflow for Delete Document.User is able to delete a Document  Time elapsed: 77.322 s  <<< FAILURE!
+java.lang.AssertionError
+
+Validating workflow for Single Edit Documents.Verify if edit action is enabled for documents  Time elapsed: 36.053 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Expected condition failed: waiting for QueryBuilderColumnsPageObject.search_bar to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Caused by: org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for QueryBuilderColumnsPageObject.search_bar to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+User validates the GeneralTerms.User validates the GeneralTerms dates & Notes  Time elapsed: 85.247 s  <<< ERROR!
+net.thucydides.core.webdriver.exceptions.ElementShouldBeEnabledException: Expected enabled element was not enabled
+Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for DocumentCreateNewPageObject.GeneralTerms to be enabled (tried for 8 second(s) with 100 milliseconds interval)
+Caused by: org.openqa.selenium.NoSuchElementException: 
+Timed out after 5 seconds. Element not found
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+User validates the GeneralTerms.User Validate "Physically Settled Bullion" filter in Dashboard  Time elapsed: 56.4 s  <<< ERROR!
+org.openqa.selenium.ElementClickInterceptedException: 
+element click intercepted: Element <input aria-invalid="false" autocomplete="off" placeholder="Select" type="text" class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedEnd MuiAutocomplete-input MuiAutocomplete-inputFocused css-b52kj1" aria-autocomplete="list" aria-expanded="false" autocapitalize="none" spellcheck="false" role="combobox" value="" id="mui-24"> is not clickable at point (1161, 379). Other element would receive the click: <div class="header-filters"></div>
+  (Session info: MicrosoftEdge=134.0.3124.72)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: org.openqa.selenium.edge.EdgeDriver
+Command: [56890880281371416b4803de50e3369c, clickElement {id=f.49680BBF7C014587B0675B2C2A393A07.d.8DFF5BFDEE57787F7AE219333B3E19F0.e.131}]
+Capabilities {acceptInsecureCerts: false, browserName: MicrosoftEdge, browserVersion: 134.0.3124.72, fedcm:accounts: true, ms:edgeOptions: {debuggerAddress: localhost:51257}, msedge: {msedgedriverVersion: 134.0.3124.72 (c81e2c3854de..., userDataDir: C:/Users/SurbhiSingh/AppDat...}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:51257/devtoo..., se:cdpVersion: 134.0.3124.72, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[EdgeDriver: MicrosoftEdge on windows (56890880281371416b4803de50e3369c)] -> xpath: //th[text()='Physically Settled Bullion']//input]
+Session ID: 56890880281371416b4803de50e3369c
+
+User validates the GeneralTerms.Validate user is able to make query for "Physically Settled Bullion"  Time elapsed: 37.17 s  <<< FAILURE!
+java.lang.AssertionError: expected:<0> but was:<10>
+
+Workflow for Basic filtering of Document page #2.Verify document listing page  Time elapsed: 45.03 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Timed out after 5 seconds. Element not found
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Workflow for Basic filtering of Document page #2.verify track status is enabled, window pop-up & closed  Time elapsed: 48.325 s  <<< FAILURE!
+java.lang.AssertionError
+
+Renaming of 'LEI Name' changed to 'Legal Entity Name'.Validate renaming on approval group column  Time elapsed: 37.256 s  <<< FAILURE!
+java.lang.AssertionError
+
+Renaming of 'LEI Name' changed to 'Legal Entity Name'.Validate renaming on approval matrix column  Time elapsed: 53.268 s  <<< FAILURE!
+java.lang.AssertionError
+
+Associated Doc Count validation.Validate Associated Doc Count page, column values, search functionality  Time elapsed: 72.751 s  <<< ERROR!
+org.openqa.selenium.ElementClickInterceptedException: 
+element click intercepted: Element <button class="link document-count">...</button> is not clickable at point (1121, 238). Other element would receive the click: <img src="/document/latest/7a71e31959cad1a0d43242c742e82590.svg" alt="Terminate">
+  (Session info: MicrosoftEdge=134.0.3124.72)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: org.openqa.selenium.edge.EdgeDriver
+Command: [bf6dc6da72b14a06245765df2c9d16bc, clickElement {id=f.37191B3343F34E1D9BA2ECFC68BB86AC.d.03FA2639616DF724A9034EDA47059554.e.232}]
+Capabilities {acceptInsecureCerts: false, browserName: MicrosoftEdge, browserVersion: 134.0.3124.72, fedcm:accounts: true, ms:edgeOptions: {debuggerAddress: localhost:51733}, msedge: {msedgedriverVersion: 134.0.3124.72 (c81e2c3854de..., userDataDir: C:/Users/SurbhiSingh/AppDat...}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:51733/devtoo..., se:cdpVersion: 134.0.3124.72, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[EdgeDriver: MicrosoftEdge on windows (bf6dc6da72b14a06245765df2c9d16bc)] -> xpath: //button[@class='link document-count']]
+Session ID: bf6dc6da72b14a06245765df2c9d16bc
+
+Associated Doc Count validation.Validate Associated DN button in DF preview and Framework Status  Time elapsed: 65.367 s  <<< FAILURE!
+java.lang.AssertionError
+
+Workflow for Create,Edit,Delete Document FrameWork.User creates a DN DocumentFramework and approves it  Time elapsed: 38.932 s  <<< FAILURE!
+java.lang.AssertionError: expected:<201> but was:<500>
+
+Validate document count on document framework listing screen.Validated associated doc count drawer  Time elapsed: 62.183 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Timed out after 5 seconds. Element not found
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Validate document count on document framework listing screen.Validated associated doc on document preview  Time elapsed: 59.629 s  <<< ERROR!
+net.thucydides.core.webdriver.exceptions.ElementShouldBeEnabledException: Expected enabled element was not enabled
+Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for DocumentCountPageObject.versionID to be enabled (tried for 8 second(s) with 100 milliseconds interval)
+Caused by: org.openqa.selenium.NoSuchElementException: 
+Timed out after 5 seconds. Element not found
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Validate document count on document framework listing screen.Validated associated doc on document edit preview  Time elapsed: 64.315 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Expected condition failed: waiting for DocumentCountPageObject.associatedDN to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Caused by: org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for DocumentCountPageObject.associatedDN to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Workflow for Create,Edit,Delete Document FrameWork .Validating General Terms date in DF(Workflow for Create,Edit,Delete Document FrameWork   Time elapsed: 61.069 s  <<< ERROR!
+net.thucydides.core.webdriver.exceptions.ElementShouldBeEnabledException: Expected enabled element was not enabled
+Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for DocumentCreateNewPageObject.next_btn to be clickable (tried for 8 second(s) with 100 milliseconds interval)
+Caused by: org.openqa.selenium.NoSuchElementException: 
+Timed out after 5 seconds. Element not found
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Workflow for Create,Edit,Delete Document FrameWork .Validating General Terms date in Preview & Submit screen of DF(Workflow for Create,Edit,Delete Document FrameWork   Time elapsed: 62.741 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Expected condition failed: waiting for DocumentCreateNewPageObject.previewAndSubmit_tab to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Caused by: org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for DocumentCreateNewPageObject.previewAndSubmit_tab to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Notifications for Document FrameWork actions.Validate if restriction is created and in Draft state then the in app notification is send  Time elapsed: 60.246 s  <<< ERROR!
+net.thucydides.core.webdriver.exceptions.ElementShouldBeEnabledException: Expected enabled element was not enabled
+Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for DocumentCreateNewPageObject.enforcementRuleTab_documentTemplateScreen to be enabled (tried for 8 second(s) with 100 milliseconds interval)
+Caused by: org.openqa.selenium.NoSuchElementException: 
+Timed out after 5 seconds. Element not found
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Notifications for Document FrameWork actions.Validate if restriction is edited then the in app notification is send & no Notification for expired  Time elapsed: 61.271 s  <<< FAILURE!
+java.lang.AssertionError
+
+Notifications for Document FrameWork actions.Validate clicking on Restriction Version ID of Expired & Draft Restriction on Restriction listing screen #1  Time elapsed: 59.319 s  <<< FAILURE!
+java.lang.AssertionError
+
+Notifications for Document FrameWork actions.Validate clicking on Restriction Version ID of Expired & Draft Restriction on Restriction listing screen #2  Time elapsed: 58.627 s  <<< FAILURE!
+java.lang.AssertionError
+
+Reject Document FrameWork with Rejection reason and validate same.User creates a DN DocumentFramework and reject it  Time elapsed: 31.32 s  <<< FAILURE!
+java.lang.AssertionError: expected:<201> but was:<500>
+
+Reject Document FrameWork with Rejection reason and validate same.Validate that user is able to capture the rejection reason in General terms(without data) when rejecting a DF  Time elapsed: 34.085 s  <<< FAILURE!
+java.lang.AssertionError: expected:<201> but was:<500>
+
+Reject Document FrameWork with Rejection reason and validate same.Validate that user is able to reject a DF without Rejection reason  Time elapsed: 36.362 s  <<< FAILURE!
+java.lang.AssertionError: expected:<201> but was:<500>
+
+Validate Auth Scope Tab and Limit Scope tabs Document Framework.Validate Auth Scope Tab on Document Framework  Time elapsed: 58.263 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Expected condition failed: waiting for DocumentCreateNewPageObject.AuthScope_tab to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Caused by: org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for DocumentCreateNewPageObject.AuthScope_tab to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Validate Auth Scope Tab and Limit Scope tabs Document Framework.Validate Limit Scope Tab on Document Framework  Time elapsed: 89.371 s  <<< FAILURE!
+java.lang.AssertionError
+
+Validate clicking on Restriction Version ID on Restriction listing screen should display correct Data.Validate if restriction is created and in Draft state then the in app notification is send  Time elapsed: 57.729 s  <<< ERROR!
+net.thucydides.core.webdriver.exceptions.ElementShouldBeEnabledException: Expected enabled element was not enabled
+Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for DocumentCreateNewPageObject.enforcementRuleTab_documentTemplateScreen to be enabled (tried for 8 second(s) with 100 milliseconds interval)
+Caused by: org.openqa.selenium.NoSuchElementException: 
+Timed out after 5 seconds. Element not found
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Validate clicking on Restriction Version ID on Restriction listing screen should display correct Data.Validate that terminate button should be NOT be visible for any other status than approved/inactive MA docs.  Time elapsed: 50.513 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Expected condition failed: waiting for DocumentCreateNewPageObject.DocumentStatus_Column_Input to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Caused by: org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for DocumentCreateNewPageObject.DocumentStatus_Column_Input to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Validate renaming of MA to Document Framework.Validate renaming on Document Framework listing screen  Time elapsed: 39.557 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Expected condition failed: waiting for DocumentFrameworkPageObject.DF_Abbreviation_VersionID to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Caused by: org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for DocumentFrameworkPageObject.DF_Abbreviation_VersionID to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Document template create new template workflows #1.Validate approval workflow functionality for Doctype 4 way  Time elapsed: 63.249 s  <<< FAILURE!
+java.lang.AssertionError
+
+Document template create new template workflows #1.validate approval workflow & enforcement rule not present for Doc type DN while updation  Time elapsed: 59.519 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Expected condition failed: waiting for DocumentTemplateCreatePageObject.Ck_editor to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Caused by: org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for DocumentTemplateCreatePageObject.Ck_editor to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Document template update workflows.validate document search functionality  Time elapsed: 41.993 s  <<< FAILURE!
+java.lang.AssertionError
+
+Document template update workflows.validate Document template update functionality  Time elapsed: 40.514 s  <<< ERROR!
+net.thucydides.core.webdriver.exceptions.ElementShouldBePresentException: 
+Expected condition failed: waiting for DocumentTemplateCreatePageObject.approvalWorkflow_btn to be present (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Caused by: org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for DocumentTemplateCreatePageObject.approvalWorkflow_btn to be present (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Validation of Profile Details features/functionality.Verify User is able to update their Profile Details & successful notification  Time elapsed: 46.456 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Expected condition failed: waiting for ProfilePageObject.editicon to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Caused by: org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for ProfilePageObject.editicon to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Validation of Profile Details features/functionality.Verify error message if there is no change found  Time elapsed: 46.423 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Expected condition failed: waiting for ProfilePageObject.editicon to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Caused by: org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for ProfilePageObject.editicon to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Validation of Profile Details features/functionality.Verify error message if first name have more then 30 characters  Time elapsed: 50.94 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Expected condition failed: waiting for ProfilePageObject.editicon to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Caused by: org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for ProfilePageObject.editicon to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Validation of Profile Details features/functionality.Verify error message if last name have more then 30 characters  Time elapsed: 47.379 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Expected condition failed: waiting for ProfilePageObject.editicon to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Caused by: org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for ProfilePageObject.editicon to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Validation of Profile Details features/functionality.Reset the name  Time elapsed: 48.76 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Expected condition failed: waiting for ProfilePageObject.editicon to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Caused by: org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for ProfilePageObject.editicon to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Workflow of Organization Management Validation.Validation of elements present on the organization screen  Time elapsed: 41.378 s  <<< FAILURE!
+java.lang.AssertionError
+
+Workflow of Organization Management Validation.User is able to see all the elements on the Organization Update screen  Time elapsed: 30.155 s  <<< FAILURE!
+java.lang.AssertionError: Field should be present
+
+Workflow of Organization Management Validation.validate LEI Org type status table data - when doc type 4 way  Time elapsed: 29.037 s  <<< FAILURE!
+java.lang.AssertionError: Field should be present
+
+Workflow of Organization Management Validation.validate LEI Org type status table data - when doc type DN  Time elapsed: 33.784 s  <<< FAILURE!
+java.lang.AssertionError: Field should be present
+
+Workflow of Organization Management Validation.Verify User is able to change org type status to Online for an indivual LEI for 4 way doc type Client  Time elapsed: 35.391 s  <<< FAILURE!
+java.lang.AssertionError
+
+Workflow of Organization Management Validation.Verify User is able to change org type status to Online for an indivual LEI for DN doc type PB  Time elapsed: 34.762 s  <<< FAILURE!
+java.lang.AssertionError
+
+Workflow of Organization Management Validation.Verify User is able to change org type status to Lite for an indivual LEI for DN doc type Client  Time elapsed: 32.994 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Expected condition failed: waiting for DMS_1468PageObject.successmessage to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Caused by: org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for DMS_1468PageObject.successmessage to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Workflow for Creating New Product Group.User creates an empty product group, delete it and recreates the same  Time elapsed: 44.438 s  <<< FAILURE!
+java.lang.AssertionError
+
+Workflow for Creating New Product Group.User selects an existing empty product group, delete it and validates the same  Time elapsed: 38.519 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Expected condition failed: waiting for ProductGroupUpdatePageObject.PG_Delete_btn to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Caused by: org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for ProductGroupUpdatePageObject.PG_Delete_btn to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Workflow for Product Group Validation.User creates a new document and verifies Expand/Collapse All functionality for Auth scope  Time elapsed: 89.662 s  <<< ERROR!
+io.cucumber.junit.UndefinedStepException: 
+The step 'User add Auth line in Auth Scope' is undefined.
+You can implement this step using the snippet(s) below:
+
+@Then("User add Auth line in Auth Scope")
+public void user_add_auth_line_in_auth_scope() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+
+Workflow for Product Group Validation.Validates the expand All functionality when all attributes are already expanded of Draft Document (Run TC-2573 of DocumentCreation before this)  Time elapsed: 88.843 s  <<< ERROR!
+io.cucumber.junit.UndefinedStepException: 
+The step 'User add Auth line in Auth Scope' is undefined.
+You can implement this step using the snippet(s) below:
+
+@Then("User add Auth line in Auth Scope")
+public void user_add_auth_line_in_auth_scope() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+
+Workflow for Product Group Validation.Validates the expand All functionality when some attributes are already expanded of Draft Document (Run TC-2574 of DocumentCreation before this)  Time elapsed: 52.429 s  <<< ERROR!
+java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0
+
+Workflow for Product Group Validation.Validates the expand All functionality when some attributes are already expanded of Enforced Document  Time elapsed: 77.869 s  <<< FAILURE!
+java.lang.AssertionError
+
+Workflow for Product Group Validation.User validates product group listing screen  Time elapsed: 37.621 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Timed out after 5 seconds. Element not found
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Validation for Query Builder.Verify remove the query applied on the all document listing screen  Time elapsed: 48.843 s  <<< FAILURE!
+java.lang.AssertionError
+
+Validation of Total Record Count for Document Dashboard.Total record count after applying filter on Document Dashboard  Time elapsed: 76.361 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Timed out after 5 seconds. Element not found
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Total Record count should be visible on Groups & Template.Validate text label updated to display 'Total record count:' & search for currency group  Time elapsed: 49.191 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Timed out after 5 seconds. Element not found
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Total Record count should be visible on Groups & Template.Validate text label updated to display 'Total record count:' & search for currency group pair  Time elapsed: 49.64 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Timed out after 5 seconds. Element not found
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Validation of USP rider flow.Validate User is able to create USP Rider template With only mandatory fields  Time elapsed: 101.011 s  <<< FAILURE!
+java.lang.AssertionError
+
+Validation of USP rider creation.Verify Last Updated By format on USP Rider Template listing screen  Time elapsed: 23.505 s  <<< FAILURE!
+java.lang.AssertionError
+
+Validation of USP rider creation.Verify elements on USP Rider Template Create New screen  Time elapsed: 73.972 s  <<< FAILURE!
+java.lang.AssertionError
+
+Validation of USP rider creation.Verify able to add PB counterparties  Time elapsed: 73.618 s  <<< FAILURE!
+java.lang.AssertionError
+
+Validation of USP rider creation.Validate Error displayed while trying to create already existing USP Rider template  Time elapsed: 98.555 s  <<< FAILURE!
+java.lang.AssertionError
+
+Validation of USP rider creation.Verify apply button on impacted documents drawer  Time elapsed: 47.777 s  <<< FAILURE!
+java.lang.AssertionError
+
+Validation of USP rider creation.Validate functionality if Yes button is clicked on pop-up elements visible after creating USP Rider template  Time elapsed: 115.658 s  <<< FAILURE!
+java.lang.AssertionError
+
+Validation of USP rider creation.Verify USP rider update functionality - Enforced Document  Time elapsed: 145.275 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Timed out after 5 seconds. Element not found
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+Validation of USP rider creation.Verify USP rider update functionality  Time elapsed: 146.123 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Timed out after 5 seconds. Element not found
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+User Management validation workflows for listing screen.Verify User,search, values & toggle functionality for a user  Time elapsed: 55.212 s  <<< FAILURE!
+java.lang.AssertionError
+
+User Management validation workflows for listing screen.Edit User details screen - 4 Way  Time elapsed: 79.488 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Timed out after 5 seconds. Element not found
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+User Management validation workflows for listing screen.Mapping Already exists error  Time elapsed: 63.783 s  <<< ERROR!
+net.thucydides.core.webdriver.exceptions.ElementShouldBeEnabledException: Expected enabled element was not enabled
+Caused by: org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for UserManagementEditDetailsPageObject.add_btn to be enabled (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+
+User Management validation workflows for listing screen.Verify Removing/Adding of the LEIs  Time elapsed: 64.814 s  <<< FAILURE!
+java.lang.AssertionError
+
+User Management validation workflows for listing screen.Verify features on the page  Time elapsed: 62.691 s  <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+Timed out after 5 seconds. Element not found
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+

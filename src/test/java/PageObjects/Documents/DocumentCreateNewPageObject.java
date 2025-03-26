@@ -320,8 +320,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade enterEmail1_input;
 
     //    @FindBy(xpath = "//button[text()='Submit for approval']")
-    @FindBy(xpath = "//button[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='submit for approval']")
-    private  WebElementFacade submitforapproval_btn;
+    @FindBy(xpath = "//button[text()='Submit For Approval']")
+    private  WebElementFacade   submitforapproval_btn;
     private String DropDown = "//p[text()='@placeholder@']";
     @FindBy(xpath = "//*[@value='4 Way']")
     private WebElementFacade docTypeValue_4way;
@@ -957,6 +957,8 @@ public class DocumentCreateNewPageObject extends PageObject {
 
     public void clickPreviewAndSubmit(){
         previewAndSubmit_tab.waitUntilVisible().click();
+        act.pause(Duration.ofSeconds(2)).build().perform();
+        ((JavascriptExecutor) getDriver()).executeScript("window.scrollBy(0,document.body.scrollHeight)");
         submitforapproval_btn.waitUntilVisible().click();
         act.pause(Duration.ofSeconds(3)).build().perform();
     }

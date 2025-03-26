@@ -30,14 +30,20 @@ public class CurrencygroupCreateNewPageObject extends PageObject {
     private WebElementFacade groupname;
     @FindBy(xpath = "//input[@placeholder='Select Organisation']")
     private WebElementFacade organizationName;
-    @FindBy(xpath = "//label[@for='group']")
+    @FindBy(xpath = "//input[@value='CURRENCYGROUP']")
     private WebElementFacade currencygrp_radio;
-    @FindBy(xpath = "//input[@value='currencyPair']")
+    @FindBy(xpath = "//input[@value='CURRENCYPAIR']")
     private WebElementFacade currencypairgrp_radio;
     @FindBy(xpath ="//input[@placeholder='Search by currencies group name']")
     private WebElementFacade search;
     @FindBy(xpath ="//button[text()='Currencies-pair group']")
     private WebElementFacade currencyPairgrptab;
+    @FindBy(xpath ="//button[text()='Currencies-pair group']")
+    List<WebElementFacade> deliverable;
+    @FindBy(xpath ="//button[text()='Currencies-pair group']")
+    List<WebElementFacade> non_deliverable;
+    @FindBy(xpath ="//div[@class='card-content']//div")
+    List<WebElementFacade> available_currencies;
 
     String groupnametxt="auto_test";
     public void clickcreatenewgrp_btn(){

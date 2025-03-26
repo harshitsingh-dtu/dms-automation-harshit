@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8"/>
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Serenity Reports</title>
+
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="57x57" href="apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="bootstrap-icons/bootstrap-icons.css">
+<!-- JQuery -->
+<script type="text/javascript" src="scripts/jquery-1.11.1.min.js"></script><!-- Required Stylesheets -->
+<link href="bootstrap-treeview/dist/bootstrap-treeview.min.css" rel="stylesheet">
+
+<!-- Required Javascript -->
+<script src="bootstrap-treeview/dist/bootstrap-treeview.min.js"></script><!-- DataTables -->
+<link type="text/css" href="datatables/1.13.1/datatables.min.css" rel="stylesheet" />
+<script type="text/javascript" src="datatables/1.13.1/datatables.min.js"></script>
+<script type="text/javascript" src="datatables/1.13.1/time-elapsed-dhms.js"></script>
+
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="bootstrap/js/bootstrap.min.js"></script>
+
+
+<script>
+    jQuery.fn.dataTable.ext.type.order['time-elapsed-dhms-pre'] = function(data) {
+
+        var matches = data.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i);
+        var multipliers = {
+            ms: 1,
+            s: 1000,
+            m: 60000,
+            h: 3600000,
+            d: 86400000
+        };
+
+        if (matches) {
+            var multiplier = multipliers[matches[2].toLowerCase()];
+            return parseFloat(matches[1]) * multiplier;
+        } else {
+            return -1;
+        };
+    };
+</script>
+<link rel="stylesheet" href="css/core.css"/>
+<link rel="stylesheet" href="css/link.css"/>
+<link type="text/css" media="screen" href="css/screen.css" rel="Stylesheet"/>
+<!--CHART.JS-->
+<script src="chartjs/chart.js"></script>
+<script src="chartjs/chartjs-plugin-datalabels@2.0.0.min.js"></script>
+<script src="chartjs/patternomaly.min.js"></script>
+<script>
+    // Register the plugin to all charts:
+    Chart.register(ChartDataLabels);
+</script>
+<!-- JQuery-UI -->
+<link type="text/css" href="jqueryui/1.11.2-start/jquery-ui.min.css" rel="Stylesheet" />
+<script type="text/javascript" src="jqueryui/1.11.2-start/jquery-ui.min.js"></script><!-- DataTables -->
+<link type="text/css" href="datatables/1.13.1/datatables.min.css" rel="stylesheet" />
+<script type="text/javascript" src="datatables/1.13.1/datatables.min.js"></script>
+<script type="text/javascript" src="datatables/1.13.1/time-elapsed-dhms.js"></script>
+
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="bootstrap/js/bootstrap.min.js"></script>
+
+
+<script>
+    jQuery.fn.dataTable.ext.type.order['time-elapsed-dhms-pre'] = function(data) {
+
+        var matches = data.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i);
+        var multipliers = {
+            ms: 1,
+            s: 1000,
+            m: 60000,
+            h: 3600000,
+            d: 86400000
+        };
+
+        if (matches) {
+            var multiplier = multipliers[matches[2].toLowerCase()];
+            return parseFloat(matches[1]) * multiplier;
+        } else {
+            return -1;
+        };
+    };
+</script>
+
+
+
+
+    <script class="code" type="text/javascript">$(document).ready(function () {
+
+            $("#scenario-results").DataTable({
+                "order": [[0, "asc",], [1, "asc",], [2, "asc",]],
+                "language": {
+                    searchPlaceholder: "Filter",
+                    search: ""
+                },
+                columnDefs: [
+                    {
+                        targets: 4,
+                        visible: false
+                    },
+                    {type: 'time-elapsed-dhms', targets: 6}
+                ]
+            })
+            $("#manual-scenario-results").DataTable({
+                "order": [[0, "asc",], [1, "asc",]],
+                "language": {
+                    searchPlaceholder: "Filter",
+                    search: ""
+                },
+                columnDefs: [
+                    {
+                        targets: 4,
+                        visible: false
+                    },
+                ]
+            })
+
+            // Results table
+            $('#test-results-table').DataTable({
+                "order": [[0, "asc",], [3, "asc",]],
+                "pageLength": 10,
+                "lengthMenu": [[10, 25, 50, 100, 200, -1], [10, 25, 50, 100, 200, "All"]]
+            });
+
+            $('#evidence-table').DataTable({
+                searching: false,
+                paging: false,
+                info: false
+            });
+
+            $(".feature-coverage-table").DataTable({
+                searching: true,
+                paging: false,
+                info: false,
+                language: {
+                    searchPlaceholder: "Filter",
+                    search: ""
+                },
+                columnDefs: [
+                    {
+                        targets: 2,
+                        visible: false
+                    },
+                ]
+            });
+
+            $(".feature-coverage-table-with-pagination").DataTable({
+                searching: true,
+                order: [[0, "asc",]],
+                pageLength: 10,
+                language: {
+                    searchPlaceholder: "Filter",
+                    search: ""
+                },
+                columnDefs: [
+                    {
+                        targets: 2,
+                        visible: false
+                    },
+                ]
+            });
+        });
+    </script>
+</head>
+
+<body class="results-page">
+<div id="topheader">
+    <div id="topbanner">
+        <div id="logo"><a href="index.html"><img src="images/serenity-logo.png" border="0"/></a></div>
+        <div id="projectname-banner" style="float:right">
+            <span class="projectname">
+                <span class="projecttitle">Serenity BDD Report</span>
+                <span class="projectsubtitle"></span>
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="middlecontent">
+
+
+    <div id="contenttop">
+        <div class="middlebg">
+        <span class="breadcrumbs"><a href="index.html">Home</a>
+                    > Tag 
+                > <span class="truncate-60">
+                USP Rider
+            </span>
+        </span>
+        </div>
+        <div class="rightbg"></div>
+    </div>
+
+    <div class="clr"></div>
+    <!--/* starts second table*/-->
+<div>
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="active">
+            <a href="#"><i class="bi bi-journal-check"></i> Overall Test Results</a>
+        </li>
+        <li >
+            <a href="capabilities.html"><i class="bi bi-journal-text"></i> Requirements</a>
+        </li>
+        <li >
+            <a href="7ea0a5e2d679b9deeda9910ae4a9bcd3a281e0d908303a9e16e486103e98880c.html"><i class="bi bi-chat-text"></i> Capabilities</a>
+        </li>
+        <li >
+            <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
+        </li>
+    </ul>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 18-03-2025 22:24:00</span>
+    <br style="clear:left"/>
+</div>
+    <div class="clr"></div>
+    <div id="beforetable"></div>
+    <div id="results-dashboard">
+        <div class="middlb">
+            <div class="table">
+
+                <h2><i class='bi bi-tags'></i> Tag: USP Rider</h2>
+                <table class='overview'>
+                    <tr>
+                        <td width="375px" valign="top">
+                            <div class="test-count-summary">
+                                <div class="test-count-title">
+                                    22 tests
+
+                                     |
+                                        <a href="1786b23c61066571cb516dcdda6401c7c8ba7caef9a4ee005017c684fdb5d2d5.csv" title="Download CSV"> <i class="bi bi-cloud-arrow-down"
+                                                                                        title="Download CSV"></i></a>
+
+
+                                </div>
+                            </div>
+
+                            <div>
+                                <ul class="nav nav-tabs">
+                                    <li class="active">
+                                        <a data-toggle="tab" href="#summary"><i class="bi bi-house-door"></i>
+                                            Summary</a>
+                                    </li>
+                                    <li>
+                                        <a data-toggle="tab" href="#tests"><i class="bi bi-speedometer"></i> Test
+                                            Results</a>
+                                    </li>
+                                </ul>
+
+
+                                <div class="card border">
+                                    <div class="tab-content" id="pills-tabContent">
+                                        <div id="summary" class="tab-pane fade in active">
+                                            <div class="container-fluid">
+                                                <div class="dashboard-charts row">
+                                                    <div class="col-lg-4 col-md-6 col-sm-9">
+                                                        <!-- PIE CHART -->
+                                                        <h4><i class="bi bi-pie-chart"></i> Overview</h4>
+                                                            <div class="chart-container">
+                                                                <canvas id="resultChart" height="200px"></canvas>
+                                                            </div>
+                                                    </div>
+                                                    <div class="col-lg-4 col-md-6 col-sm-9">
+                                                        <h4><i class="bi bi-check-square"></i> Test Outcomes</h4>
+                                                        <!-- Severity bar chart -->
+                                                        <div class="chart-container">
+                                                            <canvas id="severityChart" height="200px"></canvas>
+                                                        </div>
+                                                    </div>
+                                                        <div class="col-lg-4 col-md-6 col-sm-9">
+                                                            <h4><i class="bi bi-graph-up"></i> Test Performance</h4>
+
+                                                            <!-- Duration bar chart -->
+                                                            <div class="chart-container">
+                                                                <canvas id="durationChart" height="200px"></canvas>
+                                                            </div>
+                                                        </div>
+                                                </div>
+                                            </div>
+                                            <div class="container-fluid">
+                                                <div class="row">
+                                                    <div class="col-lg-4 col-md-4 col-sm-6">
+    <div>
+        <h3><i class="bi bi-speedometer2"></i> Key Statistics</h3>
+        <div>
+            <table class="table table-striped table-hover">
+                <tbody>
+                <tr scope="row">
+                    <td>
+                        <i class="bi bi-card-checklist"></i> Number of Scenarios
+                    </td>
+                    <td>22</td>
+                </tr>
+                <tr scope="row">
+                    <td>
+                        <i class="bi bi-caret-right"></i> Total Number of Test Cases
+                    </td>
+                    <td>22</td>
+                </tr>
+                <tr scope="row">
+                    <td>
+                        <i class="bi bi-flag-fill"></i> Tests Started
+                    </td>
+                    <td>Mar 18, 2025 21:44:54</td>
+                </tr>
+                <tr scope="row">
+                    <td>
+                        <i class="bi bi-stop-circle"></i> Tests
+                        Finished
+                    </td>
+                    <td>Mar 18, 2025 22:16:55</td>
+                </tr>
+                <tr scope="row">
+                    <td>
+                        <i class="bi bi-stopwatch"></i> Total
+                        Duration
+                    </td>
+                    <td> 32m 0s</td>
+                </tr>
+                <tr scope="row">
+                    <td>
+                        <i class="bi bi-trophy"></i> Fastest Test
+                    </td>
+                    <td>19s</td>
+                </tr>
+                <tr scope="row">
+                    <td>
+                        <i class="bi bi-skip-start"></i> Slowest
+                        Test
+                    </td>
+                    <td> 2m 51s</td>
+                </tr>
+                <tr scope="row">
+                    <td>
+                        <i class="bi bi-stopwatch"></i> Average
+                        Execution Time
+                    </td>
+                    <td> 1m 25s</td>
+                </tr>
+                <tr scope="row">
+                    <td>
+                        <i class="bi bi-stopwatch-fill"></i> Total
+                        Execution Time
+                    </td>
+                    <td> 31m 26s</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="container-fluid">
+
+                                                    <div class="row">
+                                                        <div class="col-lg-6 col-md-6 col-sm-12">
+                                                            <h3>Test Failure Overview</h3>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-lg-6 col-md-6 col-sm-12">
+                                                            <h4>Most Frequent Failures</h4>
+                                                            <table class="table" style="width:40vw;">
+                                                                <tbody>
+                                                                    <tr>
+                                                                        <td class="failure-color top-list-title">
+                                                                            <a href="a0ace456df350117335ad374e8d62c0d8c978db868ea1469e0c5ba32aac965ea.html"><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> Assertion error</a>
+                                                                        </td>
+                                                                        <td><span
+                                                                                    class="badge failure-badge">7</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td class="error-color top-list-title">
+                                                                            <a href="2b56b574d89834f6aa192f59fa6627b776a6c288e09dbc7d06c356f5bad5b3c0.html"><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> No such element exception</a>
+                                                                        </td>
+                                                                        <td><span
+                                                                                    class="badge failure-badge">2</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                        <div class="col-lg-6 col-md-6 col-sm-12">
+                                                            <h4>Most Unstable Features</h4>
+                                                            <table class="table" style="width:40vw;">
+                                                                <tbody>
+                                                                    <tr>
+                                                                        <td class="failure-color top-list-title">
+                                                                            <a href="#">Validation of USP rider flow</a>
+                                                                        </td>
+                                                                        <td>
+                                                                            <span class="badge failure-badge">50%</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td class="failure-color top-list-title">
+                                                                            <a href="#">Validation of USP rider creation</a>
+                                                                        </td>
+                                                                        <td>
+                                                                            <span class="badge failure-badge">40%</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                            </div>
+                                            <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-12">
+                <h3>Tags</h3>
+                    <div class="card">
+                        <div class="card-body">
+                            <div>
+                                    <a href="3d0fe3c379f9531c171c1a9476979693482afed3030eb5dd04f7c344b08c89f6.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2302&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="7ab42c68907f2603426654cda4fb1f87a1a575c762475aa02d80e7ee5acf9e20.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2346&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="1e2c7f9798f0a128ecec13ad1220f157e9a05c75c8eac0eb38a1398d91299588.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2312&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="cac43b39c1f9887c07d98d5b3b87187227eef7a8dd8388e8b2bb3b8fdd394a63.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2334&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="22ba47f9cd580c1049e67c68f1c32445e1ba288b6d2aaf57cfe4d7d286d7acd1.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2356&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="45a926cfee48bc4f560ca7fd53f7c53a229ee67f94157580346173e60a27289c.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2611&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="1d0c02fb9cb969bbd9e2f900ec6333e01b070c6fb5e26345e9374169cfab9e68.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Regression&nbsp;&nbsp;&nbsp;22
+                                    </span>
+                                    </a>
+                                    <a href="abb5cbc572c3b79dea76a3a8012949de67321140c65ded479d0366d881d5d9a3.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2328&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="686a0acfb73df3d4d89d783528bb78ed1971bfdbc6ce4a22563b0c016d283a74.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2318&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="ab2ca2bcf98f52fc8f3a58122849e7f1dcb54c9deb03438d98e2bcc464e0e9ea.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2370&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="bcf4ae93a525164d07e3571e6fa313912f92aacf111fca8904386d7d022780af.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2372&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="cc1645b5a560e4d041c24dcf57b9a18122dbc58f7ab082e33384503a022842d3.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2320&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="e23e40c42911f04c5080a64cd6404a7e602b7a155204b849eec858d9b1e205bb.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2594&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="e00af14714fc969ff2018deb772cb34489da30a8b3adb9589ea59d82fbff953b.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2374&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="83ccf939d9c86bc50ad94bbabdf8cac8f22c1d68c738802d22edcb3fa0d8e990.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2596&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="204e6b152401fabb05d0ef98270793ca8ec8779cef7b62e5b17728b5d3a668ba.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2332&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="1cee308a63ff27577cdd7fa2cbb6d0abb5e860402c3653d6efef6b8e12f734b0.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2618&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="1a03abb11d01eddd5c7c0f9f3651080de6da97e567e0579b82dbe36835c2cb9a.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2608&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="a2a2dd7fb317b8d916a01a2c646d8c7e3ea54b226cfb7a5d60fd7f55c1fe2c03.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2367&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="d5bac4e82f54d3d1e33adfa52efdb407a49ce7b81989fefcc5277b6619be3607.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2622&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="7b803f6076596eae7982e6757018c7b52ba738422136bf43f362ec5decb9a9e6.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2303&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="220c3d6585a09656d860604c76f59327a81dd42faccea8e10d3e2a0632849c5b.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2616&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="799b43ac9a46c2d098c3c1ebbb949a3e09941256f450c1abc2e1920bb637732a.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2591&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="9438d3ab910f86e35536d8e529fef7706567b6f5962308aa9192b530646727b9.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2286&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="26cbc747504b1314382ef604d62a1afc9cce5a0f8cec71d74ac5aeee73f54b28.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2333&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="72552b0ab4c0580c16e0872dd6ec4bf41521391894a07557affcbec74e2077a4.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2288&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="1786b23c61066571cb516dcdda6401c7c8ba7caef9a4ee005017c684fdb5d2d5.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> USP Rider&nbsp;&nbsp;&nbsp;22
+                                    </span>
+                                    </a>
+                                    <a href="1153c0928c36c53fce1101e9b7f2a1dd049e9d46b3fa75710d10fc95f33f1900.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-5910&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="d1259170ad8cb7e2db286bca17aedd9f68ae65aaa114edc225d32890224c6298.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-5912&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="cf4fbd429c7faf4053d560e918959f30338b5189c2b323778be5757c3f4c3e2a.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Sanity&nbsp;&nbsp;&nbsp;2
+                                    </span>
+                                    </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                                <h5 class="card-title">Context</h5>
+                            <div>
+                                    <a href="4b59ae6653aebba42755603f63edcc610e447dca4c5d6938ccdf5fe39dc86cdd.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Microsoftedge&nbsp;&nbsp;&nbsp;22
+                                    </span>
+                                    </a>
+                                    <a href="0bdb81a5de601afc0a8f16a6397094c8e813e2c505072b5516e928db8e3f5202.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Microsoftedge, Windows&nbsp;&nbsp;&nbsp;22
+                                    </span>
+                                    </a>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </div>
+                                            </div>
+                                        </div>
+                                        <div id="tests" class="tab-pane fade">
+                                            <div class="container-fluid">
+                                                <div class="row">
+                                                    <div class="col-sm-12">
+    <div>
+        <h3><i class="bi bi-speedometer2"></i> Key Statistics</h3>
+        <div>
+            <table class="table table-striped table-hover">
+                <tbody>
+                <tr scope="row">
+                    <td>
+                        <i class="bi bi-card-checklist"></i> Number of Scenarios
+                    </td>
+                    <td>22</td>
+                    <td>
+                        <i class="bi bi-stopwatch"></i> Total
+                        Duration
+                    </td>
+                    <td> 32m 0s</td>
+                </tr>
+                <tr scope="row">
+                    <td>
+                        <i class="bi bi-caret-right"></i> Total Number of Test Cases
+                    </td>
+                    <td>22</td>
+                    <td>
+                        <i class="bi bi-trophy"></i> Fastest Test
+                    </td>
+                    <td>19s</td>
+                </tr>
+                <tr scope="row">
+                    <td>
+                        <i class="bi bi-person"></i> Number of Manual Test Cases
+                    </td>
+                    <td>0</td>
+                    <td>
+                        <i class="bi bi-skip-start"></i> Slowest
+                        Test
+                    </td>
+                    <td> 2m 51s</td>
+                </tr>
+                <tr scope="row">
+                    <td>
+                        <i class="bi bi-flag-fill"></i> Tests Started
+                    </td>
+                    <td>Mar 18, 2025 21:44:54</td>
+                    <td>
+                        <i class="bi bi-stopwatch"></i> Average
+                        Execution Time
+                    </td>
+                    <td> 1m 25s</td>
+                </tr>
+                <tr scope="row">
+                    <td>
+                        <i class="bi bi-stop-circle"></i> Tests
+                        Finished
+                    </td>
+                    <td>Mar 18, 2025 22:16:55</td>
+                    <td>
+                        <i class="bi bi-stopwatch-fill"></i> Total
+                        Execution Time
+                    </td>
+                    <td> 31m 26s</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+                                                        <h3><i class="bi bi-gear"></i> Automated Scenarios</h3>
+
+                                                            <table class="scenario-result-table table" id="scenario-results" style="width:100%">
+                                                                <thead>
+                                                                <tr>
+                                                                    <th>feature</th>
+                                                                    <th class="test-name-column">Scenario</th>
+                                                                    <th>Context</th>
+                                                                    <th>Steps</th>
+                                                                    <th>StepsText</th>
+                                                                    <th>Started</th>
+                                                                    <th>Total Duration</th>
+                                                                    <th>Result</th>
+                                                                </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <tr class="scenario-result FAILURE">
+                                                                        <td>
+                                                                                <a href="#">Validation of USP rider flow</a>
+                                                                        </td>
+                                                                        <td data-order="Validate User is able to create USP Rider template With only mandatory fields">
+                                                                                    <a href="e64aab2c0167326a41bcfcb4053e60b91a51e5a2a722654a1051cdb67a832a2c.html">Validate User is able to create USP Rider template With only mandatory fields</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        </td>
+                                                                        <td>12</td>
+                                                                        <td>Given User is on USP Rider Template screen
+When User is redirected to USP Rider Template listing screen
+And Clicks on Create New Template button
+Then User should be redirected to create new USP Rider Template screen
+And User will select doc type on Create USP Template screen
+And User will select random LEI in PB dropdown on Create USP Template screen
+And User will select random LEI in Client dropdown on Create USP Template screen
+And User will enter LEI in search and add fund
+
+
+| Lei |
+|---|
+| Automation_test |
+
+And User will select all YES options for PB counterparties added
+And Clicks on Submit Button of Create USP Template screen
+And Click on No button of popup
+Then User should be redirected to USP Rider Template listing screen and success message of creation should be visible
+</td>
+                                                                        <td data-order="1742314494">21:44:54</td>
+                                                                        <td>1m 40s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                                    style="display:none">FAILURE</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Validation of USP rider flow</a>
+                                                                        </td>
+                                                                        <td data-order="Validate User is able to Discard USP Rider template">
+                                                                                    <a href="f9e0e52c1c4a402236a08688b6319aa1f5341b75e5863f1fa8767b2d7532f52d.html">Validate User is able to Discard USP Rider template</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        </td>
+                                                                        <td>13</td>
+                                                                        <td>Given User is on USP Rider Template screen
+When User is redirected to USP Rider Template listing screen
+And Clicks on Create New Template button
+Then User should be redirected to create new USP Rider Template screen
+And User will select doc type on Create USP Template screen
+And User will select random LEI in PB dropdown on Create USP Template screen
+And User will select random LEI in Client dropdown on Create USP Template screen
+And User will enter PB Contact on Create USP Template screen
+
+
+| Contact |
+|---|
+| 76543210 |
+
+And User will insert word clause on Create USP Template screen
+And User will enter LEI in search and add fund
+
+
+| Lei |
+|---|
+| Automation_test |
+
+And User will select all YES options for PB counterparties added
+And Clicks on Discard Button of Create USP Template screen
+Then User should be redirected to USP Rider Template listing screen
+</td>
+                                                                        <td data-order="1742314595">21:46:35</td>
+                                                                        <td>1m 35s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                                    style="display:none">SUCCESS</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Validation of USP rider creation</a>
+                                                                        </td>
+                                                                        <td data-order="Validate default value of Client dropdown should be 10">
+                                                                                    <a href="c82bddef678ac22d7771e1f774b6d9066c265a59daf84d7cbc1305ed6ae10310.html">Validate default value of Client dropdown should be 10</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        </td>
+                                                                        <td>2</td>
+                                                                        <td>Given Click on USP rider template tab under Groups & Template tab
+Then Verify Client dropdown default list
+</td>
+                                                                        <td data-order="1742314692">21:48:12</td>
+                                                                        <td>21s 600ms</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                                    style="display:none">SUCCESS</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Validation of USP rider creation</a>
+                                                                        </td>
+                                                                        <td data-order="Validate default value of PB dropdown should be 10">
+                                                                                    <a href="ebd8ba25e0b2ef3ad78c3dbd28c5f944f134bedf5f7ab26137eec971aa78966b.html">Validate default value of PB dropdown should be 10</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        </td>
+                                                                        <td>2</td>
+                                                                        <td>Given Click on USP rider template tab under Groups & Template tab
+Then Verify PB dropdown default list
+</td>
+                                                                        <td data-order="1742314715">21:48:35</td>
+                                                                        <td>19s 989ms</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                                    style="display:none">SUCCESS</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Validation of USP rider creation</a>
+                                                                        </td>
+                                                                        <td data-order="Verify Search by Request ID Search box functionality">
+                                                                                    <a href="7718f779ac0399c07e3d37c534b37caabc370f71358997e0f9440aea8abba120.html">Verify Search by Request ID Search box functionality</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        </td>
+                                                                        <td>2</td>
+                                                                        <td>Given Click on USP rider template tab under Groups & Template tab
+Then Verify search functionality on USP rider template listing screen by ID
+</td>
+                                                                        <td data-order="1742314736">21:48:56</td>
+                                                                        <td>23s 513ms</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                                    style="display:none">SUCCESS</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result FAILURE">
+                                                                        <td>
+                                                                                <a href="#">Validation of USP rider creation</a>
+                                                                        </td>
+                                                                        <td data-order="Verify Last Updated By format on USP Rider Template listing screen">
+                                                                                    <a href="1fa35214ada22078539f310911abefa5a8eef13428d5d40b07797c7e172a6e3e.html">Verify Last Updated By format on USP Rider Template listing screen</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        </td>
+                                                                        <td>2</td>
+                                                                        <td>Given Click on USP rider template tab under Groups & Template tab
+Then Verify USP rider template Last Updated By format
+</td>
+                                                                        <td data-order="1742314761">21:49:21</td>
+                                                                        <td>22s 100ms</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                                    style="display:none">FAILURE</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result FAILURE">
+                                                                        <td>
+                                                                                <a href="#">Validation of USP rider creation</a>
+                                                                        </td>
+                                                                        <td data-order="Verify elements on USP Rider Template Create New screen">
+                                                                                    <a href="e13d6e25a211c50b8ab3df0a0c02b5b1804d1d7ca0ecf0a5827c8a27acbbfddc.html">Verify elements on USP Rider Template Create New screen</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        </td>
+                                                                        <td>4</td>
+                                                                        <td>Given User is on USP Rider Template screen
+When User is redirected to USP Rider Template listing screen
+And Clicks on Create New Template button
+Then Corresponding information should be visible on create new USP Template screen
+</td>
+                                                                        <td data-order="1742314785">21:49:45</td>
+                                                                        <td>1m 13s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                                    style="display:none">FAILURE</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Validation of USP rider creation</a>
+                                                                        </td>
+                                                                        <td data-order="Validate search functionality for PB dropdown">
+                                                                                    <a href="d0fa5df776c8aceddb3e3779e93dec60d290066c55b2360f1614fd06d5c322af.html">Validate search functionality for PB dropdown</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        </td>
+                                                                        <td>6</td>
+                                                                        <td>Given User is on USP Rider Template screen
+When User is redirected to USP Rider Template listing screen
+And Clicks on Create New Template button
+Then User should be redirected to create new USP Rider Template screen
+When User will enter doc type in the dropdown
+And User will search LEI in PB dropdown and able to select searched LEI
+
+
+| LEI |
+|---|
+| CITIGROUP INC. |
+
+</td>
+                                                                        <td data-order="1742314859">21:50:59</td>
+                                                                        <td>1m 12s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                                    style="display:none">SUCCESS</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Validation of USP rider creation</a>
+                                                                        </td>
+                                                                        <td data-order="Verify character limit in PB Contact">
+                                                                                    <a href="874ad7ad3e81d5c2cd02de4bd5ed6c07442ad0e38ab42a2744647487d97ac929.html">Verify character limit in PB Contact</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        </td>
+                                                                        <td>5</td>
+                                                                        <td>Given User is on USP Rider Template screen
+When User is redirected to USP Rider Template listing screen
+And Clicks on Create New Template button
+Then User should be redirected to create new USP Rider Template screen
+And User will Enter input in PB Contact field and Check field accept maximum 100 Character only
+</td>
+                                                                        <td data-order="1742314933">21:52:13</td>
+                                                                        <td>1m 14s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                                    style="display:none">SUCCESS</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result FAILURE">
+                                                                        <td>
+                                                                                <a href="#">Validation of USP rider creation</a>
+                                                                        </td>
+                                                                        <td data-order="Verify able to add PB counterparties">
+                                                                                    <a href="c868257bd0867fa37e447eba8c7e9b858ec6846b45a72dcb4075cf7c91037acf.html">Verify able to add PB counterparties</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        </td>
+                                                                        <td>7</td>
+                                                                        <td>Given User is on USP Rider Template screen
+When User is redirected to USP Rider Template listing screen
+And Clicks on Create New Template button
+Then User should be redirected to create new USP Rider Template screen
+When User will enter LEI in search and add fund
+
+
+| Lei |
+|---|
+| Automation Script |
+
+And User will be able to see add icon and clicks on add icon
+Then Again user will enter LEI in search and add fund
+
+
+| Lei |
+|---|
+| Sample Test |
+
+</td>
+                                                                        <td data-order="1742315008">21:53:28</td>
+                                                                        <td>1m 12s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                                    style="display:none">FAILURE</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result FAILURE">
+                                                                        <td>
+                                                                                <a href="#">Validation of USP rider creation</a>
+                                                                        </td>
+                                                                        <td data-order="Validate Error displayed while trying to create already existing USP Rider template">
+                                                                                    <a href="5e5257514937d1b977d98290e4aeb3cd4c2a75e231cc760c20653e14834f9196.html">Validate Error displayed while trying to create already existing USP Rider template</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        </td>
+                                                                        <td>9</td>
+                                                                        <td>Given User is on USP Rider Template screen
+When User is redirected to USP Rider Template listing screen
+And Clicks on Create New Template button and able to select doc type and select LEI for both PB and Client dropdown
+And User will enter PB Contact on Create USP Template screen
+
+
+| Contact |
+|---|
+| 76543210 |
+
+And User will insert word clause on Create USP Template screen
+And User will enter LEI in search and add fund
+
+
+| Lei |
+|---|
+| Automation_test |
+
+And User will select all YES options for PB counterparties added
+And Clicks on Submit Button of Create USP Template screen
+Then Error message should be displayed informing combination already exists
+</td>
+                                                                        <td data-order="1742315082">21:54:42</td>
+                                                                        <td>1m 37s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                                    style="display:none">FAILURE</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Validation of USP rider creation</a>
+                                                                        </td>
+                                                                        <td data-order="Verify elements on USP Rider Template listing screen">
+                                                                                    <a href="5ca53f05125d5920312fbb6178bd200d2d719aae8506741e625d99fb6e1850f2.html">Verify elements on USP Rider Template listing screen</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        </td>
+                                                                        <td>3</td>
+                                                                        <td>Given User is on document screen
+And Click on USP rider template tab under Groups & Template tab
+Then Verify elements on USP rider template listing screen
+</td>
+                                                                        <td data-order="1742315180">21:56:20</td>
+                                                                        <td>21s 149ms</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                                    style="display:none">SUCCESS</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Validation of USP rider creation</a>
+                                                                        </td>
+                                                                        <td data-order="Validate PB Client USP Rider Template combinations are visible for New 4 Way Document">
+                                                                                    <a href="3c7dbfee95452955dfe21e7a5c872b63e96b03e38db81ef7a81db3cc8740a737.html">Validate PB Client USP Rider Template combinations are visible for New 4 Way Document</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        </td>
+                                                                        <td>15</td>
+                                                                        <td>Given User clicks on Create New Document
+Then User select document type,acting as
+
+
+| Document Type | Acting As |
+|---|---|
+| 4 Way | PB |
+
+When User select unique parties as Client1,PrimeBroker1
+
+
+| Clients 1 | Prime Broker 1 |
+|---|---|
+| OSTTRA | CITIGROUP INC. |
+
+And user will click on next button and get Success message then redirected to edit document screen
+And USer will Click on USP Rider tab and Redirected to USP Rider tab
+Then User is able to see all the Information on USP Rider Template
+And User is able to check USP Rider Document availability
+And User is able to see template combination according to Document type
+Then User able to verify datepicker
+And User will click on the cancel button
+And Click on Yes button of popup
+When User clicks on Column Selection button
+And User will search for column, selects it if not already selected and validates the same on Document listing screen
+
+
+| Column Name |
+|---|
+| PB-1 Legal Entity Name |
+| Client-1 Legal Entity Name |
+
+And user will select Column Values on Document listing screen
+
+
+| Column Name | value |
+|---|---|
+| Document Type | 4 way |
+| PB-1 Legal Entity Name | CITIGROUP INC. |
+
+And User deletes the document if it exists
+</td>
+                                                                        <td data-order="1742315203">21:56:43</td>
+                                                                        <td>2m 52s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                                    style="display:none">SUCCESS</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Validation of USP rider creation</a>
+                                                                        </td>
+                                                                        <td data-order="Verify Search box for impacted documents drawer">
+                                                                                    <a href="54c873433b2522ec24f132424acc9eb3a68269d428cb0cc10a16c26ac86f14a7.html">Verify Search box for impacted documents drawer</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        </td>
+                                                                        <td>7</td>
+                                                                        <td>Given User is on document screen
+And Click on USP rider template tab under Groups & Template tab
+Then Select doc type on USP listing screen
+
+
+| filters |
+|---|
+| 4 Way |
+
+And Search template which have more then zero Related Documents count
+And Click on template Related Documents count
+And Verify user is on Impacted Documents screen
+And Verify search functionality by ID on Impacted Documents screen
+</td>
+                                                                        <td data-order="1742315376">21:59:36</td>
+                                                                        <td>42s 208ms</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                                    style="display:none">SUCCESS</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result FAILURE">
+                                                                        <td>
+                                                                                <a href="#">Validation of USP rider creation</a>
+                                                                        </td>
+                                                                        <td data-order="Verify apply button on impacted documents drawer">
+                                                                                    <a href="63dece5da6971021fb323fe1a8787467eba6c0e1bbea08353777c2d47c9a2d84.html">Verify apply button on impacted documents drawer</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        </td>
+                                                                        <td>7</td>
+                                                                        <td>Given User is on document screen
+And Click on USP rider template tab under Groups & Template tab
+Then Select doc type on USP listing screen
+
+
+| filters |
+|---|
+| 4 Way |
+
+And Search template which have more then zero Related Documents count
+And Click on template Related Documents count
+And Verify user is on Impacted Documents screen
+And Verify Apply USP template functionality
+</td>
+                                                                        <td data-order="1742315422">22:00:22</td>
+                                                                        <td>46s 066ms</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                                    style="display:none">FAILURE</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Validation of USP rider creation</a>
+                                                                        </td>
+                                                                        <td data-order="Verify hyperlink on impacted documents drawer">
+                                                                                    <a href="ca170e2e504d3ea0a5990d49ddcc4b7a6520277ef9257fd1f11751d85db882cf.html">Verify hyperlink on impacted documents drawer</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        </td>
+                                                                        <td>7</td>
+                                                                        <td>Given User is on document screen
+And Click on USP rider template tab under Groups & Template tab
+And Search template which have more then zero Related Documents count
+And Click on update button to update USP template
+And Make changes in template and click on submit button
+When Verify user is on Impacted Documents screen
+Then Verify hyperlink on Impacted Documents screen
+</td>
+                                                                        <td data-order="1742315469">22:01:09</td>
+                                                                        <td>2m 15s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                                    style="display:none">SUCCESS</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Validation of USP rider creation</a>
+                                                                        </td>
+                                                                        <td data-order="Verify version compare pop-up elements">
+                                                                                    <a href="74ffe35e11f995415c8322ea2793def7bbee1507dc7af20dc4cc06d448547600.html">Verify version compare pop-up elements</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        </td>
+                                                                        <td>9</td>
+                                                                        <td>Given User is on document screen
+And Click on USP rider template tab under Groups & Template tab
+And Search template which have more then zero Related Documents count
+And Click on update button to update USP template
+And Make changes in template and click on submit button
+When Verify user is on Impacted Documents screen
+Then Verify hyperlink on Impacted Documents screen
+And User click on hyperlink
+And Verify elements on compare page of USP template
+</td>
+                                                                        <td data-order="1742315605">22:03:25</td>
+                                                                        <td>2m 19s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                                    style="display:none">SUCCESS</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result FAILURE">
+                                                                        <td>
+                                                                                <a href="#">Validation of USP rider creation</a>
+                                                                        </td>
+                                                                        <td data-order="Validate functionality if Yes button is clicked on pop-up elements visible after creating USP Rider template">
+                                                                                    <a href="bb047cd21d660c46d0efdfd03ea572c54d2b8f2f6e896c5c804c4999276398c8.html">Validate functionality if Yes button is clicked on pop-up elements visible after creating USP Rider template</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        </td>
+                                                                        <td>17</td>
+                                                                        <td>Given User is on document screen
+And User is on USP Rider Template screen
+When User is redirected to USP Rider Template listing screen
+And Clicks on Create New Template button
+And User should be redirected to create new USP Rider Template screen
+And User will select doc type on Create USP Template screen
+And User will select random LEI in PB dropdown on Create USP Template screen
+And User will select random LEI in Client dropdown on Create USP Template screen
+And User will enter PB Contact on Create USP Template screen
+
+
+| Contact |
+|---|
+| 76543210 |
+
+And User will insert word clause on Create USP Template screen
+And User will enter LEI in search and add fund
+
+
+| Lei |
+|---|
+| Automation_test |
+
+And User will select all YES options for PB counterparties added
+And Clicks on Submit Button of Create USP Template screen
+Then verify user can see popup with yes and no buttons
+And Click on Yes button of popup
+And Verify user is on Impacted Documents screen
+And Verify elements on Impacted Documents screen
+</td>
+                                                                        <td data-order="1742315745">22:05:45</td>
+                                                                        <td>1m 53s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                                    style="display:none">FAILURE</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Validation of USP rider creation</a>
+                                                                        </td>
+                                                                        <td data-order="Validate Action type column value on Bulk request screen">
+                                                                                    <a href="b9db12df67da3b3fa0dca4a0f5b3f25da949475ef9d6d10257b4590b0e76bf62.html">Validate Action type column value on Bulk request screen</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        </td>
+                                                                        <td>6</td>
+                                                                        <td>Given User is on document screen
+And Navigate to Bulk request screen
+And Verify user is on bulk request screen
+And Verify Select Document Action dropdown is present
+And Select Apply USP Rider from Document Action dropdown
+Then Verify only Apply USP Rider is present under action type column
+</td>
+                                                                        <td data-order="1742315861">22:07:41</td>
+                                                                        <td>1m 59s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                                    style="display:none">SUCCESS</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Validation of USP rider creation</a>
+                                                                        </td>
+                                                                        <td data-order="Verify update journey when clicked Yes on pop-up after submit button -Bulk Request Screen">
+                                                                                    <a href="cc6de7104fbc2d802f282a0786571c54fc96b7c4624203c84f7fafc0281f91bd.html">Verify update journey when clicked Yes on pop-up after submit button -Bulk Request Screen</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        </td>
+                                                                        <td>11</td>
+                                                                        <td>Given User is on document screen
+And Click on USP rider template tab under Groups & Template tab
+And select one usp template with impacted documents
+And Click on update button to update USP template
+And Make changes in template and click on submit button
+When Verify user is on Impacted Documents screen
+And select impacted document
+And Click on Apply button on Impacted Documents screen
+And Verify user is on lite user alert screen
+And Click on Submit button on lite user alert screen
+Then Verify user is on bulk request screen
+</td>
+                                                                        <td data-order="1742315982">22:09:42</td>
+                                                                        <td>2m 21s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                                    style="display:none">SUCCESS</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result ERROR">
+                                                                        <td>
+                                                                                <a href="#">Validation of USP rider creation</a>
+                                                                        </td>
+                                                                        <td data-order="Verify USP rider update functionality - Enforced Document">
+                                                                                    <a href="3fe69b6c6c4313e84ca62c96488bee7ddf5246525a18fac6bc6bed798e8431c3.html">Verify USP rider update functionality - Enforced Document</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        </td>
+                                                                        <td>13</td>
+                                                                        <td>Given Click on USP rider template tab under Groups & Template tab
+Then Select doc type on USP listing screen
+
+
+| filters |
+|---|
+| 4 Way |
+
+And select PB and client on USP listing screen
+
+
+| PB Name | Client Name |
+|---|---|
+| CitiGroup INC. | OSTTRA |
+
+And Click on update button to update USP template
+And Make changes in template and click on submit button
+When Verify user is on Impacted Documents screen
+And Select Document verison ID & apply filter on document listing screen
+And User select Acting as in the edit pop up screen
+
+
+| acting as |
+|---|
+| citigroup |
+
+And User select Action type in the edit pop up screen
+
+
+| action type |
+|---|
+| Edit document |
+
+And click on the submit button on the edit pop up screen
+Then User will Click on yes button on USP Rider Update POPUP and Redirected to Comparison Window
+And User will able to see all the correspondence information and buttons on Version Compare screen
+Then User will Click on Apply Update button and able to Success Message Document Version Update
+</td>
+                                                                        <td data-order="1742316124">22:12:04</td>
+                                                                        <td>2m 23s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
+                                                                                    style="display:none">ERROR</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result ERROR">
+                                                                        <td>
+                                                                                <a href="#">Validation of USP rider creation</a>
+                                                                        </td>
+                                                                        <td data-order="Verify USP rider update functionality">
+                                                                                    <a href="65f376e287c0e332ee808aedb995d533b246197440457cc67e94ea03e28aba33.html">Verify USP rider update functionality</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        </td>
+                                                                        <td>13</td>
+                                                                        <td>Given Click on USP rider template tab under Groups & Template tab
+Then Select doc type on USP listing screen
+
+
+| filters |
+|---|
+| 4 Way |
+
+And select PB and client on USP listing screen
+
+
+| PB Name | Client Name |
+|---|---|
+| CitiGroup INC. | OSTTRA |
+
+And Click on update button to update USP template
+And Make changes in template and click on submit button
+When Verify user is on Impacted Documents screen
+And Select Document verison ID & apply filter on document listing screen
+And User select Acting as in the edit pop up screen
+
+
+| acting as |
+|---|
+| citigroup |
+
+And User select Action type in the edit pop up screen
+
+
+| action type |
+|---|
+| Edit document |
+
+And click on the submit button on the edit pop up screen
+Then User will Click on No button on USP Rider Update POPUP and Redirected to Approval WorkFlow Screen
+And USer will Click on USP Rider tab and Redirected to USP Rider tab
+Then User able to see atleast one highlighted New Update available link text correspondence USP Rider
+</td>
+                                                                        <td data-order="1742316270">22:14:30</td>
+                                                                        <td>2m 25s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
+                                                                                    style="display:none">ERROR</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+
+                                                    </div>
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="col-sm-12">
+                                                        <h3><i class="bi bi-hand-index-thumb"></i> Manual Tests</h3>
+
+                                                            No manual tests were recorded
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-12">
+                <h3>Tags</h3>
+                    <div class="card">
+                        <div class="card-body">
+                            <div>
+                                    <a href="3d0fe3c379f9531c171c1a9476979693482afed3030eb5dd04f7c344b08c89f6.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2302&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="7ab42c68907f2603426654cda4fb1f87a1a575c762475aa02d80e7ee5acf9e20.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2346&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="1e2c7f9798f0a128ecec13ad1220f157e9a05c75c8eac0eb38a1398d91299588.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2312&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="cac43b39c1f9887c07d98d5b3b87187227eef7a8dd8388e8b2bb3b8fdd394a63.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2334&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="22ba47f9cd580c1049e67c68f1c32445e1ba288b6d2aaf57cfe4d7d286d7acd1.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2356&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="45a926cfee48bc4f560ca7fd53f7c53a229ee67f94157580346173e60a27289c.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2611&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="1d0c02fb9cb969bbd9e2f900ec6333e01b070c6fb5e26345e9374169cfab9e68.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Regression&nbsp;&nbsp;&nbsp;22
+                                    </span>
+                                    </a>
+                                    <a href="abb5cbc572c3b79dea76a3a8012949de67321140c65ded479d0366d881d5d9a3.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2328&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="686a0acfb73df3d4d89d783528bb78ed1971bfdbc6ce4a22563b0c016d283a74.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2318&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="ab2ca2bcf98f52fc8f3a58122849e7f1dcb54c9deb03438d98e2bcc464e0e9ea.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2370&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="bcf4ae93a525164d07e3571e6fa313912f92aacf111fca8904386d7d022780af.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2372&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="cc1645b5a560e4d041c24dcf57b9a18122dbc58f7ab082e33384503a022842d3.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2320&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="e23e40c42911f04c5080a64cd6404a7e602b7a155204b849eec858d9b1e205bb.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2594&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="e00af14714fc969ff2018deb772cb34489da30a8b3adb9589ea59d82fbff953b.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2374&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="83ccf939d9c86bc50ad94bbabdf8cac8f22c1d68c738802d22edcb3fa0d8e990.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2596&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="204e6b152401fabb05d0ef98270793ca8ec8779cef7b62e5b17728b5d3a668ba.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2332&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="1cee308a63ff27577cdd7fa2cbb6d0abb5e860402c3653d6efef6b8e12f734b0.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2618&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="1a03abb11d01eddd5c7c0f9f3651080de6da97e567e0579b82dbe36835c2cb9a.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2608&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="a2a2dd7fb317b8d916a01a2c646d8c7e3ea54b226cfb7a5d60fd7f55c1fe2c03.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2367&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="d5bac4e82f54d3d1e33adfa52efdb407a49ce7b81989fefcc5277b6619be3607.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2622&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="7b803f6076596eae7982e6757018c7b52ba738422136bf43f362ec5decb9a9e6.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2303&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="220c3d6585a09656d860604c76f59327a81dd42faccea8e10d3e2a0632849c5b.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2616&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="799b43ac9a46c2d098c3c1ebbb949a3e09941256f450c1abc2e1920bb637732a.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2591&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="9438d3ab910f86e35536d8e529fef7706567b6f5962308aa9192b530646727b9.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2286&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="26cbc747504b1314382ef604d62a1afc9cce5a0f8cec71d74ac5aeee73f54b28.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2333&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="72552b0ab4c0580c16e0872dd6ec4bf41521391894a07557affcbec74e2077a4.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2288&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="1786b23c61066571cb516dcdda6401c7c8ba7caef9a4ee005017c684fdb5d2d5.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> USP Rider&nbsp;&nbsp;&nbsp;22
+                                    </span>
+                                    </a>
+                                    <a href="1153c0928c36c53fce1101e9b7f2a1dd049e9d46b3fa75710d10fc95f33f1900.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-5910&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="d1259170ad8cb7e2db286bca17aedd9f68ae65aaa114edc225d32890224c6298.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-5912&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="cf4fbd429c7faf4053d560e918959f30338b5189c2b323778be5757c3f4c3e2a.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Sanity&nbsp;&nbsp;&nbsp;2
+                                    </span>
+                                    </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                                <h5 class="card-title">Context</h5>
+                            <div>
+                                    <a href="4b59ae6653aebba42755603f63edcc610e447dca4c5d6938ccdf5fe39dc86cdd.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Microsoftedge&nbsp;&nbsp;&nbsp;22
+                                    </span>
+                                    </a>
+                                    <a href="0bdb81a5de601afc0a8f16a6397094c8e813e2c505072b5516e928db8e3f5202.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Microsoftedge, Windows&nbsp;&nbsp;&nbsp;22
+                                    </span>
+                                    </a>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="beforefooter"></div>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-sm-12">
+            <span class="version">Serenity BDD version 4.1.20</span>
+        </div>
+    </div>
+</div>
+
+<!-- Chart data -->
+    <!-- PIE CHART -->
+    <script>
+
+        // The results pie chart
+        const outcomeChartCtx = document.getElementById('resultChart');
+
+        // Options define for display value on top of bars
+        const outcomeDetailsReports = [
+            { title: 'Passing Test Cases', link: "4997ee3e544b6ef259cc52f8512b26330cc2f6480c05c36f5c09043a66da62db.html" },
+            { title: 'Pending Test Cases', link: "035ab25a57973d368d406c69398a955ed361f6b28dd101472e4eaaee3fece261.html" },
+            { title: 'Ignored Test Cases', link: "b083ca9a2defe8b24351a41da4b99df6068bf965e9b5d73f966a13f08a2baf6f.html" },
+            { title: 'Skipped Test Cases', link: "bb29c3066b89e661543b3960ba5861c3aadc6264989d7aafee83b541be3b03b2.html" },
+            { title: 'Aborted Test Cases',  link: "69d107bca32f21712fe03539c0dc3cc981811f8c0440f11019f5c086f063011b.html"},
+            { title: 'Failed Test Cases', link: "b9b29f13d5c1ca6e3cc600615325e7c97776dcef0c3a756e0aadfc2bbbbe6176.html"  },
+            { title: 'Broken Test Cases', link: "4d18b4c24f9f8cef39fdccf42030635dbf71a080be0ea07f2dac5f3eba16a9d5.html"    },
+            { title: 'Compromised Test Cases',  link: "4c9e26fc0338fd613f16e8dee7b886ab87d118272fa49f58572d0ebd4c286f7a.html" },
+        ]
+        const outcomeData = {
+            labels: ['Passing Test Cases', 'Pending Test Cases', 'Ignored Test Cases', 'Skipped Test Cases', 'Aborted Test Cases', 'Failed Test Cases', 'Broken Test Cases', 'Compromised Test Cases','Undefined Test Cases'],
+            datasets: [{
+                label: 'Test Results',
+                fill: false,
+                data: [13,0,0,0,0,7,2,0],
+                backgroundColor: ['rgba(153,204,51,0.5)','rgba(165, 199, 238, 0.5)','rgba(168, 168, 168, 0.5)','rgba(238, 224, 152, 0.75)','rgba(255, 153, 102, 0.5)','rgba(255, 22, 49, 0.5)','rgba(255, 97, 8, 0.5)','rgba(255, 104, 255, 0.5)','rgba(83, 50, 168, 0.5)'],
+                borderColor: ['rgba(153,204,51,1)','rgba(165, 199, 238, 1)','rgba(168, 168, 168, 1)','rgba(238, 224, 152, 1)','rgba(255, 153, 102, 1)','rgba(255, 22, 49, 1)','rgba(255, 97, 8, 1)','rgba(255, 104, 255, 1)','rgba(83, 50, 168, 1)'],
+                borderWidth: 1,
+            }]
+        }
+        const outcomeOptions = {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'bottom'
+                },
+                // Change options for ALL labels of THIS CHART
+                datalabels: {
+                    color: '#444444',
+                    'font.weight': 'bold',
+                    formatter: (value, ctx) => {
+                        let sum = 0;
+                        let dataArr = ctx.chart.data.datasets[0].data;
+                        dataArr.map(data => {
+                            sum += data;
+                        });
+                        let percentage = (value * 100 / sum).toFixed(0) + "%";
+                        if (percentage === '0%' || percentage === 'NaN%') {
+                            return '';
+                        } else {
+                            return percentage;
+                        }
+                    },
+                },
+            }
+        }
+
+        const outcomeChart = new Chart(outcomeChartCtx, {
+            type: 'doughnut',
+            data: outcomeData,
+            options: outcomeOptions,
+            plugins: [
+                {
+                    id: 'text',
+                    beforeDraw: function (chart, a, b) {
+                        var width = chart.width,
+                            height = chart.height,
+                            ctx = chart.ctx;
+
+                        ctx.restore();
+                        var fontSize = (height / 200).toFixed(1);
+                        ctx.font = fontSize + "em sans-serif";
+                        ctx.textBaseline = "middle";
+
+                        var text = "59%"
+                        textX = 10 + Math.round((width - ctx.measureText(text).width) / 2);
+                        textY = (height / 2) - 40;
+
+                        ctx.fillText(text, textX, textY);
+                        ctx.save();
+                    }
+                }]
+        });
+
+        function clickHandler(click) {
+            const points = outcomeChart.getElementsAtEventForMode(click, 'nearest', {intersect: true}, true);
+            if (points.length) {
+                const firstPoint = points[0];
+                window.open(outcomeDetailsReports[firstPoint.index].link, "_self")
+
+            }
+        }
+        outcomeChartCtx.onclick = clickHandler;
+    </script>
+    <!-- END PIE CHART -->
+
+    <!-- SUMMARY BAR CHART -->
+    <script>
+
+        // The Severity bar chart
+        const severityChartCtx = document.getElementById('severityChart');
+
+        // Options define for display value on top of bars
+
+        const severityDetailsReports = [
+            { title: 'Passing Scenarios', link: "4997ee3e544b6ef259cc52f8512b26330cc2f6480c05c36f5c09043a66da62db.html" },
+            { title: 'Pending Scenarios', link: "035ab25a57973d368d406c69398a955ed361f6b28dd101472e4eaaee3fece261.html" },
+            { title: 'Ignored Scenarios', link: "b083ca9a2defe8b24351a41da4b99df6068bf965e9b5d73f966a13f08a2baf6f.html" },
+            { title: 'Skipped Scenarios', link: "bb29c3066b89e661543b3960ba5861c3aadc6264989d7aafee83b541be3b03b2.html" },
+            { title: 'Aborted Scenarios',  link: "69d107bca32f21712fe03539c0dc3cc981811f8c0440f11019f5c086f063011b.html"},
+            { title: 'Failed Scenarios', link: "b9b29f13d5c1ca6e3cc600615325e7c97776dcef0c3a756e0aadfc2bbbbe6176.html"  },
+            { title: 'Broken Scenarios', link: "4d18b4c24f9f8cef39fdccf42030635dbf71a080be0ea07f2dac5f3eba16a9d5.html"    },
+            { title: 'Compromised Scenarios',  link: "4c9e26fc0338fd613f16e8dee7b886ab87d118272fa49f58572d0ebd4c286f7a.html" },
+        ]
+        const severityData = {
+            labels: ['Passing', 'Pending', 'Ignored', 'Skipped', 'Aborted', 'Failed', 'Broken', 'Compromised'],
+            datasets: [
+                {
+                    label: 'Automated',
+                    data: [13,0,0,0,0,7,2,0],
+                    backgroundColor: ['rgba(153,204,51,0.5)','rgba(165, 199, 238, 0.5)','rgba(168, 168, 168, 0.5)','rgba(238, 224, 152, 0.75)','rgba(255, 153, 102, 0.5)','rgba(255, 22, 49, 0.5)','rgba(255, 97, 8, 0.5)','rgba(255, 104, 255, 0.5)','rgba(83, 50, 168, 0.5)'],
+                    borderColor: ['rgba(153,204,51,1)','rgba(165, 199, 238, 1)','rgba(168, 168, 168, 1)','rgba(238, 224, 152, 1)','rgba(255, 153, 102, 1)','rgba(255, 22, 49, 1)','rgba(255, 97, 8, 1)','rgba(255, 104, 255, 1)','rgba(83, 50, 168, 1)'],
+                    borderWidth: 1
+                },
+                {
+                    label: 'Manual',
+                    data: [0,0,0,0,0,0,0,0],
+                    backgroundColor: ['rgba(153,204,51,0.25)','rgba(165, 199, 238, 0.25)','rgba(168, 168, 168, 0.25)','rgba(238, 224, 152, 0.375)','rgba(255, 153, 102, 0.25)','rgba(255, 22, 49, 0.25)','rgba(255, 97, 8, 0.25)','rgba(255, 104, 255, 0.25)','rgba(83, 50, 168, 0.25)'],
+                    borderColor: ['rgba(153,204,51,1)','rgba(165, 199, 238, 1)','rgba(168, 168, 168, 1)','rgba(238, 224, 152, 1)','rgba(255, 153, 102, 1)','rgba(255, 22, 49, 1)','rgba(255, 97, 8, 1)','rgba(255, 104, 255, 1)','rgba(83, 50, 168, 1)'],
+                    borderWidth: 1
+                },
+
+            ]
+        }
+        const severityOptions = {
+            responsive: true,
+            skipNull: true,
+            scales: {
+                x: {
+                    stacked: true,
+                },
+                y: {
+                    stacked: true,
+                }
+            },
+            plugins: {
+                // Change options for ALL labels of THIS CHART
+                datalabels: {
+                    color: '#444444',
+                    'font.weight': 'bold',
+                    formatter: (value, ctx) => {
+                        if (value === 0) {
+                            return '';
+                        } else {
+                            return value;
+                        }
+                    },
+                }
+            }
+        }
+        const severityChart = new Chart(severityChartCtx, {
+            type: 'bar',
+            data: severityData,
+            options: severityOptions
+        });
+
+        function clickHandler(click) {
+            const points = severityChart.getElementsAtEventForMode(click, 'nearest', {intersect: true}, true);
+            if (points.length) {
+                const firstPoint = points[0];
+                window.open(severityDetailsReports[firstPoint.index].link, "_self")
+
+            }
+        }
+        severityChartCtx.onclick = clickHandler;
+    </script>
+    <!-- END SUMMARY CHART -->
+
+    <!-- DURATION CHART -->
+    <script>
+
+        // Options define for display value on top of bars
+        const durationDetailsReports = [
+                {title: "Under 1 second", link: "d7c84c706de22457f6323ae20f76810d72c77dbaf5f7cb054c5571878d14ecac.html"},
+                {title: "1 to 10 seconds", link: "2a5a479476f7219dc8e183064f2f444efd0e1ab91246a53dd6a0b1ac77c6166e.html"},
+                {title: "10 to 30 seconds", link: "d2c5761c3e803c9a262b43beae8947d20884245fe8136e2bd9f145deab2dcbe1.html"},
+                {title: "30 to 60 seconds", link: "9e2acf5833492b575a0d6c2dee8a8bbedf6e09aec845bce6c6df231c5b7f68bd.html"},
+                {title: "1 to 2 minutes", link: "8bb4007b492b3fbb29630ff118b66e175829dbb12786432aed53aafd67958519.html"},
+                {title: "2 to 5 minutes", link: "222579b4991fe442d38253f59df7475ea7d57ee66cf86e1d23739f15834c436a.html"},
+                {title: "5 to 10 minutes", link: "beaed98a61b43e085302871409631f3647cc6af2af7a176ea4ca31272df3a44e.html"},
+                {title: "10 minutes or over", link: "c8a425d3c6fa8c6c5fbf8d86f2058fc2656f4aa9a672bddbcee19d6c767fb12e.html"},
+        ]
+        // The Severity bar chart
+        const durationChartCtx = document.getElementById('durationChart');
+
+        // Options define for display value on top of bars
+
+        const durationData = {
+            labels: ['Under 1 second','1 to 10 seconds','10 to 30 seconds','30 to 60 seconds','1 to 2 minutes','2 to 5 minutes','5 to 10 minutes','10 minutes or over'],
+            datasets: [{
+                label: 'Number of tests per duration',
+                fill: false,
+                data: ['0','0','5','2','9','6','0','0'],
+                backgroundColor: 'rgba(83, 146, 255,0.5)',
+                borderColor: 'rgba(83, 146, 255, 1)',
+            }]
+        }
+        const durationOptions = {
+            responsive: true,
+            plugins: {
+                // Change options for ALL labels of THIS CHART
+                datalabels: {
+                    color: '#444444',
+                    'font.weight': 'bold',
+                    formatter: (value, ctx) => {
+                        if (value > 0) {
+                            return value;
+                        } else {
+                            return '';
+                        }
+                    },
+                },
+                tooltip: {
+                    enabled: true,
+                    usePointStyle: true,
+                    callbacks: {
+                        label: (data) => {
+                            return data.parsed.y + ' tests'
+                        }
+                    },
+                },
+            },
+        }
+
+        const durationChart = new Chart(durationChartCtx, {
+            type: 'bar',
+            data: durationData,
+            options: durationOptions
+        });
+
+        function durationClickHandler(click) {
+            const points = durationChart.getElementsAtEventForMode(click, 'nearest', {intersect: true}, true);
+            if (points.length) {
+                const firstPoint = points[0];
+                window.open(durationDetailsReports[firstPoint.index].link, "_self")
+
+            }
+        }
+
+        durationChartCtx.onclick = durationClickHandler;
+    </script>
+    <!-- END DURATION CHART -->
+
+
+</body>
+</html>

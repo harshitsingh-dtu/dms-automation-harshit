@@ -14,10 +14,9 @@ Scenario: TC-1 User creates a draft Document
     Then User select rules in Enforcement rule
     Then User clicks on Next button
     Then User clicks on Next button
-    Then User add Auth line in Auth Scope
     Then User Add Asset Class, Product Family, Product to the Auth Scope
         | Asset Class | Product Family | Product |
-        | FX          | Exotic Options | Future  |
+        | FX          | Exotic Options | Double Barrier  |
     And User adds Currencies
     * User will input Auth Tenor value
         | Auth Value |
@@ -41,10 +40,9 @@ Scenario: TC-2 User creates an enforced document
     Then User select rules in Enforcement rule
     Then User clicks on Next button
     Then User clicks on Next button
-    Then User add Auth line in Auth Scope
     Then User Add Asset Class, Product Family, Product to the Auth Scope
         | Asset Class | Product Family | Product |
-        | FX          | Exotic Options | Future  |
+        | FX          | Exotic Options | Double Barrier  |
     And User adds Currencies
     * User will input Auth Tenor value
         | Auth Value |

@@ -128,6 +128,8 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User select acting as")
     public void user_select_acting_as(DataTable table) {
+        ((JavascriptExecutor)getDriver()).executeScript("window.scrollTo(0, 0)");
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         documentCreateNewPageObject.user_select_acting_as(table);
     }
     @When("User select unique parties as Client1,PrimeBroker2")

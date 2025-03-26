@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="0" name="Validate Revised side menu" skipped="0" tests="3" time="86.45" timestamp="2025-03-18 09:01:52"><testcase name="Verify User is able see osttra details in bottom of menu"/><testcase name="Verify the dashboard in side menu"/><testcase name="Validate the Header banner"/></testsuite>

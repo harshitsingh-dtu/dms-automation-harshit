@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="1" failures="1" name="Workflow for Creating New Product Group" skipped="0" tests="4" time="275.79" timestamp="2025-03-18 09:13:27"><testcase name="User creates a product group with data, delete it and recreates the same"/><testcase name="User creates an empty product group, delete it and recreates the same"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.ProductGroup.ProductGroupCreatePageObject.ProductGroupNotificationPopUp(ProductGroupCreatePageObject.java:129)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.ProductGroup.ProductGroupCreateWorkflowPageStep.verifies_the_product_group_notification(ProductGroupCreateWorkflowPageStep.java:71)&#13;
+✽.verifies the Product Group created notification pop up(file:///C:/DMSFramework/dms-automation/src/test/resources/features/ProductGroup/ProductGroupCreateWorkflow.feature:72)&#13;
+</system-err></testcase><testcase name="User selects an existing empty product group, delete it and validates the same"><error message="Expected condition failed: waiting for ProductGroupUpdatePageObject.PG_Delete_btn to be displayed (tried for 8 second(s) with 100 milliseconds interval)&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'&#10;Driver info: driver.version: unknown&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'&#10;Driver info: driver.version: unknown" type="org.openqa.selenium.TimeoutException">Expected condition failed: waiting for ProductGroupUpdatePageObject.PG_Delete_btn to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown</error><system-err>Expected condition failed: waiting for ProductGroupUpdatePageObject.PG_Delete_btn to be displayed (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.ProductGroup.ProductGroupUpdatePageStep.clicks_on_PG_delete_button(ProductGroupUpdatePageStep.java:24)&#13;
+</system-err></testcase><testcase name="User creates a product group with data, delete it and recreates the same"/></testsuite>

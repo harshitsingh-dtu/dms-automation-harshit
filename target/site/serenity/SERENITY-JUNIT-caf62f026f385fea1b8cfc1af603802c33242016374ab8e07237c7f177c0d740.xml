@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="2" name="Document template update workflows" skipped="0" tests="2" time="79.62" timestamp="2025-03-18 08:54:03"><testcase name="validate document search functionality"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.DocumentTemplate.DocumentTemplateUpdatePageObject.validate_DocumentTemplateUpdateScreen(DocumentTemplateUpdatePageObject.java:176)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.DocumentTemplateStep.DocumentTemplateUpdateStep.user_can_see_all_the_elements_on_the_screen(DocumentTemplateUpdateStep.java:14)&#13;
+✽.User can see all the elements on the screen(file:///C:/DMSFramework/dms-automation/src/test/resources/features/DocumentTemplate/DocumentTemplateUpdate.feature:13)&#13;
+</system-err></testcase><testcase name="validate Document template update functionality"><failure message="Expected condition failed: waiting for DocumentTemplateCreatePageObject.approvalWorkflow_btn to be present (tried for 8 second(s) with 100 milliseconds interval)&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'&#10;Driver info: driver.version: unknown&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'&#10;Driver info: driver.version: unknown" type="net.thucydides.core.webdriver.exceptions.ElementShouldBePresentException">Expected condition failed: waiting for DocumentTemplateCreatePageObject.approvalWorkflow_btn to be present (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown</failure><system-err>Expected condition failed: waiting for DocumentTemplateCreatePageObject.approvalWorkflow_btn to be present (tried for 8 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.DocumentTemplate.DocumentTemplateCreatePageObject.clickApprovalWorkflow_btn(DocumentTemplateCreatePageObject.java:202)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.DocumentTemplateStep.DocumentTemplateCreateStep.user_will_click_on_the_approval_workflow_tab(DocumentTemplateCreateStep.java:52)&#13;
+✽.User will click on the Approval Workflow tab(file:///C:/DMSFramework/dms-automation/src/test/resources/features/DocumentTemplate/DocumentTemplateUpdate.feature:22)&#13;
+</system-err></testcase></testsuite>

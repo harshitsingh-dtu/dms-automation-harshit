@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="1" name="Validation of USP rider flow" skipped="0" tests="2" time="194.42" timestamp="2025-03-18 09:44:54"><testcase name="Validate User is able to create USP Rider template With only mandatory fields"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.DMS_Phase2Step.DMS_2198Step.Clicks_on_Submit_Button_of_Create_USP_Template_screen(DMS_2198Step.java:277)&#13;
+✽.Clicks on Submit Button of Create USP Template screen(file:///C:/DMSFramework/dms-automation/src/test/resources/features/USP%20Rider/USP_rider_creation.feature:18)&#13;
+</system-err></testcase><testcase name="Validate User is able to Discard USP Rider template"/></testsuite>

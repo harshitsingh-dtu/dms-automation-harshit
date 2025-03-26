@@ -19,7 +19,7 @@ Scenario: User creates an enforced document
     Then User clicks on Auth Scope Tab
     Then User Add Asset Class, Product Family, Product to the Auth Scope
         | Asset Class | Product Family | Product |
-        | FX          | Exotic Options | Future  |
+        | FX          | Exotic Options | Double Barrier  |
     And User adds Currencies
     * User will input Auth Tenor value
         | Auth Value |
