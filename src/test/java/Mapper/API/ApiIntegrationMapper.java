@@ -1,0 +1,77 @@
+package Mapper.API;
+
+import PageObjects.APIs.ApiIntegrationPageObject;
+import PageObjects.APIs.DocumentPOJO;
+import com.google.gson.Gson;
+import io.cucumber.datatable.DataTable;
+import lombok.Data;
+import lombok.extern.slf4j.Slf4j;
+import net.serenitybdd.core.pages.PageObject;
+import okhttp3.Response;
+import org.junit.Assert;
+import org.openqa.selenium.interactions.Actions;
+
+import java.io.IOException;
+
+@Slf4j
+@Data
+public class ApiIntegrationMapper extends PageObject {
+    Actions act=new Actions(getDriver());
+    ApiIntegrationPageObject apiIntegration = new ApiIntegrationPageObject();
+    Gson gson = new Gson();
+    DocumentPOJO docData = new DocumentPOJO();
+
+    public void createDocPostCall(DataTable table) throws IOException {
+        Response response = apiIntegration.createDocumentAPIcall(table);
+        //Converting the API response to Json
+        docData= gson.fromJson(response.body().string(),DocumentPOJO.class);
+        Assert.assertEquals(201,response.code());
+    }
+
+    public void createDFPostCall(DataTable table) throws IOException {
+        Response response = apiIntegration.createDocumentFrameworkAPIcall(table);
+        //Converting the API response to Json
+        docData= gson.fromJson(response.body().string(),DocumentPOJO.class);
+        Assert.assertEquals(201,response.code());
+    }
+
+    public void getDocumentAPIcall(DataTable table) throws IOException {
+//        apiIntegration.getDocumentAPIcall(table);
+//
+//        //Converting the API response to Json
+//        DocumentPOJO docData= gson.fromJson(response.body().string(),DocumentPOJO.class);
+//        System.out.println("Document version is" + docData.getDocumentVersionId());
+//        System.out.println("Document version is" + docData.getDocumentId());
+//
+//        Assert.assertEquals(200,response.code());
+
+    }
+    public void deleteDocumentAPIcall() throws IOException {
+        Response response = apiIntegration.deleteDocumentAPIcall(docData.getDocumentId(),docData.getDocumentVersionId());
+
+        //Converting the API response to Json
+        System.out.println("response body"+ response.body().string());
+        Assert.assertEquals(200,response.code());
+        Assert.assertEquals("Document Version Updated",response.body().string());
+    }
+    public void immEnforcementRule_4way() throws IOException {
+        Response response = apiIntegration.immediateEnforcementRule_4way(docData.getDocumentId(),docData.getDocumentVersionId());
+        Assert.assertEquals(200,response.code());
+    }
+    public void generalTerms_4way() throws IOException {
+        Response response = apiIntegration.generalTerms_4way(docData.getDocumentId(),docData.getDocumentVersionId());
+        Assert.assertEquals(200,response.code());
+    }
+    public void LimitScope_4way() throws IOException {
+        Response response = apiIntegration.LimitScope_4way(docData.getDocumentId(),docData.getDocumentVersionId());
+        Assert.assertEquals(200,response.code());
+    }
+    public void immEnforcementRule_DN() throws IOException {
+        Response response = apiIntegration.immediateEnforcementRule_DN(docData.getDocumentId(),docData.getDocumentVersionId());
+        Assert.assertEquals(200,response.code());
+    }
+    public void generalTerms_DN() throws IOException {
+        Response response = apiIntegration.generalTerms_DN(docData.getDocumentId(),docData.getDocumentVersionId());
+        Assert.assertEquals(200,response.code());
+    }
+}

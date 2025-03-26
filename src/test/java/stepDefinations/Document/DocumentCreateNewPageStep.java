@@ -3,55 +3,356 @@ package stepDefinations.Document;
 import PageObjects.Documents.DocumentCreateNewPageObject;
 import PageObjects.Documents.DocumentPageObject;
 import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
+import org.junit.Assert;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
+
+import java.time.Duration;
+import java.util.List;
 
 public class DocumentCreateNewPageStep extends PageObject {
     DocumentCreateNewPageObject documentCreateNewPageObject;
     DocumentPageObject documentPageObject;
     @Given("User is on Document Page")
     public void user_is_on_document_page() {
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
         documentPageObject.clickMenuButton();
         documentPageObject.clickDocumentTab();
     }
     @Then("User clicks on Create New Document")
     public void user_clicks_on_create_new_document() {
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         documentCreateNewPageObject.clickNewDocument();
     }
+    @Then("User clicks on edit icon")
+    public void user_click_on_edit_icon() {
+        documentCreateNewPageObject.clickEditDocument();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+    }
+    @And("Search for document version ID")
+    public void Search_for_document_version_ID(DataTable table){
+        documentCreateNewPageObject.search_document_using_version_id(table);
+    }
+
+    @Then("User validates the document version ID on Edit screen")
+    public void user_validates_document_version_ID(List<String> docVersionID) {
+        documentCreateNewPageObject.getDocVersionID_Edit().waitUntilVisible();
+        Assert.assertTrue(documentCreateNewPageObject.getDocVersionID_Edit().getText().contains(docVersionID.get(1)));
+    }
+
+    @Then("User validates document type on Edit screen")
+    public void user_validates_document_Type(List<String> docVersionID) {
+        Assert.assertTrue(documentCreateNewPageObject.getDocType_Edit().getText().contains(docVersionID.get(1)));
+    }
+
+    @Then("User validates allowed currency on edit screen")
+    public void user_validates_allowedCurrency(List<String> docVersionID) {
+        Assert.assertTrue(documentCreateNewPageObject.getAllowedCurrency().getText().contains(docVersionID.get(1)));
+    }
+    @Then("User validates the PB,EB and Client on edit screen")
+    public void user_validates_PB_EB_Client(DataTable table) {
+        Assert.assertTrue(documentCreateNewPageObject.validate_PB_EB_Client(table));
+    }
+    @Then("User validates the tabs on edit screen")
+    public void user_validates_all_Tabs() {
+        Assert.assertTrue(documentCreateNewPageObject.getApprovalWorkflow_btn().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getApprovalEnforcement_btn().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getDocumentTerms().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getGeneralTerms().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getAuthScope_tab().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getLimitScope_tab().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getUspRiderTab().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getPreviewAndSubmit_tab().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getCancel_btn().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getSaveAsDraft_btn().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getNext_btn().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getResetCurrentChanges_btn().isVisible());
+    }
+
+    @Then("User validates the enforcement screen")
+    public void user_validates_enforcement_screen() {
+        Assert.assertTrue(documentCreateNewPageObject.getEnforcenew().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getEnforceammendment().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getEnforcetermination().isVisible());
+    }
+    @And("Set the ENFORCEMENT RULES")
+    public void setTheENFORCEMENT_RULES(DataTable table)
+    {
+        documentCreateNewPageObject.Enforcement_rule(table);
+    }
+    @And("User validates Document terms screen")
+    public void Validate_Document_screen()
+    {
+        withAction().pause(Duration.ofSeconds(8)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getTextboxDocumentTerms().isVisible());
+    }
+    @And("User will be able to See all the Information like all dropdowns and buttons")
+    public void user_will_be_able_to_see_all_the_information_like_all_dropdowns_and_buttons() {
+        Assert.assertTrue(documentCreateNewPageObject.getCalculationtype_dropdown().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getNettingType_dropdown().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getExcludeCLSfromcalculation_dropdown().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getDelta_dropdown().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getLimitvalue_dropdown().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getAddlimit_button().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getSelectproductfamily_filter().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getNolimitscopedefine_text().isVisible());
+    }
+
     @Then("User select document type,acting as")
     public void user_select_document_typeacting_as(DataTable table) {
         documentCreateNewPageObject.user_select_document_type(table);
         documentCreateNewPageObject.user_select_acting_as(table);
     }
+    @Then("User validates document type")
+    public void user_validate_doc_type() {
+        Assert.assertTrue(documentCreateNewPageObject.getDocTypeValue_4way().isDisplayed());
+    }
+    @Then("User validates the document version ID")
+    public void user_validate_docVersionID(List<String> docVersionID) {
+        Assert.assertTrue(documentCreateNewPageObject.getDocVersionID().getText().contains(docVersionID.get(1)));
+    }
+    @Then("User validates the EB-1 Data")
+    public void user_validate_EB_LEI(DataTable table) {
+        Assert.assertTrue(documentCreateNewPageObject.checkEB1Data(table));
+    }
+    @Then("User validate the allowed currency")
+    public void user_validate_allowedCurrency() {
+        documentCreateNewPageObject.validateAllowedCurrency();
+        Assert.assertTrue(documentCreateNewPageObject.getAllowedCurrencyFX().isDisplayed());
+        Assert.assertTrue(documentCreateNewPageObject.getAllowedCurrencyBullion().isDisplayed());
+    }
+    @Then("User select acting as")
+    public void user_select_acting_as(DataTable table) {
+        ((JavascriptExecutor)getDriver()).executeScript("window.scrollTo(0, 0)");
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.user_select_acting_as(table);
+    }
+    @When("User select unique parties as Client1,PrimeBroker2")
+    public void user_select_parties_as_prime_broker1_client1(DataTable table) {
+        documentCreateNewPageObject.generateRandomPB1();
+        documentCreateNewPageObject.clickSelectPartiesAsClient1(table);
+        documentCreateNewPageObject.clickSelectPartiesAsPB2(table);
+        documentCreateNewPageObject.generateRandomClient2();
+    }
+    @When("User validates the PB and Client")
+    public void validate_PB_Client() {
+        Assert.assertTrue(documentCreateNewPageObject.getSelectPB1().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getSelectPB2().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getSelectClient1().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getSelectClient2().isVisible());
+    }
+    @When("User validates the PB,EB and Client")
+    public void validatePB_EB_Client() {
+        Assert.assertTrue(documentCreateNewPageObject.getSelectPB1().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getSelectEB().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getSelectClient1().isVisible());
+    }
+
+    @When("User select the LEIs")
+    public void user_select_LEIs(DataTable table) {
+        documentCreateNewPageObject.selectLEI(table);
+    }
     @When("User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2")
     public void user_select_parties_as_prime_broker1_client1_prime_broker2_and_client2(DataTable table) {
         documentCreateNewPageObject.clickSelectPartiesAsPB1(table);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         documentCreateNewPageObject.clickSelectPartiesAsClient1(table);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         documentCreateNewPageObject.clickSelectPartiesAsPB2(table);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         documentCreateNewPageObject.clickSelectPartiesAsClient2(table);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
     @Then("User clicks on Next button")
     public void user_clicks_on_next_button() {
         documentCreateNewPageObject.clickNextbtn();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+    @Then("User clicks on Cancel button")
+    public void user_clicks_on_cancel_button() {
+        documentCreateNewPageObject.clickCancelbtn();
     }
     @Then("User select participants in Approval workflow")
     public void user_select_participants_in_approval_workflow() {
         documentCreateNewPageObject.clickSelectApprovalWorkflow();
     }
+    @Then("User clicks on enforcement rules tab")
+    public void User_clicks_on_enforcement_rules_tab_on_document_template_update_screen(){
+        documentCreateNewPageObject.getEnforcementRuleTab_documentTemplateScreen().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getRedirected_enforcementRuleTab().waitUntilVisible();
+    }
     @Then("User select rules in Enforcement rule")
     public void user_select_rules_in_enforcement_rule() {
         documentCreateNewPageObject.clickSelectEnforcementRules();
     }
-    @Then("User enters terms in Legal Terms")
-    public void user_enters_terms_in_legal_terms(DataTable table) {
-        documentCreateNewPageObject.clickSelectLegalTerms(table);
+    @Then("User clicks on General Terms Tab")
+    public void user_click_on_GeneralTerms() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getGeneralTerms().click();
     }
-    @Then("User add Auth line in Auth Scope")
-    public void user_add_auth_line_in_auth_scope() {
-        documentCreateNewPageObject.clickSelectAuthScope();
+    @Then("User clicks on General Terms Tab Preview tab")
+    public void user_click_on_GeneralTerms_Preview() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getGeneralTermsOnPreview().click();
     }
+    @Then("User verifies Physically Settled Bullion is displayed")
+    public void user_Verify_physically_settled_bullion() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getPhysicallySettledBullion().isVisible());
+    }
+    @Then("User selects the Physically Settled Bullion checkbox")
+    public void user_clicks_physically_settled_bullion() {
+        documentCreateNewPageObject.getPhysicallySettledBullion_checkbox().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+    @Then("validate the Physically Settled Bullion is true")
+    public void user_validate_physically_settled_bullion_true() {
+        Assert.assertTrue(documentCreateNewPageObject.getPhysicallySettledBullion_True().isDisplayed());
+    }
+    @Then("User validates the documents are displayed with Physically bullion value as True")
+    public void user_validate_Documents_True() {
+        Assert.assertEquals(documentCreateNewPageObject.getDocumentsWithValueAsTrue().size(),10);
+    }
+    @Then("User validates the documents are displayed with Physically bullion value as False")
+    public void user_validate_Documents_False() {
+        Assert.assertEquals(documentCreateNewPageObject.getDocumentsWithValueAsFalse().size(),10);
+    }
+
+    @Then("User enters the current issue date")
+    public void user_enters_current_issue_date() {
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getCurrentDate_picker());
+        documentCreateNewPageObject.getCurrentDate_picker().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getDate_value().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+    @Then("User enters the Reference date")
+    public void user_enters_reference_date() {
+        documentCreateNewPageObject.getReferenceDate_picker().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getDate_value().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+    @Then("User enters the First Issue date")
+    public void user_enters_FirstIssue_date() {
+        documentCreateNewPageObject.getFirstIssue_picker().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getDate_value().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+    @Then("User enter the Current Enforcement Time")
+    public void user_enters_CurrentEnfrcmntTime() {
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getCurrentEnforcementTime_picker());
+        documentCreateNewPageObject.getCurrentEnforcementTime_picker().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getDate_value().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+    @Then("User enters the Current Return Time")
+    public void user_enters_current_ReturnTime() {
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getCurrentReturnTime_picker());
+        documentCreateNewPageObject.getCurrentReturnTime_picker().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getDate_value().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+    @Then("User edits the bullion dates")
+    public void user_edits_bullion_dates() {
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getCurrentEnforcementTime_picker());
+        documentCreateNewPageObject.getCurrentDate_picker().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getUpdateDate_value().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getCurrentEnforcementTime_picker().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getUpdateDate_value().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getCurrentReturnTime_picker().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getUpdateDate_value().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getFirstIssue_picker().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getUpdateDate_value().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getReferenceDate_picker().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getUpdateDate_value().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+    @Then("User validates Notes are visible for Prime Broker and not for Client")
+    public void user_Validates_Notes_for_PB() {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getPB_Notes());
+        Assert.assertTrue(documentCreateNewPageObject.getPB_Notes().isVisible());
+        documentCreateNewPageObject.getPB_Notes().click();
+        documentCreateNewPageObject.getPB_Notes().sendKeys("This is dummy PB Notes");
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getClient_Notes());
+        Assert.assertFalse(documentCreateNewPageObject.getClient_Notes().isVisible());
+    }
+    @Then("Common notes section should be displayed and enter dummy text")
+    public void user_Validates_common_notes() {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getCommon_Notes());
+        Assert.assertTrue(documentCreateNewPageObject.getCommon_Notes().isVisible());
+        documentCreateNewPageObject.getCommon_Notes().click();
+        documentCreateNewPageObject.getCommon_Notes().sendKeys("This is dummy Common Notes");
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+    @Then("User validates PB notes data in preview")
+    public void user_Validates_PB_notes_data(String Notes) {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getPB_Notes_Preview());
+        Assert.assertEquals(documentCreateNewPageObject.getPB_Notes_Preview().getText(),Notes);
+    }
+    @Then("User validate Common notes data in preview")
+    public void user_Validates_common_notes_data(String Notes) {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getCommon_Notes_data());
+        Assert.assertEquals(documentCreateNewPageObject.getCommon_Notes_data().getText(),Notes);
+    }
+    @Then("Validate the Address max character limit is 100")
+    public void user_Validates_Address_field_limit() {
+        Assert.assertTrue(documentCreateNewPageObject.getAddress_field_PB().isVisible());
+        documentCreateNewPageObject.getAddress_field_PB().click();
+        documentCreateNewPageObject.getAddress_field_PB().sendKeys("qwertyuiopadfghjklzxcvbm1qwertyuiopadfghjklzxcvbm2qwertyuiopadfghjklzxcvbm3qwertyuiopadfghjklzxcvbm4NO");
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertEquals(documentCreateNewPageObject.getAddress_field_PB().getText().length(),100);
+    }
+    @Then("Validate the Contact max character limit is 100")
+    public void user_Validates_contact_field_limit() {
+        Assert.assertTrue(documentCreateNewPageObject.getContact_field_PB().isVisible());
+        documentCreateNewPageObject.getContact_field_PB().click();
+        documentCreateNewPageObject.getContact_field_PB().sendKeys("qwertyuiopadfghjklzxcvbm1qwertyuiopadfghjklzxcvbm2qwertyuiopadfghjklzxcvbm3qwertyuiopadfghjklzxcvbm4NO");
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertEquals(documentCreateNewPageObject.getContact_field_PB().getText().length(),100);
+    }
+    @Then("Validate Contact is reset to blank")
+    public void user_Validates_contact_field() {
+        Assert.assertTrue(documentCreateNewPageObject.getEmpty_Contact_field_PB().isVisible());
+    }
+
+    @Then("Validate the Notes max character limit is 1000")
+    public void user_Validates_Notes_field_limit() {
+        Assert.assertTrue(documentCreateNewPageObject.getCommon_Notes().isVisible());
+        Assert.assertEquals(documentCreateNewPageObject.Validate_CommonNotes(),1000);
+    }
+
+    @Then("User navigate to Relationship Status and its values")
+    public void user_Validates_relationShip_status() {
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getRelationship_PB());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getRelationship_PB().isVisible());
+        documentCreateNewPageObject.getRelationship_PB().click();
+        Assert.assertTrue(documentCreateNewPageObject.getRelationship_PB().getText().equalsIgnoreCase("NA\nActing through\nOperating through"));
+    }
+
     @Then("User will select Auth Product Group")
     public void user_will_select_auth_product_group(DataTable table) {
         documentCreateNewPageObject.clickSelectAuthProductGroup(table);
@@ -60,9 +361,68 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_will_add_currencies(DataTable table) {
         documentCreateNewPageObject.clickSelectCurrenciesGroup(table);
     }
+    @Then("User adds Currencies")
+    public void user_add_currencies() {
+        documentCreateNewPageObject.clickonCurrencies();
+    }
+    @Then("User adds bullion Currencies")
+    public void user_add_Bullion_currencies() {
+        documentCreateNewPageObject.getAuthCurrencies().waitUntilVisible().click();
+        documentCreateNewPageObject.getAdd_XAG().click();
+        documentCreateNewPageObject.getSubmit_btn().click();
+    }
+    @Then("User adds bullion Currencies-pair")
+    public void user_add_Bullion_currencies_pair() {
+        documentCreateNewPageObject.getAuthCurrencies().waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getCurrenciesPair().click();
+        documentCreateNewPageObject.getAdd_EUR_XAU().click();
+        documentCreateNewPageObject.getSubmit_btn().click();
+    }
+
     @Then("User will input Auth Tenor value")
     public void user_will_input_auth_tenor_value(DataTable table) {
         documentCreateNewPageObject.clickSelectAuthTenorvalue(table);
+    }
+    @Then("User clicks on Auth Scope Tab")
+    public void user_click_on_Auth_Scope() {
+        documentCreateNewPageObject.clickOnAuthScopeTab();
+    }
+    @Then("User validate Non-Zero Value notification is displayed")
+    public void user_Non_Zero_Validation() {
+        Assert.assertTrue(documentCreateNewPageObject.getNon_ZeroValidation().isDisplayed());
+    }
+    @Then("User validates No Auth Lines are there")
+    public void no_authLines_exists() {
+        Assert.assertTrue(documentCreateNewPageObject.NoAuthlines());
+         }
+
+    @Then("User deletes the lines created")
+    public void user_Deleted_AuthLines() {
+        documentCreateNewPageObject.deleteAuthLines();
+    }
+    @Then("User clicks on copy icon for lines to be copied")
+    public void user_copy_AuthLines() {
+        documentCreateNewPageObject.getCopy_AuthLine().waitUntilVisible().click();
+    }
+    @Then("User clicks on Reset Current Changes button")
+    public void click_on_Reset_Current_Changes() {
+        documentCreateNewPageObject.getReset_Current_Changes().waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+    @Then("User clicks on Auth Scope Tab in Final Preview")
+    public void user_click_on_Auth_Scope_inPReview() {
+        documentCreateNewPageObject.getAuthScope_InPreview().waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+
+    @Then("User clicks on Expand Icon")
+    public void user_click_Expand_Icon() {
+        documentCreateNewPageObject.clickOnExpandIcon();
+    }
+    @Then("User clicks on one Expand Icon and validates it")
+    public void user_click_one_Expand_Icon() {
+        documentCreateNewPageObject.clickOnOneExpandIcon();
     }
     @Then("User will select tenor in Auth Tenor")
     public void user_select_tenor_in_auth_tenor(DataTable table) {
@@ -72,10 +432,50 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_will_click_on_add_auth_line_and_click_next() {
         documentCreateNewPageObject.clickAuthLineandNext();
     }
+    @Then("User clicks on Add Auth Line")
+    public void user_clicks_on_add_auth_line() {
+        documentCreateNewPageObject.clickAuthLine();
+    }
+    @Then("User clicks on edit icon in Auth line")
+    public void user_click_on_edit_Auth_line() {
+        Assert.assertTrue(documentCreateNewPageObject.getEdit_In_Auth_Line().isVisible());
+        documentCreateNewPageObject.getEdit_In_Auth_Line().click();
+    }
+
+    @Then("User validates Auth Scope data")
+    public void user_validate_AuthScope() {
+        documentCreateNewPageObject.validateAuthScope();
+    }
+    @Then("User validates Auth Scope is visible")
+    public void user_validate_AuthScope_isVisible() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getAuthCurrencies().isVisible());
+    }
+
+    @Then("User validates Limit Scope is visible")
+    public void user_Validates_LimitScope() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getCalculationType_tab().isVisible());
+    }
+    @Then("User clicks on Limit Scope Tab in Final Preview")
+    public void user_Validates_LimitScopeInPreview() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getLimitscope_tabInPreview().isVisible());
+        documentCreateNewPageObject.getLimitscope_tabInPreview().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
     @Then("User select limits in Limit Scope")
     public void user_select_limits_in_limit_scope() {
         documentCreateNewPageObject.clickSelectLimitScope();
     }
+
+    @Then("User validates Bullion Trades in Preview")
+    public void BullionTrades_inPreview() {
+        Assert.assertTrue(documentCreateNewPageObject.getBullionTrade_includeMetals().isPresent());
+        Assert.assertTrue(documentCreateNewPageObject.getBullionTrade_excludeMetals().isPresent());
+        Assert.assertTrue(documentCreateNewPageObject.getBullionTrade_OnlyMetals().isPresent());
+    }
+
     @Then("User will input Calculation Type")
     public void user_will_input_calculation_type(DataTable table) {
         documentCreateNewPageObject.clickSelectCalculationType(table);
@@ -100,8 +500,272 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_will_input_exclude_cls_from_calculation(DataTable table) {
         documentCreateNewPageObject.clickSelectExcludeCLS(table);
     }
+    @Then("User enters values in Copied limit line")
+    public void user_enters_values_in_copied_line(DataTable table) {
+        documentCreateNewPageObject.copyLimitLine(table);
+    }
+    @Then("User click on save icon for limit line")
+    public void click_On_Save_Icon() {
+        documentCreateNewPageObject.getSave_Icon().click();
+    }
+    @And("User validates limit scope saved successfully is displayed")
+    public void GeneralTermsNotification(){
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getToastMessage_alert().getText().equalsIgnoreCase("General terms saved successfully"));
+    }
+    @Then("User enter Bullion Trades in Limit Scope")
+    public void user_will_enterBullionTrade(List<String> bullion) {
+        documentCreateNewPageObject.getBullionTrade_inputField().waitUntilVisible();
+        withAction().moveToElement(documentCreateNewPageObject.getBullionTrade_inputField()).click().sendKeys(bullion.get(0)).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+    }
+
     @Then("User Final Preview & Submit the Document")
     public void user_final_preview_submit_the_document() {
         documentCreateNewPageObject.clickPreviewAndSubmit();
+    }
+    @Then("User refreshes the browser")
+    public void RefreshBrowser(){
+        getDriver().navigate().refresh();
+        withAction().pause(Duration.ofSeconds(8)).build().perform();
+    }
+
+    @Then("User clicks on Preview & Submit tab")
+    public void user_clicks_on_preview_submit_tab() {
+        documentCreateNewPageObject.clickPreviewAndSubmitTab();
+    }
+
+    @Then("User clicks on Limit Scope")
+    public void user_clicks_on_Limit_Scope() {
+        documentCreateNewPageObject.clickLimitScope();
+    }
+
+    @Then("User validates the Copy icon and clicks on it")
+    public void user_validates_and_clicks_on_Copy_icon() {
+        documentCreateNewPageObject.clickCopyIcon();
+    }
+
+    @Then("User clicks on Discard button")
+    public void user_clicks_on_Discard() {
+        documentCreateNewPageObject.getDiscard_btn().click();
+    }
+    @Then("user validates copy icon should not be there")
+    public void user_validates_no_copy_icon() {
+        documentCreateNewPageObject.noCopyIcon();
+    }
+    @Then("User validates participants in Approval workflow in copied document")
+    public void user_validates_participants_in_approval_workflow() {
+        Assert.assertTrue(documentCreateNewPageObject.validateApprovalWorkflowForCopiedDocument());
+        documentCreateNewPageObject.clickNextbtn();
+    }
+    @Then("User validates data in Limit Scope")
+    public void user_validates_participants_in_Limit_workflow() {
+        documentCreateNewPageObject.validateLimitScope();
+        documentCreateNewPageObject.clickNextbtn();
+    }
+    @Then("User validate the \"Notification recipient email ID\" text")
+    public void user_validates_Notification_Email_text() {
+        documentCreateNewPageObject.validateEmailText();
+    }
+    @Then("User waits for some time, refreshes the page and validates the status")
+    public void user_refresh_and_Validate() {
+        documentCreateNewPageObject.refresh_and_validate();
+    }
+    @Then("User validates the document status")
+    public void user_Validate_Document_status(List<String> docStatus) {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        Assert.assertEquals(docStatus.get(1).toLowerCase(),documentCreateNewPageObject.getStatus().getText().toLowerCase());
+    }
+    @Then("User approves the document")
+    public void user_approves_document() {
+        documentCreateNewPageObject.approveDocument();
+    }
+
+    @Then("User will click on Submit Button")
+    public void submitButton() {
+        documentCreateNewPageObject.getSubmit_btn().waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+    }
+    @Then("User clicks on Terminate button")
+    public void terminateButton() {
+        documentCreateNewPageObject.getTerminate_btn().waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+    @And("Click on Yes button of popup")
+    public void clickOnYesButtonOfPopup()
+    {
+        Assert.assertTrue(documentCreateNewPageObject.getPopup_Yes_btn().isVisible());
+        documentCreateNewPageObject.getPopup_Yes_btn().click();
+        withAction().pause(Duration.ofSeconds(7)).build().perform();
+    }
+    @And("User validates the notification for Document Termination")
+    public void document_terminated_notification()
+    {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getDoc_terminated_Notification().isVisible());
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
+    }
+
+    @Then("User select the approval group")
+    public void user_select_approval_group() {
+        documentCreateNewPageObject.approvalGroupSelect();
+    }
+    @Then("Verify renaming of Legal term to document terms")
+    public void Verify_renaming_of_Legal_term_to_document_terms() {
+        documentCreateNewPageObject.CheckDocumentTerms();
+    }
+    @Then("Verify renaming of Legal term to document terms in document comparison")
+    public void Verify_renaming_to_document_terms_comparison() {
+        documentCreateNewPageObject.CheckDocumentTermsComparison();
+    }
+    @When("User on Final Preview & Submit tab of Document")
+    public void user_on_final_preview_submit_tab_of_document() {
+        documentCreateNewPageObject.PreviewAndSubmit();
+    }
+    @Then("Verify renaming of Legal term to document terms on final submit & preview")
+    public void Verify_renaming_of_Legal_term_to_document_terms_on_final_submit_and_preview() {
+        documentCreateNewPageObject.CheckDocumentTermsTab();
+    }
+// Started from hare
+
+
+    @When("User clicks on document terms tab")
+    public void documentTerms()
+    {
+        documentCreateNewPageObject.getDocumentTerms().waitUntilClickable();
+        documentCreateNewPageObject.getDocumentTerms().click();
+        withAction().pause(Duration.ofSeconds(8)).build().perform();
+    }
+    @When("Verify Document templates dropdown")
+    public void verify_document_templates_dropdown()
+    {
+        documentCreateNewPageObject.templatesDropdown();
+        Assert.assertTrue( documentCreateNewPageObject.getSelect_temp_dropdown().isVisible());
+    }
+
+    @When("Verify user is able to select Templates")
+    public void verify_user_is_able_to_select_templates(DataTable table)
+    {
+        documentCreateNewPageObject.SelectTemplates(table);
+    }
+
+    @When("Verify user is able to see Template Preview")
+    public void verify_user_is_able_to_see_template_preview()
+    {
+        documentCreateNewPageObject.verify_temp_preview();
+        Assert.assertTrue(documentCreateNewPageObject.getTemp_preview().isVisible());
+    }
+
+    @When("Verify ApprovalWorkflow , Enforcement Rule , Legal Term Text and dropdown button are visible of templates")
+    public void verify_approval_workflow_enforcement_rule_legal_term_text_and_dropdown_button_are_visible_of_templates()
+    {
+        Assert.assertTrue(documentCreateNewPageObject.getApproval_workflow().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getEnforcement_rule().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getLegal_term().isVisible());
+
+
+    }
+
+    @When("verify prefilled data")
+    public void verify_prefilled_data() {
+        documentCreateNewPageObject.verify_prefilled_data();
+    }
+
+    @Then("Verify user is on Edit Document page")
+    public void verify_user_is_on_edit_document_page()
+    {
+        Assert.assertTrue(documentCreateNewPageObject.getEdit_document().isVisible());
+    }
+
+    @Then("Verify user able to add currency")
+    public void verify_user_able_to_add_currency(List<String> selectcurrencyList)
+    {
+        documentCreateNewPageObject.Validate_Add_currency_from_AuthScope(selectcurrencyList);
+
+    }
+    @Then("Verify user able to remove currency")
+    public void verify_user_able_to_remove_currency(List<String> remove_currencyList)
+    {
+        documentCreateNewPageObject.Validate_Remove_currency_from_AuthScope(remove_currencyList);
+
+    }
+    @When("User select unique parties as Client1,PrimeBroker1")
+    public void user_select_parties_as_PB1_client1(DataTable table) {
+        documentCreateNewPageObject.clickSelectPartiesAsPB1(table);
+        documentCreateNewPageObject.clickSelectPartiesAsClient1(table);
+        documentCreateNewPageObject.generateRandomPB2();
+        documentCreateNewPageObject.generateRandomClient2();
+    }
+    @Then("User validates document Copied successfully pop-up")
+    public void verify_Document_Created_popUp()
+    {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getDocCreatedSuccessfully().isDisplayed());
+    }
+    @When("user will select value for Document Status filter value")
+    public void user_select_document_filter(DataTable table) {
+        documentCreateNewPageObject.selectDocumentStatus(table);
+    }
+    @When("Verify that No Terminate button is visible")
+    public void Verify_No_Terminate_Button() {
+        Assert.assertFalse(documentCreateNewPageObject.getTerminate_btn().isVisible());
+    }
+    @When("User validates the BullionTrade and Volatility Swap in Preview")
+    public void Verify_Bullion_And_Volatility() {
+        Assert.assertTrue(documentCreateNewPageObject.getVolatilitySwap_inPreview().getText().contains("Volatility Swap"));
+        Assert.assertTrue(documentCreateNewPageObject.getBullionExotic_inPreview().getText().contains("Bullion Exotic"));
+        Assert.assertTrue(documentCreateNewPageObject.getBullionVanilla_inPreview().getText().contains("Bullion Vanilla"));
+    }
+    @When("User validates the BullionTrade and Volatility Swap in view as PDF")
+    public void BullionTradeAndVolatilitySwapInPDF() {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getVolatilitySwap_inPreview());
+        Verify_Bullion_And_Volatility();
+    }
+    @When("User validates the BullionTrade in Preview in DF")
+    public void BullionTradeInPDF_DF() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getBullionVanilla_inPreview().getText().contains("Bullion Vanilla"));
+    }
+    @When("User validates the BullionTrade in Preview in DF in view as PDF")
+    public void BullionTradeInPDF_InDF() {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getBullionVanilla_inPreview());
+        Assert.assertTrue(documentCreateNewPageObject.getBullionVanilla_inPreview().getText().contains("Bullion Vanilla"));
+    }
+    @When("User clicks on view as PDF button")
+    public void Click_view_as_pdf() {
+        documentCreateNewPageObject.getViewAsPDF_btn().waitUntilVisible().click();
+    }
+    @When("User validates the DN document on listing screen")
+    public void ValidateDocument() {
+        Assert.assertTrue(documentCreateNewPageObject.getDN_doc_Listing_screen().isVisible());
+    }
+    @When("User validates the 4Way document on listing screen")
+    public void Way4_ValidateDocument() {
+        Assert.assertTrue(documentCreateNewPageObject.getWay4_doc_Listing_screen().isVisible());
+    }
+    @When("User validates the Bullion in Limit Line in Preview in DF")
+    public void BullionLimitLineIn_DF() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getBullionLimitLine_inPreview().isDisplayed());
+    }
+    @When("User validates the Bullion in Limit Line in view as PDF")
+    public void BullionLimitLineIn_PDF_DF() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getBullionLimitLine_inPDF().isDisplayed());
+    }
+    @And("Validate that Enforcement Rule is read only")
+    public void User_validate_read_only_enforcementRule(){
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        Assert.assertFalse(documentCreateNewPageObject.getEnforcenew().isVisible());
+    }
+    @Then("^Validates that approval workflow is read only$")
+    public void approval_workflow_read_only() {
+        Assert.assertTrue(documentCreateNewPageObject.getRead_Only_Tiles().isVisible());
+        Assert.assertFalse(documentCreateNewPageObject.getClient().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getDrag_DropValidation().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getApprovalSeq1().isVisible());
+    }
+    @And("Validate approval workflow client option")
+    public void validateApprovalWorkflowClientOption() {
+        Assert.assertFalse(documentCreateNewPageObject.getClient().isVisible());
     }
 }

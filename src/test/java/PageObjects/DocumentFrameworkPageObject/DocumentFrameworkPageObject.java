@@ -1,0 +1,287 @@
+package PageObjects.DocumentFrameworkPageObject;
+
+import com.google.common.collect.Maps;
+import io.cucumber.datatable.DataTable;
+import lombok.Data;
+import lombok.extern.slf4j.Slf4j;
+import net.serenitybdd.core.annotations.findby.FindBy;
+import net.serenitybdd.core.pages.WebElementFacade;
+import net.thucydides.core.pages.PageObject;
+import org.junit.Assert;
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.interactions.Actions;
+
+import java.time.Duration;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+@Slf4j
+@Data
+public class DocumentFrameworkPageObject extends PageObject {
+    Actions act=new Actions(getDriver());
+
+    @FindBy(xpath = "//a/div[text()='Document Framework']")
+    private WebElementFacade Document_Framework_tab;
+    @FindBy(xpath = "//button[text()='+ Create new Document Framework']")
+    private WebElementFacade Create_New_DF;
+    @FindBy(xpath = "//div/div[text()='Document Framework']")
+    private WebElementFacade Document_Framework_Page;
+    @FindBy(xpath = "//div[text()='Create Document Framework']")
+    private WebElementFacade Renaming_on_DF_createScreen;
+    @FindBy(xpath = "//*[@value='DN']")
+    private WebElementFacade Document_type_DN;
+    @FindBy(xpath = "//*[text()='Lifecycle status']/div/div")
+    private WebElementFacade lifecycle_Filter;
+    @FindBy(xpath = "//*[text()='Showing all Document Frameworks']")
+    private WebElementFacade showing_all_DF;
+    @FindBy(xpath = "//*[text()='Document Framework ID']")
+    private WebElementFacade DF_ID;
+    @FindBy(xpath = "//*[text()='Lifecycle status']")
+    private WebElementFacade LifeCycle_Status;
+    @FindBy(xpath = "//*[text()='Document Framework Version ID']")
+    private WebElementFacade DF_VersionID;
+    @FindBy(xpath = "//*[text()='Document Framework Status']")
+    private WebElementFacade DF_Status;
+    @FindBy(xpath = "//table[@class='doc-table']//tbody//tr//td[7]//span")
+    private WebElementFacade DF_status_Value;
+    @FindBy(xpath = "(//td[contains(text(),'DF-')])[1]")
+    private WebElementFacade DF_Abbreviation_ID;
+    @FindBy(xpath = "(//div[contains(text(),'DF-')])[1]")
+    private WebElementFacade DF_Abbreviation_VersionID;
+
+    @FindBy(xpath = "//*[text()='Associated Doc Count']")
+    private WebElementFacade DF_AssociatedDocCount;
+    @FindBy(xpath = "//button[@class='link document-count']")
+    private WebElementFacade DF_AssociatedDocCountLink;
+    @FindBy(xpath = "//div[contains(text(),'Associated Documents for')]")
+    private WebElementFacade Associated_Doc_Count_pop_up;
+    @FindBy(xpath = "//th[contains(text(),'Document id')]")
+    private WebElementFacade Doc_Count_doc_id;
+    @FindBy(xpath = "//th[contains(text(),'Document Version Id')]")
+    private WebElementFacade Doc_Count_doc_Version_id;
+    @FindBy(xpath = "//th[contains(text(),'Document Type')]")
+    private WebElementFacade Doc_Count_doc_TypeId;
+    @FindBy(xpath = "//th[contains(text(),'Updated By')]")
+    private WebElementFacade Doc_Count_Updated_By;
+    @FindBy(xpath = "//th[contains(text(),'Updated On')]")
+    private WebElementFacade Doc_Count_Updated_On;
+    @FindBy(xpath = "//th[contains(text(),'Status')]")
+    private WebElementFacade Doc_Count_Status;
+    @FindBy(xpath = "//table[@class='custom-batch-table']//tbody//tr[1]")
+    private WebElementFacade Doc_Count_DataRow;
+    @FindBy(xpath = "//input[@placeholder='Search with document ID']")
+    private WebElementFacade Associated_Doc_Search_with_DocID;
+    @FindBy(xpath = "//input[@placeholder='Search with document version ID']")
+    private WebElementFacade Associated_Doc_Search_with_DocVersionID;
+    @FindBy(xpath = "//button[text()='Associated DNs']")
+    private WebElementFacade AssociatedDNs_Button;
+    @FindBy(xpath = "//table[@class='custom-batch-table']//tbody//tr[1]//td[2]")
+    private WebElementFacade AssociatedDoc_VersionID_Value;
+    @FindBy(xpath = "//table[@class='custom-batch-table']//tbody//tr[1]//td[1]")
+    private WebElementFacade AssociatedDoc_Value;
+
+    @FindBy(xpath = "//*[text()='Allowed Currency']")
+    private WebElementFacade AllowedCurrency;
+    @FindBy(xpath = "//table[@class='doc-table']//tbody//tr//td[3]//span")
+    private WebElementFacade Life_cycle_status;
+    @FindBy(xpath = "//div[normalize-space()='Document']")
+    private WebElementFacade document_tab;
+    @FindBy(xpath = "//button[text()='Approval Workflow for Document Framework']")
+    private WebElementFacade approvalWorkflowForDF_btn;
+    @FindBy(xpath = "//td[contains(text(),'New Document Framework')]")
+    private WebElementFacade NewDF_tab;
+    @FindBy(xpath = "//td[contains(text(),'Edit Document Framework')]")
+    private WebElementFacade EditDF_tab;
+    @FindBy(xpath="//div[@class='dragBox']//div[contains(text(),'Prime Broker - 1')]")
+    private WebElementFacade PB1_participant;
+    @FindBy(xpath = "(//div[text()='Drag and Drop here the participant'])[1]")
+    private WebElementFacade approvalSeq1;
+    @FindBy(xpath = "//td[text()='Edit Document Framework']/..//td[2]/div[1]/div")
+    private WebElementFacade approvalSeq2;
+    @FindBy(xpath = "//button[text()='Reject']")
+    private WebElementFacade RejectButton;
+    @FindBy(xpath = "//p[text()='Reject']")
+    private WebElementFacade RejectionHeader;
+    @FindBy(xpath = "//textarea[@class='rejection-reason-text']")
+    private WebElementFacade RejectionReasonBox;
+    @FindBy(xpath = "//div[@class='lp-copy-sel__input-container css-19bb58m']")
+    private WebElementFacade ActingAs_Input_ONEDIT_POPUP;
+    @FindBy(xpath = "//label[text()='Action type']/following::input")
+    private WebElementFacade Actingtype_Input_ONEDIT_POPUP;
+    @FindBy(xpath = "//table[@class='doc-table']//tbody//tr[1]/td[2]/div")
+    private WebElementFacade DF_on_listingScreen;
+    @FindBy(xpath = "//div[@role='presentation']")
+    private WebElementFacade Actingtype_NoOptions;
+
+    @FindBy(xpath = "//span[text()='Life cycle status:']")
+    private WebElementFacade LifeCycleStatusInPreviewVisible;
+    @FindBy(xpath = "//span[text()='Life cycle status:']/parent::p")
+    private WebElementFacade LifeCycleStatusValue;
+    @FindBy(xpath = "//h2[contains(text(),'DF-')]")
+    private WebElementFacade DF_VersionID_Preview;
+    @FindBy(xpath = "//div[contains(text(),'Document type')]")
+    private WebElementFacade DF_DocType_Preview;
+    @FindBy(xpath = "//div[contains(text(),'Allowed currencies')]")
+    private WebElementFacade DF_AllowedCurrencies_Preview;
+    @FindBy(xpath = "//div[@class='info-container']//div[contains(text(),'Prime Broker')]")
+    private WebElementFacade DF_PB_Preview;
+    @FindBy(xpath = "//div[@class='info-container']//div[contains(text(),'Executing Broker')]")
+    private WebElementFacade DF_EB_Preview;
+    @FindBy(xpath = "//div[@class='info-container']//div[contains(text(),'Client')]")
+    private WebElementFacade DF_Client_Preview;
+    @FindBy(xpath = "//*[text()='Approval Workflow for Document Framework']")
+    private WebElementFacade ApprovalWF_for_DF_Preview;
+    @FindBy(xpath = "//*[text()='Approval Workflow for DN']")
+    private WebElementFacade ApprovalWF_for_DN_Preview;
+    @FindBy(xpath = "//*[text()='Enforcement Rules for DN']")
+    private WebElementFacade EnforcementRule_for_DN_Preview;
+    @FindBy(xpath = "//*[text()='General Terms']")
+    private WebElementFacade GeneralTerms_for_DN_Preview;
+    @FindBy(xpath = "//*[text()='Auth Scope']")
+    private WebElementFacade AuthScope_for_DN_Preview;
+    @FindBy(xpath = "//*[text()='Limit Scope']")
+    private WebElementFacade LimitScope_for_DN_Preview;
+    @FindBy(xpath = "//div[@class='preview-wrapper']//button[text()='Approval Workflow for Document Framework']")
+    private WebElementFacade approvalWorkflowForDF_Preview_Submit_Tab;
+
+    @FindBy(xpath = "//div[text()='Rejection Reason']")
+    private WebElementFacade RejectionReasonVisible;
+    @FindBy(xpath = "//button[text()='Close']")
+    private WebElementFacade closeButton;
+    @FindBy(xpath = "//div[@class='preview-header']/*[name()='svg']")
+    private WebElementFacade crossIcon;
+    @FindBy(xpath = "//input[@value='Edit Document Framework']")
+    private WebElementFacade EditPopUp;
+    @FindBy(xpath = "//div[text()='Copy Document Framework']")
+    private WebElementFacade Copy_DF;
+
+    @FindBy(xpath = "(//div[@class='list'])[1]/span")
+    private WebElementFacade approved_DF_Notification;
+    @FindBy(xpath = "(//div[@class='list'])[2]/span")
+    private WebElementFacade Draft_DF_Notification;
+    @FindBy(xpath = "//div[text()='Master Agreement ISDA']")
+    private WebElementFacade MSDA_text;
+    @FindBy(xpath = "//div[text()='Master Agreement ISDA']/..//input[@value='Select Date']")
+    private WebElementFacade MSDA_date_input;
+    @FindBy(xpath = "(//div[@class='react-datepicker__week'])[1]/div[1]")
+    private WebElementFacade date_selection;
+    @FindBy(xpath = "//div[text()='Master Agreement Give-up']")
+    private WebElementFacade MasterGiveUp_text;
+    @FindBy(xpath = "//div[text()='Master Agreement Give-up']/..//input[@value='Select Date']")
+    private WebElementFacade MasterGiveUp_date_input;
+    @FindBy(xpath = "//div[text()='EMTA']")
+    private WebElementFacade EMTA_text;
+    @FindBy(xpath = "//div[text()='EMTA']/..//input[@value='Select Date']")
+    private WebElementFacade EMTA_date_input;
+    @FindBy(xpath = "//input[@value='Select Date']")
+    private WebElementFacade selectDatetext;
+    @FindBy(xpath = "//div[@role='alert']")
+    private WebElementFacade toastMessage_alert;
+    @FindBy(xpath = "(//div[text()='EMTA'])[2]")
+    private WebElementFacade EMTA_text_inPDF;
+    @FindBy(xpath = "(//div[text()='Master Agreement Give-Up'])[2]")
+    private WebElementFacade MasterGiveUp_text_inPDF;
+    @FindBy(xpath = "(//div[text()='Master Agreement ISDA'])[2]")
+    private WebElementFacade ISDA_text_inPDF;
+
+
+    public void filterAndSelectColumnValues_DF(DataTable table)
+    {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> dataTable_map : data) {
+            HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+            WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", AllowedCurrency);
+            getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
+            filterOnListingScreen.click();
+            filterOnListingScreen.clear();
+            withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+        }
+    }
+    public void refresh_and_validateStatus(){
+        Document_Framework_Page.waitUntilVisible().isDisplayed();
+        act.pause(Duration.ofSeconds(2)).build().perform();
+        String doc_status = Life_cycle_status.getText();
+        Assert.assertTrue(doc_status.equalsIgnoreCase("Approved"));
+    }
+    public void selectApprovalWorkflowPB1toSeq1() {
+//        approvalWorkflowForDF_btn.waitUntilPresent();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", approvalSeq1);
+        getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-20)");
+        act.dragAndDrop(PB1_participant, approvalSeq1);
+        act.pause(Duration.ofSeconds(2)).build().perform();
+    }
+    //This isn't working need to debug line no.85
+    public void selectApprovalWorkflowPB1ToSeq2() {
+        approvalWorkflowForDF_btn.waitUntilPresent();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", approvalSeq2);
+        getJavascriptExecutorFacade().executeScript("window.scrollBy(-20,10)");
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        act.dragAndDrop(PB1_participant, approvalSeq2);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+    public void enterRejectionReason(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        withAction().moveToElement(RejectionReasonBox).click().sendKeys(dataTable.get("Rejection Reason")).build().perform();
+    }
+    public void actingAs_Edit_pop_Up(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        withAction().moveToElement(ActingAs_Input_ONEDIT_POPUP).click().sendKeys(dataTable.get("Acting As")).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+    public void actionType_Edit_pop_Up(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        withAction().moveToElement(Actingtype_Input_ONEDIT_POPUP).click().sendKeys(dataTable.get("Action Type")).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+    public boolean validateRejectionReasonInDFPreview() {
+        DF_on_listingScreen.click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", LifeCycleStatusInPreviewVisible);
+        return RejectionReasonVisible.isDisplayed();
+    }
+    public boolean NoRejectionReasonInDFPreview() {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", LifeCycleStatusInPreviewVisible);
+        return RejectionReasonVisible.isDisplayed();
+    }
+    public boolean LifeCycleStatus(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        return LifeCycleStatusValue.getText().contains(dataTable.get("Status"));
+    }
+    public void LifeCycleStatusFilter(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        withAction().moveToElement(lifecycle_Filter).click().sendKeys(dataTable.get("lifeCycle status")).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+    public boolean ValidateSearchFunctionality() {
+        boolean result=false;
+        String searchVersionID= AssociatedDoc_VersionID_Value.getText();
+        withAction().moveToElement(Associated_Doc_Search_with_DocVersionID).click().sendKeys(searchVersionID).build().perform();
+        if(Doc_Count_DataRow.isDisplayed())
+        {
+            String searchDocID= AssociatedDoc_Value.getText();
+            withAction().moveToElement(Associated_Doc_Search_with_DocID).click().sendKeys(searchDocID).build().perform();
+            if(Doc_Count_DataRow.isDisplayed())
+            {
+                result = true;
+            }
+        }
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        return result;
+    }
+
+}

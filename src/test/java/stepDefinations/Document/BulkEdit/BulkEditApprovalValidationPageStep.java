@@ -16,6 +16,10 @@ public class BulkEditApprovalValidationPageStep extends PageObject {
     public void user_selects_approve_from_bulk_action_menu() {
         bulkEditApprovePageObject.clickBulkEditApproveAction();
     }
+    @Then("User will select doc type for approval")
+    public void user_will_select_doc_type_for_approval(DataTable table) {
+        bulkEditApprovePageObject.selectDocTypeAction(table);
+    }
     @Then("User will select acting as LEIs for approval")
     public void user_will_select_acting_as_leis_for_approval(DataTable table) {
         bulkEditApprovePageObject.selectActingAsAction(table);

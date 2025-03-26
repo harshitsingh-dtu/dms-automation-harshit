@@ -2,7 +2,6 @@ package stepDefinations.UserManagementStep;
 
 import PageObjects.UserManagement.UserManagementEditDetailsPageObject;
 import PageObjects.UserManagement.UserManagementPageObject;
-import com.beust.ah.A;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
@@ -21,21 +20,21 @@ public class UserManagementWorkflowStep extends PageObject {
     UserManagementPageObject userManagementPageObject;
     UserManagementEditDetailsPageObject userManagementEditDetailsPageObject;
 
-    @Then("^User reaches the User Managemnet screen$")
-    public void user_reaches_the_user_managemnet_screen(){
-
+    @Then("^User reaches the User Management screen$")
+    public void user_reaches_the_user_management_screen(){
+        userManagementPageObject.userManagementscreen();
     }
 
     @And("^User clicks on User management$")
     public void user_clicks_on_user_management() {
-
-    }
-    @Given("User is on the User onboarding screen")
-    public void user_is_on_the_user_onboarding_screen()  {
-//        WebDriverWait w = new WebDriverWait(driver, 30);
-//        w.until(ExpectedConditions.visibilityOf(userManagementPageObject.getNavigation_btn()));
         userManagementPageObject.navigateToUserManagement();
     }
+
+    @Given("User is on the User onboarding screen")
+    public void user_is_on_the_user_onboarding_screen()  {
+        userManagementPageObject.navigateToUserManagement();
+    }
+
     @Then("User can see all the filters")
     public void user_can_see_all_the_filters(){
         userManagementPageObject.checkiffilters();
@@ -70,13 +69,18 @@ public class UserManagementWorkflowStep extends PageObject {
     public void user_will_set_the_filters(DataTable table) {
         userManagementPageObject.organizationFilter(table);
         userManagementPageObject.statusFilter(table);
-//        userManagementPageObject.rolesFilter(table);
+        userManagementPageObject.rolesFilter(table);
 
     }
+    @And("User validates no record found should Not be displayed")
+    public void No_record_Found_ISNOT_Displayed(){
+        Assert.assertFalse(userManagementPageObject.getNoRecordFound_text().isDisplayed());
+    }
 
-    @Then("User will perform role mapping,LEI,Org type actions")
+    @Then("User will perform role mapping,Doc type,LEI,Org type actions")
     public void user_will_perform_actions(DataTable table){
         userManagementEditDetailsPageObject.typerolemapping(table);
+        userManagementEditDetailsPageObject.doctype(table);
         userManagementEditDetailsPageObject.searchLEI(table);
         userManagementEditDetailsPageObject.searchOrgType(table);
         userManagementEditDetailsPageObject.add_btn();
@@ -95,7 +99,7 @@ public class UserManagementWorkflowStep extends PageObject {
     }
     @Then("^corresponding information of user will be visible on the screen$")
     public void corresponding_information_of_user_will_be_visible_on_the_screen(){
-
+        userManagementPageObject.checkInfovisible();
     }
 
     @And("User will reach on the Edit Details screen")
@@ -107,10 +111,19 @@ public class UserManagementWorkflowStep extends PageObject {
         Assert.assertTrue( userManagementEditDetailsPageObject.getRolemappingDropbox().isVisible());
         Assert.assertTrue(userManagementEditDetailsPageObject.getSearch_addedLEI().isVisible());
         Assert.assertTrue(userManagementEditDetailsPageObject.getSearch_addedOrgtype().isVisible());
+        log.info("All three are visible");
     }
-    @Then("^User checks LEIs and Orgtype dropdowns$")
+    @Then("^User checks LEIs,Doc Type and Orgtype dropdowns")
     public void user_checks_leis_and_orgtype_dropdowns() {
+        Assert.assertTrue(userManagementEditDetailsPageObject.getDoctype().isVisible());
+        Assert.assertTrue(userManagementEditDetailsPageObject.getSearch_LEI().isVisible());
+        Assert.assertTrue(userManagementEditDetailsPageObject.getSearch_orgType().isVisible());
 
+    }
+
+    @And("^User is able to select Doc type from Doc type dropdown$")
+    public void user_is_able_to_select_doctype_from_doc_type_dropdown(DataTable table){
+        userManagementEditDetailsPageObject.doctype(table);
     }
 
     @And("^User is able to select LEI from LEIs dropdown$")
@@ -122,16 +135,19 @@ public class UserManagementWorkflowStep extends PageObject {
     public void user_is_able_to_select_org_type_from_org_type_dropdown(DataTable table)  {
         userManagementEditDetailsPageObject.searchOrgType(table);
     }
+    @And("^Validate EB does not exists$")
+    public void EB_doesNot_exists(DataTable table)  {
+        Assert.assertTrue(userManagementEditDetailsPageObject.EBDoesNotExists(table).equalsIgnoreCase("No options"));
+    }
+
     @And("^User is able to add the LEI Org type combination$")
     public void user_is_able_to_add_the_lei_org_type_combination() {
         userManagementEditDetailsPageObject.add_btn();
     }
-
-    @And("^Submit the update user service$")
-    public void submit_the_update_user_service() {
-        userManagementEditDetailsPageObject.getSubmit_btn().click();
+    @And("^User gets the Mapping already exists warning$")
+    public void MappingAlreadyExists() {
+        Assert.assertTrue(userManagementEditDetailsPageObject.getAlert_popup().isDisplayed());
     }
-
     @And("user will submit the changes")
     public void user_will_submit_the_changes() {
         userManagementEditDetailsPageObject.clickSubmit_btn();
@@ -141,9 +157,9 @@ public class UserManagementWorkflowStep extends PageObject {
     public void user_should_be_able_to_able_the_status_of_toggle_button(){
         userManagementPageObject.change_toggle_status();
     }
-    @When("^user will search in find and add user and click on Add$")
+    @When("^user will search in find and add user and click on Add and Verify User already exists$")
     public void user_will_search_in_find_and_add_user_and_click_on_add(List<String> users){
-        userManagementPageObject.search_new_users_and_add(users);
+       Assert.assertTrue(userManagementPageObject.search_new_users_and_add(users));
     }
 
 

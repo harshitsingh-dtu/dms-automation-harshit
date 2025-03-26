@@ -21,9 +21,13 @@ public class BulkEditApprovePageObject extends PageObject {
     private WebElementFacade bulkAction_btn;
     @FindBy(xpath = "//*[text()=' Approve']")
     private WebElementFacade bulkEditApprove_btn;
-    @FindBy(xpath = "//div[@class= \"select-menu-container\"]")
+    @FindBy(xpath = "//li[text()='Edit']")
+    private WebElementFacade bulk_action_edit_btn;
+    @FindBy(xpath = "//input[@placeholder='Select Doc Type']")
+    private WebElementFacade Doctype_Action;
+    @FindBy(xpath = "//input[@class= 'lp-copy-sel__input']")
     private WebElementFacade actingAs_Action;
-    @FindBy(xpath = "//*[@placeholder = \"Select\"]")
+    @FindBy(xpath = "//div[@class='acting-content dif']/div/div/div/input")
     private WebElementFacade approvalGroup_Action;
     @FindBy(xpath = "//div[text()=\"In-approval Documents\"]")
     private WebElementFacade inApprovalPage_bulk;
@@ -31,6 +35,8 @@ public class BulkEditApprovePageObject extends PageObject {
     private WebElementFacade inApprovalPage_checkbox;
     @FindBy(xpath = "//button[text()=\"Approve\"]")
     private WebElementFacade approve_btn;
+    @FindBy(xpath = "//*[text()='Error to CreditLink']")
+    private WebElementFacade bulkErrorCL_btn;
     public void clickBulkEditBtn(){
         try{
             bulkAction_btn.click();
@@ -38,11 +44,31 @@ public class BulkEditApprovePageObject extends PageObject {
             log.info("Unable to click Bulk Edit button" + e);
         }
     }
-    public void clickBulkEditApproveAction(){
+    public void clickBulkEditApproveAction (){
         try{
             bulkEditApprove_btn.click();
         }catch (Exception e){
             log.info("Unable to click Bulk Edit Approve Action" + e);
+        }
+    }
+    public void clickBulkEdit_edit_btn(){
+        try{
+            bulk_action_edit_btn.click();
+        }catch (Exception e){
+            log.info("Unable to click Bulk Edit Approve Action" + e);
+        }
+    }
+
+    public void selectDocTypeAction(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            Doctype_Action.waitUntilVisible();
+            withAction().moveToElement(Doctype_Action).click().sendKeys(dataTable.get("Doc Type")).pause(Duration.ofSeconds(2)).build().perform();
+            withAction().sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        }catch (Exception e){
+            log.info("Unable to select Doc Type " + e);
         }
     }
     public void selectActingAsAction(DataTable table) {
@@ -71,6 +97,7 @@ public class BulkEditApprovePageObject extends PageObject {
     }
     public void selectBulkApprovalDocuments(){
         try{
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
             inApprovalPage_bulk.waitUntilVisible();
             inApprovalPage_checkbox.waitUntilPresent().click();
         }catch (Exception e){
@@ -84,4 +111,5 @@ public class BulkEditApprovePageObject extends PageObject {
             log.info("Unable to click Approve Button" + e);
         }
     }
+
 }

@@ -10,8 +10,14 @@ import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
+
+import java.time.Duration;
 import org.openqa.selenium.WebElement;
 import java.time.Duration;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -19,6 +25,7 @@ import java.util.Map;
 @Slf4j
 @Data
 public class DocumentTemplateCreatePageObject extends PageObject {
+    Actions act=new Actions(getDriver());
     @FindBy(xpath = "//button[text()='+ Create New Template']")
     private WebElementFacade create_btn;
     @FindBy(xpath = "//button[text()='Next']")
@@ -33,15 +40,18 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     private WebElementFacade organisation;
     @FindBy(xpath = "//input[@placeholder=\"Select Doc Type\"]")
     private WebElementFacade doctype;
-    @FindBy(xpath = "//button[text()=\"Approval workflow\"]")
+    @FindBy(xpath = "//button[text()=\"Approval Workflow\"]")
     private WebElementFacade approvalWorkflow_btn;
-    @FindBy(xpath = "//*[text()='Prime Broker (PB) - 1']")
+    //@FindBy(xpath = "//*[text()='Prime Broker (PB) - 1']")
+    // private WebElementFacade PB1_participant;
+
+    @FindBy(xpath="//div[@class='dragBox']//div[contains(text(),'Prime Broker - 1')]")
     private WebElementFacade PB1_participant;
-    @FindBy(xpath = "//*[text()='Client  - 1']")
+    @FindBy(xpath = "//div[@class='drag-box  ' and text()='Client - 1']")
     private WebElementFacade Client1_participant;
-    @FindBy(xpath = "//*[text()='Prime Broker (PB) - 2']")
+    @FindBy(xpath = "//div[@class='drag-box  ' and text()='Prime Broker - 2']")
     private WebElementFacade PB2_participant;
-    @FindBy(xpath = "//*[text()='Client  - 2']")
+    @FindBy(xpath = "//div[@class='drag-box  ' and text()='Client - 2']")
     private WebElementFacade Client2_participant;
     @FindBy(xpath = "(//div[text()='Drag and Drop here the participant'])[1]")
     private WebElementFacade approvalSeq1;
@@ -61,12 +71,68 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     private WebElementFacade fortermination_immediate;
     @FindBy(xpath = "//input[@placeholder='Duration']")
     private WebElementFacade duration_schedule;
-    @FindBy(xpath = "//*[@id=\"editor-container\"]/div/div[2]/div[2]/div")
-    private WebElementFacade legalTermsTextBox;
+    @FindBy(xpath = "//p[@class='ck-placeholder']")
+    private WebElementFacade Ck_editor;
     @FindBy(xpath = "//button[text()=\"Submit\"]")
     private WebElementFacade submit_btn;
     @FindBy(xpath = "//button[text()=\"Save as Draft\"]")
     private WebElementFacade saveAsDraft_btn;
+    @FindBy(xpath = "//*[@class='ck ck-editor__main']//p")
+    private WebElementFacade documentTermText;
+
+    //Document template screen
+    @FindBy(xpath = "//button[text()='+ Create New Template']")
+    private WebElementFacade Create_New_Template_Btn;
+    @FindBy(xpath = "//div[text()='Document templates']")
+    private WebElementFacade Documenttemplate_text;
+
+    //Create new Document template Screen
+    @FindBy(xpath = "//div[text()='Create new document template']")
+    private WebElementFacade CreateNewDocumentTemplate_Txt;
+    @FindBy(xpath = "//input[@placeholder='Enter template name']")
+    private WebElementFacade EnterTemplateName;
+    @FindBy(xpath = "//input[@placeholder='Select Organisation']")
+    private WebElementFacade OrganisationDropdown;
+    @FindBy(xpath = "//input[@placeholder='Select Doc Type']")
+    private WebElementFacade doctypeDropdown;
+    @FindBy(xpath = "//p[@class='MuiTypography-root MuiTypography-body1 css-9l3uo3']")
+    private WebElementFacade filtereddoctype;
+
+    @FindBy(xpath = "//p[text()='4 Way']")
+    private WebElementFacade fourWaydoctypefromdropdown;
+    @FindBy(xpath = "//p[text()='DN']")
+    private WebElementFacade DNdoctypefromdropdown;
+    @FindBy(xpath = "//div[text()='No options']")
+    private WebElementFacade nooptionfordoctype;
+    @FindBy(xpath = "//button[text()='Next']")
+    private WebElementFacade Next_Button;
+
+    //Update Document template screen
+    @FindBy(xpath = "//button[text()='Submit']")
+    private WebElementFacade submitbutton;
+    @FindBy(xpath = "//div[text()='Update document template']")
+    private WebElementFacade Update_document_template_text;
+    @FindBy(xpath = "//div[text()='Document template information']")
+    private WebElementFacade Document_template_information_text;
+    @FindBy(xpath = "//div[text()='Template name*']")
+    private WebElementFacade templatename_text;
+    @FindBy(xpath = "//div[text()='Organisation']")
+    private WebElementFacade organization_text;
+    @FindBy(xpath = "//div[text()='Doc type']")
+    private WebElementFacade doctype_text;
+    @FindBy(xpath = "//button[text()='Approval workflow']")
+    private WebElementFacade approval_workflowTab;
+    @FindBy(xpath = "//button[text()='Enforcement rules']")
+    private WebElementFacade enforcement_ruleTab;
+    @FindBy(xpath = "//button[text()='Document terms']")
+    private WebElementFacade legal_termTab;
+    @FindBy(xpath = "//button[text()='Discard']")
+    private WebElementFacade DiscardButton;
+    @FindBy(xpath = "//button[text()='Cancel']")
+    private WebElementFacade CancelButton;
+    @FindBy(xpath = "//button[text()='Save as Draft']")
+    private WebElementFacade save_as_draftButton;
+
     public void clickCreatebtn(){
         create_btn.waitUntilVisible().click();
     }
@@ -90,6 +156,17 @@ public class DocumentTemplateCreatePageObject extends PageObject {
             log.info("Unable to input into Template Name-->" + e);
             Assert.fail();
         }
+    }
+
+    public static StringBuilder randomStringGenerator()
+    {
+        String AlphaNumericStr = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvxyz0123456789";
+        StringBuilder s = new StringBuilder();
+        for (int i=0; i<5; i++) {
+            int ch = (int)(AlphaNumericStr.length() * Math.random());
+            s.append(AlphaNumericStr.charAt(ch));
+        }
+        return s;
     }
     public void selectOrganisationName(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -119,9 +196,11 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     }
     public void clickTemplateNextbtn(){
         next_btn.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     public void clickApprovalWorkflow_btn(){
         approvalWorkflow_btn.waitUntilPresent();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     public void dragAndDrop(WebElement from, WebElement to) {
         JavascriptExecutor js = (JavascriptExecutor) getDriver();
@@ -143,10 +222,35 @@ public class DocumentTemplateCreatePageObject extends PageObject {
                 + "simulateHTML5DragAndDrop(source,destination);", from, to);
     }
     public void selectApprovalWorkflow() {
-        try{
             approvalWorkflow_btn.waitUntilPresent();
-            dragAndDrop(PB1_participant, approvalSeq1);
+            act.dragAndDrop(PB1_participant, approvalSeq1);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             next_btn.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+    public void createApprovalWorkflow(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            PB1_participant.waitUntilClickable();
+            switch (dataTable.get("Participants")) {
+                case "PB1":
+                    dragAndDrop(PB1_participant, approvalSeq1);
+                    break;
+                case "PB2":
+                    dragAndDrop(PB2_participant, approvalSeq1);
+                    break;
+                case "Client1":
+                    dragAndDrop(Client1_participant, approvalSeq1);
+                    break;
+                case "Client2":
+                    dragAndDrop(Client2_participant, approvalSeq1);
+                    break;
+            }
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            next_btn.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.info("unable to Select approval Workflow-->"+e);
             Assert.fail();
@@ -154,6 +258,16 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     }
     public void clickEnforcementRules_btn(){
         enforcementRules_btn.click();
+    }
+
+    public void validate_enforcement_data(){
+        try {
+            duration_schedule.isDisplayed();
+        }
+        catch (NoSuchElementException e)
+        {
+            log.error("Element does not exist "+e);
+        }
     }
     public void typeinto_fornewdocument(){
         try{
@@ -174,6 +288,7 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     public void typeinto_fortermination(){
         try {
             fortermination_immediate.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
         }catch (Exception e){
             log.info("Unable to input termination type-->"+e);
             Assert.fail();
@@ -181,23 +296,32 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     }
     public void clickNext_btn(){
         next_btn.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(6)).build().perform();
     }
-    public void typeintoLegalTerms(DataTable table) {
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try {
-            legalTermsTextBox.waitUntilVisible().click();
-            typeInto(legalTermsTextBox,dataTable.get("Legal Terms"));
-        }catch (Exception e){
-            log.info("unable to input Legal Terms-->"+e);
-            Assert.fail();
-        }
+    public void typetextintoCKEditordocumentcontent(){
+        withAction().pause(Duration.ofSeconds(6)).build().perform();
+        Ck_editor.sendKeys("Hello world");
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+    public boolean validateDocumentTerms() {
+            String inputText = documentTermText.getText();
+            if(inputText.contains("Do not edit this")){
+                next_btn.waitUntilClickable().click();
+                return true;
+            }
+            else {
+                return false;
+            }
+
     }
     public void clickSubmit_btn(){
         submit_btn.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        log.info("Clicked on submit for new document template");
     }
     public void clickSaveAsDraftbtn() {
         saveAsDraft_btn.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        log.info("Clicked on Save as draft");
     }
 }

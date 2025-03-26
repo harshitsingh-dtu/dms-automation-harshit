@@ -1,13 +1,14 @@
 @smoke @document
+@document_type=4-way
 Feature: Bulk Request Batch View workflow Validations
   Scenario: Validating Bulk Request Batch elements
     Given User is able to reach the Bulk Request Batch screen
     Then user is able to search using Batch id
       |batch id|
-      |BATCH-857282-J|
+      |BATCH-440481-O|
     * user can set filter by selecting document initiator
-      |document initiator|
-      |OSTTRA-PB |
+      | document initiator |
+      |CITIGROUP INC.|
     * user can set filter by selecting document action
       |document action|
       |REMOVE CURRENCY|
@@ -17,12 +18,15 @@ Feature: Bulk Request Batch View workflow Validations
     Given User is able to reach the Bulk Request Batch screen
     When user will search the batch id and set the filters
       |batch id|document initiator|document action|
-      |BATCH-857282-J|OSTTRA-PB|REMOVE CURRENCY|
+      |BATCH-133629-Z|CITIGROUP INC|Bulk Approve|
     Then user can see the batch status
+
 
   Scenario: Verify Batch status change to completed from submitted
     Given User is able to reach the Bulk Request Batch screen
-    When user will search the batch id and set the filters
+    Then user is able to search using Batch id
+      |batch id|
+      |BATCH-361751-D|
     And Batch status is submitted
     Then Batch status is updated to completed after scheduler runs
 

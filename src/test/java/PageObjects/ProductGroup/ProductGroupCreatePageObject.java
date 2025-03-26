@@ -1,5 +1,6 @@
 package PageObjects.ProductGroup;
 
+import PageObjects.DocumentTemplate.DocumentTemplateCreatePageObject;
 import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;
 import lombok.Data;
@@ -11,6 +12,7 @@ import org.junit.Assert;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 import java.time.Duration;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -19,7 +21,7 @@ import java.util.Map;
 @Data
 public class ProductGroupCreatePageObject extends PageObject {
     Actions act=new Actions(getDriver());
-    @FindBy(xpath = "//*[text()='+ Create Product Group']")
+    @FindBy(xpath = "//button[text()='+ Create Product Group']")
     private WebElementFacade createProductGroup;
     @FindBy(xpath = "//input[@placeholder='Enter product group name']")
     private WebElementFacade productGroupName;
@@ -35,17 +37,27 @@ public class ProductGroupCreatePageObject extends PageObject {
     private WebElementFacade AddProductLine_btn;
     @FindBy(xpath = "//button[text()='Submit']")
     private WebElementFacade Submit_btn;
+    @FindBy(xpath = "//div[contains(text(),'Product Group created successfully')]")
+    private WebElementFacade Notification_popUp;
+    @FindBy(xpath = "//div[contains(text(),'No attributes available')]")
+    private WebElementFacade FXCashFuture;
+    @FindBy(xpath = "//div[contains(text(),'Settlement Type')]")
+    private WebElementFacade FXCashSpot;
+    @FindBy(xpath = "//div[contains(text(),'Product Group deleted successfully!')]")
+    private WebElementFacade PG_dlt_popUp;
+
     public void clickCreateProductGroup(){
         Assert.assertTrue( createProductGroup.isVisible());
         createProductGroup.waitUntilClickable().click();
     }
     public void productGroupName(DataTable productgroupname){
+       StringBuilder random =  DocumentTemplateCreatePageObject.randomStringGenerator();
         List<Map<String, String>> data = productgroupname.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             productGroupName.waitUntilVisible();
-            act.moveToElement(productGroupName).click().sendKeys(dataTable.get("Product Group Name")).pause(Duration.ofSeconds(2)).build().perform();
+            act.moveToElement(productGroupName).click().sendKeys(dataTable.get("Product Group Name")+random).pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.error("Unable to input product name-->"+e);
             Assert.fail();
@@ -56,7 +68,7 @@ public class ProductGroupCreatePageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
-            organisation.click();
+            organisation.waitUntilClickable().click();
             act.moveToElement(organisation).click().sendKeys(dataTable.get("Organisation Name")).pause(Duration.ofSeconds(2)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
@@ -112,5 +124,26 @@ public class ProductGroupCreatePageObject extends PageObject {
     }
     public void ProductGroupText(){
         Assert.assertTrue( createProductGroup.isVisible());
+    }
+    public void ProductGroupNotificationPopUp(){
+        Assert.assertTrue( Notification_popUp.isVisible());
+    }
+    public void ProductLinesExpanded(){
+        Assert.assertTrue( FXCashFuture.isVisible());
+        Assert.assertTrue( FXCashSpot.isVisible());
+    }
+
+    public void productGroup(DataTable productgroupname){
+        StringBuilder random =  DocumentTemplateCreatePageObject.randomStringGenerator();
+        List<Map<String, String>> data = productgroupname.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            productGroupName.waitUntilVisible();
+            act.moveToElement(productGroupName).click().sendKeys(dataTable.get("Product Group Name")).pause(Duration.ofSeconds(2)).build().perform();
+        }catch (Exception e){
+            log.error("Unable to input product name-->"+e);
+            Assert.fail();
+        }
     }
 }

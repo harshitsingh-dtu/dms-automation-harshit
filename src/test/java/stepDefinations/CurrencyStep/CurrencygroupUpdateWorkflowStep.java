@@ -20,9 +20,24 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
         currencygroupPageObject.searchCurrencygroup(currency_group);
     }
 
+    @Then("User is able to delete the existing currency group")
+    public void User_is_able_to_delete_the_existing_currency_group(){
+        currencygroupPageObject.mapCurrencygroup();
+    }
+
+    @Then("User is able to delete the existing currency pair group")
+    public void User_is_able_to_delete_the_existing_currency_pair_group(){
+        currencygroupPageObject.mapCurrencypairgroup();
+    }
+
+
     @Then("User will search for the currency and select them")
     public void user_will_search_for_the_currency_and_select_them(List<String> selectcurrencyList){
         currencygroupUpdatePageObject.updated_search_for_the_currency_and_select_them(selectcurrencyList);
+    }
+    @Then("User selects the Bullion checkbox")
+    public void user_select_bullion_checkbox(){
+        currencygroupUpdatePageObject.getBullionCheckbox().waitUntilVisible().click();
     }
 
     @And("User will search for the currency and select them for the updated screen")
@@ -35,7 +50,7 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
         currencygroupUpdatePageObject.update_search_for_the_currency_pair_and_select_them(updatedcurrencyList);
     }
 
-    @And("User reaches the update screen")
+    @And("User clicks on the update button for Currency")
     public void user_reaches_the_update_screen(){
         currencygroupPageObject.navigateToCurrencygroupUpdatescreen();
     }
@@ -84,7 +99,7 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
 
     @And("User is able to select currency in the currencies tab")
     public void user_is_able_to_select_currency_in_the_currencies_tab(List<String> selectcurrencyList){
-        currencygroupUpdatePageObject.search_for_the_currency_and_select_them(selectcurrencyList);
+        currencygroupUpdatePageObject.updated_search_for_the_currency_and_select_them(selectcurrencyList);
     }
 
     @And("User is able to deselect currencies")

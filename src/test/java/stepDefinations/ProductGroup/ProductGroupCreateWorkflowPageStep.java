@@ -23,6 +23,7 @@ public class ProductGroupCreateWorkflowPageStep extends PageObject {
         documentPageObject.clickMenuButton();
         act.pause(Duration.ofSeconds(2)).build().perform();
         productGroupValidationPageObject.clickProductGroupTab();
+        act.pause(Duration.ofSeconds(5)).build().perform();
     }
     @When("^User clicks on Create Product Group$")
     public void user_clicks_on_create_product_group() {
@@ -31,6 +32,10 @@ public class ProductGroupCreateWorkflowPageStep extends PageObject {
     @And("^Enters the new Product group name$")
     public void enters_the_new_product_group_name(DataTable table) {
         productGroupCreatePageObject.productGroupName(table);
+    }
+    @And("^User enters the Product group name$")
+    public void enters_the_product_group_name(DataTable table) {
+        productGroupCreatePageObject.getProductGroupName().waitUntilVisible().sendKeys(table.asList().get(1));
     }
     @And("^Select the Organisation Name$")
     public void select_the_organisation(DataTable table) {
@@ -59,6 +64,21 @@ public class ProductGroupCreateWorkflowPageStep extends PageObject {
     @And("^verifies the Product Group$")
     public void verifies_the_product_group() {
         productGroupCreatePageObject.ProductGroupText();
+    }
+    @And("^verifies the Product Group created notification pop up$")
+    public void verifies_the_product_group_notification() {
+        act.pause(Duration.ofSeconds(2)).build().perform();
+        productGroupCreatePageObject.ProductGroupNotificationPopUp();
+    }
+    @And("^verifies the Product Group deleted notification pop up$")
+    public void verifies_the_product_group_dlt_notification() {
+        productGroupCreatePageObject.getPG_dlt_popUp().waitUntilVisible().isDisplayed();
+        productGroupCreatePageObject.getPG_dlt_popUp().waitUntilNotVisible();
+    }
+    @And("^User validates product lines are expanded$")
+    public void verifies_the_product_lines_expanded() {
+        act.pause(Duration.ofSeconds(2)).build().perform();
+        productGroupCreatePageObject.ProductLinesExpanded();
     }
 
 }

@@ -10,6 +10,7 @@ import net.serenitybdd.core.pages.WebElementFacade;
 import org.openqa.selenium.Keys;
 import org.junit.Assert;
 import java.time.Duration;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -26,12 +27,16 @@ public class DocumentTemplateUpdatePageObject extends PageObject {
     private WebElementFacade next_btn;
     @FindBy(xpath = "//button[text()=\"Submit\"]")
     private WebElementFacade submit_btn;
-    @FindBy(xpath = "//input[@placeholder=\"Search by Template name\"]")
+
+    @FindBy(xpath = "//input[@placeholder=\"Search by template name\"]")
     private WebElementFacade searchbydocumentname;
+
     @FindBy(xpath = "//button[text()=\"Approval workflow\"]")
     private WebElementFacade approvalWorkflow_btn;
     @FindBy(xpath = "//button[text()=\"Enforcement rule\"]")
     private WebElementFacade enforcementRules_btn;
+    @FindBy(xpath = "//button[text()='Document terms']")
+    private WebElementFacade DocumentTerm_btn;
     @FindBy(xpath = "//*[contains(text(),'For new document')]")
     private WebElementFacade fornewdocument_txt;
     @FindBy(xpath = "//div[@class='rule-container'][1]//div[@class='radio-input']//label[text()='Immediate']")
@@ -56,6 +61,20 @@ public class DocumentTemplateUpdatePageObject extends PageObject {
     private WebElementFacade duration_schedule;
     @FindBy(xpath = "//*[@id=\"editor-container\"]/div/div[2]/div[2]/div")
     private WebElementFacade legalTermsTextBox;
+    @FindBy(xpath = "//div[@class='select-container']//div[text()='Document template information']")
+    private WebElementFacade documentTemplateInfo;
+    @FindBy(xpath = "//input[@placeholder=\"Select Template\"]")
+    private WebElementFacade documenttemplatedropdown;
+    @FindBy(xpath = "//p[text()='Approval Workflow']")
+    private WebElementFacade documenttemplateapproval;
+    @FindBy(xpath = "//p[text()='Enforcement Rules']")
+    private WebElementFacade documenttemplateenforcement;
+    @FindBy(xpath = "//p[text()='Document Terms']")
+    private WebElementFacade documenttemplatedocumentterms;
+    @FindBy(xpath = "//*[@placeholder='Select Doc type']")
+    private WebElementFacade selectDocType;
+
+
     public void clickupdate_btn(){
         update_btn.isVisible();
         update_btn.click();
@@ -145,6 +164,51 @@ public class DocumentTemplateUpdatePageObject extends PageObject {
     public void clickSubmit_btn(){
         submit_btn.isVisible();
         submit_btn.click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        log.info("Successfully clicked on submit button");
+    }
+
+    public void validate_DocumentTemplateUpdateScreen(){
+        try{
+            documentTemplateInfo.waitUntilVisible();
+            Assert.assertTrue(documentTemplateInfo.isVisible());
+            Assert.assertEquals("Document template information",documentTemplateInfo.getText().trim());
+            Assert.assertTrue(approvalWorkflow_btn.isVisible());
+            Assert.assertTrue(enforcementRules_btn.isVisible());
+            Assert.assertTrue(DocumentTerm_btn.isVisible());
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            log.info("Successfully validated the template update screen");
+        }
+        catch (Exception e){
+            log.error("Unable to validate the template update screen" +e);
+            Assert.fail();
+        }
+    }
+
+    public void validatedocdocumenttemplate() {
+        documenttemplatedropdown.click();
+        documenttemplatedropdown.sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        Assert.assertTrue(documenttemplateapproval.isDisplayed());
+        Assert.assertTrue(documenttemplateenforcement.isDisplayed());
+        Assert.assertTrue(documenttemplatedocumentterms.isDisplayed());
+
+
+    }
+
+    public void validateDNdocumenttemplate() {
+        documenttemplatedropdown.click();
+        documenttemplatedropdown.sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        Assert.assertFalse(documenttemplateapproval.isVisible());
+        Assert.assertFalse(documenttemplateenforcement.isVisible());
+        Assert.assertTrue(documenttemplatedocumentterms.isDisplayed());
+    }
+
+    public void cleardoctype() {
+        selectDocType.click();
+        selectDocType.sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+
     }
 }
-

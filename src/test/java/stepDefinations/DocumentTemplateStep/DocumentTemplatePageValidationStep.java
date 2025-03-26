@@ -14,4 +14,8 @@ public class DocumentTemplatePageValidationStep extends PageObject {
     public void verifies_the_document_template_page() {
         documentTemplatePageObject.verifyDocumentTemplateText();
     }
+    @And("^Verifies the Document Template field")
+    public void verifies_the_document_template_field() {
+        documentTemplatePageObject.verifyDocumentTemplateText();
+    }
 }

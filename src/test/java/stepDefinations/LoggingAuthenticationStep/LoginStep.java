@@ -5,12 +5,14 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
+import org.junit.Assert;
 import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
 import java.util.List;
-
+@Slf4j
 public class LoginStep extends PageObject {
     LoginPageObject loginPageObject;
     Actions act = new Actions(getDriver());
@@ -59,7 +61,20 @@ public class LoginStep extends PageObject {
 
     @Then("user should not be able to navigate to any page of application")
     public void user_should_not_be_able_to_navigate_to_any_page_of_application() {
-        loginPageObject.checkifonLoginscreen();
+//        loginPageObject.checkifonLoginscreen();
+        try {
+            //url check
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            String url=getDriver().getCurrentUrl();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+//          waitOnPage();
+            Assert.assertEquals("https://qa-docs-osttra.traianaops.luminatesec.com/login",url);
+            log.info("User is on the same page");
+
+        }catch (Exception e){
+            log.error("unable to confirm -->"+e);
+            Assert.fail();
+        }
     }
 
     @Then("user is redirected to login screen")
@@ -109,4 +124,51 @@ public class LoginStep extends PageObject {
     public void user_is_inactive_and_tries_to_login()  {
 
     }
+
+    @Given("user is loggedin successfully")
+    public void user_enters_Valid_creds() {
+        open();
+//        Set<Cookie> cookiesList =  getDriver().manage().getCookies();
+        System.out.println("Cookies are "+ getDriver().manage().getCookies());
+//        for (Cookie getcookies :cookiesList) {
+//            System.out.println("Cookies are "+ getcookies);
+//        }
+//        System.out.println("email is "+ System.getProperty(webdriver.base.url));
+    }
+    @Given("^User validates Main page heading as OSTTRA Documentation Centre$")
+    public void user_validates_Page_Heading()  {
+        loginPageObject.validateHeading();
+    }
+
+    @Given("^User validates internal page heading as OSTTRA Documentation Centre$")
+    public void user_validates_internal_Page_Heading()  {
+        loginPageObject.validateInternalHeading();
+    }
+
+    @Given("^dummy dummy$")
+    public void dummy_dummy()  {
+        act.pause(Duration.ofSeconds(2)).build().perform();
+
+    }
+    @Given("User is on the login screen")
+    public void User_is_on_the_login_screen(){
+        loginPageObject.openloginpage();
+    }
+    @When("User clicks on the forgot password button")
+    public void User_clicks_on_the_forgot_password_button(){
+        loginPageObject.clickforgotPassword();
+    }
+    @Then("Verify if user is able to enter email id and get a notification on screen")
+    public void Verify_if_user_is_able_to_enter_email_id_and_get_a_notification_on_screen(List<String> email){
+        loginPageObject.verifyemailandnotification(email);
+    }
+    @And("User types in the password")
+    public void User_types_in_the_password(List<String> password){
+        loginPageObject.typePassword(password);
+    }
+    @Then("Verify if user is able to login after pressing enter key")
+    public void Verify_if_user_is_able_to_login_after_pressing_enter_key(){
+        loginPageObject.pressEnter();
+    }
+
 }

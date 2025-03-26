@@ -2,10 +2,12 @@ package stepDefinations.ApprovalGroups;
 
 import PageObjects.Approval.ApprovalgroupPageObject;
 import PageObjects.Approval.ApprovalgroupUpdatePageObject;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import net.serenitybdd.core.pages.PageObject;
+import org.junit.Assert;
 
 import java.util.List;
 
@@ -14,15 +16,21 @@ public class ApprovalgroupsUpdateStep extends PageObject {
     ApprovalgroupUpdatePageObject approvalgroupUpdatePageObject;
 
     @Given("User will search for group name and reaches the update screen")
-    public void user_will_search_for_group_name_and_reaches_the_update_screen(List<String> groupname)  {
-        approvalgroupPageObject.checkSearchBar(groupname);
+    public void user_will_search_for_group_name_and_reaches_the_update_screen(DataTable table)  {
+        approvalgroupPageObject.checkSearchBar(table);
         approvalgroupPageObject.checkandclickupdatebtn();
         approvalgroupUpdatePageObject.checkifonupdatescreen();
 
     }
-
+    @Then("User will search for LEI and reaches the update screen")
+    public void userWillSearchForLEIAndReachesTheUpdateScreen() {
+        approvalgroupPageObject.random_search_LEI();
+        if (!approvalgroupPageObject.getSearchedresult_grpname().getText().isEmpty()){
+            approvalgroupUpdatePageObject.checkifonupdatescreen();
+        }
+    }
     @Then("User will search for the users to be added and add them")
-    public void user_will_search_for_the_users_to_be_added_and_add_them(List<String> users) {
+    public void user_will_search_for_the_users_to_be_added_and_add_them(DataTable users) {
         approvalgroupUpdatePageObject.searchandAddUsers(users);
     }
     @Then("^User will search for the users to be removed and remove them$")
@@ -33,6 +41,26 @@ public class ApprovalgroupsUpdateStep extends PageObject {
     @And("User will submit the changes after adding users to the approval group")
     public void user_will_submit_the_changes_after_adding_users_to_the_approval_group()  {
         approvalgroupUpdatePageObject.submitchanges();
+
+    }
+
+    @And("Validates User added successfully notification and lands on approval group page")
+    public void user_validates_approval_group()  {
+        approvalgroupUpdatePageObject.getApprovalGroupNotification().waitUntilVisible();
+        Assert.assertEquals("User added successfully",approvalgroupUpdatePageObject.getApprovalGroupNotification().getText());
+        Assert.assertTrue(approvalgroupPageObject.getCreateapproval_btn().isDisplayed());
+    }
+
+    @And("Validates User removed successfully notification and lands on approval group page")
+    public void user_validates_remove_user_notification()  {
+        approvalgroupUpdatePageObject.getApprovalGroupNotification().waitUntilVisible();
+        Assert.assertEquals("User removed successfully",approvalgroupUpdatePageObject.getApprovalGroupNotification().getText());
+        Assert.assertTrue(approvalgroupPageObject.getCreateapproval_btn().isDisplayed());
+    }
+    @And("User validates approval group created successfully notification")
+    public void user_validates_approval_group_created_successfully()  {
+        approvalgroupUpdatePageObject.getApprovalGroupNotification().waitUntilVisible();
+        Assert.assertEquals("Approval group created successfully",approvalgroupUpdatePageObject.getApprovalGroupNotification().getText());
 
     }
 }

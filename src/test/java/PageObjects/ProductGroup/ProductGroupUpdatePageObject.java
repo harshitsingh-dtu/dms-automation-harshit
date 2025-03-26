@@ -8,6 +8,7 @@ import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 
@@ -23,7 +24,7 @@ public class ProductGroupUpdatePageObject extends PageObject {
     String AssetClass="FX";
     String ProductFamily="Vanilla Options";
     String Product="Swap";
-    @FindBy(xpath = "//*[@placeholder='Search by product name']")
+    @FindBy(xpath = "//*[@placeholder='Search by product group name']")
     private WebElementFacade productGroupSearch_bar;
     @FindBy(xpath = "//button[text()='Update']")
     private WebElementFacade productGroupUpdate_btn;
@@ -37,14 +38,39 @@ public class ProductGroupUpdatePageObject extends PageObject {
     private WebElementFacade AddProductLine_btn;
     @FindBy(xpath = "//button[text()='Submit']")
     private WebElementFacade Submit_btn;
+    @FindBy(xpath = "//div[text()='Expand All']")
+    private WebElementFacade ExpandAll_btn;
+    @FindBy(xpath = "//div[text()='Collapse All']")
+    private WebElementFacade CollapseAll_btn;
+    @FindBy(xpath = "//img[@title='Delete']")
+    private WebElementFacade Delete_icon;
+    @FindBy(xpath = "//div[@class='cross-icon delete']")
+    private WebElementFacade PG_Delete_btn;
+    @FindBy(xpath = "//div[text()='There should be atleast one line to create this product group.']")
+    private WebElementFacade warningText;
+    @FindBy(xpath = "//div[contains(text(),'No Record Found')]")
+    private WebElementFacade noRecordFound;
+    @FindBy(xpath = "//input[@placeholder=\"Search by product name\"]")
+    private WebElementFacade Searchbar;
+    @FindBy(xpath = "//*[@id=\"root\"]/div/div[3]/div/div[1]/table/tbody/tr[1]/td[1]")
+    private WebElementFacade searchedresult_grpname;
+    @FindBy(xpath = "//div[text()=\"Product group name\"]")
+    private WebElementFacade product_group_name;
+    @FindBy(xpath = "//div[text()=\"Organisation name\"]")
+    private WebElementFacade organisation_name;
+    @FindBy(xpath = "//div[text()=\"Created on\"]")
+    private WebElementFacade createdOn;
+    @FindBy(xpath = "//div[text()=\"Action\"]")
+    private WebElementFacade Action;
+
+
+
     public void clickProductGroupSearch_bar(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
-            productGroupSearch_bar.waitUntilVisible().click();
-            productGroupSearch_bar.clear();
-            typeInto(productGroupSearch_bar,dataTable.get("Product group"));
+            withAction().moveToElement(productGroupSearch_bar).click().sendKeys(dataTable.get("Product group")).pause(Duration.ofSeconds(3)).build().perform();
         }catch (Exception e){
             log.error("Unable to click search bar-->"+e);
             Assert.fail();
@@ -104,5 +130,49 @@ public class ProductGroupUpdatePageObject extends PageObject {
     }
     public void submit_btn(){
         Submit_btn.waitUntilClickable().click();
+    }
+    public void expandAll_btn(){
+        ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
+        act.pause(Duration.ofSeconds(1)).build().perform();
+        ExpandAll_btn.waitUntilClickable().click();
+    }
+    public void warningText(){
+        act.pause(Duration.ofSeconds(1)).build().perform();
+        warningText.isVisible();
+    }
+    public void collapseAll_btn(){
+        Assert.assertTrue( CollapseAll_btn.isVisible());
+    }
+    public void no_collapseAll_btn(){
+        Assert.assertFalse( CollapseAll_btn.isVisible());
+    }
+    public void expandAll_btn_Visible(){
+        Assert.assertTrue( ExpandAll_btn.isVisible());
+    }
+    public void no_expandAll_btn_Visible(){
+        Assert.assertFalse(ExpandAll_btn.isVisible());
+    }
+    public void deleteIcon(){
+        Delete_icon.waitUntilClickable().click();
+    }
+
+    public boolean checkresult() {
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            if (searchedresult_grpname.getText().equalsIgnoreCase(Searchbar.getAttribute("value"))){
+                return true;
+            }
+            else {
+                return false;
+            }
+
+        }
+
+    public void checkVisibility() {
+        Assert.assertTrue(product_group_name.isVisible());
+        Assert.assertTrue(organisation_name.isVisible());
+        Assert.assertTrue(createdOn.isVisible());
+        Assert.assertTrue(Action.isVisible());
+        Assert.assertTrue(Action.isVisible());
+        Assert.assertEquals("Search by product name",Searchbar.getAttribute("placeholder"));
     }
 }

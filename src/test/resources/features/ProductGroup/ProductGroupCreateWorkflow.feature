@@ -1,12 +1,15 @@
-@DMS-15 @DMS-117 @DMS-652
-@smoke
+@productgroup @ProductGroupCreateWorkflow
+@Regression
+
 Feature: Workflow for Creating New Product Group
-  Scenario: User is able to create a new Product Group
+
+  @TC-2697 @TC-2698 @Sanity
+  Scenario:User creates a product group with data, delete it and recreates the same
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on Create Product Group
-    And Enters the new Product group name
-      | Product Group Name   |
-      | TestDemoTemp21062020 |
+    And User enters the Product group name
+      | Product Group Name         |
+      | Test_Automation_TBD        |
     And Select the Organisation Name
       | Organisation Name |
       | All               |
@@ -21,4 +24,143 @@ Feature: Workflow for Creating New Product Group
       | Spot    |
     Then Click on Add Product Line
     And Click on Submit
+    And verifies the Product Group created notification pop up
     And verifies the Product Group
+    Then User clicks on search for the product group to update
+      | Product group             |
+      | Test_Automation_TBD       |
+    Then User clicks on PG delete button
+    And verifies the Product Group deleted notification pop up
+    Then User clicks on Create Product Group
+    And User enters the Product group name
+      | Product Group Name         |
+      | Test_Automation_TBD        |
+    And Select the Organisation Name
+      | Organisation Name |
+      | All               |
+    Then Select asset class in Auth Products
+      | Asset Class |
+      | FX          |
+    Then Select product family in Auth Products
+      | Product Family |
+      | Cash           |
+    And Select product in Auth Product
+      | Product |
+      | Spot    |
+    Then Click on Add Product Line
+    And Click on Submit
+    And verifies the Product Group created notification pop up
+    And verifies the Product Group
+    Then User clicks on search for the product group to update
+      | Product group             |
+      | Test_Automation_TBD       |
+    Then User clicks on PG delete button
+    And verifies the Product Group deleted notification pop up
+
+
+  @TC-2699 @TC-2700
+  Scenario:User creates an empty product group, delete it and recreates the same
+    Given User is on the Dashboard page and navigate to Product Group
+    When User clicks on Create Product Group
+    And User enters the Product group name
+      | Product Group Name         |
+      | Test_Automation_Empty_TBD  |
+    And Select the Organisation Name
+      | Organisation Name |
+      | All               |
+    And Click on Submit
+    And verifies the Product Group created notification pop up
+    And verifies the Product Group
+    Then User clicks on search for the product group to update
+      | Product group             |
+      | Test_Automation_Empty_TBD |
+    Then User clicks on PG delete button
+    And verifies the Product Group deleted notification pop up
+    Then User clicks on Create Product Group
+    And User enters the Product group name
+      | Product Group Name         |
+      | Test_Automation_Empty_TBD  |
+    And Select the Organisation Name
+      | Organisation Name |
+      | All               |
+    And Click on Submit
+    And verifies the Product Group created notification pop up
+    And verifies the Product Group
+
+  @TC-2701
+  Scenario:User selects an existing empty product group, delete it and validates the same
+    Given User is on the Dashboard page and navigate to Product Group
+    Then User clicks on search for the product group to update
+      | Product group             |
+      | Test_Automation_Empty_TBD |
+    Then User clicks on PG delete button
+    And verifies the Product Group deleted notification pop up
+    And User clicks on search for the product group to update
+      | Product group       |
+      | Test_Automation_Empty_TBD |
+    And User validates no record found
+
+  @TC-2702 @TC-2712 @TC=6255 @TC=6261
+  Scenario:User creates a product group with data, delete it and recreates the same
+    Given User is on the Dashboard page and navigate to Product Group
+    When User clicks on Create Product Group
+    And User enters the Product group name
+      | Product Group Name         |
+      | Test_Automation_Empty_TBD        |
+    And Select the Organisation Name
+      | Organisation Name |
+      | Osttra               |
+    Then Select asset class in Auth Products
+      | Asset Class |
+      | FX          |
+    Then Select product family in Auth Products
+      | Product Family |
+      | Bullion        |
+    And Select product in Auth Product
+      | Product |
+      | Bullion Spot or Forward    |
+    Then Click on Add Product Line
+    Then Select asset class in Auth Products
+      | Asset Class |
+      | FX          |
+    Then Select product family in Auth Products
+      | Product Family |
+      | Volatility     |
+    And Select product in Auth Product
+      | Product |
+      | Volatility Swap    |
+    Then Click on Add Product Line
+    And Click on Submit
+    And verifies the Product Group created notification pop up
+    And verifies the Product Group
+    Then User clicks on search for the product group to update
+      | Product group             |
+      | TeSt_AutoMation_EmPty_TBD       |
+    Then User clicks on PG delete button
+    And verifies the Product Group deleted notification pop up
+    Then User clicks on Create Product Group
+    And User enters the Product group name
+      | Product Group Name         |
+      | Test_Automation_Empty_TBD        |
+    And Select the Organisation Name
+      | Organisation Name |
+      | Osttra               |
+    Then Select asset class in Auth Products
+      | Asset Class |
+      | FX          |
+    Then Select product family in Auth Products
+      | Product Family |
+      | Cash           |
+    And Select product in Auth Product
+      | Product |
+      | Spot    |
+    Then Click on Add Product Line
+    And Click on Submit
+    And verifies the Product Group created notification pop up
+    And verifies the Product Group
+    Then User clicks on search for the product group to update
+      | Product group             |
+      | Test_Automation_Empty_TBD       |
+    Then User clicks on PG delete button
+    And verifies the Product Group deleted notification pop up
+

@@ -2,6 +2,7 @@ package stepDefinations.ApprovalGroups;
 
 import PageObjects.Approval.ApprovalgroupPageObject;
 import PageObjects.Approval.ApprovalgroupUpdatePageObject;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -10,6 +11,7 @@ import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
 
+import java.time.Duration;
 import java.util.List;
 @Slf4j
 public class ApprovalGroupsValidationStep extends PageObject {
@@ -28,9 +30,16 @@ public class ApprovalGroupsValidationStep extends PageObject {
     public void create_approval_button_is_visible_to_the_user() {
         approvalgroupPageObject.checkifcreateapprovalbtn();
     }
-    @Then("User should be able to see  Group name Organisation Name, LEIS Name, Org Type, Number of Users, Created on and Action columns in the table")
-    public void user_should_be_able_to_see_group_name_organisation_name_leis_name_org_type_number_of_users_created_on_and_action_columns_in_the_table() throws Throwable {
-        approvalgroupPageObject.checkiflistingpagecolumns();
+
+    @Then("User should be able to see headers of approval Group table")
+    public void user_should_be_able_to_see_headers_of_approval_group_table() throws Throwable {
+        Assert.assertTrue(approvalgroupPageObject.getGroupname_col().isVisible());
+        Assert.assertTrue(approvalgroupPageObject.getOrganizationName_col().isVisible());
+        Assert.assertTrue(approvalgroupPageObject.getLEIsName_col().isVisible());
+        Assert.assertTrue(approvalgroupPageObject.getOrgType_col().isVisible());
+        Assert.assertTrue(approvalgroupPageObject.getNoOfUsers_col().isVisible());
+        Assert.assertTrue(approvalgroupPageObject.getCreatedOn_col().isVisible());
+        Assert.assertTrue(approvalgroupPageObject.getAction_col().isVisible());
     }
     @When("User clicks on update button")
     public void user_clicks_on_update_button()  {
@@ -42,14 +51,16 @@ public class ApprovalGroupsValidationStep extends PageObject {
         approvalgroupUpdatePageObject.checkifonupdatescreen();
     }
 
-    @When("User searches for group name in the search bar")
-    public void user_searches_for_group_name_in_the_search_bar(List<String> groupname){
-        approvalgroupPageObject.checkSearchBar(groupname);
+    @When("User searches for Approval group name in the search bar and validates")
+    public void user_searches_for_group_name_in_the_search_bar(DataTable groupname){
+        Assert.assertTrue(approvalgroupPageObject.checkSearchBar(groupname));
     }
 
-    @Then("Corresponding group name in the list will be shown")
-    public void corresponding_group_name_in_the_list_will_be_shown(){
-//        approvalgroupPageObject.checkSearchResults();
+    @Then("User validates the search field")
+    public void validates_the_search_field(){
+        Assert.assertTrue(approvalgroupPageObject.getSearchbar().waitUntilVisible().isDisplayed());
+        Assert.assertTrue(approvalgroupPageObject.getSearchBox().waitUntilVisible().isDisplayed());
+        Assert.assertTrue(approvalgroupPageObject.getSearchIcon().waitUntilVisible().isDisplayed());
     }
     @And("^All the details corresponding to the approval group should be visible$")
     public void all_the_details_corresponding_to_the_approval_group_should_be_visible(){
@@ -63,7 +74,47 @@ public class ApprovalGroupsValidationStep extends PageObject {
             log.error("Not able to verify all the elements"+e);
             Assert.fail();
         }
-
     }
+   @Then("User validates the list of LEIs")
+   public void validates_the_LEIs_list(){
+        approvalgroupPageObject.getSelect_LEI_DropDown().click();
+       Assert.assertTrue(approvalgroupPageObject.getDropDownList().waitUntilVisible().isDisplayed());
+   }
+
+    @Then("User will search for the LEI on Approval Group Listing screen")
+    public void search_for_LEI(List<String> LEIname){
+        approvalgroupPageObject.searchLEI(LEIname);
+    }
+    @Then("User validates the select org type dropdown values")
+    public void select_org_type_dropdown(){
+        Assert.assertTrue(approvalgroupPageObject.check4wayOrgTypeDropDownValues());
+        Assert.assertTrue(approvalgroupPageObject.checkDNOrgTypeDropDownValues());
+    }
+    @Then("User will select the Org type on Approval Listing screen")
+    public void select_org_type(List<String> orgType){
+       approvalgroupPageObject.selectOrgType(orgType);
+    }
+    @Then("User validates the doc type dropdown values")
+    public void select_doc_type_dropdown(){
+        approvalgroupPageObject.getDocType_DropDown().click();
+        Assert.assertTrue(approvalgroupPageObject.checkDocTypeDropDownValues());
+    }
+    @Then("User will select the DocType on Approval Group Listing screen")
+    public void select_doc_type(List<String> orgType){
+        approvalgroupPageObject.selectDocType(orgType);
+    }
+
+    @Then("User deletes the added user in the Approval Group")
+    public void delete_user(){
+        Assert.assertTrue(approvalgroupPageObject.getDeleteUserIcon().isDisplayed());
+        approvalgroupPageObject.getDeleteUserIcon().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(approvalgroupPageObject.getNoRecordFound().waitUntilVisible().isDisplayed());
+    }
+    @Then("User validates the renaming at approval group update page")
+    public void renaming_On_UpdatePage(){
+        Assert.assertTrue(approvalgroupPageObject.getRename_UpdateScreen().waitUntilVisible().isDisplayed());
+    }
+
 
 }

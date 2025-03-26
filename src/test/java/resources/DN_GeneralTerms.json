@@ -1,0 +1,20 @@
+{
+  "generalTerms": {
+    "referenceDate": null,
+    "maIsda": "2025-12-20",
+    "maGiveup": "2025-12-31",
+    "emta": "2025-12-20",
+    "firstIssueDate": null,
+    "currentIssueDate": null,
+    "currentReturnTime": null,
+    "currentEnforcementTime": null,
+    "notes": null,
+    "rejectionReason": null,
+    "participants": [],
+    "physicallySettledBullion": false,
+    "allNull": false,
+    "status": "DRAFT",
+    "restrictionStatus": "Inactive"
+  },
+  "documentTypeId": "2bf00cd5-9056-41a1-a44d-5eb7a555010d"
+}

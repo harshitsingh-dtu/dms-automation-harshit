@@ -1,5 +1,6 @@
 package PageObjects.Currency;
 
+import PageObjects.DocumentTemplate.DocumentTemplateCreatePageObject;
 import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;
 import lombok.Data;
@@ -9,10 +10,12 @@ import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
+import org.junit.Assert;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -27,12 +30,20 @@ public class CurrencygroupCreateNewPageObject extends PageObject {
     private WebElementFacade groupname;
     @FindBy(xpath = "//input[@placeholder='Select Organisation']")
     private WebElementFacade organizationName;
-    @FindBy(xpath = "//label[@for='group']")
+    @FindBy(xpath = "//input[@value='CURRENCYGROUP']")
     private WebElementFacade currencygrp_radio;
-    @FindBy(xpath = "//input[@value='currencyPair']")
+    @FindBy(xpath = "//input[@value='CURRENCYPAIR']")
     private WebElementFacade currencypairgrp_radio;
     @FindBy(xpath ="//input[@placeholder='Search by currencies group name']")
     private WebElementFacade search;
+    @FindBy(xpath ="//button[text()='Currencies-pair group']")
+    private WebElementFacade currencyPairgrptab;
+    @FindBy(xpath ="//button[text()='Currencies-pair group']")
+    List<WebElementFacade> deliverable;
+    @FindBy(xpath ="//button[text()='Currencies-pair group']")
+    List<WebElementFacade> non_deliverable;
+    @FindBy(xpath ="//div[@class='card-content']//div")
+    List<WebElementFacade> available_currencies;
 
     String groupnametxt="auto_test";
     public void clickcreatenewgrp_btn(){
@@ -47,9 +58,11 @@ public class CurrencygroupCreateNewPageObject extends PageObject {
     }
     public void typesgrpname(List<String> currencygroupname){
         try {
+            StringBuilder randomStr =  DocumentTemplateCreatePageObject.randomStringGenerator();
             groupname.waitUntilVisible();
             groupname.clear();
-            act.moveToElement(groupname).click().sendKeys(currencygroupname.get(1)).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(groupname).click().sendKeys(currencygroupname.get(1)+ LocalDate.now()+randomStr).build().perform();
 //            +java.time.LocalTime.now()
         }catch (Exception e){
             log.error("Not able to type in the group name");
@@ -68,8 +81,11 @@ public class CurrencygroupCreateNewPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
 
         try {
-            organizationName.clear();
-            act.moveToElement(organizationName).click().sendKeys(dataTable.get("organization name")).pause(Duration.ofSeconds(4)).sendKeys(Keys.ARROW_DOWN,Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            organizationName.waitUntilClickable().clear();
+//            withAction().moveToElement(organizationName).click().sendKeys(dataTable.get("organisation name")).pause(Duration.ofSeconds(4)).sendKeys(Keys.ARROW_DOWN,Keys.ARROW_DOWN,Keys.ENTER).build().perform();
+            withAction().moveToElement(organizationName).click().sendKeys(dataTable.get("organisation name")).pause(Duration.ofSeconds(4)).build().perform();
+            withAction().sendKeys(Keys.ARROW_DOWN,Keys.ARROW_DOWN,Keys.ENTER).build().perform();
         }catch (Exception e){
             log.error("Not able to typpe in the organization name");
         }
@@ -82,15 +98,42 @@ public class CurrencygroupCreateNewPageObject extends PageObject {
         currencypairgrp_radio.waitUntilClickable();
         currencypairgrp_radio.click();
     }
+
+    public void navigatetocurrencypairtab(){
+        try{
+            currencyPairgrptab.waitUntilClickable();
+            currencyPairgrptab.click();
+        }
+
+        catch (Exception e){
+            log.error("Not able to switch on currency pair tab");
+        }
+    }
     public void searchCurrencygroup(List<String> currencygroupname){
         try {
             search.waitUntilVisible();
-            search.type(currencygroupname.get(1));
-            act.pause(Duration.ofSeconds(3)).build().perform();
+            search.type(currencygroupname.get(1)+LocalDate.now());
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
         }
         catch (Exception e){
             log.error("Not able to search for the currency group");
         }
 
     }
-}
+
+    public void typesgrouppname(DataTable table) {
+            List<Map<String, String>> data = table.asMaps(String.class, String.class);
+            Map<String, String> dataTable_map = data.get(0);
+            HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+            try {
+                groupname.waitUntilVisible().click();
+                groupname.clear();
+                typeInto(groupname, dataTable.get("Currency group"));
+                act.pause(Duration.ofSeconds(2)).build().perform();
+            } catch (Exception e) {
+                log.error("unable to type -->" + e);
+                Assert.fail();
+            }
+
+    }
+    }

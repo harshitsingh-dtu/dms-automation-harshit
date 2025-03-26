@@ -1,5 +1,7 @@
 package PageObjects.Currency;
 
+import com.google.common.collect.Maps;
+import io.cucumber.datatable.DataTable;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
@@ -11,14 +13,17 @@ import org.junit.Assert;
 import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
+import java.time.LocalDate;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.NoSuchElementException;
 @Slf4j
 @Data
 public class CurrencygroupPageObject extends PageObject {
     Actions act=new Actions(getDriver());
 
-    @FindBy(xpath="//div[@class='flex space-between flex-gap']//img[@alt='menu-drag-icon']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    @FindBy(xpath="//div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade navigation_btn;
 
     @FindBy(xpath ="//div[text()='Currencies Group']")
@@ -26,10 +31,10 @@ public class CurrencygroupPageObject extends PageObject {
     @FindBy(xpath ="//div[normalize-space()='Groups & template']")
     private WebElementFacade groupstemplate_btn;
 
-    @FindBy(xpath ="//div//p[text()='Currencies groups']")
+    @FindBy(xpath ="//div[@class='content-header']//p")
     private WebElementFacade currencygrp_text;
 
-    @FindBy(xpath ="//div//p[text()='Currencies-pair group']")
+    @FindBy(xpath ="//div[@class='content-header']//p")
     private WebElementFacade currencyPairgrp_text;
 
     @FindBy(xpath ="//button[text()='Currencies-pair group']")
@@ -50,7 +55,7 @@ public class CurrencygroupPageObject extends PageObject {
     @FindBy(xpath = "//input[@placeholder='Search by currencies group name']")
     private WebElementFacade SearchBar;
 
-    @FindBy(xpath = "//tbody/tr[1]/td[4]/div[1]/div[2]//*[name()='svg']")
+    @FindBy(xpath = "//div[@class='cross-icon delete']")
     private WebElementFacade delete_btn;
 
     @FindBy(xpath = "//th[1]")
@@ -71,10 +76,13 @@ public class CurrencygroupPageObject extends PageObject {
     @FindBy(xpath = "//td//div[text()='No Record Found']")
     private WebElementFacade noRecordFound_txt;
 
+    @FindBy(xpath = "//table[@class=\"csm_standard_table undefined\"]//tbody//tr//td[1]")
+    private WebElementFacade searchedresult_grpname;
+
+
     public  void navigateToCurrencyscreen(){
         try {
-            Assert.assertTrue(navigation_btn.isVisible());
-            navigation_btn.waitUntilClickable();
+            navigation_btn.waitUntilVisible();
             navigation_btn.click();
             groupstemplate_btn.waitUntilVisible();
             groupstemplate_btn.click();
@@ -82,15 +90,18 @@ public class CurrencygroupPageObject extends PageObject {
             currencygrp_btn.click();
         }catch (Exception e){
             log.error("Not able to navigate to the currency screen");
+            Assert.fail();
         }
 
     }
     public void checkifonCurrencygrpscreen(){
         try {
-            Assert.assertTrue(currencygrp_text.isVisible());
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            currencygrp_text.waitUntilVisible();
             Assert.assertEquals("Currencies groups",currencygrp_text.getText().trim());
         }catch (AssertionError e){
-            log.warn("Not able to check whether on the currency screen");
+            log.error("Not able to check whether on the currency screen");
+            Assert.fail();
         }
 
     }
@@ -102,7 +113,7 @@ public class CurrencygroupPageObject extends PageObject {
             Assert.assertEquals("Currencies-pair group",currencyPairgrp_text.getText().trim());
             withAction().pause(Duration.ofSeconds(4)).build().perform();
         }catch (Exception e){
-            log.warn("Not able to check whether on the currency-pair group screen");
+            log.error("Not able to check whether on the currency-pair group screen");
             getDriver().close();
         }
 
@@ -113,22 +124,47 @@ public class CurrencygroupPageObject extends PageObject {
         search.type(currency_group.get(1));
         withAction().pause(Duration.ofSeconds(6)).build().perform();
     }
+
+    public void mapCurrencygroup(){
+        if(searchedCurrency.isVisible()){
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            delete_btn.click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            log.info("Successfully Deleted the currency group");
+        }
+        else{
+            log.error("Searched Currency not available");
+        }
+    }
+
+    public void mapCurrencypairgroup(){
+        if(searchedCurrency.isVisible()){
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            delete_btn.click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            log.info("Successfully Deleted the currency pair group");
+        }
+        else{
+            log.error("Searched Currency not available");
+        }
+    }
     public void searchCurrencyPairgroup(List<String> name){
 
         search.waitUntilVisible();
         search.type(name.get(1));
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 
     public void navigateToCurrencygroupUpdatescreen(){
-       // update_btn.waitUntilClickable();
+        // update_btn.waitUntilClickable();
         update_btn.click();
-        withAction().pause(Duration.ofSeconds(10)).build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     public void checkifCreatenewbtn(){
         Assert.assertTrue(createnewgroup_btn.isVisible());
     }
     public void checkiforganizationfilter(){
-       Assert.assertTrue(organizationFilter.isVisible());
+        Assert.assertTrue(organizationFilter.isVisible());
     }
     public void checkifSearchBar(){
         Assert.assertTrue(SearchBar.isVisible());
@@ -168,9 +204,33 @@ public class CurrencygroupPageObject extends PageObject {
             }
             withAction().pause(Duration.ofSeconds(5)).build().perform();
         }catch (Exception e){
-            log.warn("Not able to delete the existing currency");
+            log.error("Not able to delete the existing currency");
         }
 
     }
+    public void clickCurrencyGroupSearch_bar(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            search.waitUntilVisible().click();
+            search.clear();
+            typeInto(search,dataTable.get("Currency group"));
+            act.pause(Duration.ofSeconds(2)).build().perform();
+        }catch (Exception e){
+            log.error("Unable to type-->"+e);
+            Assert.fail();
+        }
+    }
 
+    public boolean checkCurrencyResult() {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        if (searchedresult_grpname.getText().equalsIgnoreCase(SearchBar.getAttribute("value"))){
+            return true;
+        }
+        else {
+            return false;
+        }
+
+    }
 }

@@ -54,6 +54,7 @@ public class CookieReader {
                     .expiresOn(new Date(expiry * 1000))
                     .build());
         }
+        System.out.println("Cookies are generated" + cookies);
         return cookies;
     }
 

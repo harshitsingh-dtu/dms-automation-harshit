@@ -17,7 +17,7 @@ public class ProductGroupDeletePageObject extends PageObject {
     private WebElementFacade productGroupSearch_bar;
     @FindBy(xpath = "//button[text()='Update']")
     private WebElementFacade productGroupUpdate_btn;
-    @FindBy(xpath = "(//img[@alt='delete-line'])[1]")
+    @FindBy(xpath = "//img[@title='Delete']")
     private WebElementFacade productGroupDelete_btn;
     @FindBy(xpath = "//button[text()='Submit']")
     private WebElementFacade Submit_btn;

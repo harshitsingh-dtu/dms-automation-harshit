@@ -9,6 +9,9 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
+import org.junit.Assert;
+
+import java.time.Duration;
 
 public class DocumentTemplateCreateStep extends PageObject {
     DocumentPageObject documentPageObject;
@@ -22,6 +25,11 @@ public class DocumentTemplateCreateStep extends PageObject {
     public void user_will_go_to_document_template_screen(){
         documentPageObject.clickMenuButton();
         documentTemplatePageObject.clickDocumentTemplateTab();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+    }
+    @And("^User validates Document Template Screen$")
+    public void validate_template_screen() {
+        Assert.assertTrue(documentTemplateCreatePageObject.getCreate_btn().isDisplayed());
     }
 
     @Then("^User will be redirected to create screen after clicking create New template button$")
@@ -43,13 +51,26 @@ public class DocumentTemplateCreateStep extends PageObject {
     public void user_will_click_on_the_approval_workflow_tab() {
         documentTemplateCreatePageObject.clickApprovalWorkflow_btn();
     }
-    @Then("^User will use drag and drop option required for approval sequence and click next$")
-    public void user_will_use_drag_and_drop_option_required_for_approval_sequence_and_click_next() {
+    @Then("^User will use drag and drop PB1 to approval Seq 1 in Document and Click on next button$")
+    public void user_will_use_drag_and_drop() {
         documentTemplateCreatePageObject.selectApprovalWorkflow();
+    }
+
+    @Then("^User adds the approval workflow$")
+    public void user_will_drag_and_drop_options(DataTable table) {
+        documentTemplateCreatePageObject.createApprovalWorkflow(table);
     }
     @When("^User will click on the enforcement rules tab$")
     public void user_will_click_on_the_enforcement_rules_tab() {
         documentTemplateCreatePageObject.clickEnforcementRules_btn();
+    }
+    @When("^User validates the enforcement data$")
+    public void validates_enforcement_data() {
+        documentTemplateCreatePageObject.validate_enforcement_data();
+    }
+    @When("^User validates the enforcement data as immediate$")
+    public void validates_enforcement_data_immediate() {
+        Assert.assertFalse(documentTemplateCreatePageObject.getDuration_schedule().isVisible());
     }
     @And("^User will fill the required enforcement rules and click next$")
     public void user_will_fill_the_required_enforcement_rules_and_click_next() {
@@ -58,12 +79,30 @@ public class DocumentTemplateCreateStep extends PageObject {
         documentTemplateCreatePageObject.typeinto_fortermination();
         documentTemplateCreatePageObject.clickNext_btn();
     }
-    @And("^User will fill the required legal terms$")
-    public void user_will_fill_the_required_legal_terms(DataTable table) {
-        documentTemplateCreatePageObject.typeintoLegalTerms(table);
+    @And("User will click on the CK editor and type text into document content")
+    public void user_will_click_on_the_ck_editor_and_type_text_into_document_content() {
+        Assert.assertTrue(documentTemplateCreatePageObject.getCk_editor().waitUntilVisible().isVisible());
+        documentTemplateCreatePageObject.getCk_editor().click();
+        documentTemplateCreatePageObject.typetextintoCKEditordocumentcontent();
+    }
+    @And("^User validates the Document terms data$")
+    public void user_validates_Document_terms() {
+        Assert.assertTrue(documentTemplateCreatePageObject.validateDocumentTerms());
     }
     @And("^Click submit for document template$")
     public void click_submit_for_document_template() {
         documentTemplateCreatePageObject.clickSubmit_btn();
+    }
+    @And("User will able to see Document Template information and not able to see Approval Workflow tab Enforcement Rules tab")
+    public void User_will_able_to_see_Document_Template_information_and_not_able_to_see_Approval_Workflow_tab_Enforcement_Rules_tab(){
+        Assert.assertTrue(documentTemplateCreatePageObject.getDocument_template_information_text().isVisible());
+        Assert.assertTrue(documentTemplateCreatePageObject.getTemplatename_text().isVisible());
+        Assert.assertTrue(documentTemplateCreatePageObject.getOrganization_text().isVisible());
+        Assert.assertTrue(documentTemplateCreatePageObject.getDoctype_text().isVisible());
+        Assert.assertFalse(documentTemplateCreatePageObject.getApproval_workflowTab().isVisible());
+        Assert.assertFalse(documentTemplateCreatePageObject.getEnforcement_ruleTab().isVisible());
+        Assert.assertTrue(documentTemplateCreatePageObject.getLegal_termTab().isVisible());
+        Assert.assertTrue(documentTemplateCreatePageObject.getSubmitbutton().isVisible());
+        Assert.assertTrue(documentTemplateCreatePageObject.getCancelButton().isVisible());
     }
 }

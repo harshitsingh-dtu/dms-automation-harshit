@@ -8,12 +8,12 @@ import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
+
 import java.time.Duration;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @Slf4j
 @Data
@@ -29,10 +29,31 @@ public class ProductGroupAddNewPageObject extends PageObject {
     private WebElementFacade SelectProductFamily;
     @FindBy(xpath = "//*[@placeholder='Select Product']")
     private WebElementFacade SelectProduct;
+    @FindBy(xpath = "//button[@title='Close']")
+    private WebElementFacade Drop_down_Close;
     @FindBy(xpath = "//button[text()='Add Product Line']")
     private WebElementFacade AddProductLine_btn;
     @FindBy(xpath = "//button[text()='Submit']")
     private WebElementFacade Submit_btn;
+
+    @FindBy(xpath = "//*[text()[contains(.,'Bullion Exotic')]]")
+    private WebElementFacade Bullion_Exotic_options;
+    @FindBy(xpath = "//*[text()[contains(.,'Bullion Spot')]]")
+    private WebElementFacade Bullion_Spot;
+    @FindBy(xpath = "//*[text()[contains(.,'Bullion Vanilla')]]")
+    private WebElementFacade Bullion_Vanilla;
+    @FindBy(xpath = "//div[@class='card ']/span")
+    private List<WebElementFacade> Bullion_Currencies;
+    @FindBy(xpath = "//button[text()='Currencies-pair']")
+    private WebElementFacade Currency_pair;
+    @FindBy(xpath = "//button[text()='Currencies pair']")
+    private WebElementFacade Currency_pair_InFilter;
+    @FindBy(xpath = "(//*[@placeholder='Search currencies'])[1]")
+    private WebElementFacade Search_currency;
+    @FindBy(xpath = "//div[@class='card ']/span")
+    private WebElementFacade Add_Currency;
+
+
     public void clickProductGroupSearch_bar(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -51,7 +72,8 @@ public class ProductGroupAddNewPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            SelectAssetClass.click();
+            ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, 0)");
+            SelectAssetClass.waitUntilClickable().click();
             act.moveToElement(SelectAssetClass).click().sendKeys(dataTable.get("Asset Class")).pause(Duration.ofSeconds(2)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
         } catch (Exception e) {
@@ -64,7 +86,7 @@ public class ProductGroupAddNewPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            SelectProductFamily.click();
+            SelectProductFamily.waitUntilClickable().click();
             act.moveToElement(SelectProductFamily).click().sendKeys(dataTable.get("Product Family")).pause(Duration.ofSeconds(2)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
         } catch (Exception e) {
@@ -77,7 +99,7 @@ public class ProductGroupAddNewPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            SelectProduct.click();
+            SelectProduct.waitUntilClickable().click();
             act.moveToElement(SelectProduct).click().sendKeys(dataTable.get("Product")).pause(Duration.ofSeconds(2)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
         } catch (Exception e) {
@@ -88,5 +110,42 @@ public class ProductGroupAddNewPageObject extends PageObject {
     public void addProductLine_btn(){
         Assert.assertTrue(AddProductLine_btn.isVisible());
         AddProductLine_btn.waitUntilClickable().click();
+    }
+    public boolean validateBullionCurrencies(){
+        boolean result=false;
+        String[] arr = {"XAG","XAU","XPD","XPT"};
+        List<String> arrList = Arrays.asList(arr);
+        if(Bullion_Currencies.size()==4) {
+            for (WebElementFacade ele : Bullion_Currencies) {
+                result = arrList.contains(ele.getText());
+                if (result) {
+                } else {
+                    break;
+                }
+            }
+        }
+        return result;
+    }
+    public boolean validateBullionCurrencies_Pair(){
+        boolean result=false;
+        String[] arr = {"EUR-XAU","XAG-AUD","XAG-CAD","XAG-CHF","XAG-EUR","XAG-GBP","XAG-HKD","XAG-JPY","XAG-USD","XAU-AUD","XAU-CAD","XAU-CHF","XAU-EUR","XAU-GBP","XAU-JPY","XAU-TRY","XAU-USD","XAU-VND","XPD-AUD","XPD-CAD","XPD-CHF","XPD-EUR","XPD-GBP","XPD-JPY","XPD-USD","XPT-AUD","XPT-CAD","XPT-CHF","XPT-EUR","XPT-GBP","XPT-JPY","XPT-USD"};
+        List<String> arrList = Arrays.asList(arr);
+        if(Bullion_Currencies.size()==32) {
+            for (WebElementFacade ele : Bullion_Currencies) {
+                result = arrList.contains(ele.getText());
+                if (result) {
+                } else {
+                    break;
+                }
+            }
+        }
+        return result;
+    }
+    public void addCurrencyPair(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        act.moveToElement(Search_currency).click().sendKeys(dataTable.get("Currency Pair")).pause(Duration.ofSeconds(2)).build().perform();
+        Add_Currency.waitUntilVisible().click();
     }
 }

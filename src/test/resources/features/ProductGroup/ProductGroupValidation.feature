@@ -1,9 +1,216 @@
-@DMS-15 @DMS-117 @DMS-652
-@smoke
+@productgroup @ProductGroupValidation
+@Regression
 Feature: Workflow for Product Group Validation
 
-  Scenario: User is able to navigate to Product Group Page
-    Given User is on the Dashboard
-    When User clicks on Menu bar on Dashboard
-    Then User is able to select Product Group
-    And Verifies the Product Group Page
+  @TC-2541
+  Scenario:User creates a template and validates Expand All button
+    Given User is on the Dashboard page and navigate to Product Group
+    When User clicks on Create Product Group
+    And Enters the new Product group name
+      | Product Group Name   |
+      | Test_Automation_PG   |
+    And Select the Organisation Name
+      | Organisation Name |
+      | All               |
+    Then Select asset class in Auth Products
+      | Asset Class |
+      | FX          |
+    Then Select product family in Auth Products
+      | Product Family |
+      | Cash           |
+    And Select product in Auth Product
+      | Product |
+      | Spot    |
+    Then Click on Add Product Line
+    Then Select asset class in Auth Products
+      | Asset Class |
+      | FX          |
+    Then Select product family in Auth Products
+      | Product Family |
+      | Cash           |
+    And Select product in Auth Product
+      | Product |
+      | Future|
+    Then Click on Add Product Line
+    And Clicks on ExpandAll button
+    And User validates product lines are expanded
+    And User validates CollapseAll button
+    And Click on Submit
+    And verifies the Product Group created notification pop up
+    And verifies the Product Group
+
+  @TC-2542,@TC-2543
+  Scenario:User opens an existing PG and validates Expand/Collapse All button
+    Given User is on the Dashboard page and navigate to Product Group
+    When User clicks on search for the product group to update
+      | Product group       |
+      | Test_Automation_PG  |
+    And Clicks on update button
+    And Clicks on ExpandAll button
+    And User validates product lines are expanded
+    And User validates CollapseAll button
+
+  @TC-2544,@TC-2545
+  Scenario:User updates an existing PG and validates Expand/Collapse All button
+    Given User is on the Dashboard page and navigate to Product Group
+    When User clicks on search for the product group to update
+      | Product group       |
+      | TestAutomation0802  |
+    And Clicks on update button
+    Then Select asset class in Auth Products
+      | Asset Class |
+      | FX          |
+    Then Select product family in Auth Products
+      | Product Family |
+      | Cash           |
+    And Select product in Auth Product
+      | Product |
+      | Future    |
+    Then Click on Add Product Line
+    And Clicks on ExpandAll button
+    And User validates product lines are expanded
+    And User validates CollapseAll button
+
+  @TC-2546
+  Scenario:User Validates if all rows are tried to be deleted then there should get warning message
+    Given User is on the Dashboard page and navigate to Product Group
+    When User clicks on Create Product Group
+    And Enters the new Product group name
+      | Product Group Name        |
+      | Test_Automation_Empty     |
+    And Select the Organisation Name
+      | Organisation Name |
+      | All               |
+    Then Select asset class in Auth Products
+      | Asset Class |
+      | FX          |
+    Then Select product family in Auth Products
+      | Product Family |
+      | Cash           |
+    And Select product in Auth Product
+      | Product |
+      | Spot    |
+    Then Click on Add Product Line
+    And User validates ExpandAll button
+    And User clicks on Delete icon
+    And User validates warning message
+
+  @TC-2547,TC-2573
+  Scenario: User creates a new document and verifies Expand/Collapse All functionality for Auth scope
+    Given User is on Document Page
+    Then User clicks on Create New Document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | 4 Way         | PB        |
+    When User select unique parties as Client1,PrimeBroker2
+      | Clients 1    | Prime Broker 2 |
+      |Acuitas Group Holdings LLC |  CHECKOUT PAYMENTS GROUP LIMITED    |
+    Then User clicks on Next button
+    Then User clicks on Next button
+    Then User select rules in Enforcement rule
+    Then User clicks on Auth Scope Tab
+    Then User add Auth line in Auth Scope
+    * User will select Auth Product Group
+      | Auth Product Group |
+      | TestAutomationAuth |
+    And User adds Currencies
+    * User will input Auth Tenor value
+      | Auth Value |
+      | 3          |
+    * User will select tenor in Auth Tenor
+      | Auth Tenor |
+      | Years      |
+    And User clicks on Add Auth Line
+    And Clicks on ExpandAll button
+    And User validates product lines are expanded
+    And User validates CollapseAll button
+    And User Deletes Product Line to the product group
+    And User Deletes Product Line to the product group
+    And User validates CollapseAll button should not be there
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+      | Asset Class | Product Family | Product |
+      | FX          | Exotic Options | Asia  |
+    And User adds Currencies
+    * User will input Auth Tenor value
+      | Auth Value |
+      | 3          |
+    * User will select tenor in Auth Tenor
+      | Auth Tenor |
+      | Years      |
+    And User clicks on Add Auth Line
+    Then User clicks on Next button
+    Then User clicks on Preview & Submit tab
+    Then User Final Preview & Submit the Document
+    Then User waits for some time, refreshes the page and validates the status
+
+  @TC-2574
+  Scenario: Validates the expand All functionality when all attributes are already expanded of Draft Document (Run TC-2573 of DocumentCreation before this)
+    Given User is on Document Page
+    Then User clicks on Create New Document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | 4 Way         | PB        |
+    When User select unique parties as Client1,PrimeBroker2
+      | Clients 1    | Prime Broker 2 |
+      |CHECKOUT PAYMENTS GROUP LIMITED |  Acuitas Group Holdings LLC    |
+    Then User clicks on Next button
+    Then User clicks on Next button
+    Then User select rules in Enforcement rule
+    Then User clicks on Auth Scope Tab
+    Then User add Auth line in Auth Scope
+    * User will select Auth Product Group
+      | Auth Product Group |
+      | TestAutomationAuth |
+    And User adds Currencies
+    * User will input Auth Tenor value
+      | Auth Value |
+      | 3          |
+    * User will select tenor in Auth Tenor
+      | Auth Tenor |
+      | Years      |
+    And User clicks on Add Auth Line
+    Then User clicks on Expand Icon
+    Then User validates CollapseAll button
+    Then User clicks on Next button
+
+  @TC-2575, @2577
+  Scenario: Validates the expand All functionality when some attributes are already expanded of Draft Document (Run TC-2574 of DocumentCreation before this)
+    Given User is on Document Page
+    Then User set the filter for which edit button should be visible
+      |filter|
+      |draft|
+    Then User clicks on edit icon
+    Then User clicks on Auth Scope Tab
+    Then User clicks on one Expand Icon and validates it
+    Then Clicks on ExpandAll button
+    And User validates product lines are expanded
+    And User validates CollapseAll button
+    Then User clicks on Next button
+    Then User clicks on Preview & Submit tab
+    Then User Final Preview & Submit the Document
+    Then User waits for some time, refreshes the page and validates the status
+
+  @TC-2577
+  Scenario: Validates the expand All functionality when some attributes are already expanded of Enforced Document
+    Given User is on Document Page
+    Then User set the filter for which edit button should be visible
+      |filter|
+      |Enforced|
+    Then User clicks on edit icon
+    And User will select acting as LEIs for edit
+      | Acting as      |
+      |549300TVVMO4C1HNSG64|
+    And User select Action type in the edit pop up screen
+      |action type|
+      |Edit Document|
+    And click on the submit button on the edit pop up screen
+    Then User clicks on Auth Scope Tab
+    Then User clicks on one Expand Icon and validates it
+    Then Clicks on ExpandAll button
+    And User validates product lines are expanded
+    And User validates CollapseAll button
+
+  @TC-1345
+  Scenario:User validates product group listing screen
+    Given User is on the Dashboard page and navigate to Product Group
+    Then User validated product group listing screen

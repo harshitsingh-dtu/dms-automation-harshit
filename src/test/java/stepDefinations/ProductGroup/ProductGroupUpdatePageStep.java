@@ -2,15 +2,26 @@ package stepDefinations.ProductGroup;
 
 import PageObjects.ProductGroup.ProductGroupUpdatePageObject;
 import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
+import org.junit.Assert;
 
 public class ProductGroupUpdatePageStep extends PageObject {
     ProductGroupUpdatePageObject productGroupUpdatePageObject;
     @When("User clicks on search for the product group to update")
     public void user_clicks_on_search_for_the_product_group_to_update(DataTable table) {
         productGroupUpdatePageObject.clickProductGroupSearch_bar(table);
+    }
+
+    @When("User validates no record found")
+    public void user_validates_no_record() {
+        Assert.assertTrue(productGroupUpdatePageObject.getNoRecordFound().waitUntilVisible().isDisplayed());
+    }
+    @When("User clicks on PG delete button")
+    public void clicks_on_PG_delete_button() {
+        productGroupUpdatePageObject.getPG_Delete_btn().waitUntilVisible().click();
     }
     @When("Clicks on update button")
     public void clicks_on_update_button() {
@@ -26,5 +37,40 @@ public class ProductGroupUpdatePageStep extends PageObject {
     @Then("Clicks on Submit Button")
     public void clicks_on_submit_button() {
         productGroupUpdatePageObject.submit_btn();
+    }
+
+    @Then("Clicks on ExpandAll button")
+    public void clicks_on_expandAll_button() {
+        productGroupUpdatePageObject.expandAll_btn();
+    }
+    @Then("User validates CollapseAll button")
+    public void Validates_CollapseAll_button() {
+        productGroupUpdatePageObject.collapseAll_btn();
+    }
+    @Then("User validates CollapseAll button should not be there")
+    public void Validates_no_CollapseAll_button() {
+        productGroupUpdatePageObject.no_collapseAll_btn();
+    }
+    @Then("User validates ExpandAll button")
+    public void Validates_ExpandAll_button() {
+        productGroupUpdatePageObject.expandAll_btn_Visible();
+    }
+    @And("User validates ExpandAll button should not be there")
+    public void Validates_No_ExpandAll_button() {
+        productGroupUpdatePageObject.no_expandAll_btn_Visible();
+    }
+    @And("User clicks on Delete icon")
+    public void Delete_button() {
+        productGroupUpdatePageObject.deleteIcon();
+    }
+
+    @And("User validates warning message")
+    public void warning_message() {
+        productGroupUpdatePageObject.warningText();
+    }
+
+    @Then("User validated product group listing screen")
+    public void User_validated_product_group_listing_screen() {
+        productGroupUpdatePageObject.checkVisibility();
     }
 }

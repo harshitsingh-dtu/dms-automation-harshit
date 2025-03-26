@@ -5,6 +5,9 @@ import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
+import org.junit.Assert;
+
+import java.time.Duration;
 
 public class AddNewProductGroupPageStep extends PageObject {
     ProductGroupAddNewPageObject productGroupAddNewPageObject;
@@ -18,5 +21,42 @@ public class AddNewProductGroupPageStep extends PageObject {
         productGroupAddNewPageObject.clickAddNewProductGroup_AddProductFamily(table);
         productGroupAddNewPageObject.clickAddNewProductGroup_AddProduct(table);
         productGroupAddNewPageObject.addProductLine_btn();
+    }
+    @Then("User Add Asset Class, Product Family, Product to the Auth Scope")
+    public void user_asset_Details(DataTable table) {
+        productGroupAddNewPageObject.clickAddNewProductGroup_AddAssetClass(table);
+        productGroupAddNewPageObject.clickAddNewProductGroup_AddProductFamily(table);
+        productGroupAddNewPageObject.clickAddNewProductGroup_AddProduct(table);
+        productGroupAddNewPageObject.getDrop_down_Close().click();
+    }
+    @Then("User Add Asset Class, Product Family to the Auth Scope")
+    public void user_add_Details(DataTable table) {
+        productGroupAddNewPageObject.clickAddNewProductGroup_AddAssetClass(table);
+        productGroupAddNewPageObject.clickAddNewProductGroup_AddProductFamily(table);
+    }
+    @Then("User validates there should be 3 products in Bullion Family")
+    public void user_validates_BullionFamily() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        productGroupAddNewPageObject.getSelectProduct().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(productGroupAddNewPageObject.getBullion_Exotic_options().isVisible());
+        Assert.assertTrue(productGroupAddNewPageObject.getBullion_Spot().isVisible());
+        Assert.assertTrue(productGroupAddNewPageObject.getBullion_Vanilla().isVisible());
+    }
+    @Then("User validate the list of currencies for bullion")
+    public void user_validate_bullion_currencies() {
+       Assert.assertTrue(productGroupAddNewPageObject.validateBullionCurrencies());
+    }
+    @Then("User clicks on Currencies-Pair and validates the values")
+    public void user_validate_bullion_currencies_Pair() {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        productGroupAddNewPageObject.getCurrency_pair().click();
+        Assert.assertTrue(productGroupAddNewPageObject.validateBullionCurrencies_Pair());
+    }
+    @Then("User clicks on Currencies-Pair and enter currency pair in the filter")
+    public void user_enter_currency_pair_in_filter(DataTable table) {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        productGroupAddNewPageObject.getCurrency_pair().click();
+        productGroupAddNewPageObject.addCurrencyPair(table);
     }
 }

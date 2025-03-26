@@ -10,6 +10,7 @@ import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
 import org.openqa.selenium.interactions.Actions;
 
+import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -18,17 +19,19 @@ import java.util.Map;
 @Data
 public class BulkRequestBatchViewPageObject extends PageObject {
     Actions act=new Actions(getDriver());
-    @FindBy(xpath="//div[@class='flex space-between flex-gap']//img[@alt='menu-drag-icon']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    @FindBy(xpath="//div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade navigation_btn;
     @FindBy(xpath = "//div[text()='Bulk request']")
     private WebElementFacade bulkrequest_btn;
     @FindBy(xpath = "//div[normalize-space()='Document']")
     private WebElementFacade documentnavigation_btn;
-    @FindBy(xpath = "//input[@placeholder='Search with Batch Id']")
+    @FindBy(xpath="//input[@placeholder='Search by batch id']")
     private WebElementFacade search_batchid;
     @FindBy(xpath = "//input[@placeholder='Select Document Initiator']")
     private WebElementFacade filter_documentinitiator;
-    @FindBy(xpath = "//input[@placeholder='Select Document Action']")
+    // @FindBy(xpath = "//input[@placeholder='Select Document Action']")
+    // private WebElementFacade filter_documentaction;
+    @FindBy(xpath="//input[@id='mui-26']")
     private WebElementFacade filter_documentaction;
     @FindBy(xpath = "//th[text()='Batch ID']")
     private WebElementFacade col_batchid;
@@ -58,10 +61,14 @@ public class BulkRequestBatchViewPageObject extends PageObject {
     private WebElementFacade searched_initiator;
     public void navigatetobulkrequestscreen(){
         try {
+            withAction().pause(Duration.ofSeconds(15)).build().perform();
             navigation_btn.waitUntilClickable();
             navigation_btn.click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             documentnavigation_btn.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             bulkrequest_btn.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.error("Unable to rech bulk request screen -->"+e);
             Assert.fail();
@@ -96,7 +103,7 @@ public class BulkRequestBatchViewPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            filter_documentaction.waitUntilVisible();
+            filter_documentaction.waitUntilVisible().click();
             typeInto(filter_documentaction,dataTable.get("document action_col"));
         }catch (Exception e){
             log.error(""+e);

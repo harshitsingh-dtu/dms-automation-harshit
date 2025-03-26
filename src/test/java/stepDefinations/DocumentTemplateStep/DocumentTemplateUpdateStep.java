@@ -11,6 +11,7 @@ public class DocumentTemplateUpdateStep extends PageObject {
     DocumentTemplateUpdatePageObject documentTemplateUpdatePageObject;
     @Then("^User can see all the elements on the screen$")
     public void user_can_see_all_the_elements_on_the_screen() throws Throwable {
+        documentTemplateUpdatePageObject.validate_DocumentTemplateUpdateScreen();
     }
 
     @And("^User will search for the document template$")
@@ -28,8 +29,26 @@ public class DocumentTemplateUpdateStep extends PageObject {
         documentTemplateUpdatePageObject.checkEnforcementRulesForAmendment();
         documentTemplateUpdatePageObject.checkEnforcementRulesFortermination();
     }
+    @And("^User validate enforcement rules screen is visible$")
+    public void user_validate_enforcement_rules() throws Throwable {
+        documentTemplateUpdatePageObject.getFornewdocument_txt().waitUntilVisible().isDisplayed();
+    }
     @And("^click submit for document template$")
     public void click_submit_for_document_template() throws Throwable {
         documentTemplateUpdatePageObject.clickSubmit_btn();
+    }
+    @And("User select the document template for 4 Way & check all tabs in preview")
+    public void userSelectTheDocumentTemplateFor4WayCheckAllTabsInPreview() {
+        documentTemplateUpdatePageObject.validatedocdocumenttemplate();
+    }
+
+    @And("User select the document template for DN Way & check all tabs in preview")
+    public void userSelectTheDocumentTemplateForDNWayCheckAllTabsInPreview() {
+        documentTemplateUpdatePageObject.validateDNdocumenttemplate();
+    }
+
+    @And("User clear the doc type")
+    public void userClearTheDocType() {
+        documentTemplateUpdatePageObject.cleardoctype();
     }
 }

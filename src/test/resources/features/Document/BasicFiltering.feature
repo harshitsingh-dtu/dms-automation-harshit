@@ -1,33 +1,103 @@
-@smoke @document
+@Regression @BasicFiltering
 Feature: Workflow for Basic filtering of Document page
-  Scenario:User is able to see all the filters on the document page
-    Given User is on the all document screen
+
+  @TC=1673
+  Scenario: Validate case sensitivity for Doc type filter
+    Given User will reach the Organization section
+    And User is on the update screen
+    Then Select data for Doc type filter and Corresponding result should be visible in the doc type filter
+      |doc type|
+      |4 way   |
+      |4 wAY   |
+      |DN|
+      |dn|
+      |Dn|
+      |4 wa|
+      |d   |
+      |D   |
+    Then User validates the doc type dropdown values
+
+  @TC=1677
+  Scenario:Validate Document Listing screen filters
+    Given User is on Document Page
+    When User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name    |
+      | Document Type  |
+      | EB-1 LEI ID    |
+      | PB-1 Legal Entity Name     |
+      |Allowed Currencies          |
+    And user will select Column Values on Document listing screen
+      |Column Name            |value               |
+      |Document Type          |4 way               |
+      |PB-1 Legal Entity Name |OSTTRA              |
+      |EB-1 LEI ID            |CITIGROUP INC.      |
+    Then Search for document version ID
+      |document version ID|
+      |DN-|
+    Then User validates the document version ID on Edit screen
+      |Document Version ID|
+      | DN-|
     Then User can see Allowed currency filter
     And User can see Document type filter
-    And User can see Document initiator filter
-    And User can see the status filter
-    And User can see Document actions filter
 
-  Scenario: User is able to set Allowed currency filter on the document screen
-    Given User is on the all document screen
-    Then User can see Allowed currency filter
-    And User is able to type into Allowed currency filter
-  Scenario: User is able to set Document type filter on the document screen
-    Given User is on the all document screen
-    Then User can see Document type filter
-    And User is able to type into Document type filter
+  @TC-1704
+  Scenario: Verify item list for Acting as & select parties dropdown when doc type = 4 way/DN
+    Given User is on Document Page
+    When User clicks on Create New Document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | 4 Way         | PB        |
+   Then User validates the PB and Client
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | DN         | PB        |
+    Then User validates the PB,EB and Client
 
-  Scenario: User is able to set Document initiator filter on the document screen
-    Given User is on the all document screen
-    Then User can see Document initiator filter
-    And User is able to type into Document initiator filter
+  @TC-1710
+  Scenario: Verify item list for Acting as & select parties dropdown when doc type = 4 way/DN
+    Given User is on Document Page
+    When User clicks on Create New Document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | 4 Way         | PB        |
+    And Verify user is able to select Templates
+      |Templates|
+      |Automation_OT_DocumentTemplate_Osttra|
+    Then Verify ApprovalWorkflow , Enforcement Rule , Legal Term Text and dropdown button are visible of templates
+    Then verify prefilled data
 
-  Scenario: User is able to set status filter on the document screen
-    Given User is on the all document screen
-    Then User can see status filter
-    And User is able to type into status filter
-
-  Scenario: User is able to set Document actions on the document screen
-    Given User is on the all document screen
-    Then User can see Document actions filter
-    And User is able to type into Document actions filter
+#  Scenario: User is able to set Allowed currency filter on the document screen
+#    Given User is on the all document screen
+#    Then User can see Allowed currency filter
+#    And User is able to type into Allowed currency filter
+#      |filter |
+#      |FX     |
+#
+#  Scenario: User is able to set Document type filter on the document screen
+#    Given User is on the all document screen
+#    Then User can see Document type filter
+#    And User is able to type into Document type filter
+#      |filter |
+#      |4 Way |
+#
+#  Scenario: User is able to set Document initiator filter on the document screen
+#    Given User is on the all document screen
+#    Then User can see Document initiator filter
+#    And User is able to type into Document initiator filter
+#      |filter |
+#      |OSTTRA|
+#
+#  Scenario: User is able to set status filter on the document screen
+#    Given User is on the all document screen
+#    And User can see the status filter
+#    Then User is able to type into status filter
+#     |filter |
+#      |Terminated|
+#
+#  Scenario: User is able to set Document actions on the document screen
+#    Given User is on the all document screen
+#    Then User can see Document actions filter
+#    And User is able to type into Document actions filter
+#      |filter |
+#      |EDIT APPROVAL WORKFLOW|

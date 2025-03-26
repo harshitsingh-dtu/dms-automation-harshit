@@ -12,7 +12,7 @@ public class DocumentTemplateSaveAsDraftPageStep extends PageObject {
         documentTemplateCreatePageObject.typeinto_forammendment();
         documentTemplateCreatePageObject.typeinto_fortermination();
     }
-    @And("^User click Save As Draft for document template$")
+    @And("^User clicks on Save As Draft button$")
     public void user_click_save_as_draft_for_document_template() {
         documentTemplateCreatePageObject.clickSaveAsDraftbtn();
     }

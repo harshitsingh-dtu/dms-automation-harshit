@@ -1,39 +1,54 @@
- @DMS-112
-@approvalgroup @smoke
+@ApprovalGroup @approvalGroupValidation @Regression
 Feature: Workflow for Approval Groups Validation
 
-  @TC-1331 @TC-1384
-  Scenario: verify that approval group listing screen is visible
+  @TC-1387
+  Scenario: Verify that search box should show respective group when enter value
     Given User is on Approval group screen
-    Then List of Approval group should be visbile to the user
-
-
-    @TC-1393
-  Scenario: verify that Create approval group button is visible on this page
-    Given User is on Approval group screen
-    Then Create Approval button is visible to the user
-
-    @TC-1387
-  Scenario: Verify that search bar functionality
-    Given User is on Approval group screen
-    When User searches for group name in the search bar
+    When User validates the search field
+    When User searches for Approval group name in the search bar and validates
       |group name|
-      |test_auto_1234|
-    Then Corresponding group name in the list will be shown
+      |Automation_OT_ApprovalGroup_DN_Osttra|
 
-  @TC-1385
-  Scenario:verify that all the information in approval group table is correct
+  @TC-1718
+  Scenario:Verify search functionality for 4way doc type on Approval Group Listing screen
     Given User is on Approval group screen
-    Then User should be able to see  Group name Organisation Name, LEIS Name, Org Type, Number of Users, Created on and Action columns in the table
+    Then User searches for Approval group name in the search bar and validates
+      |group name|
+      |Automation_OT_ApprovalGroup_4way_Osttra|
 
-    @TC-1386
-      Scenario: Verify details of listed user
-      Given User is on Approval group screen
-      When User searches for group name in the search bar
-        |group name|
-        |test_auto_1234|
-      Then Corresponding group name in the list will be shown
-      And All the details corresponding to the approval group should be visible
+  @TC-1894
+  Scenario:Validate LEIs filter on Approval Group Listing screen
+    Given User is on Approval group screen
+    Then User validates the list of LEIs
+    Then User will search for the LEI on Approval Group Listing screen
+    |LEI name|
+    |OSTTRA  |
+    And User searches for Approval group name in the search bar and validates
+      |group name|
+      |Automation_OT_ApprovalGroup_DN_Osttra|
+
+  @TC-1895
+  Scenario:Validate Org type filter on Approval Group Listing screen
+    Given User is on Approval group screen
+    Then User validates the select org type dropdown values
+    Then User will select the Org type on Approval Listing screen
+      |Org Type|
+      |PB  |
+    And User searches for Approval group name in the search bar and validates
+      |group name|
+      |Automation_OT_ApprovalGroup_DN_Osttra|
+
+
+  @TC-1896
+  Scenario:Validate Doc type filter on Approval Group Listing screen
+    Given User is on Approval group screen
+    Then User validates the doc type dropdown values
+    Then User will select the DocType on Approval Group Listing screen
+      |Doc Type|
+      |4 Way |
+    And User searches for Approval group name in the search bar and validates
+      |group name|
+      |Automation_OT_ApprovalGroup_4way_Osttra|
 
 
   @TC-1388
@@ -41,6 +56,6 @@ Feature: Workflow for Approval Groups Validation
     Given User is on Approval group screen
     Then User can see showing page
     And User can see Records per page
-    And User can see Current read count
+    And User can see Total record count
     And when the user is on the first page then prev button should be disabled
     And when the user is on the last page then next button should be disabled
