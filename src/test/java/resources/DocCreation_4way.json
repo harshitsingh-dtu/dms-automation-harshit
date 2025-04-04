@@ -1,6 +1,6 @@
 {
   "documentTypeId": "4dcb345e-4611-4a3c-931f-b5325c3df722",
-  "initiatorId": "ea7901dc-b220-4544-b1bb-22af26eec381",
+  "initiatorId": "ffbc585f-cd9c-40b4-a744-a1836afd6852",
   "allowedCurrency": [
     "FX",
     "BULLION"
@@ -12,6 +12,7 @@
       "alias": "",
       "orgTypeId": 1,
       "leiId": "254900SLCV8KI86BHL86",
+      "leiName": "OSTTRA",
       "fundsData": []
     },
     {
@@ -20,6 +21,7 @@
       "alias": "",
       "orgTypeId": 3,
       "leiId": "6SHGI4ZSSLCXXQSBB395",
+      "leiName": "CITIGROUP INC.",
       "fundsData": []
     },
     {
@@ -28,6 +30,7 @@
       "alias": "",
       "orgTypeId": 1,
       "leiId": "6SHGI4ZSSLCXXQSBB395",
+      "leiName": "CITIGROUP INC.",
       "fundsData": []
     },
     {
@@ -36,8 +39,9 @@
       "alias": "",
       "orgTypeId": 3,
       "leiId": "254900SLCV8KI86BHL86",
+      "leiName": "OSTTRA",
       "fundsData": []
     }
   ],
-  "createdBy": "Automation Profile"
+  "createdBy": "surbhi123 singh123"
 }

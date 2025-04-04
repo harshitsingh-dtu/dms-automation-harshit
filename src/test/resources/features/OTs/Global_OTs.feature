@@ -14,12 +14,12 @@ Feature: Validate one time data exists or not
   Scenario: User creates an approval group exist or not for 4 Way
     Given Check required approval group exist or not
       | group name                       | organisation name | doc type  | LEI's    | org type | user |
-      |Automation_OT_ApprovalGroup_4way_Osttra  | OSTTRA            | 4 Way     | OSTTRA   | PB       |surbhi.singh2+osttra@osttra.com|
+      |Automation_OT_ApprovalGroup_4way_Osttra  | OSTTRA            | 4 Way     | OSTTRA   | PB       |surbhi.singh2@osttra.com|
 
   Scenario: User creates an approval group exist or not for DN
     Given Check required approval group exist or not
       | group name                    | organisation name   | doc type | LEI's          | org type | user |
-      |Automation_OT_ApprovalGroup_DN_Osttra | OSTTRA              | DN       | OSTTRA  | PB       | surbhi.singh2+osttra@osttra.com|
+      |Automation_OT_ApprovalGroup_DN_Osttra | OSTTRA              | DN       | OSTTRA  | PB       | surbhi.singh2@osttra.com|
 
   Scenario: User creates an product group & check if already exist
     Given Check required product group exist or not
@@ -36,19 +36,20 @@ Feature: Validate one time data exists or not
       |Currency group|organisation name|
       |Automation_OT_CurrencyPairGroup|OSTTRA|
 
-  Scenario: User creates an document template & check if already exist
-    Given Check required document template exist or not
+  Scenario: User creates an document template & check if already exist for 4 way
+    Given Check required document template exist or not for 4way
       | Template Name  | Organisation | Doc Type | Content  |
-      | Automation_OT_DocumentTemplate_Osttra| OSTTRA       | 4 way    | Test for Legal Term |
+      | Automation_OT_DocumentTemplate_4Way| OSTTRA       | 4 way    | Test for Document Terms |
 
+  Scenario: User creates an document template & check if already exist for DN
+    Given Check required document template exist or not for DN
+      | Template Name  | Organisation | Doc Type | Content  |
+      | Automation_OT_DocumentTemplate_DN | OSTTRA       | DN    | Test for Document Terms |
+    
   Scenario: User creates an USP rider & check if already exist
     Given Check required USP rider exist or not
       |Doc Type|LEI|Client|Contact|
       |4 Way   |CITIGROUP INC.| 1355 STORM PARKWAY LLC|76543210|
-
-  Scenario: User creates a draft document with API - Dataset for @TC-1565
-    Given User is on the all document screen
-    Then User creates a document through API
 
   Scenario: User creates a USP rider between PB & client
     Given User is on USP Rider Template screen
@@ -57,7 +58,7 @@ Feature: Validate one time data exists or not
     And User will select doc type on Create USP Template screen
     And User will select PB and client dropdown on Create USP Template screen
       |PB Name|Client Name|
-      |CitiGroup INC.|OSTTRA |
+      |OSTTRA |CitiGroup INC.|
     And User will enter LEI in search and add fund
       |Lei|
       |Automation_test|

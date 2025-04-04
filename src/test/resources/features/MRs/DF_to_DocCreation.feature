@@ -3,11 +3,11 @@
 Feature: Create Document via API
 
 @DocumentFrameworkCreation
-Scenario: User creates a DN DocumentFramework and approves it
+Scenario: TC-1 - User creates a DN DocumentFramework and approves it
     Given User is on Document Framework Page
     Then User creates a document framework through API
         |Payload path|
-        |src/test/java/resources/DF_Creation_BullionTrade.json|
+        |src/test/java/resources/DF_Creation_MR1.json|
     Then User adds immediate enforcement rules via API for DN Document or Document Framework
     Then User adds General Terms via API for DN Document Framework
     Then User adds LimitScope via API for Document or Document Framework
@@ -16,6 +16,27 @@ Scenario: User creates a DN DocumentFramework and approves it
         |PB Name       |Osttra               |
         |EB Name       |CITIGROUP INC.       |
     Then User clicks on edit icon
+    And User clicks on Auth Scope Tab
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+        | Asset Class | Product Family | Product |
+        | FX          | Volatility | Volatility Swap |
+    And Click on + Add currencies
+    And User will search for the currency and select them
+        |currency list|
+        |AED|
+        |CLF|
+        |COP|
+        |CRC|
+        |ISK|
+    And User will submit the changes
+    * User will input Auth Tenor value
+        | Auth Value |
+        | 3          |
+    * User will select tenor in Auth Tenor
+        | Auth Tenor |
+        | Years      |
+    And User clicks on Add Auth Line
+    Then User clicks on Next button
     And User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
     And user will select Column Values on Document Framework screen
@@ -25,21 +46,21 @@ Scenario: User creates a DN DocumentFramework and approves it
     Then User validates the Document Framework status as approved
 
 @DraftDocument
-Scenario: User creates a draft document from DocumentFramework
+Scenario: TC-1 - User creates a draft document from DocumentFramework
     When User creates a document through API
     |Payload path|
-    |src/test/java/resources/DocCreationPost.json|
+    |src/test/java/resources/DocCreation_MR1.json|
 #    And User deletes the document created through API
 #    Given User rights data into the file
 #    |TC ID|
 #    |TC-API  |
 
 @DocumentFrameworkCreation2
-Scenario: User creates a DN DocumentFramework and approves it
+Scenario: TC-2 - User creates another DN DocumentFramework and approves it
     Given User is on Document Framework Page
     Then User creates a document framework through API
         |Payload path|
-        |src/test/java/resources/DF_Creation_MR.json|
+        |src/test/java/resources/DF_Creation_MR2.json|
     Then User adds immediate enforcement rules via API for DN Document or Document Framework
     Then User adds General Terms via API for DN Document Framework
     Then User adds LimitScope via API for Document or Document Framework
@@ -51,7 +72,7 @@ Scenario: User creates a DN DocumentFramework and approves it
     And User clicks on Auth Scope Tab
     Then User Add Asset Class, Product Family, Product to the Auth Scope
         | Asset Class | Product Family | Product |
-        | FX          | Exotic Options | Basket Option  |
+        | FX          | Exotic Options | Double Barrier |
     And Click on + Add currencies
     And User will search for the currency and select them
         |currency list|
@@ -77,10 +98,10 @@ Scenario: User creates a DN DocumentFramework and approves it
     Then User validates the Document Framework status as approved
 
 @DraftDocument2
-Scenario: User creates a draft document from DocumentFramework
+Scenario: TC-2 - User creates a draft document from DocumentFramework
     When User creates a document through API
         |Payload path|
-        |src/test/java/resources/DocCreationDN_MR.json|
+        |src/test/java/resources/DocCreation_MR2.json|
 #    And User deletes the document created through API
 #    Given User rights data into the file
 #    |TC ID|
@@ -95,7 +116,7 @@ Scenario: Creating Draft DF
         | Acting As |
         | PB        |
     And User select the LEIs
-        |PB Name       |Osttra          |
-        |EB Name       |ABC ARBITRAGE   |
+        |Prime Broker 1      |Osttra          |
+        |EB 1       |ABC ARBITRAGE   |
     Then User clicks on Next button
     Then User clicks on Cancel button

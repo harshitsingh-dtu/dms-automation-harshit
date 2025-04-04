@@ -204,18 +204,6 @@ public class CurrencygroupUpdatePageObject extends PageObject {
         organizationName.sendKeys(Keys.ARROW_DOWN,Keys.RETURN);
 
     }
-    public void add_cuurency_currecncy_group(){
-            searchSelectCurrency.waitUntilVisible();
-            searchSelectCurrency.clear();
-            searchSelectCurrency.type();
-            for (int i=1;i<5;i++) {
-                if (searchedCurrency.isVisible()) {
-                    searchedCurrency.click();
-                } else {
-                    Assert.assertTrue(currency_nodata.isVisible());
-                }
-            }
-        }
     }
 
 

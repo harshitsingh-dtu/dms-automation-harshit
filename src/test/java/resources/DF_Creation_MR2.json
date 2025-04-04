@@ -1,6 +1,6 @@
 {
   "documentTypeId": "2bf00cd5-9056-41a1-a44d-5eb7a555010d",
-  "initiatorId": "ea7901dc-b220-4544-b1bb-22af26eec381",
+  "initiatorId": "ffbc585f-cd9c-40b4-a744-a1836afd6852",
   "allowedCurrency": [
     "FX",
     "BULLION"
@@ -12,6 +12,7 @@
       "alias": "",
       "orgTypeId": 1,
       "leiId": "254900SLCV8KI86BHL86",
+      "leiName": "OSTTRA",
       "fundsData": []
     },
     {
@@ -19,17 +20,10 @@
       "sortOrder": 2,
       "alias": "",
       "orgTypeId": 2,
-      "leiId": "6SHGI4ZSSLCXXQSBB395",
-      "fundsData": []
-    },
-    {
-      "sequence": 1,
-      "sortOrder": 3,
-      "alias": "",
-      "orgTypeId": 3,
-      "leiId": "6SHGI4ZSSLCXXQSBB395",
+      "leiId": "549300ZLVED0VPNQPO73",
+      "leiName": "3G Fund, L.P.",
       "fundsData": []
     }
   ],
-  "createdBy": "Automation Profile"
+  "createdBy": "surbhi123 singh123"
 }

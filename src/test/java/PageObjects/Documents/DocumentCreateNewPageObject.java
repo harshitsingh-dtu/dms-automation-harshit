@@ -368,8 +368,16 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade toastMessage_alert;
     @FindBy(xpath = "//button[text()='Enforcement Rules for DN']")
     private WebElementFacade enforcementRuleTab_documentTemplateScreen;
+    @FindBy(xpath = "(//button[text()='Enforcement Rules'])[2]")
+    private WebElementFacade enforcementRuleTabOnPreview;
+    @FindBy(xpath = "//div[text()='Immediate']")
+    private WebElementFacade enforcementRuleValueOnPreview;
     @FindBy(xpath = "//div[text()='For new document']")
     private WebElementFacade redirected_enforcementRuleTab;
+    @FindBy(xpath = "//div[text()='For amendment']")
+    private WebElementFacade Amendment_Tab;
+    @FindBy(xpath = "//div[text()='For termination']")
+    private WebElementFacade Termination_Tab;
     @FindBy(xpath = "//div[text()='Document Created.']")
     private WebElementFacade DocCreatedSuccessfully;
     @FindBy(xpath = "//th[text()='Document Status']//input")
@@ -384,6 +392,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade Client;
     @FindBy(xpath = "//div[@style=\"opacity: 0.5; pointer-events: none;\"]")
     private WebElementFacade Drag_DropValidation;
+    @FindBy(xpath = "//div[contains(text(),'No options')]")
+    private WebElementFacade NoOptions;
 
 
 

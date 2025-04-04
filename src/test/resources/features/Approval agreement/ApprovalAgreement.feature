@@ -192,8 +192,8 @@ Scenario: Validate the Audit event for each change
   And User clicks on Audit button
   Then User validates the Audit event and User
     |Audit Event           |User                        |
-    |Create Approval       |surbhi.singh2+osttra@osttra.com   |
-    |Update Approval       |surbhi.singh2+osttra@osttra.com   |
-    |Terminate Approval    |surbhi.singh2+osttra@osttra.com   |
+    |Create Approval       |surbhi.singh2@osttra.com   |
+    |Update Approval       |surbhi.singh2@osttra.com   |
+    |Terminate Approval    |surbhi.singh2@osttra.com   |
     Then User validates approve has been logged in Event changes
     Then User validated the date has been logged in Event Changes

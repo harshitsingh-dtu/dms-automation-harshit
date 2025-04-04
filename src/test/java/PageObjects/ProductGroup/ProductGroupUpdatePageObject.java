@@ -38,9 +38,9 @@ public class ProductGroupUpdatePageObject extends PageObject {
     private WebElementFacade AddProductLine_btn;
     @FindBy(xpath = "//button[text()='Submit']")
     private WebElementFacade Submit_btn;
-    @FindBy(xpath = "//div[text()='Expand All']")
+    @FindBy(xpath = "//*[text()='Expand All']")
     private WebElementFacade ExpandAll_btn;
-    @FindBy(xpath = "//div[text()='Collapse All']")
+    @FindBy(xpath = "//*[text()='Collapse All']")
     private WebElementFacade CollapseAll_btn;
     @FindBy(xpath = "//img[@title='Delete']")
     private WebElementFacade Delete_icon;
@@ -50,9 +50,9 @@ public class ProductGroupUpdatePageObject extends PageObject {
     private WebElementFacade warningText;
     @FindBy(xpath = "//div[contains(text(),'No Record Found')]")
     private WebElementFacade noRecordFound;
-    @FindBy(xpath = "//input[@placeholder=\"Search by product name\"]")
+    @FindBy(xpath = "//input[@placeholder=\"Search by product group name\"]")
     private WebElementFacade Searchbar;
-    @FindBy(xpath = "//*[@id=\"root\"]/div/div[3]/div/div[1]/table/tbody/tr[1]/td[1]")
+    @FindBy(xpath = "//tbody/tr[1]/td[1]")
     private WebElementFacade searchedresult_grpname;
     @FindBy(xpath = "//div[text()=\"Product group name\"]")
     private WebElementFacade product_group_name;
@@ -173,6 +173,6 @@ public class ProductGroupUpdatePageObject extends PageObject {
         Assert.assertTrue(createdOn.isVisible());
         Assert.assertTrue(Action.isVisible());
         Assert.assertTrue(Action.isVisible());
-        Assert.assertEquals("Search by product name",Searchbar.getAttribute("placeholder"));
+        Assert.assertEquals("Search by product group name",Searchbar.getAttribute("placeholder"));
     }
 }

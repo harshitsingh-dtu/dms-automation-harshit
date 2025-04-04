@@ -15,7 +15,7 @@ Scenario: Validate if restriction is created and in Draft state then the in app 
     | Prime Broker 1   |  OSTTRA               |
     | EB 1             |  3243575 CANADA INC.   |
   Then User clicks on Next button
-  And User clicks on enforcement rules tab
+  And User clicks on enforcement rules tab for DF
   And User select rules in Enforcement rule
   And User Final Preview & Submit the Document
   And User refreshes the browser

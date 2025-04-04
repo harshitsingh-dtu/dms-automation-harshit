@@ -59,4 +59,15 @@ public class AddNewProductGroupPageStep extends PageObject {
         productGroupAddNewPageObject.getCurrency_pair().click();
         productGroupAddNewPageObject.addCurrencyPair(table);
     }
+    @Then("User clicks on the button to enable Auth Line")
+    public void user_click_on_enable_button() {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(productGroupAddNewPageObject.getEnable_AuthButton().isVisible());
+        productGroupAddNewPageObject.getEnable_AuthButton().click();
+    }
+    @Then("User validates Window period tab should be visible")
+    public void window_period_tab_with_Values(DataTable table) {
+         productGroupAddNewPageObject.windowPeriodTab(table);
+         Assert.assertTrue(productGroupAddNewPageObject.getWindowPeriod_Tab().isVisible());
+    }
 }

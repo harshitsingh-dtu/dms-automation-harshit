@@ -113,6 +113,19 @@ public class ApprovalMatrixPageObject extends PageObject {
             Assert.fail();
         }
     }
+    public void navigateToApprovalMatrixScreen(){
+        try {
+            withAction().pause(Duration.ofSeconds(6)).build().perform();
+            navigation_btn.waitUntilClickable();
+            navigation_btn.click();
+            approvalMatrix_btn.waitUntilClickable();
+            approvalMatrix_btn.click();
+            approvalMatrix_txt.waitUntilVisible();
+        }catch (Exception e){
+            log.error("Not able to reach the approval matrix screen -->"+e);
+            Assert.fail();
+        }
+    }
 
     public void checkifcreateApprovalMatrixbtn(){
         Assert.assertTrue(create_btn.isVisible());

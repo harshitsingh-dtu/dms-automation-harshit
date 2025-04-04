@@ -19,7 +19,7 @@ Scenario: Validate renaming on Document Framework listing screen
     | EB 1             |  1355 STORM PARKWAY LLC   |
   Then User clicks on Next button
   And Validate renaming of ApprovalWorkflow and actions under it on Draft Screen
-  And User clicks on enforcement rules tab
+  And User clicks on enforcement rules tab for DF
   And User select rules in Enforcement rule
   And User clicks on Preview & Submit tab
   And Validate renaming of ApprovalWorkflow and actions under it on Preview and submit Screen

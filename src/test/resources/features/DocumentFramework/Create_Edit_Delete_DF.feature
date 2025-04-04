@@ -23,7 +23,13 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork
     Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family | Product |
       | FX          | Volatility | Volatility Swap |
-    And User adds Currencies
+    And User will search for the currency and select them
+      |currency list|
+      |AED|
+      |CLF|
+      |COP|
+      |CRC|
+      |ISK|
     * User will input Auth Tenor value
       | Auth Value |
       | 3          |

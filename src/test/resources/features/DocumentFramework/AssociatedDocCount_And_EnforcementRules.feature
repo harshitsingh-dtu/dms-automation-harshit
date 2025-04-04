@@ -1,8 +1,9 @@
 @DocumentFramework @Regression
-@AssociatedDocCount
+@AssociatedDocCount @AssociatedDocCount_And_EnforcementRules
 
 Feature: Associated Doc Count validation
 
+#  Created by MR - @DocumentFrameworkCreation2
 @TC=6782 @TC=6783 @TC=6784 @TC=6785
   Scenario: Validate Associated Doc Count page, column values, search functionality
     Given User is on Document Framework Page
@@ -35,8 +36,9 @@ Feature: Associated Doc Count validation
     |Status|
     |Active|
 
+#  known Bug in Drop 2A
 @TC=6787 @TC=6825
-  Scenario: Validate Associated DN button is visible on DF edit
+  Scenario: Validate Associated DN button is visible on DF edit - failing due to Bug
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name         |value             |
@@ -45,7 +47,10 @@ Feature: Associated Doc Count validation
       |Lifecycle status    |Approved          |
     And User Click on edit icon then submit button
     Then User validates the Associated DNs tab
-    And User clicks on Next button
+    And user will click on next button and redirected to Enforcement rule tab
+    And User will select Enforcement rule for new document for amendment and for termination
+      |For new document   |For amendment      |
+      |Immediate          |Immediate       |
     Then User validates the Associated DNs tab
     And User clicks on Next button
     Then User validates the Associated DNs tab
@@ -58,3 +63,26 @@ Feature: Associated Doc Count validation
     And Validate Associated Doc count value
       |Doc Count Value|
       |0              |
+
+@TC=6893 @TC-6896
+  Scenario: Validate Enforcement Rule on DF edit
+    Given User is on Document Framework Page
+    Then user will select Column Values on Document Framework screen
+      |Column Name         |value             |
+      |PB Name             |Osttra            |
+      |EB Name             |3G Fund, L.P.     |
+      |Lifecycle status    |Draft          |
+    Then User clicks on edit icon
+    And user will click on next button and redirected to Enforcement rule tab
+    And User will select Enforcement rule for new document for amendment and for termination
+      |For new document   |For amendment      |value |Duration |
+      |Immediate          |Schedule        |1     |hour  |
+    And User clicks on Next button
+    And User clicks on Preview & Submit tab
+    Then User Final Preview & Submit the Document
+    And user will select Column Values on Document Framework screen
+      |Column Name         |value             |
+      |PB Name             |Osttra            |
+      |EB Name             |3G Fund, L.P.     |
+      |Lifecycle status    |Approved          |
+  And Validate No options should Not be displayed

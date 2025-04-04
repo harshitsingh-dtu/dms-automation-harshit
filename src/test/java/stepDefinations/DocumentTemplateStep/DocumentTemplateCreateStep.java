@@ -55,6 +55,10 @@ public class DocumentTemplateCreateStep extends PageObject {
     public void user_will_use_drag_and_drop() {
         documentTemplateCreatePageObject.selectApprovalWorkflow();
     }
+    @Then("^User will use drag and drop PB1 to approval Seq 2 in Document and Click on next button$")
+    public void user_will_use_drag_and_drop2() {
+        documentTemplateCreatePageObject.dragToApprovalSeq2();
+    }
 
     @Then("^User adds the approval workflow$")
     public void user_will_drag_and_drop_options(DataTable table) {
@@ -70,7 +74,7 @@ public class DocumentTemplateCreateStep extends PageObject {
     }
     @When("^User validates the enforcement data as immediate$")
     public void validates_enforcement_data_immediate() {
-        Assert.assertFalse(documentTemplateCreatePageObject.getDuration_schedule().isVisible());
+        Assert.assertFalse(documentTemplateCreatePageObject.getEnforcementRule_immediate().isVisible());
     }
     @And("^User will fill the required enforcement rules and click next$")
     public void user_will_fill_the_required_enforcement_rules_and_click_next() {
@@ -80,10 +84,8 @@ public class DocumentTemplateCreateStep extends PageObject {
         documentTemplateCreatePageObject.clickNext_btn();
     }
     @And("User will click on the CK editor and type text into document content")
-    public void user_will_click_on_the_ck_editor_and_type_text_into_document_content() {
-        Assert.assertTrue(documentTemplateCreatePageObject.getCk_editor().waitUntilVisible().isVisible());
-        documentTemplateCreatePageObject.getCk_editor().click();
-        documentTemplateCreatePageObject.typetextintoCKEditordocumentcontent();
+    public void user_will_click_on_the_ck_editor_and_type_text_into_document_content(DataTable table) {
+        documentTemplateCreatePageObject.typetextintoCKEditordocumentcontent(table);
     }
     @And("^User validates the Document terms data$")
     public void user_validates_Document_terms() {

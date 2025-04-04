@@ -1,4 +1,4 @@
-@Regression
+@Regression @US=3162
 @singleedit
 
 Feature: Validating workflow for Single Edit Documents
@@ -36,6 +36,46 @@ Feature: Validating workflow for Single Edit Documents
     Then User validates Document terms screen
     Then User clicks on Limit Scope
     And User will be able to See all the Information like all dropdowns and buttons
+
+  @TC=6897 @TC=6898
+  Scenario: Verify the enforcement screen functionality for a draft DN
+    Given User is on the all document screen
+    And user will select Column Values on Document listing screen
+      |Column Name                   |value                |
+      |PB-1 Legal Entity Name        |OSTTRA               |
+      |EB-1 Legal Entity Name        |3G Fund, L.P.        |
+      |Client-1 Legal Entity Name    |3G Fund, L.P.        |
+    Then User clicks on edit icon
+    Then User clicks on Next button
+    Then User validates the enforcement screen
+    And User validates the enforcement screen is read only
+    Then User clicks on Preview & Submit tab
+    Then User clicks on Enforcement rule Tab in Preview tab
+    And User validates the enforcement data as immediate
+
+  @TC=6925 @TC=6926 @TC=6927 @TC=6928 @TC=6929
+  Scenario: Validate visibility of window period for Auth line
+    Given User is on the all document screen
+    And user will select Column Values on Document listing screen
+      |Column Name                   |value                |
+      |PB-1 Legal Entity Name        |OSTTRA               |
+      |EB-1 Legal Entity Name        |3G Fund, L.P.        |
+      |Client-1 Legal Entity Name    |3G Fund, L.P.        |
+    Then User clicks on edit icon
+    And User clicks on Auth Scope Tab
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+      | Asset Class | Product Family | Product |
+      | FX          | Exotic Options | Double Barrier |
+    And User clicks on Add Auth Line
+    Then User clicks on the button to enable Auth Line
+    And Clicks on ExpandAll button
+    Then User validates Window period tab should be visible
+    |Checked|
+    |None   |
+    |Yes    |
+    |No     |
+    |Both   |
+
 
 
 #@TC=6819 (choose another combination for enforced document)

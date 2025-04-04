@@ -23,6 +23,11 @@ public class ApprovalMatrixStep extends PageObject {
         approvalMatrixPageObject.navigateToApprovalMatrixListingScreen();
         Assert.assertTrue(approvalMatrixPageObject.getApprovalMatrix_txt().getText().equalsIgnoreCase("Approval matrix"));
     }
+    @Given("user navigates to approval matrix screen")
+    public void user_navigates_to_approval_matrix_listing_screen(){
+        approvalMatrixPageObject.navigateToApprovalMatrixScreen();
+        Assert.assertTrue(approvalMatrixPageObject.getApprovalMatrix_txt().getText().equalsIgnoreCase("Approval matrix"));
+    }
 
     @Then("user will be able to see create approval matrix button")
     public void user_will_be_able_to_see_create_approval_matrix_button(){
