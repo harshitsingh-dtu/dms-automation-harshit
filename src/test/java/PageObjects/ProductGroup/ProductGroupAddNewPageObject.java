@@ -59,7 +59,7 @@ public class ProductGroupAddNewPageObject extends PageObject {
     private WebElementFacade WindowPeriod_Yes;
     @FindBy(xpath = "//*[text()='No']//input")
     private WebElementFacade WindowPeriod_No;
-    @FindBy(xpath = "//*[text()='Window']")
+    @FindBy(xpath = "//div[text()='Window Period']")
     private WebElementFacade WindowPeriod_Tab;
     @FindBy(xpath = "//button[text()='Save as Draft']")
     private WebElementFacade SaveAsDraft_button;
@@ -161,26 +161,30 @@ public class ProductGroupAddNewPageObject extends PageObject {
         Add_Currency.waitUntilVisible().click();
     }
 
-    public void windowPeriodTab(DataTable table) {
+    public String windowPeriodTab(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        if(dataTable.get("Checked").equalsIgnoreCase("Both"))
+        String result = "";
+        if(dataTable.get("Window").equalsIgnoreCase("Both"))
         {
             act.moveToElement(WindowPeriod_Yes).click().pause(Duration.ofSeconds(1)).build().perform();
             act.moveToElement(WindowPeriod_No).click().pause(Duration.ofSeconds(1)).build().perform();
             act.moveToElement(SaveAsDraft_button).click().pause(Duration.ofSeconds(2)).build().perform();
+            result = "Yes";
         }
-        else if(dataTable.get("Checked").equalsIgnoreCase("Yes"))
+        else if(dataTable.get("Window").equalsIgnoreCase("Yes"))
         {
             act.moveToElement(WindowPeriod_Yes).click().pause(Duration.ofSeconds(1)).build().perform();
             act.moveToElement(SaveAsDraft_button).click().pause(Duration.ofSeconds(2)).build().perform();
+            result = "Yes";
         }
-        else if(dataTable.get("Checked").equalsIgnoreCase("No"))
+        else if(dataTable.get("Window").equalsIgnoreCase("No"))
         {
             act.moveToElement(WindowPeriod_No).click().pause(Duration.ofSeconds(1)).build().perform();
             act.moveToElement(SaveAsDraft_button).click().pause(Duration.ofSeconds(2)).build().perform();
+            result = "No";
         }
-
+        return result;
     }
 }

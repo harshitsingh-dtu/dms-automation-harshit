@@ -789,4 +789,17 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void NoOptionsIsNotDisplayed() {
         Assert.assertFalse(documentCreateNewPageObject.getNoOptions().isVisible());
     }
+    @And("User applies filter of the current date for CreatedOn Local Time")
+    public void createdOnLocalTime() {
+        documentCreateNewPageObject.CreatedOnLocalTime();
+        Assert.assertTrue(documentCreateNewPageObject.getConfirmDate().isVisible());
+        documentCreateNewPageObject.getConfirmDate().click();
+    }
+    @And("User applies filter of the current date for CreatedOn UTC Time")
+    public void createdOnUTCTime() {
+        documentCreateNewPageObject.CreatedOnUTCTime();
+        Assert.assertTrue(documentCreateNewPageObject.getConfirmDate().isVisible());
+        documentCreateNewPageObject.getConfirmDate().click();
+    }
+
 }

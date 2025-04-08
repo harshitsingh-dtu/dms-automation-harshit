@@ -45,7 +45,8 @@ Feature: Validate one time data exists or not
     Given Check required document template exist or not for DN
       | Template Name  | Organisation | Doc Type | Content  |
       | Automation_OT_DocumentTemplate_DN | OSTTRA       | DN    | Test for Document Terms |
-    
+
+#To be checked by Pawan Also remove citi as LEI
   Scenario: User creates an USP rider & check if already exist
     Given Check required USP rider exist or not
       |Doc Type|LEI|Client|Contact|

@@ -224,7 +224,7 @@ public class ApprovalAgreementCreatePageObject extends PageObject {
     public boolean validateDate(){
         boolean result =false;
         Calendar cal= Calendar.getInstance();
-        String date = cal.get(Calendar.DATE)+ theMonth((cal.get(Calendar.MONTH)+1))+cal.get(Calendar.YEAR);
+        String date = cal.get(Calendar.DATE)+ theMonth(cal.get(Calendar.MONTH))+cal.get(Calendar.YEAR);
         for(WebElementFacade Agreementdate : AgreementDateInAudit) {
             if (Agreementdate.getText().contains(date))
                 result= true;

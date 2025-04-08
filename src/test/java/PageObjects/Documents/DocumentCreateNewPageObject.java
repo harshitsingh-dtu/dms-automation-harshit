@@ -1,5 +1,6 @@
 package PageObjects.Documents;
 
+import PageObjects.ApprovalAgreement.ApprovalAgreementCreatePageObject;
 import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;
 import lombok.Data;
@@ -18,10 +19,7 @@ import org.openqa.selenium.NoSuchElementException;
 
 import java.time.Duration;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Random;
+import java.util.*;
 
 @Slf4j
 @Data
@@ -394,7 +392,12 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade Drag_DropValidation;
     @FindBy(xpath = "//div[contains(text(),'No options')]")
     private WebElementFacade NoOptions;
-
+    @FindBy(xpath = "//th[text()='Created On (Local Time)']//input[1]")
+    private WebElementFacade CreatedOnLocalTimeDatePicker;
+    @FindBy(xpath = "//th[text()='Created On (UTC Time)']//input[1]")
+    private WebElementFacade CreatedOnUTCTimeDatePicker;
+    @FindBy(xpath = "//div[text()='Confirm']")
+    private WebElementFacade ConfirmDate;
 
 
     public boolean clickNewDocument(){
@@ -517,23 +520,28 @@ public class DocumentCreateNewPageObject extends PageObject {
                         case "Prime Broker 1":
                             selectPB1.waitUntilVisible();
                             act.moveToElement(selectPB1).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
-                            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+                            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(2)).build().perform();
+                            act.sendKeys(Keys.RETURN).build().perform();
                             break;
                         case "Prime Broker 2":
                             act.moveToElement(selectPB2).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
-                            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+                            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(2)).build().perform();
+                            act.sendKeys(Keys.RETURN).build().perform();
                             break;
                         case "Client 1":
                             act.moveToElement(selectClient1).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
-                            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+                            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(2)).build().perform();
+                            act.sendKeys(Keys.RETURN).build().perform();
                             break;
                         case "Client 2":
                             act.moveToElement(selectClient2).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
-                            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+                            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(2)).build().perform();
+                            act.sendKeys(Keys.RETURN).build().perform();
                             break;
                         case "EB 1":
                             act.moveToElement(selectEB).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
-                            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+                            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(2)).build().perform();
+                            act.sendKeys(Keys.RETURN).build().perform();
                             break;
                     }
                 }
@@ -1278,6 +1286,50 @@ public class DocumentCreateNewPageObject extends PageObject {
         act.moveToElement(Common_Notes).click().sendKeys(randomString).pause(Duration.ofSeconds(2)).build().perform();
         return Common_Notes.getText().length();
     }
-
+    public void CreatedOnLocalTime(){
+        Calendar cal= Calendar.getInstance();
+        WebElementFacade currentDate;
+        String Month = ApprovalAgreementCreatePageObject.theMonth(cal.get(Calendar.MONTH));
+//        String date = cal.get(Calendar.DATE)+Month +cal.get(Calendar.YEAR);
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", CreatedOnLocalTimeDatePicker);
+        //scroll vertically
+        getJavascriptExecutorFacade().executeScript("window.scrollBy(0,-100)");
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        CreatedOnLocalTimeDatePicker.click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        if(cal.get(Calendar.DATE)<10)
+        {
+            currentDate = find(By.xpath("//span[contains(text(),'" + Month+ "')]/ancestor::div[@class='react-minimal-datetime-range-calendar__header']//following-sibling::div//div[text()='0"+cal.get(Calendar.DATE)+"']"));
+        }
+        else {
+            currentDate = find(By.xpath("//span[contains(text(),'" + Month + "')]/ancestor::div[@class='react-minimal-datetime-range-calendar__header']//following-sibling::div//div[text()='" + cal.get(Calendar.DATE) + "']"));
+        }
+        currentDate.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        currentDate.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+    public void CreatedOnUTCTime(){
+        Calendar cal= Calendar.getInstance();
+        WebElementFacade currentDate;
+        String Month = ApprovalAgreementCreatePageObject.theMonth(cal.get(Calendar.MONTH));
+//        String date = cal.get(Calendar.DATE)+Month +cal.get(Calendar.YEAR);
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", CreatedOnUTCTimeDatePicker);
+        getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        CreatedOnUTCTimeDatePicker.click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        if(cal.get(Calendar.DATE)<10)
+        {
+            currentDate = find(By.xpath("//span[contains(text(),'" + Month+ "')]/ancestor::div[@class='react-minimal-datetime-range-calendar__header']//following-sibling::div//div[text()='0"+cal.get(Calendar.DATE)+"']"));
+        }
+        else {
+            currentDate = find(By.xpath("//span[contains(text(),'" + Month + "')]/ancestor::div[@class='react-minimal-datetime-range-calendar__header']//following-sibling::div//div[text()='" + cal.get(Calendar.DATE) + "']"));
+        }
+        currentDate.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        currentDate.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
 }
 

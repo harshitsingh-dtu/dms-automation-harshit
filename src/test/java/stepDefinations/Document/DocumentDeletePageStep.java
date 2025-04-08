@@ -5,6 +5,9 @@ import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import net.serenitybdd.core.pages.PageObject;
+import org.junit.Assert;
+
+import java.time.Duration;
 
 public class DocumentDeletePageStep extends PageObject {
     DocumentDeletePageObject documentDeletePageObject;
@@ -20,6 +23,12 @@ public class DocumentDeletePageStep extends PageObject {
     public void user_is_able_to_verify_the_status_of_document_after_deleting(DataTable table) {
         documentDeletePageObject.searchDocument(table);
         documentDeletePageObject.verifyDeletedDocument();
+    }
+    @Then("User Validates Document is deleted Notification")
+    public void Document_Deleted_Notification() {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(documentDeletePageObject.getDelete_notification().isVisible());
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
     }
 
 }

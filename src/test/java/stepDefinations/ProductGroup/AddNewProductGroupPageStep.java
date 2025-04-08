@@ -67,7 +67,12 @@ public class AddNewProductGroupPageStep extends PageObject {
     }
     @Then("User validates Window period tab should be visible")
     public void window_period_tab_with_Values(DataTable table) {
-         productGroupAddNewPageObject.windowPeriodTab(table);
-         Assert.assertTrue(productGroupAddNewPageObject.getWindowPeriod_Tab().isVisible());
+         String Visibility = productGroupAddNewPageObject.windowPeriodTab(table);
+         if(Visibility.equalsIgnoreCase("Yes")) {
+             Assert.assertTrue(productGroupAddNewPageObject.getWindowPeriod_Tab().isVisible());
+         }
+         else{
+             Assert.assertFalse(productGroupAddNewPageObject.getWindowPeriod_Tab().isVisible());
+         }
     }
 }

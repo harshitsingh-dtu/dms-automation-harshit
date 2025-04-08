@@ -53,7 +53,7 @@ Feature: Validating workflow for Single Edit Documents
     Then User clicks on Enforcement rule Tab in Preview tab
     And User validates the enforcement data as immediate
 
-  @TC=6925 @TC=6926 @TC=6927 @TC=6928 @TC=6929
+  @TC=6925 @TC=6926 @TC=6927 @TC=6928 @TC=6929 @TC=6936
   Scenario: Validate visibility of window period for Auth line
     Given User is on the all document screen
     And user will select Column Values on Document listing screen
@@ -63,6 +63,10 @@ Feature: Validating workflow for Single Edit Documents
       |Client-1 Legal Entity Name    |3G Fund, L.P.        |
     Then User clicks on edit icon
     And User clicks on Auth Scope Tab
+    And Validate following field is not displayed
+      |Field    |
+      |Auth Tenor    |
+      |Auth Currencies |
     Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family | Product |
       | FX          | Exotic Options | Double Barrier |
@@ -70,7 +74,7 @@ Feature: Validating workflow for Single Edit Documents
     Then User clicks on the button to enable Auth Line
     And Clicks on ExpandAll button
     Then User validates Window period tab should be visible
-    |Checked|
+    |Window|
     |None   |
     |Yes    |
     |No     |
