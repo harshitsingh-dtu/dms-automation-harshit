@@ -455,6 +455,8 @@ public class DocumentCreateNewPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
             selectDocType.waitUntilVisible();
+            selectDocType.click();
+            selectDocType.clear();
             typeInto(selectDocType,dataTable.get("Document Type"));
             String DocType = DropDown.replace("@placeholder@",dataTable.get("Document Type"));
             getDriver().findElement(By.xpath(DocType)).click();

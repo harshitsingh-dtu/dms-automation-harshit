@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="1" name="Workflow for Delete Document" skipped="0" tests="1" time="75.91" timestamp="2025-03-18 08:16:00"><testcase name="User is able to delete a Document"><failure type="java.lang.AssertionError"/><system-err>null&#13;
-Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.Documents.DocumentDeletePageObject.clickDeleteBtn(DocumentDeletePageObject.java:54)&#13;
-Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.DocumentDeletePageStep.user_will_be_click_on_delete_icon_from_action_column_for_the_document(DocumentDeletePageStep.java:17)&#13;
-✽.User will click on delete icon from action column for the document(file:///C:/DMSFramework/dms-automation/src/test/resources/features/Document/DocumentDeleteWorkflow_DN.feature:19)&#13;
-</system-err></testcase></testsuite>

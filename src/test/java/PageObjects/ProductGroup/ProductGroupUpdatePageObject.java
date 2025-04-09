@@ -48,7 +48,7 @@ public class ProductGroupUpdatePageObject extends PageObject {
     private WebElementFacade PG_Delete_btn;
     @FindBy(xpath = "//div[text()='There should be atleast one line to create this product group.']")
     private WebElementFacade warningText;
-    @FindBy(xpath = "//div[contains(text(),'No Record Found')]")
+    @FindBy(xpath = "//*[contains(text(),'No Record Found')]")
     private WebElementFacade noRecordFound;
     @FindBy(xpath = "//input[@placeholder=\"Search by product group name\"]")
     private WebElementFacade Searchbar;
