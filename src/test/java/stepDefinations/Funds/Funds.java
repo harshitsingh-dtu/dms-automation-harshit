@@ -20,6 +20,16 @@ public class Funds extends PageObject {
     public void ValidateAddFundsOptions4way() {
         Assert.assertEquals(Funds.getAddFunds_Size().size(),2);
     }
+    @Then("^User clicks on Add fund button for client1$")
+    public void ValidateAddFundsOptionsforClient1() {
+        Assert.assertTrue(Funds.getAddFunds().isVisible());
+        Funds.getAddFunds().click();
+    }
+    @Then("^User clicks on Add fund button for client2$")
+    public void ValidateAddFundsOptionsforClient2() {
+        Assert.assertTrue(Funds.getAddFundsClient2().isVisible());
+        Funds.getAddFundsClient2().click();
+    }
     @Then("^User validates the Add Funds Options for DN$")
     public void ValidateAddFundsOptions_DN() {
         Assert.assertTrue(Funds.getAddFunds().isVisible());
@@ -42,6 +52,11 @@ public class Funds extends PageObject {
     public void click_AddFunds(DataTable table) {
         Funds.addFunds(table);
     }
+    @Then("^User remove the funds$")
+    public void click_removeFunds(DataTable table) {
+        Funds.removeFunds(table);
+    }
+
     @Then("^User validates the added funds$")
     public void validate_AddedFunds(DataTable table) {
        Assert.assertTrue(Funds.validatedAddedFunds(table));
@@ -50,6 +65,16 @@ public class Funds extends PageObject {
     public void verify_AddingNewFunds() {
         Funds.AddingNewFunds();
 
+    }
+    @Then("^User clicks on Save button$")
+    public void clickOnSaveButton() {
+        Assert.assertTrue(Funds.getSaveButton().isVisible());
+        Funds.getSaveButton().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+    @Then("^Validates the Funds added successfully message$")
+    public void fundsAddedSuccessfullyMessage() {
+        Assert.assertTrue(Funds.getFundsSuccessMessage().isVisible());
     }
 
 }

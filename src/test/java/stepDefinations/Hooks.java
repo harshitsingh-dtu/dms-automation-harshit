@@ -52,21 +52,21 @@ public class Hooks extends PageObject {
     public void beforeHookBrowserLaunch() throws IOException {
         open();
 //        List<Cookie> cookies = CookieReader.readCookie();
-//
 //        getDriver().manage().deleteAllCookies();
 //        for (Cookie cookie : cookies) {
 //            getDriver().manage().addCookie(cookie);
 //        }
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
-        getDriver().navigate().refresh();
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
+//        getDriver().navigate().refresh();
+//        withAction().pause(Duration.ofSeconds(3)).build().perform();
 //
 //
-//        typeInto(username,configfileReader.getDataFromConfigFile("username"));
-        $(username).sendKeys(configfileReader.getDataFromConfigFile("username"));
-        $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
-        $(submit).click();
-        log.info("User is able to log into the website");
+//        waitFor(username).isCurrentlyEnabled();
+//        waitFor(username).isClickable();
+//        $(username).sendKeys(configfileReader.getDataFromConfigFile("username"));
+//        $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
+//        $(submit).click();
+//        log.info("User is able to log into the website");
     }
 //    @Before("@bulkedit")
 //    public void beforeHook_bulkedit() throws IOException {

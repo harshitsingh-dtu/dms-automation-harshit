@@ -456,7 +456,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             selectDocType.waitUntilVisible();
             selectDocType.click();
-            selectDocType.clear();
+            withAction().sendKeys(Keys.DELETE);
             typeInto(selectDocType,dataTable.get("Document Type"));
             String DocType = DropDown.replace("@placeholder@",dataTable.get("Document Type"));
             getDriver().findElement(By.xpath(DocType)).click();

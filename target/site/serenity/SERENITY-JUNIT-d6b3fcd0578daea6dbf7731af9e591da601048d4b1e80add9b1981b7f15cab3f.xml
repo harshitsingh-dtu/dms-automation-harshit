@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="2" failures="1" name="Validating Funds Functionality" skipped="0" tests="3" time="139.56" timestamp="2025-04-11 06:47:28"><testcase name="Validate the elements &amp; button on Funds Screen"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.Documents.DocumentCreateNewPageObject.user_select_document_type(DocumentCreateNewPageObject.java:465)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.DocumentCreateNewPageStep.user_select_document_typeacting_as(DocumentCreateNewPageStep.java:114)&#13;
+✽.User select document type,acting as(file:///C:/DMSFramework/dms-automation/src/test/resources/features/Funds/Funds.feature:13)&#13;
+</system-err></testcase><testcase name="Validate that changing doc type should Reset Funds"><error message="invalid element state&#10;  (Session info: chrome=135.0.7049.42)&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'&#10;Driver info: org.openqa.selenium.chrome.ChromeDriver&#10;Command: [30fc7b515ce089a05ab9eedc0dc5ff34, clearElement {id=f.9F804370699452B14C982ABE2E910365.d.FD44FA287616E2D48CCAC8AD1875AD4F.e.144}]&#10;Capabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 135.0.7049.42, chrome: {chromedriverVersion: 135.0.7049.84 (6c019e560019..., userDataDir: C:/Users/SurbhiSingh/AppDat...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:57471}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:57471/devtoo..., se:cdpVersion: 135.0.7049.42, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}&#10;Element: [[ChromeDriver: chrome on windows (30fc7b515ce089a05ab9eedc0dc5ff34)] -&gt; xpath: //div[text()='Search &amp; add fund']]&#10;Session ID: 30fc7b515ce089a05ab9eedc0dc5ff34&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'&#10;Driver info: driver.version: unknown" type="org.openqa.selenium.InvalidElementStateException">invalid element state
+  (Session info: chrome=135.0.7049.42)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [30fc7b515ce089a05ab9eedc0dc5ff34, clearElement {id=f.9F804370699452B14C982ABE2E910365.d.FD44FA287616E2D48CCAC8AD1875AD4F.e.144}]
+Capabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 135.0.7049.42, chrome: {chromedriverVersion: 135.0.7049.84 (6c019e560019..., userDataDir: C:/Users/SurbhiSingh/AppDat...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:57471}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:57471/devtoo..., se:cdpVersion: 135.0.7049.42, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on windows (30fc7b515ce089a05ab9eedc0dc5ff34)] -&gt; xpath: //div[text()='Search &amp; add fund']]
+Session ID: 30fc7b515ce089a05ab9eedc0dc5ff34
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown</error><system-err>invalid element state
+  (Session info: chrome=135.0.7049.42)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [30fc7b515ce089a05ab9eedc0dc5ff34, clearElement {id=f.9F804370699452B14C982ABE2E910365.d.FD44FA287616E2D48CCAC8AD1875AD4F.e.144}]
+Capabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 135.0.7049.42, chrome: {chromedriverVersion: 135.0.7049.84 (6c019e560019..., userDataDir: C:/Users/SurbhiSingh/AppDat...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:57471}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:57471/devtoo..., se:cdpVersion: 135.0.7049.42, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on windows (30fc7b515ce089a05ab9eedc0dc5ff34)] -&gt; xpath: //div[text()='Search &amp; add fund']]
+Session ID: 30fc7b515ce089a05ab9eedc0dc5ff34
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.Funds.FundsPageObject.addFunds(FundsPageObject.java:52)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Funds.Funds.click_AddFunds(Funds.java:53)&#13;
+✽.User add the funds(file:///C:/DMSFramework/dms-automation/src/test/resources/features/Funds/Funds.feature:45)&#13;
+</system-err></testcase><testcase name="Verify User is able to Remove Funds"><error message="invalid element state&#10;  (Session info: chrome=135.0.7049.42)&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'&#10;Driver info: org.openqa.selenium.chrome.ChromeDriver&#10;Command: [be53cf4b1f01cbea233a94067d97cbaa, clearElement {id=f.E0C215B67A2D6431E66EF2EC319A04A2.d.57A585BF427F777847C3615A6CF442BE.e.143}]&#10;Capabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 135.0.7049.42, chrome: {chromedriverVersion: 135.0.7049.84 (6c019e560019..., userDataDir: C:/Users/SurbhiSingh/AppDat...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:57523}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:57523/devtoo..., se:cdpVersion: 135.0.7049.42, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}&#10;Element: [[ChromeDriver: chrome on windows (be53cf4b1f01cbea233a94067d97cbaa)] -&gt; xpath: //div[text()='Search &amp; add fund']]&#10;Session ID: be53cf4b1f01cbea233a94067d97cbaa&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'&#10;Driver info: driver.version: unknown" type="org.openqa.selenium.InvalidElementStateException">invalid element state
+  (Session info: chrome=135.0.7049.42)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [be53cf4b1f01cbea233a94067d97cbaa, clearElement {id=f.E0C215B67A2D6431E66EF2EC319A04A2.d.57A585BF427F777847C3615A6CF442BE.e.143}]
+Capabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 135.0.7049.42, chrome: {chromedriverVersion: 135.0.7049.84 (6c019e560019..., userDataDir: C:/Users/SurbhiSingh/AppDat...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:57523}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:57523/devtoo..., se:cdpVersion: 135.0.7049.42, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on windows (be53cf4b1f01cbea233a94067d97cbaa)] -&gt; xpath: //div[text()='Search &amp; add fund']]
+Session ID: be53cf4b1f01cbea233a94067d97cbaa
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown</error><system-err>invalid element state
+  (Session info: chrome=135.0.7049.42)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [be53cf4b1f01cbea233a94067d97cbaa, clearElement {id=f.E0C215B67A2D6431E66EF2EC319A04A2.d.57A585BF427F777847C3615A6CF442BE.e.143}]
+Capabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 135.0.7049.42, chrome: {chromedriverVersion: 135.0.7049.84 (6c019e560019..., userDataDir: C:/Users/SurbhiSingh/AppDat...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:57523}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:57523/devtoo..., se:cdpVersion: 135.0.7049.42, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on windows (be53cf4b1f01cbea233a94067d97cbaa)] -&gt; xpath: //div[text()='Search &amp; add fund']]
+Session ID: be53cf4b1f01cbea233a94067d97cbaa
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.Funds.FundsPageObject.addFunds(FundsPageObject.java:52)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Funds.Funds.click_AddFunds(Funds.java:53)&#13;
+✽.User add the funds(file:///C:/DMSFramework/dms-automation/src/test/resources/features/Funds/Funds.feature:78)&#13;
+</system-err></testcase></testsuite>

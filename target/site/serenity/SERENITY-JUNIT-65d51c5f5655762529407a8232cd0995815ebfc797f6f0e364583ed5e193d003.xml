@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="1" failures="0" name="Validate clicking on Restriction Version ID on Restriction listing screen should display correct Data" skipped="0" tests="1" time="37.45" timestamp="2025-04-11 06:33:54"><testcase name="Validate that terminate button should be NOT be visible for any other status than approved/inactive MA docs."><error message="Expected condition failed: waiting for DocumentCreateNewPageObject.DocumentStatus_Column_Input to be displayed (tried for 5 second(s) with 100 milliseconds interval)&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'&#10;Driver info: driver.version: unknown&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'&#10;Driver info: driver.version: unknown" type="org.openqa.selenium.TimeoutException">Expected condition failed: waiting for DocumentCreateNewPageObject.DocumentStatus_Column_Input to be displayed (tried for 5 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown</error><system-err>Expected condition failed: waiting for DocumentCreateNewPageObject.DocumentStatus_Column_Input to be displayed (tried for 5 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.Documents.DocumentCreateNewPageObject.selectDocumentStatus(DocumentCreateNewPageObject.java:1259)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.DocumentCreateNewPageStep.user_select_document_filter(DocumentCreateNewPageStep.java:719)&#13;
+</system-err></testcase></testsuite>

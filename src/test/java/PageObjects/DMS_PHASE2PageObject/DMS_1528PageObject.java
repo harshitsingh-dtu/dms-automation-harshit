@@ -160,7 +160,7 @@ public class DMS_1528PageObject extends PageObject{
             OrganisationDropdown.waitUntilVisible();
             Assert.assertTrue(OrganisationDropdown.isVisible());
             withAction().moveToElement(OrganisationDropdown).click().sendKeys(dataTable.get("Organisation Name")).pause(Duration.ofSeconds(2)).build().perform();
-            withAction().sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().sendKeys(Keys.BACK_SPACE).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         } catch (Exception e) {
             log.error("Unable to input Organisation Name-->" + e);
             Assert.fail();
@@ -258,23 +258,4 @@ public class DMS_1528PageObject extends PageObject{
         }
     }
 
-    public void reachEnforcementrulepage(){
-        try{
-            if (Alert_Message_for_ApprovalMatrix.getText().contains("Approval Matrix Not Found for Lei Name")){
-                List<WebElementFacade> elements = findAll("//div[@class='card']//*[name()='svg']");
-                int size = elements.size();
-                for(int begin=1;begin<=size;begin++){
-                    Crossbutton_for_RemoveParticipants_From_ApprovalSqquence.click();
-                }
-                withAction().pause(Duration.ofSeconds(3)).click();
-                Next_Button.click();
-                withAction().pause(Duration.ofSeconds(3)).click();
-                fornewdocument_text.waitUntilVisible();
-                fornewdocument_text.isVisible();
-            }
-        }catch (Exception e){
-            log.error("unable to reach Enforcement rule page" +e);
-            Assert.fail();
-        }
-    }
 }

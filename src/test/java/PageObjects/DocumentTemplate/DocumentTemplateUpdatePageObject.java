@@ -195,7 +195,9 @@ public class DocumentTemplateUpdatePageObject extends PageObject {
 
     public void validatedocdocumenttemplate(String TemplateName) {
         documenttemplatedropdown.click();
+        documenttemplatedropdown.clear();
         documenttemplatedropdown.sendKeys(TemplateName);
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         documenttemplatedropdown.sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertTrue(documenttemplateapproval.isDisplayed());

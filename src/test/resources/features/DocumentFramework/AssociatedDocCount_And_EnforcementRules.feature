@@ -47,7 +47,8 @@ Feature: Associated Doc Count validation
       |Lifecycle status    |Approved          |
     And User Click on edit icon then submit button
     Then User validates the Associated DNs tab
-    And user will click on next button and redirected to Enforcement rule tab
+    Then User clicks on Next button
+    And User validates the enforcement screen
     And User will select Enforcement rule for new document for amendment and for termination
       |For new document   |For amendment      |
       |Immediate          |Immediate       |
@@ -73,7 +74,8 @@ Feature: Associated Doc Count validation
       |EB Name             |3G Fund, L.P.     |
       |Lifecycle status    |Draft          |
     Then User clicks on edit icon
-    And user will click on next button and redirected to Enforcement rule tab
+    Then User clicks on Next button
+    And User validates the enforcement screen
     And User will select Enforcement rule for new document for amendment and for termination
       |For new document   |For amendment      |value |Duration |
       |Immediate          |Schedule        |1     |hour  |

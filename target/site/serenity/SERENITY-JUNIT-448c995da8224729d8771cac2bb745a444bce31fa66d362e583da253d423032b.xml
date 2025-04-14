@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="2" failures="3" name="Workflow for Product Group Validation" skipped="0" tests="9" time="523.41" timestamp="2025-04-11 07:10:03"><testcase name="User creates a template and validates Expand All button"/><testcase name="User opens an existing PG and validates Expand/Collapse All button"/><testcase name="User updates an existing PG and validates Expand/Collapse All button"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.ProductGroup.ProductGroupUpdatePageObject.clickProductGroupUpdate_btn(ProductGroupUpdatePageObject.java:81)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.ProductGroup.ProductGroupUpdatePageStep.clicks_on_update_button(ProductGroupUpdatePageStep.java:28)&#13;
+✽.Clicks on update button(file:///C:/DMSFramework/dms-automation/src/test/resources/features/ProductGroup/ProductGroupValidation.feature:59)&#13;
+</system-err></testcase><testcase name="User Validates if all rows are tried to be deleted then there should get warning message"/><testcase name="User creates a new document and verifies Expand/Collapse All functionality for Auth scope"><error message="Expected condition failed: waiting for DocumentCreateNewPageObject.AuthScope_tab to be displayed (tried for 5 second(s) with 100 milliseconds interval)&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'&#10;Driver info: driver.version: unknown&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'&#10;Driver info: driver.version: unknown" type="org.openqa.selenium.TimeoutException">Expected condition failed: waiting for DocumentCreateNewPageObject.AuthScope_tab to be displayed (tried for 5 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown</error><system-err>Expected condition failed: waiting for DocumentCreateNewPageObject.AuthScope_tab to be displayed (tried for 5 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.Documents.DocumentCreateNewPageObject.clickOnAuthScopeTab(DocumentCreateNewPageObject.java:837)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.DocumentCreateNewPageStep.user_click_on_Auth_Scope(DocumentCreateNewPageStep.java:402)&#13;
+</system-err></testcase><testcase name="Validates the expand All functionality when all attributes are already expanded of Draft Document (Run TC-2573 of DocumentCreation before this)"><error message="Expected condition failed: waiting for DocumentCreateNewPageObject.AuthScope_tab to be displayed (tried for 5 second(s) with 100 milliseconds interval)&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'&#10;Driver info: driver.version: unknown&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'&#10;Driver info: driver.version: unknown" type="org.openqa.selenium.TimeoutException">Expected condition failed: waiting for DocumentCreateNewPageObject.AuthScope_tab to be displayed (tried for 5 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown</error><system-err>Expected condition failed: waiting for DocumentCreateNewPageObject.AuthScope_tab to be displayed (tried for 5 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.Documents.DocumentCreateNewPageObject.clickOnAuthScopeTab(DocumentCreateNewPageObject.java:837)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.DocumentCreateNewPageStep.user_click_on_Auth_Scope(DocumentCreateNewPageStep.java:402)&#13;
+</system-err></testcase><testcase name="Validates the expand All functionality when some attributes are already expanded of Draft Document (Run TC-2574 of DocumentCreation before this)"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.Documents.DocumentCreateNewPageObject.clickOnOneExpandIcon(DocumentCreateNewPageObject.java:851)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.DocumentCreateNewPageStep.user_click_one_Expand_Icon(DocumentCreateNewPageStep.java:438)&#13;
+✽.User clicks on one Expand Icon and validates it(file:///C:/DMSFramework/dms-automation/src/test/resources/features/ProductGroup/ProductGroupValidation.feature:184)&#13;
+</system-err></testcase><testcase name="Validates the expand All functionality when some attributes are already expanded of Enforced Document"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.Documents.DocumentCreateNewPageObject.clickOnOneExpandIcon(DocumentCreateNewPageObject.java:851)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.DocumentCreateNewPageStep.user_click_one_Expand_Icon(DocumentCreateNewPageStep.java:438)&#13;
+✽.User clicks on one Expand Icon and validates it(file:///C:/DMSFramework/dms-automation/src/test/resources/features/ProductGroup/ProductGroupValidation.feature:208)&#13;
+</system-err></testcase><testcase name="User validates product group listing screen"/></testsuite>

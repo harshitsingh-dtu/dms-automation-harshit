@@ -31,6 +31,7 @@ Feature: Validating workflow for Single Edit Documents
       |OSTTRA|CITIGROUP INC.|CITIGROUP INC.|
     Then User validates the tabs on edit screen
 #    Then User performs approval workflow for the Single edit document and submit
+    Then User clicks on Next button
     Then User validates the enforcement screen
     Then User clicks on Next button
     Then User validates Document terms screen

@@ -23,8 +23,10 @@ public class FundsPageObject extends PageObject {
     Actions act=new Actions(getDriver());
     @FindBy(xpath = "//button[text()='+ Add Fund']")
     private List<WebElementFacade> AddFunds_Size;
-    @FindBy(xpath = "//button[text()='+ Add Fund']")
+    @FindBy(xpath = "(//button[text()='+ Add Fund'])[1]")
     private WebElementFacade AddFunds;
+    @FindBy(xpath = "(//button[text()='+ Add Fund'])[2]")
+    private WebElementFacade AddFundsClient2;
     @FindBy(xpath = "//div[text()='Search & add fund']")
     private WebElementFacade SearchFundBar;
     @FindBy(xpath = "//header[text()='Funds']")
@@ -37,6 +39,9 @@ public class FundsPageObject extends PageObject {
     private WebElementFacade saveButton;
     @FindBy(xpath = "//button[text()='Add']")
     private WebElementFacade Validate_AddButton;
+    @FindBy(xpath = "//div[text()='Funds updated successfully']")
+    private WebElementFacade FundsSuccessMessage;
+
 
     public void addFunds(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -47,6 +52,15 @@ public class FundsPageObject extends PageObject {
         SearchFundBar.clear();
         withAction().moveToElement(SearchFundBar).sendKeys(dataTable.get("Funds")).pause(Duration.ofSeconds(3)).build().perform();
         find(By.xpath("(//div[contains(text(),'"+dataTable.get("Funds")+"')])[1]")).click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        SearchFundBar.click();
+    }
+    public void removeFunds(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+
+        find(By.xpath("//header[text()='"+dataTable.get("Funds")+"']//..//following-sibling::button")).click();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         SearchFundBar.click();
     }
@@ -74,6 +88,7 @@ public class FundsPageObject extends PageObject {
         SearchFundBar.clear();
         withAction().moveToElement(SearchFundBar).sendKeys("Dummy_LEI").pause(Duration.ofSeconds(2)).build().perform();
         Validate_AddButton.waitUntilVisible();
+        SearchFundBar.click();
     }
 
 

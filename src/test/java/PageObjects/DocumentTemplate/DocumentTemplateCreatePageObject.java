@@ -314,6 +314,8 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
 
         withAction().pause(Duration.ofSeconds(3)).build().perform();
+        //Scroll the page to bottom
+        getJavascriptExecutorFacade().executeScript("window.scrollBy(0,150)");
         Ck_editor.waitUntilClickable().click();
         Ck_editor.clear();
         Ck_editor.sendKeys(dataTable.get("Content"));

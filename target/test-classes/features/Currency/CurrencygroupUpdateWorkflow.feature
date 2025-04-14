@@ -1,0 +1,155 @@
+@currencygroup @CurrencygroupValidationworkflow
+@Regression
+Feature: Workflow of Currency group update screen
+
+  @TC=1341 @TC=6138 @TC=6844 @Sanity
+  Scenario: User is able to create new currency group
+    Given User is on the Currency screen
+    When User go to create new group screen
+    And User types the group name
+      | group name    |
+      |Automation_Sanity_|
+    And User types the organization name
+      |organisation name|
+      |OSTTRA|
+    And User will search for the currency and select them
+      |currency list|
+      |BBD|
+      |CLF|
+      |KZT|
+    And User will submit the changes
+    Then User will check the notification for create currency group
+
+    @TC-1341 @TC=6138 @TC=6845 @TC=6846 @Sanity
+    Scenario: User is able to create new currency pair group
+    Given User is on the Currency pair screen
+    When User go to create new group screen
+    And User types the currency pair group name
+      | group name         |
+      | Automation_Sanity_pair_|
+    And User types the organization name
+      |organisation name|
+      |OSTTRA|
+    And User will search for the currency pair and select them
+      |currency list|
+      |AUD-DKK|
+      |USD-SEK|
+      |GPB-OMR|
+    And User will submit the changes
+    Then User will check the notification for create currency group
+
+  @TC-1342 @TC-6187
+  Scenario: User is able to remove all the currencies
+    Given User is one the currency group update screen
+      |search currency group|
+      |test_auto|
+    And Verify if the User is able to deselect all the currencies at the same time using 'Remove All'
+
+  @TC-1342 @TC-6187
+  Scenario: User is able to remove all the currencies pair
+    Given User is on the Currency pair screen
+    When User searches for the currency pair group
+      |group name|
+      |test_auto_pair_|
+    And User clicks on the update button for Currency
+    Then Verify if the User is able to deselect all the currencies at the same time using 'Remove All'
+
+  @TC-6191 @TC-6187
+  Scenario: User is able to update the currency group
+    Given User is on the Currency screen
+    When User searches for the currency group
+      |group name|
+      |test_auto_|
+    And User clicks on the update button for Currency
+    Then User will search for the currency and select them
+      |currency list|
+      |BTN|
+      |BWP|
+      |BYN|
+    And User will remove the currency after searching them
+      |remove currency list|
+      |BWP|
+      |BYN|
+    And User will submit the changes
+
+@TC-6191 @TC-6187
+  Scenario: User is able to update the currency pair group
+    Given User is on the Currency pair screen
+    When User searches for the currency pair group
+      |group name|
+      |test_auto_pair_|
+    And User clicks on the update button for Currency
+    Then User will search for the currency pair and select them
+      |currency list|
+      |AUD-COP|
+      |AUD-CZK|
+      |AUD-DKK|
+    And User will remove the currency pair after searching them
+      |remove currency list|
+      |AUD-CZK|
+      |AUD-DKK|
+    And User will submit the changes
+
+
+  @TC-1343 @TC-6152
+  Scenario: User is able to delete existing currency pair
+    Given User is on the Currency screen
+    When User searches for the currency group
+      |search currency group|
+      |test_auto_|
+    And User is able to delete the existing currency group
+
+  @TC-1343 @TC-6152
+  Scenario: User is able to delete existing currency pair
+    Given User is on the Currency pair screen
+    When User searches for the currency pair group
+      |group name|
+      | test_auto_pair_|
+    Then User is able to delete the existing currency pair group
+
+  @TC=6262
+  Scenario: User is able to create new currency group for Bullion trade
+    Given User is on the Currency screen
+    When User go to create new group screen
+    And User types the group name
+      | group name    |
+      |Test_Bullion_|
+    And User types the organization name
+      |organisation name|
+      |OSTTRA|
+    And User selects the Bullion checkbox
+    And User will search for the currency and select them
+      |currency list|
+      |XAG|
+      |XAU|
+      |XPD|
+    And User will submit the changes
+    Then User will check the notification for create currency group
+    Then User searches for the currency group
+      |search currency group|
+      |Test_Bullion_|
+    And User is able to delete the existing currency group
+
+  @TC=6262
+  Scenario: User is able to create new currency group Pair for Bullion trade
+    Given User is on the Currency pair screen
+    When User go to create new group screen
+    And User types the group name
+      | group name    |
+      |Test_Bullion_|
+    And User types the organization name
+      |organisation name|
+      |OSTTRA|
+    And User selects the Bullion checkbox
+    Then User will search for the currency pair and select them
+      |currency list|
+      |XPT-CAD|
+      |XPT-AUD|
+      |XPT-CHF|
+    And User will submit the changes
+    Then User will check the notification for create currency group
+    And User is on the Currency pair screen
+    Then User searches for the currency pair group
+      |group name|
+      |Test_Bullion_|
+    Then User is able to delete the existing currency pair group
