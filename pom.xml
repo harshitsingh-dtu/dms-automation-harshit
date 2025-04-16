@@ -34,6 +34,11 @@
       <scope>test</scope>
     </dependency>
     <dependency>
+      <groupId>de.taimos</groupId>
+      <artifactId>totp</artifactId>
+      <version>1.0</version>
+    </dependency>
+    <dependency>
       <groupId>net.serenity-bdd</groupId>
       <artifactId>serenity-cucumber</artifactId>
       <version>${serenity.version}</version>
