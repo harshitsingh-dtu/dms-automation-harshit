@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="1" failures="0" name="Validation of Total Record count on User Management Screen" skipped="0" tests="2" time="89.08" timestamp="2025-04-11 07:33:13"><testcase name="Validate text label updated to display 'Total record count"/><testcase name="Validate total number of records for filter"><error type="java.lang.reflect.InvocationTargetException"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.UserManagement.UserManagementEditDetailsPageObject.search_AllOrg(UserManagementEditDetailsPageObject.java:296)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.UserManagementStep.UserManagementEditDetailsValidationStep.User_will_search_for_the_Org(UserManagementEditDetailsValidationStep.java:48)&#13;
+</system-err></testcase></testsuite>

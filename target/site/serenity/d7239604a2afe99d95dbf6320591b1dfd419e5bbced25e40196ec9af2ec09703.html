@@ -190,7 +190,7 @@
         <div id="logo"><a href="index.html"><img src="images/serenity-logo.png" border="0"/></a></div>
         <div id="projectname-banner" style="float:right">
             <span class="projectname">
-                <span class="projecttitle">Serenity BDD Report</span>
+                <span class="projecttitle">ODC-QA Serenity project</span>
                 <span class="projectsubtitle"></span>
             </span>
         </div>
@@ -229,7 +229,7 @@
             <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
         </li>
     </ul>
-    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 18-03-2025 22:23:58</span>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 11-04-2025 20:03:34</span>
     <br style="clear:left"/>
 </div>
     <div class="clr"></div>
@@ -244,7 +244,7 @@
                         <td width="375px" valign="top">
                             <div class="test-count-summary">
                                 <div class="test-count-title">
-                                    4 tests
+                                    6 tests
 
                                      |
                                         <a href="d7239604a2afe99d95dbf6320591b1dfd419e5bbced25e40196ec9af2ec09703.csv" title="Download CSV"> <i class="bi bi-cloud-arrow-down"
@@ -317,46 +317,46 @@
                     <td>
                         <i class="bi bi-card-checklist"></i> Number of Scenarios
                     </td>
-                    <td>4</td>
+                    <td>6</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-caret-right"></i> Total Number of Test Cases
                     </td>
-                    <td>4</td>
+                    <td>6</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-flag-fill"></i> Tests Started
                     </td>
-                    <td>Mar 18, 2025 20:16:00</td>
+                    <td>Apr 11, 2025 18:00:08</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stop-circle"></i> Tests
                         Finished
                     </td>
-                    <td>Mar 18, 2025 20:20:51</td>
+                    <td>Apr 11, 2025 18:09:10</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stopwatch"></i> Total
                         Duration
                     </td>
-                    <td> 4m 50s</td>
+                    <td> 9m 2s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-trophy"></i> Fastest Test
                     </td>
-                    <td>35s</td>
+                    <td>44s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-skip-start"></i> Slowest
                         Test
                     </td>
-                    <td> 1m 23s</td>
+                    <td> 1m 37s</td>
                 </tr>
                 <tr scope="row">
                     <td>
@@ -370,7 +370,7 @@
                         <i class="bi bi-stopwatch-fill"></i> Total
                         Execution Time
                     </td>
-                    <td> 4m 9s</td>
+                    <td> 6m 13s</td>
                 </tr>
                 </tbody>
             </table>
@@ -402,41 +402,70 @@
                                                                         <tbody>
                                                                                 <tr>
                                                                                     <td>
-                                                                                            <a href="b0fa9546e51af2eb44b0beab8e8af4bd899824bdc19fa3bf9ea28e14135345a9.html"> Workflow for Delete Document</a>
+                                                                                            <a href="0425438fd9859ea67875a65183afc9aa3a2751bfa68f9cefa1d0ab4c39f7a8f7.html"> Workflow for Delete Document</a>
                                                                                     </td>
-                                                                                    <td>1</td>
+                                                                                    <td>3</td>
                                                                                     <td>Given User will go to Document screen
 Document page is visible and verified with Document Text
 When User clicks on Column Selection button
 And User will search for column, selects it if not already selected and validates the same on Document listing screen
 | Column Name |
-| PB-1 Legal Entity Name |
-| Client-1 Legal Entity Name |
-| EB-1 Legal Entity Name |
-And user will select Column Values on Document listing screen
-| Column Name | value |
-| PB-1 Legal Entity Name | OSTTRA |
-| EB-1 Legal Entity Name | CITIGROUP INC. |
-| Client-1 Legal Entity Name | CITIGROUP INC. |
-And User will click on delete icon from action column for the document
+| Created On (Local Time) |
+| Created On (UTC Time) |
 Then User clicks on Create New Document
+Then User select document type,acting as
+| Document Type | Acting As |
+| DN | PB |
 And User select the LEIs
 | Prime Broker 1 | OSTTRA |
-| EB 1 | CITIGROUP INC. |
-| Client 1 | CITIGROUP INC. |
+| EB 1 | 3G Fund, L.P. |
+| Client 1 | Osttra India Pvt Ltd |
 Then User clicks on Next button
 And User is able to see approval workflow tab
 And User clicks on General Terms Tab
 And User verifies Physically Settled Bullion is displayed
 And User clicks on Cancel button
+Then User applies filter of the current date for CreatedOn Local Time
 And user will select Column Values on Document listing screen
 | Column Name | value |
 | PB-1 Legal Entity Name | OSTTRA |
-| EB-1 Legal Entity Name | CITIGROUP INC. |
-| Client-1 Legal Entity Name | CITIGROUP INC. |
+| EB-1 Legal Entity Name | 3G Fund, L.P. |
+| Client-1 Legal Entity Name | Osttra India Pvt Ltd |
 And user validates the document is created
+Then User applies filter of the current date for CreatedOn UTC Time
+And user will select Column Values on Document listing screen
+| Column Name | value |
+| PB-1 Legal Entity Name | OSTTRA |
+| EB-1 Legal Entity Name | 3G Fund, L.P. |
+| Client-1 Legal Entity Name | Osttra India Pvt Ltd |
+And user validates the document is created
+Given User is on the all document screen
+Document page is visible and verified with Document Text
+And User will click on the Add Edit query button
+And User will be redirected to Add Edit query screen
+When User gives the unique query name on Add Edit screen
+| query name |
+| Automation_Query_test |
+And User clicks on Add query block
+And User selects the field operator and value
+| field | operator | value |
+| Created On (Local Time) | = | Current Date |
+| Created On (UTC Time) | = | Current Date |
+| Document Status | = | Draft |
+Then User clicks on Apply
+And validates query is applied successfully
+And user validates the document is created
+Given User will go to Document screen
+Document page is visible and verified with Document Text
+And user will select Column Values on Document listing screen
+| Column Name | value |
+| PB-1 Legal Entity Name | OSTTRA |
+| EB-1 Legal Entity Name | 3G Fund, L.P. |
+| Client-1 Legal Entity Name | Osttra India Pvt Ltd |
+And User will click on delete icon from action column for the document
+Then User Validates Document is deleted Notification
 </td>
-                                                                                    <td>1</td>
+                                                                                    <td>3</td>
                                                                                     <td>0%</td>
                                                                                     <td>
                                                                                             <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
@@ -446,7 +475,7 @@ And user validates the document is created
                                                                                                 <div class="progress-bar"
                                                                                                      role="progressbar"
                                                                                                      style="width: 100%; background-color: #fd938e"
-                                                                                                     aria-valuenow="1"
+                                                                                                     aria-valuenow="3"
                                                                                                      title="100% failure"
                                                                                                      aria-valuemin="0"
                                                                                                      aria-valuemax="100">
@@ -537,7 +566,7 @@ Then User clicks on Apply
 And User validates the documents are displayed with Physically bullion value as False
 </td>
                                                                                     <td>3</td>
-                                                                                    <td>0%</td>
+                                                                                    <td>33%</td>
                                                                                     <td>
                                                                                             <a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a>
                                                                                     </td>
@@ -545,17 +574,17 @@ And User validates the documents are displayed with Physically bullion value as 
                                                                                         <div class="progress">
                                                                                                 <div class="progress-bar"
                                                                                                      role="progressbar"
-                                                                                                     style="width: 66.666667%; background-color: #fd938e"
-                                                                                                     aria-valuenow="2"
-                                                                                                     title="67% failure"
+                                                                                                     style="width: 33.333333%; background-color: #b0cf73"
+                                                                                                     aria-valuenow="1"
+                                                                                                     title="33% success"
                                                                                                      aria-valuemin="0"
                                                                                                      aria-valuemax="100">
                                                                                                 </div>
                                                                                                 <div class="progress-bar"
                                                                                                      role="progressbar"
-                                                                                                     style="width: 33.333333%; background-color: #fe6c2d"
-                                                                                                     aria-valuenow="1"
-                                                                                                     title="33% error"
+                                                                                                     style="width: 66.666667%; background-color: #fe6c2d"
+                                                                                                     aria-valuenow="2"
+                                                                                                     title="67% error"
                                                                                                      aria-valuemin="0"
                                                                                                      aria-valuemax="100">
                                                                                                 </div>
@@ -582,15 +611,7 @@ And User validates the documents are displayed with Physically bullion value as 
                                                                             <a href="a0ace456df350117335ad374e8d62c0d8c978db868ea1469e0c5ba32aac965ea.html"><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> Assertion error</a>
                                                                         </td>
                                                                         <td><span
-                                                                                    class="badge failure-badge">2</span>
-                                                                        </td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td class="failure-color top-list-title">
-                                                                            <a href="5dc2ab949914ea069aeeda1f2dda73d0c5fdb6dc077982712627628033736c61.html"><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> Element should be enabled exception</a>
-                                                                        </td>
-                                                                        <td><span
-                                                                                    class="badge failure-badge">1</span>
+                                                                                    class="badge failure-badge">3</span>
                                                                         </td>
                                                                     </tr>
                                                                     <tr>
@@ -598,7 +619,7 @@ And User validates the documents are displayed with Physically bullion value as 
                                                                             <a href="172e12727961b501cc8105e2532245983091084b94be12a3273bf764867aee71.html"><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> Element click intercepted exception</a>
                                                                         </td>
                                                                         <td><span
-                                                                                    class="badge failure-badge">1</span>
+                                                                                    class="badge failure-badge">2</span>
                                                                         </td>
                                                                     </tr>
                                                                 </tbody>
@@ -610,7 +631,7 @@ And User validates the documents are displayed with Physically bullion value as 
                                                                 <tbody>
                                                                     <tr>
                                                                         <td class="failure-color top-list-title">
-                                                                            <a href="a111e8cad2348fcfc8bee6289c5f2f5dc6ee54fe3ac352436c24e220ce038ec3.html">User validates the GeneralTerms</a>
+                                                                            <a href="0425438fd9859ea67875a65183afc9aa3a2751bfa68f9cefa1d0ab4c39f7a8f7.html">Workflow for Delete Document</a>
                                                                         </td>
                                                                         <td>
                                                                             <span class="badge failure-badge">100%</span>
@@ -618,10 +639,10 @@ And User validates the documents are displayed with Physically bullion value as 
                                                                     </tr>
                                                                     <tr>
                                                                         <td class="failure-color top-list-title">
-                                                                            <a href="b0fa9546e51af2eb44b0beab8e8af4bd899824bdc19fa3bf9ea28e14135345a9.html">Workflow for Delete Document</a>
+                                                                            <a href="a111e8cad2348fcfc8bee6289c5f2f5dc6ee54fe3ac352436c24e220ce038ec3.html">User validates the GeneralTerms</a>
                                                                         </td>
                                                                         <td>
-                                                                            <span class="badge failure-badge">100%</span>
+                                                                            <span class="badge failure-badge">66%</span>
                                                                         </td>
                                                                     </tr>
                                                                 </tbody>
@@ -636,9 +657,9 @@ And User validates the documents are displayed with Physically bullion value as 
                     <div class="card">
                         <div class="card-body">
                             <div>
-                                    <a href="1d0c02fb9cb969bbd9e2f900ec6333e01b070c6fb5e26345e9374169cfab9e68.html">
-                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Regression&nbsp;&nbsp;&nbsp;4
+                                    <a href="bf617783033b9df0ee2459427ccc55b9ef810e58296cc08e35bc15896fd1b76b.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Reset Data&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="0e5df74ae48d26246d2a058276e20c4282dd65a3eb0b88b687d6451f7adc3635.html">
@@ -648,7 +669,12 @@ And User validates the documents are displayed with Physically bullion value as 
                                     </a>
                                     <a href="c5a28ffe74ce0252b6f0d7d5e5bff07cd24cdddcfb8f4b8b5d9e42adf35349a5.html">
                                     <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Document Delete&nbsp;&nbsp;&nbsp;1
+                                        <i class="bi bi-tag-fill"></i> Document Delete&nbsp;&nbsp;&nbsp;3
+                                    </span>
+                                    </a>
+                                    <a href="1d0c02fb9cb969bbd9e2f900ec6333e01b070c6fb5e26345e9374169cfab9e68.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Regression&nbsp;&nbsp;&nbsp;6
                                     </span>
                                     </a>
                                     <a href="50d89e12a7dcc93981aab5285e7cb19a2eb645595bb002131c2c1678da0b148d.html">
@@ -663,64 +689,29 @@ And User validates the documents are displayed with Physically bullion value as 
                         <div class="card-body">
                                 <h5 class="card-title">Tc</h5>
                             <div>
-                                    <a href="5f894c706bd6482025794aa4516464b6d4ad4cc6c9043b0ad42b02b9649d212f.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 2110&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
-                                    <a href="f4f992a65694415933aff752e5e03eda572b2a7ccd1f0dd0289d721d9fb0df06.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 2780&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
                                     <a href="a9216f47391f8601f9586ba3e5148f6c0b5952220a0aaf8954fbf29f4f19cfa9.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 2273&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
-                                    <a href="aadfa5cb1b93e4bfb7a222cce00ad04873f53e483b3a75d2db9c205f72347aad.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 2271&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
                                     <a href="c0d0087c6c6d4d01b3fb2d0ed5a8b7c0119574d1b59dfed0a0d0b111dd49074c.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 2205&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="c7578b9dd0d7939e87af06482f0781c557f7785ef173fef1e49ea50515bacc66.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 2778&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="bdeaa6132ae28018ff15a2eb09bcf8ee4bfcb077f8f8261d0216ec5860fc5ccb.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 2762&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
-                                    <a href="c17375461a27bd865cdd20b97017a25bf96ce705b09ce9faac82d96ab1263e25.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 2203&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
-                                    <a href="5011e09e105b0a0eaa8c24f82df78479e6883188a1fe37c06060e7869f131ec5.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 2764&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
                                     <a href="8c3682f69e57d94c1d1fb5380b2f94b9fd1c4c3893bea6e1aa07a8b168cc5733.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 2774&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
-                                    <a href="5ec34333cec0f7a149210c6400643800f7adf685d713e7997341ec2c04c0f564.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 6815&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
-                                    <a href="b4f0fed19511d72fd1c66a6c07f692806408fc70cc83d208f613866b35ad9bd0.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 2736&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="84d6ab62addcf6ce062b5f735f7e9e6e50691f0444b6f3c4d43f49d6135d03e0.html">
@@ -728,19 +719,124 @@ And User validates the documents are displayed with Physically bullion value as 
                                         <i class="bi bi-tag-fill"></i> 6821&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
-                                    <a href="6bd440387661d8ff2b81df0cb2407bae488f3229e01cfcf7175ff6410249f563.html">
+                                    <a href="70ed2cb7e7cabcb7ca878d334836543fedf872ccafb6f3652a2c455f985b9c03.html">
                                     <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 6833&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="6bd440387661d8ff2b81df0cb2407bae488f3229e01cfcf7175ff6410249f563.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 2738&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
-                                    <a href="e0854c2fd214e2be78c23ceebbed407f4e1ea5393e9fe032c260333df4b8baa9.html">
+                                    <a href="0fd7f87c9ae57a97cf3b4b4f186a6ce782c5dca2077a9fcf29858c14e7e4174b.html">
                                     <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 2272&nbsp;&nbsp;&nbsp;1
+                                        <i class="bi bi-tag-fill"></i> 6830&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="81770d87d2c9bb7cb2f863c52faf1d8091ae86327715f7e801c8ccb577b329e5.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 2270&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="54b0acff2694242b343b231699460ed3093fdb3e911a51ff08c30302088e223e.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 2206&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="d57d3962763335180b04bc521086173dd268851928f73cfdf0487ad07d7451b3.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 2779&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="bf938abbe2752d0ec29702010839dfb04d9ff01c5e421a8a829dcccdfcea977c.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 2767&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="77c7a57faa782ebc73a036b527cd8d81b98df9dff97df767f86c6c722360b3ab.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 6818&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="f40e8a842f8640a12d6949b5dbce03ae70a1824115c6718da743809e85cfd378.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 2202&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="f6402bc8c026a7c56b9769f5b4210498832e025f356c1b2d534e3985a15be75c.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 2763&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="1c0584cf80a8e02ae23912a45f332eed952fa5d9c97ce14709c343af7adb21bc.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 2759&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="74dd49e17b2a595af70bf97f5ef24db11d6924592ed0b0f86908b2b390ee229c.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 6228&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="efd82d2a6503307597bd27aa0e2ac902bf1d094f432b28389cdf6bda6553d981.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 6822&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="0779b9e9743fe13510a72f77ce240d94a4243fc3dbf3c8ed124eb51fc8563263.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 6834&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="5f894c706bd6482025794aa4516464b6d4ad4cc6c9043b0ad42b02b9649d212f.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 2110&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="f4f992a65694415933aff752e5e03eda572b2a7ccd1f0dd0289d721d9fb0df06.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 2780&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="aadfa5cb1b93e4bfb7a222cce00ad04873f53e483b3a75d2db9c205f72347aad.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 2271&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="c17375461a27bd865cdd20b97017a25bf96ce705b09ce9faac82d96ab1263e25.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 2203&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="5011e09e105b0a0eaa8c24f82df78479e6883188a1fe37c06060e7869f131ec5.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 2764&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="5ec34333cec0f7a149210c6400643800f7adf685d713e7997341ec2c04c0f564.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 6815&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="1cff74a8fbf2b5523f3df71d0479bd5d0cfb7ae5f600fd81bf651a22d26ea3f1.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 6827&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="18253c155e92a0c97fe610cf17572bcbdf6021339e2f7081c4a5566ac3611dd4.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 6831&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="b4f0fed19511d72fd1c66a6c07f692806408fc70cc83d208f613866b35ad9bd0.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 2736&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="e0854c2fd214e2be78c23ceebbed407f4e1ea5393e9fe032c260333df4b8baa9.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 2272&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="5972eae9b62daca855def123a18205fd6a1c6d53d1f0b48529d70a201dc6f385.html">
@@ -749,48 +845,13 @@ And User validates the documents are displayed with Physically bullion value as 
                                     </span>
                                     </a>
                                     <a href="834cf929b6921366c21f9bcd61673d8fb7bb1565e9c27e5c4971320126e28fb5.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 2765&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
-                                    <a href="54b0acff2694242b343b231699460ed3093fdb3e911a51ff08c30302088e223e.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 2206&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
-                                    <a href="d57d3962763335180b04bc521086173dd268851928f73cfdf0487ad07d7451b3.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 2779&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
-                                    <a href="bf938abbe2752d0ec29702010839dfb04d9ff01c5e421a8a829dcccdfcea977c.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 2767&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
                                     <a href="6c4cd9b493a252fad5153023851cc6d35ff6f968713ceab1838d0e3bb42be542.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 2204&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
-                                    <a href="77c7a57faa782ebc73a036b527cd8d81b98df9dff97df767f86c6c722360b3ab.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 6818&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
-                                    <a href="f40e8a842f8640a12d6949b5dbce03ae70a1824115c6718da743809e85cfd378.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 2202&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
-                                    <a href="f6402bc8c026a7c56b9769f5b4210498832e025f356c1b2d534e3985a15be75c.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 2763&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
-                                    <a href="1c0584cf80a8e02ae23912a45f332eed952fa5d9c97ce14709c343af7adb21bc.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 2759&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="459902d207e9478516c607d6c74b4bd2092cee252d26b82124c555be869cc136.html">
@@ -798,9 +859,21 @@ And User validates the documents are displayed with Physically bullion value as 
                                         <i class="bi bi-tag-fill"></i> 6820&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
-                                    <a href="efd82d2a6503307597bd27aa0e2ac902bf1d094f432b28389cdf6bda6553d981.html">
+                                    <a href="b6a82d800ddd119dbcb1596682057c5d08ee0629b90c9170afd37663a331a0c2.html">
                                     <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 6822&nbsp;&nbsp;&nbsp;1
+                                        <i class="bi bi-tag-fill"></i> 6832&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                                <h5 class="card-title">Us</h5>
+                            <div>
+                                    <a href="bf9761fce5a06df293444c5273bb0aa1abfa1300954a1fa5e99769f1042ca2e8.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> DMGS-3206&nbsp;&nbsp;&nbsp;3
                                     </span>
                                     </a>
                             </div>
@@ -810,14 +883,9 @@ And User validates the documents are displayed with Physically bullion value as 
                         <div class="card-body">
                                 <h5 class="card-title">Context</h5>
                             <div>
-                                    <a href="4b59ae6653aebba42755603f63edcc610e447dca4c5d6938ccdf5fe39dc86cdd.html">
+                                    <a href="59736924e81ea98f655ac8eba7cd96079d8d80131e0c4360daf32a724d0b38a0.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Microsoftedge&nbsp;&nbsp;&nbsp;4
-                                    </span>
-                                    </a>
-                                    <a href="0bdb81a5de601afc0a8f16a6397094c8e813e2c505072b5516e928db8e3f5202.html">
-                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Microsoftedge, Windows&nbsp;&nbsp;&nbsp;4
+                                        <i class="bi bi-tag-fill"></i> Chrome, Windows&nbsp;&nbsp;&nbsp;6
                                     </span>
                                     </a>
                             </div>
@@ -829,7 +897,7 @@ And User validates the documents are displayed with Physically bullion value as 
                             <div>
                                     <a href="d7239604a2afe99d95dbf6320591b1dfd419e5bbced25e40196ec9af2ec09703.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Dn&nbsp;&nbsp;&nbsp;4
+                                        <i class="bi bi-tag-fill"></i> Dn&nbsp;&nbsp;&nbsp;6
                                     </span>
                                     </a>
                             </div>
@@ -852,22 +920,22 @@ And User validates the documents are displayed with Physically bullion value as 
                     <td>
                         <i class="bi bi-card-checklist"></i> Number of Scenarios
                     </td>
-                    <td>4</td>
+                    <td>6</td>
                     <td>
                         <i class="bi bi-stopwatch"></i> Total
                         Duration
                     </td>
-                    <td> 4m 50s</td>
+                    <td> 9m 2s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-caret-right"></i> Total Number of Test Cases
                     </td>
-                    <td>4</td>
+                    <td>6</td>
                     <td>
                         <i class="bi bi-trophy"></i> Fastest Test
                     </td>
-                    <td>35s</td>
+                    <td>44s</td>
                 </tr>
                 <tr scope="row">
                     <td>
@@ -878,13 +946,13 @@ And User validates the documents are displayed with Physically bullion value as 
                         <i class="bi bi-skip-start"></i> Slowest
                         Test
                     </td>
-                    <td> 1m 23s</td>
+                    <td> 1m 37s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-flag-fill"></i> Tests Started
                     </td>
-                    <td>Mar 18, 2025 20:16:00</td>
+                    <td>Apr 11, 2025 18:00:08</td>
                     <td>
                         <i class="bi bi-stopwatch"></i> Average
                         Execution Time
@@ -896,12 +964,12 @@ And User validates the documents are displayed with Physically bullion value as 
                         <i class="bi bi-stop-circle"></i> Tests
                         Finished
                     </td>
-                    <td>Mar 18, 2025 20:20:51</td>
+                    <td>Apr 11, 2025 18:09:10</td>
                     <td>
                         <i class="bi bi-stopwatch-fill"></i> Total
                         Execution Time
                     </td>
-                    <td> 4m 9s</td>
+                    <td> 6m 13s</td>
                 </tr>
                 </tbody>
             </table>
@@ -926,14 +994,14 @@ And User validates the documents are displayed with Physically bullion value as 
                                                                 <tbody>
                                                                     <tr class="scenario-result FAILURE">
                                                                         <td>
-                                                                                <a href="b0fa9546e51af2eb44b0beab8e8af4bd899824bdc19fa3bf9ea28e14135345a9.html">Workflow for Delete Document</a>
+                                                                                <a href="0425438fd9859ea67875a65183afc9aa3a2751bfa68f9cefa1d0ab4c39f7a8f7.html">Workflow for Delete Document</a>
                                                                         </td>
-                                                                        <td data-order="User is able to delete a Document">
-                                                                                    <a href="d23c475fc14adb82a6061acb0e68296f1b25bd5c0bc1b61f557be3a637c09cfe.html">User is able to delete a Document</a>
+                                                                        <td data-order="User creates a Document & validate created on(Local time) and created on (UTC time) filters">
+                                                                                    <a href="80a27bd9c43a9aa64fb4c67829f9775a37a19d944c6cbf14feffe6db570ca20f.html">User creates a Document & validate created on(Local time) and created on (UTC time) filters</a>
                                                                         </td>
-                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
                                                                         </td>
-                                                                        <td>14</td>
+                                                                        <td>17</td>
                                                                         <td>Given User will go to Document screen
 When User clicks on Column Selection button
 And User will search for column, selects it if not already selected and validates the same on Document listing screen
@@ -941,59 +1009,136 @@ And User will search for column, selects it if not already selected and validate
 
 | Column Name |
 |---|
-| PB-1 Legal Entity Name |
-| Client-1 Legal Entity Name |
-| EB-1 Legal Entity Name |
+| Created On (Local Time) |
+| Created On (UTC Time) |
 
-And user will select Column Values on Document listing screen
-
-
-| Column Name | value |
-|---|---|
-| PB-1 Legal Entity Name | OSTTRA |
-| EB-1 Legal Entity Name | CITIGROUP INC. |
-| Client-1 Legal Entity Name | CITIGROUP INC. |
-
-And User will click on delete icon from action column for the document
 Then User clicks on Create New Document
+Then User select document type,acting as
+
+
+| Document Type | Acting As |
+|---|---|
+| DN | PB |
+
 And User select the LEIs
 
 
 | Prime Broker 1 | OSTTRA |
 |---|---|
-| EB 1 | CITIGROUP INC. |
-| Client 1 | CITIGROUP INC. |
+| EB 1 | 3G Fund, L.P. |
+| Client 1 | Osttra India Pvt Ltd |
 
 Then User clicks on Next button
 And User is able to see approval workflow tab
 And User clicks on General Terms Tab
 And User verifies Physically Settled Bullion is displayed
 And User clicks on Cancel button
+Then User applies filter of the current date for CreatedOn Local Time
 And user will select Column Values on Document listing screen
 
 
 | Column Name | value |
 |---|---|
 | PB-1 Legal Entity Name | OSTTRA |
-| EB-1 Legal Entity Name | CITIGROUP INC. |
-| Client-1 Legal Entity Name | CITIGROUP INC. |
+| EB-1 Legal Entity Name | 3G Fund, L.P. |
+| Client-1 Legal Entity Name | Osttra India Pvt Ltd |
+
+And user validates the document is created
+Then User applies filter of the current date for CreatedOn UTC Time
+And user will select Column Values on Document listing screen
+
+
+| Column Name | value |
+|---|---|
+| PB-1 Legal Entity Name | OSTTRA |
+| EB-1 Legal Entity Name | 3G Fund, L.P. |
+| Client-1 Legal Entity Name | Osttra India Pvt Ltd |
 
 And user validates the document is created
 </td>
-                                                                        <td data-order="1742309160">20:16:00</td>
-                                                                        <td>1m 16s</td>
+                                                                        <td data-order="1744374608">18:00:08</td>
+                                                                        <td>1m 21s</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
                                                                                     style="display:none">FAILURE</span>
                                                                         </td>
                                                                     </tr>
                                                                     <tr class="scenario-result FAILURE">
                                                                         <td>
+                                                                                <a href="0425438fd9859ea67875a65183afc9aa3a2751bfa68f9cefa1d0ab4c39f7a8f7.html">Workflow for Delete Document</a>
+                                                                        </td>
+                                                                        <td data-order="User creates an Add/Edit Query for CreatedOn Local & UTC Time">
+                                                                                    <a href="5fc7c260a1d8cc9d0e329c2c62a0abacb6ed911ed0bca5816bb48bd1895241eb.html">User creates an Add/Edit Query for CreatedOn Local & UTC Time</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
+                                                                        </td>
+                                                                        <td>9</td>
+                                                                        <td>Given User is on the all document screen
+And User will click on the Add Edit query button
+And User will be redirected to Add Edit query screen
+When User gives the unique query name on Add Edit screen
+
+
+| query name |
+|---|
+| Automation_Query_test |
+
+And User clicks on Add query block
+And User selects the field operator and value
+
+
+| field | operator | value |
+|---|---|---|
+| Created On (Local Time) | = | Current Date |
+| Created On (UTC Time) | = | Current Date |
+| Document Status | = | Draft |
+
+Then User clicks on Apply
+And validates query is applied successfully
+And user validates the document is created
+</td>
+                                                                        <td data-order="1744374689">18:01:29</td>
+                                                                        <td>45s 362ms</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                                    style="display:none">FAILURE</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result FAILURE">
+                                                                        <td>
+                                                                                <a href="0425438fd9859ea67875a65183afc9aa3a2751bfa68f9cefa1d0ab4c39f7a8f7.html">Workflow for Delete Document</a>
+                                                                        </td>
+                                                                        <td data-order="User is deleted the document">
+                                                                                    <a href="954368b03eb4a635f96534f53cac3e9c14c5046d3c3cf36cf640f2d0f2bcd290.html">User is deleted the document</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
+                                                                        </td>
+                                                                        <td>4</td>
+                                                                        <td>Given User will go to Document screen
+And user will select Column Values on Document listing screen
+
+
+| Column Name | value |
+|---|---|
+| PB-1 Legal Entity Name | OSTTRA |
+| EB-1 Legal Entity Name | 3G Fund, L.P. |
+| Client-1 Legal Entity Name | Osttra India Pvt Ltd |
+
+And User will click on delete icon from action column for the document
+Then User Validates Document is deleted Notification
+</td>
+                                                                        <td data-order="1744374735">18:02:15</td>
+                                                                        <td>48s 929ms</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                                    style="display:none">FAILURE</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result ERROR">
+                                                                        <td>
                                                                                 <a href="a111e8cad2348fcfc8bee6289c5f2f5dc6ee54fe3ac352436c24e220ce038ec3.html">User validates the GeneralTerms</a>
                                                                         </td>
                                                                         <td data-order="User validates the GeneralTerms dates & Notes">
-                                                                                    <a href="32c2863f6c1f574a674f44bf570cd7b5decc5ebcfd5dae23a5709e76b1a82c6f.html">User validates the GeneralTerms dates & Notes</a>
+                                                                                    <a href="696ccd4eccd438be5e031f6661551cc8096019995fe1fb8a9bd7ffaed8f4d529.html">User validates the GeneralTerms dates & Notes</a>
                                                                         </td>
-                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
                                                                         </td>
                                                                         <td>33</td>
                                                                         <td>Given User will go to Document screen
@@ -1056,10 +1201,10 @@ And User validate Common notes data in preview
 
 And User clicks on Cancel button
 </td>
-                                                                        <td data-order="1742309273">20:17:53</td>
-                                                                        <td>1m 23s</td>
-                                                                        <td><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
-                                                                                    style="display:none">FAILURE</span>
+                                                                        <td data-order="1744374952">18:05:52</td>
+                                                                        <td>1m 37s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
+                                                                                    style="display:none">ERROR</span>
                                                                         </td>
                                                                     </tr>
                                                                     <tr class="scenario-result ERROR">
@@ -1067,9 +1212,9 @@ And User clicks on Cancel button
                                                                                 <a href="a111e8cad2348fcfc8bee6289c5f2f5dc6ee54fe3ac352436c24e220ce038ec3.html">User validates the GeneralTerms</a>
                                                                         </td>
                                                                         <td data-order="User Validate "Physically Settled Bullion" filter in Dashboard">
-                                                                                    <a href="5223d4655ec123a2ecd864b67e983e1346e945fa64e728956ef1cdb29febc508.html">User Validate "Physically Settled Bullion" filter in Dashboard</a>
+                                                                                    <a href="44f699a12fa985b57b998174ae0aa603d649819df67d5ecd226f5fefd02aab37.html">User Validate "Physically Settled Bullion" filter in Dashboard</a>
                                                                         </td>
-                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
                                                                         </td>
                                                                         <td>7</td>
                                                                         <td>Given User will go to Document screen
@@ -1098,20 +1243,20 @@ Then user will select Column Values on Document listing screen
 
 And User validates the documents are displayed with Physically bullion value as False
 </td>
-                                                                        <td data-order="1742309358">20:19:18</td>
-                                                                        <td>54s 952ms</td>
+                                                                        <td data-order="1744375049">18:07:29</td>
+                                                                        <td>56s 567ms</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
                                                                                     style="display:none">ERROR</span>
                                                                         </td>
                                                                     </tr>
-                                                                    <tr class="scenario-result FAILURE">
+                                                                    <tr class="scenario-result SUCCESS">
                                                                         <td>
                                                                                 <a href="a111e8cad2348fcfc8bee6289c5f2f5dc6ee54fe3ac352436c24e220ce038ec3.html">User validates the GeneralTerms</a>
                                                                         </td>
                                                                         <td data-order="Validate user is able to make query for "Physically Settled Bullion"">
-                                                                                    <a href="c883199435e0b02e51cc4d42e6f43c01b15276e03867e70a6983681ec3a30ead.html">Validate user is able to make query for "Physically Settled Bullion"</a>
+                                                                                    <a href="c7efd5eaf7411b220ae6fa54ca04e57fa65cfab68f390ec4dd6023724370e4bd.html">Validate user is able to make query for "Physically Settled Bullion"</a>
                                                                         </td>
-                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
                                                                         </td>
                                                                         <td>13</td>
                                                                         <td>Given User will go to Document screen
@@ -1140,10 +1285,10 @@ And User selects the field operator and value
 Then User clicks on Apply
 And User validates the documents are displayed with Physically bullion value as False
 </td>
-                                                                        <td data-order="1742309415">20:20:15</td>
-                                                                        <td>35s 771ms</td>
-                                                                        <td><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
-                                                                                    style="display:none">FAILURE</span>
+                                                                        <td data-order="1744375106">18:08:26</td>
+                                                                        <td>44s 360ms</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                                    style="display:none">SUCCESS</span>
                                                                         </td>
                                                                     </tr>
                                                                 </tbody>
@@ -1168,9 +1313,9 @@ And User validates the documents are displayed with Physically bullion value as 
                     <div class="card">
                         <div class="card-body">
                             <div>
-                                    <a href="1d0c02fb9cb969bbd9e2f900ec6333e01b070c6fb5e26345e9374169cfab9e68.html">
-                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Regression&nbsp;&nbsp;&nbsp;4
+                                    <a href="bf617783033b9df0ee2459427ccc55b9ef810e58296cc08e35bc15896fd1b76b.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Reset Data&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="0e5df74ae48d26246d2a058276e20c4282dd65a3eb0b88b687d6451f7adc3635.html">
@@ -1180,7 +1325,12 @@ And User validates the documents are displayed with Physically bullion value as 
                                     </a>
                                     <a href="c5a28ffe74ce0252b6f0d7d5e5bff07cd24cdddcfb8f4b8b5d9e42adf35349a5.html">
                                     <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Document Delete&nbsp;&nbsp;&nbsp;1
+                                        <i class="bi bi-tag-fill"></i> Document Delete&nbsp;&nbsp;&nbsp;3
+                                    </span>
+                                    </a>
+                                    <a href="1d0c02fb9cb969bbd9e2f900ec6333e01b070c6fb5e26345e9374169cfab9e68.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Regression&nbsp;&nbsp;&nbsp;6
                                     </span>
                                     </a>
                                     <a href="50d89e12a7dcc93981aab5285e7cb19a2eb645595bb002131c2c1678da0b148d.html">
@@ -1195,64 +1345,29 @@ And User validates the documents are displayed with Physically bullion value as 
                         <div class="card-body">
                                 <h5 class="card-title">Tc</h5>
                             <div>
-                                    <a href="5f894c706bd6482025794aa4516464b6d4ad4cc6c9043b0ad42b02b9649d212f.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 2110&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
-                                    <a href="f4f992a65694415933aff752e5e03eda572b2a7ccd1f0dd0289d721d9fb0df06.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 2780&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
                                     <a href="a9216f47391f8601f9586ba3e5148f6c0b5952220a0aaf8954fbf29f4f19cfa9.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 2273&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
-                                    <a href="aadfa5cb1b93e4bfb7a222cce00ad04873f53e483b3a75d2db9c205f72347aad.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 2271&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
                                     <a href="c0d0087c6c6d4d01b3fb2d0ed5a8b7c0119574d1b59dfed0a0d0b111dd49074c.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 2205&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="c7578b9dd0d7939e87af06482f0781c557f7785ef173fef1e49ea50515bacc66.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 2778&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="bdeaa6132ae28018ff15a2eb09bcf8ee4bfcb077f8f8261d0216ec5860fc5ccb.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 2762&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
-                                    <a href="c17375461a27bd865cdd20b97017a25bf96ce705b09ce9faac82d96ab1263e25.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 2203&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
-                                    <a href="5011e09e105b0a0eaa8c24f82df78479e6883188a1fe37c06060e7869f131ec5.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 2764&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
                                     <a href="8c3682f69e57d94c1d1fb5380b2f94b9fd1c4c3893bea6e1aa07a8b168cc5733.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 2774&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
-                                    <a href="5ec34333cec0f7a149210c6400643800f7adf685d713e7997341ec2c04c0f564.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 6815&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
-                                    <a href="b4f0fed19511d72fd1c66a6c07f692806408fc70cc83d208f613866b35ad9bd0.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 2736&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="84d6ab62addcf6ce062b5f735f7e9e6e50691f0444b6f3c4d43f49d6135d03e0.html">
@@ -1260,19 +1375,124 @@ And User validates the documents are displayed with Physically bullion value as 
                                         <i class="bi bi-tag-fill"></i> 6821&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
-                                    <a href="6bd440387661d8ff2b81df0cb2407bae488f3229e01cfcf7175ff6410249f563.html">
+                                    <a href="70ed2cb7e7cabcb7ca878d334836543fedf872ccafb6f3652a2c455f985b9c03.html">
                                     <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 6833&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="6bd440387661d8ff2b81df0cb2407bae488f3229e01cfcf7175ff6410249f563.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 2738&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
-                                    <a href="e0854c2fd214e2be78c23ceebbed407f4e1ea5393e9fe032c260333df4b8baa9.html">
+                                    <a href="0fd7f87c9ae57a97cf3b4b4f186a6ce782c5dca2077a9fcf29858c14e7e4174b.html">
                                     <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 2272&nbsp;&nbsp;&nbsp;1
+                                        <i class="bi bi-tag-fill"></i> 6830&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="81770d87d2c9bb7cb2f863c52faf1d8091ae86327715f7e801c8ccb577b329e5.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 2270&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="54b0acff2694242b343b231699460ed3093fdb3e911a51ff08c30302088e223e.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 2206&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="d57d3962763335180b04bc521086173dd268851928f73cfdf0487ad07d7451b3.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 2779&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="bf938abbe2752d0ec29702010839dfb04d9ff01c5e421a8a829dcccdfcea977c.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 2767&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="77c7a57faa782ebc73a036b527cd8d81b98df9dff97df767f86c6c722360b3ab.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 6818&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="f40e8a842f8640a12d6949b5dbce03ae70a1824115c6718da743809e85cfd378.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 2202&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="f6402bc8c026a7c56b9769f5b4210498832e025f356c1b2d534e3985a15be75c.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 2763&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="1c0584cf80a8e02ae23912a45f332eed952fa5d9c97ce14709c343af7adb21bc.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 2759&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="74dd49e17b2a595af70bf97f5ef24db11d6924592ed0b0f86908b2b390ee229c.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 6228&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="efd82d2a6503307597bd27aa0e2ac902bf1d094f432b28389cdf6bda6553d981.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 6822&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="0779b9e9743fe13510a72f77ce240d94a4243fc3dbf3c8ed124eb51fc8563263.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 6834&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="5f894c706bd6482025794aa4516464b6d4ad4cc6c9043b0ad42b02b9649d212f.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 2110&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="f4f992a65694415933aff752e5e03eda572b2a7ccd1f0dd0289d721d9fb0df06.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 2780&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="aadfa5cb1b93e4bfb7a222cce00ad04873f53e483b3a75d2db9c205f72347aad.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 2271&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="c17375461a27bd865cdd20b97017a25bf96ce705b09ce9faac82d96ab1263e25.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 2203&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="5011e09e105b0a0eaa8c24f82df78479e6883188a1fe37c06060e7869f131ec5.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 2764&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="5ec34333cec0f7a149210c6400643800f7adf685d713e7997341ec2c04c0f564.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 6815&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="1cff74a8fbf2b5523f3df71d0479bd5d0cfb7ae5f600fd81bf651a22d26ea3f1.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 6827&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="18253c155e92a0c97fe610cf17572bcbdf6021339e2f7081c4a5566ac3611dd4.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 6831&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="b4f0fed19511d72fd1c66a6c07f692806408fc70cc83d208f613866b35ad9bd0.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 2736&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="e0854c2fd214e2be78c23ceebbed407f4e1ea5393e9fe032c260333df4b8baa9.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 2272&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="5972eae9b62daca855def123a18205fd6a1c6d53d1f0b48529d70a201dc6f385.html">
@@ -1281,48 +1501,13 @@ And User validates the documents are displayed with Physically bullion value as 
                                     </span>
                                     </a>
                                     <a href="834cf929b6921366c21f9bcd61673d8fb7bb1565e9c27e5c4971320126e28fb5.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 2765&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
-                                    <a href="54b0acff2694242b343b231699460ed3093fdb3e911a51ff08c30302088e223e.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 2206&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
-                                    <a href="d57d3962763335180b04bc521086173dd268851928f73cfdf0487ad07d7451b3.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 2779&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
-                                    <a href="bf938abbe2752d0ec29702010839dfb04d9ff01c5e421a8a829dcccdfcea977c.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 2767&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
                                     <a href="6c4cd9b493a252fad5153023851cc6d35ff6f968713ceab1838d0e3bb42be542.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 2204&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
-                                    <a href="77c7a57faa782ebc73a036b527cd8d81b98df9dff97df767f86c6c722360b3ab.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 6818&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
-                                    <a href="f40e8a842f8640a12d6949b5dbce03ae70a1824115c6718da743809e85cfd378.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 2202&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
-                                    <a href="f6402bc8c026a7c56b9769f5b4210498832e025f356c1b2d534e3985a15be75c.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 2763&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
-                                    <a href="1c0584cf80a8e02ae23912a45f332eed952fa5d9c97ce14709c343af7adb21bc.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 2759&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="459902d207e9478516c607d6c74b4bd2092cee252d26b82124c555be869cc136.html">
@@ -1330,9 +1515,21 @@ And User validates the documents are displayed with Physically bullion value as 
                                         <i class="bi bi-tag-fill"></i> 6820&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
-                                    <a href="efd82d2a6503307597bd27aa0e2ac902bf1d094f432b28389cdf6bda6553d981.html">
+                                    <a href="b6a82d800ddd119dbcb1596682057c5d08ee0629b90c9170afd37663a331a0c2.html">
                                     <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 6822&nbsp;&nbsp;&nbsp;1
+                                        <i class="bi bi-tag-fill"></i> 6832&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                                <h5 class="card-title">Us</h5>
+                            <div>
+                                    <a href="bf9761fce5a06df293444c5273bb0aa1abfa1300954a1fa5e99769f1042ca2e8.html">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> DMGS-3206&nbsp;&nbsp;&nbsp;3
                                     </span>
                                     </a>
                             </div>
@@ -1342,14 +1539,9 @@ And User validates the documents are displayed with Physically bullion value as 
                         <div class="card-body">
                                 <h5 class="card-title">Context</h5>
                             <div>
-                                    <a href="4b59ae6653aebba42755603f63edcc610e447dca4c5d6938ccdf5fe39dc86cdd.html">
+                                    <a href="59736924e81ea98f655ac8eba7cd96079d8d80131e0c4360daf32a724d0b38a0.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Microsoftedge&nbsp;&nbsp;&nbsp;4
-                                    </span>
-                                    </a>
-                                    <a href="0bdb81a5de601afc0a8f16a6397094c8e813e2c505072b5516e928db8e3f5202.html">
-                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Microsoftedge, Windows&nbsp;&nbsp;&nbsp;4
+                                        <i class="bi bi-tag-fill"></i> Chrome, Windows&nbsp;&nbsp;&nbsp;6
                                     </span>
                                     </a>
                             </div>
@@ -1361,7 +1553,7 @@ And User validates the documents are displayed with Physically bullion value as 
                             <div>
                                     <a href="d7239604a2afe99d95dbf6320591b1dfd419e5bbced25e40196ec9af2ec09703.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Dn&nbsp;&nbsp;&nbsp;4
+                                        <i class="bi bi-tag-fill"></i> Dn&nbsp;&nbsp;&nbsp;6
                                     </span>
                                     </a>
                             </div>
@@ -1415,7 +1607,7 @@ And User validates the documents are displayed with Physically bullion value as 
             datasets: [{
                 label: 'Test Results',
                 fill: false,
-                data: [0,0,0,0,0,3,1,0],
+                data: [1,0,0,0,0,3,2,0],
                 backgroundColor: ['rgba(153,204,51,0.5)','rgba(165, 199, 238, 0.5)','rgba(168, 168, 168, 0.5)','rgba(238, 224, 152, 0.75)','rgba(255, 153, 102, 0.5)','rgba(255, 22, 49, 0.5)','rgba(255, 97, 8, 0.5)','rgba(255, 104, 255, 0.5)','rgba(83, 50, 168, 0.5)'],
                 borderColor: ['rgba(153,204,51,1)','rgba(165, 199, 238, 1)','rgba(168, 168, 168, 1)','rgba(238, 224, 152, 1)','rgba(255, 153, 102, 1)','rgba(255, 22, 49, 1)','rgba(255, 97, 8, 1)','rgba(255, 104, 255, 1)','rgba(83, 50, 168, 1)'],
                 borderWidth: 1,
@@ -1466,7 +1658,7 @@ And User validates the documents are displayed with Physically bullion value as 
                         ctx.font = fontSize + "em sans-serif";
                         ctx.textBaseline = "middle";
 
-                        var text = " "
+                        var text = "17%"
                         textX = 10 + Math.round((width - ctx.measureText(text).width) / 2);
                         textY = (height / 2) - 40;
 
@@ -1511,7 +1703,7 @@ And User validates the documents are displayed with Physically bullion value as 
             datasets: [
                 {
                     label: 'Automated',
-                    data: [0,0,0,0,0,3,1,0],
+                    data: [1,0,0,0,0,3,2,0],
                     backgroundColor: ['rgba(153,204,51,0.5)','rgba(165, 199, 238, 0.5)','rgba(168, 168, 168, 0.5)','rgba(238, 224, 152, 0.75)','rgba(255, 153, 102, 0.5)','rgba(255, 22, 49, 0.5)','rgba(255, 97, 8, 0.5)','rgba(255, 104, 255, 0.5)','rgba(83, 50, 168, 0.5)'],
                     borderColor: ['rgba(153,204,51,1)','rgba(165, 199, 238, 1)','rgba(168, 168, 168, 1)','rgba(238, 224, 152, 1)','rgba(255, 153, 102, 1)','rgba(255, 22, 49, 1)','rgba(255, 97, 8, 1)','rgba(255, 104, 255, 1)','rgba(83, 50, 168, 1)'],
                     borderWidth: 1
@@ -1594,7 +1786,7 @@ And User validates the documents are displayed with Physically bullion value as 
             datasets: [{
                 label: 'Number of tests per duration',
                 fill: false,
-                data: ['0','0','0','2','2','0','0','0'],
+                data: ['0','0','0','4','2','0','0','0'],
                 backgroundColor: 'rgba(83, 146, 255,0.5)',
                 borderColor: 'rgba(83, 146, 255, 1)',
             }]
@@ -1659,7 +1851,7 @@ And User validates the documents are displayed with Physically bullion value as 
             {
                 title: 'Workflow for Delete Document',
                 result: 'FAILURE',
-                link: "b0fa9546e51af2eb44b0beab8e8af4bd899824bdc19fa3bf9ea28e14135345a9.html"
+                link: "0425438fd9859ea67875a65183afc9aa3a2751bfa68f9cefa1d0ab4c39f7a8f7.html"
             },
             {
                 title: 'User validates the GeneralTerms',
@@ -1677,16 +1869,6 @@ And User validates the documents are displayed with Physically bullion value as 
                 link: "#"
             },
             {
-                title: 'Associated Doc Count validation',
-                result: 'SUCCESS',
-                link: "71fb6fc736800ea2af7c20418663f4106551e4a5280ae6f86364f765486a8925.html"
-            },
-            {
-                title: 'Workflow for Create,Edit,Delete Document FrameWork',
-                result: 'SUCCESS',
-                link: "228b44967fc660a766e745808e737ce860fac8adf411635945f195fa760ebbfe.html"
-            },
-            {
                 title: 'Workflow for Basic filtering of Document page',
                 result: 'SUCCESS',
                 link: "24f5701cd9b094dfe3f5a38083def13bb924346c62dc5544f4218268211b5b11.html"
@@ -1702,6 +1884,16 @@ And User validates the documents are displayed with Physically bullion value as 
                 link: "8124d16ca50a5375e5848c775c7335c6d284ae70f795364a7db62f85495f9752.html"
             },
             {
+                title: 'Create Document via API',
+                result: 'SUCCESS',
+                link: "#"
+            },
+            {
+                title: 'Validating Funds Functionality',
+                result: 'SUCCESS',
+                link: "1efd90fb553c35d704258e816264c3c54024a24c0b63fbee3e8d95ed41d606a2.html"
+            },
+            {
                 title: 'Validate Revised side menu',
                 result: 'SUCCESS',
                 link: "1fbb27f4594c085acc9bcf499fe6e4ac81c4ea1b9a1599b463279508058428bb.html"
@@ -1715,6 +1907,11 @@ And User validates the documents are displayed with Physically bullion value as 
                 title: 'Validation for Query Builder',
                 result: 'SUCCESS',
                 link: "cd47eadf4067cf6bb54fe536ac7a2906827344f7df90b0680a60b8ca2c9b53f3.html"
+            },
+            {
+                title: 'Workflow for Create,Edit,Delete Document FrameWork & validating the Notification',
+                result: 'SUCCESS',
+                link: "292e2ef3061e6598e2936f3419449a51c3d40fb803e1ffd94d09326ddcd055f9.html"
             },
             {
                 title: 'Validate clicking on Restriction Version ID on Restriction listing screen should display correct Data',
@@ -1782,6 +1979,16 @@ And User validates the documents are displayed with Physically bullion value as 
                 link: "318cd978e2c7e9a9a8559d00ab815c0a8addcb2684b7ee8b7a447b9c683dc170.html"
             },
             {
+                title: 'Associated Doc Count validation',
+                result: 'SUCCESS',
+                link: "b2491926229db1ebc9a320dc134d341696dff77f69563fca3f90c088298b0a3d.html"
+            },
+            {
+                title: 'Validating Approval Agreements Screens and Functionality',
+                result: 'SUCCESS',
+                link: "#"
+            },
+            {
                 title: 'Validate one time data exists or not',
                 result: 'SUCCESS',
                 link: "#"
@@ -1800,11 +2007,6 @@ And User validates the documents are displayed with Physically bullion value as 
                 title: 'Total Record count should be visible on Groups & Template',
                 result: 'SUCCESS',
                 link: "014a1162402023e485327156d97433d2d035d8cd474f98d6eb4e9432db77e1bb.html"
-            },
-            {
-                title: 'Document template update workflows',
-                result: 'SUCCESS',
-                link: "b4ba6b018efc26ba5256237729aa3814a0fb7f2ba56315dcd0ecf7d83227fa10.html"
             },
             {
                 title: 'Functionality',
@@ -1843,14 +2045,15 @@ And User validates the documents are displayed with Physically bullion value as 
                 'User validates the GeneralTerms',
                 'Validation of Total Record count on Organisation',
                 'Validation of USP rider flow',
-                'Associated Doc Count validation',
-                'Workflow for Create,Edit,Delete Document FrameWork',
                 'Workflow for Basic filtering of Document page',
                 'Workflow for Product Group Validation',
                 'Workflow for Create,Edit,Delete Document FrameWork (Uses MR @DraftDF)',
+                'Create Document via API',
+                'Validating Funds Functionality',
                 'Validate Revised side menu',
                 'Validating workflow for Single Edit Documents',
                 'Validation for Query Builder',
+                'Workflow for Create,Edit,Delete Document FrameWork & validating the Notification',
                 'Validate clicking on Restriction Version ID on Restriction listing screen should display correct Data',
                 'Workflows for create screen of Approval matrix',
                 'Validation of Total Record Count for Document Dashboard',
@@ -1864,11 +2067,12 @@ And User validates the documents are displayed with Physically bullion value as 
                 'Validation workflows for Approval matrix listing page',
                 'Validation of USP rider creation',
                 'Validate renaming of MA to Document Framework',
+                'Associated Doc Count validation',
+                'Validating Approval Agreements Screens and Functionality',
                 'Validate one time data exists or not',
                 'Workflow for Approval Groups Validation',
                 'User Management validation workflows for listing screen',
                 'Total Record count should be visible on Groups & Template',
-                'Document template update workflows',
                 'Functionality',
                 'Validation of Total Record count on BulkEdit',
                 'Document template create new template workflows',
@@ -1879,42 +2083,42 @@ And User validates the documents are displayed with Physically bullion value as 
             datasets: [
                 {
                     label: ['Passing Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(153,204,51,0.5)' ]
                 },
                 {
                     label: ['Pending Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(165, 199, 238, 0.5)' ]
                 },
                 {
                     label: ['Ignored Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(168, 168, 168, 0.5)' ]
                 },
                 {
                     label: ['Skipped Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(238, 224, 152, 0.75)' ]
                 },
                 {
                     label: ['Aborted Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(255, 153, 102, 0.5)' ]
                 },
                 {
                     label: ['Failed Tests'],
-                    data: [1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(255, 22, 49, 0.5)' ]
                 },
                 {
                     label: ['Errors'],
-                    data: [0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(255, 97, 8, 0.5)' ]
                 },
                 {
                     label: ['Compromised Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(255, 104, 255, 0.5)' ]
                 },
             ]

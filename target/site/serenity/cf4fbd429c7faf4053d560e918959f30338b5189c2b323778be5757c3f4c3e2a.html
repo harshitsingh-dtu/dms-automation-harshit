@@ -190,7 +190,7 @@
         <div id="logo"><a href="index.html"><img src="images/serenity-logo.png" border="0"/></a></div>
         <div id="projectname-banner" style="float:right">
             <span class="projectname">
-                <span class="projecttitle">Serenity BDD Report</span>
+                <span class="projecttitle">ODC-QA Serenity project</span>
                 <span class="projectsubtitle"></span>
             </span>
         </div>
@@ -229,7 +229,7 @@
             <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
         </li>
     </ul>
-    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 18-03-2025 22:24:01</span>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 11-04-2025 20:03:42</span>
     <br style="clear:left"/>
 </div>
     <div class="clr"></div>
@@ -244,7 +244,7 @@
                         <td width="375px" valign="top">
                             <div class="test-count-summary">
                                 <div class="test-count-title">
-                                    12 tests
+                                    11 tests
 
                                      |
                                         <a href="cf4fbd429c7faf4053d560e918959f30338b5189c2b323778be5757c3f4c3e2a.csv" title="Download CSV"> <i class="bi bi-cloud-arrow-down"
@@ -317,60 +317,60 @@
                     <td>
                         <i class="bi bi-card-checklist"></i> Number of Scenarios
                     </td>
-                    <td>12</td>
+                    <td>11</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-caret-right"></i> Total Number of Test Cases
                     </td>
-                    <td>12</td>
+                    <td>11</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-flag-fill"></i> Tests Started
                     </td>
-                    <td>Mar 18, 2025 19:29:41</td>
+                    <td>Apr 11, 2025 17:15:39</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stop-circle"></i> Tests
                         Finished
                     </td>
-                    <td>Mar 18, 2025 22:14:28</td>
+                    <td>Apr 11, 2025 19:55:04</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stopwatch"></i> Total
                         Duration
                     </td>
-                    <td> 2h  44m 47s</td>
+                    <td> 2h  39m 24s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-trophy"></i> Fastest Test
                     </td>
-                    <td>35s</td>
+                    <td>40s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-skip-start"></i> Slowest
                         Test
                     </td>
-                    <td> 2m 23s</td>
+                    <td> 2m 10s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stopwatch"></i> Average
                         Execution Time
                     </td>
-                    <td> 1m 15s</td>
+                    <td> 1m 7s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stopwatch-fill"></i> Total
                         Execution Time
                     </td>
-                    <td> 15m 2s</td>
+                    <td> 12m 22s</td>
                 </tr>
                 </tbody>
             </table>
@@ -465,7 +465,7 @@ Then clicks on next
 And user is redirected to second screen for new approval screen
 And User will search for the users to be added and add them
 | user |
-| surbhi.singh2+osttra@osttra.com |
+| surbhi.singh2@osttra.com |
 And User will submit the changes after adding users to the approval group
 And Validates User added successfully notification and lands on approval group page
 Then User validates for the Approval group name
@@ -478,17 +478,17 @@ Then User will click on Submit Button
 And Validates User removed successfully notification and lands on approval group page
 </td>
                                                                                     <td>1</td>
-                                                                                    <td>0%</td>
+                                                                                    <td>100%</td>
                                                                                     <td>
-                                                                                            <a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a>
+                                                                                            <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
                                                                                     </td>
                                                                                     <td>
                                                                                         <div class="progress">
                                                                                                 <div class="progress-bar"
                                                                                                      role="progressbar"
-                                                                                                     style="width: 100%; background-color: #fe6c2d"
+                                                                                                     style="width: 100%; background-color: #b0cf73"
                                                                                                      aria-valuenow="1"
-                                                                                                     title="100% error"
+                                                                                                     title="100% success"
                                                                                                      aria-valuemin="0"
                                                                                                      aria-valuemax="100">
                                                                                                 </div>
@@ -504,12 +504,13 @@ And Validates User removed successfully notification and lands on approval group
 And User will click on create new template button and get redirected to create new document template screen
 Then user will enter template name organisation name and Doctype
 | Template Name | Organisation Name | Doc Type |
-| Autotest | OSTTRA | 4 Way |
+| Autotest_4Way | OSTTRA | 4 Way |
 And user will click on next button and redirected Update screen of Template screen
 And user will able to see Document Template information and Approval Workflow tab Enforcement Rules tab Legal Terms tab Discard  button Save as Draft button Next button
 And user is able to see approval workflow tab and their respective information
 Then User will use drag and drop PB1 to approval Seq 1 in DF
-And user will click on next button and redirected to Enforcement rule tab
+Then User clicks on Next button
+And User validates the enforcement screen
 And User will select Enforcement rule for new document for amendment and for termination
 | For new document | For amendment | value | Duration |
 | Immediate | Schedule | 1 | hour |
@@ -517,20 +518,22 @@ Then User clicks on Next button
 Then User validates Document terms screen
 And user will be able to see no.of connected user and CK editor
 And User will click on the CK editor and type text into document content
+| Content |
+| Test for Document Terms |
 And User will click on Submit button and redirect to Document template listing screen
 </td>
                                                                                     <td>1</td>
-                                                                                    <td>100%</td>
+                                                                                    <td>0%</td>
                                                                                     <td>
-                                                                                            <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                                                                            <a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a>
                                                                                     </td>
                                                                                     <td>
                                                                                         <div class="progress">
                                                                                                 <div class="progress-bar"
                                                                                                      role="progressbar"
-                                                                                                     style="width: 100%; background-color: #b0cf73"
+                                                                                                     style="width: 100%; background-color: #fe6c2d"
                                                                                                      aria-valuenow="1"
-                                                                                                     title="100% success"
+                                                                                                     title="100% error"
                                                                                                      aria-valuemin="0"
                                                                                                      aria-valuemax="100">
                                                                                                 </div>
@@ -627,7 +630,7 @@ Then User validates the fields on the filter screen
                                                                 <tbody>
                                                                     <tr>
                                                                         <td class="error-color top-list-title">
-                                                                            <a href="969603a654f469abaa0b1329f030558b68dfd26948a74e5667f38486a662316b.html"><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> Timeout exception</a>
+                                                                            <a href="f1b3cc6f6d630bceda9bfdc81605339d8de7c3a6d0bccea26cac6939076ca32c.html"><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> Element not interactable exception</a>
                                                                         </td>
                                                                         <td><span
                                                                                     class="badge failure-badge">1</span>
@@ -635,7 +638,7 @@ Then User validates the fields on the filter screen
                                                                     </tr>
                                                                     <tr>
                                                                         <td class="failure-color top-list-title">
-                                                                            <a href="a0ace456df350117335ad374e8d62c0d8c978db868ea1469e0c5ba32aac965ea.html"><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> Assertion error</a>
+                                                                            <a href="5dc2ab949914ea069aeeda1f2dda73d0c5fdb6dc077982712627628033736c61.html"><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> Element should be enabled exception</a>
                                                                         </td>
                                                                         <td><span
                                                                                     class="badge failure-badge">1</span>
@@ -658,7 +661,7 @@ Then User validates the fields on the filter screen
                                                                 <tbody>
                                                                     <tr>
                                                                         <td class="failure-color top-list-title">
-                                                                            <a href="05efa00216f5c89092e792a18c3e4c24990e0f10e1c0391aaf8137d2359fbf35.html">Workflow for Create new Approval group</a>
+                                                                            <a href="438fac94b4efedf4b3e30ac9666da3dcf3d36874052722fd49de2680cb38f678.html">Document template create new template workflows</a>
                                                                         </td>
                                                                         <td>
                                                                             <span class="badge failure-badge">100%</span>
@@ -692,19 +695,14 @@ Then User validates the fields on the filter screen
                     <div class="card">
                         <div class="card-body">
                             <div>
-                                    <a href="6a41ed18cab2a172b8ee40c69d4a27812f54978194d081cee59c8409fc2a1a74.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Product Group Create Workflow&nbsp;&nbsp;&nbsp;1
+                                    <a href="e31aaf905baca5a133c136211b3f09b91dc18dfa90ef236f4559c0921f034f3a.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-198&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="83ccf939d9c86bc50ad94bbabdf8cac8f22c1d68c738802d22edcb3fa0d8e990.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-2596&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
-                                    <a href="0d541b1b40dfef40c1474101190c01d60363bc597b3d994d7ce779551142deef.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> TC-2697&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="b1accc3f58d57491b3ca6595126979d56a1f1d957cb4fa9612c103047f629a08.html">
@@ -713,28 +711,23 @@ Then User validates the fields on the filter screen
                                     </span>
                                     </a>
                                     <a href="bc5d79b2d1721a4b8a256019011c45a7c9973197db9f1891ec39f0ffc7cd3ba2.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-1761&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="7f8a65d6c6638e2facf2200e515348c5dbf3ec202621d3cb0acf2080e8421466.html">
-                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-1333&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
-                                    <a href="250089b86dac732f6d21d0f3f318b8af7de7bddf5f19c334be397304de986ddc.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Productgroup&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
                                     <a href="7a22ae3dba4f612811a037f2c7fd5a8af04b384a5e885f8d678bb63d21096c8b.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-6814&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
-                                    <a href="3e23fc111c26f5a4e5a7e449f2ce804f2397804adbcdb55d2d38bfd9103115b1.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> TC-2698&nbsp;&nbsp;&nbsp;1
+                                    <a href="42c15e58fc84882bd0f68e08b7cb4ee4b7954442b61f571524f09340d72c26e0.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-6761&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="4d4ca08921da2ac272229c8d3c56d978b93e097d4496a5e04f22194539376662.html">
@@ -743,7 +736,7 @@ Then User validates the fields on the filter screen
                                     </span>
                                     </a>
                                     <a href="7521ffb3c00a8087a72ce336fa9fa112e736854820c25f516bbab1048f465976.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-1760&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
@@ -758,7 +751,7 @@ Then User validates the fields on the filter screen
                                     </span>
                                     </a>
                                     <a href="f25ca1f3fd42d5d1b36fd839f28a9164dd9f3ccbd529fc548b6288532d64c887.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 1762&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
@@ -769,17 +762,22 @@ Then User validates the fields on the filter screen
                                     </a>
                                     <a href="cf4fbd429c7faf4053d560e918959f30338b5189c2b323778be5757c3f4c3e2a.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Sanity&nbsp;&nbsp;&nbsp;12
+                                        <i class="bi bi-tag-fill"></i> Sanity&nbsp;&nbsp;&nbsp;11
                                     </span>
                                     </a>
                                     <a href="d682fa47319597699978fb6fe64b2e647e9e2e5418476e7b9fc04755b6efe7b4.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-6807&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="1d0c02fb9cb969bbd9e2f900ec6333e01b070c6fb5e26345e9374169cfab9e68.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Regression&nbsp;&nbsp;&nbsp;12
+                                        <i class="bi bi-tag-fill"></i> Regression&nbsp;&nbsp;&nbsp;11
+                                    </span>
+                                    </a>
+                                    <a href="f588096525f3cd56568525e82b3e5191d47c158cc7ff7d6d492ca7bffcde19b7.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-196&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="a61f2adfa66d021e1054379777ee9da156c3663fe55e1e4e1f489268521c8322.html">
@@ -803,7 +801,7 @@ Then User validates the fields on the filter screen
                                     </span>
                                     </a>
                                     <a href="872fef3bdae2ae9117bd62648f2ee32b4d1ff741e4f11e86a462f6e18ffd8759.html">
-                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-1395&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
@@ -813,7 +811,7 @@ Then User validates the fields on the filter screen
                                     </span>
                                     </a>
                                     <a href="146ebb7d8006a257bf904a4e7e8c352c423a6a5cc9b92d2715902769f0973dfd.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 1763&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
@@ -832,8 +830,13 @@ Then User validates the fields on the filter screen
                                         <i class="bi bi-tag-fill"></i> TC-1565&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
-                                    <a href="f3332ea279b01355ee5d9a79f84de24617f60e053aad5499d2b4816cf71539ae.html">
+                                    <a href="559c5ec87a917d4d2e3a4d98f21b756aa8d6e47efd3fcd99cc0a60b10e2f9662.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-197&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="f3332ea279b01355ee5d9a79f84de24617f60e053aad5499d2b4816cf71539ae.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> Approval Group Create Workflow&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
@@ -853,7 +856,7 @@ Then User validates the fields on the filter screen
                                     </span>
                                     </a>
                                     <a href="d481f54536c52cf7656ab79eba2b11d58ef2f15a0b27ff1800f6e592752d6db6.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> Document Template Create Workflow&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
@@ -863,12 +866,12 @@ Then User validates the fields on the filter screen
                                     </span>
                                     </a>
                                     <a href="874f276e938abbe5c849899d908c8bc840932897c8ca51dbfa942f76a0ebd59d.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> Documenttemplate&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="15036158fdfd2a7ad4db0a985d3fbf4007c6e5e6c89d862b8afe76b4a302b0db.html">
-                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> Approval Group&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
@@ -895,7 +898,7 @@ Then User validates the fields on the filter screen
                                     </span>
                                     </a>
                                     <a href="ecb22199e96461a2fff4f491ea54f095a819d98ef8b1e74838c05e9909d9f3a4.html">
-                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 1389&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
@@ -910,8 +913,20 @@ Then User validates the fields on the filter screen
                                     </span>
                                     </a>
                                     <a href="2d965cc14a8ca24a6ed405573b889e1de69aa3934321d05bdaf04a6ef3fa3de2.html">
-                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 6105&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                                <h5 class="card-title">Us</h5>
+                            <div>
+                                    <a href="485e5b9ed44e183fe8b82510f24e2340ceb07d4d69ed45e9c6940770a2a3a204.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> DMGS-3163&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                             </div>
@@ -921,14 +936,9 @@ Then User validates the fields on the filter screen
                         <div class="card-body">
                                 <h5 class="card-title">Context</h5>
                             <div>
-                                    <a href="4b59ae6653aebba42755603f63edcc610e447dca4c5d6938ccdf5fe39dc86cdd.html">
+                                    <a href="59736924e81ea98f655ac8eba7cd96079d8d80131e0c4360daf32a724d0b38a0.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Microsoftedge&nbsp;&nbsp;&nbsp;12
-                                    </span>
-                                    </a>
-                                    <a href="0bdb81a5de601afc0a8f16a6397094c8e813e2c505072b5516e928db8e3f5202.html">
-                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Microsoftedge, Windows&nbsp;&nbsp;&nbsp;12
+                                        <i class="bi bi-tag-fill"></i> Chrome, Windows&nbsp;&nbsp;&nbsp;11
                                     </span>
                                     </a>
                             </div>
@@ -951,22 +961,22 @@ Then User validates the fields on the filter screen
                     <td>
                         <i class="bi bi-card-checklist"></i> Number of Scenarios
                     </td>
-                    <td>12</td>
+                    <td>11</td>
                     <td>
                         <i class="bi bi-stopwatch"></i> Total
                         Duration
                     </td>
-                    <td> 2h  44m 47s</td>
+                    <td> 2h  39m 24s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-caret-right"></i> Total Number of Test Cases
                     </td>
-                    <td>12</td>
+                    <td>11</td>
                     <td>
                         <i class="bi bi-trophy"></i> Fastest Test
                     </td>
-                    <td>35s</td>
+                    <td>40s</td>
                 </tr>
                 <tr scope="row">
                     <td>
@@ -977,30 +987,30 @@ Then User validates the fields on the filter screen
                         <i class="bi bi-skip-start"></i> Slowest
                         Test
                     </td>
-                    <td> 2m 23s</td>
+                    <td> 2m 10s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-flag-fill"></i> Tests Started
                     </td>
-                    <td>Mar 18, 2025 19:29:41</td>
+                    <td>Apr 11, 2025 17:15:39</td>
                     <td>
                         <i class="bi bi-stopwatch"></i> Average
                         Execution Time
                     </td>
-                    <td> 1m 15s</td>
+                    <td> 1m 7s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stop-circle"></i> Tests
                         Finished
                     </td>
-                    <td>Mar 18, 2025 22:14:28</td>
+                    <td>Apr 11, 2025 19:55:04</td>
                     <td>
                         <i class="bi bi-stopwatch-fill"></i> Total
                         Execution Time
                     </td>
-                    <td> 15m 2s</td>
+                    <td> 12m 22s</td>
                 </tr>
                 </tbody>
             </table>
@@ -1028,9 +1038,9 @@ Then User validates the fields on the filter screen
                                                                                 <a href="9b0d720a28da34003a0b11518a8327d5198d75eca34cc88b8172b68e1f6cdd08.html">Empty Approval group and approval matrix validations</a>
                                                                         </td>
                                                                         <td data-order="edit approval matrix and add the Approval Group - DN">
-                                                                                    <a href="31523fba02e5809a4d84a7e2c7af1f9c71b1bf0d25db5d4d07c156c576926664.html">edit approval matrix and add the Approval Group - DN</a>
+                                                                                    <a href="36eab608736406258ceceddbfb15dfff3291860b16d03d5fd455ea2691bf7398.html">edit approval matrix and add the Approval Group - DN</a>
                                                                         </td>
-                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
                                                                         </td>
                                                                         <td>11</td>
                                                                         <td>Given user is on approval matrix listing screen
@@ -1063,8 +1073,8 @@ And user will submit
 And user will click on Submit button of confirmation pop-up
 And user validates the approval matrix screen
 </td>
-                                                                        <td data-order="1742306381">19:29:41</td>
-                                                                        <td>1m 8s</td>
+                                                                        <td data-order="1744371939">17:15:39</td>
+                                                                        <td>1m 2s</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
                                                                                     style="display:none">SUCCESS</span>
                                                                         </td>
@@ -1074,9 +1084,9 @@ And user validates the approval matrix screen
                                                                                 <a href="9b0d720a28da34003a0b11518a8327d5198d75eca34cc88b8172b68e1f6cdd08.html">Empty Approval group and approval matrix validations</a>
                                                                         </td>
                                                                         <td data-order="User can remove approval groups from approval matrix">
-                                                                                    <a href="8abc3a443c80b6e5003c9fa148239d840a718c52275c29378dfa39805392764a.html">User can remove approval groups from approval matrix</a>
+                                                                                    <a href="ab817c8d21bfb550bfa558b959e619d3ac7c853684bcccfaa3306d9a8a6980d4.html">User can remove approval groups from approval matrix</a>
                                                                         </td>
-                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
                                                                         </td>
                                                                         <td>7</td>
                                                                         <td>Given user is on approval matrix listing screen
@@ -1099,20 +1109,20 @@ And user will submit
 And user will click on Submit button of confirmation pop-up
 And user validates the approval matrix screen
 </td>
-                                                                        <td data-order="1742306451">19:30:51</td>
-                                                                        <td>59s 207ms</td>
+                                                                        <td data-order="1744372002">17:16:42</td>
+                                                                        <td>58s 740ms</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
                                                                                     style="display:none">SUCCESS</span>
                                                                         </td>
                                                                     </tr>
-                                                                    <tr class="scenario-result ERROR">
+                                                                    <tr class="scenario-result SUCCESS">
                                                                         <td>
                                                                                 <a href="05efa00216f5c89092e792a18c3e4c24990e0f10e1c0391aaf8137d2359fbf35.html">Workflow for Create new Approval group</a>
                                                                         </td>
                                                                         <td data-order="User is able to create new approval group for 4-way and add user to it">
-                                                                                    <a href="a841fac7bf6f0fc5757de57f3d5d790a6dfe11ea519851a517922c2f1a5946f7.html">User is able to create new approval group for 4-way and add user to it</a>
+                                                                                    <a href="98ab214f206ffca513bc40c9db8d0cc6f9600e4c4a277b6a671b1bb7a3a22218.html">User is able to create new approval group for 4-way and add user to it</a>
                                                                         </td>
-                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
                                                                         </td>
                                                                         <td>13</td>
                                                                         <td>Given User is on create new approval group screen
@@ -1130,7 +1140,7 @@ And User will search for the users to be added and add them
 
 | user |
 |---|
-| surbhi.singh2+osttra@osttra.com |
+| surbhi.singh2@osttra.com |
 
 And User will submit the changes after adding users to the approval group
 And Validates User added successfully notification and lands on approval group page
@@ -1147,10 +1157,10 @@ Then User deletes the added user in the Approval Group
 Then User will click on Submit Button
 And Validates User removed successfully notification and lands on approval group page
 </td>
-                                                                        <td data-order="1742306803">19:36:43</td>
-                                                                        <td>1m 38s</td>
-                                                                        <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
-                                                                                    style="display:none">ERROR</span>
+                                                                        <td data-order="1744372351">17:22:31</td>
+                                                                        <td>1m 17s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
+                                                                                    style="display:none">SUCCESS</span>
                                                                         </td>
                                                                     </tr>
                                                                     <tr class="scenario-result SUCCESS">
@@ -1158,9 +1168,9 @@ And Validates User removed successfully notification and lands on approval group
                                                                                 <a href="#">Workflow of Currency group update screen</a>
                                                                         </td>
                                                                         <td data-order="User is able to create new currency group">
-                                                                                    <a href="74391996332a17d4072cfff07693dcb3b31ab8e10e3bb5bd5bfa3d79cf7f5445.html">User is able to create new currency group</a>
+                                                                                    <a href="933387f50a66c061513a681511f27ec661a1c0bf0f1c548afb81c0f201fb3988.html">User is able to create new currency group</a>
                                                                         </td>
-                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
                                                                         </td>
                                                                         <td>7</td>
                                                                         <td>Given User is on the Currency screen
@@ -1191,8 +1201,8 @@ And User will search for the currency and select them
 And User will submit the changes
 Then User will check the notification for create currency group
 </td>
-                                                                        <td data-order="1742307375">19:46:15</td>
-                                                                        <td>45s 164ms</td>
+                                                                        <td data-order="1744372904">17:31:44</td>
+                                                                        <td>52s 786ms</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
                                                                                     style="display:none">SUCCESS</span>
                                                                         </td>
@@ -1202,9 +1212,9 @@ Then User will check the notification for create currency group
                                                                                 <a href="#">Workflow of Currency group update screen</a>
                                                                         </td>
                                                                         <td data-order="User is able to create new currency pair group">
-                                                                                    <a href="33019747c68b0a46d43af94396a3fc9b83a9c591eae30da6a96dc7217016097e.html">User is able to create new currency pair group</a>
+                                                                                    <a href="3eba43beead07d67944c4d82d718542b75f9899cfa8dc1c4142919c0a0609783.html">User is able to create new currency pair group</a>
                                                                         </td>
-                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
                                                                         </td>
                                                                         <td>7</td>
                                                                         <td>Given User is on the Currency pair screen
@@ -1235,22 +1245,22 @@ And User will search for the currency pair and select them
 And User will submit the changes
 Then User will check the notification for create currency group
 </td>
-                                                                        <td data-order="1742307422">19:47:02</td>
-                                                                        <td>1m 6s</td>
+                                                                        <td data-order="1744372957">17:32:37</td>
+                                                                        <td>1m 5s</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
                                                                                     style="display:none">SUCCESS</span>
                                                                         </td>
                                                                     </tr>
-                                                                    <tr class="scenario-result SUCCESS">
+                                                                    <tr class="scenario-result ERROR">
                                                                         <td>
                                                                                 <a href="438fac94b4efedf4b3e30ac9666da3dcf3d36874052722fd49de2680cb38f678.html">Document template create new template workflows</a>
                                                                         </td>
                                                                         <td data-order="validate create new template functionality for Doc type 4 way">
-                                                                                    <a href="b07e2fc22714beca831dcd06c309faa6456add631d6b81846403d67f432bb3c0.html">validate create new template functionality for Doc type 4 way</a>
+                                                                                    <a href="f0d2501068e44a73e4c2f0aa34c6a9328975a01cc68ac3f1ee417be293391e53.html">validate create new template functionality for Doc type 4 way</a>
                                                                         </td>
-                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
                                                                         </td>
-                                                                        <td>14</td>
+                                                                        <td>15</td>
                                                                         <td>Given User will go to Document template screen
 And User will click on create new template button and get redirected to create new document template screen
 Then user will enter template name organisation name and Doctype
@@ -1258,13 +1268,14 @@ Then user will enter template name organisation name and Doctype
 
 | Template Name | Organisation Name | Doc Type |
 |---|---|---|
-| Autotest | OSTTRA | 4 Way |
+| Autotest_4Way | OSTTRA | 4 Way |
 
 And user will click on next button and redirected Update screen of Template screen
 And user will able to see Document Template information and Approval Workflow tab Enforcement Rules tab Legal Terms tab Discard  button Save as Draft button Next button
 And user is able to see approval workflow tab and their respective information
 Then User will use drag and drop PB1 to approval Seq 1 in DF
-And user will click on next button and redirected to Enforcement rule tab
+Then User clicks on Next button
+And User validates the enforcement screen
 And User will select Enforcement rule for new document for amendment and for termination
 
 
@@ -1276,128 +1287,18 @@ Then User clicks on Next button
 Then User validates Document terms screen
 And user will be able to see no.of connected user and CK editor
 And User will click on the CK editor and type text into document content
+
+
+| Content |
+|---|
+| Test for Document Terms |
+
 And User will click on Submit button and redirect to Document template listing screen
 </td>
-                                                                        <td data-order="1742311025">20:47:05</td>
-                                                                        <td>1m 56s</td>
-                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
-                                                                                    style="display:none">SUCCESS</span>
-                                                                        </td>
-                                                                    </tr>
-                                                                    <tr class="scenario-result SUCCESS">
-                                                                        <td>
-                                                                                <a href="#">Workflow for Creating New Product Group</a>
-                                                                        </td>
-                                                                        <td data-order="User creates a product group with data, delete it and recreates the same">
-                                                                                    <a href="cd6860e76f37866d25ee86a80cd16cd15fb23721fea443ffdbd7a3575922d495.html">User creates a product group with data, delete it and recreates the same</a>
-                                                                        </td>
-                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
-                                                                        </td>
-                                                                        <td>27</td>
-                                                                        <td>Given User is on the Dashboard page and navigate to Product Group
-When User clicks on Create Product Group
-And User enters the Product group name
-
-
-| Product Group Name |
-|---|
-| Test_Automation_TBD |
-
-And Select the Organisation Name
-
-
-| Organisation Name |
-|---|
-| All |
-
-Then Select asset class in Auth Products
-
-
-| Asset Class |
-|---|
-| FX |
-
-Then Select product family in Auth Products
-
-
-| Product Family |
-|---|
-| Cash |
-
-And Select product in Auth Product
-
-
-| Product |
-|---|
-| Spot |
-
-Then Click on Add Product Line
-And Click on Submit
-And verifies the Product Group created notification pop up
-And verifies the Product Group
-Then User clicks on search for the product group to update
-
-
-| Product group |
-|---|
-| Test_Automation_TBD |
-
-Then User clicks on PG delete button
-And verifies the Product Group deleted notification pop up
-Then User clicks on Create Product Group
-And User enters the Product group name
-
-
-| Product Group Name |
-|---|
-| Test_Automation_TBD |
-
-And Select the Organisation Name
-
-
-| Organisation Name |
-|---|
-| All |
-
-Then Select asset class in Auth Products
-
-
-| Asset Class |
-|---|
-| FX |
-
-Then Select product family in Auth Products
-
-
-| Product Family |
-|---|
-| Cash |
-
-And Select product in Auth Product
-
-
-| Product |
-|---|
-| Spot |
-
-Then Click on Add Product Line
-And Click on Submit
-And verifies the Product Group created notification pop up
-And verifies the Product Group
-Then User clicks on search for the product group to update
-
-
-| Product group |
-|---|
-| Test_Automation_TBD |
-
-Then User clicks on PG delete button
-And verifies the Product Group deleted notification pop up
-</td>
-                                                                        <td data-order="1742312607">21:13:27</td>
-                                                                        <td>1m 29s</td>
-                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
-                                                                                    style="display:none">SUCCESS</span>
+                                                                        <td data-order="1744376710">18:35:10</td>
+                                                                        <td>2m 10s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
+                                                                                    style="display:none">ERROR</span>
                                                                         </td>
                                                                     </tr>
                                                                     <tr class="scenario-result SUCCESS">
@@ -1405,9 +1306,9 @@ And verifies the Product Group deleted notification pop up
                                                                                 <a href="93563d7d8f0525cf1bfa921e2d0a9628a8797a7e8a45e774f27a3eb0d1d0528c.html">Workflow for Query Builder Columns Selection</a>
                                                                         </td>
                                                                         <td data-order="User is able to validate the Column Selection in Query Builder">
-                                                                                    <a href="394a81461ff006b3168d2492d845992f268ebdf4df5a1a502bfecaceff3f1b29.html">User is able to validate the Column Selection in Query Builder</a>
+                                                                                    <a href="8bb69deacf29eb2f5c948e3540da3870466b57f116983d746f1d1ef34ce4be3b.html">User is able to validate the Column Selection in Query Builder</a>
                                                                         </td>
-                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
                                                                         </td>
                                                                         <td>3</td>
                                                                         <td>Given User is on Document Page
@@ -1420,8 +1321,8 @@ And User will search for column, selects it if not already selected and validate
 | Document Action |
 
 </td>
-                                                                        <td data-order="1742313447">21:27:27</td>
-                                                                        <td>44s 846ms</td>
+                                                                        <td data-order="1744379328">19:18:48</td>
+                                                                        <td>46s 005ms</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
                                                                                     style="display:none">SUCCESS</span>
                                                                         </td>
@@ -1431,9 +1332,9 @@ And User will search for column, selects it if not already selected and validate
                                                                                 <a href="cd47eadf4067cf6bb54fe536ac7a2906827344f7df90b0680a60b8ca2c9b53f3.html">Validation for Query Builder</a>
                                                                         </td>
                                                                         <td data-order="Verify add new query">
-                                                                                    <a href="52cc782901301495dbd2806f7ad9942a4b29ab896acb87cc36a5993eec27b591.html">Verify add new query</a>
+                                                                                    <a href="4b314f6b5b04402769f453fb42bdda307f52671e539bd0f3cfc77669c331c1f9.html">Verify add new query</a>
                                                                         </td>
-                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
                                                                         </td>
                                                                         <td>8</td>
                                                                         <td>Given User is on the all document screen
@@ -1463,8 +1364,8 @@ Then User validates the document status
 | Draft |
 
 </td>
-                                                                        <td data-order="1742313681">21:31:21</td>
-                                                                        <td>38s 962ms</td>
+                                                                        <td data-order="1744379565">19:22:45</td>
+                                                                        <td>42s 452ms</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
                                                                                     style="display:none">SUCCESS</span>
                                                                         </td>
@@ -1474,9 +1375,9 @@ Then User validates the document status
                                                                                 <a href="cd47eadf4067cf6bb54fe536ac7a2906827344f7df90b0680a60b8ca2c9b53f3.html">Validation for Query Builder</a>
                                                                         </td>
                                                                         <td data-order="Verify Advance Filter screen">
-                                                                                    <a href="3cf1182b5aceb11f9b1c24d5b512e5f8e13b4b46a20759b866b27ff66f445a9e.html">Verify Advance Filter screen</a>
+                                                                                    <a href="40517283e9fb2c794f409ce782aa4dfecf4e9df5fc9363844d1904539ef5caad.html">Verify Advance Filter screen</a>
                                                                         </td>
-                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
                                                                         </td>
                                                                         <td>4</td>
                                                                         <td>Given User is on the all document screen
@@ -1484,8 +1385,8 @@ And User will click on Apply More Filters
 And User will be redirected to Advance Filters Screen
 Then User validates the fields on the filter screen
 </td>
-                                                                        <td data-order="1742313944">21:35:44</td>
-                                                                        <td>35s 649ms</td>
+                                                                        <td data-order="1744379830">19:27:10</td>
+                                                                        <td>40s 544ms</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
                                                                                     style="display:none">SUCCESS</span>
                                                                         </td>
@@ -1495,9 +1396,9 @@ Then User validates the fields on the filter screen
                                                                                 <a href="#">Validation of USP rider flow</a>
                                                                         </td>
                                                                         <td data-order="Validate User is able to create USP Rider template With only mandatory fields">
-                                                                                    <a href="e64aab2c0167326a41bcfcb4053e60b91a51e5a2a722654a1051cdb67a832a2c.html">Validate User is able to create USP Rider template With only mandatory fields</a>
+                                                                                    <a href="7ae3e1f4a8633ac0203e8de45eccfc5bd5643ae478059866891cd2c945dd8042.html">Validate User is able to create USP Rider template With only mandatory fields</a>
                                                                         </td>
-                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
                                                                         </td>
                                                                         <td>12</td>
                                                                         <td>Given User is on USP Rider Template screen
@@ -1519,8 +1420,8 @@ And Clicks on Submit Button of Create USP Template screen
 And Click on No button of popup
 Then User should be redirected to USP Rider Template listing screen and success message of creation should be visible
 </td>
-                                                                        <td data-order="1742314494">21:44:54</td>
-                                                                        <td>1m 40s</td>
+                                                                        <td data-order="1744380283">19:34:43</td>
+                                                                        <td>1m 20s</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
                                                                                     style="display:none">FAILURE</span>
                                                                         </td>
@@ -1530,9 +1431,9 @@ Then User should be redirected to USP Rider Template listing screen and success 
                                                                                 <a href="#">Validation of USP rider creation</a>
                                                                         </td>
                                                                         <td data-order="Verify USP rider update functionality - Enforced Document">
-                                                                                    <a href="3fe69b6c6c4313e84ca62c96488bee7ddf5246525a18fac6bc6bed798e8431c3.html">Verify USP rider update functionality - Enforced Document</a>
+                                                                                    <a href="c3be6f9f154d7e734b47e9f112ab4b660cad74dffd74053985762ac7bb34d167.html">Verify USP rider update functionality - Enforced Document</a>
                                                                         </td>
-                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
                                                                         </td>
                                                                         <td>13</td>
                                                                         <td>Given Click on USP rider template tab under Groups & Template tab
@@ -1573,8 +1474,8 @@ Then User will Click on yes button on USP Rider Update POPUP and Redirected to C
 And User will able to see all the correspondence information and buttons on Version Compare screen
 Then User will Click on Apply Update button and able to Success Message Document Version Update
 </td>
-                                                                        <td data-order="1742316124">22:12:04</td>
-                                                                        <td>2m 23s</td>
+                                                                        <td data-order="1744381416">19:53:36</td>
+                                                                        <td>1m 28s</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
                                                                                     style="display:none">ERROR</span>
                                                                         </td>
@@ -1601,19 +1502,14 @@ Then User will Click on Apply Update button and able to Success Message Document
                     <div class="card">
                         <div class="card-body">
                             <div>
-                                    <a href="6a41ed18cab2a172b8ee40c69d4a27812f54978194d081cee59c8409fc2a1a74.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Product Group Create Workflow&nbsp;&nbsp;&nbsp;1
+                                    <a href="e31aaf905baca5a133c136211b3f09b91dc18dfa90ef236f4559c0921f034f3a.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-198&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="83ccf939d9c86bc50ad94bbabdf8cac8f22c1d68c738802d22edcb3fa0d8e990.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-2596&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
-                                    <a href="0d541b1b40dfef40c1474101190c01d60363bc597b3d994d7ce779551142deef.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> TC-2697&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="b1accc3f58d57491b3ca6595126979d56a1f1d957cb4fa9612c103047f629a08.html">
@@ -1622,28 +1518,23 @@ Then User will Click on Apply Update button and able to Success Message Document
                                     </span>
                                     </a>
                                     <a href="bc5d79b2d1721a4b8a256019011c45a7c9973197db9f1891ec39f0ffc7cd3ba2.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-1761&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="7f8a65d6c6638e2facf2200e515348c5dbf3ec202621d3cb0acf2080e8421466.html">
-                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-1333&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
-                                    <a href="250089b86dac732f6d21d0f3f318b8af7de7bddf5f19c334be397304de986ddc.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Productgroup&nbsp;&nbsp;&nbsp;1
-                                    </span>
-                                    </a>
                                     <a href="7a22ae3dba4f612811a037f2c7fd5a8af04b384a5e885f8d678bb63d21096c8b.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-6814&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
-                                    <a href="3e23fc111c26f5a4e5a7e449f2ce804f2397804adbcdb55d2d38bfd9103115b1.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> TC-2698&nbsp;&nbsp;&nbsp;1
+                                    <a href="42c15e58fc84882bd0f68e08b7cb4ee4b7954442b61f571524f09340d72c26e0.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-6761&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="4d4ca08921da2ac272229c8d3c56d978b93e097d4496a5e04f22194539376662.html">
@@ -1652,7 +1543,7 @@ Then User will Click on Apply Update button and able to Success Message Document
                                     </span>
                                     </a>
                                     <a href="7521ffb3c00a8087a72ce336fa9fa112e736854820c25f516bbab1048f465976.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-1760&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
@@ -1667,7 +1558,7 @@ Then User will Click on Apply Update button and able to Success Message Document
                                     </span>
                                     </a>
                                     <a href="f25ca1f3fd42d5d1b36fd839f28a9164dd9f3ccbd529fc548b6288532d64c887.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 1762&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
@@ -1678,17 +1569,22 @@ Then User will Click on Apply Update button and able to Success Message Document
                                     </a>
                                     <a href="cf4fbd429c7faf4053d560e918959f30338b5189c2b323778be5757c3f4c3e2a.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Sanity&nbsp;&nbsp;&nbsp;12
+                                        <i class="bi bi-tag-fill"></i> Sanity&nbsp;&nbsp;&nbsp;11
                                     </span>
                                     </a>
                                     <a href="d682fa47319597699978fb6fe64b2e647e9e2e5418476e7b9fc04755b6efe7b4.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-6807&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="1d0c02fb9cb969bbd9e2f900ec6333e01b070c6fb5e26345e9374169cfab9e68.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Regression&nbsp;&nbsp;&nbsp;12
+                                        <i class="bi bi-tag-fill"></i> Regression&nbsp;&nbsp;&nbsp;11
+                                    </span>
+                                    </a>
+                                    <a href="f588096525f3cd56568525e82b3e5191d47c158cc7ff7d6d492ca7bffcde19b7.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-196&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="a61f2adfa66d021e1054379777ee9da156c3663fe55e1e4e1f489268521c8322.html">
@@ -1712,7 +1608,7 @@ Then User will Click on Apply Update button and able to Success Message Document
                                     </span>
                                     </a>
                                     <a href="872fef3bdae2ae9117bd62648f2ee32b4d1ff741e4f11e86a462f6e18ffd8759.html">
-                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-1395&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
@@ -1722,7 +1618,7 @@ Then User will Click on Apply Update button and able to Success Message Document
                                     </span>
                                     </a>
                                     <a href="146ebb7d8006a257bf904a4e7e8c352c423a6a5cc9b92d2715902769f0973dfd.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 1763&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
@@ -1741,8 +1637,13 @@ Then User will Click on Apply Update button and able to Success Message Document
                                         <i class="bi bi-tag-fill"></i> TC-1565&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
-                                    <a href="f3332ea279b01355ee5d9a79f84de24617f60e053aad5499d2b4816cf71539ae.html">
+                                    <a href="559c5ec87a917d4d2e3a4d98f21b756aa8d6e47efd3fcd99cc0a60b10e2f9662.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-197&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="f3332ea279b01355ee5d9a79f84de24617f60e053aad5499d2b4816cf71539ae.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> Approval Group Create Workflow&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
@@ -1762,7 +1663,7 @@ Then User will Click on Apply Update button and able to Success Message Document
                                     </span>
                                     </a>
                                     <a href="d481f54536c52cf7656ab79eba2b11d58ef2f15a0b27ff1800f6e592752d6db6.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> Document Template Create Workflow&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
@@ -1772,12 +1673,12 @@ Then User will Click on Apply Update button and able to Success Message Document
                                     </span>
                                     </a>
                                     <a href="874f276e938abbe5c849899d908c8bc840932897c8ca51dbfa942f76a0ebd59d.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> Documenttemplate&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="15036158fdfd2a7ad4db0a985d3fbf4007c6e5e6c89d862b8afe76b4a302b0db.html">
-                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> Approval Group&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
@@ -1804,7 +1705,7 @@ Then User will Click on Apply Update button and able to Success Message Document
                                     </span>
                                     </a>
                                     <a href="ecb22199e96461a2fff4f491ea54f095a819d98ef8b1e74838c05e9909d9f3a4.html">
-                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 1389&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
@@ -1819,8 +1720,20 @@ Then User will Click on Apply Update button and able to Success Message Document
                                     </span>
                                     </a>
                                     <a href="2d965cc14a8ca24a6ed405573b889e1de69aa3934321d05bdaf04a6ef3fa3de2.html">
-                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 6105&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                                <h5 class="card-title">Us</h5>
+                            <div>
+                                    <a href="485e5b9ed44e183fe8b82510f24e2340ceb07d4d69ed45e9c6940770a2a3a204.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> DMGS-3163&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                             </div>
@@ -1830,14 +1743,9 @@ Then User will Click on Apply Update button and able to Success Message Document
                         <div class="card-body">
                                 <h5 class="card-title">Context</h5>
                             <div>
-                                    <a href="4b59ae6653aebba42755603f63edcc610e447dca4c5d6938ccdf5fe39dc86cdd.html">
+                                    <a href="59736924e81ea98f655ac8eba7cd96079d8d80131e0c4360daf32a724d0b38a0.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Microsoftedge&nbsp;&nbsp;&nbsp;12
-                                    </span>
-                                    </a>
-                                    <a href="0bdb81a5de601afc0a8f16a6397094c8e813e2c505072b5516e928db8e3f5202.html">
-                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Microsoftedge, Windows&nbsp;&nbsp;&nbsp;12
+                                        <i class="bi bi-tag-fill"></i> Chrome, Windows&nbsp;&nbsp;&nbsp;11
                                     </span>
                                     </a>
                             </div>
@@ -1891,7 +1799,7 @@ Then User will Click on Apply Update button and able to Success Message Document
             datasets: [{
                 label: 'Test Results',
                 fill: false,
-                data: [9,0,0,0,0,1,2,0],
+                data: [8,0,0,0,0,1,2,0],
                 backgroundColor: ['rgba(153,204,51,0.5)','rgba(165, 199, 238, 0.5)','rgba(168, 168, 168, 0.5)','rgba(238, 224, 152, 0.75)','rgba(255, 153, 102, 0.5)','rgba(255, 22, 49, 0.5)','rgba(255, 97, 8, 0.5)','rgba(255, 104, 255, 0.5)','rgba(83, 50, 168, 0.5)'],
                 borderColor: ['rgba(153,204,51,1)','rgba(165, 199, 238, 1)','rgba(168, 168, 168, 1)','rgba(238, 224, 152, 1)','rgba(255, 153, 102, 1)','rgba(255, 22, 49, 1)','rgba(255, 97, 8, 1)','rgba(255, 104, 255, 1)','rgba(83, 50, 168, 1)'],
                 borderWidth: 1,
@@ -1942,7 +1850,7 @@ Then User will Click on Apply Update button and able to Success Message Document
                         ctx.font = fontSize + "em sans-serif";
                         ctx.textBaseline = "middle";
 
-                        var text = "75%"
+                        var text = "73%"
                         textX = 10 + Math.round((width - ctx.measureText(text).width) / 2);
                         textY = (height / 2) - 40;
 
@@ -1987,7 +1895,7 @@ Then User will Click on Apply Update button and able to Success Message Document
             datasets: [
                 {
                     label: 'Automated',
-                    data: [9,0,0,0,0,1,2,0],
+                    data: [8,0,0,0,0,1,2,0],
                     backgroundColor: ['rgba(153,204,51,0.5)','rgba(165, 199, 238, 0.5)','rgba(168, 168, 168, 0.5)','rgba(238, 224, 152, 0.75)','rgba(255, 153, 102, 0.5)','rgba(255, 22, 49, 0.5)','rgba(255, 97, 8, 0.5)','rgba(255, 104, 255, 0.5)','rgba(83, 50, 168, 0.5)'],
                     borderColor: ['rgba(153,204,51,1)','rgba(165, 199, 238, 1)','rgba(168, 168, 168, 1)','rgba(238, 224, 152, 1)','rgba(255, 153, 102, 1)','rgba(255, 22, 49, 1)','rgba(255, 97, 8, 1)','rgba(255, 104, 255, 1)','rgba(83, 50, 168, 1)'],
                     borderWidth: 1
@@ -2070,7 +1978,7 @@ Then User will Click on Apply Update button and able to Success Message Document
             datasets: [{
                 label: 'Number of tests per duration',
                 fill: false,
-                data: ['0','0','0','5','6','1','0','0'],
+                data: ['0','0','0','5','5','1','0','0'],
                 backgroundColor: 'rgba(83, 146, 255,0.5)',
                 borderColor: 'rgba(83, 146, 255, 1)',
             }]
@@ -2139,12 +2047,12 @@ Then User will Click on Apply Update button and able to Success Message Document
             },
             {
                 title: 'Workflow for Create new Approval group',
-                result: 'ERROR',
+                result: 'SUCCESS',
                 link: "05efa00216f5c89092e792a18c3e4c24990e0f10e1c0391aaf8137d2359fbf35.html"
             },
             {
                 title: 'Document template create new template workflows',
-                result: 'SUCCESS',
+                result: 'ERROR',
                 link: "438fac94b4efedf4b3e30ac9666da3dcf3d36874052722fd49de2680cb38f678.html"
             },
             {
@@ -2168,19 +2076,9 @@ Then User will Click on Apply Update button and able to Success Message Document
                 link: "#"
             },
             {
-                title: 'Associated Doc Count validation',
-                result: 'SUCCESS',
-                link: "71fb6fc736800ea2af7c20418663f4106551e4a5280ae6f86364f765486a8925.html"
-            },
-            {
                 title: 'edit an existing USP Rider template',
                 result: 'SUCCESS',
                 link: "#"
-            },
-            {
-                title: 'Workflow for Create,Edit,Delete Document FrameWork',
-                result: 'SUCCESS',
-                link: "228b44967fc660a766e745808e737ce860fac8adf411635945f195fa760ebbfe.html"
             },
             {
                 title: 'Workflow for Basic filtering of Document page',
@@ -2198,19 +2096,14 @@ Then User will Click on Apply Update button and able to Success Message Document
                 link: "8124d16ca50a5375e5848c775c7335c6d284ae70f795364a7db62f85495f9752.html"
             },
             {
-                title: 'Expand All Functionality in Product Group - this script should run after DMS-1750',
-                result: 'SUCCESS',
-                link: "#"
-            },
-            {
                 title: 'User validates the GeneralTerms',
                 result: 'SUCCESS',
                 link: "a111e8cad2348fcfc8bee6289c5f2f5dc6ee54fe3ac352436c24e220ce038ec3.html"
             },
             {
-                title: 'Workflow for Delete Document',
+                title: 'Validating Funds Functionality',
                 result: 'SUCCESS',
-                link: "b0fa9546e51af2eb44b0beab8e8af4bd899824bdc19fa3bf9ea28e14135345a9.html"
+                link: "1efd90fb553c35d704258e816264c3c54024a24c0b63fbee3e8d95ed41d606a2.html"
             },
             {
                 title: 'Validate Revised side menu',
@@ -2223,17 +2116,22 @@ Then User will Click on Apply Update button and able to Success Message Document
                 link: "cd5127e59638c5e191b907ab48a8cfdd9b26db35f0da708b6e0b468350beb36c.html"
             },
             {
+                title: 'Workflow for Create,Edit,Delete Document FrameWork & validating the Notification',
+                result: 'SUCCESS',
+                link: "292e2ef3061e6598e2936f3419449a51c3d40fb803e1ffd94d09326ddcd055f9.html"
+            },
+            {
                 title: 'Validate clicking on Restriction Version ID on Restriction listing screen should display correct Data',
                 result: 'SUCCESS',
                 link: "ff77c29eac3e4c5d902426af6373e12c7990451092ce81f8b5f161498e787092.html"
             },
             {
-                title: 'Validate one time data exists or not',
+                title: 'Workflow for Delete Document',
                 result: 'SUCCESS',
-                link: "#"
+                link: "0425438fd9859ea67875a65183afc9aa3a2751bfa68f9cefa1d0ab4c39f7a8f7.html"
             },
             {
-                title: 'Bug- Validate Product Group created Successfully notification @DMS_1750',
+                title: 'Validate one time data exists or not',
                 result: 'SUCCESS',
                 link: "#"
             },
@@ -2278,11 +2176,6 @@ Then User will Click on Apply Update button and able to Success Message Document
                 link: "bbe87a4d322c5ab32b38cc10226828ca658b12b1a56b6280a741f897bed5e7d6.html"
             },
             {
-                title: 'Validate Product Group created Successfully notification @DMS_1750',
-                result: 'SUCCESS',
-                link: "#"
-            },
-            {
                 title: 'Validation workflows for Approval matrix listing page',
                 result: 'SUCCESS',
                 link: "ec380f5ec580dd4ba060a363843e144ed3395737ea14317c6c3e10016ef6432b.html"
@@ -2298,6 +2191,16 @@ Then User will Click on Apply Update button and able to Success Message Document
                 link: "318cd978e2c7e9a9a8559d00ab815c0a8addcb2684b7ee8b7a447b9c683dc170.html"
             },
             {
+                title: 'Associated Doc Count validation',
+                result: 'SUCCESS',
+                link: "b2491926229db1ebc9a320dc134d341696dff77f69563fca3f90c088298b0a3d.html"
+            },
+            {
+                title: 'Validating Approval Agreements Screens and Functionality',
+                result: 'SUCCESS',
+                link: "#"
+            },
+            {
                 title: 'Workflow for Approval Groups Validation',
                 result: 'SUCCESS',
                 link: "06ced452594fb66815e5529929acafb36decab0845736d7d3bad9191eed92416.html"
@@ -2311,11 +2214,6 @@ Then User will Click on Apply Update button and able to Success Message Document
                 title: 'Total Record count should be visible on Groups & Template',
                 result: 'SUCCESS',
                 link: "014a1162402023e485327156d97433d2d035d8cd474f98d6eb4e9432db77e1bb.html"
-            },
-            {
-                title: 'Document template update workflows',
-                result: 'SUCCESS',
-                link: "b4ba6b018efc26ba5256237729aa3814a0fb7f2ba56315dcd0ecf7d83227fa10.html"
             },
             {
                 title: 'Functionality',
@@ -2347,20 +2245,18 @@ Then User will Click on Apply Update button and able to Success Message Document
                 'Validation for Query Builder',
                 'Validation of Total Record count on Organisation',
                 'Validation of USP rider flow',
-                'Associated Doc Count validation',
                 'edit an existing USP Rider template',
-                'Workflow for Create,Edit,Delete Document FrameWork',
                 'Workflow for Basic filtering of Document page',
                 'Workflow for Product Group Validation',
                 'Workflow for Create,Edit,Delete Document FrameWork (Uses MR @DraftDF)',
-                'Expand All Functionality in Product Group - this script should run after DMS-1750',
                 'User validates the GeneralTerms',
-                'Workflow for Delete Document',
+                'Validating Funds Functionality',
                 'Validate Revised side menu',
                 'Validating workflow for Single Edit Documents',
+                'Workflow for Create,Edit,Delete Document FrameWork & validating the Notification',
                 'Validate clicking on Restriction Version ID on Restriction listing screen should display correct Data',
+                'Workflow for Delete Document',
                 'Validate one time data exists or not',
-                'Bug- Validate Product Group created Successfully notification @DMS_1750',
                 'Workflows for create screen of Approval matrix',
                 'Validation of Total Record Count for Document Dashboard',
                 'Renaming of \'LEI Name\' changed to \'Legal Entity Name\'',
@@ -2369,14 +2265,14 @@ Then User will Click on Apply Update button and able to Success Message Document
                 'Workflow of Currency group elements Validation',
                 'Validate document count on document framework listing screen',
                 'Validate Auth Scope Tab and Limit Scope tabs Document Framework',
-                'Validate Product Group created Successfully notification @DMS_1750',
                 'Validation workflows for Approval matrix listing page',
                 'Validation of USP rider creation',
                 'Validate renaming of MA to Document Framework',
+                'Associated Doc Count validation',
+                'Validating Approval Agreements Screens and Functionality',
                 'Workflow for Approval Groups Validation',
                 'User Management validation workflows for listing screen',
                 'Total Record count should be visible on Groups & Template',
-                'Document template update workflows',
                 'Functionality',
                 'Validation of Total Record count on BulkEdit',
                 'Document template creation',
@@ -2385,42 +2281,42 @@ Then User will Click on Apply Update button and able to Success Message Document
             datasets: [
                 {
                     label: ['Passing Tests'],
-                    data: [2,0,1,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [2,1,0,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(153,204,51,0.5)' ]
                 },
                 {
                     label: ['Pending Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(165, 199, 238, 0.5)' ]
                 },
                 {
                     label: ['Ignored Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(168, 168, 168, 0.5)' ]
                 },
                 {
                     label: ['Skipped Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(238, 224, 152, 0.75)' ]
                 },
                 {
                     label: ['Aborted Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(255, 153, 102, 0.5)' ]
                 },
                 {
                     label: ['Failed Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(255, 22, 49, 0.5)' ]
                 },
                 {
                     label: ['Errors'],
-                    data: [0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(255, 97, 8, 0.5)' ]
                 },
                 {
                     label: ['Compromised Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(255, 104, 255, 0.5)' ]
                 },
             ]

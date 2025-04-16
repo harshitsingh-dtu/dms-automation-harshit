@@ -8,24 +8,108 @@ Feature: Document template update workflows
     Given User will go to Document template screen
     And User will search for the document template
       | Document Name    |
-      |Autotest|
+      | Automation_OT_DocumentTemplate_4Way  |
     And User will reach the document template update screen
     Then User can see all the elements on the screen
 
-  @TC-1352
-  Scenario: validate Document template update functionality
+  @TC-1352 @TC-6762
+  Scenario: validate Document template update functionality for 4 way
     Given User will go to Document template screen
     And User will search for the document template
       | Document Name    |
-      |Autotest|
+      |Automation_OT_DocumentTemplate_4Way|
     And User will reach the document template update screen
     When User will click on the Approval Workflow tab
-    Then User will use drag and drop PB1 to approval Seq 1 in Document and Click on next button
+    Then User will use drag and drop PB1 to approval Seq 2 in Document and Click on next button
     When User will click on the enforcement rules tab
     Then User will see all the elements of the enforcement rules
-    And User will fill the required enforcement rules and click next
+    And User will select Enforcement rule for new document for amendment and for termination
+      |For new document   |For amendment      |value |Duration |
+      |Immediate          |Schedule        |1     |hour  |
     And user will be able to see no.of connected user and CK editor
     And User will click on the CK editor and type text into document content
-      |Document content|
+      | Content     |
       | testing     |
     And User will click on Submit button and redirect to Document template listing screen
+
+  @TC-6765 @TC-6811, @TC-6812 @TC-6804 @TC-2714 @TC-1352 @TC-6765
+  Scenario: validate Document template update functionality for DN
+    Given User will go to Document template screen
+    And User will search for the document template
+      | Document Name                   |
+      |Automation_OT_DocumentTemplate_DN|
+    And User will reach the document template update screen
+    And User will able to see Document Template information and not able to see Approval Workflow tab Enforcement Rules tab
+    And user will be able to see no.of connected user and CK editor
+    And User will click on the CK editor and type text into document content
+      | Content     |
+      | testing     |
+    And User will click on Submit button and redirect to Document template listing screen
+
+  @TC-6758
+  Scenario: validate 4 Way Document template is not getting loaded for DN
+    Given User is on Document Page
+    And  User clicks on Create New Document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | 4 Way         | PB        |
+    And User will search for the document template
+      | Document Name    |
+      |Automation_OT_DocumentTemplate_DN|
+    Then Validate No options should be displayed
+
+  @TC-6760
+  Scenario: Validate that one organisation's Document Template should not visible for other orgs Document
+    Given User is on Document Page
+    And  User clicks on Create New Document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | DN         | PB        |
+    And user will select Column Values on Document listing screen
+      |Column Name                   |value                |
+      |PB-1 Legal Entity Name        |CITIGROUP INC.       |
+      |EB-1 Legal Entity Name        |OSTTRA              |
+      |Client-1 Legal Entity Name    |CITIGROUP INC.       |
+    And User will search for the document template
+      | Document Name    |
+      |Automation_OT_DocumentTemplate_DN|
+    Then Validate No options should be displayed
+
+@TC=6757 @TC=6759
+  Scenario: Validate document template while document creation for 4W and DN
+    Given User is on Document Page
+    And  User clicks on Create New Document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | 4 Way         | PB        |
+    And User select the document template for 4 Way & check all tabs in preview
+      |Automation_OT_DocumentTemplate_4Way |
+    Then User validates the data is loaded in preview for 4 way
+      |Approval Workflow | Enforcement Rule | Document Terms|
+      |Prime Broker - 1  |  1 Hour        |    testing           |
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | DN        | PB        |
+    And User select the document template for DN Way & check all tabs in preview
+      |Automation_OT_DocumentTemplate_DN|
+    Then User validates the data is loaded in preview for DN
+      | Document Terms|
+      | testing       |
+
+  @ResettingData
+  Scenario: validate Document template update functionality for DN
+    Given User will go to Document template screen
+    And User will search for the document template
+      | Document Name                     |
+      |Automation_OT_DocumentTemplate_4Way|
+    And User will reach the document template update screen
+    And User will click on the CK editor and type text into document content
+      | Content                     |
+      | Test for Document Terms     |
+    And User will search for the document template
+      | Document Name                     |
+      | Automation_OT_DocumentTemplate_DN |
+    And User will reach the document template update screen
+    And User will click on the CK editor and type text into document content
+      | Content                     |
+      | Test for Document Terms     |

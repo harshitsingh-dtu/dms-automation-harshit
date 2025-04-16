@@ -1,5 +1,5 @@
 @DocumentFramework @Regression
-  @GeneralTermsValidation
+@GeneralTermsValidation @US=3213
 
 Feature: Workflow for Create,Edit,Delete Document FrameWork (Uses MR @DraftDF)
 
@@ -43,3 +43,36 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork (Uses MR @DraftDF)
     Then User validates the Dates in preview screen
     And User clicks on view as PDF button
     Then User validates the Dates in Preview in DF in view as PDF
+
+  @TC=6970 @TC=6974
+  Scenario: Validating user should see currencies respectively in Auth Scope - Deliverable & Non- Deliverable
+    Given User is on Document Framework Page
+    And user will select Column Values on Document Framework screen
+      |Column Name   |value                |
+      |PB Name       |Osttra               |
+      |EB Name       |ABC ARBITRAGE |
+    And user clicks on Document Edit icon
+    And User clicks on Auth Scope Tab
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+      | Asset Class | Product Family | Product |
+      | FX          | Volatility | Variance Swap |
+    And Click on + Add currencies
+    And User validates the Deliverable, Non-Deliverable & both is displayed
+    And User searches for the currency group pair in AuthScope
+      |Automation_OT_CurrencyPairGroup|
+    And User searches for the currency group in AuthScope
+      |Automation_OT_currencyGroup|
+    And User will search for the currency and select them
+      |currency list|
+      |AED|
+      |CLF|
+      |COP|
+      |CRC|
+      |ISK|
+    * User will input Auth Tenor value
+      | Auth Value |
+      | 3          |
+    * User will select tenor in Auth Tenor
+      | Auth Tenor |
+      | Years      |
+    And User clicks on Add Auth Line

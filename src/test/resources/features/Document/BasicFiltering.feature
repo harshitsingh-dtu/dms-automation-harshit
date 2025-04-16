@@ -63,7 +63,7 @@ Feature: Workflow for Basic filtering of Document page
       | 4 Way         | PB        |
     And Verify user is able to select Templates
       |Templates|
-      |Automation_OT_DocumentTemplate_Osttra|
+      |Automation_OT_DocumentTemplate_4Way|
     Then Verify ApprovalWorkflow , Enforcement Rule , Legal Term Text and dropdown button are visible of templates
     Then verify prefilled data
 

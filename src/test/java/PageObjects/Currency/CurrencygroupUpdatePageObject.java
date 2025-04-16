@@ -10,6 +10,7 @@ import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
+import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 
@@ -34,7 +35,12 @@ public class CurrencygroupUpdatePageObject extends PageObject {
 
     @FindBy(xpath ="//div[contains(@class,'card card-select')]")
     private WebElementFacade searchedRemoveCurrency;
-
+    @FindBy(xpath = "//input[@placeholder='Currencies Group']")
+    private WebElementFacade searchCurrencyName;
+    @FindBy(xpath = "//button[text()='Currencies-pair']")
+    private WebElementFacade clickCurrencyGroupPair;
+    @FindBy(xpath = "//button[text()='Currencies']")
+    private WebElementFacade clickCurrenciesButton;
     @FindBy(xpath ="//button[normalize-space()='Cancel']")
     private WebElementFacade cancel_btn;
 
@@ -54,6 +60,13 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     private WebElementFacade currency_nodata;
     @FindBy(xpath = "//label[text()='Bullion']")
     private WebElementFacade BullionCheckbox;
+
+    @FindBy(xpath = "//div[text()='Deliverable']")
+    private List<WebElementFacade> DeliverableField;
+    @FindBy(xpath = "//div[text()='Non Deliverable']")
+    private List<WebElementFacade> NonDeliverableField;
+    @FindBy(xpath = "//div[text()='Deliverable and Non Deliverable']")
+    private List<WebElementFacade> BothDeliverableAndNonDeliverableField;
 
 
     public void checkifsearchcurrency(List<String > currency){
@@ -204,18 +217,23 @@ public class CurrencygroupUpdatePageObject extends PageObject {
         organizationName.sendKeys(Keys.ARROW_DOWN,Keys.RETURN);
 
     }
-    public void add_cuurency_currecncy_group(){
-            searchSelectCurrency.waitUntilVisible();
-            searchSelectCurrency.clear();
-            searchSelectCurrency.type();
-            for (int i=1;i<5;i++) {
-                if (searchedCurrency.isVisible()) {
-                    searchedCurrency.click();
-                } else {
-                    Assert.assertTrue(currency_nodata.isVisible());
-                }
-            }
-        }
+
+    public boolean searchForCurrency(List<String> selectCurrencyGroup){
+        clickCurrenciesButton.waitUntilVisible().click();
+        searchCurrencyName.waitUntilVisible();
+        withAction().moveToElement(searchCurrencyName).click().sendKeys(selectCurrencyGroup.get(0)).pause(Duration.ofSeconds(2)).build().perform();
+        withAction().sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        return find(By.xpath("//input[@value='" + selectCurrencyGroup.get(0)+ "']")).isDisplayed();
+
     }
+    public boolean searchForCurrencyPair(List<String> selectCurrencyGroup){
+        clickCurrencyGroupPair.waitUntilVisible().click();
+        searchCurrencyName.waitUntilVisible();
+        withAction().moveToElement(searchCurrencyName).click().sendKeys(selectCurrencyGroup.get(0)).pause(Duration.ofSeconds(2)).build().perform();
+        withAction().sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        return find(By.xpath("//input[@value='" + selectCurrencyGroup.get(0)+ "']")).isDisplayed();
 
-
+    }
+}

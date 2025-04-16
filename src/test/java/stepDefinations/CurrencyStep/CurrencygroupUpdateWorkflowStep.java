@@ -8,6 +8,7 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
+import org.junit.Assert;
 
 import java.time.Duration;
 import java.util.List;
@@ -154,5 +155,21 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
         currencygroupUpdatePageObject.remove_the_currency_pair_after_searching_them(removecurrencyList);
     }
 
+    @Then("User validates the Deliverable, Non-Deliverable & both is displayed")
+    public void validate_Deliverable_NonDeliverable(){
+        Assert.assertEquals(currencygroupUpdatePageObject.getDeliverableField().size(),2);
+        Assert.assertEquals(currencygroupUpdatePageObject.getNonDeliverableField().size(),2);
+        Assert.assertEquals(currencygroupUpdatePageObject.getBothDeliverableAndNonDeliverableField().size(),2);
+    }
+    @Then("User searches for the currency group in AuthScope")
+    public void searchesCurrencyGroup(List<String> currencyGroup){
+        Assert.assertTrue(currencygroupUpdatePageObject.searchForCurrency(currencyGroup));
+
+    }
+    @Then("User searches for the currency group pair in AuthScope")
+    public void searchesCurrencyPairGroup(List<String> currencyGroup){
+        Assert.assertTrue(currencygroupUpdatePageObject.searchForCurrency(currencyGroup));
+
+    }
 
 }

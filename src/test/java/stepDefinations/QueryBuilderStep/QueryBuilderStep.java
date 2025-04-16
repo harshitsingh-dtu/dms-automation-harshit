@@ -45,6 +45,10 @@ public class QueryBuilderStep extends PageObject {
     public void user_will_be_redirected_to_add_edit_query_screen() {
         Assert.assertTrue(queryBuilderPageObject.getAddEdit_title().isVisible());
     }
+    @Then("^validates query is applied successfully$")
+    public void add_edit_query_screenIsClosed() {
+        Assert.assertFalse(queryBuilderPageObject.getAddEdit_title().isVisible());
+    }
 
     @And("^User can see select query dropdown on Add Edit screen$")
     public void user_can_see_select_query_dropdown_on_add_edit_screen(){

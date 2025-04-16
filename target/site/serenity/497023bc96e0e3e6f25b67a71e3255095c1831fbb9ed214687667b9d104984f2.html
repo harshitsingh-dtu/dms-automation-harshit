@@ -190,7 +190,7 @@
         <div id="logo"><a href="index.html"><img src="images/serenity-logo.png" border="0"/></a></div>
         <div id="projectname-banner" style="float:right">
             <span class="projectname">
-                <span class="projecttitle">Serenity BDD Report</span>
+                <span class="projecttitle">ODC-QA Serenity project</span>
                 <span class="projectsubtitle"></span>
             </span>
         </div>
@@ -229,7 +229,7 @@
             <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
         </li>
     </ul>
-    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 18-03-2025 22:23:58</span>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 11-04-2025 20:03:34</span>
     <br style="clear:left"/>
 </div>
     <div class="clr"></div>
@@ -244,7 +244,7 @@
                         <td width="375px" valign="top">
                             <div class="test-count-summary">
                                 <div class="test-count-title">
-                                    2 tests
+                                    1 test
 
                                      |
                                         <a href="497023bc96e0e3e6f25b67a71e3255095c1831fbb9ed214687667b9d104984f2.csv" title="Download CSV"> <i class="bi bi-cloud-arrow-down"
@@ -298,15 +298,6 @@
                                             </div>
                                             <div class="container-fluid">
                                                 <div class="row">
-                                                        <div class="col-lg-8 col-md-8 col-sm-9">
-                                                            <!-- High level coverage bar chart -->
-                                                            <div class="chart-container">
-                                                                <h3><i class="bi bi-reception-3"></i> Functional
-                                                                    Coverage Overview</h3>
-                                                                <h4>Features</h4>
-                                                                <canvas id="coverageChart"></canvas>
-                                                            </div>
-                                                        </div>
                                                     <div class="col-lg-4 col-md-4 col-sm-6">
     <div>
         <h3><i class="bi bi-speedometer2"></i> Key Statistics</h3>
@@ -317,60 +308,60 @@
                     <td>
                         <i class="bi bi-card-checklist"></i> Number of Scenarios
                     </td>
-                    <td>2</td>
+                    <td>1</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-caret-right"></i> Total Number of Test Cases
                     </td>
-                    <td>2</td>
+                    <td>1</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-flag-fill"></i> Tests Started
                     </td>
-                    <td>Mar 18, 2025 20:33:11</td>
+                    <td>Apr 11, 2025 18:25:33</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stop-circle"></i> Tests
                         Finished
                     </td>
-                    <td>Mar 18, 2025 20:43:08</td>
+                    <td>Apr 11, 2025 18:26:36</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stopwatch"></i> Total
                         Duration
                     </td>
-                    <td> 9m 57s</td>
+                    <td> 1m 2s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-trophy"></i> Fastest Test
                     </td>
-                    <td>56s</td>
+                    <td> 1m 2s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-skip-start"></i> Slowest
                         Test
                     </td>
-                    <td>58s</td>
+                    <td> 1m 2s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stopwatch"></i> Average
                         Execution Time
                     </td>
-                    <td>57s</td>
+                    <td> 1m 2s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stopwatch-fill"></i> Total
                         Execution Time
                     </td>
-                    <td> 1m 54s</td>
+                    <td> 1m 2s</td>
                 </tr>
                 </tbody>
             </table>
@@ -380,71 +371,6 @@
                                                 </div>
                                             </div>
                                             <div class="container-fluid">
-                                                    <div class="row">
-                                                        <div class="col-sm-11">
-                                                            <h3>Functional Coverage Details</h3>
-
-
-                                                                    <h4>Features</h4>
-
-                                                                    <table class="table feature-coverage-table-with-pagination" id="Feature" style="width:100%">
-                                                                        <thead>
-                                                                        <tr>
-                                                                            <th>Feature</th>
-                                                                            <th style="width:1em;">Scenarios</th>
-                                                                            <th style="width:1em;">StepsText</th>
-                                                                            <th style="width:1em;">Test&nbsp;Cases</th>
-                                                                            <th style="width:1em;">%&nbsp;Pass</th>
-                                                                            <th style="width:1em;">Result</th>
-                                                                            <th>Coverage</th>
-                                                                        </tr>
-                                                                        </thead>
-                                                                        <tbody>
-                                                                                <tr>
-                                                                                    <td>
-                                                                                            <a href="ff77c29eac3e4c5d902426af6373e12c7990451092ce81f8b5f161498e787092.html"> Validate clicking on Restriction Version ID on Restriction listing screen should display correct Data</a>
-                                                                                    </td>
-                                                                                    <td>1</td>
-                                                                                    <td>Given User is on Document Framework Page
-And Click on create New Document Framework button
-And validate the document type value as DN
-Then User select acting as
-| Acting As |
-| PB |
-And User select the LEIs
-| Prime Broker 1 | OSTTRA |
-| EB 1 | 3243575 CANADA INC. |
-Then User clicks on Next button
-And User clicks on enforcement rules tab
-And User select rules in Enforcement rule
-And User Final Preview & Submit the Document
-And User refreshes the browser
-And Click on notification bell icon
-Then User is able to check the notification for new draft DF
-Then User is able to check the notification for approved DF
-</td>
-                                                                                    <td>1</td>
-                                                                                    <td>0%</td>
-                                                                                    <td>
-                                                                                            <a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a>
-                                                                                    </td>
-                                                                                    <td>
-                                                                                        <div class="progress">
-                                                                                                <div class="progress-bar"
-                                                                                                     role="progressbar"
-                                                                                                     style="width: 100%; background-color: #fd938e"
-                                                                                                     aria-valuenow="1"
-                                                                                                     title="100% failure"
-                                                                                                     aria-valuemin="0"
-                                                                                                     aria-valuemax="100">
-                                                                                                </div>
-                                                                                        </div>
-                                                                                    </td>
-                                                                                </tr>
-                                                                        </tbody>
-                                                                    </table>
-                                                        </div>
-                                                    </div>
 
                                                     <div class="row">
                                                         <div class="col-lg-6 col-md-6 col-sm-12">
@@ -461,7 +387,7 @@ Then User is able to check the notification for approved DF
                                                                             <a href="5dc2ab949914ea069aeeda1f2dda73d0c5fdb6dc077982712627628033736c61.html"><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> Element should be enabled exception</a>
                                                                         </td>
                                                                         <td><span
-                                                                                    class="badge failure-badge">2</span>
+                                                                                    class="badge failure-badge">1</span>
                                                                         </td>
                                                                     </tr>
                                                                 </tbody>
@@ -474,14 +400,6 @@ Then User is able to check the notification for approved DF
                                                                     <tr>
                                                                         <td class="failure-color top-list-title">
                                                                             <a href="#">Notifications for Document FrameWork actions</a>
-                                                                        </td>
-                                                                        <td>
-                                                                            <span class="badge failure-badge">100%</span>
-                                                                        </td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td class="failure-color top-list-title">
-                                                                            <a href="ff77c29eac3e4c5d902426af6373e12c7990451092ce81f8b5f161498e787092.html">Validate clicking on Restriction Version ID on Restriction listing screen should display correct Data</a>
                                                                         </td>
                                                                         <td>
                                                                             <span class="badge failure-badge">100%</span>
@@ -506,17 +424,12 @@ Then User is able to check the notification for approved DF
                                     </a>
                                     <a href="1d0c02fb9cb969bbd9e2f900ec6333e01b070c6fb5e26345e9374169cfab9e68.html">
                                     <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Regression&nbsp;&nbsp;&nbsp;2
+                                        <i class="bi bi-tag-fill"></i> Regression&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="2ef2c153d26bd188bdd563f20e8f9e38b678bb4f7a331cd9546afddf732cf5fc.html">
                                     <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Document Framework&nbsp;&nbsp;&nbsp;2
-                                    </span>
-                                    </a>
-                                    <a href="7d0356cd418a167468a41c9a46a54f3d3fc5ea53bf8aa311d28b4379441ec921.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Notification&nbsp;&nbsp;&nbsp;1
+                                        <i class="bi bi-tag-fill"></i> Document Framework&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="2eaae6579ad6b9a15e2bf734228a50a14107f1831847d8b0b4ad30e5171210ae.html">
@@ -533,12 +446,12 @@ Then User is able to check the notification for approved DF
                             <div>
                                     <a href="5dd11abed74a67591f9922193c842425a280f2078e257444dbfed6643aa72926.html">
                                     <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 6575&nbsp;&nbsp;&nbsp;2
+                                        <i class="bi bi-tag-fill"></i> 6575&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="497023bc96e0e3e6f25b67a71e3255095c1831fbb9ed214687667b9d104984f2.html">
                                     <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 6573&nbsp;&nbsp;&nbsp;2
+                                        <i class="bi bi-tag-fill"></i> 6573&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                             </div>
@@ -548,14 +461,9 @@ Then User is able to check the notification for approved DF
                         <div class="card-body">
                                 <h5 class="card-title">Context</h5>
                             <div>
-                                    <a href="4b59ae6653aebba42755603f63edcc610e447dca4c5d6938ccdf5fe39dc86cdd.html">
+                                    <a href="59736924e81ea98f655ac8eba7cd96079d8d80131e0c4360daf32a724d0b38a0.html">
                                     <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Microsoftedge&nbsp;&nbsp;&nbsp;2
-                                    </span>
-                                    </a>
-                                    <a href="0bdb81a5de601afc0a8f16a6397094c8e813e2c505072b5516e928db8e3f5202.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Microsoftedge, Windows&nbsp;&nbsp;&nbsp;2
+                                        <i class="bi bi-tag-fill"></i> Chrome, Windows&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                             </div>
@@ -578,22 +486,22 @@ Then User is able to check the notification for approved DF
                     <td>
                         <i class="bi bi-card-checklist"></i> Number of Scenarios
                     </td>
-                    <td>2</td>
+                    <td>1</td>
                     <td>
                         <i class="bi bi-stopwatch"></i> Total
                         Duration
                     </td>
-                    <td> 9m 57s</td>
+                    <td> 1m 2s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-caret-right"></i> Total Number of Test Cases
                     </td>
-                    <td>2</td>
+                    <td>1</td>
                     <td>
                         <i class="bi bi-trophy"></i> Fastest Test
                     </td>
-                    <td>56s</td>
+                    <td> 1m 2s</td>
                 </tr>
                 <tr scope="row">
                     <td>
@@ -604,30 +512,30 @@ Then User is able to check the notification for approved DF
                         <i class="bi bi-skip-start"></i> Slowest
                         Test
                     </td>
-                    <td>58s</td>
+                    <td> 1m 2s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-flag-fill"></i> Tests Started
                     </td>
-                    <td>Mar 18, 2025 20:33:11</td>
+                    <td>Apr 11, 2025 18:25:33</td>
                     <td>
                         <i class="bi bi-stopwatch"></i> Average
                         Execution Time
                     </td>
-                    <td>57s</td>
+                    <td> 1m 2s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stop-circle"></i> Tests
                         Finished
                     </td>
-                    <td>Mar 18, 2025 20:43:08</td>
+                    <td>Apr 11, 2025 18:26:36</td>
                     <td>
                         <i class="bi bi-stopwatch-fill"></i> Total
                         Execution Time
                     </td>
-                    <td> 1m 54s</td>
+                    <td> 1m 2s</td>
                 </tr>
                 </tbody>
             </table>
@@ -655,51 +563,9 @@ Then User is able to check the notification for approved DF
                                                                                 <a href="#">Notifications for Document FrameWork actions</a>
                                                                         </td>
                                                                         <td data-order="Validate if restriction is created and in Draft state then the in app notification is send">
-                                                                                    <a href="5ab55492e562c506fb199f2671f89e084e85ab7eafea9e94242231143a39038a.html">Validate if restriction is created and in Draft state then the in app notification is send</a>
+                                                                                    <a href="ddd673b56039b7d42f1249971e3a4d9acb9fc5c3dd6acc9bbb1f6f4c9eca014b.html">Validate if restriction is created and in Draft state then the in app notification is send</a>
                                                                         </td>
-                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
-                                                                        </td>
-                                                                        <td>13</td>
-                                                                        <td>Given User is on Document Framework Page
-And Click on create New Document Framework button
-And validate the document type value as DN
-Then User select acting as
-
-
-| Acting As |
-|---|
-| PB |
-
-And User select the LEIs
-
-
-| Prime Broker 1 | OSTTRA |
-|---|---|
-| EB 1 | 3243575 CANADA INC. |
-
-Then User clicks on Next button
-And User clicks on enforcement rules tab
-And User select rules in Enforcement rule
-And User Final Preview & Submit the Document
-And User refreshes the browser
-And Click on notification bell icon
-Then User is able to check the notification for approved DF
-Then User is able to check the notification for new draft DF
-</td>
-                                                                        <td data-order="1742310191">20:33:11</td>
-                                                                        <td>58s 324ms</td>
-                                                                        <td><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
-                                                                                    style="display:none">FAILURE</span>
-                                                                        </td>
-                                                                    </tr>
-                                                                    <tr class="scenario-result FAILURE">
-                                                                        <td>
-                                                                                <a href="ff77c29eac3e4c5d902426af6373e12c7990451092ce81f8b5f161498e787092.html">Validate clicking on Restriction Version ID on Restriction listing screen should display correct Data</a>
-                                                                        </td>
-                                                                        <td data-order="Validate if restriction is created and in Draft state then the in app notification is send">
-                                                                                    <a href="ac99ad408eb926929523ed3e0191dddee0cf91df57d70c956ee0fb50f187a894.html">Validate if restriction is created and in Draft state then the in app notification is send</a>
-                                                                        </td>
-                                                                        <td><span class='context-icon'>MICROSOFTEDGE <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">microsoftedge,windows</span>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
                                                                         </td>
                                                                         <td>13</td>
                                                                         <td>Given User is on Document Framework Page
@@ -720,16 +586,16 @@ And User select the LEIs
 | EB 1 | 3243575 CANADA INC. |
 
 Then User clicks on Next button
-And User clicks on enforcement rules tab
+And User clicks on enforcement rules tab for DF
 And User select rules in Enforcement rule
 And User Final Preview & Submit the Document
 And User refreshes the browser
 And Click on notification bell icon
-Then User is able to check the notification for new draft DF
 Then User is able to check the notification for approved DF
+Then User is able to check the notification for new draft DF
 </td>
-                                                                        <td data-order="1742310732">20:42:12</td>
-                                                                        <td>56s 314ms</td>
+                                                                        <td data-order="1744376133">18:25:33</td>
+                                                                        <td>1m 3s</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
                                                                                     style="display:none">FAILURE</span>
                                                                         </td>
@@ -763,17 +629,12 @@ Then User is able to check the notification for approved DF
                                     </a>
                                     <a href="1d0c02fb9cb969bbd9e2f900ec6333e01b070c6fb5e26345e9374169cfab9e68.html">
                                     <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Regression&nbsp;&nbsp;&nbsp;2
+                                        <i class="bi bi-tag-fill"></i> Regression&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="2ef2c153d26bd188bdd563f20e8f9e38b678bb4f7a331cd9546afddf732cf5fc.html">
                                     <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Document Framework&nbsp;&nbsp;&nbsp;2
-                                    </span>
-                                    </a>
-                                    <a href="7d0356cd418a167468a41c9a46a54f3d3fc5ea53bf8aa311d28b4379441ec921.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Notification&nbsp;&nbsp;&nbsp;1
+                                        <i class="bi bi-tag-fill"></i> Document Framework&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="2eaae6579ad6b9a15e2bf734228a50a14107f1831847d8b0b4ad30e5171210ae.html">
@@ -790,12 +651,12 @@ Then User is able to check the notification for approved DF
                             <div>
                                     <a href="5dd11abed74a67591f9922193c842425a280f2078e257444dbfed6643aa72926.html">
                                     <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 6575&nbsp;&nbsp;&nbsp;2
+                                        <i class="bi bi-tag-fill"></i> 6575&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="497023bc96e0e3e6f25b67a71e3255095c1831fbb9ed214687667b9d104984f2.html">
                                     <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> 6573&nbsp;&nbsp;&nbsp;2
+                                        <i class="bi bi-tag-fill"></i> 6573&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                             </div>
@@ -805,14 +666,9 @@ Then User is able to check the notification for approved DF
                         <div class="card-body">
                                 <h5 class="card-title">Context</h5>
                             <div>
-                                    <a href="4b59ae6653aebba42755603f63edcc610e447dca4c5d6938ccdf5fe39dc86cdd.html">
+                                    <a href="59736924e81ea98f655ac8eba7cd96079d8d80131e0c4360daf32a724d0b38a0.html">
                                     <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Microsoftedge&nbsp;&nbsp;&nbsp;2
-                                    </span>
-                                    </a>
-                                    <a href="0bdb81a5de601afc0a8f16a6397094c8e813e2c505072b5516e928db8e3f5202.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Microsoftedge, Windows&nbsp;&nbsp;&nbsp;2
+                                        <i class="bi bi-tag-fill"></i> Chrome, Windows&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                             </div>
@@ -866,7 +722,7 @@ Then User is able to check the notification for approved DF
             datasets: [{
                 label: 'Test Results',
                 fill: false,
-                data: [0,0,0,0,0,2,0,0],
+                data: [0,0,0,0,0,1,0,0],
                 backgroundColor: ['rgba(153,204,51,0.5)','rgba(165, 199, 238, 0.5)','rgba(168, 168, 168, 0.5)','rgba(238, 224, 152, 0.75)','rgba(255, 153, 102, 0.5)','rgba(255, 22, 49, 0.5)','rgba(255, 97, 8, 0.5)','rgba(255, 104, 255, 0.5)','rgba(83, 50, 168, 0.5)'],
                 borderColor: ['rgba(153,204,51,1)','rgba(165, 199, 238, 1)','rgba(168, 168, 168, 1)','rgba(238, 224, 152, 1)','rgba(255, 153, 102, 1)','rgba(255, 22, 49, 1)','rgba(255, 97, 8, 1)','rgba(255, 104, 255, 1)','rgba(83, 50, 168, 1)'],
                 borderWidth: 1,
@@ -962,7 +818,7 @@ Then User is able to check the notification for approved DF
             datasets: [
                 {
                     label: 'Automated',
-                    data: [0,0,0,0,0,2,0,0],
+                    data: [0,0,0,0,0,1,0,0],
                     backgroundColor: ['rgba(153,204,51,0.5)','rgba(165, 199, 238, 0.5)','rgba(168, 168, 168, 0.5)','rgba(238, 224, 152, 0.75)','rgba(255, 153, 102, 0.5)','rgba(255, 22, 49, 0.5)','rgba(255, 97, 8, 0.5)','rgba(255, 104, 255, 0.5)','rgba(83, 50, 168, 0.5)'],
                     borderColor: ['rgba(153,204,51,1)','rgba(165, 199, 238, 1)','rgba(168, 168, 168, 1)','rgba(238, 224, 152, 1)','rgba(255, 153, 102, 1)','rgba(255, 22, 49, 1)','rgba(255, 97, 8, 1)','rgba(255, 104, 255, 1)','rgba(83, 50, 168, 1)'],
                     borderWidth: 1
@@ -1045,7 +901,7 @@ Then User is able to check the notification for approved DF
             datasets: [{
                 label: 'Number of tests per duration',
                 fill: false,
-                data: ['0','0','0','2','0','0','0','0'],
+                data: ['0','0','0','0','1','0','0','0'],
                 backgroundColor: 'rgba(83, 146, 255,0.5)',
                 borderColor: 'rgba(83, 146, 255, 1)',
             }]
@@ -1096,322 +952,6 @@ Then User is able to check the notification for approved DF
     </script>
     <!-- END DURATION CHART -->
 
-
-
-    <!-- COVERAGE BAR CHART -->
-    <script>
-
-        // The coverage bar chart
-        const coverageChartCtx = document.getElementById('coverageChart');
-
-        // Options define for display value on top of bars
-
-        const coverageReports = [
-            {
-                title: 'Validate clicking on Restriction Version ID on Restriction listing screen should display correct Data',
-                result: 'FAILURE',
-                link: "ff77c29eac3e4c5d902426af6373e12c7990451092ce81f8b5f161498e787092.html"
-            },
-            {
-                title: 'Validation of Total Record count on Organisation',
-                result: 'SUCCESS',
-                link: "2538383b6241bcfc0cf751169cd114de41ae4169c608537820e7015f3b01a16e.html"
-            },
-            {
-                title: 'Validation of USP rider flow',
-                result: 'SUCCESS',
-                link: "#"
-            },
-            {
-                title: 'Associated Doc Count validation',
-                result: 'SUCCESS',
-                link: "71fb6fc736800ea2af7c20418663f4106551e4a5280ae6f86364f765486a8925.html"
-            },
-            {
-                title: 'Workflow for Create,Edit,Delete Document FrameWork',
-                result: 'SUCCESS',
-                link: "228b44967fc660a766e745808e737ce860fac8adf411635945f195fa760ebbfe.html"
-            },
-            {
-                title: 'Workflow for Basic filtering of Document page',
-                result: 'SUCCESS',
-                link: "24f5701cd9b094dfe3f5a38083def13bb924346c62dc5544f4218268211b5b11.html"
-            },
-            {
-                title: 'Workflow for Product Group Validation',
-                result: 'SUCCESS',
-                link: "d8a0147da849b88d2de0b919ef003eff675decf7e4ea10c80a10de40ebc35f33.html"
-            },
-            {
-                title: 'Workflow for Create,Edit,Delete Document FrameWork (Uses MR @DraftDF)',
-                result: 'SUCCESS',
-                link: "8124d16ca50a5375e5848c775c7335c6d284ae70f795364a7db62f85495f9752.html"
-            },
-            {
-                title: 'User validates the GeneralTerms',
-                result: 'SUCCESS',
-                link: "a111e8cad2348fcfc8bee6289c5f2f5dc6ee54fe3ac352436c24e220ce038ec3.html"
-            },
-            {
-                title: 'Workflow for Delete Document',
-                result: 'SUCCESS',
-                link: "b0fa9546e51af2eb44b0beab8e8af4bd899824bdc19fa3bf9ea28e14135345a9.html"
-            },
-            {
-                title: 'Validate Revised side menu',
-                result: 'SUCCESS',
-                link: "1fbb27f4594c085acc9bcf499fe6e4ac81c4ea1b9a1599b463279508058428bb.html"
-            },
-            {
-                title: 'Validating workflow for Single Edit Documents',
-                result: 'SUCCESS',
-                link: "cd5127e59638c5e191b907ab48a8cfdd9b26db35f0da708b6e0b468350beb36c.html"
-            },
-            {
-                title: 'Validation for Query Builder',
-                result: 'SUCCESS',
-                link: "cd47eadf4067cf6bb54fe536ac7a2906827344f7df90b0680a60b8ca2c9b53f3.html"
-            },
-            {
-                title: 'Workflows for create screen of Approval matrix',
-                result: 'SUCCESS',
-                link: "955c04fca0287c5d30ce406d2e3c67c0c8f71fe431725972b4730629cd56a33c.html"
-            },
-            {
-                title: 'Validation of Total Record Count for Document Dashboard',
-                result: 'SUCCESS',
-                link: "30e81e363c300ea9784e1ca5081f49d142bb4a250178d9e4cb60098aeea1aa33.html"
-            },
-            {
-                title: 'Renaming of \'LEI Name\' changed to \'Legal Entity Name\'',
-                result: 'SUCCESS',
-                link: "4bff60f4f0b2e9ec0567f59dba52e5adeacd39ca3a9f949482ff89459a863c49.html"
-            },
-            {
-                title: 'Validation of Total Record count on User Management Screen',
-                result: 'SUCCESS',
-                link: "52f1016181aafa007f2bc56116dd11b598ce52c1effe2665cd9660afdefa6eb7.html"
-            },
-            {
-                title: 'Reject Document FrameWork with Rejection reason and validate same',
-                result: 'SUCCESS',
-                link: "4cb0225e476f70b5b1d11592ff3a3d772f8525042c9d23028bf002b9ae8f6df0.html"
-            },
-            {
-                title: 'Workflow for Create new Approval group',
-                result: 'SUCCESS',
-                link: "05efa00216f5c89092e792a18c3e4c24990e0f10e1c0391aaf8137d2359fbf35.html"
-            },
-            {
-                title: 'Workflow of Currency group elements Validation',
-                result: 'SUCCESS',
-                link: "60ddbbe40cf0300e31964369c4495e89a584afb4b26d7d42c8abcfee9308e38f.html"
-            },
-            {
-                title: 'Validate document count on document framework listing screen',
-                result: 'SUCCESS',
-                link: "3bc2fd9a4aeb4d4ef418fb278cf53a30d07acccadc361cf8f9ba4ba121cfb62a.html"
-            },
-            {
-                title: 'Validate Auth Scope Tab and Limit Scope tabs Document Framework',
-                result: 'SUCCESS',
-                link: "bbe87a4d322c5ab32b38cc10226828ca658b12b1a56b6280a741f897bed5e7d6.html"
-            },
-            {
-                title: 'Validation workflows for Approval matrix listing page',
-                result: 'SUCCESS',
-                link: "ec380f5ec580dd4ba060a363843e144ed3395737ea14317c6c3e10016ef6432b.html"
-            },
-            {
-                title: 'Validation of USP rider creation',
-                result: 'SUCCESS',
-                link: "#"
-            },
-            {
-                title: 'Validate renaming of MA to Document Framework',
-                result: 'SUCCESS',
-                link: "318cd978e2c7e9a9a8559d00ab815c0a8addcb2684b7ee8b7a447b9c683dc170.html"
-            },
-            {
-                title: 'Workflow for Approval Groups Validation',
-                result: 'SUCCESS',
-                link: "06ced452594fb66815e5529929acafb36decab0845736d7d3bad9191eed92416.html"
-            },
-            {
-                title: 'User Management validation workflows for listing screen',
-                result: 'SUCCESS',
-                link: "f071dca2b8b294375021b0fa9a4ec3d1f1dd3402e9d58004aaa64c7471c29649.html"
-            },
-            {
-                title: 'Total Record count should be visible on Groups & Template',
-                result: 'SUCCESS',
-                link: "014a1162402023e485327156d97433d2d035d8cd474f98d6eb4e9432db77e1bb.html"
-            },
-            {
-                title: 'Document template update workflows',
-                result: 'SUCCESS',
-                link: "b4ba6b018efc26ba5256237729aa3814a0fb7f2ba56315dcd0ecf7d83227fa10.html"
-            },
-            {
-                title: 'Functionality',
-                result: 'SUCCESS',
-                link: "3fcb0802aa07072cd8a54c3a92579072444873274d0a6065b7c1ac1ec4541eeb.html"
-            },
-            {
-                title: 'Validation of Total Record count on BulkEdit',
-                result: 'SUCCESS',
-                link: "a83dc52d5bbf2b773fbdf8076ab46725ad524ecee4fd284a98e69340f2ef8d64.html"
-            },
-            {
-                title: 'Document template create new template workflows',
-                result: 'SUCCESS',
-                link: "438fac94b4efedf4b3e30ac9666da3dcf3d36874052722fd49de2680cb38f678.html"
-            },
-            {
-                title: 'Empty Approval group and approval matrix validations',
-                result: 'SUCCESS',
-                link: "9b0d720a28da34003a0b11518a8327d5198d75eca34cc88b8172b68e1f6cdd08.html"
-            },
-            {
-                title: 'Workflow of Organization Management Validation',
-                result: 'SUCCESS',
-                link: "19e2bfca7fe97af91feaf7f9e993bf1f0db60f8243024efc963de537d206b6f0.html"
-            },
-            {
-                title: 'Workflow for Query Builder Columns Selection',
-                result: 'SUCCESS',
-                link: "93563d7d8f0525cf1bfa921e2d0a9628a8797a7e8a45e774f27a3eb0d1d0528c.html"
-            },
-        ]
-        const coverageData = {
-            labels: [
-                'Validate clicking on Restriction Version ID on Restriction listing screen should display correct Data',
-                'Validation of Total Record count on Organisation',
-                'Validation of USP rider flow',
-                'Associated Doc Count validation',
-                'Workflow for Create,Edit,Delete Document FrameWork',
-                'Workflow for Basic filtering of Document page',
-                'Workflow for Product Group Validation',
-                'Workflow for Create,Edit,Delete Document FrameWork (Uses MR @DraftDF)',
-                'User validates the GeneralTerms',
-                'Workflow for Delete Document',
-                'Validate Revised side menu',
-                'Validating workflow for Single Edit Documents',
-                'Validation for Query Builder',
-                'Workflows for create screen of Approval matrix',
-                'Validation of Total Record Count for Document Dashboard',
-                'Renaming of \'LEI Name\' changed to \'Legal Entity Name\'',
-                'Validation of Total Record count on User Management Screen',
-                'Reject Document FrameWork with Rejection reason and validate same',
-                'Workflow for Create new Approval group',
-                'Workflow of Currency group elements Validation',
-                'Validate document count on document framework listing screen',
-                'Validate Auth Scope Tab and Limit Scope tabs Document Framework',
-                'Validation workflows for Approval matrix listing page',
-                'Validation of USP rider creation',
-                'Validate renaming of MA to Document Framework',
-                'Workflow for Approval Groups Validation',
-                'User Management validation workflows for listing screen',
-                'Total Record count should be visible on Groups & Template',
-                'Document template update workflows',
-                'Functionality',
-                'Validation of Total Record count on BulkEdit',
-                'Document template create new template workflows',
-                'Empty Approval group and approval matrix validations',
-                'Workflow of Organization Management Validation',
-                'Workflow for Query Builder Columns Selection',
-            ],
-            datasets: [
-                {
-                    label: ['Passing Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-                    backgroundColor: [ 'rgba(153,204,51,0.5)' ]
-                },
-                {
-                    label: ['Pending Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-                    backgroundColor: [ 'rgba(165, 199, 238, 0.5)' ]
-                },
-                {
-                    label: ['Ignored Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-                    backgroundColor: [ 'rgba(168, 168, 168, 0.5)' ]
-                },
-                {
-                    label: ['Skipped Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-                    backgroundColor: [ 'rgba(238, 224, 152, 0.75)' ]
-                },
-                {
-                    label: ['Aborted Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-                    backgroundColor: [ 'rgba(255, 153, 102, 0.5)' ]
-                },
-                {
-                    label: ['Failed Tests'],
-                    data: [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-                    backgroundColor: [ 'rgba(255, 22, 49, 0.5)' ]
-                },
-                {
-                    label: ['Errors'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-                    backgroundColor: [ 'rgba(255, 97, 8, 0.5)' ]
-                },
-                {
-                    label: ['Compromised Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-                    backgroundColor: [ 'rgba(255, 104, 255, 0.5)' ]
-                },
-            ]
-        }
-        const coverageOptions = {
-            responsive: true,
-            indexAxis: 'y',
-            // barPercentage: ,
-            barThickness: 'flex',
-            maxBarThickness: 30,
-            minBarLength: 2,
-            skipNull: true,
-            scales: {
-                x: {
-                    stacked: true,
-                },
-                y: {
-                    stacked: true,
-                }
-            },
-            plugins: {
-                // Change options for ALL labels of THIS CHART
-                datalabels: {
-                    color: '#444444',
-                    'font.weight': 'bold'
-                },
-                tooltip: {
-                    enabled: true,
-                    usePointStyle: true,
-                },
-            },
-        }
-
-        const coverageChart = new Chart(coverageChartCtx, {
-            type: 'bar',
-            data: coverageData,
-            options: coverageOptions
-        });
-
-        function coverageClickHandler(click) {
-            const points = coverageChart.getElementsAtEventForMode(click, 'nearest', {intersect: true}, true);
-            if (points.length) {
-                const firstPoint = points[0];
-                if (coverageReports[firstPoint.index].link) {
-                    window.open(coverageReports[firstPoint.index].link, "_self")
-                }
-            }
-        }
-
-        coverageChartCtx.onclick = coverageClickHandler;
-    </script>
-    <!-- END COVERAGE CHART -->
 
 </body>
 </html>

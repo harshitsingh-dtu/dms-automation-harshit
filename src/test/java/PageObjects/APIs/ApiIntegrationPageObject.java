@@ -126,7 +126,7 @@ public class ApiIntegrationPageObject extends PageObject {
                     .post(getAPIBody("src/test/java/resources/AuthTokenGeneration.json"))
                     .addHeader("Content-Type", "application/json")  // Add another header
                     .addHeader("Userroles", USER_ROLES)
-                    .addHeader("Cookie", getCookies())
+//                    .addHeader("Cookie", getCookies())
                     .build();
 
             Response response = client.newCall(request).execute();
@@ -146,7 +146,7 @@ public class ApiIntegrationPageObject extends PageObject {
                     .addHeader("Authorization", "Bearer "+generateAuthToken())  // Add header
                     .addHeader("Content-Type", "application/json")  // Add another header
                     .addHeader("Userroles", USER_ROLES)
-                    .addHeader("Cookie", getCookies())
+                    // .addHeader("Cookie", getCookies())
                     .build();
             return client.newCall(request).execute();
         }
@@ -167,7 +167,7 @@ public class ApiIntegrationPageObject extends PageObject {
                     .addHeader("Authorization", "Bearer "+generateAuthToken())  // Add header
                     .addHeader("Content-Type", "application/json")  // Add another header
                     .addHeader("Userroles", USER_ROLES)
-                    .addHeader("Cookie", getCookies())
+//                    .addHeader("Cookie", getCookies())
                     .build();
             return client.newCall(request).execute();
         }
@@ -190,7 +190,7 @@ public class ApiIntegrationPageObject extends PageObject {
                 .addHeader("Authorization", generateAuthToken())  // Add header
                 .addHeader("Content-Type", "application/json")  // Add another header
                 .addHeader("Userroles", USER_ROLES)
-                .addHeader("Cookie", getCookies())
+//                .addHeader("Cookie", getCookies())
                 .build();
 
         return client.newCall(request).execute();
@@ -206,7 +206,7 @@ public class ApiIntegrationPageObject extends PageObject {
                     .addHeader("Authorization", "Bearer "+generateAuthToken())  // Add header
                     .addHeader("Content-Type", "application/json")  // Add another header
                     .addHeader("Userroles", USER_ROLES)
-                    .addHeader("Cookie", getCookies())
+//                    .addHeader("Cookie", getCookies())
                     .build();
 
             return client.newCall(request).execute();
@@ -224,7 +224,7 @@ public class ApiIntegrationPageObject extends PageObject {
                     .addHeader("Authorization", "Bearer "+generateAuthToken())  // Add header
                     .addHeader("Content-Type", "application/json")  // Add another header
                     .addHeader("Userroles", USER_ROLES)
-                    .addHeader("Cookie", getCookies())
+//                    .addHeader("Cookie", getCookies())
                     .build();
 
             return client.newCall(request).execute();
@@ -242,7 +242,7 @@ public class ApiIntegrationPageObject extends PageObject {
                     .addHeader("Authorization", "Bearer "+generateAuthToken())  // Add header
                     .addHeader("Content-Type", "application/json")  // Add another header
                     .addHeader("Userroles", USER_ROLES)
-                    .addHeader("Cookie", getCookies())
+//                    .addHeader("Cookie", getCookies())
                     .build();
 
             return client.newCall(request).execute();
@@ -260,7 +260,7 @@ public class ApiIntegrationPageObject extends PageObject {
                     .addHeader("Authorization", "Bearer "+generateAuthToken())  // Add header
                     .addHeader("Content-Type", "application/json")  // Add another header
                     .addHeader("Userroles", USER_ROLES)
-                    .addHeader("Cookie", getCookies())
+//                    .addHeader("Cookie", getCookies())
                     .build();
 
             return client.newCall(request).execute();
@@ -277,7 +277,7 @@ public class ApiIntegrationPageObject extends PageObject {
                     .addHeader("Authorization", "Bearer "+generateAuthToken())  // Add header
                     .addHeader("Content-Type", "application/json")  // Add another header
                     .addHeader("Userroles", USER_ROLES)
-                    .addHeader("Cookie", getCookies())
+//                    .addHeader("Cookie", getCookies())
                     .build();
 
             return client.newCall(request).execute();
@@ -295,7 +295,7 @@ public class ApiIntegrationPageObject extends PageObject {
                     .addHeader("Authorization", "Bearer "+generateAuthToken())  // Add header
                     .addHeader("Content-Type", "application/json")  // Add another header
                     .addHeader("Userroles", USER_ROLES)
-                    .addHeader("Cookie", getCookies())
+//                    .addHeader("Cookie", getCookies())
                     .build();
 
             return client.newCall(request).execute();

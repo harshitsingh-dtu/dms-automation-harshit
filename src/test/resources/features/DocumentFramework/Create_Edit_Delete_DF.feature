@@ -1,9 +1,9 @@
 @DocumentFramework @Regression
-@CreateNewDF
+@CreateNewDF @US=DMGS-3213
 
-Feature: Workflow for Create,Edit,Delete Document FrameWork
+Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Notification
 
-  @TC=6599 @TC=6574 @TC=6576 @TC=6599 @TC6602
+  @TC=6599 @TC=6574 @TC=6576 @TC=6599 @TC=6602 @TC=6969 @TC=6973
   Scenario: User creates a DN DocumentFramework and approves it
     Given User is on Document Framework Page
     Then User creates a document framework through API
@@ -23,7 +23,19 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork
     Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family | Product |
       | FX          | Volatility | Volatility Swap |
-    And User adds Currencies
+    And Click on + Add currencies
+    And User validates the Deliverable, Non-Deliverable & both is displayed
+    And User searches for the currency group pair in AuthScope
+      |Automation_OT_CurrencyPairGroup|
+    And User searches for the currency group in AuthScope
+      |Automation_OT_currencyGroup|
+    And User will search for the currency and select them
+      |currency list|
+      |AED|
+      |CLF|
+      |COP|
+      |CRC|
+      |ISK|
     * User will input Auth Tenor value
       | Auth Value |
       | 3          |
@@ -43,12 +55,54 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork
     And User is able to see the Terminate button
     Then User clicks on the download button
     Then User validates the file is downloaded
+    Then Click on notification bell icon
+    Then User is able to check the notification for approved DF
+    Then User will check the notification for in approval DF
+
+  @TC=6971 @TC=6975
+  Scenario: User Edits & Terminated the DF and validates deliverable & non-deliverable
+    Given User is on Document Framework Page
+    And user will select Column Values on Document Framework screen
+      |Column Name   |value                |
+      |PB Name       |Osttra               |
+      |EB Name       |A1 Fund SPC      |
+    And User clicks on edit icon
+    And User will click on Submit Button
+    And User clicks on Auth Scope Tab
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+      | Asset Class | Product Family | Product |
+      | FX          | Volatility | Variance Swap |
+    And Click on + Add currencies
+    And User validates the Deliverable, Non-Deliverable & both is displayed
+    And User searches for the currency group pair in AuthScope
+      |Automation_OT_CurrencyPairGroup|
+    And User searches for the currency group in AuthScope
+      |Automation_OT_currencyGroup|
+    And User will search for the currency and select them
+      |currency list|
+      |AED|
+      |CLF|
+      |COP|
+      |CRC|
+      |ISK|
+    * User will input Auth Tenor value
+      | Auth Value |
+      | 3          |
+    * User will select tenor in Auth Tenor
+      | Auth Tenor |
+      | Years      |
+    And User clicks on Add Auth Line
+    Then User clicks on Next button
+    And User clicks on Preview & Submit tab
+    And user will select Column Values on Document Framework screen
+      |Column Name   |value                |
+      |PB Name       |Osttra               |
+      |EB Name       |A1 Fund SPC      |
+    Then User validates the Document Framework status as approved
+    And User is able to see the Terminate button
     And User clicks on Terminate button
     And Click on Yes button of popup
     And User will click on delete icon from action column for the document
 #    And User deletes the document created through API
     Then Click on notification bell icon
     And User is able to check the notification for terminated DF
-    Then User is able to check the notification for approved DF
-    Then User will check the notification for in approval DF
-

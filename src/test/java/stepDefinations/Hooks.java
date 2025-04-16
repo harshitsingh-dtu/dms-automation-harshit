@@ -32,7 +32,7 @@ public class Hooks extends PageObject {
     @FindBy(xpath = "//input[@placeholder='Enter registered email id']")
     private WebElementFacade username;
 
-    @FindBy(xpath = "//input[@id='mui-2']")
+    @FindBy(xpath = "//input[@placeholder='Password']")
     private WebElementFacade pass;
     @FindBy(xpath = "//button[@type='submit']")
     private WebElementFacade submit;
@@ -52,43 +52,45 @@ public class Hooks extends PageObject {
     public void beforeHookBrowserLaunch() throws IOException {
         open();
 //        List<Cookie> cookies = CookieReader.readCookie();
+//        getDriver().manage().deleteAllCookies();
+//        for (Cookie cookie : cookies) {
+//            getDriver().manage().addCookie(cookie);
+//        }
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
+//        getDriver().navigate().refresh();
+//        withAction().pause(Duration.ofSeconds(3)).build().perform();
+//
+//
+//        waitFor(username).isCurrentlyEnabled();
+//        waitFor(username).isClickable();
+//        $(username).sendKeys(configfileReader.getDataFromConfigFile("username"));
+//        $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
+//        $(submit).click();
+//        log.info("User is able to log into the website");
+    }
+//    @Before("@bulkedit")
+//    public void beforeHook_bulkedit() throws IOException {
+//
+//        System.out.println("Tests are running on " +System.getProperty("ENV"));
+//        open();
+////        List<Cookie> cookies = CookieReader.readCookie();
 //
 //        getDriver().manage().deleteAllCookies();
 //        for (Cookie cookie : cookies) {
 //            getDriver().manage().addCookie(cookie);
 //        }
-        act.pause(Duration.ofSeconds(3)).build().perform();
+//        act.pause(Duration.ofSeconds(20)).build().perform();
 //        getDriver().navigate().refresh();
 //
 //
-//        typeInto(username,configfileReader.getDataFromConfigFile("username"));
-//        $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
+//        typeInto(username,configfileReader.getDataFromConfigFile("usernamebulkedit"));
+//        $(pass).sendKeys(configfileReader.getDataFromConfigFile("passwordbulkedit"));
 //        $(submit).click();
-        log.info("User is able to log into the website");
-    }
-    @Before("@bulkedit")
-    public void beforeHook_bulkedit() throws IOException {
-
-        System.out.println("Tests are running on " +System.getProperty("ENV"));
-        open();
-//        List<Cookie> cookies = CookieReader.readCookie();
+//        log.info("User is able to log into the website");
 //
-//        getDriver().manage().deleteAllCookies();
-//        for (Cookie cookie : cookies) {
-//            getDriver().manage().addCookie(cookie);
-//        }
-        act.pause(Duration.ofSeconds(20)).build().perform();
-        getDriver().navigate().refresh();
-
-
-        typeInto(username,configfileReader.getDataFromConfigFile("usernamebulkedit"));
-        $(pass).sendKeys(configfileReader.getDataFromConfigFile("passwordbulkedit"));
-        $(submit).click();
-        log.info("User is able to log into the website");
-
-
-
-    }
+//
+//
+//    }
 
     // code to send an email
 //    @After

@@ -1,5 +1,6 @@
 package PageObjects.QueryBuilder;
 
+import PageObjects.ApprovalAgreement.ApprovalAgreementCreatePageObject;
 import PageObjects.DocumentTemplate.DocumentTemplateCreatePageObject;
 import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;
@@ -13,6 +14,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 
 import java.time.Duration;
+import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -115,7 +117,8 @@ public class QueryBuilderPageObject extends PageObject {
     private WebElementFacade excludeCLSValues;
     @FindBy(xpath = "//button[text()='Apply filters']")
     private WebElementFacade ApplyFilters;
-
+    @FindBy(xpath = "//input[@value='Select Date']")
+    private WebElementFacade DateFilter;
 
     public void select_existing_query(DataTable table){
         try {
@@ -165,6 +168,8 @@ public class QueryBuilderPageObject extends PageObject {
     }
     public void AddEdit_queryblock_details(DataTable table){
         try {
+            Calendar cal= Calendar.getInstance();
+            String Month = ApprovalAgreementCreatePageObject.theMonth(cal.get(Calendar.MONTH));
             List<Map<String, String>> data = table.asMaps(String.class, String.class);
             Map<String, String> dataTable_map = data.get(0);
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
@@ -175,6 +180,16 @@ public class QueryBuilderPageObject extends PageObject {
             if((dataTable.get("field").equalsIgnoreCase("Document Version ID")) ||(dataTable.get("field").equalsIgnoreCase("Limit Value"))||(dataTable.get("field").equalsIgnoreCase("Document ID")) )
             {
                 withAction().moveToElement(AddEdit_DocumentIDValue).click().sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            }
+            else if((dataTable.get("value").equalsIgnoreCase("Current Date")))
+            {
+                DateFilter.waitUntilVisible().click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                System.out.println("Current Dates are :-"+ cal.get(Calendar.DATE) + "Month" + Month);
+                System.out.println("Xpath Created is :- "+"//div[contains(text(),'" + Month+ "')]/../following-sibling::div//div//div[text()='"+cal.get(Calendar.DATE)+"']");
+                WebElementFacade currentDate = find(By.xpath("//div[contains(text(),'" + Month+ "')]/../following-sibling::div//div//div[text()='"+cal.get(Calendar.DATE)+"']"));
+                currentDate.waitUntilVisible().click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
             }
             else {
                 withAction().moveToElement(AddEdit_Documentvalue).click().sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();

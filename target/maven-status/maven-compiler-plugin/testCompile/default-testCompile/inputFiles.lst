@@ -6,6 +6,7 @@ C:\DMSFramework\dms-automation\src\test\java\stepDefinations\DMS_Phase2Step\DMS_
 C:\DMSFramework\dms-automation\src\test\java\stepDefinations\UserManagementStep\UserManagementWorkflowStep.java
 C:\DMSFramework\dms-automation\src\test\java\stepDefinations\DMS_Phase2Step\DMS_2024Step.java
 C:\DMSFramework\dms-automation\src\test\java\stepDefinations\DMS_Phase2Step\Bulk_Edit_Document_Doc_type_DN_Step.java
+C:\DMSFramework\dms-automation\src\test\java\stepDefinations\ApprovalAgreement\ApprovalAgreementCreateStep.java
 C:\DMSFramework\dms-automation\src\test\java\stepDefinations\DocumentTemplateStep\DocumentTemplatePageValidationStep.java
 C:\DMSFramework\dms-automation\src\test\java\PageObjects\Currency\CurrencygroupCreateNewPageObject.java
 C:\DMSFramework\dms-automation\src\test\java\PageObjects\DMS_PHASE2PageObject\DMS_2205PageObject.java
@@ -46,6 +47,7 @@ C:\DMSFramework\dms-automation\src\test\java\PageObjects\DMS_PHASE2PageObject\DM
 C:\DMSFramework\dms-automation\src\test\java\stepDefinations\DMS_Phase2Step\DMS_1460Step.java
 C:\DMSFramework\dms-automation\src\test\java\PageObjects\DMS_PHASE2PageObject\DMS_1708_PageObject.java
 C:\DMSFramework\dms-automation\src\test\java\stepDefinations\PlatformServicesStep\LegacyOrganisationsStep.java
+C:\DMSFramework\dms-automation\src\test\java\PageObjects\ApprovalAgreement\ApprovalAgreementCreatePageObject.java
 C:\DMSFramework\dms-automation\src\test\java\stepDefinations\DMS_Phase2Step\DMS_1528Step.java
 C:\DMSFramework\dms-automation\src\test\java\stepDefinations\PlatformServicesStep\LegalEntitiesStep.java
 C:\DMSFramework\dms-automation\src\test\java\stepDefinations\ProductGroup\ProductGroupUpdatePageStep.java
@@ -84,6 +86,7 @@ C:\DMSFramework\dms-automation\src\test\java\stepDefinations\Hooks.java
 C:\DMSFramework\dms-automation\src\test\java\org\example\AppTest.java
 C:\DMSFramework\dms-automation\src\test\java\stepDefinations\DMS_Phase2Step\DMS_2203Step.java
 C:\DMSFramework\dms-automation\src\test\java\PageObjects\PlatformServices\LegacyOrganisationsPageObject.java
+C:\DMSFramework\dms-automation\src\test\java\PageObjects\Funds\FundsPageObject.java
 C:\DMSFramework\dms-automation\src\test\java\stepDefinations\DMS_Phase2Step\DMS_1549Step.java
 C:\DMSFramework\dms-automation\src\test\java\PageObjects\DMS_PHASE2PageObject\Bulk_Edit_Document_Doc_type_DN_PageObject.java
 C:\DMSFramework\dms-automation\src\test\java\PageObjects\Notifications\NotificationPageObject.java
@@ -206,6 +209,7 @@ C:\DMSFramework\dms-automation\src\test\java\PageObjects\Documents\DocumentPageO
 C:\DMSFramework\dms-automation\src\test\java\PageObjects\UserManagement\UserManagementEditDetailsPageObject.java
 C:\DMSFramework\dms-automation\src\test\java\stepDefinations\DMS_Phase2Step\DMS_2201Step.java
 C:\DMSFramework\dms-automation\src\test\java\stepDefinations\Document\BulkEdit\BulkEditRejectValidationPageStep.java
+C:\DMSFramework\dms-automation\src\test\java\stepDefinations\Funds\Funds.java
 C:\DMSFramework\dms-automation\src\test\java\stepDefinations\LoggingAuthenticationStep\LoginStep.java
 C:\DMSFramework\dms-automation\src\test\java\PageObjects\Documents\BulkEdit\BulkEditApprovePageObject.java
 C:\DMSFramework\dms-automation\src\test\java\stepDefinations\DMS_Phase2Step\DMS_1491Step.java

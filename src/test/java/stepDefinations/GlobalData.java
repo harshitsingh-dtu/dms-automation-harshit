@@ -24,6 +24,7 @@ import org.junit.Assert;
 import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
+import java.util.Arrays;
 import java.util.List;
 
 @Slf4j
@@ -93,6 +94,7 @@ public class GlobalData extends PageObject {
 
     @Given("Check required currency group exist or not")
     public void Check_required_currency_group_exist_or_not(DataTable table) {
+        List<String> currencyList = Arrays.asList("DZD","BBD","VND","CLF","AOA","KWD");
         currencygroupPageObject.navigateToCurrencyscreen();
         currencygroupPageObject.checkifonCurrencygrpscreen();
         currencygroupPageObject.clickCurrencyGroupSearch_bar(table);
@@ -104,13 +106,14 @@ public class GlobalData extends PageObject {
             currencygroupCreateNewPageObject.clickcreatenewgrp_btn();
             currencygroupCreateNewPageObject.typesgrouppname(table);
             currencygroupCreateNewPageObject.typesorganizationname(table);
-            currencygroupUpdatePageObject.add_cuurency_currecncy_group();
+            currencygroupUpdatePageObject.updated_search_for_the_currency_and_select_them(currencyList);
             currencygroupUpdatePageObject.submitChanges();
         }
     }
 
     @Given("Check required currency pair group exist or not")
     public void Check_required_currency_pair_group_exist_or_not(DataTable table) {
+        List<String> currencyList = Arrays.asList("AED-EGP","CAD-PLN","USD-LBP","UYU-USD","GBP-PHP","HKD-NOK");
         currencygroupPageObject.navigateToCurrencyscreen();
         currencygroupPageObject.navigatetoCurrencyPairgroupscreen();
         currencygroupPageObject.clickCurrencyGroupSearch_bar(table);
@@ -122,12 +125,12 @@ public class GlobalData extends PageObject {
             currencygroupCreateNewPageObject.clickcreatenewgrp_btn();
             currencygroupCreateNewPageObject.typesgrouppname(table);
             currencygroupCreateNewPageObject.typesorganizationname(table);
-            currencygroupUpdatePageObject.add_cuurency_currecncy_group();
+            currencygroupUpdatePageObject.updated_search_for_the_currency_and_select_them(currencyList);
             currencygroupUpdatePageObject.submitChanges();
         }
     }
 
-    @Given("Check required document template exist or not")
+    @Given("Check required document template exist or not for 4way")
     public void Check_required_document_template_exist_or_not(DataTable table) {
         documentPageObject.clickMenuButton();
         documentTemplatePageObject.clickDocumentTemplateTab();
@@ -151,10 +154,31 @@ public class GlobalData extends PageObject {
             documentTemplateCreatePageObject.typeinto_forammendment();
             documentTemplateCreatePageObject.typeinto_fortermination();
             documentTemplateCreatePageObject.clickNext_btn();
-            documentTemplateCreatePageObject.typetextintoCKEditordocumentcontent();
+            documentTemplateCreatePageObject.typetextintoCKEditordocumentcontent(table);
             documentTemplateCreatePageObject.clickSubmit_btn();
 
 
+        }
+    }
+    @Given("Check required document template exist or not for DN")
+    public void Check_required_document_template_exist_or_notforDN(DataTable table) {
+        documentPageObject.clickMenuButton();
+        documentTemplatePageObject.clickDocumentTemplateTab();
+        documentTemplatePageObject.clickTemplateGroupSearch_bar(table);
+        result = documentTemplatePageObject.checkTemplateResult();
+        System.out.println(result);
+        if (result){
+            log.info("Document template already present");
+        }
+        else {
+            documentTemplateCreatePageObject.clickCreatebtn();
+            documentTemplateCreatePageObject.checkifOnCreateTemplatescreen();
+            documentTemplateCreatePageObject.selectTemplateName(table);
+            documentTemplateCreatePageObject.selectOrganisationName(table);
+            documentTemplateCreatePageObject.selectDocType(table);
+            documentTemplateCreatePageObject.clickTemplateNextbtn();
+            documentTemplateCreatePageObject.typetextintoCKEditordocumentcontent(table);
+            documentTemplateCreatePageObject.clickSubmit_btn();
         }
     }
 

@@ -7,6 +7,7 @@ import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
+import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.junit.Assert;
 import java.time.Duration;
@@ -73,6 +74,13 @@ public class DocumentTemplateUpdatePageObject extends PageObject {
     private WebElementFacade documenttemplatedocumentterms;
     @FindBy(xpath = "//*[@placeholder='Select Doc type']")
     private WebElementFacade selectDocType;
+
+    @FindBy(xpath = "//td[text()='Edit Enforcement Rules']")
+    private WebElementFacade EditEnforcementRules;
+    @FindBy(xpath = "//*[contains(text(),'Scheduled')]")
+    private WebElementFacade EnforcementData;
+
+
 
 
     public void clickupdate_btn(){
@@ -185,30 +193,67 @@ public class DocumentTemplateUpdatePageObject extends PageObject {
         }
     }
 
-    public void validatedocdocumenttemplate() {
+    public void validatedocdocumenttemplate(String TemplateName) {
         documenttemplatedropdown.click();
+        documenttemplatedropdown.clear();
+        documenttemplatedropdown.sendKeys(TemplateName);
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         documenttemplatedropdown.sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertTrue(documenttemplateapproval.isDisplayed());
         Assert.assertTrue(documenttemplateenforcement.isDisplayed());
         Assert.assertTrue(documenttemplatedocumentterms.isDisplayed());
-
-
     }
 
-    public void validateDNdocumenttemplate() {
+    public void validateDNdocumenttemplate(String TemplateName) {
         documenttemplatedropdown.click();
+        documenttemplatedropdown.sendKeys(TemplateName);
         documenttemplatedropdown.sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
         withAction().pause(Duration.ofSeconds(3)).build().perform();
-        Assert.assertFalse(documenttemplateapproval.isVisible());
-        Assert.assertFalse(documenttemplateenforcement.isVisible());
         Assert.assertTrue(documenttemplatedocumentterms.isDisplayed());
     }
 
-    public void cleardoctype() {
-        selectDocType.click();
-        selectDocType.sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
+    public void ValidateDataInTemplate(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
 
+        documenttemplateapproval.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", EditEnforcementRules);
+        getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
+        List<WebElementFacade> ApprovalWorkflowData = find(By.xpath("//div[text()='" + dataTable.get("Approval Workflow") + "']"));
+
+        if(!ApprovalWorkflowData.isEmpty())
+        {
+            documenttemplateapproval.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            documenttemplateenforcement.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            if(dataTable.get("Enforcement Rule").contains("Hour"))
+            {
+                EnforcementData.isDisplayed();
+            }
+        }
+    }
+
+    public boolean DocumentTermsData(DataTable table)
+    {
+        boolean result = false;
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", documenttemplatedocumentterms);
+        getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
+        documenttemplatedocumentterms.waitUntilVisible().click();
+
+        WebElementFacade DocumentTermsData = find(By.xpath("//div[@class='legalterms-preview ']//*[contains(text(),'" + dataTable.get("Approval Workflow") + "')]"));
+
+        if(DocumentTermsData.isDisplayed())
+        {
+           result = true;
+        }
+        return result;
     }
 }

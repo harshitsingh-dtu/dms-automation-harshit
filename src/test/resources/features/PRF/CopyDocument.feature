@@ -15,7 +15,7 @@ Scenario: User copies an enforced document and validates the field values - Shou
     Then User clicks on Next button
     Then User select rules in Enforcement rule
     And User will click on the CK editor and type text into document content
-        | Legal Terms              |
+        | Content                     |
         | Test text for Document Term |
     Then User clicks on Next button
     Then User clicks on Auth Scope Tab

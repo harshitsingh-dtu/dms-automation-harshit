@@ -76,10 +76,16 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User validates the enforcement screen")
     public void user_validates_enforcement_screen() {
-        Assert.assertTrue(documentCreateNewPageObject.getEnforcenew().isVisible());
-        Assert.assertTrue(documentCreateNewPageObject.getEnforceammendment().isVisible());
-        Assert.assertTrue(documentCreateNewPageObject.getEnforcetermination().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getRedirected_enforcementRuleTab().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getAmendment_Tab().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getTermination_Tab().isVisible());
     }
+    @Then("User validates the enforcement screen is read only")
+    public void user_validates_ReadOnly_enforcement_screen() {
+        Assert.assertFalse(documentCreateNewPageObject.getEnforceammendment().isVisible());
+        Assert.assertFalse(documentCreateNewPageObject.getEnforced_schedule2().isVisible());
+    }
+
     @And("Set the ENFORCEMENT RULES")
     public void setTheENFORCEMENT_RULES(DataTable table)
     {
@@ -181,7 +187,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_select_participants_in_approval_workflow() {
         documentCreateNewPageObject.clickSelectApprovalWorkflow();
     }
-    @Then("User clicks on enforcement rules tab")
+    @Then("User clicks on enforcement rules tab for DF")
     public void User_clicks_on_enforcement_rules_tab_on_document_template_update_screen(){
         documentCreateNewPageObject.getEnforcementRuleTab_documentTemplateScreen().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
@@ -191,6 +197,13 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_select_rules_in_enforcement_rule() {
         documentCreateNewPageObject.clickSelectEnforcementRules();
     }
+
+    @Then("User clicks on Enforcement rule Tab in Preview tab")
+    public void user_click_on_EnforcementTab_Preview() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getEnforcementRuleTabOnPreview().click();
+    }
+
     @Then("User clicks on General Terms Tab")
     public void user_click_on_GeneralTerms() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
@@ -768,4 +781,25 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void validateApprovalWorkflowClientOption() {
         Assert.assertFalse(documentCreateNewPageObject.getClient().isVisible());
     }
+    @And("Validate No options should be displayed")
+    public void NoOptionsDisplayed() {
+        Assert.assertTrue(documentCreateNewPageObject.getNoOptions().isVisible());
+    }
+    @And("Validate No options should Not be displayed")
+    public void NoOptionsIsNotDisplayed() {
+        Assert.assertFalse(documentCreateNewPageObject.getNoOptions().isVisible());
+    }
+    @And("User applies filter of the current date for CreatedOn Local Time")
+    public void createdOnLocalTime() {
+        documentCreateNewPageObject.CreatedOnLocalTime();
+        Assert.assertTrue(documentCreateNewPageObject.getConfirmDate().isVisible());
+        documentCreateNewPageObject.getConfirmDate().click();
+    }
+    @And("User applies filter of the current date for CreatedOn UTC Time")
+    public void createdOnUTCTime() {
+        documentCreateNewPageObject.CreatedOnUTCTime();
+        Assert.assertTrue(documentCreateNewPageObject.getConfirmDate().isVisible());
+        documentCreateNewPageObject.getConfirmDate().click();
+    }
+
 }

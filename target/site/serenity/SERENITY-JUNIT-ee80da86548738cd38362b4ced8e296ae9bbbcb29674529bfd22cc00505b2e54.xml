@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="1" failures="2" name="Workflow for Create,Edit,Delete Document FrameWork (Uses MR @DraftDF)" skipped="0" tests="3" time="216.48" timestamp="2025-04-11 06:21:56"><testcase name="Validating General Terms date in DF"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.DocumentFramework.DocumentFrameworkCreateNewStep.GeneralTermsNotification(DocumentFrameworkCreateNewStep.java:303)&#13;
+✽.validate General Terms saved successfully message is displayed(file:///C:/DMSFramework/dms-automation/src/test/resources/features/DocumentFramework/GeneralTermsValidation.feature:19)&#13;
+</system-err></testcase><testcase name="Validating General Terms date in Preview &amp; Submit screen of DF"><error message="Expected condition failed: waiting for DocumentFrameworkPageObject.EMTA_text to be displayed (tried for 5 second(s) with 100 milliseconds interval)&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'&#10;Driver info: driver.version: unknown&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'&#10;Driver info: driver.version: unknown" type="org.openqa.selenium.TimeoutException">Expected condition failed: waiting for DocumentFrameworkPageObject.EMTA_text to be displayed (tried for 5 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown</error><system-err>Expected condition failed: waiting for DocumentFrameworkPageObject.EMTA_text to be displayed (tried for 5 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: driver.version: unknown&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.DocumentFramework.DocumentFrameworkCreateNewStep.generalTerms_dates(DocumentFrameworkCreateNewStep.java:210)&#13;
+</system-err></testcase><testcase name="Validating user should see currencies respectively in Auth Scope - Deliverable &amp; Non- Deliverable"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.Documents.DocumentCreateNewPageObject.clickSelectAuthTenor(DocumentCreateNewPageObject.java:863)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.DocumentCreateNewPageStep.user_select_tenor_in_auth_tenor(DocumentCreateNewPageStep.java:442)&#13;
+✽.User will select tenor in Auth Tenor(file:///C:/DMSFramework/dms-automation/src/test/resources/features/DocumentFramework/GeneralTermsValidation.feature:75)&#13;
+</system-err></testcase></testsuite>

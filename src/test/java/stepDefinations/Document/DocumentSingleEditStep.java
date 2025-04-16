@@ -384,5 +384,8 @@ public class DocumentSingleEditStep extends PageObject {
         documentSingleEditPageObject.add_auth_tenor(table);
     }
 
-
+    @Then("Validate following field is not displayed")
+    public void validate_field_is_not_displayed(DataTable table) {
+        Assert.assertTrue(documentSingleEditPageObject.fieldNotdisplayed(table));
+    }
 }

@@ -40,7 +40,7 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     private WebElementFacade organisation;
     @FindBy(xpath = "//input[@placeholder=\"Select Doc Type\"]")
     private WebElementFacade doctype;
-    @FindBy(xpath = "//button[text()=\"Approval Workflow\"]")
+    @FindBy(xpath = "//button[text()=\"Approval workflow\"]")
     private WebElementFacade approvalWorkflow_btn;
     //@FindBy(xpath = "//*[text()='Prime Broker (PB) - 1']")
     // private WebElementFacade PB1_participant;
@@ -71,6 +71,8 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     private WebElementFacade fortermination_immediate;
     @FindBy(xpath = "//input[@placeholder='Duration']")
     private WebElementFacade duration_schedule;
+    @FindBy(xpath = "//div[text()='Immediate']")
+    private WebElementFacade EnforcementRule_immediate;
     @FindBy(xpath = "//p[@class='ck-placeholder']")
     private WebElementFacade Ck_editor;
     @FindBy(xpath = "//button[text()=\"Submit\"]")
@@ -228,6 +230,14 @@ public class DocumentTemplateCreatePageObject extends PageObject {
             next_btn.waitUntilVisible().click();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
+
+    public void dragToApprovalSeq2() {
+        approvalWorkflow_btn.waitUntilPresent();
+        act.dragAndDrop(PB1_participant, approvalSeq2);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        next_btn.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
     public void createApprovalWorkflow(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -298,9 +308,17 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         next_btn.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(6)).build().perform();
     }
-    public void typetextintoCKEditordocumentcontent(){
-        withAction().pause(Duration.ofSeconds(6)).build().perform();
-        Ck_editor.sendKeys("Hello world");
+    public void typetextintoCKEditordocumentcontent(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        //Scroll the page to bottom
+        getJavascriptExecutorFacade().executeScript("window.scrollBy(0,150)");
+        Ck_editor.waitUntilClickable().click();
+        Ck_editor.clear();
+        Ck_editor.sendKeys(dataTable.get("Content"));
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     public boolean validateDocumentTerms() {

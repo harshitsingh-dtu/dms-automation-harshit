@@ -6,6 +6,7 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
+import org.junit.Assert;
 
 public class DocumentTemplateUpdateStep extends PageObject {
     DocumentTemplateUpdatePageObject documentTemplateUpdatePageObject;
@@ -38,17 +39,24 @@ public class DocumentTemplateUpdateStep extends PageObject {
         documentTemplateUpdatePageObject.clickSubmit_btn();
     }
     @And("User select the document template for 4 Way & check all tabs in preview")
-    public void userSelectTheDocumentTemplateFor4WayCheckAllTabsInPreview() {
-        documentTemplateUpdatePageObject.validatedocdocumenttemplate();
+    public void userSelectTheDocumentTemplateFor4WayCheckAllTabsInPreview(String TemplateName) {
+        documentTemplateUpdatePageObject.validatedocdocumenttemplate(TemplateName);
     }
 
     @And("User select the document template for DN Way & check all tabs in preview")
-    public void userSelectTheDocumentTemplateForDNWayCheckAllTabsInPreview() {
-        documentTemplateUpdatePageObject.validateDNdocumenttemplate();
+    public void userSelectTheDocumentTemplateForDNWayCheckAllTabsInPreview(String TemplateName) {
+        documentTemplateUpdatePageObject.validateDNdocumenttemplate(TemplateName);
     }
 
-    @And("User clear the doc type")
-    public void userClearTheDocType() {
-        documentTemplateUpdatePageObject.cleardoctype();
+    @And("User validates the data is loaded in preview for 4 way")
+    public void userValidatesDatafor4Way(DataTable dataTable) {
+        documentTemplateUpdatePageObject.ValidateDataInTemplate(dataTable);
+        Assert.assertTrue(documentTemplateUpdatePageObject.DocumentTermsData(dataTable));
     }
+
+    @And("User validates the data is loaded in preview for DN")
+    public void userValidatesDataforDN(DataTable dataTable) {
+        Assert.assertTrue(documentTemplateUpdatePageObject.DocumentTermsData(dataTable));
+    }
+
 }

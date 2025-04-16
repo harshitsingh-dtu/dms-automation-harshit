@@ -10,6 +10,7 @@ import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedCondition;
 
 import java.time.Duration;
@@ -297,5 +298,12 @@ public class DocumentSingleEditPageObject extends PageObject {
     public void click_edit_icon(){
         editIcon.waitUntilVisible().click();
     }
-
+    public boolean fieldNotdisplayed(DataTable table)
+    {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        WebElement filterOnListingScreen = find(By.xpath("//div[contains(text(),'"+dataTable.get("Field")+"')]"));
+        return filterOnListingScreen.isDisplayed();
+    }
 }

@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="1" name="Workflow for Create,Edit,Delete Document FrameWork" skipped="0" tests="1" time="36.75" timestamp="2025-03-18 08:27:22"><testcase name="User creates a DN DocumentFramework and approves it"><failure message="expected:&lt;201&gt; but was:&lt;500&gt;" type="java.lang.AssertionError">expected:&lt;201&gt; but was:&lt;500&gt;</failure><system-err>expected:&lt;201&gt; but was:&lt;500&gt;&#13;
-Ostra.DMS@1.0.0-SNAPSHOT/Mapper.API.ApiIntegrationMapper.createDFPostCall(ApiIntegrationMapper.java:35)&#13;
-Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.ApiStepDefs.ApiCall.apiPostCall_DF(ApiCall.java:24)&#13;
-✽.User creates a document framework through API(file:///C:/DMSFramework/dms-automation/src/test/resources/features/DocumentFramework/CreateNew_DF.feature:9)&#13;
-</system-err></testcase></testsuite>
