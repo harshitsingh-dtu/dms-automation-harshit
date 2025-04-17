@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="2" name="Workflow for Create,Edit,Delete Document FrameWork &amp; validating the Notification" skipped="0" tests="2" time="88.08" timestamp="2025-04-11 06:17:39"><testcase name="User creates a DN DocumentFramework and approves it"><failure message="expected:&lt;201&gt; but was:&lt;401&gt;" type="java.lang.AssertionError">expected:&lt;201&gt; but was:&lt;401&gt;</failure><system-err>expected:&lt;201&gt; but was:&lt;401&gt;&#13;
-Ostra.DMS@1.0.0-SNAPSHOT/Mapper.API.ApiIntegrationMapper.createDFPostCall(ApiIntegrationMapper.java:35)&#13;
-Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.ApiStepDefs.ApiCall.apiPostCall_DF(ApiCall.java:24)&#13;
-✽.User creates a document framework through API(file:///C:/DMSFramework/dms-automation/src/test/resources/features/DocumentFramework/Create_Edit_Delete_DF.feature:9)&#13;
-</system-err></testcase><testcase name="User Edits &amp; Terminated the DF and validates deliverable &amp; non-deliverable"><failure type="java.lang.AssertionError"/><system-err>null&#13;
-Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.Documents.DocumentCreateNewPageObject.clickEditDocument(DocumentCreateNewPageObject.java:411)&#13;
-Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.DocumentCreateNewPageStep.user_click_on_edit_icon(DocumentCreateNewPageStep.java:34)&#13;
-✽.User clicks on edit icon(file:///C:/DMSFramework/dms-automation/src/test/resources/features/DocumentFramework/Create_Edit_Delete_DF.feature:69)&#13;
-</system-err></testcase></testsuite>

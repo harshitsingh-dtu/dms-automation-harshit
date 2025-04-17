@@ -2,72 +2,86 @@ package stepDefinations;
 
 import PageObjects.OrgManagement.OrgManagementPageObject;
 import Utilities.ConfigFileReader;
+import de.taimos.totp.TOTP;
 import io.cucumber.java.Before;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
+import org.apache.commons.codec.binary.Base32;
+import org.apache.commons.codec.binary.Hex;
 import org.openqa.selenium.interactions.Actions;
 
-//import javax.activation.DataHandler;
-//import javax.activation.DataSource;
-//import javax.activation.FileDataSource;
-//import javax.mail.*;
-//import javax.mail.internet.InternetAddress;
-//import javax.mail.internet.MimeBodyPart;
-//import javax.mail.internet.MimeMessage;
-//import javax.mail.internet.MimeMultipart;
 import java.io.IOException;
 import java.time.Duration;
 
 @Slf4j
 @Data
 public class Hooks extends PageObject {
-    ConfigFileReader configfileReader = new ConfigFileReader();
+    private ConfigFileReader configfileReader;
+
     private String Email;
     private String Password;
-    OrgManagementPageObject orgManagementPageObject;
-    Actions act = new Actions(getDriver());
-    @FindBy(xpath = "//input[@placeholder='Enter registered email id']")
+    private OrgManagementPageObject orgManagementPageObject;
+    private Actions act;
+
+    @FindBy(xpath = "//input[@type='email']")
     private WebElementFacade username;
+
+    @FindBy(xpath = "//div[text()='Sign in']")
+    private WebElementFacade test;
 
     @FindBy(xpath = "//input[@placeholder='Password']")
     private WebElementFacade pass;
-    @FindBy(xpath = "//button[@type='submit']")
+    @FindBy(xpath = "//*[@type='submit']")
     private WebElementFacade submit;
-
-    public WebElementFacade getUsername() {  //Rule-3: As per POM, Declare all element as Private & provide public getters methods to give read access to test scripts.
-        return username;
-    }
-
-    public WebElementFacade getSubmit() {  //Rule-3: As per POM, Declare all element as Private & provide public getters methods to give read access to test scripts.
-        return submit;
-    }
-
+    @FindBy(xpath = "//div[@id='idDiv_SAOTCS_HavingTrouble']/a")
+    private WebElementFacade CantUseAuthenticator;
+    @FindBy(xpath = "(//div[@class='table-row'])[2]")
+    private WebElementFacade UseVerificationCode;
+    @FindBy(xpath = "//input[@placeholder='Code']")
+    private WebElementFacade TotpCode;
     @FindBy(xpath = "//input[@placeholder='Enter Email']")
     private WebElementFacade mail;
+
 
     @Before
     public void beforeHookBrowserLaunch() throws IOException {
         open();
-//        List<Cookie> cookies = CookieReader.readCookie();
-//        getDriver().manage().deleteAllCookies();
-//        for (Cookie cookie : cookies) {
-//            getDriver().manage().addCookie(cookie);
-//        }
-        withAction().pause(Duration.ofSeconds(10)).build().perform();
-//        getDriver().navigate().refresh();
-//        withAction().pause(Duration.ofSeconds(3)).build().perform();
-//
-//
-//        waitFor(username).isCurrentlyEnabled();
-//        waitFor(username).isClickable();
-//        $(username).sendKeys(configfileReader.getDataFromConfigFile("username"));
-//        $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
-//        $(submit).click();
-//        log.info("User is able to log into the website");
+        withAction().pause(Duration.ofSeconds(8)).build().perform();
+
+        if($(username).isDisplayed()) {
+            $(username).click();
+            $(username).sendKeys(configfileReader.getDataFromConfigFile("username"));
+            $(submit).click();
+
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
+            $(submit).click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            $(CantUseAuthenticator).click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            $(UseVerificationCode).click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            $(TotpCode).sendKeys(getTOTPCode(configfileReader.getDataFromConfigFile("secretKey")));
+            $(submit).click();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+        }
+        else {
+            open();
+        }
     }
+
+
+    private String getTOTPCode(String secretKey) {
+        Base32 base32 = new Base32();
+        byte[] bytes = base32.decode(secretKey);
+        String hexKey = Hex.encodeHexString(bytes);
+        return TOTP.getOTP(hexKey);
+    }
+
+
 //    @Before("@bulkedit")
 //    public void beforeHook_bulkedit() throws IOException {
 //
@@ -87,9 +101,9 @@ public class Hooks extends PageObject {
 //        $(pass).sendKeys(configfileReader.getDataFromConfigFile("passwordbulkedit"));
 //        $(submit).click();
 //        log.info("User is able to log into the website");
-//
-//
-//
+//        withAction().pause(Duration.ofSeconds(10)).build().perform();
+//        getDriver().navigate().refresh();
+//        withAction().pause(Duration.ofSeconds(3)).build().perform();
 //    }
 
     // code to send an email

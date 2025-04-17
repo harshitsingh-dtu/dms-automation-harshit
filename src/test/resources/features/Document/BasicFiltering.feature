@@ -29,7 +29,7 @@ Feature: Workflow for Basic filtering of Document page
       |Allowed Currencies          |
     And user will select Column Values on Document listing screen
       |Column Name            |value               |
-      |Document Type          |4 way               |
+      |Document Type          |DN                  |
       |PB-1 Legal Entity Name |OSTTRA              |
       |EB-1 LEI ID            |CITIGROUP INC.      |
     Then Search for document version ID
@@ -48,7 +48,7 @@ Feature: Workflow for Basic filtering of Document page
     Then User select document type,acting as
       | Document Type | Acting As |
       | 4 Way         | PB        |
-   Then User validates the PB and Client
+    Then User validates the PB and Client
     Then User select document type,acting as
       | Document Type | Acting As |
       | DN         | PB        |

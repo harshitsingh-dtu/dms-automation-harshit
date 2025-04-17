@@ -41,13 +41,13 @@ public class ApprovalAgreementCreateStep extends PageObject {
     }
     @When("User validates the data filtered")
     public void ValidatesFilteredRecord(List data) {
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);",approvalAgreementCreatePageObject.getPB_ApprovalAgreements());
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",approvalAgreementCreatePageObject.getPB_ApprovalAgreements());
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-50)");
         Assert.assertEquals(data.get(0),approvalAgreementCreatePageObject.getPB_ApprovalAgreements().getText());
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);",approvalAgreementCreatePageObject.getEB_ApprovalAgreements());
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",approvalAgreementCreatePageObject.getEB_ApprovalAgreements());
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-50)");
         Assert.assertEquals(data.get(1),approvalAgreementCreatePageObject.getEB_ApprovalAgreements().getText());
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);",approvalAgreementCreatePageObject.getStatus_ApprovalAgreements());
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",approvalAgreementCreatePageObject.getStatus_ApprovalAgreements());
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-50)");
         Assert.assertEquals(data.get(2),approvalAgreementCreatePageObject.getStatus_ApprovalAgreements().getText());
     }
@@ -57,12 +57,12 @@ public class ApprovalAgreementCreateStep extends PageObject {
         Assert.assertTrue(approvalAgreementCreatePageObject.getAgreementID().isVisible());
         Assert.assertTrue(approvalAgreementCreatePageObject.getPBLegalEntityName().isVisible());
         Assert.assertTrue(approvalAgreementCreatePageObject.getPBLEI_ID().isVisible());
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);",approvalAgreementCreatePageObject.getStatus());
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",approvalAgreementCreatePageObject.getStatus());
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
         Assert.assertTrue(approvalAgreementCreatePageObject.getEBLegalEntityName().isVisible());
         Assert.assertTrue(approvalAgreementCreatePageObject.getEBLEI_ID().isVisible());
         Assert.assertTrue(approvalAgreementCreatePageObject.getStatus().isVisible());
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);",approvalAgreementCreatePageObject.getLastUpdatedOn());
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",approvalAgreementCreatePageObject.getLastUpdatedOn());
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
         Assert.assertTrue(approvalAgreementCreatePageObject.getLastUpdatedBy().isVisible());
         Assert.assertTrue(approvalAgreementCreatePageObject.getLastUpdatedOn().isVisible());
@@ -89,7 +89,7 @@ public class ApprovalAgreementCreateStep extends PageObject {
     }
     @When("User selects the Agreement Signed Externally checkbox")
     public void user_checks_Agreement_Signed_Externally() {
-//        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", approvalAgreementCreatePageObject.getAgreement_Signed_Externally_radioButton());
+//        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", approvalAgreementCreatePageObject.getAgreement_Signed_Externally_radioButton());
         ((JavascriptExecutor)getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(approvalAgreementCreatePageObject.getAgreement_Signed_Externally_radioButton().isVisible());

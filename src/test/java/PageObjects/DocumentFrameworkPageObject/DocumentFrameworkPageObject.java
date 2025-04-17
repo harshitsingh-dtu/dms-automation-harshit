@@ -110,7 +110,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade ActingAs_Input_ONEDIT_POPUP;
     @FindBy(xpath = "//label[text()='Action type']/following::input")
     private WebElementFacade Actingtype_Input_ONEDIT_POPUP;
-    @FindBy(xpath = "//table[@class='doc-table']//tbody//tr[1]/td[2]/div")
+    @FindBy(xpath = "//table[@class='doc-table']//tbody//tr[1]/td[2]/button")
     private WebElementFacade DF_on_listingScreen;
     @FindBy(xpath = "//div[@role='presentation']")
     private WebElementFacade Actingtype_NoOptions;
@@ -194,7 +194,7 @@ public class DocumentFrameworkPageObject extends PageObject {
         for (Map<String, String> dataTable_map : data) {
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
             WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
-            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", AllowedCurrency);
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
             getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
             filterOnListingScreen.click();
             filterOnListingScreen.clear();
@@ -210,7 +210,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     }
     public void selectApprovalWorkflowPB1toSeq1() {
 //        approvalWorkflowForDF_btn.waitUntilPresent();
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", approvalSeq1);
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", approvalSeq1);
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-20)");
         act.dragAndDrop(PB1_participant, approvalSeq1);
         act.pause(Duration.ofSeconds(2)).build().perform();
@@ -218,7 +218,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     //This isn't working need to debug line no.85
     public void selectApprovalWorkflowPB1ToSeq2() {
         approvalWorkflowForDF_btn.waitUntilPresent();
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", approvalSeq2);
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", approvalSeq2);
         getJavascriptExecutorFacade().executeScript("window.scrollBy(0,100)");
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         act.dragAndDrop(PB1_participant, approvalSeq2);
@@ -247,11 +247,11 @@ public class DocumentFrameworkPageObject extends PageObject {
     public boolean validateRejectionReasonInDFPreview() {
         DF_on_listingScreen.click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", LifeCycleStatusInPreviewVisible);
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", LifeCycleStatusInPreviewVisible);
         return RejectionReasonVisible.isDisplayed();
     }
     public boolean NoRejectionReasonInDFPreview() {
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", LifeCycleStatusInPreviewVisible);
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", LifeCycleStatusInPreviewVisible);
         return RejectionReasonVisible.isDisplayed();
     }
     public boolean LifeCycleStatus(DataTable table) {

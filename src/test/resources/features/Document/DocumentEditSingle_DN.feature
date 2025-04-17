@@ -75,11 +75,11 @@ Feature: Validating workflow for Single Edit Documents
     Then User clicks on the button to enable Auth Line
     And Clicks on ExpandAll button
     Then User validates Window period tab should be visible
-    |Window|
-    |None   |
-    |Yes    |
-    |No     |
-    |Both   |
+      |Window|
+      |None   |
+      |Yes    |
+      |No     |
+      |Both   |
 
 
 

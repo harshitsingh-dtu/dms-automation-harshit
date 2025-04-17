@@ -1284,7 +1284,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
     public int Validate_CommonNotes(){
         String randomString = RandomStringUtils.randomAlphanumeric(1002);
-        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", Common_Notes);
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", Common_Notes);
         act.moveToElement(Common_Notes).click().sendKeys(randomString).pause(Duration.ofSeconds(2)).build().perform();
         return Common_Notes.getText().length();
     }

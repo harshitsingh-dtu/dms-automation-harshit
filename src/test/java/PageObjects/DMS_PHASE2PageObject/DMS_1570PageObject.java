@@ -1331,7 +1331,7 @@ public class DMS_1570PageObject extends PageObject {
                 Assert.assertTrue(foramendment_ScheduleRadio.isVisible());
                 foramendment_ScheduleRadio.waitUntilClickable().click();
                 withAction().pause(Duration.ofSeconds(3)).build().perform();
-                ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView(true);", valuefor_foramendment_Schedule);
+                ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", valuefor_foramendment_Schedule);
                 Assert.assertTrue(valuefor_foramendment_Schedule.isVisible());
                 valuefor_foramendment_Schedule.waitUntilClickable().click();
 //                valuefor_foramendment_Schedule.clear();

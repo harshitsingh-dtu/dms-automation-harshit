@@ -239,7 +239,7 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User enters the current issue date")
     public void user_enters_current_issue_date() {
-        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getCurrentDate_picker());
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getCurrentDate_picker());
         documentCreateNewPageObject.getCurrentDate_picker().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         documentCreateNewPageObject.getDate_value().click();
@@ -261,7 +261,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User enter the Current Enforcement Time")
     public void user_enters_CurrentEnfrcmntTime() {
-        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getCurrentEnforcementTime_picker());
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getCurrentEnforcementTime_picker());
         documentCreateNewPageObject.getCurrentEnforcementTime_picker().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         documentCreateNewPageObject.getDate_value().click();
@@ -269,7 +269,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User enters the Current Return Time")
     public void user_enters_current_ReturnTime() {
-        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getCurrentReturnTime_picker());
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getCurrentReturnTime_picker());
         documentCreateNewPageObject.getCurrentReturnTime_picker().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         documentCreateNewPageObject.getDate_value().click();
@@ -277,7 +277,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User edits the bullion dates")
     public void user_edits_bullion_dates() {
-        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getCurrentEnforcementTime_picker());
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getCurrentEnforcementTime_picker());
         documentCreateNewPageObject.getCurrentDate_picker().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         documentCreateNewPageObject.getUpdateDate_value().click();
@@ -302,17 +302,17 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User validates Notes are visible for Prime Broker and not for Client")
     public void user_Validates_Notes_for_PB() {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
-        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getPB_Notes());
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getPB_Notes());
         Assert.assertTrue(documentCreateNewPageObject.getPB_Notes().isVisible());
         documentCreateNewPageObject.getPB_Notes().click();
         documentCreateNewPageObject.getPB_Notes().sendKeys("This is dummy PB Notes");
-        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getClient_Notes());
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getClient_Notes());
         Assert.assertFalse(documentCreateNewPageObject.getClient_Notes().isVisible());
     }
     @Then("Common notes section should be displayed and enter dummy text")
     public void user_Validates_common_notes() {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
-        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getCommon_Notes());
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getCommon_Notes());
         Assert.assertTrue(documentCreateNewPageObject.getCommon_Notes().isVisible());
         documentCreateNewPageObject.getCommon_Notes().click();
         documentCreateNewPageObject.getCommon_Notes().sendKeys("This is dummy Common Notes");
@@ -321,13 +321,13 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User validates PB notes data in preview")
     public void user_Validates_PB_notes_data(String Notes) {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
-        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getPB_Notes_Preview());
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getPB_Notes_Preview());
         Assert.assertEquals(documentCreateNewPageObject.getPB_Notes_Preview().getText(),Notes);
     }
     @Then("User validate Common notes data in preview")
     public void user_Validates_common_notes_data(String Notes) {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
-        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getCommon_Notes_data());
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getCommon_Notes_data());
         Assert.assertEquals(documentCreateNewPageObject.getCommon_Notes_data().getText(),Notes);
     }
     @Then("Validate the Address max character limit is 100")
@@ -359,7 +359,7 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User navigate to Relationship Status and its values")
     public void user_Validates_relationShip_status() {
-        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getRelationship_PB());
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getRelationship_PB());
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(documentCreateNewPageObject.getRelationship_PB().isVisible());
         documentCreateNewPageObject.getRelationship_PB().click();
@@ -730,7 +730,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @When("User validates the BullionTrade and Volatility Swap in view as PDF")
     public void BullionTradeAndVolatilitySwapInPDF() {
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getVolatilitySwap_inPreview());
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getVolatilitySwap_inPreview());
         Verify_Bullion_And_Volatility();
     }
     @When("User validates the BullionTrade in Preview in DF")
@@ -740,7 +740,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @When("User validates the BullionTrade in Preview in DF in view as PDF")
     public void BullionTradeInPDF_InDF() {
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", documentCreateNewPageObject.getBullionVanilla_inPreview());
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getBullionVanilla_inPreview());
         Assert.assertTrue(documentCreateNewPageObject.getBullionVanilla_inPreview().getText().contains("Bullion Vanilla"));
     }
     @When("User clicks on view as PDF button")

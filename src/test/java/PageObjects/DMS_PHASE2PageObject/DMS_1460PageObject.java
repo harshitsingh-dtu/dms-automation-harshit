@@ -434,7 +434,7 @@ public class DMS_1460PageObject extends PageObject {
     }
     public void check_previous_page_btn(){
         try {
-            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", pagination_container);
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", pagination_container);
             Assert.assertTrue(previous_page_button.isVisible());
             if (showing_page_page_number.getAttribute("value").equals("1")){
                 Assert.assertFalse(previous_page_button.isEnabled());

@@ -220,7 +220,7 @@ public class DocumentTemplateUpdatePageObject extends PageObject {
 
         documenttemplateapproval.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", EditEnforcementRules);
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", EditEnforcementRules);
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
         List<WebElementFacade> ApprovalWorkflowData = find(By.xpath("//div[text()='" + dataTable.get("Approval Workflow") + "']"));
 
@@ -244,7 +244,7 @@ public class DocumentTemplateUpdatePageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
 
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", documenttemplatedocumentterms);
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documenttemplatedocumentterms);
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
         documenttemplatedocumentterms.waitUntilVisible().click();
 

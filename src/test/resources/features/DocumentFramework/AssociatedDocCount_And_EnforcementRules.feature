@@ -1,7 +1,7 @@
 @DocumentFramework @Regression
 @AssociatedDocCount @AssociatedDocCount_And_EnforcementRules
 
-Feature: Associated Doc Count validation
+Feature: Associated Doc Count & Enforcement Rule validation
 
 #  Created by MR - @DocumentFrameworkCreation2
 @TC=6782 @TC=6783 @TC=6784 @TC=6785
@@ -47,7 +47,7 @@ Feature: Associated Doc Count validation
       |Lifecycle status    |Approved          |
     And User Click on edit icon then submit button
     Then User validates the Associated DNs tab
-    Then User clicks on Next button
+    Then User clicks on enforcement rules tab for DF
     And User validates the enforcement screen
     And User will select Enforcement rule for new document for amendment and for termination
       |For new document   |For amendment      |
@@ -74,7 +74,7 @@ Feature: Associated Doc Count validation
       |EB Name             |3G Fund, L.P.     |
       |Lifecycle status    |Draft          |
     Then User clicks on edit icon
-    Then User clicks on Next button
+    Then User clicks on enforcement rules tab for DF
     And User validates the enforcement screen
     And User will select Enforcement rule for new document for amendment and for termination
       |For new document   |For amendment      |value |Duration |
