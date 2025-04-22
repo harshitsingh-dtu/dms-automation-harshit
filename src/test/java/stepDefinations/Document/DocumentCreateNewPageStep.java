@@ -551,6 +551,13 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_clicks_on_Limit_Scope() {
         documentCreateNewPageObject.clickLimitScope();
     }
+    @Then("User enable the Limit line and validate the same")
+    public void user_enable_Limit_line() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getEnableLimitLine().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getLimitLineEnabled().isVisible());
+    }
 
     @Then("User validates the Copy icon and clicks on it")
     public void user_validates_and_clicks_on_Copy_icon() {

@@ -19,6 +19,26 @@ Feature: Reject Document FrameWork with Rejection reason and validate same
     Then User clicks on edit icon
     Then User will use drag and drop PB1 to approval Seq 1 in DF
     Then User clicks on Next button
+    And User clicks on Auth Scope Tab
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+      | Asset Class | Product Family | Product |
+      | FX          | Volatility | Volatility Swap |
+    And Click on + Add currencies
+    And User will search for the currency and select them
+      |currency list|
+      |AED|
+      |CLF|
+      |COP|
+      |CRC|
+      |ISK|
+    * User will input Auth Tenor value
+      | Auth Value |
+      | 3          |
+    * User will select tenor in Auth Tenor
+      | Auth Tenor |
+      | Years      |
+    And User clicks on Add Auth Line
+    Then User clicks on Next button
     And User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
     And user will select Column Values on Document Framework screen

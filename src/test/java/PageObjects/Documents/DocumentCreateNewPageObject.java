@@ -399,6 +399,10 @@ public class DocumentCreateNewPageObject extends PageObject {
     @FindBy(xpath = "//div[text()='Confirm']")
     private WebElementFacade ConfirmDate;
 
+    @FindBy(xpath = "//div[@class='enable-switch ']")
+    private WebElementFacade EnableLimitLine;
+    @FindBy(xpath = "//span[contains(@class,'Mui-checked')]")
+    private WebElementFacade LimitLineEnabled;
 
     public boolean clickNewDocument(){
         createNewDocument.waitUntilVisible();

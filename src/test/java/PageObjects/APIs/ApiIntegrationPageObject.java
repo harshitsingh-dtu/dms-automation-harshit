@@ -133,6 +133,7 @@ public class ApiIntegrationPageObject extends PageObject {
 
             //Reading json response
             AuthTokenPOJO AuthToken = gson.fromJson(response.body().string(), AuthTokenPOJO.class);
+            System.out.println("Auth Token : ---- "+AuthToken.getAuthToken());
             return AuthToken.getAuthToken();
     }
 
