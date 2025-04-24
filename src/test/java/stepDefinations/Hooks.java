@@ -3,6 +3,7 @@ package stepDefinations;
 import PageObjects.OrgManagement.OrgManagementPageObject;
 import Utilities.ConfigFileReader;
 import de.taimos.totp.TOTP;
+import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
@@ -44,7 +45,6 @@ public class Hooks extends PageObject {
     private WebElementFacade TotpCode;
     @FindBy(xpath = "//input[@placeholder='Enter Email']")
     private WebElementFacade mail;
-
 
     @Before
     public void beforeHookBrowserLaunch() throws IOException {
