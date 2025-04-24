@@ -2,6 +2,7 @@ package stepDefinations.Document;
 
 import PageObjects.Documents.DocumentCreateNewPageObject;
 import PageObjects.Documents.DocumentPageObject;
+import com.sun.source.tree.AssertTree;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
@@ -536,6 +537,13 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_final_preview_submit_the_document() {
         documentCreateNewPageObject.clickPreviewAndSubmit();
     }
+    @Then("User clicks on Submit for Scope Change Preview")
+    public void user_scopeChange_Preview_document() {
+        documentCreateNewPageObject.getSubmitforScopeChangePreview().waitUntilVisible();
+        documentCreateNewPageObject.getSubmitforScopeChangePreview().click();
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
+    }
+
     @Then("User refreshes the browser")
     public void RefreshBrowser(){
         getDriver().navigate().refresh();
@@ -545,6 +553,10 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User clicks on Preview & Submit tab")
     public void user_clicks_on_preview_submit_tab() {
         documentCreateNewPageObject.clickPreviewAndSubmitTab();
+    }
+    @Then("User click on Cancel icon and select yes")
+    public void User_click_on_Cancel_icon_and_select_yes(){
+        documentCreateNewPageObject.clickCancel_icon();
     }
 
     @Then("User clicks on Limit Scope")
@@ -808,5 +820,14 @@ public class DocumentCreateNewPageStep extends PageObject {
         Assert.assertTrue(documentCreateNewPageObject.getConfirmDate().isVisible());
         documentCreateNewPageObject.getConfirmDate().click();
     }
-
+    @And("User validate the error message for DN operations prohibited")
+    public void DN_Operations_Prohibited_Error() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getDN_opr_prohibited_warning().isDisplayed());
+    }
+    @And("User validate the error message for DN operations prohibited should not come")
+    public void No_DN_Operations_Prohibited_Error() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.validateNoProhibited_Error());
+    }
 }

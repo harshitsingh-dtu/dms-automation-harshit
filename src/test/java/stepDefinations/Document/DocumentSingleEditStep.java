@@ -32,6 +32,16 @@ public class DocumentSingleEditStep extends PageObject {
         documentPageObject.clickDocumentTab();
         documentPageObject.verifyDocumentText();
     }
+    @Given("^User clicks on All documents in side menu$")
+    public void user_clicks_on_all_document_screen(){
+        act.pause(Duration.ofSeconds(2)).build().perform();
+        documentPageObject.clickMenuButton();
+        act.pause(Duration.ofSeconds(2)).build().perform();
+        documentPageObject.getAllDocument_tab().waitUntilClickable().click();
+        documentPageObject.verifyDocumentText();
+    }
+
+
     @When("^User set the filter expect in approval$")
     public void user_set_the_filter_expect_inapproval(DataTable table) {
         documentPageObject.check_if_filterStatus_and_type(table);
@@ -387,5 +397,28 @@ public class DocumentSingleEditStep extends PageObject {
     @Then("Validate following field is not displayed")
     public void validate_field_is_not_displayed(DataTable table) {
         Assert.assertTrue(documentSingleEditPageObject.fieldNotdisplayed(table));
+    }
+    @Then("User fetches the document version ID")
+    public void fetches_version_ID() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentSingleEditPageObject.getDocumentVersionID().isVisible());
+        documentSingleEditPageObject.documentVersionID();
+    }
+    @Then("User validates the DF version in DN")
+    public void validate_version_ID() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentSingleEditPageObject.validateDocumentVersionID());
+    }
+
+    @Then("User validates the previous approved version is expired")
+    public void validatePreviousVersionExpired() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+       Assert.assertEquals("Expired",documentSingleEditPageObject.previousVersionExpired()); ;
+    }
+
+    @Then("User validates the Document Framework approved successfully notification")
+    public void documentFrameworkApproved() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentSingleEditPageObject.getApprovedNotification().isVisible());
     }
 }

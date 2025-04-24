@@ -1,5 +1,5 @@
 @DocumentFramework @Regression
-@CreateNewDF @US=DMGS-3213
+@CreateNewDF @US=DMGS-3213 @US=DMGS-3210
 
 Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Notification
 
@@ -106,3 +106,13 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
 #    And User deletes the document created through API
     Then Click on notification bell icon
     And User is able to check the notification for terminated DF
+
+  @TC=6744
+  Scenario: Validate the approval workflow for DN in Terminated DF
+    Given User is on Document Framework Page
+    And user will select Column Values on Document Framework screen
+      |Column Name         |value                |
+      |PB Name             |Osttra               |
+      |EB Name             |A1 Fund SPC          |
+      |Lifecycle status    |Terminated           |
+    Then User validates the Approval Workflow for DN in the preview on DF listing screen

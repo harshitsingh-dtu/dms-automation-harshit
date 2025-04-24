@@ -110,10 +110,13 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade ActingAs_Input_ONEDIT_POPUP;
     @FindBy(xpath = "//label[text()='Action type']/following::input")
     private WebElementFacade Actingtype_Input_ONEDIT_POPUP;
-    @FindBy(xpath = "//table[@class='doc-table']//tbody//tr[1]/td[2]/div")
+    @FindBy(xpath = "//table[@class='doc-table']//tbody//tr[1]/td[2]/button")
     private WebElementFacade DF_on_listingScreen;
     @FindBy(xpath = "//div[@role='presentation']")
     private WebElementFacade Actingtype_NoOptions;
+
+    @FindBy(xpath = "//*[contains(text(),'DF-')]")
+    private WebElementFacade DF_existsOn_listingScreen;
 
     @FindBy(xpath = "//span[text()='Life cycle status:']")
     private WebElementFacade LifeCycleStatusInPreviewVisible;
@@ -135,6 +138,15 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade ApprovalWF_for_DF_Preview;
     @FindBy(xpath = "//*[text()='Approval Workflow for DN']")
     private WebElementFacade ApprovalWF_for_DN_Preview;
+    @FindBy(xpath = "//*[text()='Initiator']")
+    private WebElementFacade Initiator;
+    @FindBy(xpath = "(//*[text()='Prime Broker - 1'])[2]")
+    private WebElementFacade PrimeBroker1;
+    @FindBy(xpath = "(//*[text()='Executing Broker - 1'])[2]")
+    private WebElementFacade ExecutingBroker1;
+    @FindBy(xpath = "//*[contains(text(),'DF-')]")
+    private WebElementFacade DF_Value;
+
     @FindBy(xpath = "//*[text()='Enforcement Rules for DN']")
     private WebElementFacade EnforcementRule_for_DN_Preview;
     @FindBy(xpath = "//*[text()='General Terms']")
@@ -186,6 +198,9 @@ public class DocumentFrameworkPageObject extends PageObject {
     @FindBy(xpath = "(//div[text()='Master Agreement ISDA'])[2]")
     private WebElementFacade ISDA_text_inPDF;
 
+    @FindBy(xpath = "//*[text()='Approval Workflow for DN']")
+    private WebElementFacade Approval_Workflow_DN;
+
 
     public void filterAndSelectColumnValues_DF(DataTable table)
     {
@@ -194,7 +209,7 @@ public class DocumentFrameworkPageObject extends PageObject {
         for (Map<String, String> dataTable_map : data) {
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
             WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
-            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", AllowedCurrency);
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
             getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
             filterOnListingScreen.click();
             filterOnListingScreen.clear();
@@ -202,7 +217,23 @@ public class DocumentFrameworkPageObject extends PageObject {
             withAction().pause(Duration.ofSeconds(3)).build().perform();
         }
     }
-    public void refresh_and_validateStatus(){
+
+    public void clearfilter(DataTable table)
+    {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> dataTable_map : data) {
+            HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+            WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            WebElementFacade clickCross = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//button[1]"));
+            clickCross.click();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+        }
+    }
+
+    public void validateStatus(){
         Document_Framework_Page.waitUntilVisible().isDisplayed();
         act.pause(Duration.ofSeconds(2)).build().perform();
         String doc_status = Life_cycle_status.getText();
@@ -210,7 +241,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     }
     public void selectApprovalWorkflowPB1toSeq1() {
 //        approvalWorkflowForDF_btn.waitUntilPresent();
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", approvalSeq1);
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", approvalSeq1);
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-20)");
         act.dragAndDrop(PB1_participant, approvalSeq1);
         act.pause(Duration.ofSeconds(2)).build().perform();
@@ -218,7 +249,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     //This isn't working need to debug line no.85
     public void selectApprovalWorkflowPB1ToSeq2() {
         approvalWorkflowForDF_btn.waitUntilPresent();
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", approvalSeq2);
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", approvalSeq2);
         getJavascriptExecutorFacade().executeScript("window.scrollBy(0,100)");
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         act.dragAndDrop(PB1_participant, approvalSeq2);
@@ -247,13 +278,10 @@ public class DocumentFrameworkPageObject extends PageObject {
     public boolean validateRejectionReasonInDFPreview() {
         DF_on_listingScreen.click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", LifeCycleStatusInPreviewVisible);
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", RejectionReasonVisible);
         return RejectionReasonVisible.isDisplayed();
     }
-    public boolean NoRejectionReasonInDFPreview() {
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", LifeCycleStatusInPreviewVisible);
-        return RejectionReasonVisible.isDisplayed();
-    }
+
     public boolean LifeCycleStatus(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable_map = data.get(0);
@@ -284,4 +312,49 @@ public class DocumentFrameworkPageObject extends PageObject {
         return result;
     }
 
+    public void drapanddropforapprovalworkflow(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+
+        for (Map<String, String> approvalworkflow : data) {
+            String participant = approvalworkflow.get("Participants");
+            String documentaction = approvalworkflow.get("Document_Action");
+            String Approvalsequence = approvalworkflow.get("Approval_sequence");
+            if (find(By.xpath("//div[@class='dragBox']//div[contains(text(),'"+participant+"')]")).isDisplayed()) {
+                WebElementFacade source = find(By.xpath("//div[@class='dragBox']//div[contains(text(),'"+participant+"')]"));
+                WebElementFacade destination = find(By.xpath("(//td[text()='"+documentaction+"']/following-sibling::td/div[@class='cell-container']/div[@class='drag-over'])["+Approvalsequence+"]"));
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", destination);
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                withAction().clickAndHold(source).moveToElement(destination).release().build().perform();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+            }
+        }
+    }
+
+    public Boolean validateDataInApprovalworkflow(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        boolean result = false;
+        for (Map<String, String> approvalworkflow : data) {
+            String participant = approvalworkflow.get("Participants");
+            String documentAction = approvalworkflow.get("Document_Action");
+            WebElementFacade documentActionColumn = find(By.xpath("//td[text()='"+documentAction+"']"));
+            int Approvalsequence = Integer.parseInt(approvalworkflow.get("Approval_sequence"))+1;
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentActionColumn);
+            WebElementFacade source = find(By.xpath("//td[text()='"+documentAction+"']//..//td["+Approvalsequence+"]//div[text()='"+participant+"']"));
+            if(source.isDisplayed())
+            {result = true;
+            }
+        }
+        return result;
+    }
+
+    public boolean NoRejectionReasonInDFPreview() {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", RejectionReasonVisible);
+        return RejectionReasonVisible.isDisplayed();
+    }
+
+    public boolean ValidateErrorMessage(String errMessage) {
+        WebElementFacade documentActionColumn = find(By.xpath("//*[text()='"+errMessage+"']"));
+        return documentActionColumn.isDisplayed();
+    }
 }

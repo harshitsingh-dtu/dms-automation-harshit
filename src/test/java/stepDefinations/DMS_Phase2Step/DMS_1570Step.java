@@ -351,10 +351,7 @@ public class DMS_1570Step extends PageObject {
     public void Check_if_User_will_be_able_to_see_notification_in_the_dialogue_box_for_rejecting_the_document(){
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.notificationDocumentRejected_dialogueBox();
     }
-    @Then("User click on Cancel icon and select yes")
-    public void User_click_on_Cancel_icon_and_select_yes(){
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.clickCancel_icon();
-    }
+
     @Then("User check the notification for document cancelled")
     public void User_check_the_notification_for_document_cancelled(){
         Assert.assertEquals("Document Version Updated", DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getCheckNotification_cancelButton().getText().trim());

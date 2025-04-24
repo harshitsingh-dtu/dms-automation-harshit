@@ -320,6 +320,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     //    @FindBy(xpath = "//button[text()='Submit for approval']")
     @FindBy(xpath = "//button[text()='Submit For Approval']")
     private  WebElementFacade   submitforapproval_btn;
+    @FindBy(xpath = "//button[text()='Submit for approval']")
+    private  WebElementFacade   submitforScopeChangePreview;
     private String DropDown = "//p[text()='@placeholder@']";
     @FindBy(xpath = "//*[@value='4 Way']")
     private WebElementFacade docTypeValue_4way;
@@ -403,6 +405,13 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade EnableLimitLine;
     @FindBy(xpath = "//span[contains(@class,'Mui-checked')]")
     private WebElementFacade LimitLineEnabled;
+    @FindBy(xpath = "//div[contains(text(),'Document Framework is in approval. DN operations prohibited')]")
+    private WebElementFacade DN_opr_prohibited_warning;
+    @FindBy(xpath = "//button[@aria-label='Cancel']")
+    private WebElementFacade cancelDocument;
+    @FindBy(xpath = "//div[@role='dialog']//button[text()='Yes']")
+    private WebElementFacade YES_Btn_confirm_cancel_document;
+
 
     public boolean clickNewDocument(){
         createNewDocument.waitUntilVisible();
@@ -1012,7 +1021,15 @@ public class DocumentCreateNewPageObject extends PageObject {
             String text = PB_value.getText();
            return text.equalsIgnoreCase("Drag and Drop here the participant");
     }
-  
+    public void clickCancel_icon(){
+            cancelDocument.waitUntilVisible();
+            cancelDocument.waitUntilClickable().click();
+            log.info("Clicked on cancel icon");
+            YES_Btn_confirm_cancel_document.waitUntilVisible();
+            YES_Btn_confirm_cancel_document.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
+
+    }
     public void validateLimitScope(){
         try{
             ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
@@ -1288,7 +1305,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
     public int Validate_CommonNotes(){
         String randomString = RandomStringUtils.randomAlphanumeric(1002);
-        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView(true);", Common_Notes);
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", Common_Notes);
         act.moveToElement(Common_Notes).click().sendKeys(randomString).pause(Duration.ofSeconds(2)).build().perform();
         return Common_Notes.getText().length();
     }
@@ -1336,6 +1353,16 @@ public class DocumentCreateNewPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         currentDate.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+
+    public boolean validateNoProhibited_Error(){
+        boolean result = false;
+        try{
+            DN_opr_prohibited_warning.isDisplayed();
+        } catch (NoSuchElementException e) {
+           result = true;
+        }
+        return result;
     }
 }
 

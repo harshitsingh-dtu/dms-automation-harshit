@@ -1331,7 +1331,7 @@ public class DMS_1570PageObject extends PageObject {
                 Assert.assertTrue(foramendment_ScheduleRadio.isVisible());
                 foramendment_ScheduleRadio.waitUntilClickable().click();
                 withAction().pause(Duration.ofSeconds(3)).build().perform();
-                ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView(true);", valuefor_foramendment_Schedule);
+                ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", valuefor_foramendment_Schedule);
                 Assert.assertTrue(valuefor_foramendment_Schedule.isVisible());
                 valuefor_foramendment_Schedule.waitUntilClickable().click();
 //                valuefor_foramendment_Schedule.clear();
@@ -1660,21 +1660,7 @@ public class DMS_1570PageObject extends PageObject {
             Assert.fail();
         }
     }
-    public void clickCancel_icon(){
-        try{
-            cancel_icon.waitUntilVisible();
-            cancel_icon.waitUntilClickable().click();
-            log.info("Clicked on cancel icon");
-            YES_Btn_confirm_cancel_document.waitUntilVisible();
-            YES_Btn_confirm_cancel_document.waitUntilClickable().click();
-            withAction().pause(Duration.ofSeconds(4)).build().perform();
-            log.info("Clicked on Yes Button");
-        }
-        catch (Exception e){
-            log.error("Unable to click on cancel icon" +e);
-            Assert.fail();
-        }
-    }
+
     public void notificationDocumentCanceled_dialogueBox(){
         try{
             String notificationMessage_text = notification_message.getText().trim();

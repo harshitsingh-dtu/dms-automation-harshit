@@ -169,5 +169,8 @@ public class NotificationValidationPageStep extends PageObject {
     public void No_notification_for_expired_DF(){
         Assert.assertFalse(notificationPageObject.getNo_Notification_ForExpired_DF().isVisible());
     }
-
+    @Then("^User should not see any notification related to DN$")
+    public void No_notification_for_DN(){
+        Assert.assertFalse(notificationPageObject.getDN_Notification().isVisible());
+    }
 }

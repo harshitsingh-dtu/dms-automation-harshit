@@ -113,7 +113,7 @@ public class ApprovalAgreementCreatePageObject extends PageObject {
         for (Map<String, String> dataTable_map : data) {
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
             WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
-            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", filterOnListingScreen);
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
             //Scrolls page to right by 30 pixels
             getJavascriptExecutorFacade().executeScript("window.scrollBy(0,-100)");
             filterOnListingScreen.click();
@@ -145,7 +145,7 @@ public class ApprovalAgreementCreatePageObject extends PageObject {
         for (Map<String, String> dataTable_map : data) {
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
             WebElementFacade filterOnListingScreen = find(By.xpath("(//input[@name='" + dataTable.get("Field Name") + "'])[1]"));
-            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", filterOnListingScreen);
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
             getJavascriptExecutorFacade().executeScript("window.scrollBy(-100,0)");
             filterOnListingScreen.click();
             filterOnListingScreen.clear();
@@ -159,7 +159,7 @@ public class ApprovalAgreementCreatePageObject extends PageObject {
         for (Map<String, String> dataTable_map : data) {
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
             WebElementFacade filterOnListingScreen = find(By.xpath("(//input[@name='" + dataTable.get("Field Name") + "'])[2]"));
-            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", filterOnListingScreen);
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
             getJavascriptExecutorFacade().executeScript("window.scrollBy(-20,0)");
             filterOnListingScreen.click();
             filterOnListingScreen.clear();

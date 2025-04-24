@@ -223,27 +223,6 @@ public class DMS_1528PageObject extends PageObject{
     }
 
 
-    public void drapanddropforapprovalworkflow(DataTable table){
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        try {
-            for (Map<String, String> approvalworkflow : data) {
-                String participant = approvalworkflow.get("Participants");
-                String documentaction = approvalworkflow.get("Document_Action");
-                String Approvalsequence = approvalworkflow.get("Approval_sequence");
-                if (participant.equalsIgnoreCase(find(By.xpath("//div[@class='drag-box  '][text()='"+participant+"']")).getText())) {
-                        WebElementFacade source = find(By.xpath("//div[@class='drag-box  '][text()='"+participant+"']"));
-                        WebElementFacade destination = find(By.xpath("(//td[text()='"+documentaction+"']/following-sibling::td/div[@class='cell-container']/div[@class='drag-over'])["+Approvalsequence+"]"));
-                        withAction().pause(Duration.ofSeconds(3)).build().perform();
-                        withAction().clickAndHold(source).moveToElement(destination).release().build().perform();
-                        withAction().pause(Duration.ofSeconds(3)).build().perform();
-                }
-            }
-        }catch(Exception e){
-            log.error("unable to arrange participants with document action for approval workflow");
-            Assert.fail();
-        }
-    }
-
 
     public void typetextintoCKEditordocumentcontent(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);

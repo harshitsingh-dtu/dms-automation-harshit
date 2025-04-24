@@ -69,10 +69,7 @@ public class DMS_1528Step extends PageObject {
     }
 
 
-    @And("User will Drag participants and arrange them in approval sequence correspondence to their document action")
-    public void User_will_Drag_participants_and_arrange_them_in_approval_sequence_correspondence_to_their_document_action(DataTable dataTable){
-        dms1528PageObject.drapanddropforapprovalworkflow(dataTable);
-    }
+
 
 
 

@@ -7,6 +7,7 @@ import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
+import okio.SystemFileSystem;
 import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
@@ -21,6 +22,8 @@ import java.util.Map;
 @Data
 @Slf4j
 public class DocumentSingleEditPageObject extends PageObject {
+    public static String documentVesionID;
+
     @FindBy(xpath = "//div[@class='info-container']")
     private WebElementFacade editScreen_infocontainer;
     @FindBy(xpath = "//div/label[text()='Acting as']")
@@ -97,7 +100,15 @@ public class DocumentSingleEditPageObject extends PageObject {
     private WebElementFacade currency_grp_text_box;
     @FindBy(xpath ="//input[@placeholder='Select Tenor']")
     private WebElementFacade auth_tenor_text_box;
+    @FindBy(xpath ="//tbody//td[2]/button")
+    private WebElementFacade DocumentVersionID;
+    @FindBy(xpath ="//th[text()='Document Framework Version ID']//input")
+    private WebElementFacade DocumentVersionID_SearchField;
+    @FindBy(xpath ="//table[@class='doc-table']//tbody//tr//td[3]//span")
+    private WebElementFacade Life_cycle_status;
 
+    @FindBy(xpath ="//*[contains(text(),'Document approved successfully')]")
+    private WebElementFacade ApprovedNotification;
 
     public boolean waitForPageOpen() {
         return waitForCondition().withTimeout(Duration.ofSeconds(30)).pollingEvery(Duration.ofSeconds(500)).ignoring(Exception.class).until((ExpectedCondition<Boolean>) input -> evaluateJavascript("return typeof jQuery === 'undefined' || $.active == 0;").equals(true));
@@ -304,6 +315,22 @@ public class DocumentSingleEditPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         WebElement filterOnListingScreen = find(By.xpath("//div[contains(text(),'"+dataTable.get("Field")+"')]"));
+        return filterOnListingScreen.isDisplayed();
+    }
+    public void documentVersionID()
+    {
+        documentVesionID =  DocumentVersionID.getText();
+    }
+    public String previousVersionExpired()
+    {
+        DocumentVersionID_SearchField.waitUntilVisible();
+        withAction().moveToElement(DocumentVersionID_SearchField).click().build().perform();
+        withAction().sendKeys(documentVesionID).build().perform();
+        return Life_cycle_status.getText();
+    }
+    public boolean validateDocumentVersionID()
+    {
+        WebElement filterOnListingScreen = find(By.xpath("//div[contains(text(),'"+documentVesionID+"')]"));
         return filterOnListingScreen.isDisplayed();
     }
 }
