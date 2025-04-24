@@ -6,21 +6,27 @@ Feature: Workflow for Create and Cancel Document FrameWork
   @TC=6737 @TC=6738 @TC=6739
   Scenario: Verify the screen of Approval workflow for DN
     Given User is on Document Framework Page
-    And Click on create New Document Framework button
-    Then User select acting as
-      | Acting As |
-      | EB        |
-    And User select the LEIs
-      | Prime Broker 1   |  3G Fund, L.P.    |
-      | EB 1             |  Osttra           |
-    Then User clicks on Next button
+    And user will select Column Values on Document Framework screen
+      |Column Name         |value                |
+      |PB Name             |3G Fund, L.P.        |
+      |EB Name             |Osttra               |
+      |Lifecycle status    |Draft          |
+    And User Click on edit icon
+#    And Click on create New Document Framework button
+#    Then User select acting as
+#      | Acting As |
+#      | EB        |
+#    And User select the LEIs
+#      | Prime Broker 1   |  3G Fund, L.P.    |
+#      | EB 1             |  Osttra           |
+#    Then User clicks on Next button
     Then User clicks on Next button
     And User validates the approval Wokflow for DN
     Then User validates the tabs of approval Wokflow for DN
     Then User will Drag participants and arrange them in approval sequence correspondence to their document action
       |Participants      |Document_Action           |Approval_sequence|
       |Prime Broker - 1  |New Document              |1                |
-      |Prime Broker - 1  |New Document              |2                |
+      |Prime Broker - 1  |New Document              |1                |
     Then User validates the error message
       |Participant already exists|
     And User clicks on Save As Draft button

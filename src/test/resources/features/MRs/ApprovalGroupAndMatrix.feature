@@ -52,3 +52,27 @@ Scenario: User creates an Empty Approval Group - Dataset for TC-2683
     And user will submit
     And user will click on submit button on Approval matrix Confirmation screen
     And user validates the approval matrix screen
+
+  Scenario: User adds an approval Group to approval matrix - Dataset for CreateAndCancel_DF
+    Given User is on create new approval group screen
+    Then User is able to see filters of group name, organisation name, LEI, org type and next button
+    And User generates unique the group name,organization name,LEI's,org type
+      | group name              | organisation name |doc type  | LEI's   | org type |
+      | Automation_MR_EB_       | OSTTRA            | DN       |OSTTRA   | EB       |
+    And User clicks on Next button
+    And user is redirected to second screen for new approval screen
+    And User will search for the users to be added and add them
+      |user|
+      |surbhi.singh2@osttra.com|
+    And  User will submit the changes after adding users to the approval group
+    And  Validates User added successfully notification and lands on approval group page
+    Then user navigates to approval matrix screen
+    When user searches for a approval matrix and validates the results
+      |approval matrix |LEI name  |org type filter|doc type filter|
+      |OSTTRA          |OSTTRA    |EB             |DN             |
+    And user clicks on the update button
+    Then User will search for the approval group to be removed from approval matrix and remove it
+      | Document Action     | approval groups  |
+      | New Document        | Automation_MR_EB_|
+    And user will submit
+    And user validates the approval matrix screen

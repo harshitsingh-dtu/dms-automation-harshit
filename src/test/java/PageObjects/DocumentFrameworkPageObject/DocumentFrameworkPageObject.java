@@ -13,6 +13,7 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -314,14 +315,14 @@ public class DocumentFrameworkPageObject extends PageObject {
 
     public void drapanddropforapprovalworkflow(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-
+        List<String> participantsList = new ArrayList<>();
         for (Map<String, String> approvalworkflow : data) {
             String participant = approvalworkflow.get("Participants");
-            String documentaction = approvalworkflow.get("Document_Action");
+            String documentation = approvalworkflow.get("Document_Action");
             String Approvalsequence = approvalworkflow.get("Approval_sequence");
             if (find(By.xpath("//div[@class='dragBox']//div[contains(text(),'"+participant+"')]")).isDisplayed()) {
                 WebElementFacade source = find(By.xpath("//div[@class='dragBox']//div[contains(text(),'"+participant+"')]"));
-                WebElementFacade destination = find(By.xpath("(//td[text()='"+documentaction+"']/following-sibling::td/div[@class='cell-container']/div[@class='drag-over'])["+Approvalsequence+"]"));
+                WebElementFacade destination = find(By.xpath("(//td[text()='"+documentation+"']/following-sibling::td/div[@class='cell-container']/div[@class='drag-over'])["+Approvalsequence+"]"));
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
                 getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", destination);
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
