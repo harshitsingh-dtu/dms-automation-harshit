@@ -1,1 +1,15 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="0" name="Workflow for Query Builder Columns Selection" skipped="0" tests="3" time="191.16" timestamp="2025-04-11 07:18:48"><testcase name="User is able to validate the Column Selection in Query Builder"/><testcase name="Validate the data for doc type 4 way with both org type EB filters from the column selection"/><testcase name="Validate the data for doc type DN with both org type EB filters from the column selection"/></testsuite>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="1" failures="0" name="Workflow for Query Builder Columns Selection" skipped="0" tests="3" time="247.23" timestamp="2025-04-29 12:09:53"><testcase name="User is able to validate the Column Selection in Query Builder"/><testcase name="Validate the data for doc type 4 way with both org type EB filters from the column selection"><error message="Expected condition failed: waiting for ProductGroupUpdatePageObject.noRecordFound to be displayed (tried for 5 second(s) with 100 milliseconds interval)&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'&#10;Driver info: driver.version: unknown&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'&#10;Driver info: driver.version: unknown" type="org.openqa.selenium.TimeoutException">Expected condition failed: waiting for ProductGroupUpdatePageObject.noRecordFound to be displayed (tried for 5 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'
+Driver info: driver.version: unknown
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'
+Driver info: driver.version: unknown</error><system-err>Expected condition failed: waiting for ProductGroupUpdatePageObject.noRecordFound to be displayed (tried for 5 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'
+Driver info: driver.version: unknown
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'
+Driver info: driver.version: unknown&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.ProductGroup.ProductGroupUpdatePageStep.user_validates_no_record(ProductGroupUpdatePageStep.java:20)&#13;
+</system-err></testcase><testcase name="Validate the data for doc type DN with both org type EB filters from the column selection"/></testsuite>

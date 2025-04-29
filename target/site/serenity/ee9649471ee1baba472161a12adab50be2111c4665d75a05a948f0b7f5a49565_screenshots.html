@@ -155,7 +155,7 @@
             <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
         </li>
     </ul>
-    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 11-04-2025 17:10</span>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 28-04-2025 21:02</span>
     <br style="clear:left"/>
 </div>
 
@@ -302,7 +302,7 @@
         <div class="table">
             <div class="row">
                 <div class="col-sm-10" style="padding-left:1.5em; padding-top:0.5em; padding-bottom:0.5em;">
-                    <span class="error-message error-message-title">Element click intercepted exception: element click intercepted: Element (input aria-invalid='false' autocomplete='off' placeholder='Select' type='text' class='MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedEnd MuiAutocomplete-input MuiAutocomplete-inputFocused css-b52kj1' aria-autocomplete='list' aria-expanded='false' autocapitalize='none' spellcheck='false' role='combobox' value='' id='mui-28') is not clickable at point (1161, 195). Other element would receive the click: (div class='header-filters')(/div)</span>
+                    <span class="error-message error-message-title">No such element exception: Timed out after 2 seconds. Element not found</span>
                 </div>
                 <div class="col-sm-2">
                     <a class="btn btn-warning details-button" data-toggle="collapse" href="#stacktraceModal-overall"
@@ -318,33 +318,34 @@
         <div class="collapse multi-collapse" id="stacktraceModal-overall">
             <div class="card">
                 <div class="card-header">
-                    <h4>org.openqa.selenium.ElementClickInterceptedException </h4>
+                    <h4>org.openqa.selenium.NoSuchElementException </h4>
                 </div>
                 <div class="card-body">
                     <div>
-                        <pre>PageObjects.ApprovalAgreement.ApprovalAgreementCreatePageObject.filterAndSelectColumnValues(ApprovalAgreementCreatePageObject.java:119)<br />stepDefinations.ApprovalAgreement.ApprovalAgreementCreateStep.Filtering_Approvers_Agreements(ApprovalAgreementCreateStep.java:40)<br />✽.User applies filter on Approval Agreement Screen(file:///C:/DMSFramework/dms-automation/src/test/resources/features/Approval%20agreement/ApprovalAgreement.feature:77)<br /></pre>
+                        <pre>stepDefinations.ApprovalAgreement.ApprovalAgreementCreateStep.ValidatesFilteredRecord(ApprovalAgreementCreateStep.java:44)<br />✽.User validates the data filtered(file:///C:/Users/PawanKumar/Documents/GitHub/dms-automation/src/test/resources/features/Approval%20agreement/ApprovalAgreement.feature:83)<br /></pre>
                     </div>
 
                 </div>
             </div>
         </div>
     </div>
-                    <div class="panel-body">
-                        <a href="pagesource9028384406617811805.html" target="_blank" class="btn btn-info">HTML Source</a>
-                    </div>
             </div>
         <div class="slider-wrapper theme-default">
             <div id="slider">
-                <img src="da821e71aa1e604a65ead9a28edb1fa1519b19ed00f2e81f19412ac238f915eb.png" title=" Given User is on Approval Agreement Screen" width="0"/>
-                <img src="a3c42782bf8180e969a800ae5a62e35695c30db30acc2b779fae3b28e2539984.png" title=" Given User is on Approval Agreement Screen (completed)" width="0"/>
-                <img src="a3c42782bf8180e969a800ae5a62e35695c30db30acc2b779fae3b28e2539984.png" title=" Then Validate User is on Approval Agreement Screen" width="0"/>
-
-                <img src="0b527561aa6f84fad2d088b542fb41ea6df94be1ae05ab8ba11b86a87c187bfe.png" title=" Then User applies filter on Approval Agreement Screen
+                <img src="1896af811f54cddd8d974ec75d8e0e964b5ce12f52e93d98254a84346bb312bb.png" title=" Given User is on Approval Agreement Screen" width="0"/>
+                <img src="0fd324a5b83e1cec50552c1ed3d7b536c88b40edf4d0a67d6adcc590b9a20c9f.png" title=" Given User is on Approval Agreement Screen (completed)" width="0"/>
+                <img src="0fd324a5b83e1cec50552c1ed3d7b536c88b40edf4d0a67d6adcc590b9a20c9f.png" title=" Then Validate User is on Approval Agreement Screen" width="0"/>
+                <img src="4da8fc9aff7dd755cec8a146faa11aa2e27d716ae39e7149bb4e138e13375939.png" title=" Then User applies filter on Approval Agreement Screen
 | Column Name | value |
 | Agreement Id | AG- |
 | PB Legal Entity Name | Osttra |
 | EB Legal Entity Name | CITIGROUP INC. |
-| Status | Active |: <span class='error-color'>ERROR</span>" width="0"/>
+| Status | Active |" width="0"/>
+
+                <img src="4da8fc9aff7dd755cec8a146faa11aa2e27d716ae39e7149bb4e138e13375939.png" title=" Then User validates the data filtered
+| OSTTRA |
+| CITIGROUP INC. |
+| Active |: <span class='error-color'>ERROR</span>" width="0"/>
             </div>
         </div>
 

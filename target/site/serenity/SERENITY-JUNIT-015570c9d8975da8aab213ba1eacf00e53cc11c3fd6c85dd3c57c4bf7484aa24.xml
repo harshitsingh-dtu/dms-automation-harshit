@@ -1,28 +1,28 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="1" failures="4" name="Workflow for Basic filtering of Document page" skipped="0" tests="5" time="310.32" timestamp="2025-04-11 05:42:14"><testcase name="Validate case sensitivity for Doc type filter"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="1" failures="4" name="Workflow for Basic filtering of Document page" skipped="0" tests="5" time="418.76" timestamp="2025-04-28 09:54:30"><testcase name="Validate case sensitivity for Doc type filter"><failure type="java.lang.AssertionError"/><system-err>null&#13;
 Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.ApprovalGroups.ApprovalGroupsValidationStep.select_doc_type_dropdown(ApprovalGroupsValidationStep.java:100)&#13;
-✽.User validates the doc type dropdown values(file:///C:/DMSFramework/dms-automation/src/test/resources/features/Document/BasicFiltering.feature:18)&#13;
-</system-err></testcase><testcase name="Validate Document Listing screen filters"><error message="Expected condition failed: waiting for DocumentCreateNewPageObject.docVersionID_Edit to be displayed (tried for 5 second(s) with 100 milliseconds interval)&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'&#10;Driver info: driver.version: unknown&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'&#10;Driver info: driver.version: unknown" type="org.openqa.selenium.TimeoutException">Expected condition failed: waiting for DocumentCreateNewPageObject.docVersionID_Edit to be displayed (tried for 5 second(s) with 100 milliseconds interval)
+✽.User validates the doc type dropdown values(file:///C:/Users/PawanKumar/Documents/GitHub/dms-automation/src/test/resources/features/Document/BasicFiltering.feature:18)&#13;
+</system-err></testcase><testcase name="Validate Document Listing screen filters"><error message="Expected condition failed: waiting for DocumentCreateNewPageObject.docVersionID_Edit to be displayed (tried for 5 second(s) with 100 milliseconds interval)&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'&#10;Driver info: driver.version: unknown&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'&#10;Driver info: driver.version: unknown" type="org.openqa.selenium.TimeoutException">Expected condition failed: waiting for DocumentCreateNewPageObject.docVersionID_Edit to be displayed (tried for 5 second(s) with 100 milliseconds interval)
 Build info: version: '4.21.0', revision: '79ed462ef4'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'
 Driver info: driver.version: unknown
 Build info: version: '4.21.0', revision: '79ed462ef4'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'
 Driver info: driver.version: unknown</error><system-err>Expected condition failed: waiting for DocumentCreateNewPageObject.docVersionID_Edit to be displayed (tried for 5 second(s) with 100 milliseconds interval)
 Build info: version: '4.21.0', revision: '79ed462ef4'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'
 Driver info: driver.version: unknown
 Build info: version: '4.21.0', revision: '79ed462ef4'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'
 Driver info: driver.version: unknown&#13;
-Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.DocumentCreateNewPageStep.user_validates_document_version_ID(DocumentCreateNewPageStep.java:44)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.DocumentCreateNewPageStep.user_validates_document_version_ID(DocumentCreateNewPageStep.java:45)&#13;
 </system-err></testcase><testcase name="Verify item list for Acting as &amp; select parties dropdown when doc type = 4 way/DN"><failure type="java.lang.AssertionError"/><system-err>null&#13;
-Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.Documents.DocumentCreateNewPageObject.user_select_document_type(DocumentCreateNewPageObject.java:465)&#13;
-Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.DocumentCreateNewPageStep.user_select_document_typeacting_as(DocumentCreateNewPageStep.java:114)&#13;
-✽.User select document type,acting as(file:///C:/DMSFramework/dms-automation/src/test/resources/features/Document/BasicFiltering.feature:52)&#13;
-</system-err></testcase><testcase name="Verify document listing page"><failure message="expected:&lt;[draft]&gt; but was:&lt;[terminated]&gt;" type="java.lang.AssertionError">expected:&lt;[draft]&gt; but was:&lt;[terminated]&gt;</failure><system-err>expected:&lt;[draft]&gt; but was:&lt;[terminated]&gt;&#13;
-Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.DocumentCreateNewPageStep.user_Validate_Document_status(DocumentCreateNewPageStep.java:589)&#13;
-✽.User validates the document status(file:///C:/DMSFramework/dms-automation/src/test/resources/features/Document/DocumentListingScreen.feature:8)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.Documents.DocumentCreateNewPageObject.user_select_document_type(DocumentCreateNewPageObject.java:478)&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.DocumentCreateNewPageStep.user_select_document_typeacting_as(DocumentCreateNewPageStep.java:115)&#13;
+✽.User select document type,acting as(file:///C:/Users/PawanKumar/Documents/GitHub/dms-automation/src/test/resources/features/Document/BasicFiltering.feature:52)&#13;
+</system-err></testcase><testcase name="Verify document listing page"><failure message="expected:&lt;[enforced]&gt; but was:&lt;[draft]&gt;" type="java.lang.AssertionError">expected:&lt;[enforced]&gt; but was:&lt;[draft]&gt;</failure><system-err>expected:&lt;[enforced]&gt; but was:&lt;[draft]&gt;&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.DocumentCreateNewPageStep.user_Validate_Document_status(DocumentCreateNewPageStep.java:608)&#13;
+✽.User validates the document status(file:///C:/Users/PawanKumar/Documents/GitHub/dms-automation/src/test/resources/features/Document/DocumentListingScreen.feature:14)&#13;
 </system-err></testcase><testcase name="verify track status is enabled, window pop-up &amp; closed"><failure type="java.lang.AssertionError"/><system-err>null&#13;
 Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.DocumentPageStep.user_can_see_the_track_button_on_the_document_screen(DocumentPageStep.java:117)&#13;
-✽.User can see the track button on the document screen(file:///C:/DMSFramework/dms-automation/src/test/resources/features/Document/DocumentListingScreen.feature:38)&#13;
+✽.User can see the track button on the document screen(file:///C:/Users/PawanKumar/Documents/GitHub/dms-automation/src/test/resources/features/Document/DocumentListingScreen.feature:38)&#13;
 </system-err></testcase></testsuite>

@@ -155,7 +155,7 @@
             <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
         </li>
     </ul>
-    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 11-04-2025 18:07</span>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 28-04-2025 22:25</span>
     <br style="clear:left"/>
 </div>
 
@@ -184,6 +184,13 @@
                         <td valign="top" align="right">
                             <p class="tag">
                                 <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="c68fd6639ab29c4b0ac02a78bc39f4e22557bcaa40ef14c903ac0e584626edfe.html">1 To 2 Minutes
+                                        (Duration)
+                                </a>
+                                </span>
+                            </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
                                     <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="1d0c02fb9cb969bbd9e2f900ec6333e01b070c6fb5e26345e9374169cfab9e68.html">Regression
                                 </a>
                                 </span>
@@ -191,13 +198,6 @@
                             <p class="tag">
                                 <span class="badge tag-badge" style="background:default;"
                                     <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="50d89e12a7dcc93981aab5285e7cb19a2eb645595bb002131c2c1678da0b148d.html">General Terms
-                                </a>
-                                </span>
-                            </p>
-                            <p class="tag">
-                                <span class="badge tag-badge" style="background:default;"
-                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="5698da923f295f46ce5ab64ced2311fc60caa4e36b32112606d3adcfdce3f60b.html">30 To 60 Seconds
-                                        (Duration)
                                 </a>
                                 </span>
                             </p>
@@ -230,9 +230,9 @@
                 <table class="outcome-header">
                     <tr>
                         <td colspan="2" class="test-title-bar">
-                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon fa-2x' title='ERROR'></i></a></span>
+                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon fa-2x' title='FAILURE'></i></a></span>
                             <span class="test-case-title">
-                                <span class="error-color">User Validate "Physically Settled Bullion" filter in Dashboard
+                                <span class="failing-color">User Validate "Physically Settled Bullion" filter in Dashboard
                                     <span class="related-issue-title"></span>
                                 </span>
                             </span>
@@ -254,7 +254,7 @@
         <div class="table">
             <div class="row">
                 <div class="col-sm-10" style="padding-left:1.5em; padding-top:0.5em; padding-bottom:0.5em;">
-                    <span class="error-message error-message-title">Element click intercepted exception: element click intercepted: Element (input aria-invalid='false' autocomplete='off' placeholder='Select' type='text' class='MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedEnd MuiAutocomplete-input MuiAutocomplete-inputFocused css-b52kj1' aria-autocomplete='list' aria-expanded='false' autocapitalize='none' spellcheck='false' role='combobox' value='' id='mui-28') is not clickable at point (1168, 156). Other element would receive the click: (div class='header-filters')(/div)</span>
+                    <span class="error-message error-message-title">Assertion error: expected:(0) but was:(10)</span>
                 </div>
                 <div class="col-sm-2">
                     <a class="btn btn-warning details-button" data-toggle="collapse" href="#stacktraceModal-overall"
@@ -270,34 +270,36 @@
         <div class="collapse multi-collapse" id="stacktraceModal-overall">
             <div class="card">
                 <div class="card-header">
-                    <h4>org.openqa.selenium.ElementClickInterceptedException </h4>
+                    <h4>java.lang.AssertionError </h4>
                 </div>
                 <div class="card-body">
                     <div>
-                        <pre>PageObjects.QueryBuilder.QueryBuilderColumnsPageObject.filterAndSelectColumnValues(QueryBuilderColumnsPageObject.java:80)<br />stepDefinations.QueryBuilderStep.QueryBuilderColumnsStep.user_will_select_LEIsfor_the_filter(QueryBuilderColumnsStep.java:28)<br />✽.user will select Column Values on Document listing screen(file:///C:/DMSFramework/dms-automation/src/test/resources/features/Document/DocumentGeneralTerms_DN.feature:58)<br /></pre>
+                        <pre>stepDefinations.Document.DocumentCreateNewPageStep.user_validate_Documents_False(DocumentCreateNewPageStep.java:238)<br />✽.User validates the documents are displayed with Physically bullion value as False(file:///C:/Users/PawanKumar/Documents/GitHub/dms-automation/src/test/resources/features/Document/DocumentGeneralTerms_DN.feature:65)<br /></pre>
                     </div>
 
                 </div>
             </div>
         </div>
     </div>
-                    <div class="panel-body">
-                        <a href="pagesource15355253173448284321.html" target="_blank" class="btn btn-info">HTML Source</a>
-                    </div>
             </div>
         <div class="slider-wrapper theme-default">
             <div id="slider">
-                <img src="a23ed38129e7c8fe3867bbeffba5727e7c9e844e39c5bc650bf4630b1b281ecf.png" title=" Given User will go to Document screen" width="0"/>
-                <img src="680c8f4ca9f2f05295b4e833f754a7b180ad5a40530dceb3b2f1237446d847c3.png" title=" Document page is visible and verified with Document Text" width="0"/>
-                <img src="a23ed38129e7c8fe3867bbeffba5727e7c9e844e39c5bc650bf4630b1b281ecf.png" title=" Document page is visible and verified with Document Text (completed)" width="0"/>
-                <img src="4faa8384d01a74b8bcd9ba6bdaa8fc42092293e82c06c6d906ca65215647bace.png" title=" When User clicks on Column Selection button" width="0"/>
-                <img src="a23ed38129e7c8fe3867bbeffba5727e7c9e844e39c5bc650bf4630b1b281ecf.png" title=" And User will search for column, selects it if not already selected and validates the same on Document listing screen
+                <img src="1896af811f54cddd8d974ec75d8e0e964b5ce12f52e93d98254a84346bb312bb.png" title=" Given User will go to Document screen" width="0"/>
+                <img src="73d74fb9ab85c5feca5e1f8ce971f826ddeabebbe0e71672607c0c17100d5d3f.png" title=" Document page is visible and verified with Document Text" width="0"/>
+                <img src="254bcf392ee3fd4781d75b0d50169ae2e006f816cfc7c99c72b55305f941ecae.png" title=" Given User will go to Document screen (completed)" width="0"/>
+                <img src="2b07c77ccde1f76742596e3eed9d769a77072daee9bcf8e3a9b46d435be3e1b0.png" title=" When User clicks on Column Selection button" width="0"/>
+                <img src="254bcf392ee3fd4781d75b0d50169ae2e006f816cfc7c99c72b55305f941ecae.png" title=" And User will search for column, selects it if not already selected and validates the same on Document listing screen
 | Column Name |
 | Physically Settled Bullion |" width="0"/>
-
-                <img src="e6a81d70c44cd2e6a6d32df29733ad909b15bc3e5396fd1bcbb4ebcae6f758bd.png" title=" Then user will select Column Values on Document listing screen
+                <img src="270c4ada9209396d9e0560697f37b5811e47d292a4dba26856d6124e8d1d40fa.png" title=" Then user will select Column Values on Document listing screen
 | Column Name | value |
-| Physically Settled Bullion | True |: <span class='error-color'>ERROR</span>" width="0"/>
+| Physically Settled Bullion | True |" width="0"/>
+                <img src="270c4ada9209396d9e0560697f37b5811e47d292a4dba26856d6124e8d1d40fa.png" title=" And User validates the documents are displayed with Physically bullion value as True" width="0"/>
+                <img src="8b76a735a784debf0fc23c458deff593a60de7174a6bc3b1f92acb68a5a658aa.png" title=" Then user will select Column Values on Document listing screen
+| Column Name | value |
+| Physically Settled Bullion | False |" width="0"/>
+
+                <img src="8b76a735a784debf0fc23c458deff593a60de7174a6bc3b1f92acb68a5a658aa.png" title=" And User validates the documents are displayed with Physically bullion value as False: <span class='failing-color'>FAILURE</span>" width="0"/>
             </div>
         </div>
 

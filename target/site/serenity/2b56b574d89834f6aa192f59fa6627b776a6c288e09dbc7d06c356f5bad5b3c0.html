@@ -228,7 +228,7 @@
             <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
         </li>
     </ul>
-    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 11-04-2025 20:04:08</span>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 29-04-2025 01:09:05</span>
     <br style="clear:left"/>
 </div>
     <div class="clr"></div>
@@ -243,7 +243,7 @@
                         <td width="375px" valign="top">
                             <div class="test-count-summary">
                                 <div class="test-count-title">
-                                    9 tests
+                                    16 tests
 
                                      |
                                         <a href="results.csv" title="Download CSV"> <i class="bi bi-cloud-arrow-down"
@@ -316,60 +316,60 @@
                     <td>
                         <i class="bi bi-card-checklist"></i> Number of Scenarios
                     </td>
-                    <td>9</td>
+                    <td>16</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-caret-right"></i> Total Number of Test Cases
                     </td>
-                    <td>9</td>
+                    <td>16</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-flag-fill"></i> Tests Started
                     </td>
-                    <td>Apr 11, 2025 17:52:41</td>
+                    <td>Apr 28, 2025 21:02:27</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stop-circle"></i> Tests
                         Finished
                     </td>
-                    <td>Apr 11, 2025 20:03:05</td>
+                    <td>Apr 29, 2025 01:08:34</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stopwatch"></i> Total
                         Duration
                     </td>
-                    <td> 2h  10m 23s</td>
+                    <td> 4h  6m 6s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-trophy"></i> Fastest Test
                     </td>
-                    <td>36s</td>
+                    <td>54s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-skip-start"></i> Slowest
                         Test
                     </td>
-                    <td> 2m 4s</td>
+                    <td> 3m 18s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stopwatch"></i> Average
                         Execution Time
                     </td>
-                    <td> 1m 8s</td>
+                    <td> 1m 33s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stopwatch-fill"></i> Total
                         Execution Time
                     </td>
-                    <td> 10m 16s</td>
+                    <td> 25m 3s</td>
                 </tr>
                 </tbody>
             </table>
@@ -452,7 +452,7 @@ Then User validates Window period tab should be visible
                                                                                     <td>
                                                                                             <a href="3bc2fd9a4aeb4d4ef418fb278cf53a30d07acccadc361cf8f9ba4ba121cfb62a.html"> Document framework > Validate document count on document framework listing screen</a>
                                                                                     </td>
-                                                                                    <td>1</td>
+                                                                                    <td>2</td>
                                                                                     <td>Given User is on Document Framework Page
 And user will select Column Values on Document Framework screen
 | Column Name | value |
@@ -464,8 +464,26 @@ Then Validate user reach to associated document listing screen
 Then Validate document ID & version ID search box in Associated Document
 Then Validate user click on close & return to document framwork screen
 And Validate user is on Document Framework Screen
+Given User is on Document Framework Page
+And user will select Column Values on Document Framework screen
+| Column Name | value |
+| PB Name | Osttra |
+| EB Name | CITIGROUP INC. |
+And User Click on edit icon then select acting as
+And User click on submit button on DF
+And Validate user reach to associated document listing screen
+Then User close associated doc for draft document framework
+And user will select Column Values on Document Framework screen
+| Column Name | value |
+| PB Name | Osttra |
+| EB Name | CITIGROUP INC. |
+And user selects the lifecycle status filter value for DF
+| lifeCycle status |
+| draft |
+And User clicks on document version then associated document
+Then Validate user reach to associated document listing screen
 </td>
-                                                                                    <td>1</td>
+                                                                                    <td>2</td>
                                                                                     <td>0%</td>
                                                                                     <td>
                                                                                             <a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a>
@@ -475,7 +493,7 @@ And Validate user is on Document Framework Screen
                                                                                                 <div class="progress-bar"
                                                                                                      role="progressbar"
                                                                                                      style="width: 100%; background-color: #fe6c2d"
-                                                                                                     aria-valuenow="1"
+                                                                                                     aria-valuenow="2"
                                                                                                      title="100% error"
                                                                                                      aria-valuemin="0"
                                                                                                      aria-valuemax="100">
@@ -526,14 +544,23 @@ Then User validates the EB-1 Data
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td>
-                                                                                            <a href="f071dca2b8b294375021b0fa9a4ec3d1f1dd3402e9d58004aaa64c7471c29649.html"> User management > User Management validation workflows for listing screen</a>
+                                                                                            <a href="30e81e363c300ea9784e1ca5081f49d142bb4a250178d9e4cb60098aeea1aa33.html"> Total record count > Validation of Total Record Count for Document Dashboard</a>
                                                                                     </td>
                                                                                     <td>1</td>
-                                                                                    <td>Given User is on the User onboarding screen
-When User will set the organization,status,roles filters
-| organisation | status | roles |
-| OSTTRA | Active | OSTTRA_PSUSER |
-Then User validates no record found should Not be displayed
+                                                                                    <td>Given User will go to Document screen
+Document page is visible and verified with Document Text
+And User will click on the Add Edit query button
+And User clicks on Add query block
+And User performs multiple Add query block
+| field | operator | value | condition |
+| Document Status | = | Draft | AND |
+| PB-1 Legal Entity Name | = | OSTTRA | AND |
+| EB-1 Legal Entity Name | = | CITIGROUP INC. | AND |
+| Client-1 Legal Entity Name | = | CITIGROUP INC. | AND |
+| Document Type | = | DN | null |
+Then User clicks on Apply
+And Verify the Total Record Count
+| 1 |
 </td>
                                                                                     <td>1</td>
                                                                                     <td>0%</td>
@@ -546,6 +573,52 @@ Then User validates no record found should Not be displayed
                                                                                                      role="progressbar"
                                                                                                      style="width: 100%; background-color: #fe6c2d"
                                                                                                      aria-valuenow="1"
+                                                                                                     title="100% error"
+                                                                                                     aria-valuemin="0"
+                                                                                                     aria-valuemax="100">
+                                                                                                </div>
+                                                                                        </div>
+                                                                                    </td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td>
+                                                                                            <a href="f071dca2b8b294375021b0fa9a4ec3d1f1dd3402e9d58004aaa64c7471c29649.html"> User management > User Management validation workflows for listing screen</a>
+                                                                                    </td>
+                                                                                    <td>2</td>
+                                                                                    <td>Given User is on the User onboarding screen
+When User will search for the User
+| User |
+| jack.jeffreys@osttra.com |
+Then User clicks on update button
+Then User can see role mapping,LEI,Org type actions
+And User is able to select Doc type from Doc type dropdown
+| Doc Type |
+| DN |
+And User is able to select LEI from LEIs dropdown
+| LEI |
+| OSTTRA |
+And User is able to select Org type from Org type dropdown
+| Org type |
+| PB |
+And User is able to add the LEI Org type combination
+And User gets the Mapping already exists warning
+Given User is on the User onboarding screen
+When User will set the organization,status,roles filters
+| organisation | status | roles |
+| OSTTRA | Active | OSTTRA{PSUSER |
+Then User validates no record found should Not be displayed
+</td>
+                                                                                    <td>2</td>
+                                                                                    <td>0%</td>
+                                                                                    <td>
+                                                                                            <a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a>
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <div class="progress">
+                                                                                                <div class="progress-bar"
+                                                                                                     role="progressbar"
+                                                                                                     style="width: 100%; background-color: #fe6c2d"
+                                                                                                     aria-valuenow="2"
                                                                                                      title="100% error"
                                                                                                      aria-valuemin="0"
                                                                                                      aria-valuemax="100">
@@ -573,7 +646,7 @@ Then User validates no record found should Not be displayed
                                                                             <a href="2b56b574d89834f6aa192f59fa6627b776a6c288e09dbc7d06c356f5bad5b3c0.html"><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> No such element exception</a>
                                                                         </td>
                                                                         <td><span
-                                                                                    class="badge failure-badge">9</span>
+                                                                                    class="badge failure-badge">16</span>
                                                                         </td>
                                                                     </tr>
                                                                 </tbody>
@@ -585,31 +658,7 @@ Then User validates no record found should Not be displayed
                                                                 <tbody>
                                                                     <tr>
                                                                         <td class="failure-color top-list-title">
-                                                                            <a href="#">Validation of USP rider creation</a>
-                                                                        </td>
-                                                                        <td>
-                                                                            <span class="badge failure-badge">100%</span>
-                                                                        </td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td class="failure-color top-list-title">
-                                                                            <a href="#">Validating Bullion Trades & Volatility Swap (Dataset is getting created by MR - DF to DocCreation)</a>
-                                                                        </td>
-                                                                        <td>
-                                                                            <span class="badge failure-badge">100%</span>
-                                                                        </td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td class="failure-color top-list-title">
-                                                                            <a href="#">Workflow for Create New Document</a>
-                                                                        </td>
-                                                                        <td>
-                                                                            <span class="badge failure-badge">100%</span>
-                                                                        </td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td class="failure-color top-list-title">
-                                                                            <a href="cd5127e59638c5e191b907ab48a8cfdd9b26db35f0da708b6e0b468350beb36c.html">Validating workflow for Single Edit Documents</a>
+                                                                            <a href="#">Impact on DN When DF is in-approval/Approved/Rejected/Expired state</a>
                                                                         </td>
                                                                         <td>
                                                                             <span class="badge failure-badge">100%</span>
@@ -618,6 +667,30 @@ Then User validates no record found should Not be displayed
                                                                     <tr>
                                                                         <td class="failure-color top-list-title">
                                                                             <a href="3bc2fd9a4aeb4d4ef418fb278cf53a30d07acccadc361cf8f9ba4ba121cfb62a.html">Validate document count on document framework listing screen</a>
+                                                                        </td>
+                                                                        <td>
+                                                                            <span class="badge failure-badge">100%</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td class="failure-color top-list-title">
+                                                                            <a href="#">Validation of USP rider creation</a>
+                                                                        </td>
+                                                                        <td>
+                                                                            <span class="badge failure-badge">100%</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td class="failure-color top-list-title">
+                                                                            <a href="f071dca2b8b294375021b0fa9a4ec3d1f1dd3402e9d58004aaa64c7471c29649.html">User Management validation workflows for listing screen</a>
+                                                                        </td>
+                                                                        <td>
+                                                                            <span class="badge failure-badge">100%</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td class="failure-color top-list-title">
+                                                                            <a href="#">Validating Approval Agreements Screens and Functionality</a>
                                                                         </td>
                                                                         <td>
                                                                             <span class="badge failure-badge">100%</span>
@@ -635,6 +708,11 @@ Then User validates no record found should Not be displayed
                     <div class="card">
                         <div class="card-body">
                             <div>
+                                    <a href="28d4052c8d82437d77aa8342536c842fefef32cd6cd04d7ec34f034078fb5acd.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-6825&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
                                     <a href="5e663058022e476fd9c14c9a3411bf1affa31ac7edf735994e48efadd19fb318.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-6788&nbsp;&nbsp;&nbsp;1
@@ -650,9 +728,14 @@ Then User validates no record found should Not be displayed
                                         <i class="bi bi-tag-fill"></i> TC-6784&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
+                                    <a href="e7aac86aef14475ad8e2d0f1c5deba391f7f0f95f890508a35490070e7519702.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Documents&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
                                     <a href="3efc5541152432891bd2ccff79f4581b12c053b4e51520a370b926c2058d9a42.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Document Count&nbsp;&nbsp;&nbsp;1
+                                        <i class="bi bi-tag-fill"></i> Document Count&nbsp;&nbsp;&nbsp;2
                                     </span>
                                     </a>
                                     <a href="400c9c969c43ecc7a0a8dafe4a16fef711c0fbe39cc9079fd3e341dad3889741.html">
@@ -670,9 +753,19 @@ Then User validates no record found should Not be displayed
                                         <i class="bi bi-tag-fill"></i> TC-1365&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
+                                    <a href="27fd7b2bbb12287cea860e060c3b4d926cb6f35b9a6d2e0bff49de65006b5bbc.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Total Record Count&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
                                     <a href="342483bca73eb370cbb5213f465009cc96144e6c9988730ef93cc3357f46dcc1.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-1701&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="19d72962d6fb4f582c12c33fb7db63b745d3473c3fd252cf9e881041cde3f045.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-1741&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="c486ec8b31d4fab1a40de8c9573e04ec41c8671bce5356717348a7922e44ca98.html">
@@ -685,6 +778,16 @@ Then User validates no record found should Not be displayed
                                         <i class="bi bi-tag-fill"></i> TC-1696&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
+                                    <a href="efe98bbfe9e168ffaa2d266a8c384aef7ca69bc8497c50505e7cd568480ecde0.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-1377&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="8bbd3359f52b97e5cc76ce68ecc6ae245232a718ce24879d582ac5c4e49c8f8d.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Approval Agreement&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
                                     <a href="59e5d14ac8e7cbb4ff7d28133909817781a3908890e4c9c69b6c104abf28122d.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> DN Bulliontrades AND Volatilityswap&nbsp;&nbsp;&nbsp;1
@@ -692,7 +795,7 @@ Then User validates no record found should Not be displayed
                                     </a>
                                     <a href="2ef2c153d26bd188bdd563f20e8f9e38b678bb4f7a331cd9546afddf732cf5fc.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Document Framework&nbsp;&nbsp;&nbsp;1
+                                        <i class="bi bi-tag-fill"></i> Document Framework&nbsp;&nbsp;&nbsp;2
                                     </span>
                                     </a>
                                     <a href="9c8202a233cdd68e2c7226b38b26429dc345092ef481a117a65d95d1c1a854b8.html">
@@ -727,7 +830,7 @@ Then User validates no record found should Not be displayed
                                     </a>
                                     <a href="1d0c02fb9cb969bbd9e2f900ec6333e01b070c6fb5e26345e9374169cfab9e68.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Regression&nbsp;&nbsp;&nbsp;9
+                                        <i class="bi bi-tag-fill"></i> Regression&nbsp;&nbsp;&nbsp;16
                                     </span>
                                     </a>
                                     <a href="a61f2adfa66d021e1054379777ee9da156c3663fe55e1e4e1f489268521c8322.html">
@@ -750,9 +853,19 @@ Then User validates no record found should Not be displayed
                                         <i class="bi bi-tag-fill"></i> TC-6782&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
+                                    <a href="353a008c1c3af0ebd1284aa153fe4b27150e0535d00ffb79580c850d07d38e6c.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> DF Dnintegration&nbsp;&nbsp;&nbsp;3
+                                    </span>
+                                    </a>
                                     <a href="84a359ef0ebc219d0c3a2db7ab70ae84e9f54601ee3050017ce39f5c9b71f733.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> User Management&nbsp;&nbsp;&nbsp;1
+                                        <i class="bi bi-tag-fill"></i> User Management&nbsp;&nbsp;&nbsp;2
+                                    </span>
+                                    </a>
+                                    <a href="741bd15e571d06b45df6f4628116ead463bf3d1fbeac8cfc78aa9ff0d3386dd3.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-6787&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="799b43ac9a46c2d098c3c1ebbb949a3e09941256f450c1abc2e1920bb637732a.html">
@@ -763,6 +876,11 @@ Then User validates no record found should Not be displayed
                                     <a href="862acb6b8ca0da7740934657da62e521e9f53708de6f896e3e1b21bafedcae66.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-6783&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="6ede71b19aec12ce3547a4bbf9f078f92511ed303db0b15521d3fc547d8fef77.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2454&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="0074bbeca901e6072c43aabfc8fc71365869dc02e0261fd21ed2e95e0001e290.html">
@@ -777,12 +895,17 @@ Then User validates no record found should Not be displayed
                                     </a>
                                     <a href="f846c03ae27b632894d27d9667ef03a36455aa707d41b19025275ec05fd9e939.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> User Management Validations Workflow&nbsp;&nbsp;&nbsp;1
+                                        <i class="bi bi-tag-fill"></i> User Management Validations Workflow&nbsp;&nbsp;&nbsp;2
                                     </span>
                                     </a>
                                     <a href="d70db585f586416a866ab6095b7122970a8451c49d1c6bec94f2d3bfedc8f5e1.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> Draft Document4 Way&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="b777fcaa28ce39b32e3125bf662c3f1e9fd101ff0e80e6e21cd6a0d200237a8b.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-7230&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                             </div>
@@ -797,6 +920,21 @@ Then User validates no record found should Not be displayed
                                         <i class="bi bi-tag-fill"></i> 6235&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
+                                    <a href="25178dd9157354bcb60c3b18cb9eb961d91831fd9e27422602ddb825bd31bf9b.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 7203&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="9e681863cdb237c37e01f7117d887a4fad92fc15e9983d8b257c2ceaa739f22e.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 7207&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="9be674221ef0ef315a64ec8cf29e022ae15e06f68d7ffe9b4cf2f76b8c6a960a.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 2455&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
                                     <a href="69912edad86abcc26d9d1f2d094ad13e4b0f6ac284a24daff6ef9ac5b1f8b0b1.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 6926&nbsp;&nbsp;&nbsp;1
@@ -807,9 +945,39 @@ Then User validates no record found should Not be displayed
                                         <i class="bi bi-tag-fill"></i> 6207&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
+                                    <a href="b50b5c2ecad84c3ae133235895462d09bc73dd366a212edba1f720b2041661f0.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 6741&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="242d40641843d051d1c1f95048f563ad7ed284b7b3850d09d7163110d6813f5d.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 7094&nbsp;&nbsp;&nbsp;2
+                                    </span>
+                                    </a>
+                                    <a href="062604319334c9359910f1a1b8d51fbd30b75fcf3789db68ce82bc5d993542a7.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 7204&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="e6c6885364938fbbcdee4869b94a8f779e5184c45895de4cd6c87828e2e8b7dd.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 7216&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
                                     <a href="78925264caf3051c94e1b83823b81b7550e465188e8c8d00129f406573c7ac69.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 6927&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="440605d777301233df85b4bc7dab3dfefc554e947ba1179c9bb6362320ab07ae.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 7095&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="85f78949615666f80fe1596c4ce96f0eb5c6ba29c63224e3a08ab5997c585fd8.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-7101&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="309ae16c186efa537541ac73b13191c16ccc5ae9e2ee477e4d6e2e7e0febf78d.html">
@@ -820,6 +988,21 @@ Then User validates no record found should Not be displayed
                                     <a href="14cade5a3aaaea29a96c5e8c776dc58ac6c7a049c98d8b675053d9f0a0dbfd09.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 6936&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="7a6242dfed772cceba90aac81e716bd5151eaf8284da67e7fd74a462bcf6c3bc.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 7101&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="ebbf2bb86db3e9313f11f9e74e8d6c2256a8c376ad9ac782e51e0e4b371a018f.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 7202&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="4f94e58c70bb4481fc0e9e7ce1fdafe8fa94f232d2a58e1ad0c8a3dd91c8a54a.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 7206&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="b369dcde21f37eef8cba158d90633ba8a3fe104c14986e399c1a73052f3ffa3c.html">
@@ -839,9 +1022,34 @@ Then User validates no record found should Not be displayed
                         <div class="card-body">
                                 <h5 class="card-title">Us</h5>
                             <div>
+                                    <a href="2ded9266285bc9eb4f4f53ecdcd32ab557a5311ed6edbc2660807a59f53f671d.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> DMGS-3217&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
                                     <a href="7a49a99645c9ce7a81bbbd60081eaa77e8f6256fee38cd88dac9af33946f3143.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 3162&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="4f8ca282501a77b4b84591f0883412bc64c0e929d10fbd7d749eaedd333f6d23.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> DMGS-3210&nbsp;&nbsp;&nbsp;3
+                                    </span>
+                                    </a>
+                                    <a href="e59dda6d30662754ef89112fe39492665eb9bb0c826cf957b12b5336ae19674f.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> DMGS-3218&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="542a5f46f9bb8a0c614c45a63d6c8a5b469df57919ef9350abc7e9c617b28e1c.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> DMGS-3312&nbsp;&nbsp;&nbsp;3
+                                    </span>
+                                    </a>
+                                    <a href="2f255f81a5079a5cbcd017f7ccfc7ab3b1af3987b2a7cdda3fa1b69e641d060c.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> DMGS-3215&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                             </div>
@@ -853,7 +1061,7 @@ Then User validates no record found should Not be displayed
                             <div>
                                     <a href="59736924e81ea98f655ac8eba7cd96079d8d80131e0c4360daf32a724d0b38a0.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Chrome, Windows&nbsp;&nbsp;&nbsp;9
+                                        <i class="bi bi-tag-fill"></i> Chrome, Windows&nbsp;&nbsp;&nbsp;16
                                     </span>
                                     </a>
                             </div>
@@ -888,22 +1096,22 @@ Then User validates no record found should Not be displayed
                     <td>
                         <i class="bi bi-card-checklist"></i> Number of Scenarios
                     </td>
-                    <td>9</td>
+                    <td>16</td>
                     <td>
                         <i class="bi bi-stopwatch"></i> Total
                         Duration
                     </td>
-                    <td> 2h  10m 23s</td>
+                    <td> 4h  6m 6s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-caret-right"></i> Total Number of Test Cases
                     </td>
-                    <td>9</td>
+                    <td>16</td>
                     <td>
                         <i class="bi bi-trophy"></i> Fastest Test
                     </td>
-                    <td>36s</td>
+                    <td>54s</td>
                 </tr>
                 <tr scope="row">
                     <td>
@@ -914,30 +1122,30 @@ Then User validates no record found should Not be displayed
                         <i class="bi bi-skip-start"></i> Slowest
                         Test
                     </td>
-                    <td> 2m 4s</td>
+                    <td> 3m 18s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-flag-fill"></i> Tests Started
                     </td>
-                    <td>Apr 11, 2025 17:52:41</td>
+                    <td>Apr 28, 2025 21:02:27</td>
                     <td>
                         <i class="bi bi-stopwatch"></i> Average
                         Execution Time
                     </td>
-                    <td> 1m 8s</td>
+                    <td> 1m 33s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stop-circle"></i> Tests
                         Finished
                     </td>
-                    <td>Apr 11, 2025 20:03:05</td>
+                    <td>Apr 29, 2025 01:08:34</td>
                     <td>
                         <i class="bi bi-stopwatch-fill"></i> Total
                         Execution Time
                     </td>
-                    <td> 10m 16s</td>
+                    <td> 25m 3s</td>
                 </tr>
                 </tbody>
             </table>
@@ -960,6 +1168,246 @@ Then User validates no record found should Not be displayed
                                                                 </tr>
                                                                 </thead>
                                                                 <tbody>
+                                                                    <tr class="scenario-result ERROR">
+                                                                        <td>
+                                                                                <a href="#">Validating Approval Agreements Screens and Functionality</a>
+                                                                        </td>
+                                                                        <td data-order="Validate the filters,edit & disabled approval agreement as PB">
+                                                                                    <a href="ee9649471ee1baba472161a12adab50be2111c4665d75a05a948f0b7f5a49565.html">Validate the filters,edit & disabled approval agreement as PB</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
+                                                                        </td>
+                                                                        <td>13</td>
+                                                                        <td>Given User is on Approval Agreement Screen
+Then Validate User is on Approval Agreement Screen
+Then User applies filter on Approval Agreement Screen
+
+
+| Column Name | value |
+|---|---|
+| Agreement Id | AG- |
+| PB Legal Entity Name | Osttra |
+| EB Legal Entity Name | CITIGROUP INC. |
+| Status | Active |
+
+Then User validates the data filtered
+
+
+| OSTTRA |
+|---|
+| CITIGROUP INC. |
+| Active |
+
+And user clicks on Document Edit icon
+Then User enters EB Approvers Details
+
+
+| Field Name | Values |
+|---|---|
+| phoneNumber | 1233458888 |
+
+Then User disapproves the usage terms
+Then Clicks on Submit Button
+And User validates Approval Agreement updated notification
+Then User applies filter on Approval Agreement Screen
+
+
+| Column Name | value |
+|---|---|
+| Agreement Id | AG- |
+| PB Legal Entity Name | Osttra |
+| EB Legal Entity Name | CITIGROUP INC. |
+| Status | Active |
+
+Then User clicks on disable button
+Then Click on Yes button of popup
+And User validates Agreement Disabled successfully notification
+</td>
+                                                                        <td data-order="1745854347">21:02:27</td>
+                                                                        <td>1m 22s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
+                                                                                    style="display:none">ERROR</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result ERROR">
+                                                                        <td>
+                                                                                <a href="#">Impact on DN When DF is in-approval/Approved/Rejected/Expired state</a>
+                                                                        </td>
+                                                                        <td data-order="User creates a DN DocumentFramework and associate DN to it">
+                                                                                    <a href="d48d25c5ea6a4e36196324e27b32fa385ab8c9078f7e285a4317008210c8f8df.html">User creates a DN DocumentFramework and associate DN to it</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
+                                                                        </td>
+                                                                        <td>14</td>
+                                                                        <td>Given User is on Document Framework Page
+And user will select Column Values on Document Framework screen
+
+
+| Column Name | value |
+|---|---|
+| PB Name | Osttra |
+| EB Name | 3G Fund, L.P. |
+| Lifecycle status | Approved |
+
+Then User clicks on edit icon
+And User will click on Submit Button
+Then User will Drag participants and arrange them in approval sequence correspondence to their document action
+
+
+| Participants | Document_Action | Approval_sequence |
+|---|---|---|
+| Prime Broker - 1 | Edit Document Framework | 1 |
+
+Then User clicks on Next button
+And User validates the approval Wokflow for DN
+Then User will Drag participants and arrange them in approval sequence correspondence to their document action
+
+
+| Participants | Document_Action | Approval_sequence |
+|---|---|---|
+| Prime Broker - 1 | Edit Approval Workflow | 1 |
+
+Then User clicks on Next button
+And User clicks on Preview & Submit tab
+Then User Final Preview & Submit the Document
+And User clicks on Submit for Scope Change Preview
+And user will select Column Values on Document Framework screen
+
+
+| Column Name | value |
+|---|---|
+| PB Name | Osttra |
+| EB Name | 3G Fund, L.P. |
+| Lifecycle status | In-Approval |
+
+And User validates the DF on listing screen
+</td>
+                                                                        <td data-order="1745856842">21:44:02</td>
+                                                                        <td>1m 25s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
+                                                                                    style="display:none">ERROR</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result ERROR">
+                                                                        <td>
+                                                                                <a href="#">Impact on DN When DF is in-approval/Approved/Rejected/Expired state</a>
+                                                                        </td>
+                                                                        <td data-order="Validate that all associated DN's moves in suspension if new edited version of DF moves in approval">
+                                                                                    <a href="05a966c36c767c9b7d752318a95753d57a66e49400b4123edb3993c1b6e4b5d5.html">Validate that all associated DN's moves in suspension if new edited version of DF moves in approval</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
+                                                                        </td>
+                                                                        <td>8</td>
+                                                                        <td>Given User is on the all document screen
+And User clicks on Column Selection button
+And User will search for column, selects it if not already selected and validates the same on Document listing screen
+
+
+| Column Name |
+|---|
+| PB-1 Legal Entity Name |
+| Client-1 Legal Entity Name |
+| EB-1 Legal Entity Name |
+
+And user will select Column Values on Document listing screen
+
+
+| Column Name | value |
+|---|---|
+| PB-1 Legal Entity Name | OSTTRA |
+| EB-1 Legal Entity Name | 3G Fund, L.P. |
+| Client-1 Legal Entity Name | 3G Fund, L.P. |
+| Document Status | Draft |
+
+Then User clicks on edit icon
+Then User clicks on Preview & Submit tab
+Then User Final Preview & Submit the Document
+And User validate the error message for DN operations prohibited
+</td>
+                                                                        <td data-order="1745856927">21:45:27</td>
+                                                                        <td>1m 57s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
+                                                                                    style="display:none">ERROR</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result ERROR">
+                                                                        <td>
+                                                                                <a href="#">Impact on DN When DF is in-approval/Approved/Rejected/Expired state</a>
+                                                                        </td>
+                                                                        <td data-order="Validate that suspension removed when DF is rejected and No notification is sent for Associated DNs">
+                                                                                    <a href="94e66f5ad3769b5a0eb3daa688dc464b1c990e43644e7f140c09717d9d73bfea.html">Validate that suspension removed when DF is rejected and No notification is sent for Associated DNs</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
+                                                                        </td>
+                                                                        <td>22</td>
+                                                                        <td>Given User is on Document Framework Page
+And user will select Column Values on Document Framework screen
+
+
+| Column Name | value |
+|---|---|
+| PB Name | Osttra |
+| EB Name | 3G Fund, L.P. |
+| Lifecycle status | Approved |
+
+Then User clicks on edit icon
+And User will click on Submit Button
+And User clicks on Preview & Submit tab
+Then User Final Preview & Submit the Document
+And User clicks on Submit for Scope Change Preview
+And user will select Column Values on Document Framework screen
+
+
+| Column Name | value |
+|---|---|
+| PB Name | Osttra |
+| EB Name | 3G Fund, L.P. |
+| Lifecycle status | In-Approval |
+
+And User validates the DF on listing screen
+Then User will click on reject icon
+Then User validates the rejection reason pop-up
+And User enters the Rejection reason
+
+
+| Rejection Reason |
+|---|
+| Rejected for DF-DN Integration TestCase |
+
+And User clicks on Reject button and validates the DF screen
+Then User clicks on All documents in side menu
+And user will select Column Values on Document listing screen
+
+
+| Column Name | value |
+|---|---|
+| PB-1 Legal Entity Name | OSTTRA |
+| EB-1 Legal Entity Name | 3G Fund, L.P. |
+| Client-1 Legal Entity Name | 3G Fund, L.P. |
+| Document Status | Draft |
+
+Then User clicks on edit icon
+Then User clicks on Preview & Submit tab
+Then User Final Preview & Submit the Document
+And User validate the error message for DN operations prohibited should not come
+Given User is on Document Framework Page
+And user will select Column Values on Document Framework screen
+
+
+| Column Name | value |
+|---|---|
+| PB Name | Osttra |
+| EB Name | 3G Fund, L.P. |
+| Lifecycle status | Expired |
+
+Then User validates the Approval Workflow for DN in the preview on DF listing screen
+</td>
+                                                                        <td data-order="1745857271">21:51:11</td>
+                                                                        <td>3m 18s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
+                                                                                    style="display:none">ERROR</span>
+                                                                        </td>
+                                                                    </tr>
                                                                     <tr class="scenario-result ERROR">
                                                                         <td>
                                                                                 <a href="#">Validating Bullion Trades & Volatility Swap (Dataset is getting created by MR - DF to DocCreation)</a>
@@ -992,8 +1440,8 @@ Then Click on Apply Filters
 Then User clicks on Preview of DF
 And User validates the BullionTrade and Volatility Swap in view as PDF
 </td>
-                                                                        <td data-order="1744374161">17:52:41</td>
-                                                                        <td>36s 803ms</td>
+                                                                        <td data-order="1745858248">22:07:28</td>
+                                                                        <td>54s 407ms</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
                                                                                     style="display:none">ERROR</span>
                                                                         </td>
@@ -1106,7 +1554,7 @@ When User gives the unique query name on Add Edit screen
 
 | query name |
 |---|
-| Automation_Regression |
+| Automation{Regression |
 
 And User clicks on Add query block
 And User performs multiple Add query block
@@ -1130,8 +1578,8 @@ And User clicks on Auth Scope Tab in Final Preview
 And User clicks on view as PDF button
 And User validates Bullion Trades in Preview
 </td>
-                                                                        <td data-order="1744374484">17:58:04</td>
-                                                                        <td>2m 4s</td>
+                                                                        <td data-order="1745858631">22:13:51</td>
+                                                                        <td>2m 31s</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
                                                                                     style="display:none">ERROR</span>
                                                                         </td>
@@ -1187,8 +1635,8 @@ Then User validates Window period tab should be visible
 | Both |
 
 </td>
-                                                                        <td data-order="1744374893">18:04:53</td>
-                                                                        <td>58s 247ms</td>
+                                                                        <td data-order="1745859151">22:22:31</td>
+                                                                        <td>1m 16s</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
                                                                                     style="display:none">ERROR</span>
                                                                         </td>
@@ -1219,8 +1667,55 @@ Then Validate document ID & version ID search box in Associated Document
 Then Validate user click on close & return to document framwork screen
 And Validate user is on Document Framework Screen
 </td>
-                                                                        <td data-order="1744375748">18:19:08</td>
-                                                                        <td>53s 508ms</td>
+                                                                        <td data-order="1745860592">22:46:32</td>
+                                                                        <td>1m 12s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
+                                                                                    style="display:none">ERROR</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result ERROR">
+                                                                        <td>
+                                                                                <a href="3bc2fd9a4aeb4d4ef418fb278cf53a30d07acccadc361cf8f9ba4ba121cfb62a.html">Validate document count on document framework listing screen</a>
+                                                                        </td>
+                                                                        <td data-order="Validated associated doc on document edit preview">
+                                                                                    <a href="2fe3855f09065ae1b75dd61bff457b8f55e6c9e147729d6780be9c7ea1522061.html">Validated associated doc on document edit preview</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
+                                                                        </td>
+                                                                        <td>10</td>
+                                                                        <td>Given User is on Document Framework Page
+And user will select Column Values on Document Framework screen
+
+
+| Column Name | value |
+|---|---|
+| PB Name | Osttra |
+| EB Name | CITIGROUP INC. |
+
+And User Click on edit icon then select acting as
+And User click on submit button on DF
+And Validate user reach to associated document listing screen
+Then User close associated doc for draft document framework
+And user will select Column Values on Document Framework screen
+
+
+| Column Name | value |
+|---|---|
+| PB Name | Osttra |
+| EB Name | CITIGROUP INC. |
+
+And user selects the lifecycle status filter value for DF
+
+
+| lifeCycle status |
+|---|
+| draft |
+
+And User clicks on document version then associated document
+Then Validate user reach to associated document listing screen
+</td>
+                                                                        <td data-order="1745860740">22:49:00</td>
+                                                                        <td>1m 12s</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
                                                                                     style="display:none">ERROR</span>
                                                                         </td>
@@ -1262,8 +1757,8 @@ And User will search for the document template
 
 Then Validate No options should be displayed
 </td>
-                                                                        <td data-order="1744377304">18:45:04</td>
-                                                                        <td>46s 852ms</td>
+                                                                        <td data-order="1745862664">23:21:04</td>
+                                                                        <td>1m 3s</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
                                                                                     style="display:none">ERROR</span>
                                                                         </td>
@@ -1307,8 +1802,46 @@ Then User validates the EB-1 Data
 | 635400FTZXSGQHOTSO25 | ABCA Opportunities Fund |
 
 </td>
-                                                                        <td data-order="1744379871">19:27:51</td>
-                                                                        <td>1m 1s</td>
+                                                                        <td data-order="1745866336">00:22:16</td>
+                                                                        <td>1m 19s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
+                                                                                    style="display:none">ERROR</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result ERROR">
+                                                                        <td>
+                                                                                <a href="30e81e363c300ea9784e1ca5081f49d142bb4a250178d9e4cb60098aeea1aa33.html">Validation of Total Record Count for Document Dashboard</a>
+                                                                        </td>
+                                                                        <td data-order="Total record count after applying filter on Document Dashboard">
+                                                                                    <a href="7f6e86a4c6e20e5822ccba98c8bf79d890197cf7ed0cc3126e9f26c7c3b19786.html">Total record count after applying filter on Document Dashboard</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
+                                                                        </td>
+                                                                        <td>6</td>
+                                                                        <td>Given User will go to Document screen
+And User will click on the Add Edit query button
+And User clicks on Add query block
+And User performs multiple Add query block
+
+
+| field | operator | value | condition |
+|---|---|---|---|
+| Document Status | = | Draft | AND |
+| PB-1 Legal Entity Name | = | OSTTRA | AND |
+| EB-1 Legal Entity Name | = | CITIGROUP INC. | AND |
+| Client-1 Legal Entity Name | = | CITIGROUP INC. | AND |
+| Document Type | = | DN | null |
+
+Then User clicks on Apply
+And Verify the Total Record Count
+
+
+| 1 |
+|---|
+
+</td>
+                                                                        <td data-order="1745866542">00:25:42</td>
+                                                                        <td>1m 22s</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
                                                                                     style="display:none">ERROR</span>
                                                                         </td>
@@ -1361,8 +1894,8 @@ Then User will Click on yes button on USP Rider Update POPUP and Redirected to C
 And User will able to see all the correspondence information and buttons on Version Compare screen
 Then User will Click on Apply Update button and able to Success Message Document Version Update
 </td>
-                                                                        <td data-order="1744381416">19:53:36</td>
-                                                                        <td>1m 28s</td>
+                                                                        <td data-order="1745868405">00:56:45</td>
+                                                                        <td>1m 44s</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
                                                                                     style="display:none">ERROR</span>
                                                                         </td>
@@ -1415,8 +1948,58 @@ Then User will Click on No button on USP Rider Update POPUP and Redirected to Ap
 And USer will Click on USP Rider tab and Redirected to USP Rider tab
 Then User able to see atleast one highlighted New Update available link text correspondence USP Rider
 </td>
-                                                                        <td data-order="1744381504">19:55:04</td>
-                                                                        <td>1m 28s</td>
+                                                                        <td data-order="1745868509">00:58:29</td>
+                                                                        <td>1m 47s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
+                                                                                    style="display:none">ERROR</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result ERROR">
+                                                                        <td>
+                                                                                <a href="f071dca2b8b294375021b0fa9a4ec3d1f1dd3402e9d58004aaa64c7471c29649.html">User Management validation workflows for listing screen</a>
+                                                                        </td>
+                                                                        <td data-order="Mapping Already exists error">
+                                                                                    <a href="9ec6eef84a7e282aa281ed259d332dd32e63a3fd863e68c8e924580aeef3aaf3.html">Mapping Already exists error</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
+                                                                        </td>
+                                                                        <td>9</td>
+                                                                        <td>Given User is on the User onboarding screen
+When User will search for the User
+
+
+| User |
+|---|
+| jack.jeffreys@osttra.com |
+
+Then User clicks on update button
+Then User can see role mapping,LEI,Org type actions
+And User is able to select Doc type from Doc type dropdown
+
+
+| Doc Type |
+|---|
+| DN |
+
+And User is able to select LEI from LEIs dropdown
+
+
+| LEI |
+|---|
+| OSTTRA |
+
+And User is able to select Org type from Org type dropdown
+
+
+| Org type |
+|---|
+| PB |
+
+And User is able to add the LEI Org type combination
+And User gets the Mapping already exists warning
+</td>
+                                                                        <td data-order="1745868873">01:04:33</td>
+                                                                        <td>1m 22s</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
                                                                                     style="display:none">ERROR</span>
                                                                         </td>
@@ -1437,12 +2020,12 @@ When User will set the organization,status,roles filters
 
 | organisation | status | roles |
 |---|---|---|
-| OSTTRA | Active | OSTTRA_PSUSER |
+| OSTTRA | Active | OSTTRA{PSUSER |
 
 Then User validates no record found should Not be displayed
 </td>
-                                                                        <td data-order="1744381925">20:02:05</td>
-                                                                        <td>59s 057ms</td>
+                                                                        <td data-order="1745869036">01:07:16</td>
+                                                                        <td>1m 18s</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
                                                                                     style="display:none">ERROR</span>
                                                                         </td>
@@ -1469,6 +2052,11 @@ Then User validates no record found should Not be displayed
                     <div class="card">
                         <div class="card-body">
                             <div>
+                                    <a href="28d4052c8d82437d77aa8342536c842fefef32cd6cd04d7ec34f034078fb5acd.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-6825&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
                                     <a href="5e663058022e476fd9c14c9a3411bf1affa31ac7edf735994e48efadd19fb318.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-6788&nbsp;&nbsp;&nbsp;1
@@ -1484,9 +2072,14 @@ Then User validates no record found should Not be displayed
                                         <i class="bi bi-tag-fill"></i> TC-6784&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
+                                    <a href="e7aac86aef14475ad8e2d0f1c5deba391f7f0f95f890508a35490070e7519702.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Documents&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
                                     <a href="3efc5541152432891bd2ccff79f4581b12c053b4e51520a370b926c2058d9a42.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Document Count&nbsp;&nbsp;&nbsp;1
+                                        <i class="bi bi-tag-fill"></i> Document Count&nbsp;&nbsp;&nbsp;2
                                     </span>
                                     </a>
                                     <a href="400c9c969c43ecc7a0a8dafe4a16fef711c0fbe39cc9079fd3e341dad3889741.html">
@@ -1504,9 +2097,19 @@ Then User validates no record found should Not be displayed
                                         <i class="bi bi-tag-fill"></i> TC-1365&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
+                                    <a href="27fd7b2bbb12287cea860e060c3b4d926cb6f35b9a6d2e0bff49de65006b5bbc.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Total Record Count&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
                                     <a href="342483bca73eb370cbb5213f465009cc96144e6c9988730ef93cc3357f46dcc1.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-1701&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="19d72962d6fb4f582c12c33fb7db63b745d3473c3fd252cf9e881041cde3f045.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-1741&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="c486ec8b31d4fab1a40de8c9573e04ec41c8671bce5356717348a7922e44ca98.html">
@@ -1519,6 +2122,16 @@ Then User validates no record found should Not be displayed
                                         <i class="bi bi-tag-fill"></i> TC-1696&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
+                                    <a href="efe98bbfe9e168ffaa2d266a8c384aef7ca69bc8497c50505e7cd568480ecde0.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-1377&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="8bbd3359f52b97e5cc76ce68ecc6ae245232a718ce24879d582ac5c4e49c8f8d.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Approval Agreement&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
                                     <a href="59e5d14ac8e7cbb4ff7d28133909817781a3908890e4c9c69b6c104abf28122d.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> DN Bulliontrades AND Volatilityswap&nbsp;&nbsp;&nbsp;1
@@ -1526,7 +2139,7 @@ Then User validates no record found should Not be displayed
                                     </a>
                                     <a href="2ef2c153d26bd188bdd563f20e8f9e38b678bb4f7a331cd9546afddf732cf5fc.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Document Framework&nbsp;&nbsp;&nbsp;1
+                                        <i class="bi bi-tag-fill"></i> Document Framework&nbsp;&nbsp;&nbsp;2
                                     </span>
                                     </a>
                                     <a href="9c8202a233cdd68e2c7226b38b26429dc345092ef481a117a65d95d1c1a854b8.html">
@@ -1561,7 +2174,7 @@ Then User validates no record found should Not be displayed
                                     </a>
                                     <a href="1d0c02fb9cb969bbd9e2f900ec6333e01b070c6fb5e26345e9374169cfab9e68.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Regression&nbsp;&nbsp;&nbsp;9
+                                        <i class="bi bi-tag-fill"></i> Regression&nbsp;&nbsp;&nbsp;16
                                     </span>
                                     </a>
                                     <a href="a61f2adfa66d021e1054379777ee9da156c3663fe55e1e4e1f489268521c8322.html">
@@ -1584,9 +2197,19 @@ Then User validates no record found should Not be displayed
                                         <i class="bi bi-tag-fill"></i> TC-6782&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
+                                    <a href="353a008c1c3af0ebd1284aa153fe4b27150e0535d00ffb79580c850d07d38e6c.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> DF Dnintegration&nbsp;&nbsp;&nbsp;3
+                                    </span>
+                                    </a>
                                     <a href="84a359ef0ebc219d0c3a2db7ab70ae84e9f54601ee3050017ce39f5c9b71f733.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> User Management&nbsp;&nbsp;&nbsp;1
+                                        <i class="bi bi-tag-fill"></i> User Management&nbsp;&nbsp;&nbsp;2
+                                    </span>
+                                    </a>
+                                    <a href="741bd15e571d06b45df6f4628116ead463bf3d1fbeac8cfc78aa9ff0d3386dd3.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-6787&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="799b43ac9a46c2d098c3c1ebbb949a3e09941256f450c1abc2e1920bb637732a.html">
@@ -1597,6 +2220,11 @@ Then User validates no record found should Not be displayed
                                     <a href="862acb6b8ca0da7740934657da62e521e9f53708de6f896e3e1b21bafedcae66.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-6783&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="6ede71b19aec12ce3547a4bbf9f078f92511ed303db0b15521d3fc547d8fef77.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-2454&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="0074bbeca901e6072c43aabfc8fc71365869dc02e0261fd21ed2e95e0001e290.html">
@@ -1611,12 +2239,17 @@ Then User validates no record found should Not be displayed
                                     </a>
                                     <a href="f846c03ae27b632894d27d9667ef03a36455aa707d41b19025275ec05fd9e939.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> User Management Validations Workflow&nbsp;&nbsp;&nbsp;1
+                                        <i class="bi bi-tag-fill"></i> User Management Validations Workflow&nbsp;&nbsp;&nbsp;2
                                     </span>
                                     </a>
                                     <a href="d70db585f586416a866ab6095b7122970a8451c49d1c6bec94f2d3bfedc8f5e1.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> Draft Document4 Way&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="b777fcaa28ce39b32e3125bf662c3f1e9fd101ff0e80e6e21cd6a0d200237a8b.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-7230&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                             </div>
@@ -1631,6 +2264,21 @@ Then User validates no record found should Not be displayed
                                         <i class="bi bi-tag-fill"></i> 6235&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
+                                    <a href="25178dd9157354bcb60c3b18cb9eb961d91831fd9e27422602ddb825bd31bf9b.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 7203&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="9e681863cdb237c37e01f7117d887a4fad92fc15e9983d8b257c2ceaa739f22e.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 7207&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="9be674221ef0ef315a64ec8cf29e022ae15e06f68d7ffe9b4cf2f76b8c6a960a.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 2455&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
                                     <a href="69912edad86abcc26d9d1f2d094ad13e4b0f6ac284a24daff6ef9ac5b1f8b0b1.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 6926&nbsp;&nbsp;&nbsp;1
@@ -1641,9 +2289,39 @@ Then User validates no record found should Not be displayed
                                         <i class="bi bi-tag-fill"></i> 6207&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
+                                    <a href="b50b5c2ecad84c3ae133235895462d09bc73dd366a212edba1f720b2041661f0.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 6741&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="242d40641843d051d1c1f95048f563ad7ed284b7b3850d09d7163110d6813f5d.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 7094&nbsp;&nbsp;&nbsp;2
+                                    </span>
+                                    </a>
+                                    <a href="062604319334c9359910f1a1b8d51fbd30b75fcf3789db68ce82bc5d993542a7.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 7204&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="e6c6885364938fbbcdee4869b94a8f779e5184c45895de4cd6c87828e2e8b7dd.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 7216&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
                                     <a href="78925264caf3051c94e1b83823b81b7550e465188e8c8d00129f406573c7ac69.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 6927&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="440605d777301233df85b4bc7dab3dfefc554e947ba1179c9bb6362320ab07ae.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 7095&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="85f78949615666f80fe1596c4ce96f0eb5c6ba29c63224e3a08ab5997c585fd8.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-7101&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="309ae16c186efa537541ac73b13191c16ccc5ae9e2ee477e4d6e2e7e0febf78d.html">
@@ -1654,6 +2332,21 @@ Then User validates no record found should Not be displayed
                                     <a href="14cade5a3aaaea29a96c5e8c776dc58ac6c7a049c98d8b675053d9f0a0dbfd09.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 6936&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="7a6242dfed772cceba90aac81e716bd5151eaf8284da67e7fd74a462bcf6c3bc.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 7101&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="ebbf2bb86db3e9313f11f9e74e8d6c2256a8c376ad9ac782e51e0e4b371a018f.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 7202&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="4f94e58c70bb4481fc0e9e7ce1fdafe8fa94f232d2a58e1ad0c8a3dd91c8a54a.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> 7206&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                                     <a href="b369dcde21f37eef8cba158d90633ba8a3fe104c14986e399c1a73052f3ffa3c.html">
@@ -1673,9 +2366,34 @@ Then User validates no record found should Not be displayed
                         <div class="card-body">
                                 <h5 class="card-title">Us</h5>
                             <div>
+                                    <a href="2ded9266285bc9eb4f4f53ecdcd32ab557a5311ed6edbc2660807a59f53f671d.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> DMGS-3217&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
                                     <a href="7a49a99645c9ce7a81bbbd60081eaa77e8f6256fee38cd88dac9af33946f3143.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 3162&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="4f8ca282501a77b4b84591f0883412bc64c0e929d10fbd7d749eaedd333f6d23.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> DMGS-3210&nbsp;&nbsp;&nbsp;3
+                                    </span>
+                                    </a>
+                                    <a href="e59dda6d30662754ef89112fe39492665eb9bb0c826cf957b12b5336ae19674f.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> DMGS-3218&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="542a5f46f9bb8a0c614c45a63d6c8a5b469df57919ef9350abc7e9c617b28e1c.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> DMGS-3312&nbsp;&nbsp;&nbsp;3
+                                    </span>
+                                    </a>
+                                    <a href="2f255f81a5079a5cbcd017f7ccfc7ab3b1af3987b2a7cdda3fa1b69e641d060c.html">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> DMGS-3215&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
                             </div>
@@ -1687,7 +2405,7 @@ Then User validates no record found should Not be displayed
                             <div>
                                     <a href="59736924e81ea98f655ac8eba7cd96079d8d80131e0c4360daf32a724d0b38a0.html">
                                     <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
-                                        <i class="bi bi-tag-fill"></i> Chrome, Windows&nbsp;&nbsp;&nbsp;9
+                                        <i class="bi bi-tag-fill"></i> Chrome, Windows&nbsp;&nbsp;&nbsp;16
                                     </span>
                                     </a>
                             </div>
@@ -1753,7 +2471,7 @@ Then User validates no record found should Not be displayed
             datasets: [{
                 label: 'Test Results',
                 fill: false,
-                data: [0,0,0,0,0,0,9,0],
+                data: [0,0,0,0,0,0,16,0],
                 backgroundColor: ['rgba(153,204,51,0.5)','rgba(165, 199, 238, 0.5)','rgba(168, 168, 168, 0.5)','rgba(238, 224, 152, 0.75)','rgba(255, 153, 102, 0.5)','rgba(255, 22, 49, 0.5)','rgba(255, 97, 8, 0.5)','rgba(255, 104, 255, 0.5)','rgba(83, 50, 168, 0.5)'],
                 borderColor: ['rgba(153,204,51,1)','rgba(165, 199, 238, 1)','rgba(168, 168, 168, 1)','rgba(238, 224, 152, 1)','rgba(255, 153, 102, 1)','rgba(255, 22, 49, 1)','rgba(255, 97, 8, 1)','rgba(255, 104, 255, 1)','rgba(83, 50, 168, 1)'],
                 borderWidth: 1,
@@ -1849,7 +2567,7 @@ Then User validates no record found should Not be displayed
             datasets: [
                 {
                     label: 'Automated',
-                    data: [0,0,0,0,0,0,9,0],
+                    data: [0,0,0,0,0,0,16,0],
                     backgroundColor: ['rgba(153,204,51,0.5)','rgba(165, 199, 238, 0.5)','rgba(168, 168, 168, 0.5)','rgba(238, 224, 152, 0.75)','rgba(255, 153, 102, 0.5)','rgba(255, 22, 49, 0.5)','rgba(255, 97, 8, 0.5)','rgba(255, 104, 255, 0.5)','rgba(83, 50, 168, 0.5)'],
                     borderColor: ['rgba(153,204,51,1)','rgba(165, 199, 238, 1)','rgba(168, 168, 168, 1)','rgba(238, 224, 152, 1)','rgba(255, 153, 102, 1)','rgba(255, 22, 49, 1)','rgba(255, 97, 8, 1)','rgba(255, 104, 255, 1)','rgba(83, 50, 168, 1)'],
                     borderWidth: 1
@@ -1932,7 +2650,7 @@ Then User validates no record found should Not be displayed
             datasets: [{
                 label: 'Number of tests per duration',
                 fill: false,
-                data: ['0','0','0','5','3','1','0','0'],
+                data: ['0','0','0','1','13','2','0','0'],
                 backgroundColor: 'rgba(83, 146, 255,0.5)',
                 borderColor: 'rgba(83, 146, 255, 1)',
             }]
@@ -2008,6 +2726,11 @@ Then User validates no record found should Not be displayed
                 title: 'Validation for Query Builder',
                 result: 'ERROR',
                 link: "cd47eadf4067cf6bb54fe536ac7a2906827344f7df90b0680a60b8ca2c9b53f3.html"
+            },
+            {
+                title: 'Validation of Total Record Count for Document Dashboard',
+                result: 'ERROR',
+                link: "30e81e363c300ea9784e1ca5081f49d142bb4a250178d9e4cb60098aeea1aa33.html"
             },
             {
                 title: 'User Management validation workflows for listing screen',
@@ -2113,11 +2836,6 @@ Then User validates no record found should Not be displayed
                 title: 'recreation functionality.',
                 result: 'SUCCESS',
                 link: "#"
-            },
-            {
-                title: 'Validation of Total Record Count for Document Dashboard',
-                result: 'SUCCESS',
-                link: "30e81e363c300ea9784e1ca5081f49d142bb4a250178d9e4cb60098aeea1aa33.html"
             },
             {
                 title: 'Validation of Legal Entities functionality for platform services',
@@ -2248,6 +2966,11 @@ Then User validates no record found should Not be displayed
                 title: 'Create a Document and enforce it',
                 result: 'SUCCESS',
                 link: "#"
+            },
+            {
+                title: 'Workflow for Create and Cancel Document FrameWork',
+                result: 'SUCCESS',
+                link: "1c637f40ae80fd9d005c8c19c047b287302e2d192dd7f717ab852811ceccc50d.html"
             },
             {
                 title: 'Validate the Approval Matrix permissions',
@@ -2420,6 +3143,7 @@ Then User validates no record found should Not be displayed
                 'Validating workflow for Single Edit Documents',
                 'Validate document count on document framework listing screen',
                 'Validation for Query Builder',
+                'Validation of Total Record Count for Document Dashboard',
                 'User Management validation workflows for listing screen',
                 'Validations of Platform services workflows',
                 'Validate side menu',
@@ -2441,7 +3165,6 @@ Then User validates no record found should Not be displayed
                 'Validate the Document template permissions',
                 'Expand All Functionality in Auth Scope - This Script should run after PG_expandAll',
                 'recreation functionality.',
-                'Validation of Total Record Count for Document Dashboard',
                 'Validation of Legal Entities functionality for platform services',
                 'Copying an enforced document and validating the copied data : DMS- 1440',
                 'Reject Document FrameWork with Rejection reason and validate same',
@@ -2468,6 +3191,7 @@ Then User validates no record found should Not be displayed
                 'Workflow for Bulk Action Edit remove product validation',
                 'Validating the new Header Banner - DMS-1761',
                 'Create a Document and enforce it',
+                'Workflow for Create and Cancel Document FrameWork',
                 'Validate the Approval Matrix permissions',
                 'Workflow for Bulk Action Edit Limit validation',
                 'Workflow for Bulk Edit Reject Validation',
@@ -2505,42 +3229,42 @@ Then User validates no record found should Not be displayed
             datasets: [
                 {
                     label: ['Passing Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(153,204,51,0.5)' ]
                 },
                 {
                     label: ['Pending Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(165, 199, 238, 0.5)' ]
                 },
                 {
                     label: ['Ignored Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(168, 168, 168, 0.5)' ]
                 },
                 {
                     label: ['Skipped Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(238, 224, 152, 0.75)' ]
                 },
                 {
                     label: ['Aborted Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(255, 153, 102, 0.5)' ]
                 },
                 {
                     label: ['Failed Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(255, 22, 49, 0.5)' ]
                 },
                 {
                     label: ['Errors'],
-                    data: [1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [1,2,1,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(255, 97, 8, 0.5)' ]
                 },
                 {
                     label: ['Compromised Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(255, 104, 255, 0.5)' ]
                 },
             ]

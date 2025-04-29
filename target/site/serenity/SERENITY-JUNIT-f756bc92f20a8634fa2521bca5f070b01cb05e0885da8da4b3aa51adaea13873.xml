@@ -1,13 +1,13 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="3" name="Reject Document FrameWork with Rejection reason and validate same" skipped="0" tests="3" time="102.28" timestamp="2025-04-11 06:30:16"><testcase name="User creates a DN DocumentFramework and reject it"><failure message="expected:&lt;201&gt; but was:&lt;401&gt;" type="java.lang.AssertionError">expected:&lt;201&gt; but was:&lt;401&gt;</failure><system-err>expected:&lt;201&gt; but was:&lt;401&gt;&#13;
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="3" name="Reject Document FrameWork with Rejection reason and validate same" skipped="0" tests="3" time="157.51" timestamp="2025-04-28 11:00:33"><testcase name="User creates a DN DocumentFramework and reject it"><failure message="expected:&lt;201&gt; but was:&lt;401&gt;" type="java.lang.AssertionError">expected:&lt;201&gt; but was:&lt;401&gt;</failure><system-err>expected:&lt;201&gt; but was:&lt;401&gt;&#13;
 Ostra.DMS@1.0.0-SNAPSHOT/Mapper.API.ApiIntegrationMapper.createDFPostCall(ApiIntegrationMapper.java:35)&#13;
 Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.ApiStepDefs.ApiCall.apiPostCall_DF(ApiCall.java:24)&#13;
-✽.User creates a document framework through API(file:///C:/DMSFramework/dms-automation/src/test/resources/features/DocumentFramework/RejectionReason.feature:9)&#13;
+✽.User creates a document framework through API(file:///C:/Users/PawanKumar/Documents/GitHub/dms-automation/src/test/resources/features/DocumentFramework/RejectionReason.feature:9)&#13;
 </system-err></testcase><testcase name="Validate that user is able to capture the rejection reason in General terms(without data) when rejecting a DF"><failure message="expected:&lt;201&gt; but was:&lt;401&gt;" type="java.lang.AssertionError">expected:&lt;201&gt; but was:&lt;401&gt;</failure><system-err>expected:&lt;201&gt; but was:&lt;401&gt;&#13;
 Ostra.DMS@1.0.0-SNAPSHOT/Mapper.API.ApiIntegrationMapper.createDFPostCall(ApiIntegrationMapper.java:35)&#13;
 Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.ApiStepDefs.ApiCall.apiPostCall_DF(ApiCall.java:24)&#13;
-✽.User creates a document framework through API(file:///C:/DMSFramework/dms-automation/src/test/resources/features/DocumentFramework/RejectionReason.feature:46)&#13;
+✽.User creates a document framework through API(file:///C:/Users/PawanKumar/Documents/GitHub/dms-automation/src/test/resources/features/DocumentFramework/RejectionReason.feature:66)&#13;
 </system-err></testcase><testcase name="Validate that user is able to reject a DF without Rejection reason"><failure message="expected:&lt;201&gt; but was:&lt;401&gt;" type="java.lang.AssertionError">expected:&lt;201&gt; but was:&lt;401&gt;</failure><system-err>expected:&lt;201&gt; but was:&lt;401&gt;&#13;
 Ostra.DMS@1.0.0-SNAPSHOT/Mapper.API.ApiIntegrationMapper.createDFPostCall(ApiIntegrationMapper.java:35)&#13;
 Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.ApiStepDefs.ApiCall.apiPostCall_DF(ApiCall.java:24)&#13;
-✽.User creates a document framework through API(file:///C:/DMSFramework/dms-automation/src/test/resources/features/DocumentFramework/RejectionReason.feature:77)&#13;
+✽.User creates a document framework through API(file:///C:/Users/PawanKumar/Documents/GitHub/dms-automation/src/test/resources/features/DocumentFramework/RejectionReason.feature:97)&#13;
 </system-err></testcase></testsuite>

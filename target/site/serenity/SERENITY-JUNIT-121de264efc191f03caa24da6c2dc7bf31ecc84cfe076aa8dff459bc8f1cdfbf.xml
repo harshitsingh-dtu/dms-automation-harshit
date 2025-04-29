@@ -1,9 +1,28 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="2" name="Workflow for Create,Edit,Delete Document FrameWork &amp; validating the Notification" skipped="0" tests="2" time="88.08" timestamp="2025-04-11 06:17:39"><testcase name="User creates a DN DocumentFramework and approves it"><failure message="expected:&lt;201&gt; but was:&lt;401&gt;" type="java.lang.AssertionError">expected:&lt;201&gt; but was:&lt;401&gt;</failure><system-err>expected:&lt;201&gt; but was:&lt;401&gt;&#13;
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="1" failures="2" name="Workflow for Create,Edit,Delete Document FrameWork &amp; validating the Notification" skipped="0" tests="3" time="210.54" timestamp="2025-04-28 10:43:01"><testcase name="User creates a DN DocumentFramework and approves it"><failure message="expected:&lt;201&gt; but was:&lt;401&gt;" type="java.lang.AssertionError">expected:&lt;201&gt; but was:&lt;401&gt;</failure><system-err>expected:&lt;201&gt; but was:&lt;401&gt;&#13;
 Ostra.DMS@1.0.0-SNAPSHOT/Mapper.API.ApiIntegrationMapper.createDFPostCall(ApiIntegrationMapper.java:35)&#13;
 Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.ApiStepDefs.ApiCall.apiPostCall_DF(ApiCall.java:24)&#13;
-✽.User creates a document framework through API(file:///C:/DMSFramework/dms-automation/src/test/resources/features/DocumentFramework/Create_Edit_Delete_DF.feature:9)&#13;
-</system-err></testcase><testcase name="User Edits &amp; Terminated the DF and validates deliverable &amp; non-deliverable"><failure type="java.lang.AssertionError"/><system-err>null&#13;
-Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.Documents.DocumentCreateNewPageObject.clickEditDocument(DocumentCreateNewPageObject.java:411)&#13;
-Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.DocumentCreateNewPageStep.user_click_on_edit_icon(DocumentCreateNewPageStep.java:34)&#13;
-✽.User clicks on edit icon(file:///C:/DMSFramework/dms-automation/src/test/resources/features/DocumentFramework/Create_Edit_Delete_DF.feature:69)&#13;
+✽.User creates a document framework through API(file:///C:/Users/PawanKumar/Documents/GitHub/dms-automation/src/test/resources/features/DocumentFramework/Create_Edit_Delete_DF.feature:9)&#13;
+</system-err></testcase><testcase name="User Edits &amp; Terminated the DF and validates deliverable &amp; non-deliverable"><error message="Expected condition failed: waiting for DocumentCreateNewPageObject.submit_btn to be displayed (tried for 5 second(s) with 100 milliseconds interval)&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'&#10;Driver info: driver.version: unknown&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'&#10;Driver info: driver.version: unknown" type="org.openqa.selenium.TimeoutException">Expected condition failed: waiting for DocumentCreateNewPageObject.submit_btn to be displayed (tried for 5 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'
+Driver info: driver.version: unknown
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'
+Driver info: driver.version: unknown</error><system-err>Expected condition failed: waiting for DocumentCreateNewPageObject.submit_btn to be displayed (tried for 5 second(s) with 100 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'
+Driver info: driver.version: unknown
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'
+Driver info: driver.version: unknown&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.DocumentCreateNewPageStep.submitButton(DocumentCreateNewPageStep.java:617)&#13;
+</system-err></testcase><testcase name="Validate the approval workflow for DN in Terminated DF"><failure message="Expected enabled element was not enabled&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'&#10;Driver info: driver.version: unknown" type="net.thucydides.core.webdriver.exceptions.ElementShouldBeEnabledException">Expected enabled element was not enabled
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'
+Driver info: driver.version: unknown</failure><system-err>Expected enabled element was not enabled
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'
+Driver info: driver.version: unknown&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.DocumentFramework.DocumentFrameworkCreateNewStep.validate_ApprovalWorkflow_forDN_In_Listing(DocumentFrameworkCreateNewStep.java:45)&#13;
+✽.User validates the Approval Workflow for DN in the preview on DF listing screen(file:///C:/Users/PawanKumar/Documents/GitHub/dms-automation/src/test/resources/features/DocumentFramework/Create_Edit_Delete_DF.feature:118)&#13;
 </system-err></testcase></testsuite>
