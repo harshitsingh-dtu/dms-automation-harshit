@@ -155,7 +155,7 @@
             <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
         </li>
     </ul>
-    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 11-04-2025 18:18</span>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 28-04-2025 22:43</span>
     <br style="clear:left"/>
 </div>
 
@@ -184,6 +184,13 @@
                         <td valign="top" align="right">
                             <p class="tag">
                                 <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="c68fd6639ab29c4b0ac02a78bc39f4e22557bcaa40ef14c903ac0e584626edfe.html">1 To 2 Minutes
+                                        (Duration)
+                                </a>
+                                </span>
+                            </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
                                     <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="d7cfcbe4a156e7ed03944a7c516ea5f760839af8675e1b1caa7c55f411fb0255.html">6971
                                         (TC)
                                 </a>
@@ -210,13 +217,6 @@
                             </p>
                             <p class="tag">
                                 <span class="badge tag-badge" style="background:default;"
-                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="5698da923f295f46ce5ab64ced2311fc60caa4e36b32112606d3adcfdce3f60b.html">30 To 60 Seconds
-                                        (Duration)
-                                </a>
-                                </span>
-                            </p>
-                            <p class="tag">
-                                <span class="badge tag-badge" style="background:default;"
                                     <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="2ef2c153d26bd188bdd563f20e8f9e38b678bb4f7a331cd9546afddf732cf5fc.html">Document Framework
                                 </a>
                                 </span>
@@ -228,6 +228,13 @@
                                 </a>
                                 </span>
                             </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="4f8ca282501a77b4b84591f0883412bc64c0e929d10fbd7d749eaedd333f6d23.html">DMGS-3210
+                                        (US)
+                                </a>
+                                </span>
+                            </p>
                         </td>
                     </tr>
                 </table>
@@ -236,9 +243,9 @@
                 <table class="outcome-header">
                     <tr>
                         <td colspan="2" class="test-title-bar">
-                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon fa-2x' title='FAILURE'></i></a></span>
+                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon fa-2x' title='ERROR'></i></a></span>
                             <span class="test-case-title">
-                                <span class="failing-color">User Edits & Terminated the DF and validates deliverable & non-deliverable
+                                <span class="error-color">User Edits & Terminated the DF and validates deliverable & non-deliverable
                                     <span class="related-issue-title"></span>
                                 </span>
                             </span>
@@ -260,7 +267,7 @@
         <div class="table">
             <div class="row">
                 <div class="col-sm-10" style="padding-left:1.5em; padding-top:0.5em; padding-bottom:0.5em;">
-                    <span class="error-message error-message-title">Assertion error</span>
+                    <span class="error-message error-message-title">Timeout exception: Expected condition failed: waiting for DocumentCreateNewPageObject.submit_btn to be displayed (tried for 5 second(s) with 100 milliseconds interval)Build info: version: '4.21.0', revision: '79ed462ef4'System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'Driver info: driver.version: unknownBuild info: version: '4.21.0', revision: '79ed462ef4'System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'Driver info: driver.version: unknown</span>
                 </div>
                 <div class="col-sm-2">
                     <a class="btn btn-warning details-button" data-toggle="collapse" href="#stacktraceModal-overall"
@@ -276,11 +283,11 @@
         <div class="collapse multi-collapse" id="stacktraceModal-overall">
             <div class="card">
                 <div class="card-header">
-                    <h4>java.lang.AssertionError </h4>
+                    <h4>org.openqa.selenium.TimeoutException </h4>
                 </div>
                 <div class="card-body">
                     <div>
-                        <pre>PageObjects.Documents.DocumentCreateNewPageObject.clickEditDocument(DocumentCreateNewPageObject.java:411)<br />stepDefinations.Document.DocumentCreateNewPageStep.user_click_on_edit_icon(DocumentCreateNewPageStep.java:34)<br />✽.User clicks on edit icon(file:///C:/DMSFramework/dms-automation/src/test/resources/features/DocumentFramework/Create_Edit_Delete_DF.feature:69)<br /></pre>
+                        <pre>stepDefinations.Document.DocumentCreateNewPageStep.submitButton(DocumentCreateNewPageStep.java:617)<br /></pre>
                     </div>
 
                 </div>
@@ -290,14 +297,15 @@
             </div>
         <div class="slider-wrapper theme-default">
             <div id="slider">
-                <img src="a23ed38129e7c8fe3867bbeffba5727e7c9e844e39c5bc650bf4630b1b281ecf.png" title=" Given User is on Document Framework Page" width="0"/>
-                <img src="03d6ac3f2fe498571f8083df14dcd4bc13280b91025d74fb1c8c17f5918de8f9.png" title=" Given User is on Document Framework Page (completed)" width="0"/>
-                <img src="ad68fa25bede6f4ad84ba24829d06176d9cdc468da59a670d5191ccc169aa06b.png" title=" And user will select Column Values on Document Framework screen
+                <img src="1896af811f54cddd8d974ec75d8e0e964b5ce12f52e93d98254a84346bb312bb.png" title=" Given User is on Document Framework Page" width="0"/>
+                <img src="f669437f7a988c994aee25fb100121480c7d33d15c0360e145fab276057fbb49.png" title=" Given User is on Document Framework Page (completed)" width="0"/>
+                <img src="a530755547a22ae2211df31320680b286d1dfca307cd45fa108e1c1481304a90.png" title=" And user will select Column Values on Document Framework screen
 | Column Name | value |
 | PB Name | Osttra |
 | EB Name | A1 Fund SPC |" width="0"/>
+                <img src="06bb0800de6984ef0974627afea1555d50f25e79b94a31b99c798b40cad07510.png" title=" And User clicks on edit icon" width="0"/>
 
-                <img src="ad68fa25bede6f4ad84ba24829d06176d9cdc468da59a670d5191ccc169aa06b.png" title=" And User clicks on edit icon: <span class='failing-color'>FAILURE</span>" width="0"/>
+                <img src="06bb0800de6984ef0974627afea1555d50f25e79b94a31b99c798b40cad07510.png" title=" And User will click on Submit Button: <span class='error-color'>ERROR</span>" width="0"/>
             </div>
         </div>
 

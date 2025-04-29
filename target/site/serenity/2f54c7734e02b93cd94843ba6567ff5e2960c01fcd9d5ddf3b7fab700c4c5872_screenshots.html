@@ -155,7 +155,7 @@
             <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
         </li>
     </ul>
-    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 11-04-2025 19:19</span>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 29-04-2025 00:10</span>
     <br style="clear:left"/>
 </div>
 
@@ -215,9 +215,9 @@
                 <table class="outcome-header">
                     <tr>
                         <td colspan="2" class="test-title-bar">
-                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon fa-2x' title='SUCCESS'></i></a></span>
+                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon fa-2x' title='ERROR'></i></a></span>
                             <span class="test-case-title">
-                                <span class="success-color">Validate the data for doc type 4 way with both org type EB filters from the column selection
+                                <span class="error-color">Validate the data for doc type 4 way with both org type EB filters from the column selection
                                     <span class="related-issue-title"></span>
                                 </span>
                             </span>
@@ -234,22 +234,55 @@
 
     <div id="beforetable"></div>
     <div id="contenttilttle">
+            <div class="screenshotFailure panel panel-danger">
+    <div style="display:block">
+        <div class="table">
+            <div class="row">
+                <div class="col-sm-10" style="padding-left:1.5em; padding-top:0.5em; padding-bottom:0.5em;">
+                    <span class="error-message error-message-title">Timeout exception: Expected condition failed: waiting for ProductGroupUpdatePageObject.noRecordFound to be displayed (tried for 5 second(s) with 100 milliseconds interval)Build info: version: '4.21.0', revision: '79ed462ef4'System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'Driver info: driver.version: unknownBuild info: version: '4.21.0', revision: '79ed462ef4'System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'Driver info: driver.version: unknown</span>
+                </div>
+                <div class="col-sm-2">
+                    <a class="btn btn-warning details-button" data-toggle="collapse" href="#stacktraceModal-overall"
+                       role="button" aria-expanded="false" aria-controls="multiCollapseExample1"><i class="bi bi-eye"></i> More details</a>
+                </div>
+             </div>
+        </div>
+    <div>
+
+    <!-- Details Section -->
+    <div class="row stacktrace-details">
+      <div class="col">
+        <div class="collapse multi-collapse" id="stacktraceModal-overall">
+            <div class="card">
+                <div class="card-header">
+                    <h4>org.openqa.selenium.TimeoutException </h4>
+                </div>
+                <div class="card-body">
+                    <div>
+                        <pre>stepDefinations.ProductGroup.ProductGroupUpdatePageStep.user_validates_no_record(ProductGroupUpdatePageStep.java:20)<br /></pre>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+            </div>
         <div class="slider-wrapper theme-default">
             <div id="slider">
-                <img src="f9336c95699b4d0a8056a5831bda8ddc31e63f0b91607727548ac6ed4c5ce4c2.png" title=" Given User is on Document Page" width="0"/>
-                <img src="ca298111b7becf9e585b5cf9c18babe66c28cfc344521b040063e5a0ee048b37.png" title=" Given User is on Document Page (completed)" width="0"/>
-                <img src="46f0fc173e8af6854be066f890c06cc74f40900e83bb621a2817c416e47520f6.png" title=" When User clicks on Column Selection button" width="0"/>
-                <img src="2e0912301e6ad15ec3438c808c47cba144199d8713fbf7dee30c37ac9fba0ec6.png" title=" And User will search for column, selects it if not already selected and validates the same on Document listing screen
+                <img src="66ff4dd753fa7b7b1fceaf795fb5f88fa8375f2a80283f34c2bf56db8e1dec78.png" title=" Given User is on Document Page" width="0"/>
+                <img src="ad4c9844cc042a1b2bd9a29dec30bad0aa312bc91e6a2879fa2227549a7f5c98.png" title=" Given User is on Document Page (completed)" width="0"/>
+                <img src="06387d91b628305a6d55517157b87c9f5be5bc8968594859c13bb260289e95d0.png" title=" When User clicks on Column Selection button" width="0"/>
+                <img src="e99f7660869fce866d1c8bf590b481530ebc6d09e6852bcc4086ac49d141cde0.png" title=" And User will search for column, selects it if not already selected and validates the same on Document listing screen
 | Column Name |
 | Document Type |
 | EB-1 LEI ID |
 | EB-1 Legal Entity Name |" width="0"/>
-                <img src="080657a262e395f1fdd961aa38e42ad01f501dd1baed720167fba54d896102c3.png" title=" And user will select Column Values on Document listing screen
+                <img src="148d35d233079f2c172da6ff9b2531fd1d93a262059c36ca26f9a80570338ded.png" title=" And user will select Column Values on Document listing screen
 | Column Name | value |
 | Document Type | 4 way |
 | EB-1 Legal Entity Name | OSTTRA |" width="0"/>
 
-                <img src="8aa8d62bb9209a85e788c409ab153b9c76cc32a5ab5ef68443a0671d247dda0d.png" title=" Then User validates no record found: <span class='success-color'>SUCCESS</span>" width="0"/>
+                <img src="148d35d233079f2c172da6ff9b2531fd1d93a262059c36ca26f9a80570338ded.png" title=" Then User validates no record found: <span class='error-color'>ERROR</span>" width="0"/>
             </div>
         </div>
 

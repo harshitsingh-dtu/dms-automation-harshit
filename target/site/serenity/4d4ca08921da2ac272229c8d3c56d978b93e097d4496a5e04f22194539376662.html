@@ -229,7 +229,7 @@
             <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
         </li>
     </ul>
-    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 11-04-2025 20:03:38</span>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 29-04-2025 01:08:48</span>
     <br style="clear:left"/>
 </div>
     <div class="clr"></div>
@@ -329,48 +329,48 @@
                     <td>
                         <i class="bi bi-flag-fill"></i> Tests Started
                     </td>
-                    <td>Apr 11, 2025 19:18:48</td>
+                    <td>Apr 29, 2025 00:09:53</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stop-circle"></i> Tests
                         Finished
                     </td>
-                    <td>Apr 11, 2025 19:28:52</td>
+                    <td>Apr 29, 2025 00:23:36</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stopwatch"></i> Total
                         Duration
                     </td>
-                    <td> 10m 4s</td>
+                    <td> 13m 42s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-trophy"></i> Fastest Test
                     </td>
-                    <td>39s</td>
+                    <td>58s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-skip-start"></i> Slowest
                         Test
                     </td>
-                    <td> 1m 14s</td>
+                    <td> 1m 34s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stopwatch"></i> Average
                         Execution Time
                     </td>
-                    <td>50s</td>
+                    <td> 1m 8s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stopwatch-fill"></i> Total
                         Execution Time
                     </td>
-                    <td> 10m 1s</td>
+                    <td> 13m 40s</td>
                 </tr>
                 </tbody>
             </table>
@@ -436,17 +436,25 @@ And user will select Column Values on Document listing screen
 Then User validates DN Documents are displayed
 </td>
                                                                                     <td>3</td>
-                                                                                    <td>100%</td>
+                                                                                    <td>67%</td>
                                                                                     <td>
-                                                                                            <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                                                                            <a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a>
                                                                                     </td>
                                                                                     <td>
                                                                                         <div class="progress">
                                                                                                 <div class="progress-bar"
                                                                                                      role="progressbar"
-                                                                                                     style="width: 100%; background-color: #b0cf73"
-                                                                                                     aria-valuenow="3"
-                                                                                                     title="100% success"
+                                                                                                     style="width: 66.666667%; background-color: #b0cf73"
+                                                                                                     aria-valuenow="2"
+                                                                                                     title="67% success"
+                                                                                                     aria-valuemin="0"
+                                                                                                     aria-valuemax="100">
+                                                                                                </div>
+                                                                                                <div class="progress-bar"
+                                                                                                     role="progressbar"
+                                                                                                     style="width: 33.333333%; background-color: #fe6c2d"
+                                                                                                     aria-valuenow="1"
+                                                                                                     title="33% error"
                                                                                                      aria-valuemin="0"
                                                                                                      aria-valuemax="100">
                                                                                                 </div>
@@ -481,7 +489,7 @@ And User will click on the Add Edit query button
 And User will be redirected to Add Edit query screen
 When User gives the unique query name on Add Edit screen
 | query name |
-| Automation_Regression |
+| Automation{Regression |
 And User clicks on Add query block
 And User selects the field operator and value
 | field | operator | value |
@@ -494,7 +502,7 @@ Given User is on the all document screen
 Document page is visible and verified with Document Text
 When User will select a existing query from select query dropdown on document screen
 | query block |
-| Automation_Query |
+| Automation{Query |
 Then User validates the document status
 | status |
 | Draft |
@@ -502,7 +510,7 @@ Given User is on the all document screen
 Document page is visible and verified with Document Text
 When User will select a existing query from select query dropdown on document screen
 | query block |
-| Automation_Query |
+| Automation{Query |
 And User will click on the Add Edit query button
 And User performs multiple Add query block
 | field | operator | value | condition |
@@ -516,7 +524,7 @@ Given User is on the all document screen
 Document page is visible and verified with Document Text
 When User will select a existing query from select query dropdown on document screen
 | query block |
-| Automation_Query |
+| Automation{Query |
 And User will click on the Add Edit query button
 And User will be able to remove a query block
 | field |
@@ -531,7 +539,7 @@ And User will click on the Add Edit query button
 And User will be redirected to Add Edit query screen
 When User gives the unique query name on Add Edit screen
 | query name |
-| Automation_Regression |
+| Automation{Regression |
 And User clicks on Add query block
 And User selects the field operator and value
 | field | operator | value |
@@ -544,7 +552,7 @@ Given User is on the all document screen
 Document page is visible and verified with Document Text
 When User will select a existing query from Add Edit screen
 | query block |
-| Automation_Query |
+| Automation{Query |
 Then User validates the document status
 | status |
 | Draft |
@@ -574,7 +582,7 @@ Then User validates the EB-1 Data
 | 635400FTZXSGQHOTSO25 | ABCA Opportunities Fund |
 </td>
                                                                                     <td>9</td>
-                                                                                    <td>89%</td>
+                                                                                    <td>67%</td>
                                                                                     <td>
                                                                                             <a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a>
                                                                                     </td>
@@ -582,17 +590,25 @@ Then User validates the EB-1 Data
                                                                                         <div class="progress">
                                                                                                 <div class="progress-bar"
                                                                                                      role="progressbar"
-                                                                                                     style="width: 88.888889%; background-color: #b0cf73"
-                                                                                                     aria-valuenow="8"
-                                                                                                     title="89% success"
+                                                                                                     style="width: 66.666667%; background-color: #b0cf73"
+                                                                                                     aria-valuenow="6"
+                                                                                                     title="67% success"
                                                                                                      aria-valuemin="0"
                                                                                                      aria-valuemax="100">
                                                                                                 </div>
                                                                                                 <div class="progress-bar"
                                                                                                      role="progressbar"
-                                                                                                     style="width: 11.111111%; background-color: #fe6c2d"
+                                                                                                     style="width: 11.111111%; background-color: #fd938e"
                                                                                                      aria-valuenow="1"
-                                                                                                     title="11% error"
+                                                                                                     title="11% failure"
+                                                                                                     aria-valuemin="0"
+                                                                                                     aria-valuemax="100">
+                                                                                                </div>
+                                                                                                <div class="progress-bar"
+                                                                                                     role="progressbar"
+                                                                                                     style="width: 22.222222%; background-color: #fe6c2d"
+                                                                                                     aria-valuenow="2"
+                                                                                                     title="22% error"
                                                                                                      aria-valuemin="0"
                                                                                                      aria-valuemax="100">
                                                                                                 </div>
@@ -616,6 +632,22 @@ Then User validates the EB-1 Data
                                                                 <tbody>
                                                                     <tr>
                                                                         <td class="error-color top-list-title">
+                                                                            <a href="969603a654f469abaa0b1329f030558b68dfd26948a74e5667f38486a662316b.html"><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> Timeout exception</a>
+                                                                        </td>
+                                                                        <td><span
+                                                                                    class="badge failure-badge">2</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td class="failure-color top-list-title">
+                                                                            <a href="5dc2ab949914ea069aeeda1f2dda73d0c5fdb6dc077982712627628033736c61.html"><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> Element should be enabled exception</a>
+                                                                        </td>
+                                                                        <td><span
+                                                                                    class="badge failure-badge">1</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td class="error-color top-list-title">
                                                                             <a href="2b56b574d89834f6aa192f59fa6627b776a6c288e09dbc7d06c356f5bad5b3c0.html"><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> No such element exception</a>
                                                                         </td>
                                                                         <td><span
@@ -634,7 +666,15 @@ Then User validates the EB-1 Data
                                                                             <a href="cd47eadf4067cf6bb54fe536ac7a2906827344f7df90b0680a60b8ca2c9b53f3.html">Validation for Query Builder</a>
                                                                         </td>
                                                                         <td>
-                                                                            <span class="badge failure-badge">11%</span>
+                                                                            <span class="badge failure-badge">33%</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td class="failure-color top-list-title">
+                                                                            <a href="93563d7d8f0525cf1bfa921e2d0a9628a8797a7e8a45e774f27a3eb0d1d0528c.html">Workflow for Query Builder Columns Selection</a>
+                                                                        </td>
+                                                                        <td>
+                                                                            <span class="badge failure-badge">33%</span>
                                                                         </td>
                                                                     </tr>
                                                                 </tbody>
@@ -665,7 +705,7 @@ Then User validates the EB-1 Data
                                     </span>
                                     </a>
                                     <a href="cca1867295b1273720093a3e2dc76914e07c5f3e101ec8bd96bcd1a93e5f8386.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> Query Builder Columns Selection&nbsp;&nbsp;&nbsp;3
                                     </span>
                                     </a>
@@ -700,7 +740,7 @@ Then User validates the EB-1 Data
                                     </span>
                                     </a>
                                     <a href="83f4676bec0bb6f51e9c6cf89bca0e79e6cb955962e7022fbb70f0a859e643b2.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-1939&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
@@ -730,7 +770,7 @@ Then User validates the EB-1 Data
                                     </span>
                                     </a>
                                     <a href="7c9b048410c9cbd08cd192585fd4369db915f65ea520804fd93c8d09b9b3532c.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-1568&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
@@ -740,7 +780,7 @@ Then User validates the EB-1 Data
                                     </span>
                                     </a>
                                     <a href="8ba82bc8493a3343e3e7ed8a3bf018d34eb41e0bac1bebbdb4bdf341d596e6cf.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-1564&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
@@ -781,7 +821,7 @@ Then User validates the EB-1 Data
                         <i class="bi bi-stopwatch"></i> Total
                         Duration
                     </td>
-                    <td> 10m 4s</td>
+                    <td> 13m 42s</td>
                 </tr>
                 <tr scope="row">
                     <td>
@@ -791,7 +831,7 @@ Then User validates the EB-1 Data
                     <td>
                         <i class="bi bi-trophy"></i> Fastest Test
                     </td>
-                    <td>39s</td>
+                    <td>58s</td>
                 </tr>
                 <tr scope="row">
                     <td>
@@ -802,30 +842,30 @@ Then User validates the EB-1 Data
                         <i class="bi bi-skip-start"></i> Slowest
                         Test
                     </td>
-                    <td> 1m 14s</td>
+                    <td> 1m 34s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-flag-fill"></i> Tests Started
                     </td>
-                    <td>Apr 11, 2025 19:18:48</td>
+                    <td>Apr 29, 2025 00:09:53</td>
                     <td>
                         <i class="bi bi-stopwatch"></i> Average
                         Execution Time
                     </td>
-                    <td>50s</td>
+                    <td> 1m 8s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stop-circle"></i> Tests
                         Finished
                     </td>
-                    <td>Apr 11, 2025 19:28:52</td>
+                    <td>Apr 29, 2025 00:23:36</td>
                     <td>
                         <i class="bi bi-stopwatch-fill"></i> Total
                         Execution Time
                     </td>
-                    <td> 10m 1s</td>
+                    <td> 13m 40s</td>
                 </tr>
                 </tbody>
             </table>
@@ -868,13 +908,13 @@ And User will search for column, selects it if not already selected and validate
 | Document Action |
 
 </td>
-                                                                        <td data-order="1744379328">19:18:48</td>
-                                                                        <td>46s 005ms</td>
+                                                                        <td data-order="1745865593">00:09:53</td>
+                                                                        <td>1m 1s</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
                                                                                     style="display:none">SUCCESS</span>
                                                                         </td>
                                                                     </tr>
-                                                                    <tr class="scenario-result SUCCESS">
+                                                                    <tr class="scenario-result ERROR">
                                                                         <td>
                                                                                 <a href="93563d7d8f0525cf1bfa921e2d0a9628a8797a7e8a45e774f27a3eb0d1d0528c.html">Workflow for Query Builder Columns Selection</a>
                                                                         </td>
@@ -905,10 +945,10 @@ And user will select Column Values on Document listing screen
 
 Then User validates no record found
 </td>
-                                                                        <td data-order="1744379375">19:19:35</td>
-                                                                        <td>1m 11s</td>
-                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
-                                                                                    style="display:none">SUCCESS</span>
+                                                                        <td data-order="1745865654">00:10:54</td>
+                                                                        <td>1m 35s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
+                                                                                    style="display:none">ERROR</span>
                                                                         </td>
                                                                     </tr>
                                                                     <tr class="scenario-result SUCCESS">
@@ -942,8 +982,8 @@ And user will select Column Values on Document listing screen
 
 Then User validates DN Documents are displayed
 </td>
-                                                                        <td data-order="1744379446">19:20:46</td>
-                                                                        <td>1m 14s</td>
+                                                                        <td data-order="1745865749">00:12:29</td>
+                                                                        <td>1m 32s</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
                                                                                     style="display:none">SUCCESS</span>
                                                                         </td>
@@ -979,8 +1019,8 @@ And User selects the field operator and value
 Then User clicks on Apply
 And User validates DN Documents are displayed
 </td>
-                                                                        <td data-order="1744379520">19:22:00</td>
-                                                                        <td>44s 049ms</td>
+                                                                        <td data-order="1745865841">00:14:01</td>
+                                                                        <td>1m 2s</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
                                                                                     style="display:none">SUCCESS</span>
                                                                         </td>
@@ -1003,7 +1043,7 @@ When User gives the unique query name on Add Edit screen
 
 | query name |
 |---|
-| Automation_Regression |
+| Automation{Regression |
 
 And User clicks on Add query block
 And User selects the field operator and value
@@ -1022,8 +1062,8 @@ Then User validates the document status
 | Draft |
 
 </td>
-                                                                        <td data-order="1744379565">19:22:45</td>
-                                                                        <td>42s 452ms</td>
+                                                                        <td data-order="1745865903">00:15:03</td>
+                                                                        <td>1m 2s</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
                                                                                     style="display:none">SUCCESS</span>
                                                                         </td>
@@ -1044,7 +1084,7 @@ When User will select a existing query from select query dropdown on document sc
 
 | query block |
 |---|
-| Automation_Query |
+| Automation{Query |
 
 Then User validates the document status
 
@@ -1054,13 +1094,13 @@ Then User validates the document status
 | Draft |
 
 </td>
-                                                                        <td data-order="1744379607">19:23:27</td>
-                                                                        <td>40s 968ms</td>
+                                                                        <td data-order="1745865965">00:16:05</td>
+                                                                        <td>1m</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
                                                                                     style="display:none">SUCCESS</span>
                                                                         </td>
                                                                     </tr>
-                                                                    <tr class="scenario-result SUCCESS">
+                                                                    <tr class="scenario-result ERROR">
                                                                         <td>
                                                                                 <a href="cd47eadf4067cf6bb54fe536ac7a2906827344f7df90b0680a60b8ca2c9b53f3.html">Validation for Query Builder</a>
                                                                         </td>
@@ -1076,7 +1116,7 @@ When User will select a existing query from select query dropdown on document sc
 
 | query block |
 |---|
-| Automation_Query |
+| Automation{Query |
 
 And User will click on the Add Edit query button
 And User performs multiple Add query block
@@ -1096,10 +1136,10 @@ Then User validates the document version ID
 | 4W- |
 
 </td>
-                                                                        <td data-order="1744379649">19:24:09</td>
-                                                                        <td>55s 705ms</td>
-                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
-                                                                                    style="display:none">SUCCESS</span>
+                                                                        <td data-order="1745866025">00:17:05</td>
+                                                                        <td>1m 2s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
+                                                                                    style="display:none">ERROR</span>
                                                                         </td>
                                                                     </tr>
                                                                     <tr class="scenario-result SUCCESS">
@@ -1118,7 +1158,7 @@ When User will select a existing query from select query dropdown on document sc
 
 | query block |
 |---|
-| Automation_Query |
+| Automation{Query |
 
 And User will click on the Add Edit query button
 And User will be able to remove a query block
@@ -1137,8 +1177,8 @@ Then User validates the document status
 | Draft |
 
 </td>
-                                                                        <td data-order="1744379705">19:25:05</td>
-                                                                        <td>44s 695ms</td>
+                                                                        <td data-order="1745866088">00:18:08</td>
+                                                                        <td>1m 7s</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
                                                                                     style="display:none">SUCCESS</span>
                                                                         </td>
@@ -1161,7 +1201,7 @@ When User gives the unique query name on Add Edit screen
 
 | query name |
 |---|
-| Automation_Regression |
+| Automation{Regression |
 
 And User clicks on Add query block
 And User selects the field operator and value
@@ -1180,13 +1220,13 @@ Then User validates the document version ID
 | DN- |
 
 </td>
-                                                                        <td data-order="1744379749">19:25:49</td>
-                                                                        <td>39s 890ms</td>
+                                                                        <td data-order="1745866155">00:19:15</td>
+                                                                        <td>58s 290ms</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
                                                                                     style="display:none">SUCCESS</span>
                                                                         </td>
                                                                     </tr>
-                                                                    <tr class="scenario-result SUCCESS">
+                                                                    <tr class="scenario-result FAILURE">
                                                                         <td>
                                                                                 <a href="cd47eadf4067cf6bb54fe536ac7a2906827344f7df90b0680a60b8ca2c9b53f3.html">Validation for Query Builder</a>
                                                                         </td>
@@ -1202,7 +1242,7 @@ When User will select a existing query from Add Edit screen
 
 | query block |
 |---|
-| Automation_Query |
+| Automation{Query |
 
 Then User validates the document status
 
@@ -1214,10 +1254,10 @@ Then User validates the document status
 Then User removes the query applied
 Then User validates query is removed
 </td>
-                                                                        <td data-order="1744379790">19:26:30</td>
-                                                                        <td>40s 320ms</td>
-                                                                        <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
-                                                                                    style="display:none">SUCCESS</span>
+                                                                        <td data-order="1745866213">00:20:13</td>
+                                                                        <td>1m 5s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
+                                                                                    style="display:none">FAILURE</span>
                                                                         </td>
                                                                     </tr>
                                                                     <tr class="scenario-result SUCCESS">
@@ -1235,8 +1275,8 @@ And User will click on Apply More Filters
 And User will be redirected to Advance Filters Screen
 Then User validates the fields on the filter screen
 </td>
-                                                                        <td data-order="1744379830">19:27:10</td>
-                                                                        <td>40s 544ms</td>
+                                                                        <td data-order="1745866278">00:21:18</td>
+                                                                        <td>58s 044ms</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
                                                                                     style="display:none">SUCCESS</span>
                                                                         </td>
@@ -1280,8 +1320,8 @@ Then User validates the EB-1 Data
 | 635400FTZXSGQHOTSO25 | ABCA Opportunities Fund |
 
 </td>
-                                                                        <td data-order="1744379871">19:27:51</td>
-                                                                        <td>1m 1s</td>
+                                                                        <td data-order="1745866336">00:22:16</td>
+                                                                        <td>1m 19s</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
                                                                                     style="display:none">ERROR</span>
                                                                         </td>
@@ -1324,7 +1364,7 @@ Then User validates the EB-1 Data
                                     </span>
                                     </a>
                                     <a href="cca1867295b1273720093a3e2dc76914e07c5f3e101ec8bd96bcd1a93e5f8386.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> Query Builder Columns Selection&nbsp;&nbsp;&nbsp;3
                                     </span>
                                     </a>
@@ -1359,7 +1399,7 @@ Then User validates the EB-1 Data
                                     </span>
                                     </a>
                                     <a href="83f4676bec0bb6f51e9c6cf89bca0e79e6cb955962e7022fbb70f0a859e643b2.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-1939&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
@@ -1389,7 +1429,7 @@ Then User validates the EB-1 Data
                                     </span>
                                     </a>
                                     <a href="7c9b048410c9cbd08cd192585fd4369db915f65ea520804fd93c8d09b9b3532c.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-1568&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
@@ -1399,7 +1439,7 @@ Then User validates the EB-1 Data
                                     </span>
                                     </a>
                                     <a href="8ba82bc8493a3343e3e7ed8a3bf018d34eb41e0bac1bebbdb4bdf341d596e6cf.html">
-                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-1564&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
@@ -1466,7 +1506,7 @@ Then User validates the EB-1 Data
             datasets: [{
                 label: 'Test Results',
                 fill: false,
-                data: [11,0,0,0,0,0,1,0],
+                data: [8,0,0,0,0,1,3,0],
                 backgroundColor: ['rgba(153,204,51,0.5)','rgba(165, 199, 238, 0.5)','rgba(168, 168, 168, 0.5)','rgba(238, 224, 152, 0.75)','rgba(255, 153, 102, 0.5)','rgba(255, 22, 49, 0.5)','rgba(255, 97, 8, 0.5)','rgba(255, 104, 255, 0.5)','rgba(83, 50, 168, 0.5)'],
                 borderColor: ['rgba(153,204,51,1)','rgba(165, 199, 238, 1)','rgba(168, 168, 168, 1)','rgba(238, 224, 152, 1)','rgba(255, 153, 102, 1)','rgba(255, 22, 49, 1)','rgba(255, 97, 8, 1)','rgba(255, 104, 255, 1)','rgba(83, 50, 168, 1)'],
                 borderWidth: 1,
@@ -1517,7 +1557,7 @@ Then User validates the EB-1 Data
                         ctx.font = fontSize + "em sans-serif";
                         ctx.textBaseline = "middle";
 
-                        var text = "92%"
+                        var text = "67%"
                         textX = 10 + Math.round((width - ctx.measureText(text).width) / 2);
                         textY = (height / 2) - 40;
 
@@ -1562,7 +1602,7 @@ Then User validates the EB-1 Data
             datasets: [
                 {
                     label: 'Automated',
-                    data: [11,0,0,0,0,0,1,0],
+                    data: [8,0,0,0,0,1,3,0],
                     backgroundColor: ['rgba(153,204,51,0.5)','rgba(165, 199, 238, 0.5)','rgba(168, 168, 168, 0.5)','rgba(238, 224, 152, 0.75)','rgba(255, 153, 102, 0.5)','rgba(255, 22, 49, 0.5)','rgba(255, 97, 8, 0.5)','rgba(255, 104, 255, 0.5)','rgba(83, 50, 168, 0.5)'],
                     borderColor: ['rgba(153,204,51,1)','rgba(165, 199, 238, 1)','rgba(168, 168, 168, 1)','rgba(238, 224, 152, 1)','rgba(255, 153, 102, 1)','rgba(255, 22, 49, 1)','rgba(255, 97, 8, 1)','rgba(255, 104, 255, 1)','rgba(83, 50, 168, 1)'],
                     borderWidth: 1
@@ -1645,7 +1685,7 @@ Then User validates the EB-1 Data
             datasets: [{
                 label: 'Number of tests per duration',
                 fill: false,
-                data: ['0','0','0','9','3','0','0','0'],
+                data: ['0','0','0','2','10','0','0','0'],
                 backgroundColor: 'rgba(83, 146, 255,0.5)',
                 borderColor: 'rgba(83, 146, 255, 1)',
             }]
@@ -1709,7 +1749,7 @@ Then User validates the EB-1 Data
         const coverageReports = [
             {
                 title: 'Workflow for Query Builder Columns Selection',
-                result: 'SUCCESS',
+                result: 'ERROR',
                 link: "93563d7d8f0525cf1bfa921e2d0a9628a8797a7e8a45e774f27a3eb0d1d0528c.html"
             },
             {
@@ -1726,6 +1766,11 @@ Then User validates the EB-1 Data
                 title: 'Validation of USP rider flow',
                 result: 'SUCCESS',
                 link: "#"
+            },
+            {
+                title: 'Workflow for Create and Cancel Document FrameWork',
+                result: 'SUCCESS',
+                link: "1c637f40ae80fd9d005c8c19c047b287302e2d192dd7f717ab852811ceccc50d.html"
             },
             {
                 title: 'Workflow for Basic filtering of Document page',
@@ -1899,6 +1944,7 @@ Then User validates the EB-1 Data
                 'Validation for Query Builder',
                 'Validation of Total Record count on Organisation',
                 'Validation of USP rider flow',
+                'Workflow for Create and Cancel Document FrameWork',
                 'Workflow for Basic filtering of Document page',
                 'Workflow for Product Group Validation',
                 'Workflow for Create,Edit,Delete Document FrameWork (Uses MR @DraftDF)',
@@ -1936,42 +1982,42 @@ Then User validates the EB-1 Data
             datasets: [
                 {
                     label: ['Passing Tests'],
-                    data: [3,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [2,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(153,204,51,0.5)' ]
                 },
                 {
                     label: ['Pending Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(165, 199, 238, 0.5)' ]
                 },
                 {
                     label: ['Ignored Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(168, 168, 168, 0.5)' ]
                 },
                 {
                     label: ['Skipped Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(238, 224, 152, 0.75)' ]
                 },
                 {
                     label: ['Aborted Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(255, 153, 102, 0.5)' ]
                 },
                 {
                     label: ['Failed Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(255, 22, 49, 0.5)' ]
                 },
                 {
                     label: ['Errors'],
-                    data: [0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(255, 97, 8, 0.5)' ]
                 },
                 {
                     label: ['Compromised Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(255, 104, 255, 0.5)' ]
                 },
             ]

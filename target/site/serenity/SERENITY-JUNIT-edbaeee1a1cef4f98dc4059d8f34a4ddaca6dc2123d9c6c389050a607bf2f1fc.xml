@@ -1,21 +1,21 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="2" name="Total Record count should be visible on Groups &amp; Template" skipped="0" tests="2" time="61.63" timestamp="2025-04-11 07:31:23"><testcase name="Validate text label updated to display 'Total record count"><failure message="Expected enabled element was not enabled&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'&#10;Driver info: driver.version: unknown" type="net.thucydides.core.webdriver.exceptions.ElementShouldBeEnabledException">Expected enabled element was not enabled
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="2" name="Total Record count should be visible on Groups &amp; Template" skipped="0" tests="2" time="98.96" timestamp="2025-04-29 12:27:04"><testcase name="Validate text label updated to display 'Total record count"><failure message="Expected enabled element was not enabled&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'&#10;Driver info: driver.version: unknown" type="net.thucydides.core.webdriver.exceptions.ElementShouldBeEnabledException">Expected enabled element was not enabled
 Build info: version: '4.21.0', revision: '79ed462ef4'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'
 Driver info: driver.version: unknown</failure><system-err>Expected enabled element was not enabled
 Build info: version: '4.21.0', revision: '79ed462ef4'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'
 Driver info: driver.version: unknown&#13;
 Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.OrgManagement.OrgManagementPageObject.firstPageCount(OrgManagementPageObject.java:274)&#13;
 Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.OrgManagementStep.OrgManagementValidationWorkflowStep.total_number_of_records_next_page(OrgManagementValidationWorkflowStep.java:76)&#13;
-✽.Validate total number of records returned remains same when user switch to next page(file:///C:/DMSFramework/dms-automation/src/test/resources/features/TotalRecordCount/GroupsAndTemplate.feature:9)&#13;
-</system-err></testcase><testcase name="Validate text label updated to display 'Total record count"><failure message="Expected enabled element was not enabled&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'&#10;Driver info: driver.version: unknown" type="net.thucydides.core.webdriver.exceptions.ElementShouldBeEnabledException">Expected enabled element was not enabled
+✽.Validate total number of records returned remains same when user switch to next page(file:///C:/Users/PawanKumar/Documents/GitHub/dms-automation/src/test/resources/features/TotalRecordCount/GroupsAndTemplate.feature:9)&#13;
+</system-err></testcase><testcase name="Validate text label updated to display 'Total record count"><failure message="Expected enabled element was not enabled&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'&#10;Driver info: driver.version: unknown" type="net.thucydides.core.webdriver.exceptions.ElementShouldBeEnabledException">Expected enabled element was not enabled
 Build info: version: '4.21.0', revision: '79ed462ef4'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'
 Driver info: driver.version: unknown</failure><system-err>Expected enabled element was not enabled
 Build info: version: '4.21.0', revision: '79ed462ef4'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'
 Driver info: driver.version: unknown&#13;
 Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.OrgManagement.OrgManagementPageObject.firstPageCount(OrgManagementPageObject.java:274)&#13;
 Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.OrgManagementStep.OrgManagementValidationWorkflowStep.total_number_of_records_next_page(OrgManagementValidationWorkflowStep.java:76)&#13;
-✽.Validate total number of records returned remains same when user switch to next page(file:///C:/DMSFramework/dms-automation/src/test/resources/features/TotalRecordCount/GroupsAndTemplate.feature:23)&#13;
+✽.Validate total number of records returned remains same when user switch to next page(file:///C:/Users/PawanKumar/Documents/GitHub/dms-automation/src/test/resources/features/TotalRecordCount/GroupsAndTemplate.feature:23)&#13;
 </system-err></testcase></testsuite>

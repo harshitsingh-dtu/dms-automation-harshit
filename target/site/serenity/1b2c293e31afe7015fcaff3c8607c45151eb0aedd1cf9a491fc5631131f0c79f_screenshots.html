@@ -155,7 +155,7 @@
             <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
         </li>
     </ul>
-    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 11-04-2025 17:09</span>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 28-04-2025 21:00</span>
     <br style="clear:left"/>
 </div>
 
@@ -261,9 +261,9 @@
                 <table class="outcome-header">
                     <tr>
                         <td colspan="2" class="test-title-bar">
-                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon fa-2x' title='SUCCESS'></i></a></span>
+                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon fa-2x' title='FAILURE'></i></a></span>
                             <span class="test-case-title">
-                                <span class="success-color">Validate the approval agreement Creation as PB
+                                <span class="failing-color">Validate the approval agreement Creation as PB
                                     <span class="related-issue-title"></span>
                                 </span>
                             </span>
@@ -280,44 +280,80 @@
 
     <div id="beforetable"></div>
     <div id="contenttilttle">
+            <div class="screenshotFailure panel panel-danger">
+    <div style="display:block">
+        <div class="table">
+            <div class="row">
+                <div class="col-sm-10" style="padding-left:1.5em; padding-top:0.5em; padding-bottom:0.5em;">
+                    <span class="error-message error-message-title">Assertion error</span>
+                </div>
+                <div class="col-sm-2">
+                    <a class="btn btn-warning details-button" data-toggle="collapse" href="#stacktraceModal-overall"
+                       role="button" aria-expanded="false" aria-controls="multiCollapseExample1"><i class="bi bi-eye"></i> More details</a>
+                </div>
+             </div>
+        </div>
+    <div>
+
+    <!-- Details Section -->
+    <div class="row stacktrace-details">
+      <div class="col">
+        <div class="collapse multi-collapse" id="stacktraceModal-overall">
+            <div class="card">
+                <div class="card-header">
+                    <h4>java.lang.AssertionError </h4>
+                </div>
+                <div class="card-body">
+                    <div>
+                        <pre>stepDefinations.ApprovalAgreement.ApprovalAgreementCreateStep.Approvers_Agreement_created_successfully(ApprovalAgreementCreateStep.java:153)<br />✽.User validates Approval Agreement Created successfully notification(file:///C:/Users/PawanKumar/Documents/GitHub/dms-automation/src/test/resources/features/Approval%20agreement/ApprovalAgreement.feature:71)<br /></pre>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+                    <div class="panel-body">
+                        <a href="pagesource1817818008566578501.html" target="_blank" class="btn btn-info">HTML Source</a>
+                    </div>
+            </div>
         <div class="slider-wrapper theme-default">
             <div id="slider">
-                <img src="da821e71aa1e604a65ead9a28edb1fa1519b19ed00f2e81f19412ac238f915eb.png" title=" Given User is on Approval Agreement Screen" width="0"/>
-                <img src="579c3ad367e85d29253321142a5b63aed23795983c299bbf7301907e1c774642.png" title=" Given User is on Approval Agreement Screen (completed)" width="0"/>
-                <img src="579c3ad367e85d29253321142a5b63aed23795983c299bbf7301907e1c774642.png" title=" Then Validate User is on Approval Agreement Screen" width="0"/>
-                <img src="2cfd02d003fcdfd72b28a7786597a780c9524a29b4e91fcd0da0a0a9bc679d76.png" title=" Then User clicks on Create New Approval agreement" width="0"/>
-                <img src="f1d4a148e704b6ec2ece058f863f8fc62b31de4a423e059b414fe3de104abff4.png" title=" Then User select acting as
+                <img src="1896af811f54cddd8d974ec75d8e0e964b5ce12f52e93d98254a84346bb312bb.png" title=" Given User is on Approval Agreement Screen" width="0"/>
+                <img src="0fd324a5b83e1cec50552c1ed3d7b536c88b40edf4d0a67d6adcc590b9a20c9f.png" title=" Given User is on Approval Agreement Screen (completed)" width="0"/>
+                <img src="0fd324a5b83e1cec50552c1ed3d7b536c88b40edf4d0a67d6adcc590b9a20c9f.png" title=" Then Validate User is on Approval Agreement Screen" width="0"/>
+                <img src="3b2cdcfeed27d184094238caf7b7e63b88a2278be9f46e7778df2339f45ffdf3.png" title=" Then User clicks on Create New Approval agreement" width="0"/>
+                <img src="a19abe3f784d3341aa5d2ec7f4248b5b1181470fa44ba15ec95b83f5d443177b.png" title=" Then User select acting as
 | Acting As |
 | PB |" width="0"/>
-                <img src="ef6042810c735c7ae243fd0f9f576ca702b7a26345b220fb9d15ee3e58a54600.png" title=" And User select the LEIs in Approval Agreement
+                <img src="e3cd3d79bf1eed8c34601e5dfeb9705348dae280051e4bd942a5d510eb20f24f.png" title=" And User select the LEIs in Approval Agreement
 | Prime Broker | OSTTRA |
 | Executing Broker | CITIGROUP INC. |" width="0"/>
-                <img src="52f7f4fbf82c6513f062397e9c68d8d3b9dee486b0b59729d9b361926d867017.png" title=" Then User selects the Agreement Signed Externally checkbox" width="0"/>
-                <img src="6e59487b054c7b9010708acd22b08199f893ba2e0d0f6e96c0e1fcd6747ee254.png" title=" Then User selects PB Approvers Required
+                <img src="f70daf7ebce0b6d96e294d30989fd090396fd249608538a2071260993b6c1654.png" title=" Then User selects the Agreement Signed Externally checkbox" width="0"/>
+                <img src="e95487bdd3e2eb942126b279c2b2859c7c2773eaf9ddb466ede0eed1b4f913ba.png" title=" Then User selects PB Approvers Required
 | 1 |" width="0"/>
-                <img src="0cc558d3940351ba8ee0d66ca4bfa21d9996b9c0be3c4ab0f9523f3797bfef0b.png" title=" Then User selects EB Approvers Required
+                <img src="dfd3ede7d998a1085230de6d9603b8fc00809790f2c2379468b2d6d104398c4d.png" title=" Then User selects EB Approvers Required
 | 1 |" width="0"/>
-                <img src="a5ee94fddbb086d1483520dd93695022e6f736099afdf82fb49419957cd25d4d.png" title=" Then User enters PB Approvers Details
+                <img src="4280ec23aff8eb3fe3970c2f013d52aac3243d8a4c5c891b9843fa806102fe98.png" title=" Then User enters PB Approvers Details
 | Field Name | Values |
 | firstName | Surbhi |
 | lastName | Singh |
 | role | QA |
 | email | surbhi.singh2@osttra.com |
 | phoneNumber | 1233459999 |" width="0"/>
-                <img src="80ecafd4b11aa57a5fcf91cb658dba7756157aeba2efd9075549f0b2b98884fe.png" title=" Then User enters EB Approvers Details
+                <img src="1f4e28a86dc854dbc448318e3f70996bf901a9fed7238db9e87a139d5849db6e.png" title=" Then User enters EB Approvers Details
 | Field Name | Values |
 | firstName | Surbhi |
 | lastName | Singh |
 | role | QA |
 | email | surbhi.singh2@osttra.com |" width="0"/>
-                <img src="f911f614be19f9d273a225517020914d5a024c7dbc55e5d2646fa3cc8b464cc5.png" title=" Then Clicks on Submit Button" width="0"/>
-                <img src="dc2748a5c6a983ad754d80c0f872e5d4716e4584e06c7ff3a8a05cc15f364e7c.png" title=" And User validated the mandatory field warning on Approval Agreement Screen" width="0"/>
-                <img src="443e11e59d4e4fe6c0e1bc562fc322d4f78b438cf724a806775edc6fb65d367d.png" title=" Then User enters EB Approvers Details
+                <img src="56885680587852f2cb1d0a9e8051ed533557efef72799a96772eb8214aa47b04.png" title=" Then Clicks on Submit Button" width="0"/>
+                <img src="9aea40fda8dee8f79d6df9bc61cb55150e9843a80d9c5ca7bcc711db2c5defa9.png" title=" And User validated the mandatory field warning on Approval Agreement Screen" width="0"/>
+                <img src="1a06d7ad5380cfe27a6bfd36bc4ceab710aa6ec7b90b3e26ec95c57924f3819f.png" title=" Then User enters EB Approvers Details
 | Field Name | Values |
 | phoneNumber | 1233459999 |" width="0"/>
-                <img src="a0797ebdf5868c04336b92f4a0b291458d84b49a66366bcb1fa988e31e70de44.png" title=" Then Clicks on Submit Button" width="0"/>
+                <img src="effbb39c8348bd7c926d4f762b803bf599675c1fd323d63d5a8bf12c84ac3bc4.png" title=" Then Clicks on Submit Button" width="0"/>
 
-                <img src="ecdfb93e3d8613eacd06c2ec5ee055817b8bd55f9f3ed97b91d6296d31073c5e.png" title=" And User validates Approval Agreement Created successfully notification: <span class='success-color'>SUCCESS</span>" width="0"/>
+                <img src="a35f2e366e351620d63e7051201a4a01ee2b5daddb8df80211d7c9287d495e24.png" title=" And User validates Approval Agreement Created successfully notification: <span class='failing-color'>FAILURE</span>" width="0"/>
             </div>
         </div>
 

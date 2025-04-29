@@ -155,7 +155,7 @@
             <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
         </li>
     </ul>
-    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 11-04-2025 19:30</span>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 29-04-2025 00:25</span>
     <br style="clear:left"/>
 </div>
 
@@ -222,9 +222,9 @@
                 <table class="outcome-header">
                     <tr>
                         <td colspan="2" class="test-title-bar">
-                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon fa-2x' title='SUCCESS'></i></a></span>
+                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon fa-2x' title='ERROR'></i></a></span>
                             <span class="test-case-title">
-                                <span class="success-color">Total record count after applying filter on Document Dashboard
+                                <span class="error-color">Total record count after applying filter on Document Dashboard
                                     <span class="related-issue-title"></span>
                                 </span>
                             </span>
@@ -241,24 +241,60 @@
 
     <div id="beforetable"></div>
     <div id="contenttilttle">
+            <div class="screenshotFailure panel panel-danger">
+    <div style="display:block">
+        <div class="table">
+            <div class="row">
+                <div class="col-sm-10" style="padding-left:1.5em; padding-top:0.5em; padding-bottom:0.5em;">
+                    <span class="error-message error-message-title">No such element exception: Timed out after 2 seconds. Element not found</span>
+                </div>
+                <div class="col-sm-2">
+                    <a class="btn btn-warning details-button" data-toggle="collapse" href="#stacktraceModal-overall"
+                       role="button" aria-expanded="false" aria-controls="multiCollapseExample1"><i class="bi bi-eye"></i> More details</a>
+                </div>
+             </div>
+        </div>
+    <div>
+
+    <!-- Details Section -->
+    <div class="row stacktrace-details">
+      <div class="col">
+        <div class="collapse multi-collapse" id="stacktraceModal-overall">
+            <div class="card">
+                <div class="card-header">
+                    <h4>org.openqa.selenium.NoSuchElementException </h4>
+                </div>
+                <div class="card-body">
+                    <div>
+                        <pre>stepDefinations.OrgManagementStep.OrgManagementValidationWorkflowStep.total_record_count_text(OrgManagementValidationWorkflowStep.java:90)<br />✽.Verify the Total Record Count(file:///C:/Users/PawanKumar/Documents/GitHub/dms-automation/src/test/resources/features/TotalRecordCount/Documents.feature:29)<br /></pre>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+                    <div class="panel-body">
+                        <a href="pagesource3797721009843125270.html" target="_blank" class="btn btn-info">HTML Source</a>
+                    </div>
+            </div>
         <div class="slider-wrapper theme-default">
             <div id="slider">
-                <img src="f9336c95699b4d0a8056a5831bda8ddc31e63f0b91607727548ac6ed4c5ce4c2.png" title=" Given User will go to Document screen" width="0"/>
-                <img src="7edfdc3e17ea748a30220c3ea19b945e8939e4faa856ce2710beea8816161387.png" title=" Document page is visible and verified with Document Text" width="0"/>
-                <img src="f9336c95699b4d0a8056a5831bda8ddc31e63f0b91607727548ac6ed4c5ce4c2.png" title=" Document page is visible and verified with Document Text (completed)" width="0"/>
-                <img src="0043bb94070a0562d8f0043701b4ec6c1bccdc8f5ba74751fef94f78a994a6c9.png" title=" And User will click on the Add Edit query button" width="0"/>
-                <img src="a0aad3db3a33fc202069e07b483214f5f78ae71943db845a05995464889a1501.png" title=" And User clicks on Add query block" width="0"/>
-                <img src="cd8e4971e453ab95c3e35d8b410c9eaa5a8790bfb462bba1646ec4d108368eb6.png" title=" And User performs multiple Add query block
+                <img src="66ff4dd753fa7b7b1fceaf795fb5f88fa8375f2a80283f34c2bf56db8e1dec78.png" title=" Given User will go to Document screen" width="0"/>
+                <img src="d36b85ffd78f0712974f0bcaf9820f564d8ec55b254eb4860f64dd2fbccb0dde.png" title=" Document page is visible and verified with Document Text" width="0"/>
+                <img src="e99f7660869fce866d1c8bf590b481530ebc6d09e6852bcc4086ac49d141cde0.png" title=" Given User will go to Document screen (completed)" width="0"/>
+                <img src="b5e59f653550fbc86a32923e8b860bdd443a17e089db9cbb1cea759a8df66678.png" title=" And User will click on the Add Edit query button" width="0"/>
+                <img src="c57fa95d2ed5b9a8646dc6b488d8a205176765968e24e9c91f790b5ab794c97c.png" title=" And User clicks on Add query block" width="0"/>
+                <img src="979e33e3103c0b6ffc09ab116e80adae74176c21f591dbf6fa598c46fde0eef3.png" title=" And User performs multiple Add query block
 | field | operator | value | condition |
 | Document Status | = | Draft | AND |
 | PB-1 Legal Entity Name | = | OSTTRA | AND |
 | EB-1 Legal Entity Name | = | CITIGROUP INC. | AND |
 | Client-1 Legal Entity Name | = | CITIGROUP INC. | AND |
 | Document Type | = | DN | null |" width="0"/>
-                <img src="fd07f81b85b5d6843e51fcdaa80dbf7342b5b88933c92f1d709eda942eba69d8.png" title=" Then User clicks on Apply" width="0"/>
+                <img src="eb5a90eeb9193199dc3f40341d8af03de12c1a0b76f68d4ba197006d17cd4638.png" title=" Then User clicks on Apply" width="0"/>
 
-                <img src="c308af0b5147f40b314d476c0482d5e1a0354cd40785fe25ea70aa69bb37491c.png" title=" And Verify the Total Record Count
-| 1 |: <span class='success-color'>SUCCESS</span>" width="0"/>
+                <img src="d8be99ad66e7b43fa16c1d74127cb197191bbb78053a2f7572c7ad50f113f6bb.png" title=" And Verify the Total Record Count
+| 1 |: <span class='error-color'>ERROR</span>" width="0"/>
             </div>
         </div>
 
