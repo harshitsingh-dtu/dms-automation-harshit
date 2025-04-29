@@ -18,6 +18,7 @@ import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.NoSuchElementException;
 
 @Data
 @Slf4j
@@ -109,6 +110,12 @@ public class DocumentSingleEditPageObject extends PageObject {
 
     @FindBy(xpath ="//*[contains(text(),'Document approved successfully')]")
     private WebElementFacade ApprovedNotification;
+    @FindBy(xpath ="//div[text()='Prime Broker - 1' and @style ='opacity: 0.5; pointer-events: none;']")
+    private WebElementFacade PB_disabled;
+    @FindBy(xpath ="//div[text()='Executing Broker - 1' and @style ='opacity: 0.5; pointer-events: none;']")
+    private WebElementFacade EB_disabled;
+    @FindBy(xpath ="(//*[text()='Client - 1'])[2]")
+    private WebElementFacade Client_1;
 
     public boolean waitForPageOpen() {
         return waitForCondition().withTimeout(Duration.ofSeconds(30)).pollingEvery(Duration.ofSeconds(500)).ignoring(Exception.class).until((ExpectedCondition<Boolean>) input -> evaluateJavascript("return typeof jQuery === 'undefined' || $.active == 0;").equals(true));
@@ -311,11 +318,17 @@ public class DocumentSingleEditPageObject extends PageObject {
     }
     public boolean fieldNotdisplayed(DataTable table)
     {
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        WebElement filterOnListingScreen = find(By.xpath("//div[contains(text(),'"+dataTable.get("Field")+"')]"));
-        return filterOnListingScreen.isDisplayed();
+        try {
+            List<Map<String, String>> data = table.asMaps(String.class, String.class);
+            Map<String, String> dataTable_map = data.get(0);
+            HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+            WebElement filterOnListingScreen = find(By.xpath("//div[contains(text(),'" + dataTable.get("Field") + "')]"));
+            return filterOnListingScreen.isDisplayed();
+        }
+        catch (NoSuchElementException e)
+        {
+            return true;
+        }
     }
     public void documentVersionID()
     {
@@ -332,5 +345,15 @@ public class DocumentSingleEditPageObject extends PageObject {
     {
         WebElement filterOnListingScreen = find(By.xpath("//div[contains(text(),'"+documentVesionID+"')]"));
         return filterOnListingScreen.isDisplayed();
+    }
+
+    public boolean ClientNotVisible() {
+        try {
+            Client_1.isDisplayed();
+            return false;
+             }
+        catch (NoSuchElementException e) {
+            return true;
+        }
     }
 }

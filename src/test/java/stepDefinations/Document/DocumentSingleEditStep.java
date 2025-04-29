@@ -421,4 +421,17 @@ public class DocumentSingleEditStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(documentSingleEditPageObject.getApprovedNotification().isVisible());
     }
+    @And("User validates PB and EB are disabled for DN")
+    public void validate_PB_EB_result(){
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        Assert.assertTrue(documentSingleEditPageObject.getPB_disabled().isDisplayed());
+        Assert.assertTrue(documentSingleEditPageObject.getEB_disabled().isDisplayed());
+
+    }
+    @Then("Validate Client is not displayed")
+    public void clientDoesNotExists() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentSingleEditPageObject.ClientNotVisible());
+    }
+
 }

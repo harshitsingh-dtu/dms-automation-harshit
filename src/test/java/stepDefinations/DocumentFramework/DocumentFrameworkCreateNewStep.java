@@ -113,7 +113,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     public void User_will_Drag_participants_and_arrange_them_in_approval_sequence_correspondence_to_their_document_action(DataTable dataTable){
         DocumentFrameworkPageObject.drapanddropforapprovalworkflow(dataTable);
     }
-    @And("User validates the error message")
+    @And("User validates the message")
     public void Validate_Error_Message(String errMessage){
         Assert.assertTrue(DocumentFrameworkPageObject.ValidateErrorMessage(errMessage));
     }
@@ -121,6 +121,15 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     @And("User validates the data in approval Workflow")
     public void Validate_data_In_Approval_workflow(DataTable dataTable){
         Assert.assertTrue(DocumentFrameworkPageObject.validateDataInApprovalworkflow(dataTable));
+    }
+    @And("User will select Enforcement rule for new document for amendment and for termination")
+    public void User_will_select_Enforcement_rule_for_new_document_for_amendment_and_for_termination(DataTable table){
+        DocumentFrameworkPageObject.provideEnforcementrulefornewdoctype(table);
+        DocumentFrameworkPageObject.provideEnforcementrulesforamendment(table);
+    }
+    @And("User will validates Enforcement rule data")
+    public void User_validates_Enforcement_Rule_data(DataTable table){
+        DocumentFrameworkPageObject.validateEnforcementRuleData(table);
     }
 
     @Then("^User validates the rejection reason pop-up$")

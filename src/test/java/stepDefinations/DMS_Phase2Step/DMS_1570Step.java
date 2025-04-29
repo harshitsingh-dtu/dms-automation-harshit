@@ -237,11 +237,7 @@ public class DMS_1570Step extends PageObject {
         Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getClient1_button().isVisible());
         Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getApprovalworkflow_table().isVisible());
     }
-    @And("User will select Enforcement rule for new document for amendment and for termination")
-    public void User_will_select_Enforcement_rule_for_new_document_for_amendment_and_for_termination(DataTable table){
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.provideEnforcementrulefornewdoctype(table);
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.provideEnforcementrulesforamendment(table);
-    }
+
 //    @And("User will click on the next button and reached the Legal term Screen")
 //    public void User_will_click_on_the_next_button_and_reached_the_Legal_term_Screen(){
 //        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getNext_button().click();

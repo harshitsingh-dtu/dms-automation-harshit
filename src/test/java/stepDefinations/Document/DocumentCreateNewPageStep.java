@@ -543,7 +543,6 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.getSubmitforScopeChangePreview().click();
         withAction().pause(Duration.ofSeconds(4)).build().perform();
     }
-
     @Then("User refreshes the browser")
     public void RefreshBrowser(){
         getDriver().navigate().refresh();

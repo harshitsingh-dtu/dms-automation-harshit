@@ -6,20 +6,17 @@ Feature: Workflow for Create and Cancel Document FrameWork
   @TC=6737 @TC=6738 @TC=6739
   Scenario: Verify the screen of Approval workflow for DN
     Given User is on Document Framework Page
-    And user will select Column Values on Document Framework screen
-      |Column Name         |value                |
-      |PB Name             |3G Fund, L.P.        |
-      |EB Name             |Osttra               |
-      |Lifecycle status    |Draft          |
-    And User Click on edit icon
-#    And Click on create New Document Framework button
-#    Then User select acting as
-#      | Acting As |
-#      | EB        |
-#    And User select the LEIs
-#      | Prime Broker 1   |  3G Fund, L.P.    |
-#      | EB 1             |  Osttra           |
-#    Then User clicks on Next button
+    And Click on create New Document Framework button
+    Then User select acting as
+      | Acting As |
+      | EB        |
+    And User select the LEIs
+      | Prime Broker 1   |  3G Fund, L.P.    |
+      | EB 1             |  Osttra           |
+    Then User clicks on Next button
+    Then User will Drag participants and arrange them in approval sequence correspondence to their document action
+      |Participants         |Document_Action           |Approval_sequence|
+      |Executing Broker - 1 |New Document Framework    |1                |
     Then User clicks on Next button
     And User validates the approval Wokflow for DN
     Then User validates the tabs of approval Wokflow for DN
@@ -27,7 +24,7 @@ Feature: Workflow for Create and Cancel Document FrameWork
       |Participants      |Document_Action           |Approval_sequence|
       |Prime Broker - 1  |New Document              |1                |
       |Prime Broker - 1  |New Document              |1                |
-    Then User validates the error message
+    Then User validates the message
       |Participant already exists|
     And User clicks on Save As Draft button
     Then Verify and click back button
@@ -35,6 +32,7 @@ Feature: Workflow for Create and Cancel Document FrameWork
     Then User validates the data in approval Workflow
       |Participants      |Document_Action           |Approval_sequence|
       |Prime Broker - 1  |New Document              |1                |
+    Then User clicks on Next button
     And User validates the enforcement screen
     And User will select Enforcement rule for new document for amendment and for termination
       |For new document   |For amendment      |
@@ -52,6 +50,7 @@ Feature: Workflow for Create and Cancel Document FrameWork
       |COP|
       |CRC|
       |ISK|
+    And User will submit the changes
     * User will input Auth Tenor value
       | Auth Value |
       | 3          |
@@ -80,7 +79,11 @@ Feature: Workflow for Create and Cancel Document FrameWork
     And User clicks on Save As Draft button
     Then User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
-    And User validates the DF on listing screen
+    Then Now user will enter email in email pop up for lite user.
+    |Enter Email 1            |
+    |surbhi.singh2@osttra.com |
+    Then User validates the message
+      |Document is In-approval|
 
   @TC=6745
   Scenario: Validate the approval workflow for DN in Cancelled DF

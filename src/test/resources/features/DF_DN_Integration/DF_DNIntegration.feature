@@ -1,9 +1,9 @@
 @DF_DNIntegration @Regression
-@US=DMGS-3312 @US=DMGS-3210
+@US=DMGS-3312 @US=DMGS-3210 @US=DMGS-3211 @US=DMGS-3502 @US=DMGS-3313
 
 Feature: Impact on DN When DF is in-approval/Approved/Rejected/Expired state
 
-  @TC=7094 @TC=6741
+  @TC=7094 @TC=6741 @TC=6889
   Scenario: User creates a DN DocumentFramework and associate DN to it
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
@@ -22,6 +22,11 @@ Feature: Impact on DN When DF is in-approval/Approved/Rejected/Expired state
       |Participants      |Document_Action           |Approval_sequence|
       |Prime Broker - 1  |Edit Approval Workflow    |1                |
     Then User clicks on Next button
+    And User validates the enforcement screen
+    And User will select Enforcement rule for new document for amendment and for termination
+      |For new document   |For amendment      |value      |Duration |
+      |Immediate          |Schedule           |random     |Minutes  |
+    And User clicks on Next button
     And User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
     And User clicks on Submit for Scope Change Preview
@@ -32,7 +37,7 @@ Feature: Impact on DN When DF is in-approval/Approved/Rejected/Expired state
       |Lifecycle status    |In-Approval    |
     And User validates the DF on listing screen
 
-  @TC=7094 @TC=TC-7101
+  @TC=7094 @TC=7101 @TC=6748 @TC=6880 @TC=6881 @TC=6884
   Scenario: Validate that all associated DN's moves in suspension if new edited version of DF moves in approval
     Given User is on the all document screen
     And User clicks on Column Selection button
@@ -48,6 +53,13 @@ Feature: Impact on DN When DF is in-approval/Approved/Rejected/Expired state
       |Client-1 Legal Entity Name    |3G Fund, L.P.       |
       |Document Status               |Draft               |
     Then User clicks on edit icon
+    Then User validates the data in approval Workflow
+      |Participants      |Document_Action           |Approval_sequence|
+      |Prime Broker - 1  |Edit Approval Workflow    |1                |
+    Then User clicks on Next button
+    And User will validates Enforcement rule data
+      |For new document   |For amendment      |value      |Duration |
+      |Immediate          |Schedule           |random     |Minutes  |
     Then User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
     And User validate the error message for DN operations prohibited
@@ -74,7 +86,7 @@ Feature: Impact on DN When DF is in-approval/Approved/Rejected/Expired state
       |Lifecycle status    |
     Then User validates the previous approved version is expired
 
-  @TC=7097 @TC=7099 @TC=7100
+  @TC=7097 @TC=7099 @TC=7100 @TC=6855
   Scenario:Validate the updation of DF corresponding Id in associated document when DF version 002 moved in approved state
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
@@ -100,7 +112,7 @@ Feature: Impact on DN When DF is in-approval/Approved/Rejected/Expired state
     Then Click on notification bell icon
     And User should not see any notification related to DN
 
-  @TC=7095 @TC=7101
+  @TC=7095 @TC=7101 @TC=6882
   Scenario: Validate that suspension removed when DF is rejected and No notification is sent for Associated DNs
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
@@ -137,7 +149,7 @@ Feature: Impact on DN When DF is in-approval/Approved/Rejected/Expired state
     Then User Final Preview & Submit the Document
     And User validate the error message for DN operations prohibited should not come
 
-  @TC=6742
+  @TC=6742 @TC=6754
   Scenario: Validate that suspension removed when DF is rejected and No notification is sent for Associated DNs
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
@@ -146,3 +158,16 @@ Feature: Impact on DN When DF is in-approval/Approved/Rejected/Expired state
       |EB Name             |3G Fund, L.P.        |
       |Lifecycle status    |Expired              |
     Then User validates the Approval Workflow for DN in the preview on DF listing screen
+
+@TC=6746 @TC=6751 @TC=6875 @TC=6876
+Scenario: verify that approval workflow for DF should be imported on doc creation in read only mode
+    Given User is on the all document screen
+    And user will select Column Values on Document listing screen
+      |Column Name                   |value               |
+      |PB-1 Legal Entity Name        |OSTTRA              |
+      |EB-1 Legal Entity Name        |3G Fund, L.P.       |
+      |Client-1 Legal Entity Name    |3G Fund, L.P.       |
+      |Document Status               |Draft               |
+    Then User clicks on edit icon
+    Then User validates PB and EB are disabled for DN
+    And Validate Client is not displayed

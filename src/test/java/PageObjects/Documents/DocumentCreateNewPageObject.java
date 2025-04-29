@@ -1027,7 +1027,7 @@ public class DocumentCreateNewPageObject extends PageObject {
             log.info("Clicked on cancel icon");
             YES_Btn_confirm_cancel_document.waitUntilVisible();
             YES_Btn_confirm_cancel_document.waitUntilClickable().click();
-            withAction().pause(Duration.ofSeconds(4)).build().perform();
+            withAction().pause(Duration.ofSeconds(6)).build().perform();
 
     }
     public void validateLimitScope(){

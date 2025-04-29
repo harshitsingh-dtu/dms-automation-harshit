@@ -40,6 +40,7 @@ public class ApiIntegrationPageObject extends PageObject {
     private static final String USERID;
     private static final String GET_LIMIT_SCOPE;
     private static final String CREATE_DOCUMENT_FRAMEWORK;
+    private static final String USERNAME;
 
     final OkHttpClient client = new OkHttpClient();
     Gson gson = new Gson();
@@ -55,6 +56,9 @@ public class ApiIntegrationPageObject extends PageObject {
 
         USERID = EnvironmentSpecificConfiguration.from(environmentVariables)
                 .getProperty("userID");
+
+        USERNAME = EnvironmentSpecificConfiguration.from(environmentVariables)
+                .getProperty("username");
 
         USER_ROLES = EnvironmentSpecificConfiguration.from(environmentVariables)
                 .getProperty("api.userRoles");
@@ -120,17 +124,16 @@ public class ApiIntegrationPageObject extends PageObject {
     }
 
     public String  generateAuthToken() throws IOException {
-
+            String email= USERNAME.toLowerCase();
             Request request = new Request.Builder()
-                    .url(AUTH_Token_API)
-                    .post(getAPIBody("src/test/java/resources/AuthTokenGeneration.json"))
+                    .url(AUTH_Token_API+email)
+//                    .post(getAPIBody("src/test/java/resources/AuthTokenGeneration.json"))
                     .addHeader("Content-Type", "application/json")  // Add another header
                     .addHeader("Userroles", USER_ROLES)
 //                    .addHeader("Cookie", getCookies())
                     .build();
 
             Response response = client.newCall(request).execute();
-
             //Reading json response
             AuthTokenPOJO AuthToken = gson.fromJson(response.body().string(), AuthTokenPOJO.class);
             System.out.println("Auth Token : ---- "+AuthToken.getAuthToken());

@@ -32,6 +32,7 @@ public class QueryBuilderColumnsStep extends PageObject {
     public void validate_filter_result(){
         withAction().pause(Duration.ofSeconds(3)).build().perform();
        Assert.assertTrue(queryBuilderColumnsPageObject.getFilterResults().getText().equalsIgnoreCase("DN"));
-
     }
+
+
 }
