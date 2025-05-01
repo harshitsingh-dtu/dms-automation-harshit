@@ -46,33 +46,60 @@ public class Hooks extends PageObject {
     @FindBy(xpath = "//input[@placeholder='Enter Email']")
     private WebElementFacade mail;
 
-    @Before
+//    @Before(order =1)
+//    public void beforeLaunch() throws IOException {
+//        open();
+//        withAction().pause(Duration.ofSeconds(8)).build().perform();
+//    }
+
+    @Before(order = 2)
     public void beforeHookBrowserLaunch() throws IOException {
         open();
         withAction().pause(Duration.ofSeconds(8)).build().perform();
+        try {
+            if ($(username).isDisplayed()) {
+                $(username).click();
+                $(username).sendKeys(configfileReader.getDataFromConfigFile("username"));
+                $(submit).click();
 
-        if($(username).isDisplayed()) {
-            $(username).click();
-            $(username).sendKeys(configfileReader.getDataFromConfigFile("username"));
-            $(submit).click();
-
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
-            $(submit).click();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            $(CantUseAuthenticator).click();
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
-            $(UseVerificationCode).click();
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
-            $(TotpCode).sendKeys(getTOTPCode(configfileReader.getDataFromConfigFile("secretKey")));
-            $(submit).click();
-            withAction().pause(Duration.ofSeconds(5)).build().perform();
-        }
-        else {
-            open();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
+                $(submit).click();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                $(CantUseAuthenticator).click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                $(UseVerificationCode).click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                $(TotpCode).sendKeys(getTOTPCode(configfileReader.getDataFromConfigFile("secretKey")));
+                $(submit).click();
+                withAction().pause(Duration.ofSeconds(5)).build().perform();
+            }
+        } catch (NullPointerException e) {
+//            getDriver().navigate().refresh();
+//            getDriver().quit();
+//            getDriver().get(configfileReader.getDataFromConfigFile("webdriver.base.url"));
+//            login();
         }
     }
 
+    public void login()
+    {
+        $(username).click();
+        $(username).sendKeys(configfileReader.getDataFromConfigFile("username"));
+        $(submit).click();
+
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
+        $(submit).click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        $(CantUseAuthenticator).click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        $(UseVerificationCode).click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        $(TotpCode).sendKeys(getTOTPCode(configfileReader.getDataFromConfigFile("secretKey")));
+        $(submit).click();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+    }
 
     private String getTOTPCode(String secretKey) {
         Base32 base32 = new Base32();
