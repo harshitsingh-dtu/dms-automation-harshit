@@ -628,6 +628,13 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.getPopup_Yes_btn().click();
         withAction().pause(Duration.ofSeconds(7)).build().perform();
     }
+    @And("Click on Yes button")
+    public void clickOnYesButton()
+    {
+        Assert.assertTrue(documentCreateNewPageObject.getPopup_Yes_btn().isVisible());
+        documentCreateNewPageObject.getPopup_Yes_btn().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
     @And("User validates the notification for Document Termination")
     public void document_terminated_notification()
     {

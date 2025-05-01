@@ -37,9 +37,9 @@ public class ApprovalAgreementCreatePageObject extends PageObject {
     private WebElementFacade Traiana_Approval_language;
     @FindBy(xpath = "//div[text()='Traiana Approval language terms']/..//div[@class='clause-textarea']//p")
     List<WebElementFacade>  Traiana_Approval_language_text;
-    @FindBy(xpath = "//div[text()='Osttra Approval language terms']")
+    @FindBy(xpath = "//div[text()='OSTTRA Approval language terms']")
     private WebElementFacade Osttra_Approval_language;
-    @FindBy(xpath = "//div[text()='Osttra Approval language terms']/..//div[@class='clause-textarea']//p")
+    @FindBy(xpath = "//div[text()='OSTTRA Approval language terms']/..//div[@class='clause-textarea']//p")
     List<WebElementFacade> Osttra_Approval_language_text;
     @FindBy(xpath = "//input[@value='Agreement Signed Externally']//parent::span")
     private WebElementFacade Agreement_Signed_Externally_radioButton;
@@ -114,12 +114,21 @@ public class ApprovalAgreementCreatePageObject extends PageObject {
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
             WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
-            //Scrolls page to right by 30 pixels
-            getJavascriptExecutorFacade().executeScript("window.scrollBy(0,-100)");
             filterOnListingScreen.click();
             filterOnListingScreen.clear();
+            if(dataTable.get("Column Name").contains("PB") || dataTable.get("Column Name").contains("EB"))
+            {
+                withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(3)).build().perform();
+                WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[text()='" + dataTable.get("value") + "']"));
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                valueOnListingScreen.waitUntilVisible().click();
+            }
+            else {
             withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            }
             withAction().pause(Duration.ofSeconds(3)).build().perform();
+            filterOnListingScreen.click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
         }
     }
 

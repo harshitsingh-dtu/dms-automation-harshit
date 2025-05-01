@@ -1,5 +1,5 @@
 @DF_DNIntegration @Regression
-@US=DMGS-3312 @US=DMGS-3210 @US=DMGS-3211 @US=DMGS-3502 @US=DMGS-3313
+@US=DMGS-3312 @US=DMGS-3210 @US=DMGS-3211 @US=DMGS-3502 @US=DMGS-3313 @US=DMGS-2822
 
 Feature: Impact on DN When DF is in-approval/Approved/Rejected/Expired state
 
@@ -37,7 +37,7 @@ Feature: Impact on DN When DF is in-approval/Approved/Rejected/Expired state
       |Lifecycle status    |In-Approval    |
     And User validates the DF on listing screen
 
-  @TC=7094 @TC=7101 @TC=6748 @TC=6880 @TC=6881 @TC=6884
+  @TC=7094 @TC=7101 @TC=6748 @TC=6880 @TC=6881 @TC=6884 @TC=7113 @TC=7119 @TC=7123
   Scenario: Validate that all associated DN's moves in suspension if new edited version of DF moves in approval
     Given User is on the all document screen
     And User clicks on Column Selection button
@@ -64,7 +64,7 @@ Feature: Impact on DN When DF is in-approval/Approved/Rejected/Expired state
     Then User Final Preview & Submit the Document
     And User validate the error message for DN operations prohibited
 
-  @TC=7096
+  @TC=7096 @TC=7115
   Scenario: Validate the DF life cycle status once in-approval DF version moved in approved state
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
@@ -86,7 +86,7 @@ Feature: Impact on DN When DF is in-approval/Approved/Rejected/Expired state
       |Lifecycle status    |
     Then User validates the previous approved version is expired
 
-  @TC=7097 @TC=7099 @TC=7100 @TC=6855
+  @TC=7097 @TC=7099 @TC=7100 @TC=6855 @TC=7117 @TC=7124
   Scenario:Validate the updation of DF corresponding Id in associated document when DF version 002 moved in approved state
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
@@ -112,7 +112,7 @@ Feature: Impact on DN When DF is in-approval/Approved/Rejected/Expired state
     Then Click on notification bell icon
     And User should not see any notification related to DN
 
-  @TC=7095 @TC=7101 @TC=6882
+  @TC=7095 @TC=7101 @TC=6882 @TC=7112 @TC=7114
   Scenario: Validate that suspension removed when DF is rejected and No notification is sent for Associated DNs
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen

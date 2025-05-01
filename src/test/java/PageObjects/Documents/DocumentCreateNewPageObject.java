@@ -485,6 +485,8 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             selectActingAs.waitUntilVisible();
             withAction().pause(Duration.ofSeconds(3)).build().perform();
+            withAction().moveToElement(selectActingAs).click().sendKeys(Keys.BACK_SPACE).build().perform();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
             typeInto(selectActingAs,dataTable.get("Acting As"));
             String ActAs = DropDown.replace("@placeholder@",dataTable.get("Acting As"));
             getDriver().findElement(By.xpath(ActAs)).click();
