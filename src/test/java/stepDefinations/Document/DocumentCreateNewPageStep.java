@@ -2,6 +2,7 @@ package stepDefinations.Document;
 
 import PageObjects.Documents.DocumentCreateNewPageObject;
 import PageObjects.Documents.DocumentPageObject;
+import com.sun.source.tree.AssertTree;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
@@ -536,6 +537,12 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_final_preview_submit_the_document() {
         documentCreateNewPageObject.clickPreviewAndSubmit();
     }
+    @Then("User clicks on Submit for Scope Change Preview")
+    public void user_scopeChange_Preview_document() {
+        documentCreateNewPageObject.getSubmitforScopeChangePreview().waitUntilVisible();
+        documentCreateNewPageObject.getSubmitforScopeChangePreview().click();
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
+    }
     @Then("User refreshes the browser")
     public void RefreshBrowser(){
         getDriver().navigate().refresh();
@@ -546,10 +553,21 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_clicks_on_preview_submit_tab() {
         documentCreateNewPageObject.clickPreviewAndSubmitTab();
     }
+    @Then("User click on Cancel icon and select yes")
+    public void User_click_on_Cancel_icon_and_select_yes(){
+        documentCreateNewPageObject.clickCancel_icon();
+    }
 
     @Then("User clicks on Limit Scope")
     public void user_clicks_on_Limit_Scope() {
         documentCreateNewPageObject.clickLimitScope();
+    }
+    @Then("User enable the Limit line and validate the same")
+    public void user_enable_Limit_line() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getEnableLimitLine().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getLimitLineEnabled().isVisible());
     }
 
     @Then("User validates the Copy icon and clicks on it")
@@ -609,6 +627,13 @@ public class DocumentCreateNewPageStep extends PageObject {
         Assert.assertTrue(documentCreateNewPageObject.getPopup_Yes_btn().isVisible());
         documentCreateNewPageObject.getPopup_Yes_btn().click();
         withAction().pause(Duration.ofSeconds(7)).build().perform();
+    }
+    @And("Click on Yes button")
+    public void clickOnYesButton()
+    {
+        Assert.assertTrue(documentCreateNewPageObject.getPopup_Yes_btn().isVisible());
+        documentCreateNewPageObject.getPopup_Yes_btn().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     @And("User validates the notification for Document Termination")
     public void document_terminated_notification()
@@ -801,5 +826,14 @@ public class DocumentCreateNewPageStep extends PageObject {
         Assert.assertTrue(documentCreateNewPageObject.getConfirmDate().isVisible());
         documentCreateNewPageObject.getConfirmDate().click();
     }
-
+    @And("User validate the error message for DN operations prohibited")
+    public void DN_Operations_Prohibited_Error() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getDN_opr_prohibited_warning().isDisplayed());
+    }
+    @And("User validate the error message for DN operations prohibited should not come")
+    public void No_DN_Operations_Prohibited_Error() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.validateNoProhibited_Error());
+    }
 }

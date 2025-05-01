@@ -237,11 +237,7 @@ public class DMS_1570Step extends PageObject {
         Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getClient1_button().isVisible());
         Assert.assertTrue(DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getApprovalworkflow_table().isVisible());
     }
-    @And("User will select Enforcement rule for new document for amendment and for termination")
-    public void User_will_select_Enforcement_rule_for_new_document_for_amendment_and_for_termination(DataTable table){
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.provideEnforcementrulefornewdoctype(table);
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.provideEnforcementrulesforamendment(table);
-    }
+
 //    @And("User will click on the next button and reached the Legal term Screen")
 //    public void User_will_click_on_the_next_button_and_reached_the_Legal_term_Screen(){
 //        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getNext_button().click();
@@ -351,10 +347,7 @@ public class DMS_1570Step extends PageObject {
     public void Check_if_User_will_be_able_to_see_notification_in_the_dialogue_box_for_rejecting_the_document(){
         DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.notificationDocumentRejected_dialogueBox();
     }
-    @Then("User click on Cancel icon and select yes")
-    public void User_click_on_Cancel_icon_and_select_yes(){
-        DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.clickCancel_icon();
-    }
+
     @Then("User check the notification for document cancelled")
     public void User_check_the_notification_for_document_cancelled(){
         Assert.assertEquals("Document Version Updated", DMS1570AsauserIshouldbeabletoreceivenotificationsaspernewDocTypePageObject.getCheckNotification_cancelButton().getText().trim());

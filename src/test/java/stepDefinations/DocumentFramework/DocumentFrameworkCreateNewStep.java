@@ -40,11 +40,29 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     public void validate_on_document_framework_create_screen(){
         DocumentFrameworkPageObject.getRenaming_on_DF_createScreen().click();
     }
+    @And("User validates the Approval Workflow for DN in the preview on DF listing screen")
+    public void validate_ApprovalWorkflow_forDN_In_Listing(){
+        DocumentFrameworkPageObject.getDF_on_listingScreen().click();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", DocumentFrameworkPageObject.getApproval_Workflow_DN());
+        Assert.assertTrue(DocumentFrameworkPageObject.getApproval_Workflow_DN().isVisible());
+    }
+
+    @And("User validates the DF on listing screen")
+    public void DF_listingScreen(){
+        Assert.assertTrue(DocumentFrameworkPageObject.getDF_existsOn_listingScreen().isVisible());
+    }
 
     @And("user will select Column Values on Document Framework screen")
     public void user_will_select_LEIsfor_the_filter(DataTable table){
         DocumentFrameworkPageObject.filterAndSelectColumnValues_DF(table);
     }
+
+    @And("user will clear the filter for following column")
+    public void user_will_clear_filter(DataTable table){
+        DocumentFrameworkPageObject.clearfilter(table);
+    }
+
+
     @And("User navigates to Associated Doc Count Column")
     public void associated_doc_count_filter(){
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", DocumentFrameworkPageObject.getDF_AssociatedDocCount());
@@ -80,7 +98,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
 
     @Then("User validates the Document Framework status as approved")
     public void user_refresh_and_Validate() {
-        DocumentFrameworkPageObject.refresh_and_validateStatus();
+        DocumentFrameworkPageObject.validateStatus();
     }
     @Then("^User will use drag and drop PB1 to approval Seq 1 in DF$")
     public void user_will_use_drag_and_drop_option_required_for_approval_sequence_and_click_next() {
@@ -89,6 +107,29 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     @Then("^User will use drag and drop PB1 to approval Seq 2 in DF$")
     public void drag_PB1_to_seq2() {
         DocumentFrameworkPageObject.selectApprovalWorkflowPB1ToSeq2();
+    }
+
+    @And("User will Drag participants and arrange them in approval sequence correspondence to their document action")
+    public void User_will_Drag_participants_and_arrange_them_in_approval_sequence_correspondence_to_their_document_action(DataTable dataTable){
+        DocumentFrameworkPageObject.drapanddropforapprovalworkflow(dataTable);
+    }
+    @And("User validates the message")
+    public void Validate_Error_Message(String errMessage){
+        Assert.assertTrue(DocumentFrameworkPageObject.ValidateErrorMessage(errMessage));
+    }
+
+    @And("User validates the data in approval Workflow")
+    public void Validate_data_In_Approval_workflow(DataTable dataTable){
+        Assert.assertTrue(DocumentFrameworkPageObject.validateDataInApprovalworkflow(dataTable));
+    }
+    @And("User will select Enforcement rule for new document for amendment and for termination")
+    public void User_will_select_Enforcement_rule_for_new_document_for_amendment_and_for_termination(DataTable table){
+        DocumentFrameworkPageObject.provideEnforcementrulefornewdoctype(table);
+        DocumentFrameworkPageObject.provideEnforcementrulesforamendment(table);
+    }
+    @And("User will validates Enforcement rule data")
+    public void User_validates_Enforcement_Rule_data(DataTable table){
+        DocumentFrameworkPageObject.validateEnforcementRuleData(table);
     }
 
     @Then("^User validates the rejection reason pop-up$")
@@ -177,6 +218,15 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     public void approval_Workflow_DN(){
         Assert.assertTrue(DocumentFrameworkPageObject.getApprovalWF_for_DN_Preview().waitUntilVisible().isVisible());
     }
+    @And("User validates the tabs of approval Wokflow for DN")
+    public void approval_Workflow_DN_tabs(){
+        Assert.assertTrue(DocumentFrameworkPageObject.getInitiator().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getPrimeBroker1().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getExecutingBroker1().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getDF_Value().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getDF_AllowedCurrencies_Preview().isVisible());
+    }
+
     @And("User validates the enforcement rule for DN")
     public void enforcementRule_DF(){
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", DocumentFrameworkPageObject.getEnforcementRule_for_DN_Preview());

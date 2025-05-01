@@ -229,7 +229,7 @@
             <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
         </li>
     </ul>
-    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 11-04-2025 20:03:39</span>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 29-04-2025 01:08:49</span>
     <br style="clear:left"/>
 </div>
     <div class="clr"></div>
@@ -329,48 +329,48 @@
                     <td>
                         <i class="bi bi-flag-fill"></i> Tests Started
                     </td>
-                    <td>Apr 11, 2025 19:07:30</td>
+                    <td>Apr 28, 2025 23:55:06</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stop-circle"></i> Tests
                         Finished
                     </td>
-                    <td>Apr 11, 2025 19:18:48</td>
+                    <td>Apr 29, 2025 00:09:53</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stopwatch"></i> Total
                         Duration
                     </td>
-                    <td> 11m 17s</td>
+                    <td> 14m 46s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-trophy"></i> Fastest Test
                     </td>
-                    <td>28s</td>
+                    <td>48s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-skip-start"></i> Slowest
                         Test
                     </td>
-                    <td> 1m 25s</td>
+                    <td> 1m 42s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stopwatch"></i> Average
                         Execution Time
                     </td>
-                    <td>56s</td>
+                    <td> 1m 13s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stopwatch-fill"></i> Total
                         Execution Time
                     </td>
-                    <td> 11m 14s</td>
+                    <td> 14m 44s</td>
                 </tr>
                 </tbody>
             </table>
@@ -409,7 +409,7 @@
 When User clicks on Create Product Group
 And Enters the new Product group name
 | Product Group Name |
-| Test_Automation_PG |
+| Test{Automation{PG |
 And Select the Organisation Name
 | Organisation Name |
 | All |
@@ -442,7 +442,7 @@ And verifies the Product Group
 Given User is on the Dashboard page and navigate to Product Group
 When User clicks on search for the product group to update
 | Product group |
-| Test_Automation_PG |
+| Test{Automation{PG |
 And Clicks on update button
 And Clicks on ExpandAll button
 And User validates product lines are expanded
@@ -469,7 +469,7 @@ Given User is on the Dashboard page and navigate to Product Group
 When User clicks on Create Product Group
 And Enters the new Product group name
 | Product Group Name |
-| Test_Automation_Empty |
+| Test{Automation{Empty |
 And Select the Organisation Name
 | Organisation Name |
 | All |
@@ -609,9 +609,17 @@ Then User validated product group listing screen
                                                                                                 </div>
                                                                                                 <div class="progress-bar"
                                                                                                      role="progressbar"
-                                                                                                     style="width: 33.333333%; background-color: #fd938e"
-                                                                                                     aria-valuenow="3"
-                                                                                                     title="33% failure"
+                                                                                                     style="width: 11.111111%; background-color: #a5c7ed"
+                                                                                                     aria-valuenow="1"
+                                                                                                     title="11% pending"
+                                                                                                     aria-valuemin="0"
+                                                                                                     aria-valuemax="100">
+                                                                                                </div>
+                                                                                                <div class="progress-bar"
+                                                                                                     role="progressbar"
+                                                                                                     style="width: 22.222222%; background-color: #fd938e"
+                                                                                                     aria-valuenow="2"
+                                                                                                     title="22% failure"
                                                                                                      aria-valuemin="0"
                                                                                                      aria-valuemax="100">
                                                                                                 </div>
@@ -646,7 +654,7 @@ Then User validated product group listing screen
                                                                             <a href="a0ace456df350117335ad374e8d62c0d8c978db868ea1469e0c5ba32aac965ea.html"><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> Assertion error</a>
                                                                         </td>
                                                                         <td><span
-                                                                                    class="badge failure-badge">4</span>
+                                                                                    class="badge failure-badge">3</span>
                                                                         </td>
                                                                     </tr>
                                                                     <tr>
@@ -654,12 +662,20 @@ Then User validated product group listing screen
                                                                             <a href="969603a654f469abaa0b1329f030558b68dfd26948a74e5667f38486a662316b.html"><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> Timeout exception</a>
                                                                         </td>
                                                                         <td><span
-                                                                                    class="badge failure-badge">3</span>
+                                                                                    class="badge failure-badge">2</span>
                                                                         </td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td class="failure-color top-list-title">
                                                                             <a href="c9f2a47f8f7373c1701ceee87cd2dc2cb9e226e45347eba6f246e3cc1dc78e8e.html"><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> Element should be invisible exception</a>
+                                                                        </td>
+                                                                        <td><span
+                                                                                    class="badge failure-badge">1</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td class="error-color top-list-title">
+                                                                            <a href="3111f09eab6414eeab6f970da5557409da235621b5ff2226adea1df608bf72e9.html"><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> Index out of bounds exception</a>
                                                                         </td>
                                                                         <td><span
                                                                                     class="badge failure-badge">1</span>
@@ -685,7 +701,7 @@ Then User validated product group listing screen
                                                                             <a href="d8a0147da849b88d2de0b919ef003eff675decf7e4ea10c80a10de40ebc35f33.html">Workflow for Product Group Validation</a>
                                                                         </td>
                                                                         <td>
-                                                                            <span class="badge failure-badge">55%</span>
+                                                                            <span class="badge failure-badge">44%</span>
                                                                         </td>
                                                                     </tr>
                                                                 </tbody>
@@ -731,7 +747,7 @@ Then User validated product group listing screen
                                     </span>
                                     </a>
                                     <a href="3c85a03ac57f67b2735be80bec7c9e3babfb29062ee5772898aaf1b4651a1f56.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 2577&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
@@ -741,7 +757,7 @@ Then User validated product group listing screen
                                     </span>
                                     </a>
                                     <a href="5114d76c450d1bfdd6dc981a3bd449fbde444b4fb4c623a84d807d3824d917db.html">
-                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#a5c7ed; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-2574&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
@@ -751,7 +767,7 @@ Then User validated product group listing screen
                                     </span>
                                     </a>
                                     <a href="4efa12a29bd6576605b7e3c7b7b76d30a3e5db8cd7ec01af01ad3803cb85b1f0.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-2575,&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
@@ -859,7 +875,7 @@ Then User validated product group listing screen
                         <i class="bi bi-stopwatch"></i> Total
                         Duration
                     </td>
-                    <td> 11m 17s</td>
+                    <td> 14m 46s</td>
                 </tr>
                 <tr scope="row">
                     <td>
@@ -869,7 +885,7 @@ Then User validated product group listing screen
                     <td>
                         <i class="bi bi-trophy"></i> Fastest Test
                     </td>
-                    <td>28s</td>
+                    <td>48s</td>
                 </tr>
                 <tr scope="row">
                     <td>
@@ -880,30 +896,30 @@ Then User validated product group listing screen
                         <i class="bi bi-skip-start"></i> Slowest
                         Test
                     </td>
-                    <td> 1m 25s</td>
+                    <td> 1m 42s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-flag-fill"></i> Tests Started
                     </td>
-                    <td>Apr 11, 2025 19:07:30</td>
+                    <td>Apr 28, 2025 23:55:06</td>
                     <td>
                         <i class="bi bi-stopwatch"></i> Average
                         Execution Time
                     </td>
-                    <td>56s</td>
+                    <td> 1m 13s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stop-circle"></i> Tests
                         Finished
                     </td>
-                    <td>Apr 11, 2025 19:18:48</td>
+                    <td>Apr 29, 2025 00:09:53</td>
                     <td>
                         <i class="bi bi-stopwatch-fill"></i> Total
                         Execution Time
                     </td>
-                    <td> 11m 14s</td>
+                    <td> 14m 44s</td>
                 </tr>
                 </tbody>
             </table>
@@ -943,7 +959,7 @@ And User enters the Product group name
 
 | Product Group Name |
 |---|
-| Test_Automation_Empty_TBD |
+| Test{Automation{Empty{TBD |
 
 And Select the Organisation Name
 
@@ -983,8 +999,8 @@ And Click on Submit
 And verifies the Product Group created notification pop up
 And verifies the Product Group
 </td>
-                                                                        <td data-order="1744378650">19:07:30</td>
-                                                                        <td>39s 568ms</td>
+                                                                        <td data-order="1745864706">23:55:06</td>
+                                                                        <td>57s 696ms</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
                                                                                     style="display:none">FAILURE</span>
                                                                         </td>
@@ -1005,7 +1021,7 @@ Then User clicks on search for the product group to update
 
 | Product group |
 |---|
-| Test_Automation_Empty_TBD |
+| Test{Automation{Empty{TBD |
 
 Then User clicks on PG delete button
 And verifies the Product Group deleted notification pop up
@@ -1018,8 +1034,8 @@ And User clicks on search for the product group to update
 
 And User validates no record found
 </td>
-                                                                        <td data-order="1744378690">19:08:10</td>
-                                                                        <td>37s 987ms</td>
+                                                                        <td data-order="1745864764">23:56:04</td>
+                                                                        <td>56s 358ms</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
                                                                                     style="display:none">ERROR</span>
                                                                         </td>
@@ -1041,7 +1057,7 @@ And User enters the Product group name
 
 | Product Group Name |
 |---|
-| Test_Automation_Empty_TBD |
+| Test{Automation{Empty{TBD |
 
 And Select the Organisation Name
 
@@ -1102,7 +1118,7 @@ Then User clicks on search for the product group to update
 
 | Product group |
 |---|
-| TeSt_AutoMation_EmPty_TBD |
+| TeSt{AutoMation{EmPty{TBD |
 
 Then User clicks on PG delete button
 And verifies the Product Group deleted notification pop up
@@ -1156,8 +1172,8 @@ Then User clicks on search for the product group to update
 Then User clicks on PG delete button
 And verifies the Product Group deleted notification pop up
 </td>
-                                                                        <td data-order="1744378729">19:08:49</td>
-                                                                        <td>1m 14s</td>
+                                                                        <td data-order="1745864821">23:57:01</td>
+                                                                        <td>1m 30s</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
                                                                                     style="display:none">FAILURE</span>
                                                                         </td>
@@ -1179,7 +1195,7 @@ And Enters the new Product group name
 
 | Product Group Name |
 |---|
-| Test_Automation_PG |
+| Test{Automation{PG |
 
 And Select the Organisation Name
 
@@ -1239,8 +1255,8 @@ And Click on Submit
 And verifies the Product Group created notification pop up
 And verifies the Product Group
 </td>
-                                                                        <td data-order="1744378803">19:10:03</td>
-                                                                        <td>1m 9s</td>
+                                                                        <td data-order="1745864911">23:58:31</td>
+                                                                        <td>1m 30s</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
                                                                                     style="display:none">SUCCESS</span>
                                                                         </td>
@@ -1261,15 +1277,15 @@ When User clicks on search for the product group to update
 
 | Product group |
 |---|
-| Test_Automation_PG |
+| Test{Automation{PG |
 
 And Clicks on update button
 And Clicks on ExpandAll button
 And User validates product lines are expanded
 And User validates CollapseAll button
 </td>
-                                                                        <td data-order="1744378872">19:11:12</td>
-                                                                        <td>37s 916ms</td>
+                                                                        <td data-order="1745865001">00:00:01</td>
+                                                                        <td>55s 190ms</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
                                                                                     style="display:none">SUCCESS</span>
                                                                         </td>
@@ -1319,8 +1335,8 @@ And Clicks on ExpandAll button
 And User validates product lines are expanded
 And User validates CollapseAll button
 </td>
-                                                                        <td data-order="1744378910">19:11:50</td>
-                                                                        <td>37s 173ms</td>
+                                                                        <td data-order="1745865056">00:00:56</td>
+                                                                        <td>55s 856ms</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
                                                                                     style="display:none">FAILURE</span>
                                                                         </td>
@@ -1342,7 +1358,7 @@ And Enters the new Product group name
 
 | Product Group Name |
 |---|
-| Test_Automation_Empty |
+| Test{Automation{Empty |
 
 And Select the Organisation Name
 
@@ -1377,8 +1393,8 @@ And User validates ExpandAll button
 And User clicks on Delete icon
 And User validates warning message
 </td>
-                                                                        <td data-order="1744378948">19:12:28</td>
-                                                                        <td>53s 956ms</td>
+                                                                        <td data-order="1745865112">00:01:52</td>
+                                                                        <td>1m 11s</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
                                                                                     style="display:none">SUCCESS</span>
                                                                         </td>
@@ -1471,13 +1487,13 @@ Then User clicks on Preview & Submit tab
 Then User Final Preview & Submit the Document
 Then User waits for some time, refreshes the page and validates the status
 </td>
-                                                                        <td data-order="1744379002">19:13:22</td>
-                                                                        <td>1m 25s</td>
+                                                                        <td data-order="1745865184">00:03:04</td>
+                                                                        <td>1m 42s</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
                                                                                     style="display:none">ERROR</span>
                                                                         </td>
                                                                     </tr>
-                                                                    <tr class="scenario-result ERROR">
+                                                                    <tr class="scenario-result PENDING">
                                                                         <td>
                                                                                 <a href="d8a0147da849b88d2de0b919ef003eff675decf7e4ea10c80a10de40ebc35f33.html">Workflow for Product Group Validation</a>
                                                                         </td>
@@ -1535,13 +1551,13 @@ Then User clicks on Expand Icon
 Then User validates CollapseAll button
 Then User clicks on Next button
 </td>
-                                                                        <td data-order="1744379087">19:14:47</td>
-                                                                        <td>1m 25s</td>
-                                                                        <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
-                                                                                    style="display:none">ERROR</span>
+                                                                        <td data-order="1745865286">00:04:46</td>
+                                                                        <td>1m 39s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-hourglass-top pending-icon ' title='PENDING'></i></a> <span
+                                                                                    style="display:none">PENDING</span>
                                                                         </td>
                                                                     </tr>
-                                                                    <tr class="scenario-result FAILURE">
+                                                                    <tr class="scenario-result ERROR">
                                                                         <td>
                                                                                 <a href="d8a0147da849b88d2de0b919ef003eff675decf7e4ea10c80a10de40ebc35f33.html">Workflow for Product Group Validation</a>
                                                                         </td>
@@ -1570,10 +1586,10 @@ Then User clicks on Preview & Submit tab
 Then User Final Preview & Submit the Document
 Then User waits for some time, refreshes the page and validates the status
 </td>
-                                                                        <td data-order="1744379173">19:16:13</td>
-                                                                        <td>53s 150ms</td>
-                                                                        <td><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
-                                                                                    style="display:none">FAILURE</span>
+                                                                        <td data-order="1745865385">00:06:25</td>
+                                                                        <td>1m 8s</td>
+                                                                        <td><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon ' title='ERROR'></i></a> <span
+                                                                                    style="display:none">ERROR</span>
                                                                         </td>
                                                                     </tr>
                                                                     <tr class="scenario-result FAILURE">
@@ -1616,8 +1632,8 @@ Then Clicks on ExpandAll button
 And User validates product lines are expanded
 And User validates CollapseAll button
 </td>
-                                                                        <td data-order="1744379226">19:17:06</td>
-                                                                        <td>1m 13s</td>
+                                                                        <td data-order="1745865454">00:07:34</td>
+                                                                        <td>1m 31s</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
                                                                                     style="display:none">FAILURE</span>
                                                                         </td>
@@ -1635,8 +1651,8 @@ And User validates CollapseAll button
                                                                         <td>Given User is on the Dashboard page and navigate to Product Group
 Then User validated product group listing screen
 </td>
-                                                                        <td data-order="1744379299">19:18:19</td>
-                                                                        <td>28s 811ms</td>
+                                                                        <td data-order="1745865544">00:09:04</td>
+                                                                        <td>48s 374ms</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> <span
                                                                                     style="display:none">SUCCESS</span>
                                                                         </td>
@@ -1694,7 +1710,7 @@ Then User validated product group listing screen
                                     </span>
                                     </a>
                                     <a href="3c85a03ac57f67b2735be80bec7c9e3babfb29062ee5772898aaf1b4651a1f56.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> 2577&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
@@ -1704,7 +1720,7 @@ Then User validated product group listing screen
                                     </span>
                                     </a>
                                     <a href="5114d76c450d1bfdd6dc981a3bd449fbde444b4fb4c623a84d807d3824d917db.html">
-                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#a5c7ed; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-2574&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
@@ -1714,7 +1730,7 @@ Then User validated product group listing screen
                                     </span>
                                     </a>
                                     <a href="4efa12a29bd6576605b7e3c7b7b76d30a3e5db8cd7ec01af01ad3803cb85b1f0.html">
-                                    <span class="tag-badge badge" style="background-color:#fd938e; margin:1em;padding:4px;">
+                                    <span class="tag-badge badge" style="background-color:#fe6c2d; margin:1em;padding:4px;">
                                         <i class="bi bi-tag-fill"></i> TC-2575,&nbsp;&nbsp;&nbsp;1
                                     </span>
                                     </a>
@@ -1848,7 +1864,7 @@ Then User validated product group listing screen
             datasets: [{
                 label: 'Test Results',
                 fill: false,
-                data: [4,0,0,0,0,5,3,0],
+                data: [4,1,0,0,0,4,3,0],
                 backgroundColor: ['rgba(153,204,51,0.5)','rgba(165, 199, 238, 0.5)','rgba(168, 168, 168, 0.5)','rgba(238, 224, 152, 0.75)','rgba(255, 153, 102, 0.5)','rgba(255, 22, 49, 0.5)','rgba(255, 97, 8, 0.5)','rgba(255, 104, 255, 0.5)','rgba(83, 50, 168, 0.5)'],
                 borderColor: ['rgba(153,204,51,1)','rgba(165, 199, 238, 1)','rgba(168, 168, 168, 1)','rgba(238, 224, 152, 1)','rgba(255, 153, 102, 1)','rgba(255, 22, 49, 1)','rgba(255, 97, 8, 1)','rgba(255, 104, 255, 1)','rgba(83, 50, 168, 1)'],
                 borderWidth: 1,
@@ -1944,7 +1960,7 @@ Then User validated product group listing screen
             datasets: [
                 {
                     label: 'Automated',
-                    data: [4,0,0,0,0,5,3,0],
+                    data: [4,1,0,0,0,4,3,0],
                     backgroundColor: ['rgba(153,204,51,0.5)','rgba(165, 199, 238, 0.5)','rgba(168, 168, 168, 0.5)','rgba(238, 224, 152, 0.75)','rgba(255, 153, 102, 0.5)','rgba(255, 22, 49, 0.5)','rgba(255, 97, 8, 0.5)','rgba(255, 104, 255, 0.5)','rgba(83, 50, 168, 0.5)'],
                     borderColor: ['rgba(153,204,51,1)','rgba(165, 199, 238, 1)','rgba(168, 168, 168, 1)','rgba(238, 224, 152, 1)','rgba(255, 153, 102, 1)','rgba(255, 22, 49, 1)','rgba(255, 97, 8, 1)','rgba(255, 104, 255, 1)','rgba(83, 50, 168, 1)'],
                     borderWidth: 1
@@ -2027,7 +2043,7 @@ Then User validated product group listing screen
             datasets: [{
                 label: 'Number of tests per duration',
                 fill: false,
-                data: ['0','0','1','6','5','0','0','0'],
+                data: ['0','0','0','5','7','0','0','0'],
                 backgroundColor: 'rgba(83, 146, 255,0.5)',
                 borderColor: 'rgba(83, 146, 255, 1)',
             }]
@@ -2103,6 +2119,11 @@ Then User validated product group listing screen
                 title: 'Validation of USP rider flow',
                 result: 'SUCCESS',
                 link: "#"
+            },
+            {
+                title: 'Workflow for Create and Cancel Document FrameWork',
+                result: 'SUCCESS',
+                link: "1c637f40ae80fd9d005c8c19c047b287302e2d192dd7f717ab852811ceccc50d.html"
             },
             {
                 title: 'Workflow for Basic filtering of Document page',
@@ -2290,6 +2311,7 @@ Then User validated product group listing screen
                 'Workflow for Product Group Validation',
                 'Validation of Total Record count on Organisation',
                 'Validation of USP rider flow',
+                'Workflow for Create and Cancel Document FrameWork',
                 'Workflow for Basic filtering of Document page',
                 'Workflow for Create,Edit,Delete Document FrameWork (Uses MR @DraftDF)',
                 'Expand All Functionality in Product Group - this script should run after DMS-1750',
@@ -2330,42 +2352,42 @@ Then User validated product group listing screen
             datasets: [
                 {
                     label: ['Passing Tests'],
-                    data: [4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(153,204,51,0.5)' ]
                 },
                 {
                     label: ['Pending Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(165, 199, 238, 0.5)' ]
                 },
                 {
                     label: ['Ignored Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(168, 168, 168, 0.5)' ]
                 },
                 {
                     label: ['Skipped Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(238, 224, 152, 0.75)' ]
                 },
                 {
                     label: ['Aborted Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(255, 153, 102, 0.5)' ]
                 },
                 {
                     label: ['Failed Tests'],
-                    data: [3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(255, 22, 49, 0.5)' ]
                 },
                 {
                     label: ['Errors'],
-                    data: [2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(255, 97, 8, 0.5)' ]
                 },
                 {
                     label: ['Compromised Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(255, 104, 255, 0.5)' ]
                 },
             ]

@@ -585,7 +585,7 @@ public class DMS_1548_PageObject extends PageObject {
                 WebElement filterA = getDriver().findElement(By.xpath("//th[text()='" + f + "']//div/input"));
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 JavascriptExecutor jsExecutor = (JavascriptExecutor) getDriver();
-                jsExecutor.executeScript("arguments[0].scrollIntoView(true);", filterA);
+                jsExecutor.executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterA);
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 jsExecutor.executeScript("window.scrollBy(0, 500);");
                 jsExecutor.executeScript("document.querySelector(\".document-listing.conditional-scrollable\").scrollLeft=10000");
@@ -657,7 +657,7 @@ public class DMS_1548_PageObject extends PageObject {
                 WebElement filterA = getDriver().findElement(By.xpath("//th[text()='" + f + "']//div/input"));
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 JavascriptExecutor jsExecutor = (JavascriptExecutor) getDriver();
-                jsExecutor.executeScript("arguments[0].scrollIntoView(true);", filterA);
+                jsExecutor.executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterA);
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 jsExecutor.executeScript("window.scrollBy(0, 500);");
                 jsExecutor.executeScript("document.querySelector(\".document-listing.conditional-scrollable\").scrollLeft=10000");

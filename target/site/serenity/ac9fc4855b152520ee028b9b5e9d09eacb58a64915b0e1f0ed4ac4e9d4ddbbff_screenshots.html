@@ -155,7 +155,7 @@
             <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
         </li>
     </ul>
-    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 11-04-2025 19:37</span>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 29-04-2025 00:35</span>
     <br style="clear:left"/>
 </div>
 
@@ -196,7 +196,7 @@
                             </p>
                             <p class="tag">
                                 <span class="badge tag-badge" style="background:default;"
-                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="34658a1663fcf042bd7acb3325affbe4e647c8acd84d0228be2f52e1381e61b9.html">10 To 30 Seconds
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="5698da923f295f46ce5ab64ced2311fc60caa4e36b32112606d3adcfdce3f60b.html">30 To 60 Seconds
                                         (Duration)
                                 </a>
                                 </span>
@@ -215,9 +215,9 @@
                 <table class="outcome-header">
                     <tr>
                         <td colspan="2" class="test-title-bar">
-                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon fa-2x' title='SUCCESS'></i></a></span>
+                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon fa-2x' title='ERROR'></i></a></span>
                             <span class="test-case-title">
-                                <span class="success-color">Validate default value of PB dropdown should be 10
+                                <span class="error-color">Validate default value of PB dropdown should be 10
                                     <span class="related-issue-title"></span>
                                 </span>
                             </span>
@@ -234,12 +234,48 @@
 
     <div id="beforetable"></div>
     <div id="contenttilttle">
+            <div class="screenshotFailure panel panel-danger">
+    <div style="display:block">
+        <div class="table">
+            <div class="row">
+                <div class="col-sm-10" style="padding-left:1.5em; padding-top:0.5em; padding-bottom:0.5em;">
+                    <span class="error-message error-message-title">Null pointer exception</span>
+                </div>
+                <div class="col-sm-2">
+                    <a class="btn btn-warning details-button" data-toggle="collapse" href="#stacktraceModal-overall"
+                       role="button" aria-expanded="false" aria-controls="multiCollapseExample1"><i class="bi bi-eye"></i> More details</a>
+                </div>
+             </div>
+        </div>
+    <div>
+
+    <!-- Details Section -->
+    <div class="row stacktrace-details">
+      <div class="col">
+        <div class="collapse multi-collapse" id="stacktraceModal-overall">
+            <div class="card">
+                <div class="card-header">
+                    <h4>java.lang.NullPointerException </h4>
+                </div>
+                <div class="card-body">
+                    <div>
+                        <pre>PageObjects.DMS_PHASE2PageObject.DMS_2204_PageObject.check_default_list_under_PB_dropdown(DMS_2204_PageObject.java:213)<br />stepDefinations.DMS_Phase2Step.DMS_2204_Step.verifyPBDropdownDefaultList(DMS_2204_Step.java:128)<br />✽.Verify PB dropdown default list(file:///C:/Users/PawanKumar/Documents/GitHub/dms-automation/src/test/resources/features/USP%20Rider/USP_rider_validation.feature:15)<br /></pre>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+                    <div class="panel-body">
+                        <a href="pagesource6925800927376951623.html" target="_blank" class="btn btn-info">HTML Source</a>
+                    </div>
+            </div>
         <div class="slider-wrapper theme-default">
             <div id="slider">
-                <img src="f9336c95699b4d0a8056a5831bda8ddc31e63f0b91607727548ac6ed4c5ce4c2.png" title=" Given Click on USP rider template tab under Groups &amp; Template tab" width="0"/>
-                <img src="46b32e3507b49653bec8a8c3982582c6e6ed0d2d4011378b23a445525ab4466d.png" title=" Given Click on USP rider template tab under Groups &amp; Template tab (completed)" width="0"/>
+                <img src="66ff4dd753fa7b7b1fceaf795fb5f88fa8375f2a80283f34c2bf56db8e1dec78.png" title=" Given Click on USP rider template tab under Groups &amp; Template tab" width="0"/>
+                <img src="08ab2f59050507a0ea1f430ff549c89cd2ba2bcd4204c3891f512b4157afba35.png" title=" Given Click on USP rider template tab under Groups &amp; Template tab (completed)" width="0"/>
 
-                <img src="1f28f19f4d2fe4fe5e10651f832628f8d53265eff929f68141751df2cba42a48.png" title=" Then Verify PB dropdown default list: <span class='success-color'>SUCCESS</span>" width="0"/>
+                <img src="50faf144fa81a6d7879a1ee12efd38f0c51d605b8c77d43445347f3bcb78f6fa.png" title=" Then Verify PB dropdown default list: <span class='error-color'>ERROR</span>" width="0"/>
             </div>
         </div>
 

@@ -155,7 +155,7 @@
             <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
         </li>
     </ul>
-    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 11-04-2025 18:21</span>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 28-04-2025 22:50</span>
     <br style="clear:left"/>
 </div>
 
@@ -286,9 +286,9 @@
                 <table class="outcome-header">
                     <tr>
                         <td colspan="2" class="test-title-bar">
-                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon fa-2x' title='FAILURE'></i></a></span>
+                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon fa-2x' title='ERROR'></i></a></span>
                             <span class="test-case-title">
-                                <span class="failing-color">Validating General Terms date in DF
+                                <span class="error-color">Validating General Terms date in DF
                                     <span class="related-issue-title"></span>
                                 </span>
                             </span>
@@ -310,7 +310,7 @@
         <div class="table">
             <div class="row">
                 <div class="col-sm-10" style="padding-left:1.5em; padding-top:0.5em; padding-bottom:0.5em;">
-                    <span class="error-message error-message-title">Assertion error</span>
+                    <span class="error-message error-message-title">Timeout exception: Expected condition failed: waiting for DocumentSingleEditPageObject.editIcon to be displayed (tried for 5 second(s) with 100 milliseconds interval)Build info: version: '4.21.0', revision: '79ed462ef4'System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'Driver info: driver.version: unknownBuild info: version: '4.21.0', revision: '79ed462ef4'System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'Driver info: driver.version: unknown</span>
                 </div>
                 <div class="col-sm-2">
                     <a class="btn btn-warning details-button" data-toggle="collapse" href="#stacktraceModal-overall"
@@ -326,37 +326,28 @@
         <div class="collapse multi-collapse" id="stacktraceModal-overall">
             <div class="card">
                 <div class="card-header">
-                    <h4>java.lang.AssertionError </h4>
+                    <h4>org.openqa.selenium.TimeoutException </h4>
                 </div>
                 <div class="card-body">
                     <div>
-                        <pre>stepDefinations.DocumentFramework.DocumentFrameworkCreateNewStep.GeneralTermsNotification(DocumentFrameworkCreateNewStep.java:303)<br />✽.validate General Terms saved successfully message is displayed(file:///C:/DMSFramework/dms-automation/src/test/resources/features/DocumentFramework/GeneralTermsValidation.feature:19)<br /></pre>
+                        <pre>PageObjects.Documents.DocumentSingleEditPageObject.click_edit_icon(DocumentSingleEditPageObject.java:310)<br />stepDefinations.Document.DocumentSingleEditStep.user_clicks_on_Edit_icon(DocumentSingleEditStep.java:177)<br /></pre>
                     </div>
 
                 </div>
             </div>
         </div>
     </div>
-                    <div class="panel-body">
-                        <a href="pagesource10142392464412961285.html" target="_blank" class="btn btn-info">HTML Source</a>
-                    </div>
             </div>
         <div class="slider-wrapper theme-default">
             <div id="slider">
-                <img src="a23ed38129e7c8fe3867bbeffba5727e7c9e844e39c5bc650bf4630b1b281ecf.png" title=" Given User is on Document Framework Page" width="0"/>
-                <img src="012ce4d5cdfcb72fba5d37aca3917f2a5d670ee86bd0b1f29398f51141d61e18.png" title=" Given User is on Document Framework Page (completed)" width="0"/>
-                <img src="c6a38d77494458ba98f56f6e4f50e8ad312f9a35c1f9abed70096cc6c8f5a399.png" title=" And user will select Column Values on Document Framework screen
+                <img src="1896af811f54cddd8d974ec75d8e0e964b5ce12f52e93d98254a84346bb312bb.png" title=" Given User is on Document Framework Page" width="0"/>
+                <img src="135aae2749b2825977d476058f66b97fb458af106ffa0c16207d11337afea81d.png" title=" Given User is on Document Framework Page (completed)" width="0"/>
+                <img src="ba756349ad39002bcd95c48c91b9b2dc6c526ffc5fde2da04d3db6491924bbc3.png" title=" And user will select Column Values on Document Framework screen
 | Column Name | value |
 | PB Name | Osttra |
 | EB Name | ABC ARBITRAGE |" width="0"/>
-                <img src="58e83c00a1539ee8ad33b99867f40b9dde3880e7d4e13e02c62123b003e41392.png" title=" And user clicks on Document Edit icon" width="0"/>
-                <img src="9d4f9552bac1766095542cd9be40a1ff49e4a0b3bc049cb44fdcfb74afc0bbe4.png" title=" Then User clicks on Next button" width="0"/>
-                <img src="db5702641092950730cf2236378f5394624ff7bb060be9fd7eec4f9c224f8502.png" title=" And User clicks on General Terms Tab" width="0"/>
-                <img src="a144e3f26cd757891aa946dbe321ee83bcd170c28aeaa94f89ce9d3994bad768.png" title=" Then User validates ISDA dates is visible and select random date" width="0"/>
-                <img src="c13b101fb569ca4e6e3417d128885b5df7db12f8212aa0cf960fc4a4b3545805.png" title=" Then User validates MasterAgreement dates is visible and select random date" width="0"/>
-                <img src="8a75995aa40cc11d7261b0907f8dd4cd953774aaad4aa0ad74ff4b704dedd43a.png" title=" Then User clicks on Save As Draft button" width="0"/>
 
-                <img src="4e1a6573e07052a3a865b5013a0bd103afac9044b7e3a2a976293e6fc72529bd.png" title=" And validate General Terms saved successfully message is displayed: <span class='failing-color'>FAILURE</span>" width="0"/>
+                <img src="ba756349ad39002bcd95c48c91b9b2dc6c526ffc5fde2da04d3db6491924bbc3.png" title=" And user clicks on Document Edit icon: <span class='error-color'>ERROR</span>" width="0"/>
             </div>
         </div>
 

@@ -1,17 +1,11 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="3" name="Notifications for Document FrameWork actions" skipped="0" tests="4" time="281.76" timestamp="2025-04-11 06:25:33"><testcase name="Validate if restriction is created and in Draft state then the in app notification is send"><failure message="Expected enabled element was not enabled&#10;Build info: version: '4.21.0', revision: '79ed462ef4'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'&#10;Driver info: driver.version: unknown" type="net.thucydides.core.webdriver.exceptions.ElementShouldBeEnabledException">Expected enabled element was not enabled
-Build info: version: '4.21.0', revision: '79ed462ef4'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
-Driver info: driver.version: unknown</failure><system-err>Expected enabled element was not enabled
-Build info: version: '4.21.0', revision: '79ed462ef4'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
-Driver info: driver.version: unknown&#13;
-Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.Document.DocumentCreateNewPageStep.User_clicks_on_enforcement_rules_tab_on_document_template_update_screen(DocumentCreateNewPageStep.java:192)&#13;
-✽.User clicks on enforcement rules tab for DF(file:///C:/DMSFramework/dms-automation/src/test/resources/features/DocumentFramework/Notification_and_validating_DF.feature:18)&#13;
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="1" failures="2" name="Notifications for Document FrameWork actions" skipped="0" tests="4" time="403.25" timestamp="2025-04-28 10:53:49"><testcase name="Validate if restriction is created and in Draft state then the in app notification is send"><failure type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.GeneralFeatures.NotificationValidationPageStep.User_will_check_the_notification_for_approved_DF(NotificationValidationPageStep.java:157)&#13;
+✽.User is able to check the notification for approved DF(file:///C:/Users/PawanKumar/Documents/GitHub/dms-automation/src/test/resources/features/DocumentFramework/Notification_and_validating_DF.feature:23)&#13;
 </system-err></testcase><testcase name="Validate if restriction is edited then the in app notification is send &amp; no Notification for expired"><failure type="java.lang.AssertionError"/><system-err>null&#13;
 Ostra.DMS@1.0.0-SNAPSHOT/PageObjects.Documents.DocumentPageObject.confirmation_popup_actingas(DocumentPageObject.java:371)&#13;
 Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.GeneralFeatures.NotificationValidationPageStep.User_will_select_acting_as_and_click_submit(NotificationValidationPageStep.java:124)&#13;
-✽.User will select acting as for edit document(file:///C:/DMSFramework/dms-automation/src/test/resources/features/DocumentFramework/Notification_and_validating_DF.feature:34)&#13;
-</system-err></testcase><testcase name="Validate clicking on Restriction Version ID of Expired &amp; Draft Restriction on Restriction listing screen"><failure type="java.lang.AssertionError"/><system-err>null&#13;
-Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.DocumentFramework.DocumentFrameworkCreateNewStep.click_on_DF_preview(DocumentFrameworkCreateNewStep.java:141)&#13;
-✽.User clicks on Preview of DF(file:///C:/DMSFramework/dms-automation/src/test/resources/features/DocumentFramework/Notification_and_validating_DF.feature:52)&#13;
+✽.User will select acting as for edit document(file:///C:/Users/PawanKumar/Documents/GitHub/dms-automation/src/test/resources/features/DocumentFramework/Notification_and_validating_DF.feature:34)&#13;
+</system-err></testcase><testcase name="Validate clicking on Restriction Version ID of Expired &amp; Draft Restriction on Restriction listing screen"><error type="java.lang.AssertionError"/><system-err>null&#13;
+Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.DocumentFramework.DocumentFrameworkCreateNewStep.click_on_DF_preview(DocumentFrameworkCreateNewStep.java:173)&#13;
+✽.User clicks on Preview of DF(file:///C:/Users/PawanKumar/Documents/GitHub/dms-automation/src/test/resources/features/DocumentFramework/Notification_and_validating_DF.feature:52)&#13;
 </system-err></testcase><testcase name="Resetting the above data"/></testsuite>

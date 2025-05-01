@@ -56,7 +56,7 @@ public class Hooks extends PageObject {
 //        for (Cookie cookie : cookies) {
 //            getDriver().manage().addCookie(cookie);
 //        }
-        withAction().pause(Duration.ofSeconds(10)).build().perform();
+        withAction().pause(Duration.ofSeconds(20)).build().perform();
 //        getDriver().navigate().refresh();
 //        withAction().pause(Duration.ofSeconds(3)).build().perform();
 //

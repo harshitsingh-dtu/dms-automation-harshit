@@ -114,9 +114,9 @@ public class ApprovalAgreementCreateStep extends PageObject {
     public void List_of_Approvers_Required() {
         Assert.assertTrue(approvalAgreementCreatePageObject.getPBApproversCount().isVisible());
         approvalAgreementCreatePageObject.getPBApproversCount().click();
-        Assert.assertEquals("123",approvalAgreementCreatePageObject.getListOfApproversCount().getText());
+        Assert.assertTrue(approvalAgreementCreatePageObject.getListOfApproversCount().getText().equalsIgnoreCase("1\n2\n3"));
         approvalAgreementCreatePageObject.getEBApproversCount().click();
-        Assert.assertEquals("123",approvalAgreementCreatePageObject.getListOfApproversCount().getText());
+        Assert.assertTrue(approvalAgreementCreatePageObject.getListOfApproversCount().getText().equalsIgnoreCase("1\n2\n3"));
     }
     @When("User validates the entering more than 3 approvers shows No Option")
     public void Invalid_Approvers_Required(String Count) {

@@ -229,7 +229,7 @@
             <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
         </li>
     </ul>
-    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 11-04-2025 20:03:42</span>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 29-04-2025 01:08:51</span>
     <br style="clear:left"/>
 </div>
     <div class="clr"></div>
@@ -329,48 +329,48 @@
                     <td>
                         <i class="bi bi-flag-fill"></i> Tests Started
                     </td>
-                    <td>Apr 11, 2025 18:30:16</td>
+                    <td>Apr 28, 2025 23:00:33</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stop-circle"></i> Tests
                         Finished
                     </td>
-                    <td>Apr 11, 2025 18:30:50</td>
+                    <td>Apr 28, 2025 23:01:26</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stopwatch"></i> Total
                         Duration
                     </td>
-                    <td>33s</td>
+                    <td>52s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-trophy"></i> Fastest Test
                     </td>
-                    <td>33s</td>
+                    <td>52s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-skip-start"></i> Slowest
                         Test
                     </td>
-                    <td>33s</td>
+                    <td>52s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stopwatch"></i> Average
                         Execution Time
                     </td>
-                    <td>33s</td>
+                    <td>52s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stopwatch-fill"></i> Total
                         Execution Time
                     </td>
-                    <td>33s</td>
+                    <td>52s</td>
                 </tr>
                 </tbody>
             </table>
@@ -418,6 +418,26 @@ And user will select Column Values on Document Framework screen
 | EB Name | Osttra |
 Then User clicks on edit icon
 Then User will use drag and drop PB1 to approval Seq 1 in DF
+Then User clicks on Next button
+And User clicks on Auth Scope Tab
+Then User Add Asset Class, Product Family, Product to the Auth Scope
+| Asset Class | Product Family | Product |
+| FX | Volatility | Volatility Swap |
+And Click on + Add currencies
+And User will search for the currency and select them
+| currency list |
+| AED |
+| CLF |
+| COP |
+| CRC |
+| ISK |
+* User will input Auth Tenor value
+| Auth Value |
+| 3 |
+* User will select tenor in Auth Tenor
+| Auth Tenor |
+| Years |
+And User clicks on Add Auth Line
 Then User clicks on Next button
 And User clicks on Preview & Submit tab
 Then User Final Preview & Submit the Document
@@ -597,7 +617,7 @@ Then Check if User will be able to see notification for Rejecting the document
                         <i class="bi bi-stopwatch"></i> Total
                         Duration
                     </td>
-                    <td>33s</td>
+                    <td>52s</td>
                 </tr>
                 <tr scope="row">
                     <td>
@@ -607,7 +627,7 @@ Then Check if User will be able to see notification for Rejecting the document
                     <td>
                         <i class="bi bi-trophy"></i> Fastest Test
                     </td>
-                    <td>33s</td>
+                    <td>52s</td>
                 </tr>
                 <tr scope="row">
                     <td>
@@ -618,30 +638,30 @@ Then Check if User will be able to see notification for Rejecting the document
                         <i class="bi bi-skip-start"></i> Slowest
                         Test
                     </td>
-                    <td>33s</td>
+                    <td>52s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-flag-fill"></i> Tests Started
                     </td>
-                    <td>Apr 11, 2025 18:30:16</td>
+                    <td>Apr 28, 2025 23:00:33</td>
                     <td>
                         <i class="bi bi-stopwatch"></i> Average
                         Execution Time
                     </td>
-                    <td>33s</td>
+                    <td>52s</td>
                 </tr>
                 <tr scope="row">
                     <td>
                         <i class="bi bi-stop-circle"></i> Tests
                         Finished
                     </td>
-                    <td>Apr 11, 2025 18:30:50</td>
+                    <td>Apr 28, 2025 23:01:26</td>
                     <td>
                         <i class="bi bi-stopwatch-fill"></i> Total
                         Execution Time
                     </td>
-                    <td>33s</td>
+                    <td>52s</td>
                 </tr>
                 </tbody>
             </table>
@@ -673,7 +693,7 @@ Then Check if User will be able to see notification for Rejecting the document
                                                                         </td>
                                                                         <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
                                                                         </td>
-                                                                        <td>22</td>
+                                                                        <td>30</td>
                                                                         <td>Given User is on Document Framework Page
 Then User creates a document framework through API
 
@@ -695,6 +715,42 @@ And user will select Column Values on Document Framework screen
 
 Then User clicks on edit icon
 Then User will use drag and drop PB1 to approval Seq 1 in DF
+Then User clicks on Next button
+And User clicks on Auth Scope Tab
+Then User Add Asset Class, Product Family, Product to the Auth Scope
+
+
+| Asset Class | Product Family | Product |
+|---|---|---|
+| FX | Volatility | Volatility Swap |
+
+And Click on + Add currencies
+And User will search for the currency and select them
+
+
+| currency list |
+|---|
+| AED |
+| CLF |
+| COP |
+| CRC |
+| ISK |
+
+* User will input Auth Tenor value
+
+
+| Auth Value |
+|---|
+| 3 |
+
+* User will select tenor in Auth Tenor
+
+
+| Auth Tenor |
+|---|
+| Years |
+
+And User clicks on Add Auth Line
 Then User clicks on Next button
 And User clicks on Preview & Submit tab
 Then User Final Preview & Submit the Document
@@ -729,8 +785,8 @@ And User refreshes the browser
 And Click on notification bell icon
 Then Check if User will be able to see notification for Rejecting the document
 </td>
-                                                                        <td data-order="1744376416">18:30:16</td>
-                                                                        <td>33s 876ms</td>
+                                                                        <td data-order="1745861433">23:00:33</td>
+                                                                        <td>52s 673ms</td>
                                                                         <td><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon ' title='FAILURE'></i></a> <span
                                                                                     style="display:none">FAILURE</span>
                                                                         </td>
@@ -1129,6 +1185,11 @@ Then Check if User will be able to see notification for Rejecting the document
                 link: "#"
             },
             {
+                title: 'Workflow for Create and Cancel Document FrameWork',
+                result: 'SUCCESS',
+                link: "1c637f40ae80fd9d005c8c19c047b287302e2d192dd7f717ab852811ceccc50d.html"
+            },
+            {
                 title: 'Workflow for Basic filtering of Document page',
                 result: 'SUCCESS',
                 link: "24f5701cd9b094dfe3f5a38083def13bb924346c62dc5544f4218268211b5b11.html"
@@ -1299,6 +1360,7 @@ Then Check if User will be able to see notification for Rejecting the document
                 'Reject Document FrameWork with Rejection reason and validate same',
                 'Validation of Total Record count on Organisation',
                 'Validation of USP rider flow',
+                'Workflow for Create and Cancel Document FrameWork',
                 'Workflow for Basic filtering of Document page',
                 'Workflow for Product Group Validation',
                 'Workflow for Create,Edit,Delete Document FrameWork (Uses MR @DraftDF)',
@@ -1336,42 +1398,42 @@ Then Check if User will be able to see notification for Rejecting the document
             datasets: [
                 {
                     label: ['Passing Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(153,204,51,0.5)' ]
                 },
                 {
                     label: ['Pending Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(165, 199, 238, 0.5)' ]
                 },
                 {
                     label: ['Ignored Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(168, 168, 168, 0.5)' ]
                 },
                 {
                     label: ['Skipped Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(238, 224, 152, 0.75)' ]
                 },
                 {
                     label: ['Aborted Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(255, 153, 102, 0.5)' ]
                 },
                 {
                     label: ['Failed Tests'],
-                    data: [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(255, 22, 49, 0.5)' ]
                 },
                 {
                     label: ['Errors'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(255, 97, 8, 0.5)' ]
                 },
                 {
                     label: ['Compromised Tests'],
-                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
                     backgroundColor: [ 'rgba(255, 104, 255, 0.5)' ]
                 },
             ]

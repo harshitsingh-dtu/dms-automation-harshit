@@ -155,7 +155,7 @@
             <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
         </li>
     </ul>
-    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 11-04-2025 18:24</span>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 28-04-2025 22:52</span>
     <br style="clear:left"/>
 </div>
 
@@ -230,9 +230,9 @@
                 <table class="outcome-header">
                     <tr>
                         <td colspan="2" class="test-title-bar">
-                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-x-circle-fill failure-icon fa-2x' title='FAILURE'></i></a></span>
+                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-exclamation-triangle-fill error-icon fa-2x' title='ERROR'></i></a></span>
                             <span class="test-case-title">
-                                <span class="failing-color">Validating user should see currencies respectively in Auth Scope - Deliverable & Non- Deliverable
+                                <span class="error-color">Validating user should see currencies respectively in Auth Scope - Deliverable & Non- Deliverable
                                     <span class="related-issue-title"></span>
                                 </span>
                             </span>
@@ -254,7 +254,7 @@
         <div class="table">
             <div class="row">
                 <div class="col-sm-10" style="padding-left:1.5em; padding-top:0.5em; padding-bottom:0.5em;">
-                    <span class="error-message error-message-title">Assertion error</span>
+                    <span class="error-message error-message-title">Timeout exception: Expected condition failed: waiting for DocumentSingleEditPageObject.editIcon to be displayed (tried for 5 second(s) with 100 milliseconds interval)Build info: version: '4.21.0', revision: '79ed462ef4'System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'Driver info: driver.version: unknownBuild info: version: '4.21.0', revision: '79ed462ef4'System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.23'Driver info: driver.version: unknown</span>
                 </div>
                 <div class="col-sm-2">
                     <a class="btn btn-warning details-button" data-toggle="collapse" href="#stacktraceModal-overall"
@@ -270,11 +270,11 @@
         <div class="collapse multi-collapse" id="stacktraceModal-overall">
             <div class="card">
                 <div class="card-header">
-                    <h4>java.lang.AssertionError </h4>
+                    <h4>org.openqa.selenium.TimeoutException </h4>
                 </div>
                 <div class="card-body">
                     <div>
-                        <pre>PageObjects.Documents.DocumentCreateNewPageObject.clickSelectAuthTenor(DocumentCreateNewPageObject.java:863)<br />stepDefinations.Document.DocumentCreateNewPageStep.user_select_tenor_in_auth_tenor(DocumentCreateNewPageStep.java:442)<br />✽.User will select tenor in Auth Tenor(file:///C:/DMSFramework/dms-automation/src/test/resources/features/DocumentFramework/GeneralTermsValidation.feature:75)<br /></pre>
+                        <pre>PageObjects.Documents.DocumentSingleEditPageObject.click_edit_icon(DocumentSingleEditPageObject.java:310)<br />stepDefinations.Document.DocumentSingleEditStep.user_clicks_on_Edit_icon(DocumentSingleEditStep.java:177)<br /></pre>
                     </div>
 
                 </div>
@@ -284,37 +284,14 @@
             </div>
         <div class="slider-wrapper theme-default">
             <div id="slider">
-                <img src="a23ed38129e7c8fe3867bbeffba5727e7c9e844e39c5bc650bf4630b1b281ecf.png" title=" Given User is on Document Framework Page" width="0"/>
-                <img src="1da352e91f49c9d5749be214cb3feec6590d21da1a72c16779219e975fa47817.png" title=" Given User is on Document Framework Page (completed)" width="0"/>
-                <img src="c6a38d77494458ba98f56f6e4f50e8ad312f9a35c1f9abed70096cc6c8f5a399.png" title=" And user will select Column Values on Document Framework screen
+                <img src="1896af811f54cddd8d974ec75d8e0e964b5ce12f52e93d98254a84346bb312bb.png" title=" Given User is on Document Framework Page" width="0"/>
+                <img src="e6b42929b86c3231568e350b08b42515707367468da416aa0d5261e96139cf55.png" title=" Given User is on Document Framework Page (completed)" width="0"/>
+                <img src="ba756349ad39002bcd95c48c91b9b2dc6c526ffc5fde2da04d3db6491924bbc3.png" title=" And user will select Column Values on Document Framework screen
 | Column Name | value |
 | PB Name | Osttra |
 | EB Name | ABC ARBITRAGE |" width="0"/>
-                <img src="58e83c00a1539ee8ad33b99867f40b9dde3880e7d4e13e02c62123b003e41392.png" title=" And user clicks on Document Edit icon" width="0"/>
-                <img src="d070f5113a84bd8af174bf849a66184f5cf22726a10e485825d66eb6c564a019.png" title=" And User clicks on Auth Scope Tab" width="0"/>
-                <img src="617f79c1d810da288c40e356552a8322966ffbce77c4c24e557d32e6d7a9202d.png" title=" Then User Add Asset Class, Product Family, Product to the Auth Scope
-| Asset Class | Product Family | Product |
-| FX | Volatility | Variance Swap |" width="0"/>
-                <img src="cb4e7b51afbc85d09fe82a1345625b6ac73ed2cb4bcf0a0283cae854454e79b4.png" title=" And Click on + Add currencies" width="0"/>
-                <img src="fac168500ae450fc5ba79d653ede6fe362b5226a7661100fd7eda61b2d6571c7.png" title=" And User validates the Deliverable, Non-Deliverable &amp; both is displayed" width="0"/>
-                <img src="237fbd14e75448862d5b0760d384f4ac2a3e8f6ad6efd2498a6cfba0707cd655.png" title=" And User searches for the currency group pair in AuthScope
-| Automation_OT_CurrencyPairGroup |" width="0"/>
-                <img src="dbce1f1f378d0cc929f10f1ba833b96e54b9e306bf7da7c8f9d16276e2419b98.png" title=" And User searches for the currency group in AuthScope
-| Automation_OT_currencyGroup |" width="0"/>
-                <img src="d8e6efbf3d5a57253a17cf21e185b6f78206a4f2c106cab96ae7facbe1bdd209.png" title=" And User will search for the currency and select them
-| currency list |
-| AED |
-| CLF |
-| COP |
-| CRC |
-| ISK |" width="0"/>
-                <img src="d8e6efbf3d5a57253a17cf21e185b6f78206a4f2c106cab96ae7facbe1bdd209.png" title=" * User will input Auth Tenor value
-| Auth Value |
-| 3 |" width="0"/>
 
-                <img src="d8e6efbf3d5a57253a17cf21e185b6f78206a4f2c106cab96ae7facbe1bdd209.png" title=" * User will select tenor in Auth Tenor
-| Auth Tenor |
-| Years |: <span class='failing-color'>FAILURE</span>" width="0"/>
+                <img src="ba756349ad39002bcd95c48c91b9b2dc6c526ffc5fde2da04d3db6491924bbc3.png" title=" And user clicks on Document Edit icon: <span class='error-color'>ERROR</span>" width="0"/>
             </div>
         </div>
 
