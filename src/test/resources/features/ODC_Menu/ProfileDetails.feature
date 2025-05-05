@@ -14,7 +14,6 @@ Feature: Validation of Profile Details features/functionality
     And   User click on submit button
     Then  Validate successful message & updated name
 
-
   @TC-2505
   Scenario: Verify error message if there is no change found
     Given User has logged in using the credentials
