@@ -101,7 +101,7 @@ Feature: Workflow for Creating New Product Group
     And User validates no record found
 
   @TC-2702 @TC-2712 @TC=6255 @TC=6261
-  Scenario:User creates a product group with data, delete it and recreates the same
+  Scenario:User creates a empty product group with data, delete it and recreates the same
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on Create Product Group
     And User enters the Product group name

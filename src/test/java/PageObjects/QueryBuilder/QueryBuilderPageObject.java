@@ -227,12 +227,12 @@ public class QueryBuilderPageObject extends PageObject {
     public boolean verifyAdvanceFilterFields(){
         boolean result =false;
         //Auth Scope
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         auth_ProductFamily.waitUntilVisible();
         auth_Product.waitUntilVisible();
         auth_Tenor.waitUntilVisible();
         auth_SelectTenor.waitUntilVisible().click();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertTrue(auth_TenorValues.getText().equalsIgnoreCase("Calendar Days\nBusiness Days\nMonths\nYears"));
         auth_SelectTenor.waitUntilVisible().click();
         clearFilter.waitUntilVisible();
@@ -245,24 +245,24 @@ public class QueryBuilderPageObject extends PageObject {
         //Limit Scope
         calculationTypeLabel.waitUntilVisible();
         calculationType.waitUntilVisible().click();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(calculationTypeValues.getText().equalsIgnoreCase("NOP\nDSL"));
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         limitValue.waitUntilVisible();
         NettingType.waitUntilVisible();
         bullionTrades.click();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(bullionTradesValues.getText().equalsIgnoreCase("Include Metals\nExclude Metals\nOnly Metals"));
         bullionTrades.click();
         delta.click();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(deltaValues.getText().equalsIgnoreCase("No\nYes"));
         delta.click();
         excludeCLS.click();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         result= excludeCLSValues.getText().equalsIgnoreCase("No\nYes");
         excludeCLS.click();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         return result;
     }
     public void AddAuthScopeValuesInAdvanceFilters(DataTable table){

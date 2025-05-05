@@ -73,7 +73,7 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     private WebElementFacade duration_schedule;
     @FindBy(xpath = "//div[text()='Immediate']")
     private WebElementFacade EnforcementRule_immediate;
-    @FindBy(xpath = "//p[@class='ck-placeholder']")
+    @FindBy(xpath = "//p[@data-placeholder='Type or paste your content here!']")
     private WebElementFacade Ck_editor;
     @FindBy(xpath = "//button[text()=\"Submit\"]")
     private WebElementFacade submit_btn;
@@ -317,7 +317,8 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         //Scroll the page to bottom
         getJavascriptExecutorFacade().executeScript("window.scrollBy(0,150)");
         Ck_editor.waitUntilClickable().click();
-        Ck_editor.clear();
+        Ck_editor.sendKeys("Hello");
+        Ck_editor.sendKeys(Keys.CONTROL, "a", Keys.DELETE);
         Ck_editor.sendKeys(dataTable.get("Content"));
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
