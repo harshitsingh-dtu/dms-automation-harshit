@@ -78,7 +78,7 @@ public class Hooks extends PageObject {
 //            getDriver().navigate().refresh();
 //            getDriver().quit();
 //            getDriver().get(configfileReader.getDataFromConfigFile("webdriver.base.url"));
-//            login();
+            login();
         }
     }
 
