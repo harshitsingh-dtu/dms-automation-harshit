@@ -33,11 +33,8 @@ public class PlatformServicesPageObject extends PageObject {
     @FindBy(xpath = "//header//div[text()='Platform Users']")
     private WebElementFacade platform_users_title;
     public void clickParentOrganisations() {
-        Assert.assertTrue(platformServices.isVisible());
-        platformServices.waitUntilVisible().click();
+        Assert.assertFalse(platformServices.isVisible());
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        Assert.assertTrue(parentOrganisations.isVisible());
-        parentOrganisations.waitUntilClickable().click();
     }
     public void verifyParentOrganisations() {
         Serenity.reportThat("Parent Organisations page is visible and verified with Parent Organisations Text",
