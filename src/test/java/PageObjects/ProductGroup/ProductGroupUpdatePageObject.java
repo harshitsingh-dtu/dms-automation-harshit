@@ -71,6 +71,7 @@ public class ProductGroupUpdatePageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
             withAction().moveToElement(productGroupSearch_bar).click().sendKeys(dataTable.get("Product group")).pause(Duration.ofSeconds(3)).build().perform();
+            act.pause(Duration.ofSeconds(3)).build().perform();
         }catch (Exception e){
             log.error("Unable to click search bar-->"+e);
             Assert.fail();
