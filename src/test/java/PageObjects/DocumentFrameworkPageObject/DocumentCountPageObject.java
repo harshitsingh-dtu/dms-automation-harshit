@@ -175,7 +175,11 @@ public class DocumentCountPageObject extends PageObject {
 
     public void userClicksOnDocCount() {
        Assert.assertTrue(doccounthyperlink.isEnabled());
+<<<<<<< HEAD
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", nextapprovalentity);
+=======
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", doccounthyperlink);
+>>>>>>> 61124e20acef66d0fc862604a6bc5a0fad8fce2f
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
         doccounthyperlink.click();
 
@@ -206,7 +210,11 @@ public class DocumentCountPageObject extends PageObject {
     }
 
     public void lifeCycleStatus() {
+<<<<<<< HEAD
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", nextapprovalentity);
+=======
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", lifecyclestatus);
+>>>>>>> 61124e20acef66d0fc862604a6bc5a0fad8fce2f
        Assert.assertTrue(lifecyclestatus.isDisplayed());
     }
 }

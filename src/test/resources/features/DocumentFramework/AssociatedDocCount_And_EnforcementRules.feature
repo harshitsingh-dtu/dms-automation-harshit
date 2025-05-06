@@ -88,3 +88,15 @@ Feature: Associated Doc Count & Enforcement Rule validation
       |EB Name             |3G Fund, L.P.     |
       |Lifecycle status    |Approved          |
   And Validate No options should Not be displayed
+
+  @TC=7093
+  Scenario: Validate there is no impact on DN when an approved & active DF is edited
+    Given User is on the all document screen
+    And user will select Column Values on Document listing screen
+      |Column Name                   |value                |
+      |PB-1 Legal Entity Name        |OSTTRA               |
+      |EB-1 Legal Entity Name        |3G Fund, L.P.        |
+      |Client-1 Legal Entity Name    |3G Fund, L.P.        |
+    Then User clicks on edit icon
+    Then User clicks on Limit Scope
+    Then User enable the Limit line and validate the same

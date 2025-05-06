@@ -58,15 +58,15 @@ Feature: Validating Approval Agreements Screens and Functionality
       |phoneNumber    | 1233459999|
     Then User enters EB Approvers Details
       |Field Name |Values |
-      |firstName  |Surbhi |
-      |lastName   | Singh |
+      |firstName  |Pawan |
+      |lastName   |Kumar |
       |role       |  QA   |
-      |email      |surbhi.singh2@osttra.com|
+      |email      |pawan.kumar9@osttra.com|
     Then Clicks on Submit Button
     And User validated the mandatory field warning on Approval Agreement Screen
     Then User enters EB Approvers Details
       |Field Name |Values |
-      |phoneNumber    | 1233459999|
+      |phoneNumber    | 1233459809|
     Then Clicks on Submit Button
     And User validates Approval Agreement Created successfully notification
 
@@ -77,7 +77,7 @@ Feature: Validating Approval Agreements Screens and Functionality
     Then User applies filter on Approval Agreement Screen
       |Column Name                |value       |
       |Agreement Id               |AG-         |
-      |PB Legal Entity Name       |Osttra      |
+      |PB Legal Entity Name       |OSTTRA     |
       |EB Legal Entity Name       |CITIGROUP INC. |
       | Status                    |Active         |
     Then User validates the data filtered
@@ -94,11 +94,11 @@ Feature: Validating Approval Agreements Screens and Functionality
     Then User applies filter on Approval Agreement Screen
       |Column Name                |value       |
       |Agreement Id               |AG-         |
-      |PB Legal Entity Name       |Osttra      |
+      |PB Legal Entity Name       |OSTTRA      |
       |EB Legal Entity Name       |CITIGROUP INC. |
       | Status                    |Active         |
     Then User clicks on disable button
-    Then Click on Yes button of popup
+    Then Click on Yes button
     And User validates Agreement Disabled successfully notification
 
   @TC=7209 @7233
@@ -119,20 +119,20 @@ Feature: Validating Approval Agreements Screens and Functionality
       |1|
     Then User enters PB Approvers Details
       |Field Name |Values |
-      |firstName  |Surbhi |
-      |lastName   | Singh |
+      |firstName  |Pawan |
+      |lastName   |Kumar |
       |role       |  QA   |
-      |email      |surbhi.singh2@osttra.com|
-      |phoneNumber    | 1233459999|
+      |email      |pawan.kumar9@osttra.com|
+      |phoneNumber    | 1233459789|
     Then User enters EB Approvers Details
       |Field Name |Values |
       |firstName  |Surbhi |
-      |lastName   | Singh |
+      |lastName   |Singh |
       |role       |  QA   |
       |email      |surbhi.singh2@osttra.com|
       |phoneNumber    | 1233459999|
     Then Clicks on Submit Button
-    And User validates Approval Agreement updated notification
+    And User validates Approval Agreement Created successfully notification
 
   @TC=7210 @TC=7211 @TC=7223 @7234
   Scenario: Validate the filters,edit & disabled approval agreement as EB
@@ -142,9 +142,9 @@ Feature: Validating Approval Agreements Screens and Functionality
       |Column Name                |value       |
       |Agreement Id               |AG-         |
       |PB Legal Entity Name       |CITIGROUP INC.    |
-      |EB Legal Entity Name       |Osttra   |
+      |EB Legal Entity Name       |OSTTRA   |
     Then User clicks on disable button
-    Then Click on Yes button of popup
+    Then Click on Yes button
     And User validates Agreement Disabled successfully notification
     And user clicks on Document Edit icon
     Then User enters EB Approvers Details
@@ -157,9 +157,9 @@ Feature: Validating Approval Agreements Screens and Functionality
       |Column Name                |value       |
       |Agreement Id               |AG-         |
       |PB Legal Entity Name       |CITIGROUP INC.    |
-      |EB Legal Entity Name       |Osttra   |
+      |EB Legal Entity Name       |OSTTRA   |
     Then User clicks on disable button
-    Then Click on Yes button of popup
+    Then Click on Yes button
     And User validates Agreement Disabled successfully notification
 
   @TC=7227 @TC-7228 @TC-7231 @TC-7232
@@ -187,7 +187,7 @@ Scenario: Validate the Audit event for each change
   Then User applies filter on Approval Agreement Screen
     |Column Name                |value       |
     |Agreement Id               |AG-         |
-    |PB Legal Entity Name       |Osttra      |
+    |PB Legal Entity Name       |OSTTRA      |
     |EB Legal Entity Name       |CITIGROUP INC. |
   And User clicks on Audit button
   Then User validates the Audit event and User

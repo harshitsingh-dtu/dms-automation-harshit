@@ -244,42 +244,6 @@ public class DMS_1570PageObject extends PageObject {
     @FindBy(xpath = "//div[text()='For termination']")
     private WebElementFacade forTermination_text;
 
-    @FindBy(xpath = "//label[@for='Immediate1']")
-    private WebElementFacade forNewDocument_immediateRadio;
-
-    @FindBy(xpath = "//label[@for='Immediate2']")
-    private WebElementFacade foramendment_immediateRadio;
-
-    @FindBy(xpath ="//label[@for='Immediate3']")
-    private WebElementFacade fortermination_immediateRadio;
-
-    @FindBy(xpath = "//label[@for='Scheduled1']")
-    private WebElementFacade fornewdocument_ScheduleRadio;
-
-    @FindBy(xpath = "//label[@for='Scheduled2']")
-    private WebElementFacade foramendment_ScheduleRadio;
-
-    @FindBy(xpath = "//label[@for='Scheduled3']")
-    private WebElementFacade fortermination_ScheduleRadio;
-
-    @FindBy(xpath = "//div[contains(@class, 'rule-container')][1]//input[@type='number']")
-    private WebElementFacade valuefor_fornewdocument_Schedule;
-
-    @FindBy(xpath = "//input[@class=\"duration-value\"]")
-    private WebElementFacade valuefor_foramendment_Schedule;
-
-    @FindBy(xpath = "//div[contains(@class, 'rule-container')][3]//input[@type='number']")
-    private WebElementFacade valuefor_fortermination_Schedule;
-
-    @FindBy(xpath = "//div[contains(@class, 'rule-container')][1]//input[@placeholder='Duration']")
-    private WebElementFacade Durationfor_fornewdocument_Schedule;
-
-    @FindBy(xpath = "//div[contains(@class, 'rule-container')][2]//input[@placeholder='Duration']")
-    private WebElementFacade Durationfor_foramendment_Schedule;
-
-    @FindBy(xpath = "//div[contains(@class, 'rule-container')][3]//input[@placeholder='Duration']")
-    private WebElementFacade Durationfor_fortermination_Schedule;
-
     @FindBy(xpath = "//div[@class='ck ck-presence-list__counter']")
     private WebElementFacade connecteduser_text;
 
@@ -1288,6 +1252,7 @@ public class DMS_1570PageObject extends PageObject {
             Assert.fail();
         }
     }
+<<<<<<< HEAD
     public void provideEnforcementrulefornewdoctype(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -1376,6 +1341,9 @@ public class DMS_1570PageObject extends PageObject {
             Assert.fail();
         }
     }
+=======
+
+>>>>>>> 61124e20acef66d0fc862604a6bc5a0fad8fce2f
     public void click_previewSubmit(){
         try{
             previewAndSubmit_tab.waitUntilVisible().click();
@@ -1660,21 +1628,7 @@ public class DMS_1570PageObject extends PageObject {
             Assert.fail();
         }
     }
-    public void clickCancel_icon(){
-        try{
-            cancel_icon.waitUntilVisible();
-            cancel_icon.waitUntilClickable().click();
-            log.info("Clicked on cancel icon");
-            YES_Btn_confirm_cancel_document.waitUntilVisible();
-            YES_Btn_confirm_cancel_document.waitUntilClickable().click();
-            withAction().pause(Duration.ofSeconds(4)).build().perform();
-            log.info("Clicked on Yes Button");
-        }
-        catch (Exception e){
-            log.error("Unable to click on cancel icon" +e);
-            Assert.fail();
-        }
-    }
+
     public void notificationDocumentCanceled_dialogueBox(){
         try{
             String notificationMessage_text = notification_message.getText().trim();

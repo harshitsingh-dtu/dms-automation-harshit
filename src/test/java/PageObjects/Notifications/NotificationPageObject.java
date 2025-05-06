@@ -83,6 +83,9 @@ public class NotificationPageObject extends PageObject {
     @FindBy(xpath = "//div[@role='dialog']//button[text()='Yes']")
     private WebElementFacade YES_Btn_confirm_delete_document;
 
+    @FindBy(xpath="//*[contains(text(),'DN-')]")
+    private WebElementFacade DN_Notification;
+
     public void checknotificationfortemplateupdate(){
         try{
             checkNotificationupdatetemplate.waitUntilVisible();
