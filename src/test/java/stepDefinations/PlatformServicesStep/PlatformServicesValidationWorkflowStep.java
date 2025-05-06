@@ -8,7 +8,7 @@ import java.time.Duration;
 
 public class PlatformServicesValidationWorkflowStep extends PageObject {
     PlatformServicesPageObject platformServicesPageObject;
-    @Then("User is able to select Parent Organisations")
+    @Then("User validates Platform Services is not visible")
     public void user_is_able_to_select_parent_organisations() {
         platformServicesPageObject.clickParentOrganisations();
     }

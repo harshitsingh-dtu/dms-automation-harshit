@@ -1,5 +1,3 @@
-@smoke @document_type=4-way
-
 Feature: Validation of Legal Entities functionality for platform services
   Background: redirecting to legal entities screen
     Given User is on the Dashboard
