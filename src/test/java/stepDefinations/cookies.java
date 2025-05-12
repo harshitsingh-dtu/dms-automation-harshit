@@ -15,6 +15,12 @@ public class cookies {
     public static void saveCookies(WebDriver driver) {
         try (ObjectOutputStream oos = new ObjectOutputStream(Files.newOutputStream(Paths.get(COOKIE_FILE_PATH)))) {
             oos.writeObject(driver.manage().getCookies());
+//            Set<Cookie> allCookies = driver.manage().getCookies();
+//            for (Cookie cookie : allCookies) {
+//                System.out.println("Inside for");
+//                System.out.println("Domain: " + cookie.getDomain() + ", Name: " + cookie.getName() + ", Value: " + cookie.getValue());
+//            }
+//            System.out.println("Cookies saved ---- "+ driver.manage().getCookies());
         } catch (IOException e) {
             e.printStackTrace();
         }

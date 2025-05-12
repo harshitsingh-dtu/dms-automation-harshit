@@ -307,15 +307,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     public boolean validateRejectionReasonInDFPreview() {
         DF_on_listingScreen.click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-<<<<<<< HEAD
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", LifeCycleStatusInPreviewVisible);
-        return RejectionReasonVisible.isDisplayed();
-    }
-    public boolean NoRejectionReasonInDFPreview() {
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", LifeCycleStatusInPreviewVisible);
-=======
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", RejectionReasonVisible);
->>>>>>> 61124e20acef66d0fc862604a6bc5a0fad8fce2f
         return RejectionReasonVisible.isDisplayed();
     }
 

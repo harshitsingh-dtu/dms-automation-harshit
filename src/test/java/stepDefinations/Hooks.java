@@ -4,8 +4,11 @@ import PageObjects.OrgManagement.OrgManagementPageObject;
 import Utilities.ConfigFileReader;
 import de.taimos.totp.TOTP;
 import io.cucumber.java.Before;
+import io.cucumber.java.BeforeAll;
+import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.annotations.Managed;
+import net.serenitybdd.annotations.Steps;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
@@ -13,14 +16,19 @@ import net.serenitybdd.junit.runners.SerenityRunner;
 import org.apache.commons.codec.binary.Base32;
 import org.apache.commons.codec.binary.Hex;
 import org.junit.runner.RunWith;
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.FluentWait;
 
 import java.io.IOException;
 import java.time.Duration;
 
+@Data
 @Slf4j
-@RunWith(SerenityRunner.class)
 public class Hooks extends PageObject {
 
 
@@ -39,7 +47,7 @@ public class Hooks extends PageObject {
     @FindBy(xpath = "//input[@placeholder='Password']")
     private WebElementFacade pass;
     @FindBy(xpath = "//*[@type='submit']")
-    private static WebElementFacade submit;
+    private WebElementFacade submit;
     @FindBy(xpath = "//div[@id='idDiv_SAOTCS_HavingTrouble']/a")
     private WebElementFacade CantUseAuthenticator;
     @FindBy(xpath = "(//div[@class='table-row'])[2]")
@@ -49,60 +57,85 @@ public class Hooks extends PageObject {
     @FindBy(xpath = "//input[@placeholder='Enter Email']")
     private WebElementFacade mail;
 
+    static WebDriver driver;
+    static boolean cookiesResult= false;
 
-    @Managed
-    WebDriver driver;
+    private static boolean globalSetupDone = false;
 
-    @Before(order =1)
-    public void loadCookies() {
-        cookies.loadCookies(driver, configfileReader.getDataFromConfigFile("webdriver.base.url"));
+    @Before (order = 1, value = "@ignore-serenity")
+    public static void globalSetup() {
+        if (!globalSetupDone) {
+            try{
+                Hooks obj = new Hooks();
+                obj.open();
+                WebElementFacade dummy = (WebElementFacade) driver.findElement(By.xpath("//input[@type='email']"));
+                String abc = dummy.getShadowRoot().toString();
+                System.out.println("Performing global setup once before all features..."+abc);
+                dummy.waitUntilVisible();
+                dummy.waitUntilClickable();
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", dummy);
+                globalSetupDone = true;
+            }
+            catch (Exception e) {
+                System.out.println("Throwing exception"+ e);
+            }
+        }
     }
+
     @Before(order =2)
     public void beforeHookBrowserLaunch() throws IOException {
-        open();
-        login();
-        cookies.saveCookies(driver);
+        if(!cookiesResult)
+        {
+            open();
+            withAction().pause(Duration.ofSeconds(10)).build().perform();
+            login();
+        }
+        else{
+            cookies.loadCookies(getDriver(), configfileReader.getDataFromConfigFile("webdriver.base.url"));
+            open();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+        }
+
     }
 
     public void login()
     {
-        int retryCount = 3; // Set the maximum number of retries
+        int retryCount = 2; // Set the maximum number of retries
         int attempts = 0;
         boolean success = false;
-
         while (attempts < retryCount && !success) {
             attempts++;
             withAction().pause(Duration.ofSeconds(5)).build().perform();
             System.out.println("Attempt: " + attempts);
-            try {
-                $(username).click();
-                $(username).sendKeys(configfileReader.getDataFromConfigFile("username"));
-                $(submit).click();
-
-                withAction().pause(Duration.ofSeconds(2)).build().perform();
-                $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
-                $(submit).click();
-                withAction().pause(Duration.ofSeconds(2)).build().perform();
-                $(CantUseAuthenticator).click();
-                withAction().pause(Duration.ofSeconds(1)).build().perform();
-                $(UseVerificationCode).click();
-                withAction().pause(Duration.ofSeconds(1)).build().perform();
-                $(TotpCode).sendKeys(getTOTPCode(configfileReader.getDataFromConfigFile("secretKey")));
-                $(submit).click();
-                withAction().pause(Duration.ofSeconds(5)).build().perform();
-                System.out.println("Code executed successfully.");
-            } catch (NullPointerException e) {
-                System.err.println("NullPointerException caught. Retrying...");
-                withAction().pause(Duration.ofSeconds(2)).build().perform();
-            } catch (Exception otherException) {
-                System.err.println("An unexpected error occurred: " + otherException.getMessage());
-                break; // Exit the loop for other exceptions
-            }
+                try {
+                    username.waitUntilVisible().waitUntilClickable();
+                    $(username).click();
+                    $(username).sendKeys(configfileReader.getDataFromConfigFile("username"));
+                    $(submit).click();
+                    withAction().pause(Duration.ofSeconds(2)).build().perform();
+                    $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
+                    $(submit).click();
+                    withAction().pause(Duration.ofSeconds(2)).build().perform();
+                    $(CantUseAuthenticator).click();
+                    withAction().pause(Duration.ofSeconds(1)).build().perform();
+                    $(UseVerificationCode).click();
+                    withAction().pause(Duration.ofSeconds(1)).build().perform();
+                    $(TotpCode).sendKeys(getTOTPCode(configfileReader.getDataFromConfigFile("secretKey")));
+                    $(submit).click();
+//                    cookies.saveCookies(getDriver());
+                    withAction().pause(Duration.ofSeconds(8)).build().perform();
+                    cookies.saveCookies(getDriver());
+                    System.out.println("Code executed successfully.");
+                    cookiesResult = true;
+                    break;
+                } catch (NullPointerException e) {
+                    System.out.println("NullPointerException caught. Retrying..." + e);
+                    withAction().pause(Duration.ofSeconds(2)).build().perform();
+                } catch (Exception otherException) {
+                    System.out.println("An unexpected error occurred: " + otherException.getMessage());
+                }
         }
 
-        if (!success) {
-            System.out.println("Code failed after " + retryCount + " attempts.");
-        }
     }
 
     private String getTOTPCode(String secretKey) {

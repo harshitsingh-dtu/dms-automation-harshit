@@ -75,11 +75,7 @@ public class QueryBuilderColumnsPageObject extends PageObject {
         for (Map<String, String> dataTable_map : data) {
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
             WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
-<<<<<<< HEAD
-            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", creditLinkStatus);
-=======
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
->>>>>>> 61124e20acef66d0fc862604a6bc5a0fad8fce2f
             getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
             filterOnListingScreen.click();
             filterOnListingScreen.clear();

@@ -114,11 +114,6 @@ public class ApprovalAgreementCreatePageObject extends PageObject {
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
             WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
-<<<<<<< HEAD
-            //Scrolls page to right by 30 pixels
-            getJavascriptExecutorFacade().executeScript("window.scrollBy(0,-100)");
-=======
->>>>>>> 61124e20acef66d0fc862604a6bc5a0fad8fce2f
             filterOnListingScreen.click();
             filterOnListingScreen.clear();
             if(dataTable.get("Column Name").contains("PB") || dataTable.get("Column Name").contains("EB"))

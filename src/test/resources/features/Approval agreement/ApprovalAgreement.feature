@@ -3,6 +3,10 @@
 
 Feature: Validating Approval Agreements Screens and Functionality
 
+  @ignore-serenity
+  Scenario: Dummy Test - pls ignore the results of this
+    Given User is on Approval Agreement Screen
+
 @TC=7201 @TC-7205
   Scenario: Validate the approval agreement Screen Elements
     Given User is on Approval Agreement Screen

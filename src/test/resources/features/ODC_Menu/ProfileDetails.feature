@@ -1,5 +1,5 @@
 @Regression
-@userprofile
+  @userprofile
 
 Feature: Validation of Profile Details features/functionality
 
