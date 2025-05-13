@@ -127,7 +127,7 @@ public class DMS_2026PageObject extends PageObject {
     public void checkInfo_GeneralTerms(){
         try{
             JavascriptExecutor jsExecutor = (JavascriptExecutor) getDriver();
-            jsExecutor.executeScript("arguments[0].scrollIntoView(true);",generalTerms_text);
+            jsExecutor.executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",generalTerms_text);
             withAction().pause(Duration.ofSeconds(4)).build().perform();
             generalTerms_text.waitUntilVisible();
             Assert.assertTrue(generalTerms_text.isVisible());

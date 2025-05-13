@@ -50,7 +50,7 @@ public class FundsPageObject extends PageObject {
 
         SearchFundBar.click();
         SearchFundBar.clear();
-        withAction().moveToElement(SearchFundBar).sendKeys(dataTable.get("Funds")).pause(Duration.ofSeconds(3)).build().perform();
+        withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
         find(By.xpath("(//div[contains(text(),'"+dataTable.get("Funds")+"')])[1]")).click();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         SearchFundBar.click();

@@ -2,134 +2,147 @@ package stepDefinations;
 
 import PageObjects.OrgManagement.OrgManagementPageObject;
 import Utilities.ConfigFileReader;
+import de.taimos.totp.TOTP;
 import io.cucumber.java.Before;
+import io.cucumber.java.BeforeAll;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
+import net.serenitybdd.annotations.Managed;
+import net.serenitybdd.annotations.Steps;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
+import net.serenitybdd.junit.runners.SerenityRunner;
+import org.apache.commons.codec.binary.Base32;
+import org.apache.commons.codec.binary.Hex;
+import org.junit.runner.RunWith;
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.FluentWait;
 
-//import javax.activation.DataHandler;
-//import javax.activation.DataSource;
-//import javax.activation.FileDataSource;
-//import javax.mail.*;
-//import javax.mail.internet.InternetAddress;
-//import javax.mail.internet.MimeBodyPart;
-//import javax.mail.internet.MimeMessage;
-//import javax.mail.internet.MimeMultipart;
 import java.io.IOException;
 import java.time.Duration;
 
-@Slf4j
 @Data
+@Slf4j
 public class Hooks extends PageObject {
-    ConfigFileReader configfileReader = new ConfigFileReader();
+
+
     private String Email;
     private String Password;
-    OrgManagementPageObject orgManagementPageObject;
-    Actions act = new Actions(getDriver());
-    @FindBy(xpath = "//input[@placeholder='Enter registered email id']")
+    private OrgManagementPageObject orgManagementPageObject;
+    private Actions act;
+    ConfigFileReader configfileReader;
+
+    @FindBy(xpath = "//input[@type='email']")
     private WebElementFacade username;
+
+    @FindBy(xpath = "//div[text()='Sign in']")
+    private WebElementFacade test;
 
     @FindBy(xpath = "//input[@placeholder='Password']")
     private WebElementFacade pass;
-    @FindBy(xpath = "//button[@type='submit']")
+    @FindBy(xpath = "//*[@type='submit']")
     private WebElementFacade submit;
-
-    public WebElementFacade getUsername() {  //Rule-3: As per POM, Declare all element as Private & provide public getters methods to give read access to test scripts.
-        return username;
-    }
-
-    public WebElementFacade getSubmit() {  //Rule-3: As per POM, Declare all element as Private & provide public getters methods to give read access to test scripts.
-        return submit;
-    }
-
+    @FindBy(xpath = "//div[@id='idDiv_SAOTCS_HavingTrouble']/a")
+    private WebElementFacade CantUseAuthenticator;
+    @FindBy(xpath = "(//div[@class='table-row'])[2]")
+    private WebElementFacade UseVerificationCode;
+    @FindBy(xpath = "//input[@placeholder='Code']")
+    private WebElementFacade TotpCode;
     @FindBy(xpath = "//input[@placeholder='Enter Email']")
     private WebElementFacade mail;
 
-    @Before
-    public void beforeHookBrowserLaunch() throws IOException {
-        open();
-//        List<Cookie> cookies = CookieReader.readCookie();
-//        getDriver().manage().deleteAllCookies();
-//        for (Cookie cookie : cookies) {
-//            getDriver().manage().addCookie(cookie);
-//        }
-        withAction().pause(Duration.ofSeconds(20)).build().perform();
-//        getDriver().navigate().refresh();
-//        withAction().pause(Duration.ofSeconds(3)).build().perform();
-//
-//
-//        waitFor(username).isCurrentlyEnabled();
-//        waitFor(username).isClickable();
-//        $(username).sendKeys(configfileReader.getDataFromConfigFile("username"));
-//        $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
-//        $(submit).click();
-//        log.info("User is able to log into the website");
-    }
-//    @Before("@bulkedit")
-//    public void beforeHook_bulkedit() throws IOException {
-//
-//        System.out.println("Tests are running on " +System.getProperty("ENV"));
-//        open();
-////        List<Cookie> cookies = CookieReader.readCookie();
-//
-//        getDriver().manage().deleteAllCookies();
-//        for (Cookie cookie : cookies) {
-//            getDriver().manage().addCookie(cookie);
-//        }
-//        act.pause(Duration.ofSeconds(20)).build().perform();
-//        getDriver().navigate().refresh();
-//
-//
-//        typeInto(username,configfileReader.getDataFromConfigFile("usernamebulkedit"));
-//        $(pass).sendKeys(configfileReader.getDataFromConfigFile("passwordbulkedit"));
-//        $(submit).click();
-//        log.info("User is able to log into the website");
-//
-//
-//
-//    }
+    static WebDriver driver;
+    static boolean cookiesResult= false;
 
-    // code to send an email
-//    @After
-//    public void afterHook() throws IOException {
-//        final String SSL_FACTORY = "javax.net.ssl.SSLSocketFactory";
-//        // Get a Properties object
-//        Properties props = System.getProperties();
-//        props.setProperty("mail.smtp.host", "smtp.gmail.com");
-//        props.setProperty("mail.smtp.socketFactory.class", SSL_FACTORY);
-//        props.setProperty("mail.smtp.socketFactory.fallback", "false");
-//        props.setProperty("mail.smtp.port", "465");
-//        props.setProperty("mail.smtp.socketFactory.port", "465");
-//        props.put("mail.smtp.auth", "true");
-//        props.put("mail.debug", "true");
-//        props.put("mail.store.protocol", "pop3");
-//        props.put("mail.transport.protocol", "smtp");
-//        final String username = "abcd@osttra.com";//
-//        final String password = "XXXX";
-//        try{
-//            Session session = Session.getDefaultInstance(props,
-//                    new Authenticator(){
-//                        protected PasswordAuthentication getPasswordAuthentication() {
-//                            return new PasswordAuthentication(username, password);
-//                        }});
-//
-//            // -- Create a new message --
-//            Message msg = new MimeMessage(session);
-//
-//            // -- Set the FROM and TO fields --
-//            msg.setFrom(new InternetAddress("xxxx@gmail.com"));
-//            msg.setRecipients(Message.RecipientType.TO,
-//                    InternetAddress.parse("user120@example.com",false));
-//            msg.setSubject("Hello");
-//            msg.setText("How are you");
-////            msg.setSentDate(new Date());
-//            Transport.send(msg);
-//            System.out.println("Message sent.");
-//        }catch (MessagingException e){
-//            System.out.println("Erreur d'envoi, cause: " + e);
-//        }
-//    }
+    private static boolean globalSetupDone = false;
+
+    @Before (order = 1, value = "@ignore-serenity")
+    public static void globalSetup() {
+        if (!globalSetupDone) {
+            try{
+                Hooks obj = new Hooks();
+                obj.open();
+                WebElementFacade dummy = (WebElementFacade) driver.findElement(By.xpath("//input[@type='email']"));
+                String abc = dummy.getShadowRoot().toString();
+                System.out.println("Performing global setup once before all features..."+abc);
+                dummy.waitUntilVisible();
+                dummy.waitUntilClickable();
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", dummy);
+                globalSetupDone = true;
+            }
+            catch (Exception e) {
+                System.out.println("Throwing exception"+ e);
+            }
+        }
+    }
+
+    @Before(order =2)
+    public void beforeHookBrowserLaunch() throws IOException {
+        if(!cookiesResult)
+        {
+            open();
+            withAction().pause(Duration.ofSeconds(10)).build().perform();
+            login();
+        }
+        else{
+            cookies.loadCookies(getDriver(), configfileReader.getDataFromConfigFile("webdriver.base.url"));
+            open();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+        }
+
+    }
+
+    public void login()
+    {
+        int retryCount = 2; // Set the maximum number of retries
+        int attempts = 0;
+        boolean success = false;
+        while (attempts < retryCount && !success) {
+            attempts++;
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            System.out.println("Attempt: " + attempts);
+                try {
+                    username.waitUntilVisible().waitUntilClickable();
+                    $(username).click();
+                    $(username).sendKeys(configfileReader.getDataFromConfigFile("username"));
+                    $(submit).click();
+                    withAction().pause(Duration.ofSeconds(2)).build().perform();
+                    $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
+                    $(submit).click();
+                    withAction().pause(Duration.ofSeconds(2)).build().perform();
+                    $(CantUseAuthenticator).click();
+                    withAction().pause(Duration.ofSeconds(1)).build().perform();
+                    $(UseVerificationCode).click();
+                    withAction().pause(Duration.ofSeconds(1)).build().perform();
+                    $(TotpCode).sendKeys(getTOTPCode(configfileReader.getDataFromConfigFile("secretKey")));
+                    $(submit).click();
+//                    cookies.saveCookies(getDriver());
+                    withAction().pause(Duration.ofSeconds(8)).build().perform();
+                    cookies.saveCookies(getDriver());
+                    System.out.println("Code executed successfully.");
+                    cookiesResult = true;
+                    break;
+                } catch (NullPointerException e) {
+                    System.out.println("NullPointerException caught. Retrying..." + e);
+                    withAction().pause(Duration.ofSeconds(2)).build().perform();
+                } catch (Exception otherException) {
+                    System.out.println("An unexpected error occurred: " + otherException.getMessage());
+                }
+        }
+
+    }
+
+    private String getTOTPCode(String secretKey) {
+        Base32 base32 = new Base32();
+        byte[] bytes = base32.decode(secretKey);
+        String hexKey = Hex.encodeHexString(bytes);
+        return TOTP.getOTP(hexKey);
+    }
 }
+

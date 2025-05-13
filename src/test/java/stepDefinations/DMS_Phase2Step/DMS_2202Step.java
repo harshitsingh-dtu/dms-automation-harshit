@@ -56,7 +56,7 @@ public class DMS_2202Step extends PageObject {
         Assert.assertTrue(dms2202PageObject.getClientName_USPCreateTemplateScreen().isVisible());
         dms2202PageObject.validateUpdateScreen_USPRiderTemplate();
         JavascriptExecutor js = (JavascriptExecutor) getDriver();
-        js.executeScript("arguments[0].scrollIntoView(true);", dms2202PageObject.getPbCounterParty_USPUpdateTemplateScreen());
+        js.executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", dms2202PageObject.getPbCounterParty_USPUpdateTemplateScreen());
         Assert.assertTrue(dms2202PageObject.getPbCounterParty_USPUpdateTemplateScreen().isVisible());
         Assert.assertTrue(dms2202PageObject.getCancelButton_USPCreateTemplateScreen().isVisible());
         Assert.assertTrue(dms2202PageObject.getSubmitButton_USPCreateTemplateScreen().isVisible());

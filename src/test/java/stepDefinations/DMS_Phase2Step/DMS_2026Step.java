@@ -35,7 +35,7 @@ public class DMS_2026Step extends PageObject {
     @Then("User will scroll to appendix section of PDF and able to see funds")
     public void User_will_scroll_to_appendix_section_of_PDF_and_able_to_see_funds(){
         JavascriptExecutor jsExecutor = (JavascriptExecutor) getDriver();
-        jsExecutor.executeScript("arguments[0].scrollIntoView(true);", DMS2026AddGeneraltermsandthelistoffundstothepdfversionofthedocumentPageObject.getAppendix_section());
+        jsExecutor.executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DMS2026AddGeneraltermsandthelistoffundstothepdfversionofthedocumentPageObject.getAppendix_section());
         withAction().pause(Duration.ofSeconds(4)).build().perform();
         Assert.assertTrue(DMS2026AddGeneraltermsandthelistoffundstothepdfversionofthedocumentPageObject.getAppendix_section().isVisible());
         Assert.assertTrue(DMS2026AddGeneraltermsandthelistoffundstothepdfversionofthedocumentPageObject.getFunds_text().isVisible());

@@ -23,7 +23,7 @@ public class Utility extends PageObject
         Actions act= new Actions(driver);
         act.pause(Duration.ofSeconds(2)).build().perform();
         JavascriptExecutor jsExecutor = (JavascriptExecutor) driver;
-        jsExecutor.executeScript("arguments[0].scrollIntoView(true);", ele);
+        jsExecutor.executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", ele);
         act.pause(Duration.ofSeconds(2)).build().perform();
         jsExecutor.executeScript("window.scrollBy(0, 500);");
         jsExecutor.executeScript("document.querySelector(\".document-listing.conditional-scrollable\").scrollLeft=10000");
