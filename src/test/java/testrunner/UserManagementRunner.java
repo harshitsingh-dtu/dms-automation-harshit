@@ -9,7 +9,7 @@ import org.openqa.selenium.WebDriver;
 @CucumberOptions(features = "src/test/resources/features/",
         plugin = "pretty",
 //        tags = "@or @TC=7201",
-        tags = "@ignore-serenity or @Sanity",
+        tags = "@cookiesCode or @Sanity",
         glue = "stepDefinations")
 public class UserManagementRunner extends PageObject {
 }

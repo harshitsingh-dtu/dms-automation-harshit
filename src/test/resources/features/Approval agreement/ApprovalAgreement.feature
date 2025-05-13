@@ -3,8 +3,8 @@
 
 Feature: Validating Approval Agreements Screens and Functionality
 
-  @ignore-serenity
-  Scenario: Dummy Test - pls ignore the results of this
+  @cookiesCode
+  Scenario: Test to generate Cookies
     Given User is on Approval Agreement Screen
 
 @TC=7201 @TC-7205
