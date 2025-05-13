@@ -4,25 +4,18 @@ import PageObjects.OrgManagement.OrgManagementPageObject;
 import Utilities.ConfigFileReader;
 import de.taimos.totp.TOTP;
 import io.cucumber.java.Before;
-import io.cucumber.java.BeforeAll;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
-import net.serenitybdd.annotations.Managed;
-import net.serenitybdd.annotations.Steps;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
-import net.serenitybdd.junit.runners.SerenityRunner;
 import org.apache.commons.codec.binary.Base32;
 import org.apache.commons.codec.binary.Hex;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeAll;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.FluentWait;
 
 import java.io.IOException;
 import java.time.Duration;
@@ -62,7 +55,7 @@ public class Hooks extends PageObject {
 
     private static boolean globalSetupDone = false;
 
-    @Before (order = 1, value = "@ignore-serenity")
+    @Before(order =1)
     public static void globalSetup() {
         if (!globalSetupDone) {
             try{
