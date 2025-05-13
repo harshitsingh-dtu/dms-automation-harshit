@@ -40,7 +40,7 @@ public class DMS_1929PageObject extends PageObject {
                 //        Next 6 line code is performing horizontal scrolling of table
 
                 JavascriptExecutor jsExecutor = (JavascriptExecutor) getDriver();
-                jsExecutor.executeScript("arguments[0].scrollIntoView(true);", LastUpdatedBY_Column_Input);
+                jsExecutor.executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", LastUpdatedBY_Column_Input);
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 jsExecutor.executeScript("window.scrollBy(0, 500);");
                 jsExecutor.executeScript("document.querySelector(\".document-listing.conditional-scrollable\").scrollLeft=10000");
@@ -95,7 +95,7 @@ public class DMS_1929PageObject extends PageObject {
 //        Next 6 line code is performing horizontal scrolling of table
 //            withAction().pause(Duration.ofSeconds(2)).build().perform();
 //            JavascriptExecutor jsExecutor = (JavascriptExecutor) getDriver();
-//            jsExecutor.executeScript("arguments[0].scrollIntoView(true);", LastUpdatedBY_Column_Input);
+//            jsExecutor.executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", LastUpdatedBY_Column_Input);
 //            withAction().pause(Duration.ofSeconds(2)).build().perform();
 //            jsExecutor.executeScript("window.scrollBy(0, 500);");
 //            jsExecutor.executeScript("document.querySelector(\".document-listing.conditional-scrollable\").scrollLeft=10000");

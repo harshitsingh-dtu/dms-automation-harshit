@@ -96,7 +96,7 @@ public class DMS_2201Step extends PageObject {
     @Then("Corresponding information of USP Rider should be visible on view as PDF screen")
     public void Corresponding_information_of_USP_Rider_should_be_visible_on_view_as_PDF_screen(){
         JavascriptExecutor js = (JavascriptExecutor) getDriver();
-        js.executeScript("arguments[0].scrollIntoView(true);", dms2201PageObject.getUspRiderText_ViewAsPDFScreen());
+        js.executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", dms2201PageObject.getUspRiderText_ViewAsPDFScreen());
         Assert.assertTrue(dms2201PageObject.getPrimeBrokerName_UspPreviewSubmit().isVisible());
         Assert.assertTrue(dms2201PageObject.getClientName_UspPreviewSubmit().isVisible());
         Assert.assertTrue(dms2201PageObject.getUspRiderId_ViewAsPDFScreen().isVisible());

@@ -55,6 +55,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     @And("user will select Column Values on Document Framework screen")
     public void user_will_select_LEIsfor_the_filter(DataTable table){
         DocumentFrameworkPageObject.filterAndSelectColumnValues_DF(table);
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getDF_ID());
     }
 
     @And("user will clear the filter for following column")
@@ -65,7 +66,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
 
     @And("User navigates to Associated Doc Count Column")
     public void associated_doc_count_filter(){
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", DocumentFrameworkPageObject.getDF_AssociatedDocCount());
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getDF_AssociatedDocCount());
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_AssociatedDocCount().isVisible());
     }
@@ -180,6 +181,8 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     @And("User clicks on Preview of DF")
     public void click_on_DF_preview(){
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_on_listingScreen().isVisible());
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getDF_on_listingScreen());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         DocumentFrameworkPageObject.getDF_on_listingScreen().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
@@ -229,7 +232,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
 
     @And("User validates the enforcement rule for DN")
     public void enforcementRule_DF(){
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", DocumentFrameworkPageObject.getEnforcementRule_for_DN_Preview());
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getEnforcementRule_for_DN_Preview());
         getJavascriptExecutorFacade().executeScript("window.scrollBy(-20,10)");
         Assert.assertTrue(DocumentFrameworkPageObject.getEnforcementRule_for_DN_Preview().waitUntilVisible().isVisible());
     }
@@ -263,7 +266,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     }
     @When("User validates the Dates in Preview in DF in view as PDF")
     public void BullionTradeInPDF_InDF() {
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", DocumentFrameworkPageObject.getEMTA_text_inPDF());
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getEMTA_text_inPDF());
         Assert.assertTrue(DocumentFrameworkPageObject.getEMTA_text_inPDF().isDisplayed());
         Assert.assertTrue(DocumentFrameworkPageObject.getMasterGiveUp_text_inPDF().isDisplayed());
         Assert.assertTrue(DocumentFrameworkPageObject.getISDA_text_inPDF().isDisplayed());
@@ -354,7 +357,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     }
     @And("User validates the Framework status")
     public void Framework_status(List<String> DF_status){
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", DocumentFrameworkPageObject.getDF_Status());
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getDF_Status());
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
         Assert.assertEquals(DF_status.get(1),DocumentFrameworkPageObject.getDF_status_Value().getText());
     }
@@ -364,7 +367,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     }
     @And("Validate Associated Doc count value")
     public void AssociatedDocCountValue(List<String> DF_status){
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", DocumentFrameworkPageObject.getDF_AssociatedDocCount());
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getDF_AssociatedDocCount());
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
         Assert.assertEquals(DF_status.get(1),DocumentFrameworkPageObject.getDF_AssociatedDocCountLink().getText());
     }

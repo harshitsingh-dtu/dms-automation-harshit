@@ -17,8 +17,6 @@ Feature: Validate document count on document framework listing screen
     Then Validate user click on close & return to document framwork screen
     And Validate user is on Document Framework Screen
 
-
-
   @TC-6786
   Scenario: Validated associated doc on document preview
     Given User is on Document Framework Page

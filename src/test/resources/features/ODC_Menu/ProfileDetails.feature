@@ -1,5 +1,5 @@
 @Regression
-@userprofile
+  @userprofile
 
 Feature: Validation of Profile Details features/functionality
 
@@ -13,7 +13,6 @@ Feature: Validation of Profile Details features/functionality
       | test       | User      |
     And   User click on submit button
     Then  Validate successful message & updated name
-
 
   @TC-2505
   Scenario: Verify error message if there is no change found

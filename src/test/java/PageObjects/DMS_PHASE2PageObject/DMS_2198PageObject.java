@@ -821,7 +821,7 @@ public class DMS_2198PageObject extends PageObject {
             DMS_2198PageObject dmsObject = new DMS_2198PageObject();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
                 WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + "CITIGROUP INC" + "']//input"));
-                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", creditLinkStatus);
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", creditLinkStatus);
                 getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
                 filterOnListingScreen.click();
                 filterOnListingScreen.clear();
