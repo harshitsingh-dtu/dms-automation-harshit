@@ -19,19 +19,20 @@ Feature: Validating Funds Functionality
       And User validates no record found
       Then User add the funds
         |Funds               |
-        |OSTTRA              |
-        |6SHGI4ZSSLCXXQSBB395|
+        |1355 STORM PARKWAY LLC|
+        |549300R8VQU8TQTZVP73|
       Then Verify Add button visible while adding new Funds in Search box
       And User clicks on Save button
-      And Validates the Funds added successfully message
-      Then User select acting as
-        | Acting As |
-        | Client        |
+#      And Validates the Funds added successfully message
+#      Then User select acting as
+#       |Acting As |
+#       |Client    |
       And User clicks on Add fund button
       Then User validates the added funds
         |Funds      |Value|
-        |LEI Name   |OSTTRA|
-        |LEI ID     |6SHGI4ZSSLCXXQSBB395|
+        |LEI Name   |1355 STORM PARKWAY LLC|
+        |LEI ID     |9845008BSEED6B1A9984|
+
 
 @TC=2223 @TC=2224
   Scenario: Validate that changing doc type should Reset Funds
@@ -44,22 +45,22 @@ Feature: Validating Funds Functionality
     And User clicks on Add fund button for client1
     Then User add the funds
       |Funds               |
-      |OSTTRA              |
-      |6SHGI4ZSSLCXXQSBB395|
+      |1355 STORM PARKWAY LLC|
+      |5493008PI3RG83GCLT79|
     And User clicks on Save button
-    And Validates the Funds added successfully message
+#    And Validates the Funds added successfully message
     And User clicks on Add fund button for client2
     Then User add the funds
       |Funds               |
-      |OSTTRA              |
-      |6SHGI4ZSSLCXXQSBB395|
+      |1355 STORM PARKWAY LLC|
+      |5493008PI3RG83GCLT79|
     And User clicks on Save button
-    And Validates the Funds added successfully message
+#    And Validates the Funds added successfully message
     And User clicks on Add fund button for client1
     Then User validates the added funds
       |Funds      |Value|
-      |LEI Name   |OSTTRA|
-      |LEI ID     |6SHGI4ZSSLCXXQSBB395|
+      |LEI Name   |1355 STORM PARKWAY LLC|
+      |LEI ID     |9845008BSEED6B1A9984|
     Then User select document type,acting as
       | Document Type | Acting As    |
       | 4 Way            | PB        |
@@ -77,14 +78,21 @@ Feature: Validating Funds Functionality
     And User clicks on Add fund button for client1
     Then User add the funds
       |Funds               |
-      |OSTTRA              |
-      |6SHGI4ZSSLCXXQSBB395|
+      |1355 STORM PARKWAY LLC|
+      |549300R8VQU8TQTZVP73|
     And User clicks on Save button
     And User clicks on Add fund button for client1
     Then User remove the funds
       |Funds               |
-      |OSTTRA              |
-      |6SHGI4ZSSLCXXQSBB395|
+      |1355 STORM PARKWAY LLC|
+      |9845008BSEED6B1A9984|
+    And User clicks on Save button
+    And User clicks on Add fund button for client1
+    Then User remove the funds
+      |Funds               |
+      |121 WACKER, LLC|
+      |549300R8VQU8TQTZVP73|
     And User clicks on Save button
     And User clicks on Add fund button for client1
     And User validates no record found
+

@@ -468,8 +468,11 @@ public class DocumentCreateNewPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
             selectDocType.waitUntilVisible();
-            selectDocType.click();
-            withAction().sendKeys(Keys.DELETE);
+            //selectDocType.click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            //withAction().sendKeys(Keys.BACK_SPACE);
+            withAction().moveToElement(selectDocType).click().sendKeys(Keys.BACK_SPACE).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             typeInto(selectDocType,dataTable.get("Document Type"));
             String DocType = DropDown.replace("@placeholder@",dataTable.get("Document Type"));
             getDriver().findElement(By.xpath(DocType)).click();
@@ -486,7 +489,7 @@ public class DocumentCreateNewPageObject extends PageObject {
             selectActingAs.waitUntilVisible();
             withAction().pause(Duration.ofSeconds(3)).build().perform();
             withAction().moveToElement(selectActingAs).click().sendKeys(Keys.BACK_SPACE).build().perform();
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             typeInto(selectActingAs,dataTable.get("Acting As"));
             String ActAs = DropDown.replace("@placeholder@",dataTable.get("Acting As"));
             getDriver().findElement(By.xpath(ActAs)).click();
