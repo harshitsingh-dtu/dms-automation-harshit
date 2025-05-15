@@ -1,5 +1,5 @@
 @Regression @ApprovalAgreement
-@US=DMGS-3215 @US=DMGS-3217 @US=DMGS-3218
+@US=DMGS-3215 @US=DMGS-3217 @US=DMGS-3218 @US=DMGS-4955
 
 Feature: Validating Approval Agreements Screens and Functionality
 
@@ -63,43 +63,12 @@ Feature: Validating Approval Agreements Screens and Functionality
       |role       |  QA   |
       |email      |pawan.kumar9@osttra.com|
     Then Clicks on Submit Button
-    And User validated the mandatory field warning on Approval Agreement Screen
-    Then User enters EB Approvers Details
-      |Field Name |Values |
-      |phoneNumber    | 1233459809|
-    Then Clicks on Submit Button
+#    And User validated the mandatory field warning on Approval Agreement Screen
+#    Then User enters EB Approvers Details
+#      |Field Name |Values |
+#      |phoneNumber    | 1233459809|
+#    Then Clicks on Submit Button
     And User validates Approval Agreement Created successfully notification
-
-    @TC=7202 @TC=7204 @TC=7203 @TC=7206 @TC=7207 @TC=7216 @TC-7230
-  Scenario: Validate the filters,edit & disabled approval agreement as PB
-    Given User is on Approval Agreement Screen
-    Then Validate User is on Approval Agreement Screen
-    Then User applies filter on Approval Agreement Screen
-      |Column Name                |value       |
-      |Agreement Id               |AG-         |
-      |PB Legal Entity Name       |OSTTRA     |
-      |EB Legal Entity Name       |CITIGROUP INC. |
-      | Status                    |Active         |
-    Then User validates the data filtered
-      |OSTTRA|
-      |CITIGROUP INC.|
-      |Active                        |
-    And user clicks on Document Edit icon
-    Then User enters EB Approvers Details
-        |Field Name |Values |
-        |phoneNumber    | 1233458888|
-    Then User disapproves the usage terms
-    Then Clicks on Submit Button
-    And User validates Approval Agreement updated notification
-    Then User applies filter on Approval Agreement Screen
-      |Column Name                |value       |
-      |Agreement Id               |AG-         |
-      |PB Legal Entity Name       |OSTTRA      |
-      |EB Legal Entity Name       |CITIGROUP INC. |
-      | Status                    |Active         |
-    Then User clicks on disable button
-    Then Click on Yes button
-    And User validates Agreement Disabled successfully notification
 
   @TC=7209 @7233
   Scenario: Validate the approval agreement Creation as EB
@@ -134,6 +103,40 @@ Feature: Validating Approval Agreements Screens and Functionality
     Then Clicks on Submit Button
     And User validates Approval Agreement Created successfully notification
 
+
+
+  @TC=7202 @TC=7204 @TC=7203 @TC=7206 @TC=7207 @TC=7216 @TC-7230
+  Scenario: Validate the filters,edit & disabled approval agreement as PB
+    Given User is on Approval Agreement Screen
+    Then Validate User is on Approval Agreement Screen
+    Then User applies filter on Approval Agreement Screen
+      |Column Name                |value       |
+      |Agreement Id               |AG-         |
+      |PB Legal Entity Name       |OSTTRA     |
+      |EB Legal Entity Name       |CITIGROUP INC. |
+      | Status                    |Active         |
+    Then User validates the data filtered
+      |OSTTRA|
+      |CITIGROUP INC.|
+      |Active                        |
+    And user clicks on Document Edit icon
+    Then User enters EB Approvers Details
+        |Field Name |Values |
+        |phoneNumber    | 1233458888|
+    Then User disapproves the usage terms
+    Then Clicks on Submit Button
+    And User validates Approval Agreement updated notification
+    Then User applies filter on Approval Agreement Screen
+      |Column Name                |value       |
+      |Agreement Id               |AG-         |
+      |PB Legal Entity Name       |OSTTRA      |
+      |EB Legal Entity Name       |CITIGROUP INC. |
+      | Status                    |Active         |
+    Then User clicks on disable button
+    Then Click on Yes button
+    And User validates Agreement Disabled successfully notification
+
+
   @TC=7210 @TC=7211 @TC=7223 @7234
   Scenario: Validate the filters,edit & disabled approval agreement as EB
     Given User is on Approval Agreement Screen
@@ -143,9 +146,7 @@ Feature: Validating Approval Agreements Screens and Functionality
       |Agreement Id               |AG-         |
       |PB Legal Entity Name       |CITIGROUP INC.    |
       |EB Legal Entity Name       |OSTTRA   |
-    Then User clicks on disable button
-    Then Click on Yes button
-    And User validates Agreement Disabled successfully notification
+
     And user clicks on Document Edit icon
     Then User enters EB Approvers Details
       |Field Name |Values |
@@ -197,3 +198,29 @@ Scenario: Validate the Audit event for each change
     |Terminate Approval    |surbhi.singh2@osttra.com   |
     Then User validates approve has been logged in Event changes
     Then User validated the date has been logged in Event Changes
+
+  @TC=7753 @TC-7754 @TC-7755 @7756
+  Scenario: Validate PB and  EB approver details are not mandatory fields
+    Given User is on Approval Agreement Screen
+    Then Validate User is on Approval Agreement Screen
+    Then User clicks on Create New Approval agreement
+    Then User select acting as
+      | Acting As |
+      | PB        |
+    And User select the LEIs in Approval Agreement
+      | Prime Broker      |  OSTTRA         |
+      | Executing Broker  |  CITIGROUP INC. |
+    Then User selects the Agreement Signed Externally checkbox
+    Then User selects PB Approvers Required
+      |1|
+    Then User selects EB Approvers Required
+      |1|
+    Then User enters PB Approvers Details
+      |Field Name |Values |
+
+    Then User enters EB Approvers Details
+      |Field Name |Values |
+
+    Then Clicks on Submit Button
+    And User validates Approval Agreement Created successfully notification
+    Then User clicks on disable button
