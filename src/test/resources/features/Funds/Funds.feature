@@ -20,19 +20,14 @@ Feature: Validating Funds Functionality
       Then User add the funds
         |Funds               |
         |1355 STORM PARKWAY LLC|
-        |549300R8VQU8TQTZVP73|
+        |6SHGI4ZSSLCXXQSBB395|
       Then Verify Add button visible while adding new Funds in Search box
       And User clicks on Save button
-#      And Validates the Funds added successfully message
-#      Then User select acting as
-#       |Acting As |
-#       |Client    |
       And User clicks on Add fund button
       Then User validates the added funds
         |Funds      |Value|
         |LEI Name   |1355 STORM PARKWAY LLC|
         |LEI ID     |9845008BSEED6B1A9984|
-
 
 @TC=2223 @TC=2224
   Scenario: Validate that changing doc type should Reset Funds
@@ -46,21 +41,20 @@ Feature: Validating Funds Functionality
     Then User add the funds
       |Funds               |
       |1355 STORM PARKWAY LLC|
-      |5493008PI3RG83GCLT79|
+      |6SHGI4ZSSLCXXQSBB395|
     And User clicks on Save button
-#    And Validates the Funds added successfully message
     And User clicks on Add fund button for client2
     Then User add the funds
       |Funds               |
       |1355 STORM PARKWAY LLC|
-      |5493008PI3RG83GCLT79|
+      |6SHGI4ZSSLCXXQSBB395|
     And User clicks on Save button
-#    And Validates the Funds added successfully message
     And User clicks on Add fund button for client1
     Then User validates the added funds
       |Funds      |Value|
       |LEI Name   |1355 STORM PARKWAY LLC|
       |LEI ID     |9845008BSEED6B1A9984|
+    Then User clicks on Cancel button
     Then User select document type,acting as
       | Document Type | Acting As    |
       | 4 Way            | PB        |
@@ -79,7 +73,7 @@ Feature: Validating Funds Functionality
     Then User add the funds
       |Funds               |
       |1355 STORM PARKWAY LLC|
-      |549300R8VQU8TQTZVP73|
+      |6SHGI4ZSSLCXXQSBB395|
     And User clicks on Save button
     And User clicks on Add fund button for client1
     Then User remove the funds
@@ -90,9 +84,8 @@ Feature: Validating Funds Functionality
     And User clicks on Add fund button for client1
     Then User remove the funds
       |Funds               |
-      |121 WACKER, LLC|
-      |549300R8VQU8TQTZVP73|
+      |CITIGROUP INC.|
+      |6SHGI4ZSSLCXXQSBB395|
     And User clicks on Save button
     And User clicks on Add fund button for client1
     And User validates no record found
-

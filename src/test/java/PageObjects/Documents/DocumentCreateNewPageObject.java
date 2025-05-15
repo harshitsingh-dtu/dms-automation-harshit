@@ -412,7 +412,6 @@ public class DocumentCreateNewPageObject extends PageObject {
     @FindBy(xpath = "//div[@role='dialog']//button[text()='Yes']")
     private WebElementFacade YES_Btn_confirm_cancel_document;
 
-
     public boolean clickNewDocument(){
         createNewDocument.waitUntilVisible();
         createNewDocument.waitUntilClickable().click();
@@ -468,9 +467,6 @@ public class DocumentCreateNewPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
             selectDocType.waitUntilVisible();
-            //selectDocType.click();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            //withAction().sendKeys(Keys.BACK_SPACE);
             withAction().moveToElement(selectDocType).click().sendKeys(Keys.BACK_SPACE).build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             typeInto(selectDocType,dataTable.get("Document Type"));
