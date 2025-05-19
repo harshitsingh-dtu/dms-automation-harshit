@@ -19,6 +19,11 @@ public class DocumentTemplateUpdateStep extends PageObject {
     public void user_will_search_for_the_document_template(DataTable table) {
         documentTemplateUpdatePageObject.searchdocument(table);
     }
+        @And("^User will search for the document template at DN Creation page$")
+        public void user_will_search_for_the_document_template_at_DN_Creation_Page(DataTable table) {
+            documentTemplateUpdatePageObject.searchdocumenttemplate(table);
+
+    }
 
     @And("^User will reach the document template update screen$")
     public void user_will_reach_the_document_template_update_screen() throws Throwable {
@@ -57,6 +62,10 @@ public class DocumentTemplateUpdateStep extends PageObject {
     @And("User validates the data is loaded in preview for DN")
     public void userValidatesDataforDN(DataTable dataTable) {
         Assert.assertTrue(documentTemplateUpdatePageObject.DocumentTermsData(dataTable));
+    }
+    @And("User clicks on Document terms tab")
+    public void userwillreachtoDocumentTemplate() throws Throwable {
+        documentTemplateUpdatePageObject.clickDocumentTerm_btn();
     }
 
 }

@@ -444,13 +444,13 @@ public class DocumentFrameworkPageObject extends PageObject {
                 withAction().pause(Duration.ofSeconds(3)).build().perform();
                 ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", valuefor_foramendment_Schedule);
                 Assert.assertTrue(valuefor_foramendment_Schedule.isVisible());
+                valuefor_foramendment_Schedule.clear();
                 valuefor_foramendment_Schedule.waitUntilClickable().click();
-//                valuefor_foramendment_Schedule.clear();
                 withAction().moveToElement(valuefor_foramendment_Schedule).sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(3)).build().perform();
                 withAction().pause(Duration.ofSeconds(3)).build().perform();
                 Assert.assertTrue(Durationfor_foramendment_Schedule.isVisible());
+                Durationfor_foramendment_Schedule.clear();
                 Durationfor_foramendment_Schedule.waitUntilClickable().click();
-//                Durationfor_foramendment_Schedule.clear();
                 withAction().moveToElement(Durationfor_foramendment_Schedule).sendKeys(dataTable.get("Duration")).pause(Duration.ofSeconds(3)).sendKeys(Keys.DOWN,Keys.ENTER).build().perform();
             }
         } catch (Exception e) {
