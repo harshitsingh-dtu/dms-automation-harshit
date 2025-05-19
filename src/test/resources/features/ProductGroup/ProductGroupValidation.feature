@@ -7,8 +7,8 @@ Feature: Workflow for Product Group Validation
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on Create Product Group
     And Enters the new Product group name
-      | Product Group Name   |
-      | Test_Automation_PG   |
+      | Product Group Name |
+      | Test_Automation_PG |
     And Select the Organisation Name
       | Organisation Name |
       | All               |
@@ -30,7 +30,7 @@ Feature: Workflow for Product Group Validation
       | Cash           |
     And Select product in Auth Product
       | Product |
-      | Future|
+      | Future  |
     Then Click on Add Product Line
     And Clicks on ExpandAll button
     And User validates product lines are expanded
@@ -43,8 +43,8 @@ Feature: Workflow for Product Group Validation
   Scenario:User opens an existing PG and validates Expand/Collapse All button
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on search for the product group to update
-      | Product group       |
-      | Test_Automation_PG  |
+      | Product group      |
+      | Test_Automation_PG |
     And Clicks on update button
     And Clicks on ExpandAll button
     And User validates product lines are expanded
@@ -54,8 +54,8 @@ Feature: Workflow for Product Group Validation
   Scenario:User updates an existing PG and validates Expand/Collapse All button
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on search for the product group to update
-      | Product group       |
-      | TestAutomation0802  |
+      | Product group      |
+      | Test_Automation_PG |
     And Clicks on update button
     Then Select asset class in Auth Products
       | Asset Class |
@@ -65,7 +65,7 @@ Feature: Workflow for Product Group Validation
       | Cash           |
     And Select product in Auth Product
       | Product |
-      | Future    |
+      | Future  |
     Then Click on Add Product Line
     And Clicks on ExpandAll button
     And User validates product lines are expanded
@@ -76,8 +76,8 @@ Feature: Workflow for Product Group Validation
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on Create Product Group
     And Enters the new Product group name
-      | Product Group Name        |
-      | Test_Automation_Empty     |
+      | Product Group Name    |
+      | Test_Automation_Empty |
     And Select the Organisation Name
       | Organisation Name |
       | All               |
@@ -103,13 +103,13 @@ Feature: Workflow for Product Group Validation
       | Document Type | Acting As |
       | 4 Way         | PB        |
     When User select unique parties as Client1,PrimeBroker2
-      | Clients 1    | Prime Broker 2 |
-      |Acuitas Group Holdings LLC |  CHECKOUT PAYMENTS GROUP LIMITED    |
+      | Prime Broker 1 | Clients 1                  | Prime Broker 2                  | Clients 2                  |
+      | OSTTRA         | Acuitas Group Holdings LLC | CHECKOUT PAYMENTS GROUP LIMITED | BROADSTONE SUMMERHILL, LLC |
     Then User clicks on Next button
     Then User clicks on Next button
     Then User select rules in Enforcement rule
     Then User clicks on Auth Scope Tab
-    Then User add Auth line in Auth Scope
+#    Then User add Auth line in Auth Scope
     * User will select Auth Product Group
       | Auth Product Group |
       | TestAutomationAuth |
@@ -129,7 +129,7 @@ Feature: Workflow for Product Group Validation
     And User validates CollapseAll button should not be there
     Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family | Product |
-      | FX          | Exotic Options | Asia  |
+      | FX          | Exotic Options | Asia    |
     And User adds Currencies
     * User will input Auth Tenor value
       | Auth Value |
@@ -151,13 +151,13 @@ Feature: Workflow for Product Group Validation
       | Document Type | Acting As |
       | 4 Way         | PB        |
     When User select unique parties as Client1,PrimeBroker2
-      | Clients 1    | Prime Broker 2 |
-      |CHECKOUT PAYMENTS GROUP LIMITED |  Acuitas Group Holdings LLC    |
+      | Prime Broker 1 | Clients 1                  | Prime Broker 2                  | Clients 2                  |
+      | OSTTRA         | Acuitas Group Holdings LLC | CHECKOUT PAYMENTS GROUP LIMITED | BROADSTONE SUMMERHILL, LLC |
     Then User clicks on Next button
     Then User clicks on Next button
     Then User select rules in Enforcement rule
     Then User clicks on Auth Scope Tab
-    Then User add Auth line in Auth Scope
+#    Then User add Auth line in Auth Scope
     * User will select Auth Product Group
       | Auth Product Group |
       | TestAutomationAuth |
@@ -177,8 +177,8 @@ Feature: Workflow for Product Group Validation
   Scenario: Validates the expand All functionality when some attributes are already expanded of Draft Document (Run TC-2574 of DocumentCreation before this)
     Given User is on Document Page
     Then User set the filter for which edit button should be visible
-      |filter|
-      |draft|
+      | filter |
+      | draft  |
     Then User clicks on edit icon
     Then User clicks on Auth Scope Tab
     Then User clicks on one Expand Icon and validates it
@@ -194,15 +194,15 @@ Feature: Workflow for Product Group Validation
   Scenario: Validates the expand All functionality when some attributes are already expanded of Enforced Document
     Given User is on Document Page
     Then User set the filter for which edit button should be visible
-      |filter|
-      |Enforced|
+      | filter   |
+      | Enforced |
     Then User clicks on edit icon
     And User will select acting as LEIs for edit
-      | Acting as      |
-      |549300TVVMO4C1HNSG64|
+      | Acting as            |
+      | 549300TVVMO4C1HNSG64 |
     And User select Action type in the edit pop up screen
-      |action type|
-      |Edit Document|
+      | action type   |
+      | Edit Document |
     And click on the submit button on the edit pop up screen
     Then User clicks on Auth Scope Tab
     Then User clicks on one Expand Icon and validates it

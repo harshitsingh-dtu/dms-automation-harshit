@@ -65,6 +65,12 @@ public class AddNewProductGroupPageStep extends PageObject {
         Assert.assertTrue(productGroupAddNewPageObject.getEnable_AuthButton().isVisible());
         productGroupAddNewPageObject.getEnable_AuthButton().click();
     }
+    @Then("User validate Add Auth Line is disabled")
+    public void addAuthLineDisbled() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(productGroupAddNewPageObject.getDisabled_AuthButton().isVisible());
+    }
+
     @Then("User validates Window period tab should be visible")
     public void window_period_tab_with_Values(DataTable table) {
          String Visibility = productGroupAddNewPageObject.windowPeriodTab(table);

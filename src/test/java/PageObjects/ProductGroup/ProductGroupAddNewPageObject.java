@@ -55,6 +55,8 @@ public class ProductGroupAddNewPageObject extends PageObject {
 
     @FindBy(xpath = "//*[text()='Disabled']/preceding-sibling::span")
     private WebElementFacade Enable_AuthButton;
+    @FindBy(xpath = "//button[@disabled and text()='Add Auth Line']")
+    private WebElementFacade Disabled_AuthButton;
     @FindBy(xpath = "//*[text()='Yes']//input")
     private WebElementFacade WindowPeriod_Yes;
     @FindBy(xpath = "//*[text()='No']//input")
