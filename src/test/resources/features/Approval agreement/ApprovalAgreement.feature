@@ -63,11 +63,6 @@ Feature: Validating Approval Agreements Screens and Functionality
       |role       |  QA   |
       |email      |pawan.kumar9@osttra.com|
     Then Clicks on Submit Button
-#    And User validated the mandatory field warning on Approval Agreement Screen
-#    Then User enters EB Approvers Details
-#      |Field Name |Values |
-#      |phoneNumber    | 1233459809|
-#    Then Clicks on Submit Button
     And User validates Approval Agreement Created successfully notification
 
   @TC=7209 @7233
@@ -102,8 +97,6 @@ Feature: Validating Approval Agreements Screens and Functionality
       |phoneNumber    | 1233459999|
     Then Clicks on Submit Button
     And User validates Approval Agreement Created successfully notification
-
-
 
   @TC=7202 @TC=7204 @TC=7203 @TC=7206 @TC=7207 @TC=7216 @TC-7230
   Scenario: Validate the filters,edit & disabled approval agreement as PB
@@ -146,7 +139,6 @@ Feature: Validating Approval Agreements Screens and Functionality
       |Agreement Id               |AG-         |
       |PB Legal Entity Name       |CITIGROUP INC.    |
       |EB Legal Entity Name       |OSTTRA   |
-
     And user clicks on Document Edit icon
     Then User enters EB Approvers Details
       |Field Name |Values |
@@ -199,8 +191,8 @@ Scenario: Validate the Audit event for each change
     Then User validates approve has been logged in Event changes
     Then User validated the date has been logged in Event Changes
 
-  @TC=7753 @TC-7754 @TC-7755 @7756
-  Scenario: Validate PB and  EB approver details are not mandatory fields
+  @US=4599  @TC-7753 @TC-7754 @TC-7755 @7756 @TC-7757
+  Scenario: Validate PB and  EB approver details are not mandatory fields by entering null values
     Given User is on Approval Agreement Screen
     Then Validate User is on Approval Agreement Screen
     Then User clicks on Create New Approval agreement
@@ -215,12 +207,10 @@ Scenario: Validate the Audit event for each change
       |1|
     Then User selects EB Approvers Required
       |1|
-    Then User enters PB Approvers Details
-      |Field Name |Values |
-
-    Then User enters EB Approvers Details
-      |Field Name |Values |
-
     Then Clicks on Submit Button
     And User validates Approval Agreement Created successfully notification
+    And user clicks on Document Edit icon
+    Then Clicks on Submit Button
     Then User clicks on disable button
+    Then Click on Yes button
+    And User validates Agreement Disabled successfully notification
