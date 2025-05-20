@@ -109,13 +109,8 @@ public class DocumentTemplateUpdatePageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try {
-            documenttemplatedropdown.waitUntilVisible();
-            withAction().moveToElement(documenttemplatedropdown).click().sendKeys(dataTable.get("Document Name")).pause(Duration.ofSeconds(2)).build().perform();
-        } catch (Exception e) {
-            log.info("Unable to input into Template Name-->" + e);
-            Assert.fail();
-        }
+        documenttemplatedropdown.waitUntilVisible();
+        withAction().moveToElement(documenttemplatedropdown).click().sendKeys(dataTable.get("Document Name")).pause(Duration.ofSeconds(2)).build().perform();
     }
 
     public void checkEnforcementRulesForNewDocument(){

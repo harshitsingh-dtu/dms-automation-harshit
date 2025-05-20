@@ -19,9 +19,9 @@ public class DocumentTemplateUpdateStep extends PageObject {
     public void user_will_search_for_the_document_template(DataTable table) {
         documentTemplateUpdatePageObject.searchdocument(table);
     }
-        @And("^User will search for the document template at DN Creation page$")
-        public void user_will_search_for_the_document_template_at_DN_Creation_Page(DataTable table) {
-            documentTemplateUpdatePageObject.searchdocumenttemplate(table);
+    @And("^User will search for the document template at DN Creation page$")
+    public void user_will_search_for_the_document_template_at_DN_Creation_Page(DataTable table) {
+        documentTemplateUpdatePageObject.searchdocumenttemplate(table);
 
     }
 
