@@ -371,12 +371,5 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
         Assert.assertEquals(DF_status.get(1),DocumentFrameworkPageObject.getDF_AssociatedDocCountLink().getText());
     }
-    @And("User click on delete button")
-    public void User_click_on_delete_button (){
-        DocumentFrameworkPageObject.getDeleteIcon().click();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-        DocumentFrameworkPageObject.getYesButton().click();
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
-    }
 
 }

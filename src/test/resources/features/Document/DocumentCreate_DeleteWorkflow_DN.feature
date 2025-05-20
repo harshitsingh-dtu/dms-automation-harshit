@@ -65,10 +65,4 @@ Feature: Workflow for Delete Document
         |EB-1 Legal Entity Name        |3G Fund, L.P.              |
         |Client-1 Legal Entity Name    |Osttra India Pvt Ltd       |
       And User will click on delete icon from action column for the document
-  @Sanity
-  Scenario: Creating Draft DF
-    Given User is on Document Framework Page
-    And Click on create New Document Framework button
-    And validate the document type value as DN
-    Then User select acting as
-      | Acting As |
+      Then User Validates Document is deleted Notification

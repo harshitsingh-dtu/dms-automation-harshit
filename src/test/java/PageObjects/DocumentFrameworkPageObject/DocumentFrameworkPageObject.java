@@ -228,14 +228,6 @@ public class DocumentFrameworkPageObject extends PageObject {
     @FindBy(xpath = "//*[text()='Approval Workflow for DN']")
     private WebElementFacade Approval_Workflow_DN;
 
-    @FindBy(xpath = "//img[@alt='Delete']")
-    private WebElementFacade DeleteIcon;
-
-    @FindBy(xpath = "//button[text()='Yes']")
-    private WebElementFacade YesButton;
-
-
-
 
     public void filterAndSelectColumnValues_DF(DataTable table)
     {
@@ -245,11 +237,11 @@ public class DocumentFrameworkPageObject extends PageObject {
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
             WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
+            getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
             filterOnListingScreen.click();
             filterOnListingScreen.clear();
             withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(3)).build().perform();
-            withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
         }
     }
 
@@ -510,4 +502,5 @@ public class DocumentFrameworkPageObject extends PageObject {
             Assert.assertTrue(documentActionColumn.isVisible());
         }
     }
+
 }
