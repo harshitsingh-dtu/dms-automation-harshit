@@ -631,7 +631,7 @@ public class DocumentCreateNewPageObject extends PageObject {
             // Generate random integers in range 0 to 999
             int random = rand.nextInt(5);
             selectPB1.waitUntilVisible();
-            act.moveToElement(selectPB1).click().pause(Duration.ofSeconds(2)).build().perform();
+            act.moveToElement(selectPB1).click().pause(Duration.ofSeconds(5)).build().perform();
             for(int i=0;i<=random;i++) {
                 act.sendKeys(Keys.ARROW_DOWN).build().perform();
             }
@@ -695,7 +695,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void clickCancelbtn(){
         cancel_btn.waitUntilClickable();
         cancel_btn.click();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     public void dragAndDrop(WebElement from, WebElement to) {
         JavascriptExecutor js = (JavascriptExecutor) getDriver();
