@@ -128,11 +128,14 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         DocumentFrameworkPageObject.provideEnforcementrulefornewdoctype(table);
         DocumentFrameworkPageObject.provideEnforcementrulesforamendment(table);
     }
-    @And("User will validates Enforcement rule data")
+    @And("User validates Enforcement rule data")
     public void User_validates_Enforcement_Rule_data(DataTable table){
         DocumentFrameworkPageObject.validateEnforcementRuleData(table);
     }
-
+    @And("User validates Auth Scope Data")
+    public void User_validates_AuthScope_data(DataTable table){
+        DocumentFrameworkPageObject.validateEnforcementRuleData(table);
+    }
     @Then("^User validates the rejection reason pop-up$")
     public void reject_window() {
         Assert.assertTrue(DocumentFrameworkPageObject.getRejectionHeader().waitUntilVisible().isVisible());

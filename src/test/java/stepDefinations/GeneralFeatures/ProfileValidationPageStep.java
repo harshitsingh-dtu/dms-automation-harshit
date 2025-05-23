@@ -21,6 +21,7 @@ public class ProfileValidationPageStep extends PageObject {
         Actions act = new Actions(getDriver());
         act.pause(Duration.ofSeconds(3)).build().perform();
     }
+
     @And("User validates Edit icon is not visible")
     public void User_Click_on_edit_icon()
     {

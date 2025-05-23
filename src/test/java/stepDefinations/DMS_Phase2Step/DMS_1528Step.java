@@ -83,6 +83,7 @@ public class DMS_1528Step extends PageObject {
     }
     @And("user will be able to see no.of connected user and CK editor")
     public void user_will_be_able_to_see_no_of_connected_user_and_CK_editor(){
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         Assert.assertTrue(dms1528PageObject.getConnecteduser_text().isVisible());
         Assert.assertTrue(dms1528PageObject.getCk_editor().isVisible());
     }
@@ -93,6 +94,7 @@ public class DMS_1528Step extends PageObject {
         dms1528PageObject.getSubmitbutton().click();
         withAction().pause(Duration.ofSeconds(6)).build().perform();
         Assert.assertTrue(dms1528PageObject.getDocumenttemplate_text().isVisible());
+        getJavascriptExecutorFacade().executeScript("window.scrollBy(0, -100)");
     }
 
 }

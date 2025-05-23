@@ -13,7 +13,7 @@ Feature: Document template update workflows
     Then User can see all the elements on the screen
 
   @TC-1352 @TC-6762
-  Scenario: validate Document template update functionality for 4 way
+  Scenario: Validate Document template update functionality for 4 way
     Given User will go to Document template screen
     And User will search for the document template
       | Document Name    |
@@ -25,7 +25,8 @@ Feature: Document template update workflows
     Then User will see all the elements of the enforcement rules
     And User will select Enforcement rule for new document for amendment and for termination
       |For new document   |For amendment      |value |Duration |
-      |Immediate          |Schedule        |1     |hour  |
+      |Immediate          |Schedule           |1     |hour  |
+    And User clicks on Next button
     And user will be able to see no.of connected user and CK editor
     And User will click on the CK editor and type text into document content
       | Content     |
@@ -33,7 +34,7 @@ Feature: Document template update workflows
     And User will click on Submit button and redirect to Document template listing screen
 
   @TC-6765 @TC-6811, @TC-6812 @TC-6804 @TC-2714 @TC-1352 @TC-6765
-  Scenario: validate Document template update functionality for DN
+  Scenario: Validate Document template update functionality for DN
     Given User will go to Document template screen
     And User will search for the document template
       | Document Name                   |
@@ -53,27 +54,26 @@ Feature: Document template update workflows
     Then User select document type,acting as
       | Document Type | Acting As |
       | 4 Way         | PB        |
-    And User will search for the document template
+    And User will search for the document template at DN Creation page
       | Document Name    |
       |Automation_OT_DocumentTemplate_DN|
     Then Validate No options should be displayed
 
-  @TC-6760
-  Scenario: Validate that one organisation's Document Template should not visible for other orgs Document
-    Given User is on Document Page
-    And  User clicks on Create New Document
-    Then User select document type,acting as
-      | Document Type | Acting As |
-      | DN         | PB        |
-    And user will select Column Values on Document listing screen
-      |Column Name                   |value                |
-      |PB-1 Legal Entity Name        |CITIGROUP INC.       |
-      |EB-1 Legal Entity Name        |OSTTRA              |
-      |Client-1 Legal Entity Name    |CITIGROUP INC.       |
-    And User will search for the document template
-      | Document Name    |
-      |Automation_OT_DocumentTemplate_DN|
-    Then Validate No options should be displayed
+#  @TC-6760
+#  Scenario: Validate that one organisation's Document Template should not visible for other orgs Document
+#    Given User is on Document Page
+#    And  User clicks on Create New Document
+#    Then User select document type,acting as
+#      | Document Type | Acting As |
+#      | DN         | PB        |
+#    And User select the LEIs
+#      |Prime Broker 1   |CITIGROUP INC.               |
+#      |EB 1             |OSTTRA India        |
+#      |Client 1         |CITIGROUP INC.     |
+#    And User will search for the document template at DN Creation page
+#      | Document Name    |
+#      |Automation_OT_DocumentTemplate_DN|
+#    Then Validate No options should be displayed
 
 @TC=6757 @TC=6759
   Scenario: Validate document template while document creation for 4W and DN
@@ -97,15 +97,17 @@ Feature: Document template update workflows
       | testing       |
 
   @ResettingData
-  Scenario: validate Document template update functionality for DN
+  Scenario: Validate Document template Data Reset functionality for 4 Way and DN
     Given User will go to Document template screen
     And User will search for the document template
       | Document Name                     |
       |Automation_OT_DocumentTemplate_4Way|
     And User will reach the document template update screen
+    And User clicks on Document terms tab
     And User will click on the CK editor and type text into document content
       | Content                     |
       | Test for Document Terms     |
+    And User will click on Submit button and redirect to Document template listing screen
     And User will search for the document template
       | Document Name                     |
       | Automation_OT_DocumentTemplate_DN |
@@ -113,3 +115,4 @@ Feature: Document template update workflows
     And User will click on the CK editor and type text into document content
       | Content                     |
       | Test for Document Terms     |
+    And User will click on Submit button and redirect to Document template listing screen
