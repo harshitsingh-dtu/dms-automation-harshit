@@ -1,4 +1,4 @@
-@DF_DNIntegration @Regression
+@DNAuthLine_Integration @Regression
 @US=DMGS-3312 @US=DMGS-3210 @US=DMGS-3211 @US=DMGS-3502 @US=DMGS-3313 @US=DMGS-2822
 
 Feature: Impact on DN When DF is in-approval/Approved/Rejected/Expired state
@@ -7,10 +7,10 @@ Feature: Impact on DN When DF is in-approval/Approved/Rejected/Expired state
   Scenario: User creates a DN DocumentFramework and associate DN to it
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
-      |Column Name   |value                |
-      |PB Name       |Osttra               |
-      |EB Name       |3G Fund, L.P.        |
-      |Lifecycle status    |Approved       |
+        |Column Name   |value                |
+        |PB Name       |Osttra               |
+        |EB Name       |3G Fund, L.P.        |
+        |Lifecycle status    |Approved       |
     Then User clicks on edit icon
     And User will click on Submit Button
     Then User will Drag participants and arrange them in approval sequence correspondence to their document action
@@ -57,7 +57,7 @@ Feature: Impact on DN When DF is in-approval/Approved/Rejected/Expired state
       |Participants      |Document_Action           |Approval_sequence|
       |Prime Broker - 1  |Edit Approval Workflow    |1                |
     Then User clicks on Next button
-    And User will validates Enforcement rule data
+    And User validates Enforcement rule data
       |For new document   |For amendment      |value      |Duration |
       |Immediate          |Schedule           |random     |Minutes  |
     Then User clicks on Preview & Submit tab

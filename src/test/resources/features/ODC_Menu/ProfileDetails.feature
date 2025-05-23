@@ -10,7 +10,6 @@ Feature: Validation of Profile Details features/functionality
     When  User is on Profile details screen
     And   User validates Edit icon is not visible
 
-
  @TC-6659 @TC-1571
   Scenario: Validate the Profile Details screen
     Given User has logged in using credentials

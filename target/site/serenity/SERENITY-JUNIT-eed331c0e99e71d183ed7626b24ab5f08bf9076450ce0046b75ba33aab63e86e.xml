@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="1" name="Renaming of 'LEI Name' changed to 'Legal Entity Name'" skipped="0" tests="3" time="215.45" timestamp="2025-04-28 10:29:46"><testcase name="Validate renaming on approval group column"><failure type="java.lang.AssertionError"/><system-err>null&#13;
-Ostra.DMS@1.0.0-SNAPSHOT/stepDefinations.ApprovalGroups.ApprovalGroupsValidationStep.user_searches_for_group_name_in_the_search_bar(ApprovalGroupsValidationStep.java:56)&#13;
-✽.User searches for Approval group name in the search bar and validates(file:///C:/Users/PawanKumar/Documents/GitHub/dms-automation/src/test/resources/features/Document/ValidateLegalEntityName.feature:10)&#13;
-</system-err></testcase><testcase name="Validate renaming on approval matrix column"/><testcase name="Verify renaming on add/edit query in documents."/></testsuite>

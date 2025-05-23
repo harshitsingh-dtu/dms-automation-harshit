@@ -1,4 +1,4 @@
-@DocumentDelete @Regression
+@DocumentCreate_DeleteWorkflow_DN @Regression
 @document_type=DN @US=DMGS-3206
 Feature: Workflow for Delete Document
 

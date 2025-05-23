@@ -89,6 +89,24 @@ Scenario: TC-2 - User creates another DN DocumentFramework and approves it
         | Auth Tenor |
         | Years      |
     And User clicks on Add Auth Line
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+        | Asset Class | Product Family | Product |
+        | FX          | Exotic Options | Double Barrier |
+    And Click on + Add currencies
+    And User will search for the currency and select them
+        |currency list|
+        |XAG|
+        |XAU|
+        |XPD|
+        |XPT|
+    And User will submit the changes
+    * User will input Auth Tenor value
+        | Auth Value |
+        | 10          |
+    * User will select tenor in Auth Tenor
+        | Auth Tenor |
+        | Business Days      |
+    And User clicks on Add Auth Line
     Then User clicks on Next button
     Then User Final Preview & Submit the Document
     And user will select Column Values on Document Framework screen

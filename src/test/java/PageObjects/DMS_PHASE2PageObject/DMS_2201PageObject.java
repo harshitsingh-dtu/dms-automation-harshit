@@ -141,7 +141,7 @@ public class DMS_2201PageObject extends PageObject {
                 withAction().moveToElement(wordClause_checkbox).click().build().perform();
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 JavascriptExecutor js = (JavascriptExecutor) getDriver();
-                js.executeScript("arguments[0].scrollIntoView(true);", searchAndAddFund);
+                js.executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", searchAndAddFund);
                 withAction().moveToElement(searchAndAddFund).click().sendKeys("Automation_test").pause(Duration.ofSeconds(2)).build().perform();
                 add_button.waitUntilVisible();
                 withAction().moveToElement(add_button).click().build().perform();

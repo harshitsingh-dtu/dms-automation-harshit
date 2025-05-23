@@ -69,36 +69,7 @@ Feature: Workflow for Creating New Product Group
       | Organisation Name |
       | All               |
     And Click on Submit
-    And verifies the Product Group created notification pop up
-    And verifies the Product Group
-    Then User clicks on search for the product group to update
-      | Product group             |
-      | Test_Automation_Empty_TBD |
-    Then User clicks on PG delete button
-    And verifies the Product Group deleted notification pop up
-    Then User clicks on Create Product Group
-    And User enters the Product group name
-      | Product Group Name         |
-      | Test_Automation_Empty_TBD  |
-    And Select the Organisation Name
-      | Organisation Name |
-      | All               |
-    And Click on Submit
-    And verifies the Product Group created notification pop up
-    And verifies the Product Group
-
-  @TC-2701
-  Scenario:User selects an existing empty product group, delete it and validates the same
-    Given User is on the Dashboard page and navigate to Product Group
-    Then User clicks on search for the product group to update
-      | Product group             |
-      | Test_Automation_Empty_TBD |
-    Then User clicks on PG delete button
-    And verifies the Product Group deleted notification pop up
-    And User clicks on search for the product group to update
-      | Product group       |
-      | Test_Automation_Empty_TBD |
-    And User validates no record found
+    And verifies the Authline Mandatory notification pop up
 
   @TC-2702 @TC-2712 @TC=6255 @TC=6261
   Scenario:User creates a empty product group with data, delete it and recreates the same
@@ -135,7 +106,7 @@ Feature: Workflow for Creating New Product Group
     And verifies the Product Group
     Then User clicks on search for the product group to update
       | Product group             |
-      | TeSt_AutoMation_EmPty_TBD       |
+      | Test_Automation_Empty_TBD       |
     Then User clicks on PG delete button
     And verifies the Product Group deleted notification pop up
     Then User clicks on Create Product Group
@@ -163,4 +134,3 @@ Feature: Workflow for Creating New Product Group
       | Test_Automation_Empty_TBD       |
     Then User clicks on PG delete button
     And verifies the Product Group deleted notification pop up
-

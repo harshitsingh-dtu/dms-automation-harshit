@@ -275,7 +275,7 @@ public class DMS_1707PageObject extends PageObject {
 //        Next 6 line code is performing horizontal scrolling of table
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         JavascriptExecutor jsExecutor = (JavascriptExecutor) getDriver();
-        jsExecutor.executeScript("arguments[0].scrollIntoView(true);", EB1_LEI_ID_Column_Input);
+        jsExecutor.executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", EB1_LEI_ID_Column_Input);
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         jsExecutor.executeScript("window.scrollBy(0, 500);");
         jsExecutor.executeScript("document.querySelector(\".document-listing.conditional-scrollable\").scrollLeft=10000");
@@ -305,7 +305,7 @@ public class DMS_1707PageObject extends PageObject {
 //        Next 6 line code is performing horizontal scrolling of table
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             JavascriptExecutor jsExecutor = (JavascriptExecutor) getDriver();
-            jsExecutor.executeScript("arguments[0].scrollIntoView(true);", EB1_LEI_ID_Name_Column);
+            jsExecutor.executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", EB1_LEI_ID_Name_Column);
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             jsExecutor.executeScript("window.scrollBy(0, 500);");
             jsExecutor.executeScript("document.querySelector(\".document-listing.conditional-scrollable\").scrollLeft=10000");
@@ -352,7 +352,7 @@ public class DMS_1707PageObject extends PageObject {
 //        Next 6 line code is performing horizontal scrolling of table
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             JavascriptExecutor jsExecutor = (JavascriptExecutor) getDriver();
-            jsExecutor.executeScript("arguments[0].scrollIntoView(true);", Client1_LEI_ID_Name_Column_Input);
+            jsExecutor.executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", Client1_LEI_ID_Name_Column_Input);
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             jsExecutor.executeScript("window.scrollBy(0, 500);");
             jsExecutor.executeScript("document.querySelector(\".document-listing.conditional-scrollable\").scrollLeft=10000");
@@ -384,7 +384,7 @@ public class DMS_1707PageObject extends PageObject {
 //        Next 6 line code is performing horizontal scrolling of table
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             JavascriptExecutor jsExecutor = (JavascriptExecutor) getDriver();
-            jsExecutor.executeScript("arguments[0].scrollIntoView(true);", Initiator_column_Input);
+            jsExecutor.executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", Initiator_column_Input);
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             jsExecutor.executeScript("window.scrollBy(0, 500);");
             jsExecutor.executeScript("document.querySelector(\".document-listing.conditional-scrollable\").scrollLeft=10000");

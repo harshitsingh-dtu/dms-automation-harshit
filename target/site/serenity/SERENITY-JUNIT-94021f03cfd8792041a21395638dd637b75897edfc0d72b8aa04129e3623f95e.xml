@@ -1,1 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="0" name="Workflow for Create new Approval group" skipped="0" tests="2" time="150.29" timestamp="2025-04-28 09:16:27"><testcase name="Verify information on Create new Approval group screen"/><testcase name="User is able to create new approval group for 4-way and add user to it"/></testsuite>

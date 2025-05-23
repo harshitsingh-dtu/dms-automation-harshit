@@ -27,7 +27,7 @@ public class FundsPageObject extends PageObject {
     private WebElementFacade AddFunds;
     @FindBy(xpath = "(//button[text()='+ Add Fund'])[2]")
     private WebElementFacade AddFundsClient2;
-    @FindBy(xpath = "//div[text()='Search & add fund']")
+    @FindBy(xpath = "//*[@class ='fund-name-header']//div[1]//div[1]//div[1]//div[1]//div[1]")
     private WebElementFacade SearchFundBar;
     @FindBy(xpath = "//header[text()='Funds']")
     private WebElementFacade FundHeader;
@@ -45,15 +45,14 @@ public class FundsPageObject extends PageObject {
 
     public void addFunds(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
+        for (Map<String, String> dataTable_map : data) {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-
         SearchFundBar.click();
-        SearchFundBar.clear();
         withAction().moveToElement(SearchFundBar).sendKeys(dataTable.get("Funds")).pause(Duration.ofSeconds(3)).build().perform();
         find(By.xpath("(//div[contains(text(),'"+dataTable.get("Funds")+"')])[1]")).click();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
-        SearchFundBar.click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
+      }
     }
     public void removeFunds(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -72,23 +71,20 @@ public class FundsPageObject extends PageObject {
 
         if(dataTable.get("Funds").equalsIgnoreCase("LEI Name"))
         {
-           visible= find(By.xpath("//header[contains(text(),'"+dataTable.get("Funds")+"')]")).isVisible();
+           visible= find(By.xpath("//header[contains(text(),'"+dataTable.get("Value")+"')]")).isVisible();
            withAction().pause(Duration.ofSeconds(1)).build().perform();
         }
         else{
-            visible= find(By.xpath("//div[contains(text(),'"+dataTable.get("Funds")+"')]")).isVisible();
+            visible= find(By.xpath("//div[contains(text(),'"+dataTable.get("Value")+"')]")).isVisible();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
         }
         return visible;
     }
 
     public void AddingNewFunds(){
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-        SearchFundBar.click();
-        SearchFundBar.clear();
-        withAction().moveToElement(SearchFundBar).sendKeys("Dummy_LEI").pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        withAction().moveToElement(SearchFundBar).click().sendKeys("Dummy_LEI").pause(Duration.ofSeconds(2)).build().perform();
         Validate_AddButton.waitUntilVisible();
-        SearchFundBar.click();
     }
 
 

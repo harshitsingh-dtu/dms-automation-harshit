@@ -75,7 +75,7 @@ public class DMS_2205PageObject extends PageObject {
 //        Next 6 line code is performing horizontal scrolling of table
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             JavascriptExecutor jsExecutor = (JavascriptExecutor) getDriver();
-            jsExecutor.executeScript("arguments[0].scrollIntoView(true);", uspRiderStatus_input);
+            jsExecutor.executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", uspRiderStatus_input);
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             jsExecutor.executeScript("window.scrollBy(0, 500);");
             jsExecutor.executeScript("document.querySelector(\".document-listing.conditional-scrollable\").scrollLeft=10000");
@@ -96,7 +96,7 @@ public class DMS_2205PageObject extends PageObject {
     public void validateContentUSPTabUnderPreviewSubmit_PdfVersion(){
         try{
             JavascriptExecutor je = (JavascriptExecutor) getDriver();
-            je.executeScript("arguments[0].scrollIntoView(true);", primeBrokerName_UspPreviewSubmit);
+            je.executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", primeBrokerName_UspPreviewSubmit);
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             String PrimeBrokerName_UspPreviewSubmit  = primeBrokerName_UspPreviewSubmit.getText().trim();
             String ClientName_UspPreviewSubmit  = clientName_UspPreviewSubmit.getText().trim();
@@ -105,7 +105,7 @@ public class DMS_2205PageObject extends PageObject {
             withAction().moveToElement(viewAsPdfButton_UspPreviewSubmit).click().build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             JavascriptExecutor js = (JavascriptExecutor) getDriver();
-            js.executeScript("arguments[0].scrollIntoView(true);", uspRiderText_pdfVersion);
+            js.executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", uspRiderText_pdfVersion);
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             String PrimeBrokerName_PdfVersion  = primeBrokerName_UspPreviewSubmit.getText().trim();
             String ClientName_PdfVersion  = clientName_UspPreviewSubmit.getText().trim();
@@ -136,7 +136,7 @@ public class DMS_2205PageObject extends PageObject {
             withAction().moveToElement(viewAsPdfButton_UspPreviewSubmit).click().build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             JavascriptExecutor js = (JavascriptExecutor) getDriver();
-            js.executeScript("arguments[0].scrollIntoView(true);", uspRiderText_pdfVersion);
+            js.executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", uspRiderText_pdfVersion);
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             String PrimeBrokerName_PdfVersion  = primeBrokerName_UspPreviewSubmit.getText().trim();
             String ClientName_PdfVersion  = clientName_UspPreviewSubmit.getText().trim();

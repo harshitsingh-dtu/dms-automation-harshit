@@ -1,5 +1,5 @@
 @Regression @UserManagement
-@UserManagementValidationsWorkflow
+@UserManagementValidationsWorkflow @US=DMGS-4553
 Feature: User Management validation workflows for listing screen
 
   @TC-1369 @TC-1371 @TC-1375 @TC-1367 @1366 @TC-1365
@@ -123,3 +123,8 @@ Feature: User Management validation workflows for listing screen
       | organisation  | status | roles       |
       |OSTTRA         | Active | OSTTRA_PSUSER |
     Then User validates no record found should Not be displayed
+
+  @TC-7476
+  Scenario: Verify that Create new User button has been removed from Users Management screen.
+    Given User is on the User onboarding screen
+    Then User validates Create new User button has been removed
