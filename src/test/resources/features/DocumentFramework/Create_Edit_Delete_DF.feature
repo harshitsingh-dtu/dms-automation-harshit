@@ -116,3 +116,24 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
       |EB Name             |A1 Fund SPC          |
       |Lifecycle status    |Terminated           |
     Then User validates the Approval Workflow for DN in the preview on DF listing screen
+
+  @Sanity
+  Scenario: Validate delete functionality for DF
+    Given User is on Document Framework Page
+    And Click on create New Document Framework button
+    And validate the document type value as DN
+    Then User select acting as
+      | Acting As |
+      | PB        |
+    And User select the LEIs
+      |Prime Broker 1      |Osttra  |
+      |EB 1       |Enbridge Supplemental Pension Plan  |
+    Then User clicks on Next button
+    Then User clicks on Cancel button
+    And user will select Column Values on Document Framework screen
+      |Column Name   |value     |
+      |PB Name       |Osttra           |
+      |EB Name       |Enbridge Supplemental Pension Plan        |
+    And User click on delete button
+    Then User validates the message
+      |Document is deleted|
