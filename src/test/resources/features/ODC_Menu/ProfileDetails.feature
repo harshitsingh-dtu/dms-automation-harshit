@@ -1,16 +1,15 @@
 @Regression
 @userprofile
-@US=DMGS-4553  @US=DMGS-3974
-
+@US=DMGS-4553 @US=DMGS-3974
 Feature: Validation of Profile Details features/functionality
 
-  @TC-2501 @TC-2503 @TC-7474
- Scenario: Verify User is not able to update their Profile Details
+  @TC-7477
+  Scenario: Verify User is not able to update their Profile Details
     Given User has logged in using the credentials
     When  User is on Profile details screen
     And   User validates Edit icon is not visible
 
- @TC-6659 @TC-1571
+  @TC-6659 @TC-1571
   Scenario: Validate the Profile Details screen
     Given User has logged in using credentials
     When User clicks on the profile button
@@ -18,14 +17,14 @@ Feature: Validation of Profile Details features/functionality
     Then User clicks on the Profile Details Tab
     And Verify user is able to see all the information on the profile screen
 
- @TC-6660
+  @TC-6660
   Scenario: Validate the Reset Password screen
     Given User has logged in using the credentials
     Then User clicks on the profile button
     Then User clicks on the Reset Password Tab
     And Validate the Reset Password Screen
 
-@TC-6661
+  @TC-6661
   Scenario: Validate the Help&Support screen
     Given User has logged in using the credentials
     Then User clicks on the profile button

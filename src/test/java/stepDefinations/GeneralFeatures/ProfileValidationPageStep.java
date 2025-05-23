@@ -25,7 +25,7 @@ public class ProfileValidationPageStep extends PageObject {
     @And("User validates Edit icon is not visible")
     public void User_Click_on_edit_icon()
     {
-       // profilePageObject.getEditicon().waitUntilVisible().click();
+        // profilePageObject.getEditicon().waitUntilVisible().click();
         Assert.assertFalse(profilePageObject.getEditicon().isVisible());
     }
 
