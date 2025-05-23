@@ -1,50 +1,14 @@
 @Regression
-  @userprofile
+@userprofile
+@US=DMGS-4553  @US=DMGS-3974
 
 Feature: Validation of Profile Details features/functionality
 
-  @TC-2501 @TC-2503
-  Scenario: Verify User is able to update their Profile Details & successful notification
+  @TC-2501 @TC-2503 @TC-7474
+ Scenario: Verify User is not able to update their Profile Details
     Given User has logged in using the credentials
     When  User is on Profile details screen
-    And   User Click on edit icon
-    And   User enter first & last name
-      | First Name | Last Name |
-      | test       | User      |
-    And   User click on submit button
-    Then  Validate successful message & updated name
-
-  @TC-2505
-  Scenario: Verify error message if there is no change found
-    Given User has logged in using the credentials
-    When  User is on Profile details screen
-    And   User Click on edit icon
-    And   User enter first & last name
-      | First Name | Last Name |
-      | test       | User      |
-    And   User click on submit button
-    Then  Validate unsuccessful message when no change found
-
-@TC-2506
-  Scenario: Verify error message if first name have more then 30 characters
-    Given User has logged in using the credentials
-    When  User is on Profile details screen
-    And   User Click on edit icon
-    And   User enter first & last name
-      | First Name | Last Name |
-      | 1234567890123456789012345678901       | User      |
-    And   User click on submit button
-    Then  Validate unsuccessful message when first name limit exceed
-  @TC-2507
-  Scenario: Verify error message if last name have more then 30 characters
-    Given User has logged in using the credentials
-    When  User is on Profile details screen
-    And   User Click on edit icon
-    And   User enter first & last name
-      | First Name | Last Name |
-      | Test       | 1234567890123456789012345678901      |
-    And   User click on submit button
-    Then  Validate unsuccessful message when last name limit exceed
+    And   User validates Edit icon is not visible
 
  @TC-6659 @TC-1571
   Scenario: Validate the Profile Details screen
@@ -68,12 +32,3 @@ Feature: Validation of Profile Details features/functionality
     Then User clicks on the Help and Support Tab
     And Validate the Help and Support Screen
 
-  @restname
-  Scenario: Reset the name
-    Given User has logged in using the credentials
-    When  User is on Profile details screen
-    And   User Click on edit icon
-    And   User enter first & last name
-      | First Name | Last Name |
-      | name       |    Reset   |
-    And User click on submit button
