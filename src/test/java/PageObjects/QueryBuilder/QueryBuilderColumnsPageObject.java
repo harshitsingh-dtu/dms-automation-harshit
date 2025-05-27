@@ -70,12 +70,14 @@ public class QueryBuilderColumnsPageObject extends PageObject {
 
     public void filterAndSelectColumnValues(DataTable table)
     {
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> dataTable_map : data) {
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
             WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
             filterOnListingScreen.click();
             filterOnListingScreen.clear();

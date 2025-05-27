@@ -188,10 +188,11 @@ public class DMS_2203Step extends PageObject {
     @Then("User will Click on No button on USP Rider Update POPUP and Redirected to Approval WorkFlow Screen")
     public void User_will_Click_on_No_button_on_USP_Rider_Update_POPUP_and_Redirected_to_Approval_WorkFlow_Screen(){
         dms_2203PageObject.getNOButton_on_UpdateAvailableForUSP_POPUP().click();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         Assert.assertFalse(dms_2203PageObject.getNOButton_on_UpdateAvailableForUSP_POPUP().isVisible());
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertTrue(dms1528PageObject.getParticipants_text().isVisible());
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertTrue(dms1528PageObject.getApproval_workflowTab().isVisible());
     }
 
@@ -203,6 +204,7 @@ public class DMS_2203Step extends PageObject {
     @Then("User will Click on yes button on USP Rider Update POPUP and Redirected to Comparison Window")
     public void User_will_Click_on_yes_button_on_USP_Rider_Update_POPUP_and_Redirected_to_Comparison_Window(){
         Assert.assertTrue(dms_2203PageObject.getYesButton_on_UpdateAvailableForUSP_POPUP().isVisible());
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
         dms_2203PageObject.getYesButton_on_UpdateAvailableForUSP_POPUP().click();
         withAction().pause(Duration.ofSeconds(4)).build().perform();
         Assert.assertTrue(dms_2203PageObject.getVersionCompare_Screen_text().isVisible());

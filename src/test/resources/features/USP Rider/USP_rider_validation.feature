@@ -1,7 +1,6 @@
 @Regression
-@USP_rider
+@USP_rider_validation
 Feature: Validation of USP rider creation
-
 
   @TC-2286
   Scenario: Validate default value of Client dropdown should be 10
@@ -99,7 +98,7 @@ Feature: Validation of USP rider creation
       | 4 Way         | PB        |
     When User select unique parties as Client1,PrimeBroker1
       | Clients 1    | Prime Broker 1 |
-      |OSTTRA |  CITIGROUP INC.   |
+      | CITIGROUP INC. |  OSTTRA  |
     And user will click on next button and get Success message then redirected to edit document screen
     And USer will Click on USP Rider tab and Redirected to USP Rider tab
     Then User is able to see all the Information on USP Rider Template
@@ -115,8 +114,8 @@ Feature: Validation of USP rider creation
       | Client-1 Legal Entity Name   |
    And user will select Column Values on Document listing screen
       |Column Name            |value               |
-      |Document Type          |4 way               |
-      |PB-1 Legal Entity Name |CITIGROUP INC.      |
+      |Document Type          |4 Way               |
+      |Client-1 Legal Entity Name |CITIGROUP INC.  |
     And User deletes the document if it exists
 
   @TC-2367
@@ -213,26 +212,27 @@ Feature: Validation of USP rider creation
     And Click on Submit button on lite user alert screen
     Then Verify user is on bulk request screen
 
+
   @Sanity @TC-2596 @TC-2594 @TC-5912
   Scenario:Verify USP rider update functionality - Enforced Document
     Given Click on USP rider template tab under Groups & Template tab
-   Then Select doc type on USP listing screen
+    Then Select doc type on USP listing screen
     |filters|
     |4 Way|
     And select PB and client on USP listing screen
       |PB Name|Client Name|
-      |CitiGroup INC.|OSTTRA |
+      |OSTTRA|CitiGroup INC. |
     And Click on update button to update USP template
     And Make changes in template and click on submit button
     When Verify user is on Impacted Documents screen
-    And Select Document verison ID & apply filter on document listing screen
-  And User select Acting as in the edit pop up screen
-    | acting as |
-    | citigroup |
-  And User select Action type in the edit pop up screen
-    |action type|
-    |Edit document|
-  And click on the submit button on the edit pop up screen
+    And Select Document version ID & apply filter on document listing screen
+    And User select Acting as in the edit pop up screen
+      | acting as |
+      | citigroup |
+    And User select Action type in the edit pop up screen
+      |action type|
+      |Edit document|
+    And click on the submit button on the edit pop up screen
     Then User will Click on yes button on USP Rider Update POPUP and Redirected to Comparison Window
     And User will able to see all the correspondence information and buttons on Version Compare screen
     Then User will Click on Apply Update button and able to Success Message Document Version Update
@@ -245,11 +245,11 @@ Feature: Validation of USP rider creation
       |4 Way|
     And select PB and client on USP listing screen
       |PB Name|Client Name|
-      |CitiGroup INC.|OSTTRA |
+      |OSTTRA|CitiGroup INC. |
     And Click on update button to update USP template
     And Make changes in template and click on submit button
     When Verify user is on Impacted Documents screen
-    And Select Document verison ID & apply filter on document listing screen
+    And Select Document version ID & apply filter on document listing screen
     And User select Acting as in the edit pop up screen
       | acting as |
       | citigroup |
@@ -260,4 +260,3 @@ Feature: Validation of USP rider creation
     Then User will Click on No button on USP Rider Update POPUP and Redirected to Approval WorkFlow Screen
     And USer will Click on USP Rider tab and Redirected to USP Rider tab
     Then User able to see atleast one highlighted New Update available link text correspondence USP Rider
-

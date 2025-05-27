@@ -93,9 +93,10 @@ public class DocumentSingleEditStep extends PageObject {
 
     @Then("User deletes the document if it exists")
     public void user_is_able_to_verify_the_current_status_of_the_document() {
-        if(documentPageObject.getFirstRow().getText().contains("DN-"))
+        if(documentPageObject.getFirstRow().getText().contains("4W-"))
         {
             documentPageObject.getDocumentdelete_btn().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             documentPageObject.getYES_Btn_confirm_delete_document().waitUntilVisible().click();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             documentPageObject.getTrack_screen_norecordfound().isVisible();
