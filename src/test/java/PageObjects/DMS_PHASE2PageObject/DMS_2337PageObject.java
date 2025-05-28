@@ -473,6 +473,6 @@ public class DMS_2337PageObject extends PageObject
         withAction().moveToElement(inputDocumentversionID).click().sendKeys(versionID).build().perform();
         withAction().pause(Duration.ofSeconds(4)).build().perform();
         documentPageObject.getDocumentedit_btn().click();
-        withAction().pause(Duration.ofSeconds(4)).build().perform();
+        withAction().pause(Duration.ofSeconds(7)).build().perform();
     }
 }

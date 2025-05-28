@@ -1,5 +1,5 @@
 @Regression
-@USP_rider_validation
+@USP_rider
 Feature: Validation of USP rider creation
 
   @TC-2286
@@ -116,7 +116,7 @@ Feature: Validation of USP rider creation
       |Column Name            |value               |
       |Document Type          |4 Way               |
       |Client-1 Legal Entity Name |CITIGROUP INC.  |
-    And User deletes the document if it exists
+    And User deletes the 4 Way document if it exists
 
   @TC-2367
   Scenario:	Verify Search box for impacted documents drawer
@@ -236,6 +236,17 @@ Feature: Validation of USP rider creation
     Then User will Click on yes button on USP Rider Update POPUP and Redirected to Comparison Window
     And User will able to see all the correspondence information and buttons on Version Compare screen
     Then User will Click on Apply Update button and able to Success Message Document Version Update
+    And User will click on the cancel button
+    When User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name    |
+      | PB-1 Legal Entity Name  |
+      | Client-1 Legal Entity Name   |
+    And user will select Column Values on Document listing screen
+      |Column Name            |value               |
+      |Document Type          |4 Way               |
+      |Client-1 Legal Entity Name |CITIGROUP INC.  |
+    And User deletes the 4 Way document if it exists
 
   @TC-2591
   Scenario:Verify USP rider update functionality
@@ -260,3 +271,14 @@ Feature: Validation of USP rider creation
     Then User will Click on No button on USP Rider Update POPUP and Redirected to Approval WorkFlow Screen
     And USer will Click on USP Rider tab and Redirected to USP Rider tab
     Then User able to see atleast one highlighted New Update available link text correspondence USP Rider
+    And User will click on the cancel button
+    When User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name    |
+      | PB-1 Legal Entity Name  |
+      | Client-1 Legal Entity Name   |
+    And user will select Column Values on Document listing screen
+      |Column Name            |value               |
+      |Document Type          |4 Way               |
+      |Client-1 Legal Entity Name |CITIGROUP INC.  |
+    And User deletes the 4 Way document if it exists
