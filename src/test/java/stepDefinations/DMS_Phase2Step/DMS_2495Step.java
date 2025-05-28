@@ -29,8 +29,11 @@ public class DMS_2495Step extends PageObject {
     public void verifyUserCanSeePopupWithYesAndNoButtons()
     {
         Assert.assertTrue(DMS_2495.getPopup_body().isVisible());
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
         Assert.assertTrue(DMS_2495.getPopup_Yes_btn().isVisible());
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(DMS_2495.getPopup_No_btn().isVisible());
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 
     @And("Click on No button of popup")
