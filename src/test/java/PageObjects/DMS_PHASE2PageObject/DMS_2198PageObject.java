@@ -242,7 +242,7 @@ public class DMS_2198PageObject extends PageObject {
     @FindBy(xpath = "//button[text()='+ Create new document']")
     private WebElementFacade CreateNewDocument_Button;
 
-    @FindBy(xpath = "//table[@class='csm_standard_table undefined']//tr[1]/td[9]/button")
+    @FindBy(xpath = "(//button[text()='Update'])[1]")
     private WebElementFacade Update_Button;
 
     @FindBy(xpath = "//h3[text()='Edit USP Rider']")
