@@ -27,11 +27,6 @@ public class LightUserDocumentApprovalPageStep extends PageObject {
     public void user_is_able_to_approve_the_document_with_approval_workflow_with_lite_user() {
         documentCreateNewPageObject.clickSelectApprovalWorkflow();
     }
-
-    @Then("User preview and submit the Document")
-    public void user_preview_and_submit_the_document() {
-        documentCreateNewPageObject.clickPreviewAndSubmit();
-    }
     @Then("Now user will enter email in email pop up for lite user.")
     public void now_user_will_enter_email_in_email_pop_up_for_lite_user(DataTable table) {
         documentCreateNewPageObject.validate_EmailPopup(table);

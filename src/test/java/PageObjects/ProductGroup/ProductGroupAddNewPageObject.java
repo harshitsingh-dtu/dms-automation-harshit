@@ -53,8 +53,20 @@ public class ProductGroupAddNewPageObject extends PageObject {
     @FindBy(xpath = "//div[@class='card ']/span")
     private WebElementFacade Add_Currency;
 
-    @FindBy(xpath = "//*[text()='Disabled']/preceding-sibling::span")
-    private WebElementFacade Enable_AuthButton;
+    @FindBy(xpath = "//div[@class='enable-switch-container cursor-pointer']")
+    private List<WebElementFacade> Enable_AuthButton;
+    @FindBy(xpath = "//img[@title='Delete']")
+    private List<WebElementFacade> Delete_AuthLine;
+    @FindBy(xpath = "//div[@class='accordian-auth']")
+    private List<WebElementFacade> NumberOfAuthLines;
+    @FindBy(xpath = "//span[text()='Bullion']")
+    private List<WebElementFacade> BullionAuthLines;
+    @FindBy(xpath = "(//img[@title='Edit'])[1]")
+    private WebElementFacade EditCurrencyForAuthLines;
+    @FindBy(xpath = "(//img[@title='Edit'])[2]")
+    private WebElementFacade EditCurrencyForCopiedAuthLines;
+    @FindBy(xpath = "(//img[@title='Delete'])[2]")
+    private WebElementFacade DeleteCopiedLine;
     @FindBy(xpath = "//button[@disabled and text()='Add Auth Line']")
     private WebElementFacade Disabled_AuthButton;
     @FindBy(xpath = "//*[text()='Yes']//input")
@@ -189,4 +201,23 @@ public class ProductGroupAddNewPageObject extends PageObject {
         }
         return result;
     }
+    public void enableAllAuthLines() {
+        for(WebElementFacade enableButton : Enable_AuthButton)
+        {
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", enableButton);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            enableButton.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }
+    }
+    public void DeleteAll_AuthLines() {
+        for(WebElementFacade deleteButton : Delete_AuthLine)
+        {
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", deleteButton);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            deleteButton.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }
+    }
+
 }

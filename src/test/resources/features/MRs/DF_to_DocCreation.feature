@@ -91,7 +91,7 @@ Scenario: TC-2 - User creates another DN DocumentFramework and approves it
     And User clicks on Add Auth Line
     Then User Add Asset Class, Product Family, Product to the Auth Scope
         | Asset Class | Product Family | Product |
-        | FX          | Exotic Options | Double Barrier |
+        | FX          | Bullion        | Bullion Vanilla Options|
     And Click on + Add currencies
     And User will search for the currency and select them
         |currency list|
@@ -117,6 +117,7 @@ Scenario: TC-2 - User creates another DN DocumentFramework and approves it
 
 @DraftDocument2
 Scenario: TC-2 - User creates a draft document from DocumentFramework
+    Given User is on Document Page
     When User creates a document through API
         |Payload path|
         |src/test/java/resources/DocCreation_MR2.json|
@@ -124,6 +125,29 @@ Scenario: TC-2 - User creates a draft document from DocumentFramework
 #    Given User rights data into the file
 #    |TC ID|
 #    |TC-API  |
+
+@ApprovedEDN
+Scenario: User creates an Approved EDN from DocumentFramework
+    Given User is on Document Page
+    When User creates a document through API
+        |Payload path|
+        |src/test/java/resources/DocCreation_MR3.json|
+    Then User adds General Terms via API for DN Document Framework
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+        | Asset Class | Product Family | Product |
+        | FX          | Exotic Options | Double Barrier |
+    And User clicks on Add Auth Line
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+        | Asset Class | Product Family | Product |
+        | FX          | Bullion | Bullion Vanilla Options |
+    And User clicks on Add Auth Line
+    Then User enables all Auth Lines
+    Then User clicks on Next button
+    Then User enable the Limit line and validate the same
+    Then User clicks on Next button
+    Then User Final Preview & Submit the Document
+    Then User validates the message
+    |Document Created Successfully|
 
 @DraftDF
 Scenario: Creating Draft DF
@@ -135,6 +159,6 @@ Scenario: Creating Draft DF
         | PB        |
     And User select the LEIs
         |Prime Broker 1      |Osttra          |
-        |EB 1       |ABC ARBITRAGE   |
+        |EB 1                |ABC ARBITRAGE   |
     Then User clicks on Next button
     Then User clicks on Cancel button

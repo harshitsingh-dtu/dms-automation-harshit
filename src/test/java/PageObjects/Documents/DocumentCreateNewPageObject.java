@@ -95,6 +95,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade currenciesGroup;
     @FindBy(xpath = "//input[@placeholder='Value']")
     private WebElementFacade authTenorValue;
+    @FindBy(xpath = "(//div[@class='tenor-input']/span/div/input)[1]")
+    private WebElementFacade EditTenorValue;
     @FindBy(xpath = "//*[@placeholder='Select Tenor']")
     private WebElementFacade authSelectTenor;
     @FindBy(xpath = "//button[text()=\"Add Auth Line\"]")
@@ -411,6 +413,14 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade cancelDocument;
     @FindBy(xpath = "//div[@role='dialog']//button[text()='Yes']")
     private WebElementFacade YES_Btn_confirm_cancel_document;
+    @FindBy(xpath = "//img[@title='Edit']")
+    private WebElementFacade EditLimitLine;
+    @FindBy(xpath = "//input[@class='limit-input ']")
+    private WebElementFacade InputLimitLineValue;
+    @FindBy(xpath = "//img[@title='Save']")
+    private WebElementFacade SaveLimitLineValue;
+    @FindBy(xpath = "//button[text()='Commit']")
+    private WebElementFacade CommitButton;
 
     public boolean clickNewDocument(){
         createNewDocument.waitUntilVisible();
@@ -631,7 +641,7 @@ public class DocumentCreateNewPageObject extends PageObject {
             // Generate random integers in range 0 to 999
             int random = rand.nextInt(5);
             selectPB1.waitUntilVisible();
-            act.moveToElement(selectPB1).click().pause(Duration.ofSeconds(2)).build().perform();
+            act.moveToElement(selectPB1).click().pause(Duration.ofSeconds(5)).build().perform();
             for(int i=0;i<=random;i++) {
                 act.sendKeys(Keys.ARROW_DOWN).build().perform();
             }
@@ -695,7 +705,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void clickCancelbtn(){
         cancel_btn.waitUntilClickable();
         cancel_btn.click();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     public void dragAndDrop(WebElement from, WebElement to) {
         JavascriptExecutor js = (JavascriptExecutor) getDriver();

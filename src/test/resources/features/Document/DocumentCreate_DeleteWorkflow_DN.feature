@@ -65,4 +65,35 @@ Feature: Workflow for Delete Document
         |EB-1 Legal Entity Name        |3G Fund, L.P.              |
         |Client-1 Legal Entity Name    |Osttra India Pvt Ltd       |
       And User will click on delete icon from action column for the document
-      Then User Validates Document is deleted Notification
+      Then User validates the message
+            |Document is deleted|
+
+
+    @Sanity
+    Scenario: Validate delete functionality for DN
+    Given User will go to Document screen
+    Then User clicks on Create New Document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | DN            | PB        |
+    And User select the LEIs
+      |Prime Broker 1   |OSTTRA               |
+      |EB 1             |3G Fund, L.P.        |
+      |Client 1         |Enbridge Supplemental Pension Plan  |
+    Then User clicks on Next button
+    And User is able to see approval workflow tab
+    And User clicks on Cancel button
+      When User clicks on Column Selection button
+      And User will search for column, selects it if not already selected and validates the same on Document listing screen
+        | Column Name    |
+        | PB-1 Legal Entity Name  |
+        | Client-1 Legal Entity Name   |
+        |   EB-1 Legal Entity Name|
+    And user will select Column Values on Document listing screen
+      |Column Name                   |value             |
+      |PB-1 Legal Entity Name        |OSTTRA            |
+      |EB-1 Legal Entity Name        |3G Fund, L.P.     |
+      |Client-1 Legal Entity Name    |Enbridge Supplemental Pension Plan|
+      And User click on delete button
+      Then User validates the message
+        |Document is deleted|
