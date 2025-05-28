@@ -74,10 +74,10 @@ Feature: Validating workflow for Single Edit Documents
     And User clicks on Add Auth Line
     Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family | Product |
-      | FX          | Bullion        | Double Barrier |
+      | FX          | Bullion        | Bullion Vanilla Options |
     Then Validate No options should be displayed
     Then User validate Add Auth Line is disabled
-    Then User clicks on the button to enable Auth Line
+    Then User enables all Auth Lines
     And Clicks on ExpandAll button
     Then User validates Window period tab should be visible
       |Window|

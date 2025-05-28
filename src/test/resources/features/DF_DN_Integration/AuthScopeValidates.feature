@@ -1,0 +1,80 @@
+@AuthScopeValidates @Regression
+@US=DMGS-3207
+
+Feature: Edit/Copy/Delete Auth Lines in an EDN
+
+@TC=6861 @TC=6862 @TC=6863
+  Scenario: Validate that User is able to copy/delete the Auth Line in EDN
+  Given User is on the all document screen
+    And User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name    |
+      | PB-1 Legal Entity Name  |
+      | Client-1 Legal Entity Name   |
+      | EB-1 Legal Entity Name     |
+    And user will select Column Values on Document listing screen
+      |Column Name                   |value               |
+      |PB-1 Legal Entity Name        |OSTTRA              |
+      |EB-1 Legal Entity Name        |3G Fund, L.P.       |
+      |Client-1 Legal Entity Name    |3G Fund, L.P.       |
+      |Document Status               |Draft               |
+    Then User clicks on edit icon
+    Then User clicks on Auth Scope Tab
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+      | Asset Class | Product Family | Product |
+      | FX          | Bullion        | Bullion Vanilla Options|
+    And User clicks on Add Auth Line
+    Then User enables all Auth Lines
+    Then User clicks on copy icon for lines to be copied
+    Then User validates Auth line is copied and disabled
+    Then User enables all Auth Lines
+    And User will edit Auth Tenor value
+      | 8         |
+    Then User clicks on Save As Draft button
+    Then User validates the message
+      |Duplicate authorisation lines for|
+    Then User deletes the copied line and validate the same
+
+@TC=6864 @TC=6865 @TC=6869
+  Scenario: Validate that User is able to edit the copied Auth Line in EDN
+    Given User is on the all document screen
+    And User clicks on Column Selection button
+    And user will select Column Values on Document listing screen
+      |Column Name                   |value               |
+      |PB-1 Legal Entity Name        |OSTTRA              |
+      |EB-1 Legal Entity Name        |3G Fund, L.P.       |
+      |Client-1 Legal Entity Name    |3G Fund, L.P.       |
+      |Document Status               |Draft               |
+    Then User clicks on edit icon
+    Then User clicks on Auth Scope Tab
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+      | Asset Class | Product Family | Product |
+      | FX          | Bullion        | Bullion Vanilla Options|
+    And User clicks on Add Auth Line
+    Then User enables all Auth Lines
+    Then User clicks on copy icon for lines to be copied
+    Then User edits the currency for the Auth line
+    And User will remove the currency after searching them
+      |remove currency list|
+      |XPD|
+      |XAG|
+    And User will submit the changes
+    Then User enables all Auth Lines
+    Then User edit currency for the copied line
+    And User will remove the currency after searching them
+      |remove currency list|
+      |XPT|
+      |XAU|
+    And User will submit the changes
+    Then User clicks on Save As Draft button
+    Then User validates the message
+      |Auth scope saved successfully|
+    Then User deletes all the auth Lines
+    Then User clicks on Save As Draft button
+    Then User validates the message
+      |Auth scope saved successfully|
+    Then User Final Preview & Submit the Document
+    Then User validates the message
+      |Auth Scope can not be empty.|
+
+
