@@ -39,6 +39,7 @@ Feature: Validation of USP rider flow
     And Clicks on Discard Button of Create USP Template screen
     Then User should be redirected to USP Rider Template listing screen
 
+@DataValidation @CoverageIncreased
   Scenario: Validate User is able to verify the USP rider data
     Given User is on USP Rider Template screen
     When User is redirected to USP Rider Template listing screen
