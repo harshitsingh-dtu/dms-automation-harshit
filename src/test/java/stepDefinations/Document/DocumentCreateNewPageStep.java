@@ -397,6 +397,15 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_will_input_auth_tenor_value(DataTable table) {
         documentCreateNewPageObject.clickSelectAuthTenorvalue(table);
     }
+    @Then("User will edit Auth Tenor value")
+    public void user_will_edit_auth_tenor_value(String TenorValue) {
+        Assert.assertTrue(documentCreateNewPageObject.getEditTenorValue().isDisplayed());
+        documentCreateNewPageObject.getEditTenorValue().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getEditTenorValue().clear();
+        documentCreateNewPageObject.getEditTenorValue().sendKeys(TenorValue);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
     @Then("User clicks on Auth Scope Tab")
     public void user_click_on_Auth_Scope() {
         documentCreateNewPageObject.clickOnAuthScopeTab();
@@ -536,6 +545,13 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_final_preview_submit_the_document() {
         documentCreateNewPageObject.clickPreviewAndSubmit();
     }
+    @Then("Users click on Commit button on the following functionality is not supported pop-up")
+    public void functionality_Not_Supported() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getCommitButton().isVisible());
+        documentCreateNewPageObject.getCommitButton().click();
+    }
+
     @Then("User clicks on Submit for Scope Change Preview")
     public void user_scopeChange_Preview_document() {
         documentCreateNewPageObject.getSubmitforScopeChangePreview().waitUntilVisible();
@@ -567,6 +583,17 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.getEnableLimitLine().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(documentCreateNewPageObject.getLimitLineEnabled().isVisible());
+    }
+    @Then("User clicks on limit line edit icon and enters value")
+    public void EditLimitLineAndEnterValue(String LimitValue) {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getEditLimitLine().isVisible());
+        documentCreateNewPageObject.getEditLimitLine().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getInputLimitLineValue().click();
+        documentCreateNewPageObject.getInputLimitLineValue().sendKeys(LimitValue);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getSaveLimitLineValue().click();
     }
 
     @Then("User validates the Copy icon and clicks on it")

@@ -383,7 +383,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     }
 
     public boolean ValidateErrorMessage(String errMessage) {
-        WebElementFacade documentActionColumn = find(By.xpath("//*[text()='"+errMessage+"']"));
+        WebElementFacade documentActionColumn = find(By.xpath("//*[contains(text(),'"+errMessage+"')]"));
         return documentActionColumn.isDisplayed();
     }
 

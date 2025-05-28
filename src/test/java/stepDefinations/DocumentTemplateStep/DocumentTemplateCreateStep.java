@@ -59,11 +59,6 @@ public class DocumentTemplateCreateStep extends PageObject {
     public void user_will_use_drag_and_drop2() {
         documentTemplateCreatePageObject.dragToApprovalSeq2();
     }
-
-    @Then("^User adds the approval workflow$")
-    public void user_will_drag_and_drop_options(DataTable table) {
-        documentTemplateCreatePageObject.createApprovalWorkflow(table);
-    }
     @When("^User will click on the enforcement rules tab$")
     public void user_will_click_on_the_enforcement_rules_tab() {
         documentTemplateCreatePageObject.clickEnforcementRules_btn();

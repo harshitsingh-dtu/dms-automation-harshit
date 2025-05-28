@@ -95,6 +95,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade currenciesGroup;
     @FindBy(xpath = "//input[@placeholder='Value']")
     private WebElementFacade authTenorValue;
+    @FindBy(xpath = "(//div[@class='tenor-input']/span/div/input)[1]")
+    private WebElementFacade EditTenorValue;
     @FindBy(xpath = "//*[@placeholder='Select Tenor']")
     private WebElementFacade authSelectTenor;
     @FindBy(xpath = "//button[text()=\"Add Auth Line\"]")
@@ -411,6 +413,14 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade cancelDocument;
     @FindBy(xpath = "//div[@role='dialog']//button[text()='Yes']")
     private WebElementFacade YES_Btn_confirm_cancel_document;
+    @FindBy(xpath = "//img[@title='Edit']")
+    private WebElementFacade EditLimitLine;
+    @FindBy(xpath = "//input[@class='limit-input ']")
+    private WebElementFacade InputLimitLineValue;
+    @FindBy(xpath = "//img[@title='Save']")
+    private WebElementFacade SaveLimitLineValue;
+    @FindBy(xpath = "//button[text()='Commit']")
+    private WebElementFacade CommitButton;
 
     public boolean clickNewDocument(){
         createNewDocument.waitUntilVisible();
