@@ -38,6 +38,8 @@ public class Hooks extends PageObject {
 
     @FindBy(xpath = "//input[@placeholder='Password']")
     private WebElementFacade pass;
+    @FindBy(xpath = "//button[text()='Login']")
+    private WebElementFacade login;
     @FindBy(xpath = "//*[@type='submit']")
     private WebElementFacade submit;
     @FindBy(xpath = "//div[@id='idDiv_SAOTCS_HavingTrouble']/a")
@@ -103,7 +105,7 @@ public class Hooks extends PageObject {
                     username.waitUntilVisible().waitUntilClickable();
                     $(username).click();
                     $(username).sendKeys(configfileReader.getDataFromConfigFile("username"));
-                    $(submit).click();
+                    $(login).click();
                     withAction().pause(Duration.ofSeconds(2)).build().perform();
                     $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
                     $(submit).click();
