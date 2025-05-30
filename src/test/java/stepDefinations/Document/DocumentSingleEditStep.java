@@ -108,7 +108,7 @@ public class DocumentSingleEditStep extends PageObject {
 
     @Then("User deletes the 4 Way document if it exists")
     public void user_is_able_to_verify_the_current_status_of_the_4Way_document() {
-        if(documentPageObject.getFirstRow().getText().contains("4W-"))
+        if(documentPageObject.getWay_Document().isVisible())
         {
             documentPageObject.getDocumentdelete_btn().click();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
