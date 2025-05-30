@@ -10,9 +10,9 @@ import io.cucumber.java.en.When;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.NoSuchElementException;
 
+import java.time.Duration;
 import java.util.List;
 
 @Slf4j
@@ -160,6 +160,20 @@ public class UserManagementWorkflowStep extends PageObject {
     @When("^user will search in find and add user and click on Add and Verify User already exists$")
     public void user_will_search_in_find_and_add_user_and_click_on_add(List<String> users){
        Assert.assertTrue(userManagementPageObject.search_new_users_and_add(users));
+    }
+    @And("User validates Create new User button has been removed")
+    public void No_Create_New_User_Is_Displayed(){
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        try{
+            userManagementPageObject.getCreateNewUser().isDisplayed();
+        }
+        catch (NoSuchElementException e)
+        {
+            System.out.println("Create new User button does not exists");
+        }
+        catch (Exception e) {
+            Assert.fail();
+        }
     }
 
 

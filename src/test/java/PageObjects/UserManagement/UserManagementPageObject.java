@@ -110,6 +110,8 @@ public class UserManagementPageObject extends PageObject {
     private WebElementFacade button;
     @FindBy(xpath = "//div[text()='No Record Found']")
     private WebElementFacade noRecordFound_text;
+    @FindBy(xpath = "//*[contains(translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'create new user')]")
+    private WebElementFacade CreateNewUser;
 
     public void navigateToUserManagement() {
         try {

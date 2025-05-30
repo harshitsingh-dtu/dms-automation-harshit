@@ -45,6 +45,8 @@ public class ProductGroupCreatePageObject extends PageObject {
     private WebElementFacade FXCashSpot;
     @FindBy(xpath = "//div[contains(text(),'Product Group deleted successfully!')]")
     private WebElementFacade PG_dlt_popUp;
+    @FindBy(xpath = "//div[contains(text(),'There should be at least one line to create this product group..')]")
+    private WebElementFacade alert_popUp;
 
     public void clickCreateProductGroup(){
         Assert.assertTrue( createProductGroup.isVisible());
@@ -127,6 +129,13 @@ public class ProductGroupCreatePageObject extends PageObject {
     }
     public void ProductGroupNotificationPopUp(){
         Assert.assertTrue( Notification_popUp.isVisible());
+    }
+
+    public void ProductGroupAlertPopUp(){
+        Assert.assertTrue( alert_popUp.isVisible());
+    }
+    public void ProductGroupDeleteNotificationPopUp(){
+        Assert.assertTrue( PG_dlt_popUp.isVisible());
     }
     public void ProductLinesExpanded(){
         Assert.assertTrue( FXCashFuture.isVisible());

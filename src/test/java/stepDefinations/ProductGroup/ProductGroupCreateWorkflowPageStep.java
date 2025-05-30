@@ -25,6 +25,11 @@ public class ProductGroupCreateWorkflowPageStep extends PageObject {
         productGroupValidationPageObject.clickProductGroupTab();
         act.pause(Duration.ofSeconds(5)).build().perform();
     }
+    @And("^verifies the Authline Mandatory notification pop up$")
+    public void verifies_the_authline_mandatory_notification() {
+
+        productGroupCreatePageObject.ProductGroupAlertPopUp();
+    }
     @When("^User clicks on Create Product Group$")
     public void user_clicks_on_create_product_group() {
         productGroupCreatePageObject.clickCreateProductGroup();
