@@ -113,7 +113,6 @@ public class UserManagementPageObject extends PageObject {
     @FindBy(xpath = "//*[contains(translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'create new user')]")
     private WebElementFacade CreateNewUser;
 
-
     public void navigateToUserManagement() {
         try {
             withAction().pause(Duration.ofSeconds(10)).build().perform();

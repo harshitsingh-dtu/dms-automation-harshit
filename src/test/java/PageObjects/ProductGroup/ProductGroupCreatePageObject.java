@@ -130,6 +130,13 @@ public class ProductGroupCreatePageObject extends PageObject {
     public void ProductGroupNotificationPopUp(){
         Assert.assertTrue( Notification_popUp.isVisible());
     }
+
+    public void ProductGroupAlertPopUp(){
+        Assert.assertTrue( alert_popUp.isVisible());
+    }
+    public void ProductGroupDeleteNotificationPopUp(){
+        Assert.assertTrue( PG_dlt_popUp.isVisible());
+    }
     public void ProductLinesExpanded(){
         Assert.assertTrue( FXCashFuture.isVisible());
         Assert.assertTrue( FXCashSpot.isVisible());

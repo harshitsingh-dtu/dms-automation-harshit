@@ -33,15 +33,11 @@ Feature: Workflow of Currency group elements Validation
     Given User is on the Currency screen
     When User go to create new group screen
     Then User validates deliverable and Non_deliverable on create currency group page
-    Then User validates the currencies available
+    Then User validates the currencies available for "Currency"
     Then User clicks on Currency group pair radio button
     Then User validates deliverable and Non_deliverable on create currency group page
-    Then User validates the currencies available
+    Then User validates the currencies available for "CurrencyPair"
     And User selects the Bullion checkbox
-    Then User validates the available Bullion currencies for currency group pair
+    Then User validates the available Bullion for "CurrencyPair"
     Then User clicks on Currency group radio button
-    And User validates the available Bullion currencies for currency group
-
-
-
-
+    And User validates the available Bullion for "Currency"
