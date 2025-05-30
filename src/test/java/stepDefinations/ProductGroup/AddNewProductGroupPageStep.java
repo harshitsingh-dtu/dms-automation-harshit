@@ -30,6 +30,12 @@ public class AddNewProductGroupPageStep extends PageObject {
         productGroupAddNewPageObject.clickAddNewProductGroup_AddProduct(table);
         productGroupAddNewPageObject.getDrop_down_Close().click();
     }
+    @Then("User Validates Other lines should be greyed out")
+    public void auth_disabled_lines(DataTable table) {
+        productGroupAddNewPageObject.clickAddNewProductGroup_AddAssetClass(table);
+        productGroupAddNewPageObject.clickAddNewProductGroup_AddProductFamily(table);
+        productGroupAddNewPageObject.Validate_Product_disabled(table);
+    }
     @Then("User Add Asset Class, Product Family to the Auth Scope")
     public void user_add_Details(DataTable table) {
         productGroupAddNewPageObject.clickAddNewProductGroup_AddAssetClass(table);
@@ -57,7 +63,13 @@ public class AddNewProductGroupPageStep extends PageObject {
     @Then("User clicks on Currencies-Pair and enter currency pair in the filter")
     public void user_enter_currency_pair_in_filter(DataTable table) {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
-        productGroupAddNewPageObject.getCurrency_pair().click();
+        productGroupAddNewPageObject.getCurrency_pair_InFilter().click();
+        productGroupAddNewPageObject.addCurrencyPair(table);
+    }
+    @Then("User clicks on Currencies and enter currency in the advance filter")
+    public void user_enter_currency_in_Advancefilter(DataTable table) {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        productGroupAddNewPageObject.getCurrenciesButton().click();
         productGroupAddNewPageObject.addCurrencyPair(table);
     }
     @Then("User enables all Auth Lines")
@@ -110,11 +122,11 @@ public class AddNewProductGroupPageStep extends PageObject {
     @Then("User validates Window period tab should be visible")
     public void window_period_tab_with_Values(DataTable table) {
          String Visibility = productGroupAddNewPageObject.windowPeriodTab(table);
-         if(Visibility.equalsIgnoreCase("Yes")) {
-             Assert.assertTrue(productGroupAddNewPageObject.getWindowPeriod_Tab().isVisible());
+         if(Visibility.equalsIgnoreCase("No")) {
+             Assert.assertFalse(productGroupAddNewPageObject.getWindowPeriod_Tab().isVisible());
          }
          else{
-             Assert.assertFalse(productGroupAddNewPageObject.getWindowPeriod_Tab().isVisible());
+             Assert.assertTrue(productGroupAddNewPageObject.getWindowPeriod_Tab().isVisible());
          }
     }
 }

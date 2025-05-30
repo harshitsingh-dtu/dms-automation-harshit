@@ -13,7 +13,7 @@ Scenario: TC-1 - User creates a DN DocumentFramework and approves it
     Then User adds LimitScope via API for Document or Document Framework
     And user will select Column Values on Document Framework screen
         |Column Name   |value                |
-        |PB Name       |Osttra               |
+        |PB Name       |OSTTRA               |
         |EB Name       |CITIGROUP INC.       |
     Then User clicks on edit icon
     And User clicks on Auth Scope Tab
@@ -35,6 +35,24 @@ Scenario: TC-1 - User creates a DN DocumentFramework and approves it
     * User will select tenor in Auth Tenor
         | Auth Tenor |
         | Years      |
+    And User clicks on Add Auth Line
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+        | Asset Class | Product Family | Product |
+        | FX          | Bullion        | Bullion Exotic Options,Bullion Vanilla Options,Bullion Spot or Forward|
+    And Click on + Add currencies
+    And User will search for the currency and select them
+        |currency list|
+        |XAG|
+        |XAU|
+        |XPD|
+        |XPT|
+    And User will submit the changes
+    * User will input Auth Tenor value
+        | Auth Value |
+        | 100        |
+    * User will select tenor in Auth Tenor
+        | Auth Tenor |
+        | Business Days      |
     And User clicks on Add Auth Line
     Then User clicks on Next button
     And User clicks on Preview & Submit tab

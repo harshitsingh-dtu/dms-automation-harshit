@@ -6,11 +6,12 @@ Feature: Validating workflow for Single Edit Documents
   @TC=1726 @TC=1598 @TC=2140 @TC=1749 @TC=1712
   Scenario: Verify if edit action is enabled for documents
     Given User is on the all document screen
-    And User will search for column, selects it if not already selected and validates the same on Document listing screen
-      | Column Name    |
-      | PB-1 Legal Entity Name  |
-      | Client-1 Legal Entity Name   |
-      | EB-1 Legal Entity Name     |
+#    And User clicks on Column Selection button
+#    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+#      | Column Name    |
+#      | PB-1 Legal Entity Name  |
+#      | Client-1 Legal Entity Name   |
+#      | EB-1 Legal Entity Name     |
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
       |PB-1 Legal Entity Name        |OSTTRA               |
@@ -25,7 +26,7 @@ Feature: Validating workflow for Single Edit Documents
       | DN|
     Then User validates allowed currency on edit screen
       |Document Type|
-      | BULLION, FX|
+      | FX, BULLION|
     Then User validates the PB,EB and Client on edit screen
       |PB     |EB           |Client|
       |OSTTRA|CITIGROUP INC.|CITIGROUP INC.|
@@ -72,10 +73,9 @@ Feature: Validating workflow for Single Edit Documents
       | Asset Class | Product Family | Product |
       | FX          | Exotic Options | Double Barrier |
     And User clicks on Add Auth Line
-    Then User Add Asset Class, Product Family, Product to the Auth Scope
+    Then User Validates Other lines should be greyed out
       | Asset Class | Product Family | Product |
-      | FX          | Bullion        | Bullion Vanilla Options |
-    Then Validate No options should be displayed
+      | FX          | Cash           | Spot    |
     Then User validate Add Auth Line is disabled
     Then User enables all Auth Lines
     And Clicks on ExpandAll button

@@ -33,6 +33,8 @@ public class QueryBuilderColumnsPageObject extends PageObject {
     private WebElementFacade creditLinkStatus;
     @FindBy(xpath = "//tbody//tr[1]//td[4]")
     private WebElementFacade filterResults;
+    @FindBy(xpath = "//button[@title='Close']")
+    private WebElementFacade closeDropDown;
 
     public void selectSearchBar() { search_bar.waitUntilVisible().click();
     }
@@ -89,7 +91,7 @@ public class QueryBuilderColumnsPageObject extends PageObject {
                 withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
             }
             withAction().pause(Duration.ofSeconds(3)).build().perform();
-            filterOnListingScreen.click();
+            closeDropDown.click();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
         }
     }
