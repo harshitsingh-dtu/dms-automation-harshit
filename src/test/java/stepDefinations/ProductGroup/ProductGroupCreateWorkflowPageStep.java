@@ -27,7 +27,6 @@ public class ProductGroupCreateWorkflowPageStep extends PageObject {
     }
     @And("^verifies the Authline Mandatory notification pop up$")
     public void verifies_the_authline_mandatory_notification() {
-
         productGroupCreatePageObject.ProductGroupAlertPopUp();
     }
     @When("^User clicks on Create Product Group$")
@@ -79,10 +78,6 @@ public class ProductGroupCreateWorkflowPageStep extends PageObject {
     public void verifies_the_product_group_dlt_notification() {
         productGroupCreatePageObject.ProductGroupDeleteNotificationPopUp();
 
-    }
-    @And("^verifies the Authline Mandatory notification pop up$")
-    public void verifies_the_authline_mandatory_notification() {
-        productGroupCreatePageObject.ProductGroupAlertPopUp();
     }
     @And("^User validates product lines are expanded$")
     public void verifies_the_product_lines_expanded() {
