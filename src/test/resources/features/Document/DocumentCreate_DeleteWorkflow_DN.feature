@@ -15,9 +15,9 @@ Feature: Workflow for Delete Document
       | Document Type | Acting As |
       | DN            | PB        |
     And User select the LEIs
-      |Prime Broker 1   |OSTTRA               |
-      |EB 1             |3G Fund, L.P.        |
-      |Client 1         |Osttra India Pvt Ltd     |
+      |Prime Broker 1   |OSTTRA                         |
+      |EB 1             |3G Fund, L.P.                  |
+      |Client 1         |123-57 Sanford Avenue, LLC     |
     Then User clicks on Next button
     And User is able to see approval workflow tab
     And User clicks on General Terms Tab
@@ -25,17 +25,12 @@ Feature: Workflow for Delete Document
     And User clicks on Cancel button
     Then User applies filter of the current date for CreatedOn Local Time
     And user will select Column Values on Document listing screen
-      |Column Name                   |value             |
-      |PB-1 Legal Entity Name        |OSTTRA            |
-      |EB-1 Legal Entity Name        |3G Fund, L.P.     |
-      |Client-1 Legal Entity Name    |Osttra India Pvt Ltd|
+      |Column Name                   |value                       |
+      |PB-1 Legal Entity Name        |OSTTRA                      |
+      |EB-1 Legal Entity Name        |3G Fund, L.P.               |
+      |Client-1 Legal Entity Name    |123-57 Sanford Avenue, LLC  |
     And user validates the document is created
     Then User applies filter of the current date for CreatedOn UTC Time
-    And user will select Column Values on Document listing screen
-      |Column Name                   |value             |
-      |PB-1 Legal Entity Name        |OSTTRA            |
-      |EB-1 Legal Entity Name        |3G Fund, L.P.     |
-      |Client-1 Legal Entity Name    |Osttra India Pvt Ltd|
     And user validates the document is created
 
   @TC=6831 @TC=6832 @TC=6833 @TC=6834
@@ -48,10 +43,10 @@ Feature: Workflow for Delete Document
       |Automation_Query_test|
     And User clicks on Add query block
     And User selects the field operator and value
-      |field                    |operator|value        |
-      |Created On (Local Time)  |=       |Current Date |
-      |Created On (UTC Time)    |=       |Current Date |
-      |Document Status  |=       |Draft |
+      |field                    |operator|value        |condition|
+      |Created On (Local Time)  |=       |Current Date |AND      |
+      |Created On (UTC Time)    |=       |Current Date |AND      |
+      |Document Status          |=       |Draft        |null     |
     Then User clicks on Apply
     And validates query is applied successfully
     And user validates the document is created
@@ -60,10 +55,10 @@ Feature: Workflow for Delete Document
     Scenario: User is deleted the document
       Given User will go to Document screen
       And user will select Column Values on Document listing screen
-        |Column Name                   |value                      |
-        |PB-1 Legal Entity Name        |OSTTRA                     |
-        |EB-1 Legal Entity Name        |3G Fund, L.P.              |
-        |Client-1 Legal Entity Name    |Osttra India Pvt Ltd       |
+        |Column Name                   |value                            |
+        |PB-1 Legal Entity Name        |OSTTRA                           |
+        |EB-1 Legal Entity Name        |3G Fund, L.P.                    |
+        |Client-1 Legal Entity Name    |123-57 Sanford Avenue, LLC       |
       And User will click on delete icon from action column for the document
       Then User validates the message
             |Document is deleted|

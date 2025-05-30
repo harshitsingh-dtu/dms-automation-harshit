@@ -32,7 +32,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User clicks on edit icon")
     public void user_click_on_edit_icon() {
         documentCreateNewPageObject.clickEditDocument();
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        withAction().pause(Duration.ofSeconds(6)).build().perform();
     }
     @And("Search for document version ID")
     public void Search_for_document_version_ID(DataTable table){
@@ -41,6 +41,7 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User validates the document version ID on Edit screen")
     public void user_validates_document_version_ID(List<String> docVersionID) {
+        withAction().pause(Duration.ofSeconds(6)).build().perform();
         documentCreateNewPageObject.getDocVersionID_Edit().waitUntilVisible();
         Assert.assertTrue(documentCreateNewPageObject.getDocVersionID_Edit().getText().contains(docVersionID.get(1)));
     }
@@ -59,9 +60,9 @@ public class DocumentCreateNewPageStep extends PageObject {
         Assert.assertTrue(documentCreateNewPageObject.validate_PB_EB_Client(table));
     }
     @Then("User validates the tabs on edit screen")
-    public void user_validates_all_Tabs() {
+    public void     user_validates_all_Tabs() {
         Assert.assertTrue(documentCreateNewPageObject.getApprovalWorkflow_btn().isVisible());
-        Assert.assertTrue(documentCreateNewPageObject.getApprovalEnforcement_btn().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getEnforcement_forEDN().isVisible());
         Assert.assertTrue(documentCreateNewPageObject.getDocumentTerms().isVisible());
         Assert.assertTrue(documentCreateNewPageObject.getGeneralTerms().isVisible());
         Assert.assertTrue(documentCreateNewPageObject.getAuthScope_tab().isVisible());
@@ -99,14 +100,15 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @And("User will be able to See all the Information like all dropdowns and buttons")
     public void user_will_be_able_to_see_all_the_information_like_all_dropdowns_and_buttons() {
-        Assert.assertTrue(documentCreateNewPageObject.getCalculationtype_dropdown().isVisible());
-        Assert.assertTrue(documentCreateNewPageObject.getNettingType_dropdown().isVisible());
-        Assert.assertTrue(documentCreateNewPageObject.getExcludeCLSfromcalculation_dropdown().isVisible());
-        Assert.assertTrue(documentCreateNewPageObject.getDelta_dropdown().isVisible());
-        Assert.assertTrue(documentCreateNewPageObject.getLimitvalue_dropdown().isVisible());
-        Assert.assertTrue(documentCreateNewPageObject.getAddlimit_button().isVisible());
-        Assert.assertTrue(documentCreateNewPageObject.getSelectproductfamily_filter().isVisible());
-        Assert.assertTrue(documentCreateNewPageObject.getNolimitscopedefine_text().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getLimitLineHeader().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getCalculationTypeHeader().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getLimitvalueHeader().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getNettingTypeHeader().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getBullionTradesHeader().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getDeltaHeader().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getProductfamilyHeader().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getExcludeCLSHeader().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getActionHeader().isVisible());
     }
 
     @Then("User select document type,acting as")
@@ -773,16 +775,14 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void Verify_No_Terminate_Button() {
         Assert.assertFalse(documentCreateNewPageObject.getTerminate_btn().isVisible());
     }
-    @When("User validates the BullionTrade and Volatility Swap in Preview")
-    public void Verify_Bullion_And_Volatility() {
-        Assert.assertTrue(documentCreateNewPageObject.getVolatilitySwap_inPreview().getText().contains("Volatility Swap"));
-        Assert.assertTrue(documentCreateNewPageObject.getBullionExotic_inPreview().getText().contains("Bullion Exotic"));
-        Assert.assertTrue(documentCreateNewPageObject.getBullionVanilla_inPreview().getText().contains("Bullion Vanilla"));
-    }
-    @When("User validates the BullionTrade and Volatility Swap in view as PDF")
-    public void BullionTradeAndVolatilitySwapInPDF() {
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getVolatilitySwap_inPreview());
-        Verify_Bullion_And_Volatility();
+    @When("User validates Auth Scope Data in Document Preview")
+    public void Verify_Bullion_And_Volatility(DataTable table) {
+        Assert.assertTrue(documentCreateNewPageObject.validateAuthScopeData(table));
+        }
+    @When("User validates Auth Scope Data in view as PDF")
+    public void BullionTradeAndVolatilitySwapInPDF(DataTable table) {
+
+        Assert.assertTrue(documentCreateNewPageObject.validateAuthScopeData(table));
     }
     @When("User validates the BullionTrade in Preview in DF")
     public void BullionTradeInPDF_DF() {
@@ -833,7 +833,7 @@ public class DocumentCreateNewPageStep extends PageObject {
         Assert.assertFalse(documentCreateNewPageObject.getClient().isVisible());
     }
     @And("Validate No options should be displayed")
-    public void NoOptionsDisplayed() {
+    public void NoOptionsDisplayed(DataTable table) {
         Assert.assertTrue(documentCreateNewPageObject.getNoOptions().isVisible());
     }
     @And("Validate No options should Not be displayed")

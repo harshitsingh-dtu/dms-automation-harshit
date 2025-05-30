@@ -243,7 +243,16 @@ public class DocumentFrameworkPageObject extends PageObject {
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
             filterOnListingScreen.click();
             filterOnListingScreen.clear();
-            withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            if(dataTable.get("Column Name").contains("PB") || dataTable.get("Column Name").contains("EB") || dataTable.get("Column Name").contains("Client"))
+            {
+                withAction().sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(3)).build().perform();
+                WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[text()='" + dataTable.get("value") + "']"));
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                valueOnListingScreen.waitUntilVisible().click();
+            }
+            else {
+                withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            }
             withAction().pause(Duration.ofSeconds(3)).build().perform();
             withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
         }

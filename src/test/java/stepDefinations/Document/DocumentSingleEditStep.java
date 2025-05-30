@@ -93,7 +93,7 @@ public class DocumentSingleEditStep extends PageObject {
 
     @Then("User deletes the document if it exists")
     public void user_is_able_to_verify_the_current_status_of_the_document() {
-        if(documentPageObject.getFirstRow().getText().contains("DN-"))
+        if(documentPageObject.getDN_Document().isVisible())
         {
             documentPageObject.getDocumentdelete_btn().click();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
@@ -123,7 +123,7 @@ public class DocumentSingleEditStep extends PageObject {
 
     @Then("^user validates the document is created")
     public void documentexists()  {
-        Assert.assertTrue(documentPageObject.getFirstRow().getText().contains("DN-"));
+        Assert.assertTrue(documentPageObject.getDN_Document().isVisible());
     }
     @Then("^User refreshes the document screen$")
     public void refreshDocumentScreen()  {
