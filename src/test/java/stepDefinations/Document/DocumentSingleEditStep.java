@@ -96,6 +96,7 @@ public class DocumentSingleEditStep extends PageObject {
         if(documentPageObject.getDN_Document().isVisible())
         {
             documentPageObject.getDocumentdelete_btn().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             documentPageObject.getYES_Btn_confirm_delete_document().waitUntilVisible().click();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             documentPageObject.getTrack_screen_norecordfound().isVisible();
@@ -104,6 +105,22 @@ public class DocumentSingleEditStep extends PageObject {
             log.info("No Record found");
         }
     }
+
+    @Then("User deletes the 4 Way document if it exists")
+    public void user_is_able_to_verify_the_current_status_of_the_4Way_document() {
+        if(documentPageObject.getFirstRow().getText().contains("4W-"))
+        {
+            documentPageObject.getDocumentdelete_btn().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            documentPageObject.getYES_Btn_confirm_delete_document().waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            documentPageObject.getTrack_screen_norecordfound().isVisible();
+        }
+        else {
+            log.info("No Record found");
+        }
+    }
+
     @Then("^user validates the document is created")
     public void documentexists()  {
         Assert.assertTrue(documentPageObject.getDN_Document().isVisible());

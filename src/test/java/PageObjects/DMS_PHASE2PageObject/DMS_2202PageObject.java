@@ -471,6 +471,7 @@ public class DMS_2202PageObject extends PageObject {
     }
     public void Validate_usp_rider_listing_screen_element(){
         Assert.assertTrue(usp_title.isVisible());
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(Doc_type_filter.isVisible());
         Assert.assertTrue(Clients_dropdown.isVisible());
         Assert.assertTrue(PB_dropdown.isVisible());

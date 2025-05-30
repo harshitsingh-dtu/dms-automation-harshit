@@ -205,7 +205,7 @@ public class DMS_2198Step extends PageObject {
 
     @Then("Again user will enter LEI in search and add fund")
     public void Again_user_will_enter_LEI_in_search_and_add_fund(List<String> lei) {
-        dms2198PageObject.enterSearchAddFund(lei);
+        dms2198PageObject.enterSearchAddFund2(lei);
     }
 
     @And("User will select all NO options for PB counterparties added")
@@ -274,7 +274,7 @@ public class DMS_2198Step extends PageObject {
         dms2198PageObject.getSubmit_btn().waitUntilEnabled();
         dms2198PageObject.getSubmit_btn().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        Assert.assertTrue(dms2198PageObject.getUSPTemplateCreate_toastMessage().isVisible());
+        Assert.assertTrue(dms2198PageObject.getToastAlert_USPCreateScreen().isVisible());
     }
 
     @Then("User should be redirected to USP Rider Template listing screen and success message of creation should be visible")
@@ -309,7 +309,7 @@ public class DMS_2198Step extends PageObject {
     @Then("Error message should be displayed informing combination already exists")
     public void Error_message_should_be_displayed_informing_combination_already_exists() {
         Assert.assertTrue(dms2198PageObject.getToastAlert_USPCreateScreen().getText().trim().contains("USP Rider template already exists between"));
-        withAction().pause(Duration.ofSeconds(7)).build().perform();
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
         log.info("Error message is displayed informing combination already exists");
     }
 
@@ -365,5 +365,21 @@ public class DMS_2198Step extends PageObject {
     public void User_will_select_PB_and_client_dropdown_on_Create_USP_Template_screen(DataTable dataTable) {
         dms2198PageObject.enterPBDropdown(dataTable);
         dms2198PageObject.enterClientDropdown(dataTable);
+    }
+    @And ("User Click on Update button")
+    public void User_Click_on_Update_button(){
+        dms2198PageObject.getUpdate_Button().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+
+    @Then("User verify the content of USP rider")
+    public void User_verify_the_content_of_USP_rider(DataTable table) {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(dms2198PageObject.getEdit_USP_Rider().isVisible());
+        Assert.assertTrue(dms2198PageObject.USPRiderWordClause());
+        Assert.assertEquals(4,dms2198PageObject.getYes_Selected().size());
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(dms2198PageObject.validatecontact(table));
+        Assert.assertTrue(dms2198PageObject.addedfund(table));
     }
 }

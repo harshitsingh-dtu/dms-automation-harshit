@@ -106,6 +106,7 @@ public class DMS_2337PageObject extends PageObject
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         for (int i = 0; i <= related_documents_count_list.size() - 1; i++)
         {
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             if (!related_documents_count_list.get(i).getText().trim().equals("0")) {
                 String usp_id_with_related_documents_count_more_then_0 = USP_ID_list.get(i).getText().trim();
                  log.info(usp_id_with_related_documents_count_more_then_0);
@@ -364,8 +365,9 @@ public class DMS_2337PageObject extends PageObject
 
         int randomNumber = random.nextInt(list_doc_IDs_impacted_document_screen.size());
         String ID=list_doc_IDs_impacted_document_screen.get(randomNumber).getText().trim();
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
         withAction().moveToElement(impacted_doc_screen_search_box).click().sendKeys(ID).build().perform();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
         if (!list_doc_IDs_impacted_document_screen.get(0).getText().contains(ID))
         {
             log.info("Search functionality on impacted document screen is not working");
@@ -409,16 +411,19 @@ public class DMS_2337PageObject extends PageObject
 
     @FindBy(xpath = "//div[text()='Lite users alert']")
     private WebElementFacade lite_user_alert_screen;
+
     public void check_Apply_button_functionality()
     {
-        withAction().moveToElement(Select_USP_status_dropdown_impacted_document_screen).click().sendKeys("New Update").pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.ENTER).build().perform();
+        withAction().moveToElement(Select_USP_status_dropdown_impacted_document_screen).click().sendKeys("New Update").pause(Duration.ofSeconds(4)).sendKeys(Keys.ARROW_DOWN,Keys.ENTER).build().perform();
         withAction().pause(Duration.ofSeconds(4)).build().perform();
         if (!no_record_found_msg.isVisible())
         {
-
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
           if (!list_check_box_impacted_document_screen.get(0).isSelected())
+              withAction().pause(Duration.ofSeconds(2)).build().perform();
           {
               list_check_box_impacted_document_screen.get(0).click();
+              withAction().pause(Duration.ofSeconds(2)).build().perform();
           }
         }
         else
@@ -426,11 +431,11 @@ public class DMS_2337PageObject extends PageObject
             log.info("Impacted documents are not present to attach USP");
             Assert.fail();
         }
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
         if(impacted_doc_screen_apply_button.isEnabled())
         {
             impacted_doc_screen_apply_button.click();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
             Assert.assertTrue(lite_user_alert_screen.isVisible());
 
         }
@@ -468,5 +473,6 @@ public class DMS_2337PageObject extends PageObject
         withAction().moveToElement(inputDocumentversionID).click().sendKeys(versionID).build().perform();
         withAction().pause(Duration.ofSeconds(4)).build().perform();
         documentPageObject.getDocumentedit_btn().click();
+        withAction().pause(Duration.ofSeconds(7)).build().perform();
     }
 }
