@@ -135,7 +135,7 @@ Feature: Workflow for Creating New Product Group
     And verifies the Product Group
     Then User clicks on search for the product group to update
       | Product group             |
-      | TeSt_AutoMation_EmPty_TBD       |
+      | Test_Automation_Empty_TBD       |
     Then User clicks on PG delete button
     And verifies the Product Group deleted notification pop up
     Then User clicks on Create Product Group

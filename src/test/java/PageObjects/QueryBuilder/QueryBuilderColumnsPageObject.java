@@ -33,6 +33,8 @@ public class QueryBuilderColumnsPageObject extends PageObject {
     private WebElementFacade creditLinkStatus;
     @FindBy(xpath = "//tbody//tr[1]//td[4]")
     private WebElementFacade filterResults;
+    @FindBy(xpath = "//button[@title='Close']")
+    private WebElementFacade closeDropDown;
 
     public void selectSearchBar() { search_bar.waitUntilVisible().click();
     }
@@ -70,17 +72,28 @@ public class QueryBuilderColumnsPageObject extends PageObject {
 
     public void filterAndSelectColumnValues(DataTable table)
     {
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> dataTable_map : data) {
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
             WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
-            getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
             filterOnListingScreen.click();
             filterOnListingScreen.clear();
-            withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            if(dataTable.get("Column Name").contains("PB") || dataTable.get("Column Name").contains("EB") || dataTable.get("Column Name").contains("Client"))
+            {
+                withAction().sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(3)).build().perform();
+                WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[text()='" + dataTable.get("value") + "']"));
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                valueOnListingScreen.waitUntilVisible().click();
+            }
+            else {
+                withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            }
             withAction().pause(Duration.ofSeconds(3)).build().perform();
+            closeDropDown.click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
         }
     }
 }

@@ -7,6 +7,7 @@ import io.cucumber.java.en.Then;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
 
+import java.time.Duration;
 import java.util.List;
 
 public class DMS_2337Step extends PageObject
@@ -41,6 +42,8 @@ public class DMS_2337Step extends PageObject
     {
 
         Assert.assertTrue(DMS_2337.getImpacted_doc_listing_screen_heading().isVisible());
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
+
     }
 
     @And("Verify elements on Impacted Documents screen")
@@ -187,7 +190,7 @@ public class DMS_2337Step extends PageObject
         DMS_2337.getHyperlinkusp().click();
     }
 
-    @And ("Select Document verison ID & apply filter on document listing screen")
+    @And ("Select Document version ID & apply filter on document listing screen")
       public void Select_document_versio_apply_filter()
       {
       DMS_2337.getverisonID();

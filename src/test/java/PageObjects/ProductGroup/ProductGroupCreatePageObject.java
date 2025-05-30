@@ -155,4 +155,10 @@ public class ProductGroupCreatePageObject extends PageObject {
             Assert.fail();
         }
     }
+    public void ProductGroupAlertPopUp(){
+        Assert.assertTrue( alert_popUp.isVisible());
+    }
+    public void ProductGroupDeleteNotificationPopUp(){
+        Assert.assertTrue( PG_dlt_popUp.isVisible());
+    }
 }

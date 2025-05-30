@@ -63,7 +63,7 @@ public class ApiIntegrationPageObject extends PageObject {
         USER_ROLES = EnvironmentSpecificConfiguration.from(environmentVariables)
                 .getProperty("api.userRoles");
 
-        AUTH_Token_API = REST_HOST+ EnvironmentSpecificConfiguration.from(environmentVariables)
+        AUTH_Token_API = WEB_HOST+ EnvironmentSpecificConfiguration.from(environmentVariables)
                 .getProperty("authTokenAPI");
 
         CREATE_DOCUMENT = WEB_HOST + EnvironmentSpecificConfiguration.from(environmentVariables)

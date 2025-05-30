@@ -523,7 +523,7 @@ withAction().pause(Duration.ofSeconds(3)).build().perform();
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            withAction().moveToElement(PB_dropdown).click().sendKeys(dataTable.get("PB Name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.ENTER).build().perform();
+            withAction().moveToElement(PB_dropdown).click().sendKeys(dataTable.get("PB Name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.ARROW_DOWN, Keys.ENTER).build().perform();
         } catch (Exception e) {
             log.error("Unable to input PB Name-->" + e);
             Assert.fail();
@@ -536,7 +536,7 @@ withAction().pause(Duration.ofSeconds(3)).build().perform();
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            withAction().moveToElement(Clients_dropdown).click().sendKeys(dataTable.get("Client Name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.ENTER).build().perform();
+            withAction().moveToElement(Clients_dropdown).click().sendKeys(dataTable.get("Client Name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.ARROW_DOWN,Keys.ENTER).build().perform();
         } catch (Exception e) {
             log.error("Unable to input PB Name-->" + e);
             Assert.fail();

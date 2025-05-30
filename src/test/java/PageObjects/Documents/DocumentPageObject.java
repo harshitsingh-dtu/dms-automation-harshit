@@ -39,8 +39,8 @@ public class DocumentPageObject extends PageObject {
     @FindBy(xpath = "//div[@class='title']")
     private WebElementFacade document_text;
 
-    @FindBy(xpath = "//tbody//tr[1]/td[1]")
-    private WebElementFacade firstRow;
+    @FindBy(xpath = "//*[contains(text(),'DN-')]")
+    private WebElementFacade DN_Document;
     @FindBy(xpath = "//button[text()='Bulk Action']")
     private WebElementFacade bulkaction_btn;
     @FindBy(xpath = "//button[text()='+ Create new document']")

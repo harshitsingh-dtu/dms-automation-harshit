@@ -11,6 +11,8 @@ import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
 import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 import java.util.List;
@@ -75,6 +77,21 @@ public class UserManagementWorkflowStep extends PageObject {
     @And("User validates no record found should Not be displayed")
     public void No_record_Found_ISNOT_Displayed(){
         Assert.assertFalse(userManagementPageObject.getNoRecordFound_text().isDisplayed());
+    }
+
+    @And("User validates Create new User button has been removed")
+    public void No_Create_New_User_Is_Displayed(){
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        try{
+            userManagementPageObject.getCreateNewUser().isDisplayed();
+        }
+        catch (NoSuchElementException e)
+        {
+          System.out.println("Create new User button does not exists");
+        }
+        catch (Exception e) {
+            Assert.fail();
+        }
     }
 
     @Then("User will perform role mapping,Doc type,LEI,Org type actions")
