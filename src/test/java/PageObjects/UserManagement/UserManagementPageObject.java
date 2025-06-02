@@ -35,7 +35,7 @@ public class UserManagementPageObject extends PageObject {
     @FindBy(xpath="//div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade navigation_btn;
 
-    @FindBy(xpath="//div[text()='Users management']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    @FindBy(xpath="//a[.//div[text()='Users management']]")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade usermanagement_btn;
 
     @FindBy(xpath = "//th//div[text()=\"User's name\"]")
@@ -93,7 +93,7 @@ public class UserManagementPageObject extends PageObject {
     @FindBy(xpath="//td//div//label")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade status_btn;
 
-    @FindBy(xpath = "//div[text()='No Record Found']")
+    @FindBy(xpath = "//div[@class='no-record-found']")
     private WebElementFacade norecordfound_txt;
     @FindBy(xpath = "//div//p[text()='No Record Found']")
     private WebElementFacade user_norecordfound_txt;
@@ -136,6 +136,7 @@ public class UserManagementPageObject extends PageObject {
     }
     public void userManagementscreen(){
         withAction().pause(Duration.ofSeconds(1)).build().perform();
+        getJavascriptExecutorFacade().executeScript("window.scrollBy(0,100)");
         Assert.assertEquals("User Management",userManagement.getText().trim());
         log.info("User is on the user management screen");
     }
@@ -260,6 +261,7 @@ public class UserManagementPageObject extends PageObject {
             search_added_Users.waitUntilVisible();
             search_added_Users.clear();
             withAction().moveToElement(search_added_Users).click().sendKeys(users.get(user)).pause(Duration.ofSeconds(5)).build().perform();
+            getJavascriptExecutorFacade().executeScript("window.scrollBy(-100,0)");
             searched_added_Users.waitUntilVisible();
             log.info(searched_added_Users.getText().trim());
             if (users.get(user).equalsIgnoreCase(searched_emailidColumn.getText().trim())){
@@ -305,6 +307,7 @@ public class UserManagementPageObject extends PageObject {
     }
 
     public boolean search_new_users_and_add(List<String> users){
+        getJavascriptExecutorFacade().executeScript("window.scrollBy(0,-1000)");
         search_newUsers.waitUntilVisible();
         search_newUsers.click();
         typeInto(search_newUsers,users.get(1));

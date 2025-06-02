@@ -33,7 +33,7 @@ public class UserManagementEditDetailsPageObject extends PageObject {
     @FindBy(xpath ="//tr[1]/td[6]/button[1]")
     private WebElementFacade editDetails_btn;
 
-    @FindBy(xpath ="//div[text()='Select LEIs']")
+    @FindBy(xpath ="//div[@id='react-select-2-placeholder']")
     private WebElementFacade search_LEI;
 
     @FindBy(xpath ="//div[@class='select-container']//input[@placeholder='Select Org Type']")
@@ -53,13 +53,10 @@ public class UserManagementEditDetailsPageObject extends PageObject {
 
     @FindBy(xpath ="//button[normalize-space()='Submit']")
     private WebElementFacade   submit_btn;
-
     @FindBy(xpath ="//input[@placeholder='Select Role']")
     private WebElementFacade   rolemappingDropbox;
     @FindBy(xpath = "//div[@class='lei-org-table-container']//td//button[@class='cross-btn']")
     private WebElementFacade remove_btn;
-
-
     @FindBy(xpath = "//div[@class='dms-role-list']//ul")
     private WebElementFacade selectedRole_list;
     @FindBy(xpath = "//div[@class='dms-role-list']")
@@ -104,21 +101,23 @@ public class UserManagementEditDetailsPageObject extends PageObject {
     @FindBy(xpath = "//div[@role='alert']//div[text()='Mapping already exists']")
     private WebElementFacade alert_popup;
 
-    @FindBy(xpath = "//input[@placeholder='Search by LEI name']")
+    //@FindBy(xpath = "//input[@placeholder='Search by LEI name']")
+    @FindBy(xpath = "//input[@placeholder=\"Legal entity name\"]")
     private WebElementFacade search_addedLEI;
-    @FindBy(xpath = "//div[@class='lei-org-table-container']//input[@placeholder='Select Org Type']")
+   // @FindBy(xpath = "//div[@class='lei-org-table-container']//input[@placeholder='Select Org Type']")
+   // @FindBy(xpath = "//div[./h5[text()='Select Org type']]")
+    @FindBy(xpath = "//input[@type='text' and @placeholder='Org type']")
     private WebElementFacade search_addedOrgtype;
-    @FindBy(xpath = "//div[@class='lei-org-table-container']//input[@placeholder='Select Doc Type']")
+   // @FindBy(xpath = "//div[@class='lei-org-table-container']//input[@placeholder='Select Doc Type']")
+    @FindBy(xpath = "//input[@type='text' and @placeholder='Doc type']")
     private WebElementFacade search_Doctype;
     @FindBy(xpath = "//div[@class='lei-org-table-container']//tbody//tr")
     private WebElementFacade serached_addedLEI;
-
     @FindBy(xpath = "//div[@class='lei-org-table-container']//tbody//td[text()='Resource not available']")
     private WebElementFacade nodatafound_txt;
-
-    @FindBy(xpath = "//div[@class='select-container']//input[@placeholder='Select Doc Type']")
+   // @FindBy(xpath = "//div[@class='select-container']//input[@placeholder='Select Doc Type']")
+    @FindBy(xpath = "//input[@id='mui-50']")
     private WebElementFacade doctype;
-
     @FindBy(xpath = "//button[text()='Yes']")
     private  WebElementFacade confirmation_YES_btn;
     @FindBy(xpath = "//button[text()='No']")

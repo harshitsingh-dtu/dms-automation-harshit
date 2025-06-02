@@ -9,13 +9,13 @@ Feature: User Management validation workflows for listing screen
     Then User reaches the User Management screen
     When user will search in find and add user and click on Add and Verify User already exists
       |user|
-      |jack.jeffreys@osttra.com|
+      |jack.jeffreys.1@osttra.com|
     When User will search for the User
       |User|
-      |jack.jeffreys@osttra.com|
+      |jack.jeffreys.1@osttra.com|
     Then User will see all the information
-    |Name     |Email ID                |MobileNo      |Org   |
-    |Odc Admin|jack.jeffreys@osttra.com|+91 0000000000|OSTTRA|
+    |Name |Email ID |MobileNo |Org |
+    |Od Admin|jack.jeffreys.1@osttra.com|+91 |OSTTRA|
     And User can see Active in Active toggle button
     And user will be able to see update button
     Then User should be able to able the status of toggle button
@@ -26,7 +26,7 @@ Feature: User Management validation workflows for listing screen
     Given User is on the User onboarding screen
     When User will search for the User
       |User|
-      |jack.jeffreys@osttra.com|
+      |jack.jeffreys.1@osttra.com|
     Then User clicks on update button
     Then User can see role mapping,LEI,Org type actions
     And User is able to select Doc type from Doc type dropdown
@@ -50,7 +50,7 @@ Feature: User Management validation workflows for listing screen
     Given User is on the User onboarding screen
     When User will search for the User
       |User|
-      |jack.jeffreys@osttra.com|
+      |jack.jeffreys.1@osttra.com|
     Then User clicks on update button
     Then User can see role mapping,LEI,Org type actions
     And User is able to select Doc type from Doc type dropdown
@@ -74,7 +74,7 @@ Feature: User Management validation workflows for listing screen
     Given User is on the User onboarding screen
     When User will search for the User
       |User|
-      |jack.jeffreys@osttra.com|
+      |jack.jeffreys.1@osttra.com|
     Then User clicks on update button
     Then User can see role mapping,LEI,Org type actions
     And User is able to select Doc type from Doc type dropdown
@@ -90,10 +90,10 @@ Feature: User Management validation workflows for listing screen
     And User gets the Mapping already exists warning
 
   @TC=1742 @TC=2709 @TC-1616
-  Scenario: Verify Removing/Adding of the LEIs
+  Scenario: Verify Removing LEIs
     Given User is on User Management Edit Details screen
       |users|
-      |jack.jeffreys@osttra.com|
+      |jack.jeffreys.1@osttra.com|
     Then User will search for LEI org type and remove it on the user management service edit screen
       | Org LEI       |Doc Type| Org type |
       | OSTTRA        |DN      | PB       |
@@ -101,8 +101,18 @@ Feature: User Management validation workflows for listing screen
     And User reaches the User Management screen
     Then User will search for the User
       |User|
-      |jack.jeffreys@osttra.com|
+      |jack.jeffreys.1@osttra.com|
     Then User clicks on update button
+    And User reaches the User Management screen
+
+  @TC=1742 @TC=2709 @TC-1616
+  Scenario: Verify adding of LEI
+    Given User is on the User onboarding screen
+    When User will search for the User
+      |User|
+      |jack.jeffreys.1@osttra.com|
+    Then User clicks on update button
+    Then User can see role mapping,LEI,Org type actions
     And User is able to select Doc type from Doc type dropdown
       |Doc Type|
       |DN|
@@ -123,3 +133,4 @@ Feature: User Management validation workflows for listing screen
       | organisation  | status | roles       |
       |OSTTRA         | Active | OSTTRA_PSUSER |
     Then User validates no record found should Not be displayed
+
