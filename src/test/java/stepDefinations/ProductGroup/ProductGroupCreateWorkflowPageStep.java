@@ -25,6 +25,10 @@ public class ProductGroupCreateWorkflowPageStep extends PageObject {
         productGroupValidationPageObject.clickProductGroupTab();
         act.pause(Duration.ofSeconds(5)).build().perform();
     }
+    @And("^verifies the Authline Mandatory notification pop up$")
+    public void verifies_the_authline_mandatory_notification() {
+        productGroupCreatePageObject.ProductGroupAlertPopUp();
+    }
     @When("^User clicks on Create Product Group$")
     public void user_clicks_on_create_product_group() {
         productGroupCreatePageObject.clickCreateProductGroup();
@@ -72,8 +76,8 @@ public class ProductGroupCreateWorkflowPageStep extends PageObject {
     }
     @And("^verifies the Product Group deleted notification pop up$")
     public void verifies_the_product_group_dlt_notification() {
-        productGroupCreatePageObject.getPG_dlt_popUp().waitUntilVisible().isDisplayed();
-        productGroupCreatePageObject.getPG_dlt_popUp().waitUntilNotVisible();
+        productGroupCreatePageObject.ProductGroupDeleteNotificationPopUp();
+
     }
     @And("^User validates product lines are expanded$")
     public void verifies_the_product_lines_expanded() {

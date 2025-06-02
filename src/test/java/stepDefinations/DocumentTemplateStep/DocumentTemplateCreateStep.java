@@ -24,6 +24,7 @@ public class DocumentTemplateCreateStep extends PageObject {
     @Then("^User will go to Document template screen$")
     public void user_will_go_to_document_template_screen(){
         documentPageObject.clickMenuButton();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         documentTemplatePageObject.clickDocumentTemplateTab();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
@@ -59,11 +60,6 @@ public class DocumentTemplateCreateStep extends PageObject {
     public void user_will_use_drag_and_drop2() {
         documentTemplateCreatePageObject.dragToApprovalSeq2();
     }
-
-    @Then("^User adds the approval workflow$")
-    public void user_will_drag_and_drop_options(DataTable table) {
-        documentTemplateCreatePageObject.createApprovalWorkflow(table);
-    }
     @When("^User will click on the enforcement rules tab$")
     public void user_will_click_on_the_enforcement_rules_tab() {
         documentTemplateCreatePageObject.clickEnforcementRules_btn();
@@ -74,7 +70,7 @@ public class DocumentTemplateCreateStep extends PageObject {
     }
     @When("^User validates the enforcement data as immediate$")
     public void validates_enforcement_data_immediate() {
-        Assert.assertFalse(documentTemplateCreatePageObject.getEnforcementRule_immediate().isVisible());
+        Assert.assertTrue(documentTemplateCreatePageObject.getEnforcementRule_immediate().isVisible());
     }
     @And("^User will fill the required enforcement rules and click next$")
     public void user_will_fill_the_required_enforcement_rules_and_click_next() {

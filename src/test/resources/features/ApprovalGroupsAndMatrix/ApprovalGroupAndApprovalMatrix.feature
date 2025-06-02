@@ -1,4 +1,4 @@
-@ApprovalGroupAndApprovalMatrix
+@ApprovalGroupAndApprovalMatrix @ApprovalMatrix
 @Regression
 Feature: Empty Approval group and approval matrix validations
 
