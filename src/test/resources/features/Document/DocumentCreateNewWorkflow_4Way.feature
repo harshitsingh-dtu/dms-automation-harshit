@@ -195,3 +195,26 @@ Scenario: User copies the above document.
     And User clicks on view as PDF button
     And User validates Bullion Trades in Preview
 
+  @Sanity
+  Scenario: Validate delete functionality for 4 Way
+    Given User clicks on Create New Document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | 4 Way         | PB        |
+    When User select unique parties as Client1,PrimeBroker2
+      | Clients 1    | Prime Broker 2 |
+      |AURIOLUS FINVEST PRIVATE LIMITED |  Datavail Corporation    |
+    Then User clicks on Next button
+    And User clicks on Cancel button
+    When User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name    |
+      | PB-2 Legal Entity Name  |
+      | Client-1 Legal Entity Name   |
+    And user will select Column Values on Document listing screen
+      |Column Name                   |value             |
+      |PB-2 Legal Entity Name        |Datavail Corporation            |
+      |Client-1 Legal Entity Name    |AURIOLUS FINVEST PRIVATE LIMITED|
+    And User click on delete button
+    Then User validates the message
+      |Document is deleted|

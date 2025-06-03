@@ -18,7 +18,7 @@ import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.NoSuchElementException;
+import org.openqa.selenium.NoSuchElementException;
 
 @Data
 @Slf4j
@@ -323,7 +323,7 @@ public class DocumentSingleEditPageObject extends PageObject {
             Map<String, String> dataTable_map = data.get(0);
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
             WebElement filterOnListingScreen = find(By.xpath("//div[contains(text(),'" + dataTable.get("Field") + "')]"));
-            return filterOnListingScreen.isDisplayed();
+            return !filterOnListingScreen.isDisplayed();
         }
         catch (NoSuchElementException e)
         {

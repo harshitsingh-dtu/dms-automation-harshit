@@ -38,12 +38,16 @@ public class CurrencygroupCreateNewPageObject extends PageObject {
     private WebElementFacade search;
     @FindBy(xpath ="//button[text()='Currencies-pair group']")
     private WebElementFacade currencyPairgrptab;
-    @FindBy(xpath ="//button[text()='Currencies-pair group']")
+    @FindBy(xpath ="//div[@class='header-label' and text()='Deliverable']")
     List<WebElementFacade> deliverable;
-    @FindBy(xpath ="//button[text()='Currencies-pair group']")
+    @FindBy(xpath ="//div[@class='header-label' and text()='Non Deliverable']")
     List<WebElementFacade> non_deliverable;
+    @FindBy(xpath ="//div[@class='header-label' and text()='Deliverable and Non Deliverable']")
+    List<WebElementFacade> non_deliverable_deliverable;
     @FindBy(xpath ="//div[@class='card-content']//div")
     List<WebElementFacade> available_currencies;
+    @FindBy(xpath ="//div[@class='header-label' and text()='Deliverable']")
+    List<WebElementFacade> deliverabletext;
 
     String groupnametxt="auto_test";
     public void clickcreatenewgrp_btn(){

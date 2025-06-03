@@ -6,6 +6,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
+import org.openqa.selenium.JavascriptExecutor;
 
 import java.time.Duration;
 
@@ -28,6 +29,12 @@ public class AddNewProductGroupPageStep extends PageObject {
         productGroupAddNewPageObject.clickAddNewProductGroup_AddProductFamily(table);
         productGroupAddNewPageObject.clickAddNewProductGroup_AddProduct(table);
         productGroupAddNewPageObject.getDrop_down_Close().click();
+    }
+    @Then("User Validates Other lines should be greyed out")
+    public void auth_disabled_lines(DataTable table) {
+        productGroupAddNewPageObject.clickAddNewProductGroup_AddAssetClass(table);
+        productGroupAddNewPageObject.clickAddNewProductGroup_AddProductFamily(table);
+        productGroupAddNewPageObject.Validate_Product_disabled(table);
     }
     @Then("User Add Asset Class, Product Family to the Auth Scope")
     public void user_add_Details(DataTable table) {
@@ -56,23 +63,70 @@ public class AddNewProductGroupPageStep extends PageObject {
     @Then("User clicks on Currencies-Pair and enter currency pair in the filter")
     public void user_enter_currency_pair_in_filter(DataTable table) {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
-        productGroupAddNewPageObject.getCurrency_pair().click();
+        productGroupAddNewPageObject.getCurrency_pair_InFilter().click();
         productGroupAddNewPageObject.addCurrencyPair(table);
     }
-    @Then("User clicks on the button to enable Auth Line")
+    @Then("User clicks on Currencies and enter currency in the advance filter")
+    public void user_enter_currency_in_Advancefilter(DataTable table) {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        productGroupAddNewPageObject.getCurrenciesButton().click();
+        productGroupAddNewPageObject.addCurrencyPair(table);
+    }
+    @Then("User enables all Auth Lines")
     public void user_click_on_enable_button() {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
-        Assert.assertTrue(productGroupAddNewPageObject.getEnable_AuthButton().isVisible());
-        productGroupAddNewPageObject.getEnable_AuthButton().click();
+        Assert.assertFalse(productGroupAddNewPageObject.getEnable_AuthButton().isEmpty());
+        productGroupAddNewPageObject.enableAllAuthLines();
     }
+    @Then("User validates Auth line is copied and disabled")
+    public void Validate_CopiedAuthLines_Disabled() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertEquals(2,productGroupAddNewPageObject.getBullionAuthLines().size());
+        Assert.assertEquals(1,productGroupAddNewPageObject.getEnable_AuthButton().size());
+    }
+    @Then("User edits the currency for the Auth line")
+    public void Edit_CurrencyForAuthLines() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(productGroupAddNewPageObject.getEditCurrencyForAuthLines().isVisible());
+        productGroupAddNewPageObject.getEditCurrencyForAuthLines().click();
+    }
+    @Then("User edit currency for the copied line")
+    public void Edit_CopiedAuthLines() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", productGroupAddNewPageObject.getEditCurrencyForCopiedAuthLines());
+        Assert.assertTrue(productGroupAddNewPageObject.getEditCurrencyForCopiedAuthLines().isVisible());
+        productGroupAddNewPageObject.getEditCurrencyForCopiedAuthLines().click();
+    }
+
+    @Then("User deletes the copied line and validate the same")
+    public void delete_CopiedAuthLines() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(productGroupAddNewPageObject.getDeleteCopiedLine().isVisible());
+        productGroupAddNewPageObject.getDeleteCopiedLine().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertEquals(1,productGroupAddNewPageObject.getBullionAuthLines().size());
+    }
+
+    @Then("User deletes all the auth Lines")
+    public void delete_AuthLines() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        productGroupAddNewPageObject.DeleteAll_AuthLines();
+    }
+
+    @Then("User validate Add Auth Line is disabled")
+    public void addAuthLineDisbled() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(productGroupAddNewPageObject.getDisabled_AuthButton().isVisible());
+    }
+
     @Then("User validates Window period tab should be visible")
     public void window_period_tab_with_Values(DataTable table) {
          String Visibility = productGroupAddNewPageObject.windowPeriodTab(table);
-         if(Visibility.equalsIgnoreCase("Yes")) {
-             Assert.assertTrue(productGroupAddNewPageObject.getWindowPeriod_Tab().isVisible());
+         if(Visibility.equalsIgnoreCase("No")) {
+             Assert.assertFalse(productGroupAddNewPageObject.getWindowPeriod_Tab().isVisible());
          }
          else{
-             Assert.assertFalse(productGroupAddNewPageObject.getWindowPeriod_Tab().isVisible());
+             Assert.assertTrue(productGroupAddNewPageObject.getWindowPeriod_Tab().isVisible());
          }
     }
 }

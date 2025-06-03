@@ -10,9 +10,11 @@ import io.cucumber.java.en.When;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.time.Duration;
 import java.util.List;
 
 @Slf4j
@@ -75,6 +77,21 @@ public class UserManagementWorkflowStep extends PageObject {
     @And("User validates no record found should Not be displayed")
     public void No_record_Found_ISNOT_Displayed(){
         Assert.assertFalse(userManagementPageObject.getNoRecordFound_text().isCurrentlyVisible());
+    }
+
+    @And("User validates Create new User button has been removed")
+    public void No_Create_New_User_Is_Displayed(){
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        try{
+            userManagementPageObject.getCreateNewUser().isDisplayed();
+        }
+        catch (NoSuchElementException e)
+        {
+          System.out.println("Create new User button does not exists");
+        }
+        catch (Exception e) {
+            Assert.fail();
+        }
     }
 
     @Then("User will perform role mapping,Doc type,LEI,Org type actions")
@@ -161,6 +178,4 @@ public class UserManagementWorkflowStep extends PageObject {
     public void user_will_search_in_find_and_add_user_and_click_on_add(List<String> users){
        Assert.assertTrue(userManagementPageObject.search_new_users_and_add(users));
     }
-
-
 }

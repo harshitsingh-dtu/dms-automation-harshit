@@ -69,6 +69,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade approvalSeq4;
     @FindBy(xpath = "//button[text()='Enforcement Rules for DN']")
     private WebElementFacade approvalEnforcement_btn;
+    @FindBy(xpath = "//button[text()='Enforcement Rules']")
+    private WebElementFacade Enforcement_forEDN;
     @FindBy(xpath = "//*[contains(@id, 'Immediate1')]")
     private WebElementFacade enforcenew;
     @FindBy(xpath = "//*[contains(@id, 'Immediate2')]")
@@ -95,6 +97,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade currenciesGroup;
     @FindBy(xpath = "//input[@placeholder='Value']")
     private WebElementFacade authTenorValue;
+    @FindBy(xpath = "(//div[@class='tenor-input']/span/div/input)[1]")
+    private WebElementFacade EditTenorValue;
     @FindBy(xpath = "//*[@placeholder='Select Tenor']")
     private WebElementFacade authSelectTenor;
     @FindBy(xpath = "//button[text()=\"Add Auth Line\"]")
@@ -339,7 +343,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade docVersionID;
     @FindBy(xpath = "//div[@class='content-label']")
     private WebElementFacade docVersionID_Edit;
-    @FindBy(xpath = "//div[contains(text(),'DN-')]")
+    @FindBy(xpath = "//td[contains(text(),'DN-')]")
     private WebElementFacade DN_doc_Listing_screen;
     @FindBy(xpath = "//div[contains(text(),'4W-')]")
     private WebElementFacade Way4_doc_Listing_screen;
@@ -392,7 +396,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade Client;
     @FindBy(xpath = "//div[@style=\"opacity: 0.5; pointer-events: none;\"]")
     private WebElementFacade Drag_DropValidation;
-    @FindBy(xpath = "//div[contains(text(),'No options')]")
+    @FindBy(xpath = "//*[contains(text(),'No options')]")
     private WebElementFacade NoOptions;
     @FindBy(xpath = "//th[text()='Created On (Local Time)']//input[1]")
     private WebElementFacade CreatedOnLocalTimeDatePicker;
@@ -411,6 +415,36 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade cancelDocument;
     @FindBy(xpath = "//div[@role='dialog']//button[text()='Yes']")
     private WebElementFacade YES_Btn_confirm_cancel_document;
+    @FindBy(xpath = "//img[@title='Edit']")
+    private WebElementFacade EditLimitLine;
+    @FindBy(xpath = "//input[@class='limit-input ']")
+    private WebElementFacade InputLimitLineValue;
+    @FindBy(xpath = "//img[@title='Save']")
+    private WebElementFacade SaveLimitLineValue;
+    @FindBy(xpath = "//button[text()='Commit']")
+    private WebElementFacade CommitButton;
+    @FindBy(xpath = "//div[@class ='auth-tenure undefined']//div[2]")
+    private List<WebElementFacade> TenorValues;
+
+    //LimitValue Fields
+    @FindBy(xpath = "//th[text()='Include Limit Line']")
+    private WebElementFacade LimitLineHeader;
+    @FindBy(xpath = "//th[text()='Calculation type']")
+    private WebElementFacade CalculationTypeHeader;
+    @FindBy(xpath = "//th[text()='Limit value']")
+    private WebElementFacade LimitvalueHeader;
+    @FindBy(xpath = "//th[text()='Netting type']")
+    private WebElementFacade NettingTypeHeader;
+    @FindBy(xpath = "//th[text()='Bullion trades']")
+    private WebElementFacade BullionTradesHeader;
+    @FindBy(xpath = "//th[text()='Delta']")
+    private WebElementFacade DeltaHeader;
+    @FindBy(xpath = "//th[text()='Product family']")
+    private WebElementFacade ProductfamilyHeader;
+    @FindBy(xpath = "//th[text()='Exclude CLS from calculation']")
+    private WebElementFacade ExcludeCLSHeader;
+    @FindBy(xpath = "//th[text()='Action']")
+    private WebElementFacade ActionHeader;
 
 
     public boolean clickNewDocument(){
@@ -436,7 +470,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        return (dataTable.get("PB").equalsIgnoreCase(PB_EditScreen.getText()) && dataTable.get("EB").equalsIgnoreCase(EB_EditScreen.getText()) && dataTable.get("Client").equalsIgnoreCase(Client_EditScreen.getText()));
+        return (dataTable.get("PB").equalsIgnoreCase(PB_EditScreen.getText().trim()) && dataTable.get("EB").equalsIgnoreCase(EB_EditScreen.getText().trim()) && dataTable.get("Client").equalsIgnoreCase(Client_EditScreen.getText().trim()));
 
     }
     public void Enforcement_rule(DataTable table){
@@ -468,8 +502,8 @@ public class DocumentCreateNewPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
             selectDocType.waitUntilVisible();
-            selectDocType.click();
-            withAction().sendKeys(Keys.DELETE);
+            withAction().moveToElement(selectDocType).click().sendKeys(Keys.BACK_SPACE).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             typeInto(selectDocType,dataTable.get("Document Type"));
             String DocType = DropDown.replace("@placeholder@",dataTable.get("Document Type"));
             getDriver().findElement(By.xpath(DocType)).click();
@@ -486,7 +520,7 @@ public class DocumentCreateNewPageObject extends PageObject {
             selectActingAs.waitUntilVisible();
             withAction().pause(Duration.ofSeconds(3)).build().perform();
             withAction().moveToElement(selectActingAs).click().sendKeys(Keys.BACK_SPACE).build().perform();
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             typeInto(selectActingAs,dataTable.get("Acting As"));
             String ActAs = DropDown.replace("@placeholder@",dataTable.get("Acting As"));
             getDriver().findElement(By.xpath(ActAs)).click();
@@ -632,7 +666,7 @@ public class DocumentCreateNewPageObject extends PageObject {
             // Generate random integers in range 0 to 999
             int random = rand.nextInt(5);
             selectPB1.waitUntilVisible();
-            act.moveToElement(selectPB1).click().pause(Duration.ofSeconds(2)).build().perform();
+            act.moveToElement(selectPB1).click().pause(Duration.ofSeconds(5)).build().perform();
             for(int i=0;i<=random;i++) {
                 act.sendKeys(Keys.ARROW_DOWN).build().perform();
             }
@@ -696,7 +730,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void clickCancelbtn(){
         cancel_btn.waitUntilClickable();
         cancel_btn.click();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     public void dragAndDrop(WebElement from, WebElement to) {
         JavascriptExecutor js = (JavascriptExecutor) getDriver();
@@ -808,6 +842,39 @@ public class DocumentCreateNewPageObject extends PageObject {
             log.error("Unable to click Auth Scope-->"+e);
             Assert.fail();
         }
+    }
+    public boolean validateAuthScopeData(DataTable table){
+        boolean overallResult = true;
+        List<String> AllTenorValues = new ArrayList<>();
+        for(WebElementFacade tenor : TenorValues)
+            {
+                AllTenorValues.add(tenor.getText().replace("\n", " "));
+            }
+
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> dataTable_map : data) {
+            HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+            boolean rowResult = true;
+            if (dataTable.containsKey("Product")) {
+                    String ProductValues = dataTable_map.get("Product");
+                    String[] splitValuesArray = ProductValues.split(" ");
+                    WebElement productExists = getDriver().findElement(By.xpath("//*[contains(text(),'" + splitValuesArray[2] + "')]"));
+                    getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", productExists);
+                    rowResult = productExists.isDisplayed();
+                } else if(dataTable.containsKey("Currencies")) {
+                    String CurrenciesValues = dataTable_map.get("Currencies");
+                    WebElement currencyExists = getDriver().findElement(By.xpath("//*[@class ='currencies' and contains(text(),'" + CurrenciesValues+ "')]"));
+                    rowResult = currencyExists.isDisplayed();
+                }
+                else if(dataTable.containsKey("Tenor")) {
+                    String Tenor = dataTable_map.get("Tenor");
+                    rowResult = AllTenorValues.contains(Tenor);
+                }
+            if (!rowResult) {
+                overallResult = false; // If any row validation fails, the overall result is false
+            }
+        }
+        return overallResult;
     }
     public void clickSelectCurrenciesGroup(DataTable CurrenciesGroup){
         List<Map<String, String>> data = CurrenciesGroup.asMaps(String.class, String.class);
@@ -1288,6 +1355,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void deleteAuthLines(){
         for(WebElementFacade Dlt : AuthScope_Delete_Icon)
         {
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", Dlt);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
             Dlt.waitUntilVisible().click();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
         }
@@ -1317,17 +1386,17 @@ public class DocumentCreateNewPageObject extends PageObject {
         String Month = ApprovalAgreementCreatePageObject.theMonth(cal.get(Calendar.MONTH));
 //        String date = cal.get(Calendar.DATE)+Month +cal.get(Calendar.YEAR);
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", CreatedOnLocalTimeDatePicker);
-        //scroll vertically
-        getJavascriptExecutorFacade().executeScript("window.scrollBy(0,-100)");
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         CreatedOnLocalTimeDatePicker.click();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         if(cal.get(Calendar.DATE)<10)
         {
-            currentDate = find(By.xpath("//span[contains(text(),'" + Month+ "')]/ancestor::div[@class='react-minimal-datetime-range-calendar__header']//following-sibling::div//div[text()='0"+cal.get(Calendar.DATE)+"']"));
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            currentDate = find(By.xpath("//span[contains(text(),'" + Month+ "')]/ancestor::div[@class='react-minimal-datetime-range-calendar__header']//following-sibling::div//div[text()='0"+cal.get(Calendar.DATE)+"' and contains(@class,'today')]"));
         }
         else {
-            currentDate = find(By.xpath("//span[contains(text(),'" + Month + "')]/ancestor::div[@class='react-minimal-datetime-range-calendar__header']//following-sibling::div//div[text()='" + cal.get(Calendar.DATE) + "']"));
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            currentDate = find(By.xpath("//span[contains(text(),'" + Month + "')]/ancestor::div[@class='react-minimal-datetime-range-calendar__header']//following-sibling::div//div[text()='" + cal.get(Calendar.DATE) + "' and contains(@class,'today')]"));
         }
         currentDate.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(1)).build().perform();

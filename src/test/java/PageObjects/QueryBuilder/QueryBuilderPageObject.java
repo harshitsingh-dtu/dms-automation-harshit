@@ -12,6 +12,7 @@ import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
 
 import java.time.Duration;
 import java.util.Calendar;
@@ -205,11 +206,17 @@ public class QueryBuilderPageObject extends PageObject {
         int no_of_row_data=data.size();
         int block=1;
         for (Map<String, String> row :data){
-            AddEdit_Documentfield.waitUntilVisible();
-            withAction().moveToElement(find(By.xpath("//div[@class='query-builder-rule']["+block+"]//input[@placeholder='Select field']"))).click().sendKeys(row.get("field")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-            AddEdit_Documentoperator.waitUntilVisible();
-            withAction().moveToElement(find(By.xpath("//div[@class='query-builder-rule']["+block+"]//input[@placeholder='Operators']"))).click().sendKeys(row.get("operator")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-            withAction().moveToElement(find(By.xpath("//div[@class='query-builder-rule']["+block+"]//input[@placeholder='Select value']"))).click().sendKeys(row.get("value")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+
+                AddEdit_Documentfield.waitUntilVisible();
+                withAction().moveToElement(find(By.xpath("//div[@class='query-builder-rule']["+block+"]//input[@placeholder='Select field']"))).click().sendKeys(row.get("field")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+                AddEdit_Documentoperator.waitUntilVisible();
+                withAction().moveToElement(find(By.xpath("//div[@class='query-builder-rule']["+block+"]//input[@placeholder='Operators']"))).click().sendKeys(row.get("operator")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+                withAction().moveToElement(find(By.xpath("//div[@class='query-builder-rule']["+block+"]//div[3]//input"))).click().sendKeys(row.get("value")).pause(Duration.ofSeconds(2)).build().perform();
+                WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[text()='" + row.get("value") + "']"));
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                valueOnListingScreen.waitUntilVisible().click();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+
             if (row.get("condition").equalsIgnoreCase("and")){
                 add_queryblock.click();
                  block++;
@@ -270,8 +277,16 @@ public class QueryBuilderPageObject extends PageObject {
         Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         withAction().moveToElement(auth_ProductFamily).click().sendKeys(dataTable.get("Product Family")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-        withAction().moveToElement(auth_ProductFamily).click().sendKeys(dataTable.get("Product")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-        withAction().moveToElement(auth_ProductFamily).click().sendKeys(dataTable.get("Tenor Value")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-        withAction().moveToElement(auth_ProductFamily).click().sendKeys(dataTable.get("Tenor")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        if(dataTable.containsKey("Product"))
+        {
+            String[] splitValuesArray = dataTable.get("Product").split(",");
+            auth_Product.waitUntilClickable().click();
+            for (String eachValue : splitValuesArray) {
+                WebElement eachValueElement = getDriver().findElement(By.xpath("//*[contains(text(),'"+eachValue+"')]"));
+                withAction().moveToElement(eachValueElement).click().pause(Duration.ofSeconds(1)).build().perform();
+            }
+        }
+        withAction().moveToElement(auth_Tenor).click().sendKeys(dataTable.get("Tenor Value")).pause(Duration.ofSeconds(2)).build().perform();
+        withAction().moveToElement(auth_SelectTenor).click().sendKeys(dataTable.get("Tenor")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
     }
 }

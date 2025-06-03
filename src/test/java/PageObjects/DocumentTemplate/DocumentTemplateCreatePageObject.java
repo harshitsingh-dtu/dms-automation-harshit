@@ -61,7 +61,7 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     private WebElementFacade approvalSeq3;
     @FindBy(xpath = "(//div[text()='Drag and Drop here the participant'])[4]")
     private WebElementFacade approvalSeq4;
-    @FindBy(xpath = "//button[text()=\"Enforcement rule\"]")
+    @FindBy(xpath = "//button[text()=\"Enforcement rules\"]")
     private WebElementFacade enforcementRules_btn;
     @FindBy(xpath = "//div[@class='rule-container'][1]//div[@class='radio-input']//label[text()='Immediate']")
     private WebElementFacade fornewdocument_immediate;

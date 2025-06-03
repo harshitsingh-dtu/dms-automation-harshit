@@ -128,11 +128,14 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         DocumentFrameworkPageObject.provideEnforcementrulefornewdoctype(table);
         DocumentFrameworkPageObject.provideEnforcementrulesforamendment(table);
     }
-    @And("User will validates Enforcement rule data")
+    @And("User validates Enforcement rule data")
     public void User_validates_Enforcement_Rule_data(DataTable table){
         DocumentFrameworkPageObject.validateEnforcementRuleData(table);
     }
-
+    @And("User validates Auth Scope Data")
+    public void User_validates_AuthScope_data(DataTable table){
+        DocumentFrameworkPageObject.validateEnforcementRuleData(table);
+    }
     @Then("^User validates the rejection reason pop-up$")
     public void reject_window() {
         Assert.assertTrue(DocumentFrameworkPageObject.getRejectionHeader().waitUntilVisible().isVisible());
@@ -370,6 +373,14 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getDF_AssociatedDocCount());
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
         Assert.assertEquals(DF_status.get(1),DocumentFrameworkPageObject.getDF_AssociatedDocCountLink().getText());
+    }
+
+    @And("User click on delete button")
+    public void User_click_on_delete_button (){
+        DocumentFrameworkPageObject.getDeleteIcon().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        DocumentFrameworkPageObject.getYesButton().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
 
 }

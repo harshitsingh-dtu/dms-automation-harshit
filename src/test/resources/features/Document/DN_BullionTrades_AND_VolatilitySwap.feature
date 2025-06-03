@@ -1,4 +1,4 @@
-@Regression
+@Regression @US=DMGS-3712
 @DN_BullionTrades_AND_VolatilitySwap
 
 Feature: Validating Bullion Trades & Volatility Swap (Dataset is getting created by MR - DF to DocCreation)
@@ -26,8 +26,6 @@ Feature: Validating Bullion Trades & Volatility Swap (Dataset is getting created
       | Asset Class | Product Family |
       | FX          | Bullion |
     Then User validates there should be 3 products in Bullion Family
-    Then User validate the list of currencies for bullion
-    Then User clicks on Currencies-Pair and validates the values
 
   @TC=6258 @TC=6249 @TC=6250 @TC=6251 @TC=6258 @TC=6232
   Scenario: Validate preview/view as pdf of Bullion products & currency/currency pair for DN or 4 Ways doc type.
@@ -44,43 +42,28 @@ Feature: Validating Bullion Trades & Volatility Swap (Dataset is getting created
     And User clicks on Auth Scope Tab
     Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family | Product |
-      | FX          | Bullion | Bullion Exotic Options  |
-    And User adds bullion Currencies
-    * User will input Auth Tenor value
-      | Auth Value |
-      | 3          |
-    * User will select tenor in Auth Tenor
-      | Auth Tenor |
-      | Years      |
-    And User clicks on Add Auth Line
-    Then User Add Asset Class, Product Family, Product to the Auth Scope
-      | Asset Class | Product Family | Product |
-      | FX          | Bullion | Bullion Vanilla Options  |
-    And User adds bullion Currencies-pair
-    * User will input Auth Tenor value
-      | Auth Value |
-      | 3          |
-    * User will select tenor in Auth Tenor
-      | Auth Tenor |
-      | Years      |
+      | FX          | Bullion | Bullion Exotic Options,Bullion Vanilla Options  |
     And User clicks on Add Auth Line
     Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family | Product |
       | FX          | Volatility | Volatility Swap |
-    And User adds Currencies
-    * User will input Auth Tenor value
-      | Auth Value |
-      | 5          |
-    * User will select tenor in Auth Tenor
-      | Auth Tenor |
-      | Years      |
     And User clicks on Add Auth Line
+    Then User enables all Auth Lines
     And User clicks on Next button
     And User clicks on Preview & Submit tab
     And User clicks on Auth Scope Tab in Final Preview
-    And User validates the BullionTrade and Volatility Swap in Preview
+    And User validates Auth Scope Data in Document Preview
+    |Product                            |Currencies     | Tenor            |
+    |FX Bullion Bullion Vanilla Options | XAG           | 100 Business Days|
+    |FX Volatility Volatility Swap      | ISK           | 3 Years          |
+    |FX Bullion Bullion Exotic Options  | XAU           |100 Business Days |
+    And User clicks on Limit Scope Tab in Final Preview
     And User clicks on view as PDF button
-    And User validates the BullionTrade and Volatility Swap in view as PDF
+    And User validates Auth Scope Data in view as PDF
+      |Product                            |Currencies    | Tenor            |
+      |FX Bullion Bullion Vanilla Options | XPD          | 100 Business Days|
+      |FX Volatility Volatility Swap      | COP          | 3 Years      |
+      |FX Bullion Bullion Exotic Options  | XPT          |100 Business Days|
 
   @TC=6252 @TC=6253
   Scenario: Validate query builder for volatility Swap for DN
@@ -101,10 +84,14 @@ Feature: Validating Bullion Trades & Volatility Swap (Dataset is getting created
     Then User clicks on Apply
     Then User validates the DN document on listing screen
     Then User clicks on Preview of DF
-    And User validates the BullionTrade and Volatility Swap in view as PDF
+    And User validates Auth Scope Data in view as PDF
+      |Product                            |Currencies   | Tenor            |
+      |FX Bullion Bullion Vanilla Options | XAU         | 100 Business Days|
+      |FX Volatility Volatility Swap      | CRC         | 3 Years      |
+      |FX Bullion Bullion Exotic Options  | XPD         |100 Business Days|
 
   @TC=6259
-  Scenario: Validate query builder for Bullion products & currency/currency pair for DN
+  Scenario: Validate query builder for Bullion products & currency for DN
     Given User is on the all document screen
     And User will click on the Add Edit query button
     And User will be redirected to Add Edit query screen
@@ -114,7 +101,7 @@ Feature: Validating Bullion Trades & Volatility Swap (Dataset is getting created
     And User clicks on Add query block
     And User performs multiple Add query block
       |field                  |operator|value           |condition|
-      |Currency Pair          |=       |EUR-XAU         |AND|
+      |Currency               |=       |XAG             |AND|
       |Document Type          |=       |DN              |AND|
       |PB-1 Legal Entity Name |=       |OSTTRA          |AND|
       |EB-1 Legal Entity Name |=       |CITIGROUP INC.  |And|
@@ -122,28 +109,11 @@ Feature: Validating Bullion Trades & Volatility Swap (Dataset is getting created
     Then User clicks on Apply
     Then User validates the DN document on listing screen
     Then User clicks on Preview of DF
-    And User validates the BullionTrade and Volatility Swap in view as PDF
-
-  @TC=6259
-  Scenario: Validate query builder for Bullion products & currency/currency pair for DN
-    Given User is on the all document screen
-    And User will click on the Add Edit query button
-    And User will be redirected to Add Edit query screen
-    When User gives the unique query name on Add Edit screen
-      |query name|
-      |Automation_Regression|
-    And User clicks on Add query block
-    And User performs multiple Add query block
-      |field                  |operator|value           |condition|
-      |Currency Pair          |=       |EUR-XAU         |AND|
-      |Document Type          |=       |DN              |AND|
-      |PB-1 Legal Entity Name |=       |OSTTRA          |AND|
-      |EB-1 Legal Entity Name |=       |CITIGROUP INC.  |And|
-      |Client-1 Legal Entity Name |=       |CITIGROUP INC.  |null|
-    Then User clicks on Apply
-    Then User validates the DN document on listing screen
-    Then User clicks on Preview of DF
-    And User validates the BullionTrade and Volatility Swap in view as PDF
+    And User validates Auth Scope Data in view as PDF
+      |Product                            |Currencies   | Tenor            |
+      |FX Bullion Bullion Vanilla Options | XPT         | 100 Business Days|
+      |FX Volatility Volatility Swap      | CRC         | 3 Years      |
+      |FX Bullion Bullion Exotic Options  | XAG         |100 Business Days|
 
   @TC-6260 @TC=6207 @TC=6235
   Scenario: Verify Advance Filter screen
@@ -151,15 +121,18 @@ Feature: Validating Bullion Trades & Volatility Swap (Dataset is getting created
     And User will click on Apply More Filters
     And User will be redirected to Advance Filters Screen
     Then User enters Auth Scope values in Advance filters
-    |Product Family|Product                 |Tenor Value|Tenor |
-    |Bullion       |Bullion Exotic Options  |3          |Years |
-    |Bullion       |Bullion Vanilla Options |3          |Years |
-    Then User clicks on Currencies-Pair and enter currency pair in the filter
-    |Currency Pair|
-    |EUR-XAU|
+    |Product Family|Product                                         |Tenor Value|Tenor         |
+    |Bullion       |Bullion Exotic Options,Bullion Vanilla Options  |100        |Business Days |
+    Then User clicks on Currencies and enter currency in the advance filter
+    |Currencies|
+    |XPD|
     Then Click on Apply Filters
     Then User clicks on Preview of DF
-    And User validates the BullionTrade and Volatility Swap in view as PDF
+    And User validates Auth Scope Data in view as PDF
+      |Product                            |Currencies   | Tenor            |
+      |FX Bullion Bullion Vanilla Options | XAU         | 100 Business Days|
+      |FX Volatility Volatility Swap      | ISK         | 3 Years      |
+      |FX Bullion Bullion Exotic Options  | XAG         |100 Business Days|
 
   @TC-6285
   Scenario:Validate Auth scope when editing the draft document in Dashboard.
@@ -176,4 +149,6 @@ Feature: Validating Bullion Trades & Volatility Swap (Dataset is getting created
     And User clicks on Auth Scope Tab
     And User deletes the lines created
     And User clicks on Save As Draft button
+    Then User validates the message
+      |Auth scope saved successfully|
     And User validates No Auth Lines are there

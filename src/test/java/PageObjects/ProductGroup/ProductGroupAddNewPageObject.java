@@ -8,8 +8,10 @@ import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
+import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
@@ -48,13 +50,29 @@ public class ProductGroupAddNewPageObject extends PageObject {
     private WebElementFacade Currency_pair;
     @FindBy(xpath = "//button[text()='Currencies pair']")
     private WebElementFacade Currency_pair_InFilter;
+    @FindBy(xpath = "//button[text()='Currencies']")
+    private WebElementFacade CurrenciesButton;
     @FindBy(xpath = "(//*[@placeholder='Search currencies'])[1]")
     private WebElementFacade Search_currency;
     @FindBy(xpath = "//div[@class='card ']/span")
     private WebElementFacade Add_Currency;
 
-    @FindBy(xpath = "//*[text()='Disabled']/preceding-sibling::span")
-    private WebElementFacade Enable_AuthButton;
+    @FindBy(xpath = "//div[@class='enable-switch-container cursor-pointer']")
+    private List<WebElementFacade> Enable_AuthButton;
+    @FindBy(xpath = "//img[@title='Delete']")
+    private List<WebElementFacade> Delete_AuthLine;
+    @FindBy(xpath = "//div[@class='accordian-auth']")
+    private List<WebElementFacade> NumberOfAuthLines;
+    @FindBy(xpath = "//span[text()='Bullion']")
+    private List<WebElementFacade> BullionAuthLines;
+    @FindBy(xpath = "(//img[@title='Edit'])[1]")
+    private WebElementFacade EditCurrencyForAuthLines;
+    @FindBy(xpath = "(//img[@title='Edit'])[2]")
+    private WebElementFacade EditCurrencyForCopiedAuthLines;
+    @FindBy(xpath = "(//img[@title='Delete'])[2]")
+    private WebElementFacade DeleteCopiedLine;
+    @FindBy(xpath = "//button[@disabled and text()='Add Auth Line']")
+    private WebElementFacade Disabled_AuthButton;
     @FindBy(xpath = "//*[text()='Yes']//input")
     private WebElementFacade WindowPeriod_Yes;
     @FindBy(xpath = "//*[text()='No']//input")
@@ -63,8 +81,8 @@ public class ProductGroupAddNewPageObject extends PageObject {
     private WebElementFacade WindowPeriod_Tab;
     @FindBy(xpath = "//button[text()='Save as Draft']")
     private WebElementFacade SaveAsDraft_button;
-
-
+    @FindBy(xpath = "//*[contains(text(),'No options')]")
+    private WebElementFacade NoOptions;
 
     public void clickProductGroupSearch_bar(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -109,14 +127,22 @@ public class ProductGroupAddNewPageObject extends PageObject {
     public void clickAddNewProductGroup_AddProduct(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try {
-            SelectProduct.waitUntilClickable().click();
-            act.moveToElement(SelectProduct).click().sendKeys(dataTable.get("Product")).pause(Duration.ofSeconds(2)).build().perform();
-            act.sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
-        } catch (Exception e) {
-            log.error("Unable to add Product Group-->" + e);
-            Assert.fail();
+        String ProductValues = dataTable_map.get("Product");
+        String[] splitValuesArray = ProductValues.split(",");
+        SelectProduct.waitUntilClickable().click();
+        for (String eachValue : splitValuesArray) {
+            WebElement eachValueElement = getDriver().findElement(By.xpath("//*[contains(text(),'"+eachValue+"')]"));
+            act.moveToElement(eachValueElement).click().pause(Duration.ofSeconds(1)).build().perform();
+        }
+    }
+    public void Validate_Product_disabled(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        String ProductValues = dataTable_map.get("Product");
+        String[] splitValuesArray = ProductValues.split(",");
+        for (String eachValue : splitValuesArray) {
+            act.moveToElement(SelectProduct).click().sendKeys(eachValue).pause(Duration.ofSeconds(2)).build().perform();
+            Assert.assertTrue(NoOptions.isDisplayed());
         }
     }
     public void addProductLine_btn(){
@@ -157,7 +183,7 @@ public class ProductGroupAddNewPageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        act.moveToElement(Search_currency).click().sendKeys(dataTable.get("Currency Pair")).pause(Duration.ofSeconds(2)).build().perform();
+        act.moveToElement(Search_currency).click().sendKeys(dataTable.get("Currencies")).pause(Duration.ofSeconds(2)).build().perform();
         Add_Currency.waitUntilVisible().click();
     }
 
@@ -187,4 +213,23 @@ public class ProductGroupAddNewPageObject extends PageObject {
         }
         return result;
     }
+    public void enableAllAuthLines() {
+        for(WebElementFacade enableButton : Enable_AuthButton)
+        {
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", enableButton);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            enableButton.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }
+    }
+    public void DeleteAll_AuthLines() {
+        for(WebElementFacade deleteButton : Delete_AuthLine)
+        {
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", deleteButton);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            deleteButton.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }
+    }
+
 }

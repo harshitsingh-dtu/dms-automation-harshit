@@ -4,13 +4,13 @@
 Feature: Impact on DN When DF is in-approval/Approved/Rejected/Expired state
 
   @TC=7094 @TC=6741 @TC=6889
-  Scenario: User creates a DN DocumentFramework and associate DN to it
+  Scenario: User edits a DocumentFramework and associate DN to it
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
-      |Column Name   |value                |
-      |PB Name       |Osttra               |
-      |EB Name       |3G Fund, L.P.        |
-      |Lifecycle status    |Approved       |
+        |Column Name   |value                |
+        |PB Name       |Osttra               |
+        |EB Name       |3G Fund, L.P.        |
+        |Lifecycle status    |Approved       |
     Then User clicks on edit icon
     And User will click on Submit Button
     Then User will Drag participants and arrange them in approval sequence correspondence to their document action
@@ -18,9 +18,6 @@ Feature: Impact on DN When DF is in-approval/Approved/Rejected/Expired state
       |Prime Broker - 1  |Edit Document Framework   |1                |
     Then User clicks on Next button
     And User validates the approval Wokflow for DN
-    Then User will Drag participants and arrange them in approval sequence correspondence to their document action
-      |Participants      |Document_Action           |Approval_sequence|
-      |Prime Broker - 1  |Edit Approval Workflow    |1                |
     Then User clicks on Next button
     And User validates the enforcement screen
     And User will select Enforcement rule for new document for amendment and for termination
@@ -57,7 +54,7 @@ Feature: Impact on DN When DF is in-approval/Approved/Rejected/Expired state
       |Participants      |Document_Action           |Approval_sequence|
       |Prime Broker - 1  |Edit Approval Workflow    |1                |
     Then User clicks on Next button
-    And User will validates Enforcement rule data
+    And User validates Enforcement rule data
       |For new document   |For amendment      |value      |Duration |
       |Immediate          |Schedule           |random     |Minutes  |
     Then User clicks on Preview & Submit tab
@@ -150,7 +147,7 @@ Feature: Impact on DN When DF is in-approval/Approved/Rejected/Expired state
     And User validate the error message for DN operations prohibited should not come
 
   @TC=6742 @TC=6754
-  Scenario: Validate that suspension removed when DF is rejected and No notification is sent for Associated DNs
+  Scenario: Validates the Approval Workflow for DN in the preview on DF listing screen
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name         |value                |

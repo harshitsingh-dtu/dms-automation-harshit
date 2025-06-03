@@ -2,13 +2,13 @@
 @Regression
 Feature: Workflow of Currency group update screen
 
-  @TC=1341 @TC=6138 @TC=6844 @Sanity
+  @TC=1341 @TC=6138 @TC=6844 @Sanity @test
   Scenario: User is able to create new currency group
     Given User is on the Currency screen
     When User go to create new group screen
     And User types the group name
       | group name    |
-      |Automation_Sanity_|
+      |Automation_Test_Curr_01 |
     And User types the organization name
       |organisation name|
       |OSTTRA|
@@ -19,6 +19,9 @@ Feature: Workflow of Currency group update screen
       |KZT|
     And User will submit the changes
     Then User will check the notification for create currency group
+#    Then User Validate the Created Currency Group
+#      | group name               | organisation name | currency list |
+#      | Automation_Test_Curr_01  | OSTTRA            |BBD            |
 
     @TC-1341 @TC=6138 @TC=6845 @TC=6846 @Sanity
     Scenario: User is able to create new currency pair group
@@ -26,7 +29,7 @@ Feature: Workflow of Currency group update screen
     When User go to create new group screen
     And User types the currency pair group name
       | group name         |
-      | Automation_Sanity_pair_|
+      | Automation_Test_CurrPair_01 |
     And User types the organization name
       |organisation name|
       |OSTTRA|
@@ -42,7 +45,7 @@ Feature: Workflow of Currency group update screen
   Scenario: User is able to remove all the currencies
     Given User is one the currency group update screen
       |search currency group|
-      |test_auto|
+      |Automation_Test_Curr_01 |
     And Verify if the User is able to deselect all the currencies at the same time using 'Remove All'
 
   @TC-1342 @TC-6187
@@ -50,7 +53,7 @@ Feature: Workflow of Currency group update screen
     Given User is on the Currency pair screen
     When User searches for the currency pair group
       |group name|
-      |test_auto_pair_|
+      |Automation_Test_CurrPair_01 |
     And User clicks on the update button for Currency
     Then Verify if the User is able to deselect all the currencies at the same time using 'Remove All'
 
@@ -59,7 +62,7 @@ Feature: Workflow of Currency group update screen
     Given User is on the Currency screen
     When User searches for the currency group
       |group name|
-      |test_auto_|
+      |Automation_Test_Curr_01 |
     And User clicks on the update button for Currency
     Then User will search for the currency and select them
       |currency list|
@@ -77,7 +80,7 @@ Feature: Workflow of Currency group update screen
     Given User is on the Currency pair screen
     When User searches for the currency pair group
       |group name|
-      |test_auto_pair_|
+      |Automation_Test_CurrPair_01 |
     And User clicks on the update button for Currency
     Then User will search for the currency pair and select them
       |currency list|
@@ -92,11 +95,11 @@ Feature: Workflow of Currency group update screen
 
 
   @TC-1343 @TC-6152
-  Scenario: User is able to delete existing currency pair
+  Scenario: User is able to delete existing currency
     Given User is on the Currency screen
     When User searches for the currency group
       |search currency group|
-      |test_auto_|
+      |Automation_Test_Curr_01 |
     And User is able to delete the existing currency group
 
   @TC-1343 @TC-6152
@@ -104,7 +107,7 @@ Feature: Workflow of Currency group update screen
     Given User is on the Currency pair screen
     When User searches for the currency pair group
       |group name|
-      | test_auto_pair_|
+      | Automation_Test_CurrPair_01 |
     Then User is able to delete the existing currency pair group
 
   @TC=6262
@@ -113,7 +116,7 @@ Feature: Workflow of Currency group update screen
     When User go to create new group screen
     And User types the group name
       | group name    |
-      |Test_Bullion_|
+      |Automation_Test_BullionCurr_01 |
     And User types the organization name
       |organisation name|
       |OSTTRA|
@@ -127,7 +130,7 @@ Feature: Workflow of Currency group update screen
     Then User will check the notification for create currency group
     Then User searches for the currency group
       |search currency group|
-      |Test_Bullion_|
+      |Automation_Test_BullionCurr_01         |
     And User is able to delete the existing currency group
 
   @TC=6262
@@ -151,5 +154,5 @@ Feature: Workflow of Currency group update screen
     And User is on the Currency pair screen
     Then User searches for the currency pair group
       |group name|
-      |Test_Bullion_|
+      |Automation_Test_BullionCurrPair_01 |
     Then User is able to delete the existing currency pair group

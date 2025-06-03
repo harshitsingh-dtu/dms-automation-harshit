@@ -34,7 +34,7 @@ public class DocumentTemplateUpdatePageObject extends PageObject {
 
     @FindBy(xpath = "//button[text()=\"Approval workflow\"]")
     private WebElementFacade approvalWorkflow_btn;
-    @FindBy(xpath = "//button[text()=\"Enforcement rule\"]")
+    @FindBy(xpath = "//button[text()=\"Enforcement rules\"]")
     private WebElementFacade enforcementRules_btn;
     @FindBy(xpath = "//button[text()='Document terms']")
     private WebElementFacade DocumentTerm_btn;
@@ -88,6 +88,11 @@ public class DocumentTemplateUpdatePageObject extends PageObject {
         update_btn.click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
+    public void clickDocumentTerm_btn(){
+        DocumentTerm_btn.isVisible();
+        DocumentTerm_btn.click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+    }
     public void searchdocument(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -100,6 +105,14 @@ public class DocumentTemplateUpdatePageObject extends PageObject {
             Assert.fail();
         }
     }
+    public void searchdocumenttemplate(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        documenttemplatedropdown.waitUntilVisible();
+        withAction().moveToElement(documenttemplatedropdown).click().sendKeys(dataTable.get("Document Name")).pause(Duration.ofSeconds(2)).build().perform();
+    }
+
     public void checkEnforcementRulesForNewDocument(){
         fornewdocument_txt.isVisible();
         foramendment_immediate.isVisible();
@@ -207,7 +220,9 @@ public class DocumentTemplateUpdatePageObject extends PageObject {
 
     public void validateDNdocumenttemplate(String TemplateName) {
         documenttemplatedropdown.click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         documenttemplatedropdown.sendKeys(TemplateName);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         documenttemplatedropdown.sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertTrue(documenttemplatedocumentterms.isDisplayed());
@@ -222,8 +237,7 @@ public class DocumentTemplateUpdatePageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", EditEnforcementRules);
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
-        List<WebElementFacade> ApprovalWorkflowData = find(By.xpath("//div[text()='" + dataTable.get("Approval Workflow") + "']"));
-
+        List<WebElementFacade> ApprovalWorkflowData = findAll(By.xpath("//div[text()='" + dataTable.get("Approval Workflow") + "']"));
         if(!ApprovalWorkflowData.isEmpty())
         {
             documenttemplateapproval.waitUntilVisible().click();
@@ -247,8 +261,8 @@ public class DocumentTemplateUpdatePageObject extends PageObject {
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documenttemplatedocumentterms);
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
         documenttemplatedocumentterms.waitUntilVisible().click();
-
-        WebElementFacade DocumentTermsData = find(By.xpath("//div[@class='legalterms-preview ']//*[contains(text(),'" + dataTable.get("Approval Workflow") + "')]"));
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        WebElementFacade DocumentTermsData = find(By.xpath("//p[text()='" + dataTable.get("Document Terms") + "']"));
 
         if(DocumentTermsData.isDisplayed())
         {

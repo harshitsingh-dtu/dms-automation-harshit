@@ -21,6 +21,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
+
+
 @Slf4j
 @Data
 
@@ -90,16 +92,16 @@ public class DMS_2198PageObject extends PageObject {
     @FindBy(xpath = "//th[text()='Covered PB counterparty/Class of covered PB counterparties']")
     private WebElementFacade firstColumn_text;
 
-    @FindBy(xpath = "//div[@class='custom-multi-lebel-select-container fund-select cs-single']//input")
+    @FindBy(xpath = "//div[text()= 'Search & add fund']")
     private WebElementFacade searchAndAddFund;
 
     @FindBy(xpath = "//div[text()='Search & add fund']")
     private WebElementFacade searchAndAddFund2;
 
-    @FindBy(xpath = "//th[text()='Agreed in writing to (x) oral disclosure of pre-trade mid and basic METs and (y) disclosure for multiple swaps as described in CFTC Rule 23, 402 (f)']")
+    @FindBy(xpath = "//th[text()='Agreed in writing to (x) oral disclosure of pre-trade mid and basic METs and (y) disclosure for multiple swaps as described in CFTC Rule 23.402(f)']")
     private WebElementFacade secondColumn_text;
 
-    @FindBy(xpath = "//th[text()='Agreed in writing to (x) oral disclosure of pre-trade mid and basic METs and (y) disclosure for multiple swaps as described in CFTC Rule 23, 402 (f)']//following::div[@class='radio-block'][1]")
+    @FindBy(xpath = "//th[text()='Agreed in writing to (x) oral disclosure of pre-trade mid and basic METs and (y) disclosure for multiple swaps as described in CFTC Rule 23.402(f)']//following::div[@class='radio-block'][1]")
     private WebElementFacade secondColumn_radioBlock;
 
     @FindBy(xpath = "//th[text()='Agreed in writing to non-disclosure of pre-trade mid in accordance with relief provided in CFTC Letter']")
@@ -137,6 +139,9 @@ public class DMS_2198PageObject extends PageObject {
 
     @FindBy(xpath = "//div[@id='react-select-2-listbox']")
     private WebElementFacade searchedResult;
+
+    @FindBy(xpath = "//div[@id='react-select-3-listbox']")
+    private WebElementFacade searchedResult2;
 
     @FindBy(xpath = "//button[text()='Cancel']")
     private WebElementFacade cancel_btn;
@@ -236,6 +241,18 @@ public class DMS_2198PageObject extends PageObject {
 
     @FindBy(xpath = "//button[text()='+ Create new document']")
     private WebElementFacade CreateNewDocument_Button;
+
+    @FindBy(xpath = "(//button[text()='Update'])[1]")
+    private WebElementFacade Update_Button;
+
+    @FindBy(xpath = "//h3[text()='Edit USP Rider']")
+    private WebElementFacade Edit_USP_Rider;
+
+    @FindBy(xpath = "//textarea[@placeholder='Type word clause']")
+    List<WebElementFacade> USP_Rider_Text;
+
+    @FindBy(xpath = "//label[text()='Yes']/preceding-sibling::input[@value='true']")
+    List<WebElementFacade> Yes_Selected;
 
 
 
@@ -481,13 +498,40 @@ public class DMS_2198PageObject extends PageObject {
                 log.info("LEI Size :" + lei.size());
                 withAction().moveToElement(searchAndAddFund).click().sendKeys(Keys.END).keyDown(Keys.SHIFT).sendKeys(Keys.HOME).keyUp(Keys.SHIFT).sendKeys(Keys.DELETE).perform();
                 withAction().moveToElement(searchAndAddFund).click().sendKeys(lei.get(begin)).pause(Duration.ofSeconds(2)).build().perform();
-                withAction().pause(Duration.ofSeconds(1)).build().perform();
                 String SearchedResultText = searchedResult.getText().trim();
-                if (SearchedResultText.contains(lei.get(begin))) {
-                    log.info("Searched LEI Name or ID is visible");
-                    searchedResult.click();
-                } else if (add_button.isVisible()) {
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                if (add_button.isVisible()) {
                     add_button.click();
+                } else if (SearchedResultText.contains(lei.get(begin))) {
+                   log.info("Searched LEI Name or ID is visible");
+                   searchedResult.click();
+               }  else {
+                    log.info("Searched LEI Name or ID is not visible");
+                    Assert.fail();
+                }
+            }
+        } catch (Exception e) {
+            log.error("Unable to input search and add fund");
+            Assert.fail();
+        }
+    }
+
+    public void enterSearchAddFund2(List<String> lei) {
+        try {
+            JavascriptExecutor js = (JavascriptExecutor) getDriver();
+            js.executeScript("arguments[0].scrollIntoView();", searchAndAddFund);
+            for (int begin = 1; begin < lei.size(); begin++) {
+                log.info("LEI Size :" + lei.size());
+                withAction().moveToElement(searchAndAddFund).click().sendKeys(Keys.END).keyDown(Keys.SHIFT).sendKeys(Keys.HOME).keyUp(Keys.SHIFT).sendKeys(Keys.DELETE).perform();
+                withAction().moveToElement(searchAndAddFund).click().sendKeys(lei.get(begin)).pause(Duration.ofSeconds(2)).build().perform();
+                String SearchedResultText = searchedResult2.getText().trim();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                if (add_button.isVisible()) {
+                    add_button.click();
+                }
+                else if (SearchedResultText.contains(lei.get(begin))) {
+                    log.info("Searched LEI Name or ID is visible");
+                    searchedResult2.click();
                 } else {
                     log.info("Searched LEI Name or ID is not visible");
                     Assert.fail();
@@ -625,17 +669,17 @@ public class DMS_2198PageObject extends PageObject {
 
     public void selectDocType_AndParties() {
         try {
-            String FirstDocTypeText = inputFirstDocType.getText().trim();
+            String FirstDocTypeText = "4 Way";
             String FirstPBLEIText = inputFirstPBLei.getText().trim();
             String FirstClientLEIText = inputFirstClientLei.getText().trim();
             withAction().moveToElement(createNewTemplate_btn).click().build().perform();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            withAction().moveToElement(createDocType_dropdown).click().sendKeys(FirstDocTypeText).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.ENTER).build().perform();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            withAction().moveToElement(selectPrimeBroker).click().sendKeys(FirstPBLEIText).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            withAction().moveToElement(selectClient).click().sendKeys(FirstClientLEIText).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
+            withAction().moveToElement(createDocType_dropdown).click().sendKeys(FirstDocTypeText).pause(Duration.ofSeconds(4)).sendKeys(Keys.ARROW_DOWN, Keys.ENTER).build().perform();
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
+            withAction().moveToElement(selectPrimeBroker).click().sendKeys(FirstPBLEIText).pause(Duration.ofSeconds(4)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
+            withAction().moveToElement(selectClient).click().sendKeys(FirstClientLEIText).pause(Duration.ofSeconds(4)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
         } catch (Exception e) {
             log.error("Unable to select doc type and LEI in both PB and Client dropdown" + e);
             Assert.fail();
@@ -863,4 +907,51 @@ public class DMS_2198PageObject extends PageObject {
             Assert.fail();
         }
     }
+
+    public Boolean USPRiderWordClause() {
+        boolean result = false;
+        StringBuilder actual = new StringBuilder();
+        String expected = "Reference is made to the (i) Master Foreign Exchange Give-up Agreement dated [Date] (as such may be amended from time to time) in which [Prime Broker] (the \"PB\") acts as prime broker and [Executing Dealer] (the \"ED\") acts as executing dealer (the \"Master Give-up Agreement\"), and (ii) ISDA Derivatives/FX Prime Brokerage Business Conduct Allocation Protocol (\"ISDA PB Protocol\") to which both the PB and ED are or expect to become \"Adhering Parties\" (as defined in the ISDA PB Protocol).\n" +
+                "\n" +
+                "In accordance with paragraphs (b)(3) and (b)(8) of the Annex to the ISDA PB Protocol (the \"Annex\"), we hereby notifies you that: We designate the PB Counterparties or classes of PB Counterparties specified below as Covered PB counterparties and, with respect to each such counterparty or class, the relevant information for purposes of paragraphs (b)(8) of the Annex is as follows:\n" +
+                "\n" +
+                "Your signature and subsequent return to us as PB of the Designation Notice(s) under the Master Give-up Agreement for the Covered PB counterparties/Class of Covered PB counterparties listed here in shall constitute your acceptance of the terms of notice.";
+
+        for (int i = 0; i < USP_Rider_Text.size(); i++) {
+            actual.append(USP_Rider_Text.get(i).getText());
+        }
+        if (expected.equalsIgnoreCase(String.valueOf(actual))) {
+            result = true;
+        }
+        return result;
+    }
+
+    public boolean validatecontact(DataTable table){
+        boolean visible = false;
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+
+        if(dataTable.get("PBContact").equalsIgnoreCase("Contact"))
+        {
+            visible= find(By.xpath("//input[@value='"+dataTable.get("Value")+"']")).isVisible();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }
+        return visible;
+    }
+
+    public boolean addedfund(DataTable table){
+        boolean visible = false;
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(1);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+
+        if(dataTable.get("PBContact").equalsIgnoreCase("Fund"))
+        {
+            visible= find(By.xpath("//div[contains(text(),'"+dataTable.get("Value")+"')]")).isVisible();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }
+        return visible;
+    }
 }
+
