@@ -100,22 +100,16 @@ public class UserManagementEditDetailsPageObject extends PageObject {
 
     @FindBy(xpath = "//div[@role='alert']//div[text()='Mapping already exists']")
     private WebElementFacade alert_popup;
-
-    //@FindBy(xpath = "//input[@placeholder='Search by LEI name']")
     @FindBy(xpath = "//input[@placeholder=\"Legal entity name\"]")
     private WebElementFacade search_addedLEI;
-   // @FindBy(xpath = "//div[@class='lei-org-table-container']//input[@placeholder='Select Org Type']")
-   // @FindBy(xpath = "//div[./h5[text()='Select Org type']]")
     @FindBy(xpath = "//input[@type='text' and @placeholder='Org type']")
     private WebElementFacade search_addedOrgtype;
-   // @FindBy(xpath = "//div[@class='lei-org-table-container']//input[@placeholder='Select Doc Type']")
     @FindBy(xpath = "//input[@type='text' and @placeholder='Doc type']")
     private WebElementFacade search_Doctype;
     @FindBy(xpath = "//div[@class='lei-org-table-container']//tbody//tr")
     private WebElementFacade serached_addedLEI;
     @FindBy(xpath = "//div[@class='lei-org-table-container']//tbody//td[text()='Resource not available']")
     private WebElementFacade nodatafound_txt;
-   // @FindBy(xpath = "//div[@class='select-container']//input[@placeholder='Select Doc Type']")
     @FindBy(xpath = "//input[@id='mui-50']")
     private WebElementFacade doctype;
     @FindBy(xpath = "//button[text()='Yes']")

@@ -15,7 +15,7 @@ Feature: User Management validation workflows for listing screen
       |jack.jeffreys.1@osttra.com|
     Then User will see all the information
     |Name |Email ID |MobileNo |Org |
-    |Od Admin|jack.jeffreys.1@osttra.com|+91 |OSTTRA|
+    |Od Admin|jack.jeffreys.1@osttra.com|91 |OSTTRA|
     And User can see Active in Active toggle button
     And user will be able to see update button
     Then User should be able to able the status of toggle button
