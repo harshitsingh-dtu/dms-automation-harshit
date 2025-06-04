@@ -76,7 +76,7 @@ public class UserManagementWorkflowStep extends PageObject {
     }
     @And("User validates no record found should Not be displayed")
     public void No_record_Found_ISNOT_Displayed(){
-        Assert.assertFalse(userManagementPageObject.getNoRecordFound_text().isDisplayed());
+        Assert.assertFalse(userManagementPageObject.getNoRecordFound_text().isCurrentlyVisible());
     }
 
     @And("User validates Create new User button has been removed")
@@ -125,7 +125,7 @@ public class UserManagementWorkflowStep extends PageObject {
     }
     @Then("^User can see role mapping,LEI,Org type actions$")
     public void user_can_see_role_mappingleiorg_type_actions() {
-        Assert.assertTrue( userManagementEditDetailsPageObject.getRolemappingDropbox().isVisible());
+        Assert.assertTrue( userManagementEditDetailsPageObject.getRolemappingDropbox().isDisplayed());
         Assert.assertTrue(userManagementEditDetailsPageObject.getSearch_addedLEI().isVisible());
         Assert.assertTrue(userManagementEditDetailsPageObject.getSearch_addedOrgtype().isVisible());
         log.info("All three are visible");
