@@ -19,12 +19,12 @@ Scenario: User creates a 4way document and enforce it
     Then User adds General Terms via API for 4way Document
     Then User adds LimitScope via API for Document or Document Framework
     Then User refreshes the document screen
-    And user will select Column Values on Document listing screen
-      |Column Name                   |value                |
-      |PB-1 Legal Entity Name        |Osttra               |
-      |Client-1 Legal Entity Name    |CITIGROUP INC.       |
-      |PB-2 Legal Entity Name        |CITIGROUP INC.       |
-      |Client-2 Legal Entity Name    |Osttra               |
+#    And user will select Column Values on Document listing screen
+#      |Column Name                   |value                |
+#      |PB-1 Legal Entity Name        |OSTTRA               |
+#      |Client-1 Legal Entity Name    |CITIGROUP INC.       |
+#      |PB-2 Legal Entity Name        |CITIGROUP INC.       |
+#      |Client-2 Legal Entity Name    |OSTTRA               |
     Then User clicks on edit icon
     Then User will use drag and drop PB1 to approval Seq 1 in DF
     And User clicks on Next button
@@ -51,10 +51,10 @@ Scenario: User creates a 4way document and enforce it
     Then User Final Preview & Submit the Document
   And user will select Column Values on Document listing screen
     |Column Name                   |value                |
-    |PB-1 Legal Entity Name        |Osttra               |
+    |PB-1 Legal Entity Name        |OSTTRA               |
     |Client-1 Legal Entity Name    |CITIGROUP INC.       |
     |PB-2 Legal Entity Name        |CITIGROUP INC.       |
-    |Client-2 Legal Entity Name    |Osttra               |
+    |Client-2 Legal Entity Name    |OSTTRA               |
     Then User approves the document
     Then User waits for some time, refreshes the page and validates the status
 
@@ -63,10 +63,10 @@ Scenario: User copies the above document.
     Given User is on Document Page
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
-      |PB-1 Legal Entity Name        |Osttra               |
+      |PB-1 Legal Entity Name        |OSTTRA               |
       |Client-1 Legal Entity Name    |CITIGROUP INC.       |
       |PB-2 Legal Entity Name        |CITIGROUP INC.       |
-      |Client-2 Legal Entity Name    |Osttra               |
+      |Client-2 Legal Entity Name    |OSTTRA               |
     Then User validates the Copy icon and clicks on it
     Then User select acting as
       | Acting As |
@@ -76,9 +76,10 @@ Scenario: User copies the above document.
     Then Verifies the Document Template field
     Then User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
       | Prime Broker 1 | Clients 1    | Prime Broker 2 |Clients 2                              |
-      |Osttra          |Osttra  |  CITIC Capital China Partners III, L.P.|CITIC Capital China Partners III, L.P.|
+      |OSTTRA          |OSTTRA INDIA SERVICES PRIVATE LIMITED |  CITIC Capital China Partners III, L.P.|CITIC Capital China Partners III, L.P.|
     Then User clicks on Next button
     Then User validates participants in Approval workflow in copied document
+    Then User clicks on Next button
     Then User validates the enforcement data as immediate
 #    Then User clicks on document terms tab
 #    Then User validates the Document terms data
@@ -95,33 +96,33 @@ Scenario: User copies the above document.
     Given User is on Document Page
     Then user will select Column Values on Document listing screen
       |Column Name                   |value                |
-      |PB-1 Legal Entity Name        |Osttra               |
+      |PB-1 Legal Entity Name        |OSTTRA               |
       |Client-1 Legal Entity Name    |CITIGROUP INC.       |
       |PB-2 Legal Entity Name        |CITIGROUP INC.       |
-      |Client-2 Legal Entity Name    |Osttra               |
+      |Client-2 Legal Entity Name    |OSTTRA               |
     And User clicks on Terminate button
     Then User will select Acting as on the terminate confirmation pop up
       |acting as|
-      |Osttra|
+      |OSTTRA|
     Then User will click on Submit Button
     Then User validates the notification for Document Termination
     Then user will select Column Values on Document listing screen
       |Column Name                   |value                        |
-      |PB-1 Legal Entity Name        |Osttra                       |
-      |Client-1 Legal Entity Name    |Osttra                       |
-      |PB-2 Legal Entity Name        |CITIC Capital China Partners III, L.P.               |
-      |Client-2 Legal Entity Name    |CITIC Capital China Partners III, L.P.               |
+      |PB-1 Legal Entity Name        |OSTTRA                       |
+      |Client-1 Legal Entity Name    |OSTTRA                       |
+      |PB-2 Legal Entity Name        |CITIC Capital China Partners III, L.P.  |
+      |Client-2 Legal Entity Name    |CITIC Capital China Partners III, L.P.  |
     And User clicks on Terminate button
      Then User will select Acting as on the terminate confirmation pop up
       |acting as|
-      |Osttra|
+      |OSTTRA|
     Then User will click on Submit Button
     Then User validates the notification for Document Termination
     And Click on notification bell icon
     Then Check if User will be able to see notification in the dialogue box for terminating the document
 
   @DraftDocument4Way
-  Scenario: User creates a 4way document, enforce it and searches via query for bullion trade
+  Scenario: User creates a 4way draft document
     Given User is on Document Page
     When User clicks on Create New Document
     Then User select document type,acting as
@@ -129,10 +130,10 @@ Scenario: User copies the above document.
       | 4 Way         | PB        |
     Then User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
       | Prime Broker 1 | Clients 1    | Prime Broker 2 |Clients 2     |
-      |Osttra          |Osttra        |  ABC ARBITRAGE |ABC ARBITRAGE |
+      |OSTTRA          |OSTTRA INDIA SERVICES PRIVATE LIMITED        |CITIC Capital China Partners III, L.P. |CITIC Capital China Partners III, L.P. |
     Then User clicks on Next button
-    Then User will use drag and drop PB1 to approval Seq 1 in DF
-    Then User clicks on Next button
+  #    Then User will use drag and drop PB1 to approval Seq 1 in DF
+  #    Then User clicks on Next button
     Then User select rules in Enforcement rule
     And User clicks on Limit Scope
     And User will input Calculation Type
@@ -166,10 +167,10 @@ Scenario: User copies the above document.
       |1          |Only Metals|
     And User click on save icon for limit line
     And User clicks on Save As Draft button
-    And User validates limit scope saved successfully is displayed
+    And User validates limit scope updated successfully is displayed
 
   @TC=6200 @TC=6240 @TC=6243
-  Scenario: User creates a 4way document, enforce it and searches via query for bullion trade
+  Scenario: User searches 4way document via query for bullion trade and Delete the document
     Given User is on Document Page
     And User can see Add Edit query button
     And User will click on the Add Edit query button
@@ -180,11 +181,11 @@ Scenario: User copies the above document.
     And User clicks on Add query block
     And User performs multiple Add query block
       |field|operator|value|condition|
-      |Document Status |=       |Draft |AND|
-      |Prime Broker 1 |= |OSTTRA  |AND|
-      |Prime Broker 2 |= |ABC ARBITRAGE|AND|
-      |Limit Value    |= |999999999999999|AND|
-      |Bullion Trades |= |only metals|null|
+      |Document Status |= |Draft |AND|
+      |PB-1 Legal Entity Name |= |OSTTRA  |AND|
+      |PB-2 Legal Entity Name |= |CITIC Capital China Partners III, L.P. |AND|
+      |Bullion Trades |= |Only Metals |AND|
+      |Product Family    |= |Bullion |null|
     Then User clicks on save and apply
     Then User validates the 4Way document on listing screen
     And User clicks on edit icon
@@ -194,6 +195,17 @@ Scenario: User copies the above document.
     And User clicks on Auth Scope Tab in Final Preview
     And User clicks on view as PDF button
     And User validates Bullion Trades in Preview
+    Then User clicks on close button
+    And User clicks on Cancel button
+    And user will select Column Values on Document listing screen
+      |Column Name                   |value                |
+      |PB-1 Legal Entity Name        |OSTTRA               |
+      |Client-1 Legal Entity Name    |OSTTRA      |
+      |PB-2 Legal Entity Name        |CITIC Capital China Partners III, L.P.      |
+      |Client-2 Legal Entity Name    |CITIC Capital China Partners III, L.P.      |
+    And User click on delete button
+    Then User validates the message
+      |Document is deleted|
 
   @Sanity
   Scenario: Validate delete functionality for 4 Way
