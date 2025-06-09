@@ -168,13 +168,13 @@ public class DocumentCreateNewPageStep extends PageObject {
     @When("User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2")
     public void user_select_parties_as_prime_broker1_client1_prime_broker2_and_client2(DataTable table) {
         documentCreateNewPageObject.clickSelectPartiesAsPB1(table);
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         documentCreateNewPageObject.clickSelectPartiesAsClient1(table);
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         documentCreateNewPageObject.clickSelectPartiesAsPB2(table);
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         documentCreateNewPageObject.clickSelectPartiesAsClient2(table);
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     @Then("User clicks on Next button")
     public void user_clicks_on_next_button() {
@@ -436,7 +436,9 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User clicks on Auth Scope Tab in Final Preview")
     public void user_click_on_Auth_Scope_inPReview() {
-        documentCreateNewPageObject.getAuthScope_InPreview().waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getAuthScope_InPreview().isVisible());
+        documentCreateNewPageObject.getAuthScope_InPreview().click();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
 
@@ -532,17 +534,22 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void click_On_Save_Icon() {
         documentCreateNewPageObject.getSave_Icon().click();
     }
-    @And("User validates limit scope saved successfully is displayed")
+    @And("User validates General Terms saved successfully is displayed")
     public void GeneralTermsNotification(){
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertTrue(documentCreateNewPageObject.getToastMessage_alert().getText().equalsIgnoreCase("General terms saved successfully"));
     }
+    @And("User validates limit scope updated successfully is displayed")
+    public void LimitScopeNotification(){
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getToastMessage_alert().getText().equalsIgnoreCase("Limit scope updated successfully"));
+    }
+
     @Then("User enter Bullion Trades in Limit Scope")
     public void user_will_enterBullionTrade(List<String> bullion) {
         documentCreateNewPageObject.getBullionTrade_inputField().waitUntilVisible();
         withAction().moveToElement(documentCreateNewPageObject.getBullionTrade_inputField()).click().sendKeys(bullion.get(0)).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
     }
-
     @Then("User Final Preview & Submit the Document")
     public void user_final_preview_submit_the_document() {
         documentCreateNewPageObject.clickPreviewAndSubmit();
@@ -796,7 +803,9 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @When("User clicks on view as PDF button")
     public void Click_view_as_pdf() {
-        documentCreateNewPageObject.getViewAsPDF_btn().waitUntilVisible().click();
+        Assert.assertTrue(documentCreateNewPageObject.getViewAsPDF_btn().isVisible());
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getViewAsPDF_btn().click();
     }
     @When("User validates the DN document on listing screen")
     public void ValidateDocument() {
@@ -805,6 +814,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     @When("User validates the 4Way document on listing screen")
     public void Way4_ValidateDocument() {
         Assert.assertTrue(documentCreateNewPageObject.getWay4_doc_Listing_screen().isVisible());
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
     }
     @When("User validates the Bullion in Limit Line in Preview in DF")
     public void BullionLimitLineIn_DF() {
