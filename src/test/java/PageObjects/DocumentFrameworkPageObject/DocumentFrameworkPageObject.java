@@ -246,7 +246,7 @@ public class DocumentFrameworkPageObject extends PageObject {
             if(dataTable.get("Column Name").contains("PB") || dataTable.get("Column Name").contains("EB") || dataTable.get("Column Name").contains("Client"))
             {
                 withAction().sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(3)).build().perform();
-                WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[text()='" + dataTable.get("value") + "']"));
+                WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[text()='" + dataTable.get("value").toUpperCase() + "']"));
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 valueOnListingScreen.waitUntilVisible().click();
             }

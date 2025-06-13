@@ -14,7 +14,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
     Then User adds LimitScope via API for Document or Document Framework
     And user will select Column Values on Document Framework screen
       |Column Name   |value             |
-      |PB Name       |Osttra            |
+      |PB Name       |OSTTRA            |
       |EB Name       |A1 Fund SPC       |
     Then User clicks on edit icon
     Then User will use drag and drop PB1 to approval Seq 1 in DF
@@ -48,7 +48,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
     Then User Final Preview & Submit the Document
     And user will select Column Values on Document Framework screen
       |Column Name   |value                |
-      |PB Name       |Osttra               |
+      |PB Name       |OSTTRA               |
       |EB Name       |A1 Fund SPC      |
     Then User approves the document
     Then User validates the Document Framework status as approved
@@ -64,7 +64,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name   |value                |
-      |PB Name       |Osttra               |
+      |PB Name       |OSTTRA               |
       |EB Name       |A1 Fund SPC      |
     And User clicks on edit icon
     And User will click on Submit Button
@@ -96,7 +96,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
     And User clicks on Preview & Submit tab
     And user will select Column Values on Document Framework screen
       |Column Name   |value                |
-      |PB Name       |Osttra               |
+      |PB Name       |OSTTRA               |
       |EB Name       |A1 Fund SPC      |
     Then User validates the Document Framework status as approved
     And User is able to see the Terminate button
@@ -112,7 +112,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name         |value                |
-      |PB Name             |Osttra               |
+      |PB Name             |OSTTRA               |
       |EB Name             |A1 Fund SPC          |
       |Lifecycle status    |Terminated           |
     Then User validates the Approval Workflow for DN in the preview on DF listing screen
@@ -132,7 +132,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
     Then User clicks on Cancel button
     And user will select Column Values on Document Framework screen
       |Column Name   |value     |
-      |PB Name       |Osttra           |
+      |PB Name       |OSTTRA           |
       |EB Name       |Enbridge Supplemental Pension Plan        |
     And User click on delete button
     Then User validates the message

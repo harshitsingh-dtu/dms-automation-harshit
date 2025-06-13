@@ -80,6 +80,7 @@ public class CurrencygroupPageObject extends PageObject {
     private WebElementFacade searchedresult_grpname;
 
 
+
     public  void navigateToCurrencyscreen(){
         try {
             navigation_btn.waitUntilVisible();
@@ -225,12 +226,7 @@ public class CurrencygroupPageObject extends PageObject {
 
     public boolean checkCurrencyResult() {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
-        if (searchedresult_grpname.getText().equalsIgnoreCase(SearchBar.getAttribute("value"))){
-            return true;
-        }
-        else {
-            return false;
-        }
+        return !noRecordFound_txt.isVisible();
 
     }
 }

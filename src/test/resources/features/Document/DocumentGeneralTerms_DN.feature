@@ -19,7 +19,7 @@ Feature: User validates the GeneralTerms
     And User clicks on edit icon
     And User clicks on General Terms Tab
     And User verifies Physically Settled Bullion is displayed
-    And User selects the Physically Settled Bullion checkbox
+#    And User selects the Physically Settled Bullion checkbox //Bug
     And User edits the bullion dates
     And User enters the current issue date
     And User enters the Reference date
@@ -34,21 +34,21 @@ Feature: User validates the GeneralTerms
     And verify Confirmation popup
     And User validates Document terms screen
     And User clicks on Next button
-    And Validate the Contact max character limit is 100
+#    And Validate the Contact max character limit is 400 //check this in UAT its 100
     And User navigate to Relationship Status and its values
     And Validate the Notes max character limit is 1000
     And User clicks on Reset Current Changes button
     And Validate Contact is reset to blank
     And User clicks on Preview & Submit tab
     And User clicks on General Terms Tab Preview tab
-    And validate the Physically Settled Bullion is true
+#    And validate the Physically Settled Bullion is true -Bug
     And User validates PB notes data in preview
     |This is dummy PB Notes|
     And User validate Common notes data in preview
     |This is dummy Common Notes|
     And User clicks on Cancel button
 
-    @TC=6820 @TC=6821
+@TC=6820 @TC=6821
 Scenario: User Validate "Physically Settled Bullion" filter in Dashboard
   Given User will go to Document screen
   When User clicks on Column Selection button

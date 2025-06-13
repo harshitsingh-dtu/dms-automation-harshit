@@ -8,7 +8,7 @@ Feature: Impact on DN When DF is in-approval/Approved/Rejected/Expired state
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
         |Column Name   |value                |
-        |PB Name       |Osttra               |
+        |PB Name       |OSTTRA               |
         |EB Name       |3G Fund, L.P.        |
         |Lifecycle status    |Approved       |
     Then User clicks on edit icon
@@ -29,7 +29,7 @@ Feature: Impact on DN When DF is in-approval/Approved/Rejected/Expired state
     And User clicks on Submit for Scope Change Preview
     And user will select Column Values on Document Framework screen
       |Column Name   |value                |
-      |PB Name       |Osttra               |
+      |PB Name       |OSTTRA               |
       |EB Name       |3G Fund, L.P.        |
       |Lifecycle status    |In-Approval    |
     And User validates the DF on listing screen
@@ -66,7 +66,7 @@ Feature: Impact on DN When DF is in-approval/Approved/Rejected/Expired state
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name         |value                |
-      |PB Name             |Osttra               |
+      |PB Name             |OSTTRA               |
       |EB Name             |3G Fund, L.P.        |
       |Lifecycle status    |Approved             |
     And User fetches the document version ID
@@ -88,7 +88,7 @@ Feature: Impact on DN When DF is in-approval/Approved/Rejected/Expired state
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name         |value                |
-      |PB Name             |Osttra               |
+      |PB Name             |OSTTRA               |
       |EB Name             |3G Fund, L.P.        |
       |Lifecycle status    |Approved             |
     And User fetches the document version ID
@@ -114,7 +114,7 @@ Feature: Impact on DN When DF is in-approval/Approved/Rejected/Expired state
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name         |value                |
-      |PB Name             |Osttra               |
+      |PB Name             |OSTTRA               |
       |EB Name             |3G Fund, L.P.        |
       |Lifecycle status    |Approved             |
     Then User clicks on edit icon
@@ -124,7 +124,7 @@ Feature: Impact on DN When DF is in-approval/Approved/Rejected/Expired state
     And User clicks on Submit for Scope Change Preview
     And user will select Column Values on Document Framework screen
       |Column Name   |value                |
-      |PB Name       |Osttra               |
+      |PB Name       |OSTTRA               |
       |EB Name       |3G Fund, L.P.        |
       |Lifecycle status    |In-Approval    |
     And User validates the DF on listing screen
@@ -151,13 +151,13 @@ Feature: Impact on DN When DF is in-approval/Approved/Rejected/Expired state
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name         |value                |
-      |PB Name             |Osttra               |
+      |PB Name             |OSTTRA               |
       |EB Name             |3G Fund, L.P.        |
       |Lifecycle status    |Expired              |
     Then User validates the Approval Workflow for DN in the preview on DF listing screen
 
 @TC=6746 @TC=6751 @TC=6875 @TC=6876
-Scenario: verify that approval workflow for DF should be imported on doc creation in read only mode
+Scenario: verify that approval workflow for DN should be imported on doc creation in read only mode
     Given User is on the all document screen
     And user will select Column Values on Document listing screen
       |Column Name                   |value               |

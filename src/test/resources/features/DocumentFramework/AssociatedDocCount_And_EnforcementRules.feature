@@ -9,7 +9,7 @@ Feature: Associated Doc Count & Enforcement Rule validation
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name         |value             |
-      |PB Name             |Osttra            |
+      |PB Name             |OSTTRA            |
       |EB Name             |3G Fund, L.P.     |
       |Lifecycle status    |Approved          |
   And User navigates to Associated Doc Count Column
@@ -26,7 +26,7 @@ Feature: Associated Doc Count & Enforcement Rule validation
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name         |value             |
-      |PB Name             |Osttra            |
+      |PB Name             |OSTTRA            |
       |EB Name             |3G Fund, L.P.     |
       |Lifecycle status    |Approved          |
     And User clicks on Preview of DF
@@ -42,7 +42,7 @@ Feature: Associated Doc Count & Enforcement Rule validation
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name         |value             |
-      |PB Name             |Osttra            |
+      |PB Name             |OSTTRA            |
       |EB Name             |3G Fund, L.P.     |
       |Lifecycle status    |Approved          |
     And User Click on edit icon then submit button
@@ -84,7 +84,7 @@ Feature: Associated Doc Count & Enforcement Rule validation
     Then User Final Preview & Submit the Document
     And user will select Column Values on Document Framework screen
       |Column Name         |value             |
-      |PB Name             |Osttra            |
+      |PB Name             |OSTTRA            |
       |EB Name             |3G Fund, L.P.     |
       |Lifecycle status    |Approved          |
   And Validate No options should Not be displayed

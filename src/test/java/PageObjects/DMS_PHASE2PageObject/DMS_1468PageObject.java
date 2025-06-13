@@ -97,8 +97,6 @@ private WebElementFacade FourWay_PB_Online_button;
     private WebElementFacade DN_EB;
     @FindBy(xpath = "//tbody//tr[1]//td[2]")
     private WebElementFacade LEI_name;
-    @FindBy(xpath = "//div[@class='status-container']")
-    private WebElementFacade side_window;
     @FindBy(xpath = "//div[@role='dialog']//button[text()='Yes']")
     private WebElementFacade confirmation_yes_btn;
     @FindBy(xpath = "//div[@role='dialog']//button[text()='No']")

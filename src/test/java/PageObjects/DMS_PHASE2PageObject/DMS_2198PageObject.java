@@ -62,22 +62,22 @@ public class DMS_2198PageObject extends PageObject {
     @FindBy(xpath = "//h3[text()='Create New USP Rider']")
     private WebElementFacade createNewUSPTemplate_screen;
 
-    @FindBy(xpath = "//h4[text()=\"Document type*\"]")
+    @FindBy(xpath = "//input[@placeholder='Doc type']")
     private WebElementFacade docType_dropdown;
 
     @FindBy(xpath = "//input[@placeholder=\"Select Doc Type\"]")
     private WebElementFacade createDocType_dropdown;
 
-    @FindBy(xpath = "//*[@id=\"react-select-2-input\"]")
+    @FindBy(xpath = "//input[@placeholder='PB']")
     private WebElementFacade selectPrimeBroker;
 
-    @FindBy(xpath = "/html/body/div/div/div[3]/div/div/div[2]/div/div[1]/div/div/div/div[1]/div[2]/input")
+    @FindBy(xpath = "//*[text()='Select Prime Broker']/..//input")
     private WebElementFacade selectUSPPB;
 
-    @FindBy(xpath = "/html/body/div/div/div[3]/div/div/div[2]/div/div[2]/div/div/div/div[1]/div[2]/input")
+    @FindBy(xpath = "//*[text()='Select Client']/..//input")
     private WebElementFacade selectUSP_Client;
 
-    @FindBy(xpath = "//header[text()=\"Client*\"]")
+    @FindBy(xpath = "//input[@placeholder='Client']")
     private WebElementFacade selectUSPClient;
 
     @FindBy(xpath = "//header[text()='Client*']/following-sibling::div[@class='custom-select-container create-select']")
@@ -750,12 +750,17 @@ public class DMS_2198PageObject extends PageObject {
         }
     }
 
-    public void select_docTypeDropdown() {
+    public void select_docTypeDropdown(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            docType_dropdown.click();
-            withAction().pause(Duration.ofSeconds(4)).build().perform();
-            DN_text.isVisible();
-            DN_text.click();
+            docType_dropdown.isVisible();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(docType_dropdown).click().sendKeys(dataTable.get("Doc Type")).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            getDriver().findElement(By.xpath("//div[@role='presentation']//*[text()='" +dataTable.get("Doc Type")+ "']")).click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
         } catch (Exception e) {
             log.error("Unable to select doc type" + e);
             Assert.fail();
@@ -787,13 +792,19 @@ public class DMS_2198PageObject extends PageObject {
             Assert.fail();
         }
     }
-    public void select_CreateDocType() {
+    public void select_CreateDocType(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            createDocType_dropdown.click();
-            withAction().pause(Duration.ofSeconds(4)).build().perform();
-            DN_text.isVisible();
-            DN_text.click();
-        } catch (Exception e) {
+            createDocType_dropdown.isVisible();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(createDocType_dropdown).click().sendKeys(dataTable.get("Doc Type")).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            getDriver().findElement(By.xpath("//div[@role='presentation']//*[text()='" +dataTable.get("Doc Type")+ "']")).click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }
+        catch (Exception e) {
             log.error("Unable to select doc type" + e);
             Assert.fail();
         }
@@ -847,11 +858,16 @@ public class DMS_2198PageObject extends PageObject {
         }
     }
 
-    public void addFund() {
+    public void addFund(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            typeInto(searchAndAddFund,"CITIGROUP INC.");
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", searchAndAddFund);
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-            withAction().moveToElement(searchAndAddFund2).click().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(searchAndAddFund).click().sendKeys(dataTable.get("LEI")).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().sendKeys(Keys.TAB).build().perform();
         }
         catch (Exception e) {
             log.error("Unable to add fund" + e);

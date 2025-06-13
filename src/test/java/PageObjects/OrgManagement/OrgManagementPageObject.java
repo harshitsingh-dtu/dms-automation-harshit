@@ -32,9 +32,21 @@ public class OrgManagementPageObject extends PageObject {
 //Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade navigation_btn;
 
+    @FindBy(xpath = "//div[@class='status-container']")
+    private WebElementFacade side_window;
+    @FindBy(xpath = "(//th[text()='Doc type'])[2]")
+    private WebElementFacade side_window_DocType;
+    @FindBy(xpath = "(//th[text()='Org type status'])[2]")
+    private WebElementFacade side_window_OrgType;
+    @FindBy(xpath = "(//tbody)[2]")
+    private WebElementFacade side_window_BodyType;
+
     @FindBy(xpath = "//div[normalize-space()='Organisations']")
 //Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade organization_btn;
+
+    @FindBy(xpath = "//div[normalize-space()='Organisations management']")
+    private WebElementFacade organizationManagement_btn;
 
     @FindBy(xpath = "//div[@class='content-header']")
 //Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
@@ -52,14 +64,14 @@ public class OrgManagementPageObject extends PageObject {
     @FindBy(xpath = "//body[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[2]/div[2]/table[1]/thead[1]/tr[1]/th['+i+']/div[1]")
     private WebElementFacade commonxpathTableheaders;
 
-    @FindBy(xpath = "//th/div[text()='LEI id']")
+    @FindBy(xpath = "//th/div[text()='LEI']")
     private WebElementFacade LEIID_col;
 
-    @FindBy(xpath = "//th/div[text()='Name of organisations']")
+    @FindBy(xpath = "//th/div[text()='Legal entity name']")
     private WebElementFacade nameoforganization_col;
 
-    @FindBy(xpath = "//th/div[text()='Address']")
-    private WebElementFacade address_col;
+    @FindBy(xpath = "//th/div[text()='DN Push Notifications']")
+    private WebElementFacade DNPushNotifications_col;
 
     @FindBy(xpath = "//th/div[text()='Action']")
     private WebElementFacade action_col;
@@ -111,18 +123,16 @@ public class OrgManagementPageObject extends PageObject {
 
     @FindBy(xpath = "/html/body/div[4]/div[3]/div/div[2]/button[2]")
     private WebElementFacade warningYes;
+    @FindBy(xpath = "//*[contains(text(),'DN Push Notification')]")
+    private WebElementFacade DNPushNotifications_OrgScreen;
 
     public void navigateToOrganizationScreen() {
-        try {
             navigation_btn.isVisible();
-            navigation_btn.waitUntilClickable();
             navigation_btn.click();
             organization_btn.waitUntilClickable();
             organization_btn.click();
-        } catch (Exception e) {
-            log.error("User not navigated to Organization screen" + e);
-            Assert.fail();
-        }
+            organizationManagement_btn.waitUntilClickable();
+            organizationManagement_btn.click();
     }
 
     public void typeInPredictiveSearchBar(List<String> lei) {
@@ -160,21 +170,11 @@ public class OrgManagementPageObject extends PageObject {
         }
     }
 
-    public void checkifonOrganizationscreen() {
-        try {
-//            waitForPageOpen();
-            Assert.assertTrue(organization_text.getText().trim().equalsIgnoreCase("Organisations"));
-        } catch (AssertionError e) {
-            log.error("Not able to reach organization screen");
-            Assert.fail();
-        }
-    }
-
     public void checkAllelementsonOrganizationscreen() {
         try {
             Assert.assertTrue(LEIID_col.isVisible());
             Assert.assertTrue(nameoforganization_col.isVisible());
-            Assert.assertTrue(address_col.isVisible());
+            Assert.assertTrue(DNPushNotifications_col.isVisible());
             Assert.assertTrue(action_col.isVisible());
         } catch (AssertionError e) {
             log.error("Not all the columns are visible");
@@ -214,6 +214,7 @@ public class OrgManagementPageObject extends PageObject {
         try {
             update_btn.waitUntilClickable();
             update_btn.click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
         } catch (Exception e) {
             log.error("Not able to interact with update button" + e);
             Assert.fail();

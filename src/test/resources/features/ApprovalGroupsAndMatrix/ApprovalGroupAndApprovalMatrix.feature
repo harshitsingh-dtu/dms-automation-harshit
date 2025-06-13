@@ -91,5 +91,5 @@ Scenario: 4way - Approval Group which the user belongs to is removed from Approv
         | New Document        | Automation_OT_ApprovalGroup_4way_Osttra|
     And user will submit
     And user will click on Submit button of confirmation pop-up
-    And user is on approval matrix listing screen
-    And User validates the approval matrix notification for Approval Group
+    Then User validates the message
+        |Approval matrix updated successfully|

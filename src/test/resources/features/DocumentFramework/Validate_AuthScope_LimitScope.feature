@@ -59,7 +59,7 @@ Scenario: Validate Limit Scope Tab on Document Framework
   Given User is on Document Framework Page
   And user will select Column Values on Document Framework screen
     |Column Name   |value                |
-    |PB Name       |Osttra               |
+    |PB Name       |OSTTRA               |
     |EB Name       |1355 STORM PARKWAY LLC      |
   And User clicks on edit icon
   Then User validates the document version ID on Edit screen

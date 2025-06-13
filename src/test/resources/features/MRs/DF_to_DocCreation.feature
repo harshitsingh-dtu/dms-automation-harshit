@@ -59,7 +59,7 @@ Scenario: TC-1 - User creates a DN DocumentFramework and approves it
     Then User Final Preview & Submit the Document
     And user will select Column Values on Document Framework screen
         |Column Name   |value                |
-        |PB Name       |Osttra               |
+        |PB Name       |OSTTRA               |
         |EB Name       |CITIGROUP INC.       |
     Then User validates the Document Framework status as approved
 
@@ -84,7 +84,7 @@ Scenario: TC-2 - User creates another DN DocumentFramework and approves it
     Then User adds LimitScope via API for Document or Document Framework
     And user will select Column Values on Document Framework screen
         |Column Name   |value                |
-        |PB Name       |Osttra               |
+        |PB Name       |OSTTRA               |
         |EB Name       |3G Fund, L.P.        |
     Then User clicks on edit icon
     And User clicks on Auth Scope Tab
@@ -129,7 +129,7 @@ Scenario: TC-2 - User creates another DN DocumentFramework and approves it
     Then User Final Preview & Submit the Document
     And user will select Column Values on Document Framework screen
         |Column Name   |value                |
-        |PB Name       |Osttra               |
+        |PB Name       |OSTTRA               |
         |EB Name       |3G Fund, L.P.        |
     Then User validates the Document Framework status as approved
 
@@ -162,10 +162,13 @@ Scenario: User creates an Approved EDN from DocumentFramework
     Then User enables all Auth Lines
     Then User clicks on Next button
     Then User enable the Limit line and validate the same
+    Then User clicks on limit line edit icon and enters value
+        |9999999|
+    And User click on save icon for limit line
     Then User clicks on Next button
     Then User Final Preview & Submit the Document
     Then User validates the message
-    |Document Created Successfully|
+    |Document is Approved|
 
 @DraftDF
 Scenario: Creating Draft DF

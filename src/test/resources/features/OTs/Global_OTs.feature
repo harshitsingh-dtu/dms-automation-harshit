@@ -1,25 +1,25 @@
 @Global_OTs @document_type=4-way
 Feature: Validate one time data exists or not
 
-  Scenario: User creates an approval matrix & check if already exist for DN
-    Given Check required approval matrix exist or not
-      |Select LEI    |doc type filter| org type filter |organisation name|LEI filter| Document Action    | approval groups |
-      |OSTTRA       |     DN	       |PB	           |OSTTRA           |OSTTRA    | New Document       | OSTTRAPB|
-
-  Scenario: User creates an approval matrix & check if already exist for 4 way
-    And Check required approval matrix exist or not
-      |Select LEI |doc type filter| org type filter |organisation name|LEI filter| Document Action    | approval groups |
-      |OSTTRA     |     4 Way	       |PB	              |OSTTRA        |OSTTRA    | New Document       | OSTTRAPB|
-
-  Scenario: User creates an approval group exist or not for 4 Way
+ Scenario: User creates an approval group exist or not for 4 Way
     Given Check required approval group exist or not
       | group name                       | organisation name | doc type  | LEI's    | org type | user |
-      |Automation_OT_ApprovalGroup_4way_Osttra  | OSTTRA            | 4 Way     | OSTTRA   | PB       |surbhi.singh2@osttra.com|
+      |Automation_OT_ApprovalGroup_4way_Osttra  | OSTTRA            | 4 Way     | OSTTRA   | PB       |hsbc.test1@testsso.osttra.com|
 
   Scenario: User creates an approval group exist or not for DN
     Given Check required approval group exist or not
       | group name                    | organisation name   | doc type | LEI's          | org type | user |
-      |Automation_OT_ApprovalGroup_DN_Osttra | OSTTRA              | DN       | OSTTRA  | PB       | surbhi.singh2@osttra.com|
+      |Automation_OT_ApprovalGroup_DN_Osttra | OSTTRA              | DN       | OSTTRA  | PB       |hsbc.test1@testsso.osttra.com|
+
+  Scenario: User creates an approval matrix & check if already exist for DN
+    Given Check required approval matrix exist or not
+      |Select LEI    |doc type filter| org type filter |organisation name|LEI filter| Document Action    | approval groups |
+      |OSTTRA       |     DN	       |PB	           |OSTTRA           |OSTTRA    | New Document       | Automation_OT_ApprovalGroup_DN_Osttra|
+
+  Scenario: User creates an approval matrix & check if already exist for 4 way
+    And Check required approval matrix exist or not
+      |Select LEI |doc type filter| org type filter |organisation name|LEI filter| Document Action    | approval groups |
+      |OSTTRA     |     4 Way	       |PB	              |OSTTRA        |OSTTRA    | New Document       | Automation_OT_ApprovalGroup_4way_Osttra|
 
   Scenario: User creates an product group & check if already exist
     Given Check required product group exist or not
@@ -46,10 +46,9 @@ Feature: Validate one time data exists or not
       | Template Name  | Organisation | Doc Type | Content  |
       | Automation_OT_DocumentTemplate_DN | OSTTRA       | DN    | Test for Document Terms |
 
-#To be checked by Pawan Also remove citi as LEI
   Scenario: User creates an USP rider & check if already exist
     Given Check required USP rider exist or not
-      |Doc Type|LEI|Client|Contact|
+      |Doc Type|LEI           |Client                 |Contact|
       |4 Way   |CITIGROUP INC.| 1355 STORM PARKWAY LLC|76543210|
 
   Scenario: User creates a USP rider between PB & client

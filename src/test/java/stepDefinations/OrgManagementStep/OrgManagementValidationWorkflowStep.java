@@ -14,9 +14,9 @@ public class OrgManagementValidationWorkflowStep extends PageObject {
     @Then("^User navigates to the organisation screen$")
     public void user_navigates_to_the_organisation_screen() {
         orgManagementPageObject.navigateToOrganizationScreen();
-        orgManagementPageObject.checkifonOrganizationscreen();
+        Assert.assertTrue(orgManagementPageObject.getOrganization_text().getText().trim().equalsIgnoreCase("Organisations"));
     }
-    @Then("^The search results should appear by typing 2 characters$")
+    @Then("^User searches the Organisation$")
     public void the_search_results_should_appear_by_typing_2_characters(List<String> search_lei)  {
         orgManagementPageObject.typeInPredictiveSearchBar(search_lei);
     }
@@ -30,19 +30,14 @@ public class OrgManagementValidationWorkflowStep extends PageObject {
     public void the_org_name_can_be_alphanumeric(List<String> search_lei)  {
         orgManagementPageObject.typeInPredictiveSearchBar(search_lei);
     }
-    @Given("User is on the organization Screen")
-    public void user_is_on_the_organization_screen(){
-        orgManagementPageObject.navigateToOrganizationScreen();
-        orgManagementPageObject.checkifonOrganizationscreen();
 
-    }
     @Then("User will be able to see predictive search bar and type for searching LEI id's")
     public void user_will_be_able_to_see_predictive_search_bar_for_searching_lei_ids(List<String> lei)  {
         orgManagementPageObject.typeInPredictiveSearchBar(lei);
     }
 
-    @And("User will be able to see table consisting of columns LEI id, Name of organization, Address and action")
-    public void user_will_be_able_to_see_table_consisting_of_columns_lei_id_name_of_organization_address_and_action(){
+    @And("User will be able to see table consisting of columns LEI id, LEI name, DN Push Notification and action")
+    public void validatecolumns(){
         orgManagementPageObject.checkAllelementsonOrganizationscreen();
     }
     @And("User will be able to see update button")
@@ -99,8 +94,8 @@ public class OrgManagementValidationWorkflowStep extends PageObject {
     public void when_the_user_is_on_the_last_page_then_next_button_should_be_disabled()  {
         orgManagementPageObject.check_next_page_btn();
     }
-    @Then("^User is able to see view button$")
-    public void user_is_able_to_see_view_button() {
-
+    @Then("^User validates DN Push Notification button on Organisation Screen$")
+    public void user_validates_DNPushNotification() {
+        Assert.assertTrue(orgManagementPageObject.getDNPushNotifications_OrgScreen().isVisible());
     }
 }

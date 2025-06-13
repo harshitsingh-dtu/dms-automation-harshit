@@ -26,7 +26,7 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     @FindBy(xpath ="//div[@class='currency-card']//input")
     private WebElementFacade searchSelectCurrency;
 
-    @FindBy(xpath ="//div[@class='card ']")
+    @FindBy(xpath ="(//div[@class='card  pink-icon' or @class='card  '])[1]")
     private WebElementFacade searchedCurrency;
 
 

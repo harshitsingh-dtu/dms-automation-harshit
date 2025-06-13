@@ -90,7 +90,7 @@ public class DocumentPageObject extends PageObject {
 
     @FindBy(xpath = "//img[@alt='Edit']")
     private WebElementFacade documentedit_btn;
-    @FindBy(xpath = "//td//div[text()='Track']")
+    @FindBy(xpath = "//td//button[text()='Track']")
     private WebElementFacade documenttrack_btn;
     @FindBy(xpath ="//button//img[@alt='Approve']")
     private WebElementFacade documentapprove_btn;
@@ -129,18 +129,19 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade confirmation_pop_up_reject_btn;
     @FindBy(xpath = "//span[text()='Messages']")
     private WebElementFacade notification_icon;
+    @FindBy(xpath = "//span[text()='Messages']")
+    private WebElementFacade remove_Filter;
+    @FindBy(xpath = "(//button[@title='Clear'])[1]")
+    private WebElementFacade clear_Filter;
 
-    @FindBy(xpath = "//div//label[text()='Document History']")
+    @FindBy(xpath = "//div[text()='Document History']")
     private WebElementFacade track_document_history_txt;
     //    @FindBy(xpath = "//img[@alt='compare']")
 //    private WebElementFacade document_compare;
-    @FindBy(xpath = "//img[@alt='copy']")
+    @FindBy(xpath = "//img[@alt='Copy']")
     private WebElementFacade document_copy;
-
-
     @FindBy(xpath = "//div[@class='paginate-wrapper']")
     private WebElementFacade pagination_container;
-
     @FindBy(xpath = "//div[@class='icon-wrapper']")
     private WebElementFacade icon_container;
 
@@ -160,6 +161,8 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade comparescreen_currentversion_title;
     @FindBy(xpath = "//div[text()='No Record Found']")
     private WebElementFacade track_screen_norecordfound;
+    @FindBy(xpath = "//div[@class='detail-main-container']")
+    private WebElementFacade trackRecordfound;
     @FindBy(xpath = "//button[text()='Close']")
     private WebElementFacade track_screen_close_btn;
     @FindBy(xpath = "//div[@role='alert']//div[text()='Workflow does not exist for this document version']")
@@ -413,8 +416,8 @@ public class DocumentPageObject extends PageObject {
             if (track_screen_notfound_alert.isVisible()){
                 Assert.assertTrue(track_screen_norecordfound.isVisible());
             } else if (track_screen_norecordfound.isVisible()) {
-//                Assert.assertTrue(find(By.xpath("//div//span[text()='Doc-Version ']")).isVisible());
-            }
+                Assert.assertTrue(trackRecordfound.isVisible());
+           }
             Assert.assertTrue(track_screen_close_btn.isVisible());
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             log.info("Validated the track screen successfully");

@@ -183,7 +183,12 @@ public class DocumentSingleEditStep extends PageObject {
     public void user_set_the_filter_on_the_all_document_screen(DataTable table){
         documentPageObject.check_if_filterStatus_and_type(table);
     }
-
+    @When("^User removes the filter$")
+    public void removeFilter(){
+        documentPageObject.getClear_Filter().waitUntilVisible();
+        documentPageObject.getClear_Filter().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
     @And("^User select Acting as in the edit pop up screen$")
     public void user_select_acting_as_in_the_edit_pop_up_screen(List<String> actingAs) {
         documentSingleEditPageObject.select_Actingas(actingAs);

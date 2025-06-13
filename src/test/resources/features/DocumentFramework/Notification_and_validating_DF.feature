@@ -13,10 +13,30 @@ Scenario: Validate if restriction is created and in Draft state then the in app 
     | PB        |
   And User select the LEIs
     | Prime Broker 1   |  OSTTRA               |
-    | EB 1             |  3243575 CANADA INC.   |
+    | EB 1             |  3243575 CANADA INC.  |
   Then User clicks on Next button
   And User clicks on enforcement rules tab for DF
   And User select rules in Enforcement rule
+  And User clicks on Auth Scope Tab
+  Then User Add Asset Class, Product Family, Product to the Auth Scope
+    | Asset Class | Product Family | Product |
+    | FX          | Exotic Options | Double Barrier |
+  And Click on + Add currencies
+  And User will search for the currency and select them
+    |currency list|
+    |AED|
+    |CLF|
+    |COP|
+    |CRC|
+    |ISK|
+  And User will submit the changes
+  And User enables Tenor
+  * User will input Auth Tenor value
+    | Auth Value |
+    | 3          |
+  * User will select tenor in Auth Tenor
+    | Auth Tenor |
+    | Years      |
   And User Final Preview & Submit the Document
   And User refreshes the browser
   And Click on notification bell icon
@@ -28,7 +48,7 @@ Scenario: Validate if restriction is created and in Draft state then the in app 
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name   |value                |
-      |PB Name       |Osttra               |
+      |PB Name       |OSTTRA               |
       |EB Name       |3243575 CANADA INC.  |
     And user clicks on Document Edit icon
     And User will select acting as for edit document
@@ -44,7 +64,7 @@ Scenario: Validate if restriction is created and in Draft state then the in app 
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name   |value                |
-      |PB Name       |Osttra               |
+      |PB Name       |OSTTRA               |
       |EB Name       |3243575 CANADA INC.  |
     And user selects the lifecycle status filter value for DF
       |lifeCycle status|
@@ -64,7 +84,7 @@ Scenario: Validate if restriction is created and in Draft state then the in app 
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name   |value                |
-      |PB Name       |Osttra               |
+      |PB Name       |OSTTRA               |
       |EB Name       |3243575 CANADA INC.  |
     And user selects the lifecycle status filter value for DF
       |lifeCycle status|
@@ -84,6 +104,6 @@ Scenario: Validate if restriction is created and in Draft state then the in app 
       Given User is on Document Framework Page
       And user will select Column Values on Document Framework screen
         |Column Name   |value                |
-        |PB Name       |Osttra               |
+        |PB Name       |OSTTRA               |
         |EB Name       |3243575 CANADA INC.  |
       And User will click on delete icon from action column for the document
