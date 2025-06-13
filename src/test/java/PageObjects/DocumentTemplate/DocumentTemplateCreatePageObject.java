@@ -71,7 +71,7 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     private WebElementFacade fortermination_immediate;
     @FindBy(xpath = "//input[@placeholder='Duration']")
     private WebElementFacade duration_schedule;
-    @FindBy(xpath = "//div[text()='Immediate']")
+    @FindBy(xpath = "//input[@value='Immediate']")
     private WebElementFacade EnforcementRule_immediate;
     @FindBy(xpath = "//p[@data-placeholder='Type or paste your content here!']")
     private WebElementFacade Ck_editor;

@@ -355,7 +355,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade docVersionID_Edit;
     @FindBy(xpath = "//td[contains(text(),'DN-')]")
     private WebElementFacade DN_doc_Listing_screen;
-    @FindBy(xpath = "//div[contains(text(),'4W-')]")
+    @FindBy(xpath = "//td[text()='4 Way']")
     private WebElementFacade Way4_doc_Listing_screen;
     @FindBy(xpath = "//*[text()='Document type']//parent::div//div[2]//div[@class='info-label hsize']")
     private WebElementFacade docType_Edit;
@@ -847,7 +847,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             act.pause(Duration.ofSeconds(2)).build().perform();
             String Auth01 = AuthLines01.getText();
-            Assert.assertEquals("FX Volatility Volatility Swap",Auth01);
+            Assert.assertEquals("FX Volatility\nVolatility Swap",Auth01);
             }catch (Exception e){
             log.error("Unable to click Auth Scope-->"+e);
             Assert.fail();
@@ -1046,6 +1046,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
             withAction().moveToElement(excludeCLS_tab).click().sendKeys(dataTable.get("Exclude CLS")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             addLimit_btn.waitUntilVisible().click();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){

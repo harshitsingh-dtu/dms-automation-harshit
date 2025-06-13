@@ -117,7 +117,7 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade confirmation_pop_up_actiontype;
     @FindBy(xpath = "//div//label[text()='Approval group']//following::input")
     private WebElementFacade confirmation_pop_up_approvalgroup;
-    @FindBy(xpath = "//div//label[text()='Acting as']//following::input[1]")
+    @FindBy(xpath = "//input[@id='react-select-2-input']")
     private WebElementFacade confirmation_pop_up_actingas;
     @FindBy(xpath = "//button[text()='Cancel']")
     private WebElementFacade confirmation_pop_up_cancel_btn;
@@ -360,9 +360,9 @@ public class DocumentPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
             confirmation_pop_up_actingas.click();
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
 //            withAction().moveToElement(confirmation_pop_up_actingas).doubleClick().sendKeys(Keys.BACK_SPACE).build().perform();
 //            withAction().pause(Duration.ofSeconds(2)).build().perform();
             withAction().moveToElement(confirmation_pop_up_actingas).click().sendKeys(dataTable.get("acting as"),Keys.ARROW_DOWN,Keys.ENTER).pause(Duration.ofSeconds(3)).build().perform();
@@ -482,6 +482,7 @@ public class DocumentPageObject extends PageObject {
             withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     public boolean notificationDocumentTerminated_dialogueBox(){
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         return notification_message.getText().contains("Document Terminated Notification");
         }
 
