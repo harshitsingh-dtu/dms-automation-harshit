@@ -20,6 +20,8 @@ Scenario: User creates a new document and verifies Expand/Collapse All functiona
         | Auth Product Group |
         | TestAutomationAuth |
     And User adds Currencies
+    And User will submit the changes
+    And User enables Tenor
     * User will input Auth Tenor value
         | Auth Value |
         | 3          |
@@ -37,6 +39,7 @@ Scenario: User creates a new document and verifies Expand/Collapse All functiona
         | Asset Class | Product Family | Product |
         | FX          | Exotic Options | Double Barrier  |
     And User adds Currencies
+    And User enables Tenor
     * User will input Auth Tenor value
         | Auth Value |
         | 3          |
@@ -65,6 +68,7 @@ Scenario: Validates the expand All functionality when all attributes are already
         | Auth Product Group |
         | TestAutomationAuth |
     And User adds Currencies
+    And User enables Tenor
     * User will input Auth Tenor value
         | Auth Value |
         | 3          |

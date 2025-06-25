@@ -44,7 +44,7 @@ Feature: Validation of User Management Edit Details Screen Elements
     And User will reach on the Edit Details screen
     Then User will perform role mapping,Doc type,LEI,Org type actions
       |role mapping|Doc Type|LEI|Org type|
-      |4W_ORG_USER|4 Way|OSTTRA|PB|
+      |4W_ORG_USER|4 Way|OSTTRA INDIA SERVICES PRIVATE LIMITED |PB|
     And user will submit the changes
 
   Scenario: Verify role mapping dropdown on user management service edit screen
@@ -65,7 +65,7 @@ Feature: Validation of User Management Edit Details Screen Elements
     Given User is on the User onboarding screen
     When User will set the organization,status,roles filters
       | organisation        | status | roles       |
-      |OSTTRA | Active | 4W_ORG_USER |
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED  | Active | 4W_ORG_USER |
     And User will search for the User
       | User       |
       | jack |
@@ -88,7 +88,7 @@ Feature: Validation of User Management Edit Details Screen Elements
       |4 Way|
     And User is able to select LEI from LEIs dropdown
       |LEI|
-      |OSTTRA|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User is able to select Org type from Org type dropdown
       |Org type|
       |PB|

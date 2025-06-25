@@ -21,10 +21,10 @@ Scenario: User creates a 4way document and enforce it
     Then User refreshes the document screen
 #    And user will select Column Values on Document listing screen
 #      |Column Name                   |value                |
-#      |PB-1 Legal Entity Name        |OSTTRA               |
+#      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
 #      |Client-1 Legal Entity Name    |CITIGROUP INC.       |
 #      |PB-2 Legal Entity Name        |CITIGROUP INC.       |
-#      |Client-2 Legal Entity Name    |OSTTRA               |
+#      |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
     Then User clicks on edit icon
     Then User will use drag and drop PB1 to approval Seq 1 in DF
     And User clicks on Next button
@@ -39,6 +39,7 @@ Scenario: User creates a 4way document and enforce it
       | Asset Class | Product Family | Product |
       | FX          | Volatility | Volatility Swap |
     And User adds Currencies
+    And User enables Tenor
     * User will input Auth Tenor value
       | Auth Value |
       | 3          |
@@ -51,10 +52,10 @@ Scenario: User creates a 4way document and enforce it
     Then User Final Preview & Submit the Document
   And user will select Column Values on Document listing screen
     |Column Name                   |value                |
-    |PB-1 Legal Entity Name        |OSTTRA               |
+    |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
     |Client-1 Legal Entity Name    |CITIGROUP INC.       |
     |PB-2 Legal Entity Name        |CITIGROUP INC.       |
-    |Client-2 Legal Entity Name    |OSTTRA               |
+    |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
     Then User approves the document
     Then User waits for some time, refreshes the page and validates the status
 
@@ -63,10 +64,10 @@ Scenario: User copies the above document.
     Given User is on Document Page
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
-      |PB-1 Legal Entity Name        |OSTTRA               |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
       |Client-1 Legal Entity Name    |CITIGROUP INC.       |
       |PB-2 Legal Entity Name        |CITIGROUP INC.       |
-      |Client-2 Legal Entity Name    |OSTTRA               |
+      |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
     Then User validates the Copy icon and clicks on it
     Then User select acting as
       | Acting As |
@@ -76,7 +77,7 @@ Scenario: User copies the above document.
     Then Verifies the Document Template field
     Then User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
       | Prime Broker 1 | Clients 1    | Prime Broker 2 |Clients 2                              |
-      |OSTTRA          |OSTTRA INDIA SERVICES PRIVATE LIMITED |  CITIC Capital China Partners III, L.P.|CITIC Capital China Partners III, L.P.|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED           |OSTTRA INDIA SERVICES PRIVATE LIMITED |  CITIC Capital China Partners III, L.P.|CITIC Capital China Partners III, L.P.|
     Then User clicks on Next button
     Then User validates participants in Approval workflow in copied document
     Then User clicks on Next button
@@ -96,26 +97,26 @@ Scenario: User copies the above document.
     Given User is on Document Page
     Then user will select Column Values on Document listing screen
       |Column Name                   |value                |
-      |PB-1 Legal Entity Name        |OSTTRA               |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
       |Client-1 Legal Entity Name    |CITIGROUP INC.       |
       |PB-2 Legal Entity Name        |CITIGROUP INC.       |
-      |Client-2 Legal Entity Name    |OSTTRA               |
+      |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
     And User clicks on Terminate button
     Then User will select Acting as on the terminate confirmation pop up
       |acting as|
-      |OSTTRA|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     Then User will click on Submit Button
     Then User validates the notification for Document Termination
     Then user will select Column Values on Document listing screen
       |Column Name                   |value                        |
-      |PB-1 Legal Entity Name        |OSTTRA                       |
-      |Client-1 Legal Entity Name    |OSTTRA                       |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                        |
+      |Client-1 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |PB-2 Legal Entity Name        |CITIC Capital China Partners III, L.P.  |
       |Client-2 Legal Entity Name    |CITIC Capital China Partners III, L.P.  |
     And User clicks on Terminate button
      Then User will select Acting as on the terminate confirmation pop up
       |acting as|
-      |OSTTRA|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     Then User will click on Submit Button
     Then User validates the notification for Document Termination
     And Click on notification bell icon
@@ -130,7 +131,7 @@ Scenario: User copies the above document.
       | 4 Way         | PB        |
     Then User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
       | Prime Broker 1 | Clients 1    | Prime Broker 2 |Clients 2     |
-      |OSTTRA          |OSTTRA INDIA SERVICES PRIVATE LIMITED        |CITIC Capital China Partners III, L.P. |CITIC Capital China Partners III, L.P. |
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |OSTTRA INDIA SERVICES PRIVATE LIMITED        |CITIC Capital China Partners III, L.P. |CITIC Capital China Partners III, L.P. |
     Then User clicks on Next button
   #    Then User will use drag and drop PB1 to approval Seq 1 in DF
   #    Then User clicks on Next button
@@ -182,7 +183,7 @@ Scenario: User copies the above document.
     And User performs multiple Add query block
       |field|operator|value|condition|
       |Document Status |= |Draft |AND|
-      |PB-1 Legal Entity Name |= |OSTTRA  |AND|
+      |PB-1 Legal Entity Name |= |OSTTRA INDIA SERVICES PRIVATE LIMITED |AND|
       |PB-2 Legal Entity Name |= |CITIC Capital China Partners III, L.P. |AND|
       |Bullion Trades |= |Only Metals |AND|
       |Product Family    |= |Bullion |null|
@@ -199,8 +200,8 @@ Scenario: User copies the above document.
     And User clicks on Cancel button
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
-      |PB-1 Legal Entity Name        |OSTTRA               |
-      |Client-1 Legal Entity Name    |OSTTRA      |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |Client-1 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |PB-2 Legal Entity Name        |CITIC Capital China Partners III, L.P.      |
       |Client-2 Legal Entity Name    |CITIC Capital China Partners III, L.P.      |
     And User click on delete button

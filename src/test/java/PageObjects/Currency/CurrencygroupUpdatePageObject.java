@@ -26,7 +26,7 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     @FindBy(xpath ="//div[@class='currency-card']//input")
     private WebElementFacade searchSelectCurrency;
 
-    @FindBy(xpath ="//div[@class='card ']")
+    @FindBy(xpath ="(//div[@class='card  pink-icon' or @class='card  '])[1]")
     private WebElementFacade searchedCurrency;
 
 
@@ -102,6 +102,7 @@ public class CurrencygroupUpdatePageObject extends PageObject {
             searchSelectCurrency.clear();
             searchSelectCurrency.type(updated_currencyList.get(begin));
             if (searchedCurrency.isVisible()){
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
                 searchedCurrency.click();
             }
             else {
@@ -111,6 +112,7 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     }
 
     public void search_for_the_currency_pair_and_select_them(List<String> selectcurrencyList){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         try {
             for (int begin=1;begin<selectcurrencyList.size();begin++){
                 searchSelectCurrency.waitUntilVisible();

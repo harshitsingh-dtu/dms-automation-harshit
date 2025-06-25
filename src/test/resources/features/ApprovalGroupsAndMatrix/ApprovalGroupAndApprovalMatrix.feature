@@ -7,12 +7,12 @@ Scenario: edit approval matrix and add the Approval Group - DN
     Given user is on approval matrix listing screen
     When user searches for a approval matrix and validates the results
         |approval matrix |LEI name  |org type filter|doc type filter|
-        |OSTTRA          |OSTTRA    |PB             |DN             |
+        |OSTTRA INDIA SERVICES PRIVATE LIMITED           |OSTTRA INDIA SERVICES PRIVATE LIMITED     |PB             |DN             |
     Then user clicks on the update button
     And user reaches on the update screen of the approval matrix
     Then User validates the approval matrix information
         |Organisation name|Doc type|Legal entity name|Org type|
-        |OSTTRA           |DN      |OSTTRA   |PB      |
+        |OSTTRA INDIA SERVICES PRIVATE LIMITED            |DN      |OSTTRA INDIA SERVICES PRIVATE LIMITED |PB      |
     And User validates the document action dropdown
     And User validates the approval groups dropdown
     Then user will select document action and approval groups
@@ -27,7 +27,7 @@ Scenario: User can remove approval groups from approval matrix
     Given user is on approval matrix listing screen
     When user searches for a approval matrix and validates the results
         |approval matrix |LEI name  |org type filter|doc type filter|
-        |OSTTRA          |OSTTRA    |PB             |DN             |
+        |OSTTRA INDIA SERVICES PRIVATE LIMITED           |OSTTRA INDIA SERVICES PRIVATE LIMITED     |PB             |DN             |
     And user clicks on the update button
     Then User will search for the approval group to be removed from approval matrix and remove it
         | Document Action     | approval groups  |
@@ -41,7 +41,7 @@ Scenario: DN - Validate that User is not able to add an Approval group with no u
     Given user is on approval matrix listing screen
     When user searches for a approval matrix and validates the results
         |approval matrix |LEI name  |org type filter|doc type filter|
-        |OSTTRA          |OSTTRA    |PB             |DN             |
+        |OSTTRA INDIA SERVICES PRIVATE LIMITED           |OSTTRA INDIA SERVICES PRIVATE LIMITED     |PB             |DN             |
     Then user clicks on the update button
     And user validates the update approval matrix screen
     Then user will select document action and approval groups
@@ -56,7 +56,7 @@ Scenario: 4way -Approval Group which the user belongs to is added to Approval Ma
     Given user is on approval matrix listing screen
     When user searches for a approval matrix and validates the results
         |approval matrix |LEI name  |org type filter|doc type filter|
-        |OSTTRA          |OSTTRA    |PB             |4 Way          |
+        |OSTTRA INDIA SERVICES PRIVATE LIMITED           |OSTTRA INDIA SERVICES PRIVATE LIMITED |PB             |4 Way          |
     Then user clicks on the update button
     And user validates the update approval matrix screen
     Then user will select document action and approval groups
@@ -71,7 +71,7 @@ Scenario: Updating an Approval Matrix for Doc type 4way- Validate the message if
     Given user is on approval matrix listing screen
     When user searches for a approval matrix and validates the results
         |approval matrix |LEI name  |org type filter|doc type filter|
-        |OSTTRA          |OSTTRA    |PB             |4 Way          |
+        |OSTTRA INDIA SERVICES PRIVATE LIMITED |OSTTRA INDIA SERVICES PRIVATE LIMITED |PB             |4 Way          |
     Then user clicks on the update button
     And user validates the update approval matrix screen
     Then user will select document action and approval groups
@@ -84,12 +84,12 @@ Scenario: 4way - Approval Group which the user belongs to is removed from Approv
     Given user is on approval matrix listing screen
     When user searches for a approval matrix and validates the results
         |approval matrix |LEI name  |org type filter|doc type filter|
-        |OSTTRA          |OSTTRA    |PB             |4 Way          |
+        |OSTTRA INDIA SERVICES PRIVATE LIMITED |OSTTRA INDIA SERVICES PRIVATE LIMITED |PB             |4 Way          |
     Then user clicks on the update button
     Then User will search for the approval group to be removed from approval matrix and remove it
         | Document Action     | approval groups  |
         | New Document        | Automation_OT_ApprovalGroup_4way_Osttra|
     And user will submit
     And user will click on Submit button of confirmation pop-up
-    And user is on approval matrix listing screen
-    And User validates the approval matrix notification for Approval Group
+    Then User validates the message
+        |Approval matrix updated successfully|

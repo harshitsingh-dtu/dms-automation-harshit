@@ -98,8 +98,7 @@ public class GlobalData extends PageObject {
         currencygroupPageObject.navigateToCurrencyscreen();
         currencygroupPageObject.checkifonCurrencygrpscreen();
         currencygroupPageObject.clickCurrencyGroupSearch_bar(table);
-        result = currencygroupPageObject.checkCurrencyResult();
-        if (result){
+        if (currencygroupPageObject.checkCurrencyResult()){
             log.info("currency group already present");
         }
         else {
@@ -185,19 +184,19 @@ public class GlobalData extends PageObject {
     @Given("Check required USP rider exist or not")
     public void Check_required_USP_rider_exist_or_not(DataTable table) {
         dms2198PageObject.navigateToUSPRiderTemplateScreen();
-        dms2198PageObject.select_docTypeDropdown();
+        dms2198PageObject.select_docTypeDropdown(table);
         dms2198PageObject.selectLei_PBDropdown(table);
         dms2198PageObject.selectLei_ClientDropdown(table);
         result = dms2198PageObject.getNoRecord().containsText("No Record Found");
         if (result) {
             dms2198PageObject.getCreateNewTemplate_btn().click();
             withAction().pause(Duration.ofSeconds(3)).build().perform();
-            dms2198PageObject.select_CreateDocType();
+            dms2198PageObject.select_CreateDocType(table);
             dms2198PageObject.selectPBDropdown(table);
             dms2198PageObject.selectClientDropdown(table);
             dms2198PageObject.enterContact(table);
             dms2198PageObject.getWordClause_checkbox().click();
-            dms2198PageObject.addFund();
+            dms2198PageObject.addFund(table);
             dms2198PageObject.select_allYesOptions();
             dms2198PageObject.getSubmit_btn().click();
         } else {

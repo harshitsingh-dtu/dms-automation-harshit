@@ -7,7 +7,7 @@ Feature: Validation of Profile Details features/functionality
   Scenario: Verify User is not able to update their Profile Details
     Given User has logged in using the credentials
     When  User is on Profile details screen
-    And   User validates Edit icon is not visible
+    And User validates Edit icon is not visible
 
   @TC-6659 @TC-1571
   Scenario: Validate the Profile Details screen

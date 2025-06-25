@@ -43,8 +43,6 @@ public class DMS_1468Step extends PageObject {
         dms_1468PageObject.getDoctype_filter().click();
     }
 
-
-
     @Then("Verify the static information on Organisation update screen by changing the filter")
     public void verifyTheStaticInformationOnOrganisationUpdateScreenByChangingTheFilter() {
         dms_1468PageObject.verify_static_information();
@@ -89,7 +87,7 @@ dms_1468PageObject.search_for_lei_id_or_name_that_does_not_belong_to_doc_type_se
 
     @And("Click on Submit button on Organisation Update screen")
     public void clickOnSubmitButtonOnOrganisationUpdateScreen() {
-        withAction().moveToElement(dms_1468PageObject.getSubmit_button_organisationUpdate()).click().build().perform();
+        withAction().moveToElement(dms_1468PageObject.getSubmit_button_organisationUpdate()).click().pause(Duration.ofSeconds(1)).build().perform();
     }
 
     @Then("for doc type Four Way Org type status column should be contain three further columns Which each will have tabs Online Neutral and Lite")
@@ -145,11 +143,6 @@ dms_1468PageObject.search_for_lei_id_or_name_that_does_not_belong_to_doc_type_se
     @And("Click on LEI name on organisation update screen")
     public void clickOnLEINameOnOrganisationUpdateScreen() {
         dms_1468PageObject.getLEI_name().click();
-    }
-
-    @Then("Validate side window elements on organisation update screen")
-    public void validateSideWindowElementsOnOrganisationUpdateScreen() {
-        dms_1468PageObject.getSide_window().isVisible();
     }
 
     @Then("Bulk update to Online in side window")

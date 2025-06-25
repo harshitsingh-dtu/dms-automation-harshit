@@ -10,6 +10,7 @@ import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
@@ -32,7 +33,7 @@ public class OrgManagementUpdatePageObject extends PageObject {
     @FindBy(xpath="//div[@class='lei-label']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade leiorgtypestatus_txt;
 
-    @FindBy(xpath="//input[@placeholder='Search by LEIs id or name']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    @FindBy(xpath="//div[@class='input-search']//input")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade searchbar;
 
     @FindBy(xpath="//div[@class='info-head'][text()='Organisation id']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
@@ -60,12 +61,6 @@ public class OrgManagementUpdatePageObject extends PageObject {
     @FindBy(xpath="//div[@class='info-head'][text()='Total users']//following-sibling::div[@class='info-label']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade totalusers;
 
-    @FindBy(xpath="//div[@class='info-head'][text()='Address']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
-    private WebElementFacade address_col;
-
-    @FindBy(xpath="//div[@class='info-head'][text()='Address']//following-sibling::div[@class='info-label']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
-    private WebElementFacade address;
-
     @FindBy(xpath="//button[normalize-space()='Cancel']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade cancelbtn;
 
@@ -75,13 +70,13 @@ public class OrgManagementUpdatePageObject extends PageObject {
     @FindBy(xpath="//div[@class='enable-switch ']//span")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade togglebtn;
 
-    @FindBy(xpath = "//th[text()='LEI ID']")
+    @FindBy(xpath = "//th[text()='LEI']")
     private WebElementFacade leiid_col;
 
     @FindBy(xpath = "//th[text()='Name']")
     private WebElementFacade name_col;
 
-    @FindBy(xpath = "//th[text()='Org type Status']")
+    @FindBy(xpath = "//th[text()='Org type status']")
     private WebElementFacade orgtypestatus_col;
 
     @FindBy(xpath = "//td[4]//div[@class='enable-switch ']/label")
@@ -97,6 +92,9 @@ public class OrgManagementUpdatePageObject extends PageObject {
     private WebElementFacade confirmation_popup_yes;
     @FindBy(xpath = "//input[@placeholder='Select Doc Type']")
     private WebElementFacade doctype_filter;
+    @FindBy(xpath = "//button[@title='Clear']")
+    private WebElementFacade Clear_button;
+
     @FindBy(xpath = "//div[@role='presentation']")
     private WebElementFacade dropDownList;
 
@@ -119,8 +117,6 @@ public class OrgManagementUpdatePageObject extends PageObject {
             activeusers.shouldBePresent();
             totalusers_col.shouldBePresent();
             totalusers.shouldBePresent();
-            address_col.shouldBePresent();
-            address.shouldBePresent();
         }catch (Exception e){
             log.error("Not all the column information is visible on the screen"+e);
             Assert.fail();
@@ -297,10 +293,12 @@ public class OrgManagementUpdatePageObject extends PageObject {
                     skipFirst = false;  // Unset the flag after skipping the first item
                     continue;           // Continue to the next iteration
                 }
-                doctype_filter.clear();
-                doctype_filter.typeAndEnter(item);
+                withAction().moveToElement(doctype_filter).click().pause(Duration.ofSeconds(1)).sendKeys(item).build().perform();
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
                 Assert.assertTrue(dropDownList.isVisible());
+                doctype_filter.click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                doctype_filter.clear();
             }
     }
     public void changetoggle_litetoonline(DataTable orgtype){

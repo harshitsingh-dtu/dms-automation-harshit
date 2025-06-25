@@ -91,6 +91,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade AuthProducts_group;
     @FindBy(xpath = "//button[text()='+ Add currencies']")
     private WebElementFacade authCurrencies;
+    @FindBy(xpath = "//div[@class='enable-switch ']//span[1]")
+    private WebElementFacade enableAuthTenor;
     @FindBy(xpath = "//button[text()='Currencies-pair']")
     private WebElementFacade CurrenciesPair;
     @FindBy(xpath = "//*[@placeholder='Currencies Group']")
@@ -228,22 +230,30 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade CurrentEnforcementTime_picker;
     @FindBy(xpath = "//div[text()='Prime Broker']//..//..//div[text()='Notes']")
     private WebElementFacade PB_Notes;
-    @FindBy(xpath = "//div[text()='Prime Broker (PB)  ']//..//..//div[text()='Notes']/following-sibling::div")
+    @FindBy(xpath = "//div[text()='Prime Broker']//..//..//div[text()='Notes']/following-sibling::textarea")
+    private WebElementFacade PB_Notes_textarea;
+    @FindBy(xpath = "//div[text()='Prime Broker (PB)']//..//..//div[text()='Notes']/following-sibling::div")
     private WebElementFacade PB_Notes_Preview;
     @FindBy(xpath = "//div[text()='Client']//..//..//div[text()='Notes']")
     private WebElementFacade Client_Notes;
+    @FindBy(xpath = "//div[text()='Client']//..//..//div[text()='Specified Office']")
+    private WebElementFacade Client_Office;
     @FindBy(xpath = "//div[@class='common-notes']")
     private WebElementFacade Common_Notes;
+    @FindBy(xpath = "//div[@class='common-notes']//textarea")
+    private WebElementFacade Common_Notes_Textarea;
     @FindBy(xpath = "//b[text()='Notes']//..//div[@class='gt-field2']")
     private WebElementFacade Common_Notes_data;
     @FindBy(xpath = "(//div[text()='Address'])[1]/following-sibling::input")
     private WebElementFacade Address_field_PB;
-    @FindBy(xpath = "(//div[text()='Contact'])[1]/following-sibling::input")
+    @FindBy(xpath = "(//div[text()='Contact'])[1]/following-sibling::textarea")
     private WebElementFacade Contact_field_PB;
     @FindBy(xpath = "(//div[text()='Contact'])[1]/following-sibling::input[@value='']")
     private WebElementFacade Empty_Contact_field_PB;
-    @FindBy(xpath = "(//div[text()='Relationship'])[1]/..//div[@role='presentation']")
+    @FindBy(xpath = "(//div[text()='Relationship'])[1]/..//input")
     private WebElementFacade Relationship_PB;
+    @FindBy(xpath = "(//div[text()='Relationship'])[1]/..//div[@role='presentation']")
+    private WebElementFacade Relationship_PBValues;
 
     @FindBy(xpath = "//button[text()='View as PDF']")
     private WebElementFacade viewAsPDF_btn;
@@ -1379,7 +1389,13 @@ public class DocumentCreateNewPageObject extends PageObject {
         String randomString = RandomStringUtils.randomAlphanumeric(1002);
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", Common_Notes);
         act.moveToElement(Common_Notes).click().sendKeys(randomString).pause(Duration.ofSeconds(2)).build().perform();
-        return Common_Notes.getText().length();
+        return Common_Notes_Textarea.getText().length();
+    }
+    public int Validate_ContactField(){
+        String randomString = RandomStringUtils.randomAlphanumeric(410);
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", Contact_field_PB);
+        act.moveToElement(Contact_field_PB).click().sendKeys(randomString).pause(Duration.ofSeconds(2)).build().perform();
+        return Contact_field_PB.getText().length();
     }
     public void CreatedOnLocalTime(){
         Calendar cal= Calendar.getInstance();

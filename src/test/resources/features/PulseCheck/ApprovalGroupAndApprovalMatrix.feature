@@ -19,7 +19,7 @@ Scenario: User creates an approval group with Users and add it to the approval m
     Then user is on approval matrix listing screen
     When user searches for a approval matrix
         |approval matrix|
-        |OSTTRA  |
+        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     Then User validates the org type and clicks on Update button
         |org type|
         | Client |

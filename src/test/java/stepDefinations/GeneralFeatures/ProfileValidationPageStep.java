@@ -18,14 +18,12 @@ public class ProfileValidationPageStep extends PageObject {
     @When("User is on Profile details screen")
     public void User_is_on_Profile_details_screen() {
         profilePageObject.openProfileDeatils();
-        Actions act = new Actions(getDriver());
-        act.pause(Duration.ofSeconds(3)).build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
 
     @And("User validates Edit icon is not visible")
     public void User_Click_on_edit_icon()
     {
-        // profilePageObject.getEditicon().waitUntilVisible().click();
         Assert.assertFalse(profilePageObject.getEditicon().isVisible());
     }
 

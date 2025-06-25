@@ -105,11 +105,11 @@ Feature: Validating Approval Agreements Screens and Functionality
     Then User applies filter on Approval Agreement Screen
       |Column Name                |value       |
       |Agreement Id               |AG-         |
-      |PB Legal Entity Name       |OSTTRA     |
+      |PB Legal Entity Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |EB Legal Entity Name       |CITIGROUP INC. |
       | Status                    |Active         |
     Then User validates the data filtered
-      |OSTTRA|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |CITIGROUP INC.|
       |Active                        |
     And user clicks on Document Edit icon
@@ -122,7 +122,7 @@ Feature: Validating Approval Agreements Screens and Functionality
     Then User applies filter on Approval Agreement Screen
       |Column Name                |value       |
       |Agreement Id               |AG-         |
-      |PB Legal Entity Name       |OSTTRA      |
+      |PB Legal Entity Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |EB Legal Entity Name       |CITIGROUP INC. |
       | Status                    |Active         |
     Then User clicks on disable button
@@ -138,7 +138,7 @@ Feature: Validating Approval Agreements Screens and Functionality
       |Column Name                |value       |
       |Agreement Id               |AG-         |
       |PB Legal Entity Name       |CITIGROUP INC.    |
-      |EB Legal Entity Name       |OSTTRA   |
+      |EB Legal Entity Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And user clicks on Document Edit icon
     Then User enters EB Approvers Details
       |Field Name |Values |
@@ -150,7 +150,7 @@ Feature: Validating Approval Agreements Screens and Functionality
       |Column Name                |value       |
       |Agreement Id               |AG-         |
       |PB Legal Entity Name       |CITIGROUP INC.    |
-      |EB Legal Entity Name       |OSTTRA   |
+      |EB Legal Entity Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     Then User clicks on disable button
     Then Click on Yes button
     And User validates Agreement Disabled successfully notification
@@ -180,7 +180,7 @@ Scenario: Validate the Audit event for each change
   Then User applies filter on Approval Agreement Screen
     |Column Name                |value       |
     |Agreement Id               |AG-         |
-    |PB Legal Entity Name       |OSTTRA      |
+    |PB Legal Entity Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     |EB Legal Entity Name       |CITIGROUP INC. |
   And User clicks on Audit button
   Then User validates the Audit event and User

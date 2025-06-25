@@ -51,6 +51,7 @@ Feature: Workflow for Create and Cancel Document FrameWork
       |CRC|
       |ISK|
     And User will submit the changes
+    And User enables Tenor
     * User will input Auth Tenor value
       | Auth Value |
       | 3          |
@@ -91,7 +92,7 @@ Feature: Workflow for Create and Cancel Document FrameWork
     And user will select Column Values on Document Framework screen
       |Column Name         |value                |
       |PB Name             |3G Fund, L.P.        |
-      |EB Name             |Osttra               |
+      |EB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |Lifecycle status    |In-Approval          |
     And User click on Cancel icon and select yes
     And user will clear the filter for following column
@@ -100,6 +101,6 @@ Feature: Workflow for Create and Cancel Document FrameWork
     And user will select Column Values on Document Framework screen
       |Column Name         |value                |
       |PB Name             |3G Fund, L.P.        |
-      |EB Name             |Osttra               |
+      |EB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |Lifecycle status    |Cancelled            |
     Then User validates the Approval Workflow for DN in the preview on DF listing screen

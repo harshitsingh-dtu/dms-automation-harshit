@@ -15,7 +15,7 @@ Feature: Workflow for Delete Document
       | Document Type | Acting As |
       | DN            | PB        |
     And User select the LEIs
-      |Prime Broker 1   |OSTTRA                         |
+      |Prime Broker 1   |OSTTRA INDIA SERVICES PRIVATE LIMITED                          |
       |EB 1             |3G Fund, L.P.                  |
       |Client 1         |123-57 Sanford Avenue, LLC     |
     Then User clicks on Next button
@@ -26,7 +26,7 @@ Feature: Workflow for Delete Document
     Then User applies filter of the current date for CreatedOn Local Time
     And user will select Column Values on Document listing screen
       |Column Name                   |value                       |
-      |PB-1 Legal Entity Name        |OSTTRA                      |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                       |
       |EB-1 Legal Entity Name        |3G Fund, L.P.               |
       |Client-1 Legal Entity Name    |123-57 Sanford Avenue, LLC  |
     And user validates the document is created
@@ -56,7 +56,7 @@ Feature: Workflow for Delete Document
       Given User will go to Document screen
       And user will select Column Values on Document listing screen
         |Column Name                   |value                            |
-        |PB-1 Legal Entity Name        |OSTTRA                           |
+        |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                            |
         |EB-1 Legal Entity Name        |3G Fund, L.P.                    |
         |Client-1 Legal Entity Name    |123-57 Sanford Avenue, LLC       |
       And User will click on delete icon from action column for the document
@@ -72,7 +72,7 @@ Feature: Workflow for Delete Document
       | Document Type | Acting As |
       | DN            | PB        |
     And User select the LEIs
-      |Prime Broker 1   |OSTTRA               |
+      |Prime Broker 1   |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
       |EB 1             |3G Fund, L.P.        |
       |Client 1         |Enbridge Supplemental Pension Plan  |
     Then User clicks on Next button
@@ -86,7 +86,7 @@ Feature: Workflow for Delete Document
         |   EB-1 Legal Entity Name|
     And user will select Column Values on Document listing screen
       |Column Name                   |value             |
-      |PB-1 Legal Entity Name        |OSTTRA            |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED             |
       |EB-1 Legal Entity Name        |3G Fund, L.P.     |
       |Client-1 Legal Entity Name    |Enbridge Supplemental Pension Plan|
       And User click on delete button

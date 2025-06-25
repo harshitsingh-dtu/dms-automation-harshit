@@ -21,7 +21,7 @@ Feature: Validation of Total Record Count for Document Dashboard
     And User performs multiple Add query block
     |field|operator|value|condition|
     |Document Status |=       |Draft |AND|
-    |PB-1 Legal Entity Name|= |OSTTRA|AND|
+    |PB-1 Legal Entity Name|= |OSTTRA INDIA SERVICES PRIVATE LIMITED |AND|
     |EB-1 Legal Entity Name|= |CITIGROUP INC.|AND|
     |Client-1 Legal Entity Name|= |CITIGROUP INC.|AND|
     |Document Type|= |DN|null|

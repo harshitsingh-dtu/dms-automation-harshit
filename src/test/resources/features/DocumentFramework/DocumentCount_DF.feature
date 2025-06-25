@@ -8,7 +8,7 @@ Feature: Validate document count on document framework listing screen
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name   |value       |
-      |PB Name       |Osttra      |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED      |
       |EB Name       |CITIGROUP INC. |
     And Check document framework life cycle status
     And User clicks on doc count
@@ -22,7 +22,7 @@ Feature: Validate document count on document framework listing screen
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name   |value       |
-      |PB Name       |Osttra      |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED       |
       |EB Name       |CITIGROUP INC.      |
     And User clicks on document version then associated document
     Then Validate user reach to associated document listing screen
@@ -32,7 +32,7 @@ Feature: Validate document count on document framework listing screen
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name   |value       |
-      |PB Name       |Osttra      |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED       |
       |EB Name       |CITIGROUP INC.      |
     And User Click on edit icon then select acting as
     And User click on submit button on DF
@@ -40,7 +40,7 @@ Feature: Validate document count on document framework listing screen
     Then  User close associated doc for draft document framework
       And user will select Column Values on Document Framework screen
         |Column Name   |value       |
-        |PB Name       |Osttra      |
+        |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED       |
         |EB Name       |CITIGROUP INC.      |
     And user selects the lifecycle status filter value for DF
         |lifeCycle status|

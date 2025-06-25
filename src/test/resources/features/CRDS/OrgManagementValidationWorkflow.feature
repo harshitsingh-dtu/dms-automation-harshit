@@ -1,33 +1,32 @@
-@document_type=4-way
-@orgmanagement
-@Regression
+@document_type=4-way @orgmanagement @CRDS
+@Regression @US=4338 @US=4570 @US=3548 @US=5350
 
 Feature: Workflow of Organization Management Validation
 
   @TC-1353
    Scenario: Verify the search functionality, where search by LEI ID
     Given User navigates to the organisation screen
-    Then The search results should appear by typing 2 characters
+    Then User searches the Organisation
       |search_orgname|
-      |st|
+      |3g|
     And The search should not be case sensitive
       |search_orgname|
-      |StOrM|
+      |3G FUNd|
     And The Org name can be alphanumeric
       |search_orgname|
-      |1355 STO|
+      |3G Fund, L.P.|
 
-  @TC-1355 @TC-1356
+  @TC-1355 @TC-1356  @TC-7573 @TC-7810 @TC-7811
   Scenario: Validation of elements present on the organization screen
-    Given User is on the organization Screen
+    Given User navigates to the organisation screen
     When User will be able to see predictive search bar and type for searching LEI id's
     |search lei|
-    |OSTTRA|
-    And User will be able to see table consisting of columns LEI id, Name of organization, Address and action
+    |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+    And User will be able to see table consisting of columns LEI id, LEI name, DN Push Notification and action
     And User will be able to see update button
     Then User will be able to see the pagination
 
-    @TC-1360 @TC-1619
+    @TC-1360 @TC-1619 @TC=7581
   Scenario: User is able to see all the elements on the Organization Update screen
     Given User will reach the Organization section
     And User is on the update screen
@@ -36,7 +35,6 @@ Feature: Workflow of Organization Management Validation
     And User should be able to see LEI org type status table
     And User should be able to see cancel button
     And User should be able to see submit button
-
 
   @TC-1621  @TC-1623
    Scenario: Verify Filtered Item List for Doc type filter
@@ -52,8 +50,6 @@ Feature: Workflow of Organization Management Validation
       |doc type|
       |DN      |
       |4 Way|
-
-
 
   @TC-1624
   Scenario: Validate case sensitivity for Doc type filter
@@ -86,19 +82,26 @@ Feature: Workflow of Organization Management Validation
     Then for doc type DN Org type status column should be contain three further columns Which each will have tabs Online Neutral and Lite
 
 
-  @TC1635
+  @TC1635 @TC=7582
   Scenario: verify bulk update to Online functionality for 4 way doc type and org type PB
     Given User will reach the Organization section
-    When User will click on random Organisation Update button
-    When  Click on Org type Status for Bulk Update to Online
+    Then User searches the Organisation
+      |search_orgname|
+      |3G Fund, L.P.|
+    And User is on the update screen
+    When Click on Org type Status for Bulk Update to Online
       |Org type|
       |PB      |
     And Click on Submit button on Organisation Update screen
+    And Validate successful update message
 
-  @TC1636
+  @TC1636 @TC=7577
   Scenario: verify bulk update to Online functionality for DN doc type and org type EB
     Given User will reach the Organization section
-    When User will click on random Organisation Update button
+    Then User searches the Organisation
+      |search_orgname|
+      |3G Fund, L.P.|
+    And User is on the update screen
     And Set DN doc type in update organization
     When  Click on Org type Status for Bulk Update to Online
       |Org type|
@@ -106,10 +109,13 @@ Feature: Workflow of Organization Management Validation
     And Click on Submit button on Organisation Update screen
     And Validate successful update message
 
-  @TC1637
+  @TC1637 @TC1645 @TC=7579
   Scenario: verify bulk update to Online functionality for 4 way doc type and org type client
     Given User will reach the Organization section
-    When User will click on random Organisation Update button
+    Then User searches the Organisation
+      |search_orgname|
+      |3G Fund, L.P.|
+    And User is on the update screen
     And  Click on Org type Status for Bulk Update to Online
       |Org type|
       |Client      |
@@ -117,20 +123,27 @@ Feature: Workflow of Organization Management Validation
     And Validate successful update message
 
   @TC1638
-  Scenario: verify bulk update to Lite functionality for DN doc type and org type PB
+  Scenario: verify bulk update to Lite functionality for DN doc type and org type EB
     Given User will reach the Organization section
-    When User will click on random Organisation Update button
+    Then User searches the Organisation
+      |search_orgname|
+      |3G Fund, L.P.|
+    And User is on the update screen
     And Set DN doc type in update organization
     Then Click on Org type Status for Bulk Update to Lite
       |Org type|
-      |PB     |
+      |EB     |
+    Then Click on Yes button
     And Click on Submit button on Organisation Update screen
     And Validate successful update message
 
   @TC1631
   Scenario: validate search functionality for diff doc types DN
     Given User will reach the Organization section
-    When User will click on random Organisation Update button
+    Then User searches the Organisation
+      |search_orgname|
+      |3G Fund, L.P.|
+    And User is on the update screen
     And Set Doc type filter on Organisation update screen
       |doc type|
       |DN   |
@@ -142,57 +155,54 @@ Feature: Workflow of Organization Management Validation
     @TC-1639
     Scenario: verify bulk update to Lite functionality for DN doc type and org type Client
     Given User will reach the Organization section
-    When User will click on random Organisation Update button
+    Then User searches the Organisation
+      |search_orgname|
+      |3G Fund, L.P.|
+    And User is on the update screen
     And Set DN doc type in update organization
     Then Click on Org type Status for Bulk Update to Lite
       |Org type|
       |Client     |
+      Then Click on Yes button
      And Click on Submit button on Organisation Update screen
       And Validate successful update message
 
   @TC-1640 @TC-2707
   Scenario: verify bulk update to Lite functionality for 4 way doc type and org type Client
     Given User will reach the Organization section
-    When User will click on random Organisation Update button
+    Then User searches the Organisation
+      |search_orgname|
+      |3G Fund, L.P.|
+    And User is on the update screen
     Then Click on Org type Status for Bulk Update to Lite
       |Org type|
-      |EB     |
+      |Client     |
     And Verify pop elements
+    Then Click on Yes button
     And Click on Submit button on Organisation Update screen
     And Validate successful update message
 
-  @TC1642
+  @TC1642 @TC=7580
   Scenario: Verify User is able to change org type status to Lite for an indivual LEI for 4 way doc type PB
     Given User will reach the Organization section
-    When User will click on random Organisation Update button
-    And Set Doc type filter on Organisation update screen
-      |doc type|
-      |4 Way  |
-    When Search for random LEI on organisation update screen
+    Then User searches the Organisation
+      |search_orgname|
+      |3G Fund, L.P.|
+    And User is on the update screen
     And Click on Org type status for individual LEI to Lite
       |org type|
       |PB      |
-    And Click on Submit button on Organisation Update screen
-    And Validate successful update message
-
-  @TC1645
-  Scenario: Verify User is able to change org type status to Online for an indivual LEI for 4 way doc type Client
-    Given User will reach the Organization section
-    When User will click on random Organisation Update button
-    And Set Doc type filter on Organisation update screen
-      |doc type|
-      |4 Way  |
-    When Search for random LEI on organisation update screen
-    And Click on Org type status for individual LEI to Online
-      |org type|
-      |Client     |
+    Then Click on Yes button
     And Click on Submit button on Organisation Update screen
     And Validate successful update message
 
   @TC1647
   Scenario: Verify User is able to change org type status to Online for an indivual LEI for DN doc type PB
     Given User will reach the Organization section
-    When User will click on random Organisation Update button
+    Then User searches the Organisation
+      |search_orgname|
+      |3G Fund, L.P.|
+    And User is on the update screen
     And Set DN doc type in update organization
     When Search for random LEI on organisation update screen
     And Click on Org type status for individual LEI to Online
@@ -202,27 +212,50 @@ Feature: Workflow of Organization Management Validation
     And Validate successful update message
 
 
-  @TC1652
-  Scenario: Verify User is able to change org type status to Lite for an indivual LEI for DN doc type Client
+  @TC1652 @TC=7578
+  Scenario: Verify User is able to change org type status to Lite for an indivual LEI for DN doc type PB/Client
     Given User will reach the Organization section
-    When User will click on random Organisation Update button
+    Then User searches the Organisation
+      |search_orgname|
+      |3G Fund, L.P.|
+    And User is on the update screen
     And Set DN doc type in update organization
     When Search for random LEI on organisation update screen
     And Click on Org type status for individual LEI to Lite
       |org type|
       |Client    |
+    Then Click on Yes button
+    And Click on Org type status for individual LEI to Lite
+      |org type|
+      |PB    |
+    Then Click on Yes button
     And Click on Submit button on Organisation Update screen
     And Validate successful update message
-
 
   @TC1653
   Scenario: Verify the side window elements
     Given User will reach the Organization section
-    When User will click on random Organisation Update button
+    Then User searches the Organisation
+      |search_orgname|
+      |3G Fund, L.P.|
+    And User is on the update screen
     And Set Doc type filter on Organisation update screen
       |doc type|
-      |4 Way  |
+      |DN      |
     When Search for random LEI on organisation update screen
     And Click on LEI name on organisation update screen
     Then Validate side window elements on organisation update screen
 
+  @TC=7392 @TC=7394
+  Scenario: Verify that address has been removed from organisation information/listing screen for Osttra  user
+    Given User will reach the Organization section
+    And Validate following field is not displayed
+      |Field    |
+      |Address  |
+    Then User searches the Organisation
+      |search_orgname|
+      |3G Fund, L.P.|
+    And User is on the update screen
+    And Validate following field is not displayed
+      |Field    |
+      |Address  |

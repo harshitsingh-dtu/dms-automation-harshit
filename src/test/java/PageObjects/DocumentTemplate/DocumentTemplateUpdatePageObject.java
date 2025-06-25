@@ -235,9 +235,9 @@ public class DocumentTemplateUpdatePageObject extends PageObject {
 
         documenttemplateapproval.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", EditEnforcementRules);
-        getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
         List<WebElementFacade> ApprovalWorkflowData = findAll(By.xpath("//div[text()='" + dataTable.get("Approval Workflow") + "']"));
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", ApprovalWorkflowData);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         if(!ApprovalWorkflowData.isEmpty())
         {
             documenttemplateapproval.waitUntilVisible().click();

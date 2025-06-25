@@ -8,6 +8,7 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
+import org.junit.Assert;
 
 import java.util.List;
 
@@ -18,6 +19,14 @@ public class OrgManagementUpdateWorkflowStep extends PageObject {
     @Given("User will reach the Organization section")
     public void user_will_reach_the_organization_section() {
         orgManagementPageObject.navigateToOrganizationScreen();
+    }
+
+    @Then("Validate side window elements on organisation update screen")
+    public void validateSideWindowElementsOnOrganisationUpdateScreen() {
+        orgManagementPageObject.getSide_window().isVisible();
+        Assert.assertTrue(orgManagementPageObject.getSide_window_DocType().isVisible());
+        Assert.assertTrue(orgManagementPageObject.getSide_window_OrgType().isVisible());
+        Assert.assertTrue(orgManagementPageObject.getSide_window_BodyType().isVisible());
     }
 
     @When("User will click on the Update button")

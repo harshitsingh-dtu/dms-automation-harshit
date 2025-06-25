@@ -14,7 +14,7 @@ Scenario:User creates this DF for DF-DN Integration
   Then User adds LimitScope via API for Document or Document Framework
   And user will select Column Values on Document Framework screen
     |Column Name   |value                          |
-    |PB Name       |Osttra                         |
+    |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     |EB Name       |ACE URBAN RACE PRIVATE LIMITED |
   Then User clicks on edit icon
   Then User clicks on Next button
@@ -37,6 +37,7 @@ Scenario:User creates this DF for DF-DN Integration
     |CRC|
     |ISK|
   And User will submit the changes
+  And User enables Tenor
   * User will input Auth Tenor value
     | Auth Value |
     | 3          |
@@ -55,6 +56,7 @@ Scenario:User creates this DF for DF-DN Integration
     |XPD|
     |XPT|
   And User will submit the changes
+  And User enables Tenor
   * User will input Auth Tenor value
     | Auth Value |
     | 10         |
@@ -66,7 +68,7 @@ Scenario:User creates this DF for DF-DN Integration
   Then User Final Preview & Submit the Document
   And user will select Column Values on Document Framework screen
     |Column Name   |value                |
-    |PB Name       |Osttra               |
+    |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
     |EB Name       |ACE URBAN RACE PRIVATE LIMITED     |
   Then User validates the Document Framework status as approved
 
@@ -78,7 +80,7 @@ Scenario: User creates an In-Approval EDN from DocumentFramework
     | Document Type | Acting As |
     | DN            | PB        |
   And User select the LEIs
-    |Prime Broker 1   |OSTTRA                          |
+    |Prime Broker 1   |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     |EB 1             |ACE URBAN RACE PRIVATE LIMITED  |
     |Client 1         |ACE URBAN RACE PRIVATE LIMITED  |
   Then User clicks on Next button
@@ -96,6 +98,7 @@ Scenario: User creates an In-Approval EDN from DocumentFramework
   Then User enable the Limit line and validate the same
   Then User clicks on limit line edit icon and enters value
   |999999999999999|
+  And User click on save icon for limit line
   Then User clicks on Next button
   Then User validates the message
     |Limit scope updated successfully|
@@ -112,7 +115,7 @@ Scenario: User creates an Approved EDN from DocumentFramework
       | Document Type | Acting As |
       | DN            | PB        |
     And User select the LEIs
-      |Prime Broker 1   |OSTTRA               |
+      |Prime Broker 1   |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |EB 1             |CITIGROUP INC.       |
       |Client 1         |3G Fund, L.P.        |
     Then User clicks on Next button
@@ -126,6 +129,7 @@ Scenario: User creates an Approved EDN from DocumentFramework
     Then User enable the Limit line and validate the same
     Then User clicks on limit line edit icon and enters value
       |99999999|
+    And User click on save icon for limit line
     Then User clicks on Next button
     Then User validates the message
       |Limit scope updated successfully|

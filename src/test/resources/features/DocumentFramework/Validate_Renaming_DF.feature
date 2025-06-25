@@ -26,7 +26,7 @@ Scenario: Validate renaming on Document Framework listing screen
   Then User Final Preview & Submit the Document
   And user will select Column Values on Document Framework screen
     |Column Name   |value                |
-    |PB Name       |Osttra               |
+    |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
     |EB Name       |1355 STORM PARKWAY LLC |
   And User clicks on Preview of DF
   And User Validates the approval Wokflow for DF and actions

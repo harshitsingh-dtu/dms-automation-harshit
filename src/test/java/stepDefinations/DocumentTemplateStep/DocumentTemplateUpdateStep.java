@@ -8,6 +8,8 @@ import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
 
+import java.time.Duration;
+
 public class DocumentTemplateUpdateStep extends PageObject {
     DocumentTemplateUpdatePageObject documentTemplateUpdatePageObject;
     @Then("^User can see all the elements on the screen$")
@@ -65,6 +67,7 @@ public class DocumentTemplateUpdateStep extends PageObject {
     }
     @And("User clicks on Document terms tab")
     public void userwillreachtoDocumentTemplate() throws Throwable {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         documentTemplateUpdatePageObject.clickDocumentTerm_btn();
     }
 

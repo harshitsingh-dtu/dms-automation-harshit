@@ -114,6 +114,7 @@ Feature: Workflow for Product Group Validation
       | Auth Product Group |
       | TestAutomationAuth |
     And User adds Currencies
+    And User enables Tenor
     * User will input Auth Tenor value
       | Auth Value |
       | 3          |
@@ -131,6 +132,7 @@ Feature: Workflow for Product Group Validation
       | Asset Class | Product Family | Product |
       | FX          | Exotic Options | Asia    |
     And User adds Currencies
+    And User enables Tenor
     * User will input Auth Tenor value
       | Auth Value |
       | 3          |
@@ -162,6 +164,7 @@ Feature: Workflow for Product Group Validation
       | Auth Product Group |
       | TestAutomationAuth |
     And User adds Currencies
+    And User enables Tenor
     * User will input Auth Tenor value
       | Auth Value |
       | 3          |

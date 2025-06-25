@@ -20,7 +20,7 @@ Feature: Renaming of 'LEI Name' changed to 'Legal Entity Name'
     Then user will be able to see organization name, LEIs name, org type, doc type, created on, action
     When user searches for a approval matrix and validates the results
       |approval matrix |LEI name  |org type filter|doc type filter|
-      |OSTTRA          |OSTTRA    |PB             |DN             |
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED           |OSTTRA INDIA SERVICES PRIVATE LIMITED     |PB             |DN             |
     And user clicks on the update button
     Then User validates the renaming at approval matrix update page
 
@@ -35,16 +35,16 @@ Feature: Renaming of 'LEI Name' changed to 'Legal Entity Name'
     And User clicks on Add query block
     And User selects the field operator and value
       |field|operator|value|
-      |PB-1 Legal Entity Name|= |Osttra|
+      |PB-1 Legal Entity Name|= |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User selects the field operator and value
       |field|operator|value|
-      |PB-2 Legal Entity Name|= |Osttra|
+      |PB-2 Legal Entity Name|= |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User selects the field operator and value
       |field|operator|value|
-      |Client-1 Legal Entity Name|= |Osttra|
+      |Client-1 Legal Entity Name|= |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User selects the field operator and value
       |field|operator|value|
-      |Client-2 Legal Entity Name|= |Osttra|
+      |Client-2 Legal Entity Name|= |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User selects the field operator and value
       |field|operator|value|
-      |EB-1 Legal Entity Name|= |Osttra|
+      |EB-1 Legal Entity Name|= |OSTTRA INDIA SERVICES PRIVATE LIMITED |

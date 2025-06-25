@@ -23,6 +23,7 @@ Feature: Validate Auth Scope Tab and Limit Scope tabs Document Framework
     | Asset Class | Product Family | Product |
     | FX          | Bullion | Bullion Vanilla Options  |
     And User adds bullion Currencies
+    And User enables Tenor
   * User will input Auth Tenor value
     | Auth Value |
     | 3          |
@@ -59,7 +60,7 @@ Scenario: Validate Limit Scope Tab on Document Framework
   Given User is on Document Framework Page
   And user will select Column Values on Document Framework screen
     |Column Name   |value                |
-    |PB Name       |Osttra               |
+    |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
     |EB Name       |1355 STORM PARKWAY LLC      |
   And User clicks on edit icon
   Then User validates the document version ID on Edit screen

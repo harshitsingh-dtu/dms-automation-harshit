@@ -21,6 +21,7 @@ Scenario: User creates an enforced document
         | Asset Class | Product Family | Product |
         | FX          | Exotic Options | Double Barrier  |
     And User adds Currencies
+    And User enables Tenor
     * User will input Auth Tenor value
         | Auth Value |
         | 3          |

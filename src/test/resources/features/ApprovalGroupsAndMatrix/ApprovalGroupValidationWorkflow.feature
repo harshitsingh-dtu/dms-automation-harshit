@@ -22,7 +22,7 @@ Feature: Workflow for Approval Groups Validation
     Then User validates the list of LEIs
     Then User will search for the LEI on Approval Group Listing screen
     |LEI name|
-    |OSTTRA  |
+    |OSTTRA INDIA SERVICES PRIVATE LIMITED   |
     And User searches for Approval group name in the search bar and validates
       |group name|
       |Automation_OT_ApprovalGroup_DN_Osttra|

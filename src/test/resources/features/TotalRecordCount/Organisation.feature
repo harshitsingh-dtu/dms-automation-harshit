@@ -16,6 +16,6 @@ Feature: Validation of Total Record count on Organisation
     Given User navigates to the organisation screen
     When User will be able to see predictive search bar and type for searching LEI id's
       |search lei|
-      |OSTTRA|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And Verify the Total Record Count
       |1|

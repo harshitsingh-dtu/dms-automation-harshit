@@ -14,7 +14,7 @@ Feature: Edit/Copy/Delete Auth Lines in an EDN
       | EB-1 Legal Entity Name     |
     And user will select Column Values on Document listing screen
       |Column Name                   |value               |
-      |PB-1 Legal Entity Name        |OSTTRA              |
+      |PB-1 Legal Entity Name           |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
       |EB-1 Legal Entity Name        |3G Fund, L.P.       |
       |Client-1 Legal Entity Name    |3G Fund, L.P.       |
       |Document Status               |Draft               |
@@ -41,7 +41,7 @@ Feature: Edit/Copy/Delete Auth Lines in an EDN
     And User clicks on Column Selection button
     And user will select Column Values on Document listing screen
       |Column Name                   |value               |
-      |PB-1 Legal Entity Name        |OSTTRA              |
+      |PB-1 Legal Entity Name           |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
       |EB-1 Legal Entity Name        |3G Fund, L.P.       |
       |Client-1 Legal Entity Name    |3G Fund, L.P.       |
       |Document Status               |Draft               |
