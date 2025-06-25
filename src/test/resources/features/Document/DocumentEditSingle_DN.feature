@@ -14,7 +14,7 @@ Feature: Validating workflow for Single Edit Documents
 #      | EB-1 Legal Entity Name     |
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
-      |PB-1 Legal Entity Name        |OSTTRA               |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
       |EB-1 Legal Entity Name        |CITIGROUP INC.       |
       |Client-1 Legal Entity Name    |CITIGROUP INC.       |
     Then User clicks on edit icon
@@ -29,7 +29,7 @@ Feature: Validating workflow for Single Edit Documents
       | FX, BULLION|
     Then User validates the PB,EB and Client on edit screen
       |PB     |EB           |Client|
-      |OSTTRA|CITIGROUP INC.|CITIGROUP INC.|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |CITIGROUP INC.|CITIGROUP INC.|
     Then User validates the tabs on edit screen
 #    Then User performs approval workflow for the Single edit document and submit
     Then User clicks on Next button
@@ -44,7 +44,7 @@ Feature: Validating workflow for Single Edit Documents
     Given User is on the all document screen
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
-      |PB-1 Legal Entity Name        |OSTTRA               |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
       |EB-1 Legal Entity Name        |3G Fund, L.P.        |
       |Client-1 Legal Entity Name    |3G Fund, L.P.        |
     Then User clicks on edit icon
@@ -60,7 +60,7 @@ Feature: Validating workflow for Single Edit Documents
     Given User is on the all document screen
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
-      |PB-1 Legal Entity Name        |OSTTRA               |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
       |EB-1 Legal Entity Name        |3G Fund, L.P.        |
       |Client-1 Legal Entity Name    |3G Fund, L.P.        |
     Then User clicks on edit icon

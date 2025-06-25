@@ -245,13 +245,19 @@ public class DocumentFrameworkPageObject extends PageObject {
             filterOnListingScreen.clear();
             if(dataTable.get("Column Name").contains("PB") || dataTable.get("Column Name").contains("EB") || dataTable.get("Column Name").contains("Client"))
             {
-                withAction().sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(3)).build().perform();
-                WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[text()='" + dataTable.get("value").toUpperCase() + "']"));
-                withAction().pause(Duration.ofSeconds(2)).build().perform();
-                valueOnListingScreen.waitUntilVisible().click();
+                if(dataTable.get("value").trim().equalsIgnoreCase("A1 Fund SPC"))
+                {
+                    withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+                }
+                else {
+                    withAction().sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(3)).build().perform();
+                    WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[text()='" + dataTable.get("value").toUpperCase() + "']"));
+                    withAction().pause(Duration.ofSeconds(2)).build().perform();
+                    valueOnListingScreen.waitUntilVisible().click();
+                }
             }
             else {
-                withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+                withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
             }
             withAction().pause(Duration.ofSeconds(3)).build().perform();
             withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();

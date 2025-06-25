@@ -91,7 +91,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade AuthProducts_group;
     @FindBy(xpath = "//button[text()='+ Add currencies']")
     private WebElementFacade authCurrencies;
-    @FindBy(xpath = "//div[@class='enable-switch']//span[1]")
+    @FindBy(xpath = "//div[@class='enable-switch ']//span[1]")
     private WebElementFacade enableAuthTenor;
     @FindBy(xpath = "//button[text()='Currencies-pair']")
     private WebElementFacade CurrenciesPair;

@@ -17,7 +17,7 @@ Feature: Validation workflows for Approval matrix listing page
     And when the user is on the last page then next button should be disabled
     And user searches for a approval matrix and validates the results
       |approval matrix |LEI name  |org type filter|doc type filter|
-      |OSTTRA          |OSTTRA    |PB             |DN          |
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED           |OSTTRA INDIA SERVICES PRIVATE LIMITED     |PB             |DN          |
 
 #    Bug in the App this will be fixed, hence failure is expected
   @TC-1662
@@ -40,7 +40,7 @@ Feature: Validation workflows for Approval matrix listing page
     Given user is on approval matrix listing screen
     Then user searches for a approval matrix and validates the results
       |approval matrix |LEI name  |org type filter|doc type filter|
-      |OSTTRA          |OSTTRA    |PB             |4 Way          |
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED           |OSTTRA INDIA SERVICES PRIVATE LIMITED     |PB             |4 Way          |
     Then User validates the select org type dropdown values
 
   @TC-1665
@@ -48,5 +48,5 @@ Feature: Validation workflows for Approval matrix listing page
     Given User is on the create approval matrix screen
     Then user validates and fills the organization filter,LEI filter,org type filter,doc type filter on create approval matrix screen
       | organisation name | LEI filter   | org type filter | doc type filter |
-      |CITIGROUP INC.      |OSTTRA       |PB         |DN         |
+      |CITIGROUP INC.      |OSTTRA INDIA SERVICES PRIVATE LIMITED        |PB         |DN         |
     Then User validates the select org type dropdown values

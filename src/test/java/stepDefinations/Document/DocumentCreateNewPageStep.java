@@ -414,7 +414,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User enables Tenor")
     public void user_will_enable_tenor() {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
-        documentCreateNewPageObject.getEditTenorValue().click();
+        documentCreateNewPageObject.getEnableAuthTenor().click();
     }
 
     @Then("User will edit Auth Tenor value")

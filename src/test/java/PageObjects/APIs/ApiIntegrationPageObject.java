@@ -136,7 +136,7 @@ public class ApiIntegrationPageObject extends PageObject {
             Response response = client.newCall(request).execute();
             //Reading json response
             AuthTokenPOJO AuthToken = gson.fromJson(response.body().string(), AuthTokenPOJO.class);
-            System.out.println("Auth Token : ---- "+AuthToken.getAuthToken());
+//            System.out.println("Auth Token : ---- "+AuthToken.getAuthToken());
             return AuthToken.getAuthToken();
     }
 

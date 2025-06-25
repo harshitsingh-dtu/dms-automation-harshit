@@ -30,7 +30,7 @@ Feature: Workflow for Basic filtering of Document page
     And user will select Column Values on Document listing screen
       |Column Name            |value               |
       |Document Type          |DN                  |
-      |PB-1 Legal Entity Name |OSTTRA              |
+      |PB-1 Legal Entity Name |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
       |EB-1 LEI ID            |CITIGROUP INC.      |
     Then Search for document version ID
       |document version ID|
@@ -86,7 +86,7 @@ Feature: Workflow for Basic filtering of Document page
 #    Then User can see Document initiator filter
 #    And User is able to type into Document initiator filter
 #      |filter |
-#      |OSTTRA|
+#      |OSTTRA INDIA SERVICES PRIVATE LIMITED |
 #
 #  Scenario: User is able to set status filter on the document screen
 #    Given User is on the all document screen

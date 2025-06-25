@@ -22,6 +22,6 @@ Feature: Validation of Total Record count on User Management Screen
       |jack.jeffreys@osttra.com|
     And User will search the LEI on the User management screen
     |Organisation|
-    |OSTTRA      |
+    |OSTTRA INDIA SERVICES PRIVATE LIMITED       |
     And Verify the Total Record Count
       |1|

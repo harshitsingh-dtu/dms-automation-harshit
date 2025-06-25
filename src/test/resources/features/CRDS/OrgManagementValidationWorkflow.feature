@@ -21,7 +21,7 @@ Feature: Workflow of Organization Management Validation
     Given User navigates to the organisation screen
     When User will be able to see predictive search bar and type for searching LEI id's
     |search lei|
-    |OSTTRA|
+    |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User will be able to see table consisting of columns LEI id, LEI name, DN Push Notification and action
     And User will be able to see update button
     Then User will be able to see the pagination

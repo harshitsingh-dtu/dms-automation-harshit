@@ -11,7 +11,7 @@ Feature: Workflow of Currency group update screen
       |Automation_Test_Curr_01 |
     And User types the organization name
       |organisation name|
-      |OSTTRA|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User will search for the currency and select them
       |currency list|
       |BBD|
@@ -32,7 +32,7 @@ Feature: Workflow of Currency group update screen
       | Automation_Test_CurrPair_01 |
     And User types the organization name
       |organisation name|
-      |OSTTRA|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User will search for the currency pair and select them
       |currency list|
       |AUD-DKK|
@@ -119,7 +119,7 @@ Feature: Workflow of Currency group update screen
       |Automation_Test_BullionCurr_01 |
     And User types the organization name
       |organisation name|
-      |OSTTRA|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User selects the Bullion checkbox
     And User will search for the currency and select them
       |currency list|
@@ -142,7 +142,7 @@ Feature: Workflow of Currency group update screen
       |Test_Bullion_|
     And User types the organization name
       |organisation name|
-      |OSTTRA|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User selects the Bullion checkbox
     Then User will search for the currency pair and select them
       |currency list|

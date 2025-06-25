@@ -14,8 +14,8 @@ Feature: Reject Document FrameWork with Rejection reason and validate same
     Then User adds LimitScope via API for Document or Document Framework
     And user will select Column Values on Document Framework screen
       |Column Name   |value       |
-      |PB Name       |OSTTRA      |
-      |EB Name       |OSTTRA      |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED       |
+      |EB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED       |
     Then User clicks on edit icon
     Then User will use drag and drop PB1 to approval Seq 1 in DF
     Then User clicks on Next button
@@ -31,6 +31,8 @@ Feature: Reject Document FrameWork with Rejection reason and validate same
       |COP|
       |CRC|
       |ISK|
+      And User will submit the changes
+      And User enables Tenor
     * User will input Auth Tenor value
       | Auth Value |
       | 3          |
@@ -43,8 +45,8 @@ Feature: Reject Document FrameWork with Rejection reason and validate same
     Then User Final Preview & Submit the Document
     And user will select Column Values on Document Framework screen
       |Column Name   |value        |
-      |PB Name       |OSTTRA       |
-      |EB Name       |OSTTRA       |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED        |
+      |EB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED        |
     Then User will click on reject icon
     Then User validates the rejection reason pop-up
     And User enters the Rejection reason
@@ -69,8 +71,8 @@ Scenario: Validate that user is able to capture the rejection reason in General 
     Then User adds immediate enforcement rules via API for DN Document or Document Framework
     And user will select Column Values on Document Framework screen
       |Column Name   |value       |
-      |PB Name       |OSTTRA      |
-      |EB Name       |OSTTRA      |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED       |
+      |EB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED       |
     Then User clicks on edit icon
     Then User will use drag and drop PB1 to approval Seq 1 in DF
     Then User clicks on Next button
@@ -78,8 +80,8 @@ Scenario: Validate that user is able to capture the rejection reason in General 
     Then User Final Preview & Submit the Document
     And user will select Column Values on Document Framework screen
       |Column Name   |value        |
-      |PB Name       |OSTTRA       |
-      |EB Name       |OSTTRA       |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED        |
+      |EB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     Then User will click on reject icon
     Then User validates the rejection reason pop-up
     And User enters the Rejection reason
@@ -100,8 +102,8 @@ Scenario: Validate that user is able to capture the rejection reason in General 
     Then User adds immediate enforcement rules via API for DN Document or Document Framework
     And user will select Column Values on Document Framework screen
       |Column Name   |value       |
-      |PB Name       |OSTTRA      |
-      |EB Name       |OSTTRA      |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     Then User clicks on edit icon
     Then User will use drag and drop PB1 to approval Seq 1 in DF
     Then User clicks on Next button
@@ -109,8 +111,8 @@ Scenario: Validate that user is able to capture the rejection reason in General 
     Then User Final Preview & Submit the Document
     And user will select Column Values on Document Framework screen
       |Column Name   |value        |
-      |PB Name       |OSTTRA       |
-      |EB Name       |OSTTRA       |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     Then User clicks on Preview of DF
     Then User Validates the DocumentType, Allowed Currencies, PB & EB
     Then User Validates the approval Wokflow for DF and actions

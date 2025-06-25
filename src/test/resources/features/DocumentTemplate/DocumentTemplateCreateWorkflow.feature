@@ -9,7 +9,7 @@ Feature: Document template create new template workflows
     And User will click on create new template button and get redirected to create new document template screen
     Then user will enter template name organisation name and Doctype
       |Template Name|Organisation Name|Doc Type |
-      |Autotest_4Way     |OSTTRA           |4 Way     |
+      |Autotest_4Way     |OSTTRA INDIA SERVICES PRIVATE LIMITED            |4 Way     |
     And user will click on next button and redirected Update screen of Template screen
     And user will able to see Document Template information and Approval Workflow tab Enforcement Rules tab Legal Terms tab Discard  button Save as Draft button Next button
     And user is able to see approval workflow tab and their respective information
@@ -37,7 +37,7 @@ Feature: Document template create new template workflows
     And User will click on create new template button and get redirected to create new document template screen
     Then user will enter template name organisation name and Doctype
       |Template Name|Organisation Name|Doc Type |
-      |Autotest_DN     |OSTTRA           |DN     |
+      |Autotest_DN     |OSTTRA INDIA SERVICES PRIVATE LIMITED            |DN     |
     And user will click on next button and redirected Update screen of Template screen
     And User will able to see Document Template information and not able to see Approval Workflow tab Enforcement Rules tab
     Then User validates Document terms screen
@@ -68,7 +68,7 @@ Feature: Document template create new template workflows
     And User will click on create new template button and get redirected to create new document template screen
     Then user will enter template name organisation Name
       |Template Name|Organisation Name|
-      |Autotest_DN     |OSTTRA           |
+      |Autotest_DN     |OSTTRA INDIA SERVICES PRIVATE LIMITED            |
     And user will be able to see doctype for different case sensitive doctypename
       |Doc Type |
       |4     |
@@ -85,7 +85,7 @@ Feature: Document template create new template workflows
     And User will click on create new template button and get redirected to create new document template screen
     Then user will enter template name organisation Name
       |Template Name|Organisation Name|
-      |Autotest     |OSTTRA           |
+      |Autotest     |OSTTRA INDIA SERVICES PRIVATE LIMITED            |
     And user will be able to see the filtered list for doctype
       |Doc Type |
       |4 Way   |

@@ -13,7 +13,7 @@ Scenario: TC-1 - User creates a DN DocumentFramework and approves it
     Then User adds LimitScope via API for Document or Document Framework
     And user will select Column Values on Document Framework screen
         |Column Name   |value                |
-        |PB Name       |OSTTRA               |
+        |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
         |EB Name       |CITIGROUP INC.       |
     Then User clicks on edit icon
     And User clicks on Auth Scope Tab
@@ -29,6 +29,7 @@ Scenario: TC-1 - User creates a DN DocumentFramework and approves it
         |CRC|
         |ISK|
     And User will submit the changes
+    And User enables Tenor
     * User will input Auth Tenor value
         | Auth Value |
         | 3          |
@@ -47,6 +48,7 @@ Scenario: TC-1 - User creates a DN DocumentFramework and approves it
         |XPD|
         |XPT|
     And User will submit the changes
+    And User enables Tenor
     * User will input Auth Tenor value
         | Auth Value |
         | 100        |
@@ -59,7 +61,7 @@ Scenario: TC-1 - User creates a DN DocumentFramework and approves it
     Then User Final Preview & Submit the Document
     And user will select Column Values on Document Framework screen
         |Column Name   |value                |
-        |PB Name       |OSTTRA               |
+        |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
         |EB Name       |CITIGROUP INC.       |
     Then User validates the Document Framework status as approved
 
@@ -84,7 +86,7 @@ Scenario: TC-2 - User creates another DN DocumentFramework and approves it
     Then User adds LimitScope via API for Document or Document Framework
     And user will select Column Values on Document Framework screen
         |Column Name   |value                |
-        |PB Name       |OSTTRA               |
+        |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
         |EB Name       |3G Fund, L.P.        |
     Then User clicks on edit icon
     And User clicks on Auth Scope Tab
@@ -100,6 +102,7 @@ Scenario: TC-2 - User creates another DN DocumentFramework and approves it
         |CRC|
         |ISK|
     And User will submit the changes
+    And User enables Tenor
     * User will input Auth Tenor value
         | Auth Value |
         | 3          |
@@ -118,6 +121,7 @@ Scenario: TC-2 - User creates another DN DocumentFramework and approves it
         |XPD|
         |XPT|
     And User will submit the changes
+    And User enables Tenor
     * User will input Auth Tenor value
         | Auth Value |
         | 10          |
@@ -129,7 +133,7 @@ Scenario: TC-2 - User creates another DN DocumentFramework and approves it
     Then User Final Preview & Submit the Document
     And user will select Column Values on Document Framework screen
         |Column Name   |value                |
-        |PB Name       |OSTTRA               |
+        |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
         |EB Name       |3G Fund, L.P.        |
     Then User validates the Document Framework status as approved
 
@@ -179,7 +183,7 @@ Scenario: Creating Draft DF
         | Acting As |
         | PB        |
     And User select the LEIs
-        |Prime Broker 1      |Osttra          |
+        |Prime Broker 1      |OSTTRA INDIA SERVICES PRIVATE LIMITED |
         |EB 1                |ABC ARBITRAGE   |
     Then User clicks on Next button
     Then User clicks on Cancel button

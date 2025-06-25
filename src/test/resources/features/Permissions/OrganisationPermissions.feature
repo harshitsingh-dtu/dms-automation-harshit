@@ -27,6 +27,6 @@ Feature: Validate the Organisation permissions
       When User navigates to the organisation screen
       Then User will search for other organisations and corresponding result is visible
       |organisations|
-      |osttra|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |citigroup|
       |anand bhawan|

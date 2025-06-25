@@ -23,7 +23,7 @@ Scenario: User is able to validate the Column Selection in Query Builder
     And user will select Column Values on Document listing screen
       |Column Name            |value               |
       |Document Type          |4 way               |
-      |EB-1 Legal Entity Name |OSTTRA              |
+      |EB-1 Legal Entity Name |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
     Then User validates no record found
 
 
@@ -39,5 +39,5 @@ Scenario: User is able to validate the Column Selection in Query Builder
     And user will select Column Values on Document listing screen
       |Column Name            |value               |
       |Document Type          |DN                  |
-      |EB-1 Legal Entity Name |OSTTRA              |
+      |EB-1 Legal Entity Name |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
     Then User validates DN Documents are displayed

@@ -9,7 +9,7 @@ Feature: Total Record count should be visible on Groups & Template
     And Validate total number of records returned remains same when user switch to next page
     And User types the organization name
       |organisation name|
-      |OSTTRA|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User searches for the currency group
       |group name|
       |Automation_OT_currencyGroup|
@@ -23,7 +23,7 @@ Feature: Total Record count should be visible on Groups & Template
     And Validate total number of records returned remains same when user switch to next page
     And User types the organization name
       |organisation name|
-      |OSTTRA|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User searches for the currency pair group
       |group name|
       |Automation_OT_CurrencyPairGroup|

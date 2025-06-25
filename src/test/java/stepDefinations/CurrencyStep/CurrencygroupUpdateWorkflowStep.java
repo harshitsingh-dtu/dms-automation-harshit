@@ -155,11 +155,10 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
         currencygroupUpdatePageObject.remove_the_currency_pair_after_searching_them(removecurrencyList);
     }
 
-    @Then("User validates the Deliverable, Non-Deliverable & both is displayed")
+    @Then("User validates the Deliverable, Non-Deliverable are displayed")
     public void validate_Deliverable_NonDeliverable(){
         Assert.assertEquals(currencygroupUpdatePageObject.getDeliverableField().size(),2);
         Assert.assertEquals(currencygroupUpdatePageObject.getNonDeliverableField().size(),2);
-        Assert.assertEquals(currencygroupUpdatePageObject.getBothDeliverableAndNonDeliverableField().size(),2);
     }
     @Then("User searches for the currency group in AuthScope")
     public void searchesCurrencyGroup(List<String> currencyGroup){

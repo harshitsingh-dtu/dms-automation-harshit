@@ -23,6 +23,7 @@ Scenario: User copies an enforced document and validates the field values - Shou
         | Asset Class | Product Family | Product |
         | FX          | Exotic Options | Double Barrier  |
     And User adds Currencies
+    And User enables Tenor
     * User will input Auth Tenor value
         | Auth Value |
         | 3          |

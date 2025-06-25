@@ -8,7 +8,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork (Uses MR @DraftDF)
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name   |value                |
-      |PB Name       |OSTTRA               |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
       |EB Name       |ABC ARBITRAGE  |
     And user clicks on Document Edit icon
     Then User clicks on Next button
@@ -35,7 +35,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork (Uses MR @DraftDF)
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name   |value                |
-      |PB Name       |OSTTRA               |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
       |EB Name       |ABC ARBITRAGE |
     And user clicks on Document Edit icon
     Then User clicks on Preview & Submit tab
@@ -49,7 +49,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork (Uses MR @DraftDF)
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name   |value                |
-      |PB Name       |OSTTRA               |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
       |EB Name       |ABC ARBITRAGE |
     And user clicks on Document Edit icon
     And User clicks on Auth Scope Tab
@@ -57,7 +57,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork (Uses MR @DraftDF)
       | Asset Class | Product Family | Product |
       | FX          | Volatility | Variance Swap |
     And Click on + Add currencies
-    And User validates the Deliverable, Non-Deliverable & both is displayed
+    And User validates the Deliverable, Non-Deliverable are displayed
     And User searches for the currency group pair in AuthScope
       |Automation_OT_CurrencyPairGroup|
     And User searches for the currency group in AuthScope

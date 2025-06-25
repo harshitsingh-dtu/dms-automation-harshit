@@ -221,7 +221,7 @@ Feature: Validation of USP rider creation
     |4 Way|
     And select PB and client on USP listing screen
       |PB Name|Client Name|
-      |OSTTRA|CitiGroup INC. |
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |CitiGroup INC. |
     And Click on update button to update USP template
     And Make changes in template and click on submit button
     When Verify user is on Impacted Documents screen
@@ -256,7 +256,7 @@ Feature: Validation of USP rider creation
       |4 Way|
     And select PB and client on USP listing screen
       |PB Name|Client Name|
-      |OSTTRA|CitiGroup INC. |
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |CitiGroup INC. |
     And Click on update button to update USP template
     And Make changes in template and click on submit button
     When Verify user is on Impacted Documents screen

@@ -14,7 +14,7 @@ Feature: Validating Bullion Trades & Volatility Swap (Dataset is getting created
       | EB-1 Legal Entity Name     |
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
-      |PB-1 Legal Entity Name        |OSTTRA               |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
       |EB-1 Legal Entity Name        |CITIGROUP INC.       |
       |Client-1 Legal Entity Name    |CITIGROUP INC.       |
     Then User clicks on edit icon
@@ -32,7 +32,7 @@ Feature: Validating Bullion Trades & Volatility Swap (Dataset is getting created
     Given User is on the all document screen
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
-      |PB-1 Legal Entity Name        |OSTTRA               |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
       |EB-1 Legal Entity Name        |CITIGROUP INC.       |
       |Client-1 Legal Entity Name    |CITIGROUP INC.       |
     Then User clicks on edit icon
@@ -78,7 +78,7 @@ Feature: Validating Bullion Trades & Volatility Swap (Dataset is getting created
       |field                  |operator|value           |condition|
       |Product Family         |=       |Volatility      |AND|
       |Document Type          |=       |DN              |AND|
-      |PB-1 Legal Entity Name |=       |OSTTRA          |AND|
+      |PB-1 Legal Entity Name |=       |OSTTRA INDIA SERVICES PRIVATE LIMITED           |AND|
       |EB-1 Legal Entity Name |=       |CITIGROUP INC.  |And|
       |Client-1 Legal Entity Name |=       |CITIGROUP INC.  |null|
     Then User clicks on Apply
@@ -103,7 +103,7 @@ Feature: Validating Bullion Trades & Volatility Swap (Dataset is getting created
       |field                  |operator|value           |condition|
       |Currency               |=       |XAG             |AND|
       |Document Type          |=       |DN              |AND|
-      |PB-1 Legal Entity Name |=       |OSTTRA          |AND|
+      |PB-1 Legal Entity Name |=       |OSTTRA INDIA SERVICES PRIVATE LIMITED           |AND|
       |EB-1 Legal Entity Name |=       |CITIGROUP INC.  |And|
       |Client-1 Legal Entity Name |=       |CITIGROUP INC.  |null|
     Then User clicks on Apply
@@ -139,7 +139,7 @@ Feature: Validating Bullion Trades & Volatility Swap (Dataset is getting created
     Given User is on the all document screen
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
-      |PB-1 Legal Entity Name        |OSTTRA               |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
       |EB-1 Legal Entity Name        |CITIGROUP INC.       |
       |Client-1 Legal Entity Name    |CITIGROUP INC.       |
     Then User clicks on edit icon

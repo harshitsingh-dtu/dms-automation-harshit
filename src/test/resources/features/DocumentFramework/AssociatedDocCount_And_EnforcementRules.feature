@@ -9,7 +9,7 @@ Feature: Associated Doc Count & Enforcement Rule validation
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name         |value             |
-      |PB Name             |OSTTRA            |
+      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |EB Name             |3G Fund, L.P.     |
       |Lifecycle status    |Approved          |
   And User navigates to Associated Doc Count Column
@@ -26,7 +26,7 @@ Feature: Associated Doc Count & Enforcement Rule validation
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name         |value             |
-      |PB Name             |OSTTRA            |
+      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |EB Name             |3G Fund, L.P.     |
       |Lifecycle status    |Approved          |
     And User clicks on Preview of DF
@@ -42,7 +42,7 @@ Feature: Associated Doc Count & Enforcement Rule validation
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name         |value             |
-      |PB Name             |OSTTRA            |
+      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |EB Name             |3G Fund, L.P.     |
       |Lifecycle status    |Approved          |
     And User Click on edit icon then submit button
@@ -58,7 +58,7 @@ Feature: Associated Doc Count & Enforcement Rule validation
     And User clicks on Cancel button
     Then user will select Column Values on Document Framework screen
       |Column Name         |value             |
-      |PB Name             |Osttra            |
+      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |EB Name             |3G Fund, L.P.     |
       |Lifecycle status    |Draft          |
     And Validate Associated Doc count value
@@ -70,7 +70,7 @@ Feature: Associated Doc Count & Enforcement Rule validation
     Given User is on Document Framework Page
     Then user will select Column Values on Document Framework screen
       |Column Name         |value             |
-      |PB Name             |Osttra            |
+      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |EB Name             |3G Fund, L.P.     |
       |Lifecycle status    |Draft          |
     Then User clicks on edit icon
@@ -84,7 +84,7 @@ Feature: Associated Doc Count & Enforcement Rule validation
     Then User Final Preview & Submit the Document
     And user will select Column Values on Document Framework screen
       |Column Name         |value             |
-      |PB Name             |OSTTRA            |
+      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |EB Name             |3G Fund, L.P.     |
       |Lifecycle status    |Approved          |
   And Validate No options should Not be displayed
@@ -94,7 +94,7 @@ Feature: Associated Doc Count & Enforcement Rule validation
     Given User is on the all document screen
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
-      |PB-1 Legal Entity Name        |OSTTRA               |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |EB-1 Legal Entity Name        |3G Fund, L.P.        |
       |Client-1 Legal Entity Name    |3G Fund, L.P.        |
     Then User clicks on edit icon

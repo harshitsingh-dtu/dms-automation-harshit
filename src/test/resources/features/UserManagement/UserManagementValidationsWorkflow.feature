@@ -15,7 +15,7 @@ Feature: User Management validation workflows for listing screen
       |jack.jeffreys.1@osttra.com|
     Then User will see all the information
     |Name |Email ID |MobileNo |Org |
-    |Od Admin|jack.jeffreys.1@osttra.com|91 |OSTTRA|
+    |Od Admin|jack.jeffreys.1@osttra.com|91 |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User can see Active in Active toggle button
     And user will be able to see update button
     Then User should be able to able the status of toggle button
@@ -34,7 +34,7 @@ Feature: User Management validation workflows for listing screen
       |4 Way|
     And User is able to select LEI from LEIs dropdown
       |LEI|
-      |OSTTRA|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User is able to select Org type from Org type dropdown
       |Org type|
       |PB|
@@ -58,7 +58,7 @@ Feature: User Management validation workflows for listing screen
       |DN|
     And User is able to select LEI from LEIs dropdown
       |LEI|
-      |OSTTRA|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User is able to select Org type from Org type dropdown
       |Org type|
       |PB|
@@ -82,7 +82,7 @@ Feature: User Management validation workflows for listing screen
       |DN|
     And User is able to select LEI from LEIs dropdown
       |LEI|
-      |OSTTRA|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User is able to select Org type from Org type dropdown
       |Org type|
       |PB|
@@ -118,7 +118,7 @@ Feature: User Management validation workflows for listing screen
       |DN|
     And User is able to select LEI from LEIs dropdown
       |LEI|
-      |OSTTRA|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User is able to select Org type from Org type dropdown
       |Org type|
       |PB|
@@ -131,7 +131,7 @@ Feature: User Management validation workflows for listing screen
     Given User is on the User onboarding screen
     When User will set the organization,status,roles filters
       | organisation  | status | roles       |
-      |OSTTRA         | Active | OSTTRA_PSUSER |
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED          | Active | OSTTRA_PSUSER |
     Then User validates no record found should Not be displayed
 
   @TC-7476

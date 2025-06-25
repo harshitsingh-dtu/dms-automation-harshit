@@ -37,9 +37,11 @@ Scenario: Validate if restriction is created and in Draft state then the in app 
   * User will select tenor in Auth Tenor
     | Auth Tenor |
     | Years      |
+  And User clicks on Add Auth Line
+  And User clicks on Next button
   And User Final Preview & Submit the Document
-  And User refreshes the browser
-  And Click on notification bell icon
+  And Validate User is on Document Framework Screen
+  Then Click on notification bell icon
   Then User is able to check the notification for approved DF
   Then User is able to check the notification for new draft DF
 
@@ -48,12 +50,12 @@ Scenario: Validate if restriction is created and in Draft state then the in app 
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name   |value                |
-      |PB Name       |OSTTRA               |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
       |EB Name       |3243575 CANADA INC.  |
     And user clicks on Document Edit icon
     And User will select acting as for edit document
       |acting as|
-      |Osttra|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User will click on Submit Button
     Then Click on notification bell icon
     And User is able to check the notification for edited DF
@@ -64,7 +66,7 @@ Scenario: Validate if restriction is created and in Draft state then the in app 
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name   |value                |
-      |PB Name       |OSTTRA               |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
       |EB Name       |3243575 CANADA INC.  |
     And user selects the lifecycle status filter value for DF
       |lifeCycle status|
@@ -84,7 +86,7 @@ Scenario: Validate if restriction is created and in Draft state then the in app 
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name   |value                |
-      |PB Name       |OSTTRA               |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
       |EB Name       |3243575 CANADA INC.  |
     And user selects the lifecycle status filter value for DF
       |lifeCycle status|
@@ -104,6 +106,6 @@ Scenario: Validate if restriction is created and in Draft state then the in app 
       Given User is on Document Framework Page
       And user will select Column Values on Document Framework screen
         |Column Name   |value                |
-        |PB Name       |OSTTRA               |
+        |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
         |EB Name       |3243575 CANADA INC.  |
       And User will click on delete icon from action column for the document
