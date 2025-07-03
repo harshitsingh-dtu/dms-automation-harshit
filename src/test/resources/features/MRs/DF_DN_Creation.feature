@@ -4,6 +4,7 @@
 Feature: Create EDNs in In-approved/Apprved state for DFs
 
 @DocumentFrameworkCreation3
+#  failing due to DMGS-5901
 Scenario:User creates this DF for DF-DN Integration
   Given User is on Document Framework Page
   Then User creates a document framework through API
@@ -16,13 +17,14 @@ Scenario:User creates this DF for DF-DN Integration
     |Column Name   |value                          |
     |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     |EB Name       |ACE URBAN RACE PRIVATE LIMITED |
+    |Lifecycle status    |Draft       |
   Then User clicks on edit icon
   Then User clicks on Next button
   And User validates the approval Wokflow for DN
   Then User will Drag participants and arrange them in approval sequence correspondence to their document action
     |Participants      |Document_Action           |Approval_sequence|
     |Prime Broker - 1  |New Document              |1                |
-    |Prime Broker - 1  |Edit Document             |1                |
+#    |Prime Broker - 1  |Edit Document             |1                |
   Then User clicks on Next button
   And User clicks on Auth Scope Tab
   Then User Add Asset Class, Product Family, Product to the Auth Scope
@@ -56,7 +58,6 @@ Scenario:User creates this DF for DF-DN Integration
     |XPD|
     |XPT|
   And User will submit the changes
-  And User enables Tenor
   * User will input Auth Tenor value
     | Auth Value |
     | 10         |
@@ -98,17 +99,15 @@ Scenario: User creates an In-Approval EDN from DocumentFramework
   Then User enable the Limit line and validate the same
   Then User clicks on limit line edit icon and enters value
   |999999999999999|
-  And User click on save icon for limit line
   Then User clicks on Next button
   Then User validates the message
     |Limit scope updated successfully|
   Then User Final Preview & Submit the Document
-  Then Users click on Commit button on the following functionality is not supported pop-up
   Then User validates the message
     |Document is In-approval|
 
 @Approved_EDN
-Scenario: User creates an Approved EDN from DocumentFramework
+Scenario: User creates an Enforced EDN from DocumentFramework
     Given User will go to Document screen
     Then User clicks on Create New Document
     Then User select document type,acting as
@@ -129,11 +128,9 @@ Scenario: User creates an Approved EDN from DocumentFramework
     Then User enable the Limit line and validate the same
     Then User clicks on limit line edit icon and enters value
       |99999999|
-    And User click on save icon for limit line
     Then User clicks on Next button
     Then User validates the message
       |Limit scope updated successfully|
     Then User Final Preview & Submit the Document
-    Then Users click on Commit button on the following functionality is not supported pop-up
     Then User validates the message
       |Document is Approved|

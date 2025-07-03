@@ -9,7 +9,7 @@ Feature: Workflow of Organization Management Validation
     Then User validates DN Push Notification button on Organisation Screen
     Then User searches the Organisation
       |search_orgname|
-      |3G Fund, L.P.|
+      |3G Fund, L.P. |
 #    Then User enable toggle button for DN Push Notification
 #    Then User Disable toggle button for DN Push Notification
 

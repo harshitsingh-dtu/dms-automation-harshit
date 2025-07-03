@@ -29,6 +29,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade createNewDocument;
     @FindBy(xpath = "(//button[@aria-label='Edit'])[1]")
     private WebElementFacade editDocument;
+    @FindBy(xpath = "//tbody/tr/td[2]//button")
+    private WebElementFacade documentLink;
     @FindBy(xpath = "//*[@placeholder='Select Doc type']")
     private WebElementFacade selectDocType;
     @FindBy(xpath = "//*[@placeholder='Select Orgtype']")
@@ -127,7 +129,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     @FindBy(xpath = "//td[text()='exclude metals']")
     private WebElementFacade BullionTrade_excludeMetals;
 
-    @FindBy(xpath = "//*[@title='Save']")
+    @FindBy(xpath = "//div[@class='action-div']/img")
     private WebElementFacade Save_Icon;
     @FindBy(xpath = "//div[text()='Netting Type']//following-sibling::div//child::input")
     private WebElementFacade nettingType_tab;
@@ -455,6 +457,10 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade ExcludeCLSHeader;
     @FindBy(xpath = "//th[text()='Action']")
     private WebElementFacade ActionHeader;
+    @FindBy(xpath = "//label[text()='Non Deliverable']/input")
+    private WebElementFacade Non_deliverable;
+    @FindBy(xpath = "//label[text()='Deliverable']/input")
+    private WebElementFacade deliverable;
 
 
     public boolean clickNewDocument(){
@@ -1449,6 +1455,70 @@ public class DocumentCreateNewPageObject extends PageObject {
             DN_opr_prohibited_warning.isDisplayed();
         } catch (NoSuchElementException e) {
            result = true;
+        }
+        return result;
+    }
+    public void EnterGeneralTerms(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Calendar cal= Calendar.getInstance();
+        String date = String.valueOf(cal.get(Calendar.DATE));
+        for (Map<String, String> dataTable : data) {
+            WebElement element = getDriver().findElement(By.xpath("//div[contains(text(),'" + dataTable.get("Date") + "')]/..//input"));
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
+            element.click();
+            WebElement currentDate = getDriver().findElement(By.xpath("(//div[@class='react-datepicker__week']//div[text()='" + date + "'])[1]"));
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            currentDate.click();
+        }
+    }
+
+    public boolean validateGeneralTerms(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        boolean result= false;
+        Calendar cal= Calendar.getInstance();
+        String expectedDate = String.valueOf(cal.get(Calendar.DATE));
+        for (Map<String, String> dataTable : data) {
+            WebElement element = getDriver().findElement(By.xpath("//div[contains(text(),'" + dataTable.get("Date") + "')]/..//input"));
+            ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            if(dataTable.get("Value").equalsIgnoreCase("Current Date"))
+            {
+                String[] actualDate = element.getDomAttribute("value").split("-");
+                if (actualDate[2].equalsIgnoreCase(expectedDate)) {
+                    result = true;
+                }
+            }
+            else {
+                if (element.getDomAttribute("value").equalsIgnoreCase(dataTable.get("Value"))) {
+                    result = true;
+                }
+            }
+        }
+        return result;
+    }
+
+    public boolean validateGeneralTermsOnDocumentPreview(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        boolean result= false;
+        Calendar cal= Calendar.getInstance();
+        String expectedDate = String.valueOf(cal.get(Calendar.DATE));
+        for (Map<String, String> dataTable : data) {
+            WebElement element = getDriver().findElement(By.xpath("//div[contains(text(),'" + dataTable.get("Date") + "')]//following-sibling::div"));
+            ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            if(dataTable.get("Value").equalsIgnoreCase("Current Date"))
+            {
+                String[] actualDate = element.getText().split("-");
+                if (actualDate[2].equalsIgnoreCase(expectedDate)) {
+                    result = true;
+                }
+            }
+            else {
+                if (element.getText().equalsIgnoreCase(dataTable.get("Value"))) {
+                    result = true;
+                }
+            }
         }
         return result;
     }

@@ -1,5 +1,5 @@
 @DocumentFramework @Regression
-@GeneralTermsValidation @US=3213
+@GeneralTermsValidation @US=DMGS-3213
 
 Feature: Workflow for Create,Edit,Delete Document FrameWork (Uses MR @DraftDF)
 

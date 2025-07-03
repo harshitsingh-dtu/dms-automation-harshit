@@ -14,7 +14,7 @@ Feature: Workflow of Organization Management Validation
       |3G FUNd|
     And The Org name can be alphanumeric
       |search_orgname|
-      |3G Fund, L.P.|
+      |3G Fund, L.P. |
 
   @TC-1355 @TC-1356  @TC-7573 @TC-7810 @TC-7811
   Scenario: Validation of elements present on the organization screen
@@ -87,7 +87,7 @@ Feature: Workflow of Organization Management Validation
     Given User will reach the Organization section
     Then User searches the Organisation
       |search_orgname|
-      |3G Fund, L.P.|
+      |3G Fund, L.P. |
     And User is on the update screen
     When Click on Org type Status for Bulk Update to Online
       |Org type|
@@ -100,7 +100,7 @@ Feature: Workflow of Organization Management Validation
     Given User will reach the Organization section
     Then User searches the Organisation
       |search_orgname|
-      |3G Fund, L.P.|
+      |3G Fund, L.P. |
     And User is on the update screen
     And Set DN doc type in update organization
     When  Click on Org type Status for Bulk Update to Online
@@ -114,7 +114,7 @@ Feature: Workflow of Organization Management Validation
     Given User will reach the Organization section
     Then User searches the Organisation
       |search_orgname|
-      |3G Fund, L.P.|
+      |3G Fund, L.P. |
     And User is on the update screen
     And  Click on Org type Status for Bulk Update to Online
       |Org type|
@@ -127,7 +127,7 @@ Feature: Workflow of Organization Management Validation
     Given User will reach the Organization section
     Then User searches the Organisation
       |search_orgname|
-      |3G Fund, L.P.|
+      |3G Fund, L.P. |
     And User is on the update screen
     And Set DN doc type in update organization
     Then Click on Org type Status for Bulk Update to Lite
@@ -142,7 +142,7 @@ Feature: Workflow of Organization Management Validation
     Given User will reach the Organization section
     Then User searches the Organisation
       |search_orgname|
-      |3G Fund, L.P.|
+      |3G Fund, L.P. |
     And User is on the update screen
     And Set Doc type filter on Organisation update screen
       |doc type|
@@ -157,7 +157,7 @@ Feature: Workflow of Organization Management Validation
     Given User will reach the Organization section
     Then User searches the Organisation
       |search_orgname|
-      |3G Fund, L.P.|
+      |3G Fund, L.P. |
     And User is on the update screen
     And Set DN doc type in update organization
     Then Click on Org type Status for Bulk Update to Lite
@@ -172,7 +172,7 @@ Feature: Workflow of Organization Management Validation
     Given User will reach the Organization section
     Then User searches the Organisation
       |search_orgname|
-      |3G Fund, L.P.|
+      |3G Fund, L.P. |
     And User is on the update screen
     Then Click on Org type Status for Bulk Update to Lite
       |Org type|
@@ -187,7 +187,7 @@ Feature: Workflow of Organization Management Validation
     Given User will reach the Organization section
     Then User searches the Organisation
       |search_orgname|
-      |3G Fund, L.P.|
+      |3G Fund, L.P. |
     And User is on the update screen
     And Click on Org type status for individual LEI to Lite
       |org type|
@@ -201,7 +201,7 @@ Feature: Workflow of Organization Management Validation
     Given User will reach the Organization section
     Then User searches the Organisation
       |search_orgname|
-      |3G Fund, L.P.|
+      |3G Fund, L.P. |
     And User is on the update screen
     And Set DN doc type in update organization
     When Search for random LEI on organisation update screen
@@ -217,7 +217,7 @@ Feature: Workflow of Organization Management Validation
     Given User will reach the Organization section
     Then User searches the Organisation
       |search_orgname|
-      |3G Fund, L.P.|
+      |3G Fund, L.P. |
     And User is on the update screen
     And Set DN doc type in update organization
     When Search for random LEI on organisation update screen
@@ -237,7 +237,7 @@ Feature: Workflow of Organization Management Validation
     Given User will reach the Organization section
     Then User searches the Organisation
       |search_orgname|
-      |3G Fund, L.P.|
+      |3G Fund, L.P. |
     And User is on the update screen
     And Set Doc type filter on Organisation update screen
       |doc type|
@@ -254,7 +254,7 @@ Feature: Workflow of Organization Management Validation
       |Address  |
     Then User searches the Organisation
       |search_orgname|
-      |3G Fund, L.P.|
+      |3G Fund, L.P. |
     And User is on the update screen
     And Validate following field is not displayed
       |Field    |

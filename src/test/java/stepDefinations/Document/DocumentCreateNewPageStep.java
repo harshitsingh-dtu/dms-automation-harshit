@@ -210,6 +210,23 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         documentCreateNewPageObject.getGeneralTerms().click();
     }
+
+    @Then("User update the General Terms dates with Current date")
+    public void updates_GeneralTerms(DataTable table) {
+        documentCreateNewPageObject.EnterGeneralTerms(table);
+    }
+
+    @Then("User validates the Date values for General Terms in Document")
+    public void validates_GeneralTerms(DataTable table) {
+        Assert.assertTrue(documentCreateNewPageObject.validateGeneralTerms(table));
+    }
+
+    @Then("User validates the Date values for General Terms in Document Preview on Dashboard")
+    public void validates_GeneralTerms_OnDashboardPreview(DataTable table) {
+        Assert.assertTrue(documentCreateNewPageObject.validateGeneralTermsOnDocumentPreview(table));
+    }
+
+
     @Then("User clicks on General Terms Tab Preview tab")
     public void user_click_on_GeneralTerms_Preview() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
@@ -890,4 +907,24 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(documentCreateNewPageObject.validateNoProhibited_Error());
     }
+    @And("User selects the Settlement type")
+    public void select_Settlement_Type(List<String> str) {
+        if(str.get(0).equalsIgnoreCase("Non Deliverable"))
+        {
+            documentCreateNewPageObject.getNon_deliverable().isVisible();
+            documentCreateNewPageObject.getNon_deliverable().click();
+        }
+        else if(str.get(0).equalsIgnoreCase("Deliverable"))
+        {
+            documentCreateNewPageObject.getDeliverable().isVisible();
+            documentCreateNewPageObject.getDeliverable().click();
+        }
+    }
+
+    @And("User clicks on document version ID on Dashboard")
+    public void clickOnDocument(){
+        documentCreateNewPageObject.getDocumentLink().waitUntilVisible();
+        documentCreateNewPageObject.getDocumentLink().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }
 }
