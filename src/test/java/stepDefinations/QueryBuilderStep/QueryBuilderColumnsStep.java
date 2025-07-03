@@ -33,6 +33,4 @@ public class QueryBuilderColumnsStep extends PageObject {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
        Assert.assertTrue(queryBuilderColumnsPageObject.getFilterResults().getText().equalsIgnoreCase("DN"));
     }
-
-
 }

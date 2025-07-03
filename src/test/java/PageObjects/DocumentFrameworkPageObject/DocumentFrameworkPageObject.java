@@ -251,7 +251,7 @@ public class DocumentFrameworkPageObject extends PageObject {
                 }
                 else {
                     withAction().sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(3)).build().perform();
-                    WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[text()='" + dataTable.get("value").toUpperCase() + "']"));
+                    WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[text()='" + dataTable.get("value") + "']"));
                     withAction().pause(Duration.ofSeconds(2)).build().perform();
                     valueOnListingScreen.waitUntilVisible().click();
                 }
