@@ -8,8 +8,8 @@ Feature: Document template create new template workflows
     Given User will go to Document template screen
     And User will click on create new template button and get redirected to create new document template screen
     Then user will enter template name organisation name and Doctype
-      |Template Name|Organisation Name|Doc Type |
-      |Autotest_4Way     |OSTTRA INDIA SERVICES PRIVATE LIMITED            |4 Way     |
+      |Template Name     |Organisation Name                         |Doc Type |
+      |Autotest_4Way     |OSTTRA INDIA SERVICES PRIVATE LIMITED     |4 Way     |
     And user will click on next button and redirected Update screen of Template screen
     And user will able to see Document Template information and Approval Workflow tab Enforcement Rules tab Legal Terms tab Discard  button Save as Draft button Next button
     And user is able to see approval workflow tab and their respective information

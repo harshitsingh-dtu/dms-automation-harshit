@@ -243,9 +243,11 @@ Feature: Validation of USP rider creation
       | PB-1 Legal Entity Name  |
       | Client-1 Legal Entity Name   |
     And user will select Column Values on Document listing screen
-      |Column Name            |value               |
-      |Document Type          |4 Way               |
-      |Client-1 Legal Entity Name |CITIGROUP INC.  |
+      |Column Name            |value                                  |
+      |Document Type          |4 Way                                  |
+      |PB-1 Legal Entity Name |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
+      |Client-1 Legal Entity Name |CITIGROUP INC.                     |
+      |Document Status               |Draft                           |
     And User deletes the 4 Way document if it exists
 
   @TC-2591

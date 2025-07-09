@@ -614,7 +614,7 @@ public class DMS_2198PageObject extends PageObject {
     public void enterLEIPBDropdown() {
         try {
             Random random = new Random();
-            int randomNumber = Math.abs(random.nextInt(10));
+            int randomNumber = Math.abs(random.nextInt(30));
             log.info("randomNumber" + randomNumber);
             int randomIndex = random.nextInt(26);
             char a = (char) (randomIndex + 97);
@@ -636,7 +636,7 @@ public class DMS_2198PageObject extends PageObject {
     public void enterLEIClientDropdown() {
         try {
             Random random = new Random();
-            int randomNumber = Math.abs(random.nextInt(10));
+            int randomNumber = Math.abs(random.nextInt(30));
             log.info("randomNumber" + randomNumber);
             int randomIndex = random.nextInt(26);
             char a = (char) (randomIndex + 97);
