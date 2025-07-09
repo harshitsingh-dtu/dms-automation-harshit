@@ -240,6 +240,7 @@ Feature: Validation of USP rider creation
     When User clicks on Column Selection button
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
       | Column Name    |
+      | Document Type  |
       | PB-1 Legal Entity Name  |
       | Client-1 Legal Entity Name   |
     And user will select Column Values on Document listing screen

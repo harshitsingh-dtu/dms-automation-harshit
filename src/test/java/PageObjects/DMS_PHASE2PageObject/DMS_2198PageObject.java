@@ -248,6 +248,9 @@ public class DMS_2198PageObject extends PageObject {
     @FindBy(xpath = "//h3[text()='Edit USP Rider']")
     private WebElementFacade Edit_USP_Rider;
 
+    @FindBy(xpath = "//button[@title='Close']")
+    private WebElementFacade closeDropDown;
+
     @FindBy(xpath = "//textarea[@placeholder='Type word clause']")
     List<WebElementFacade> USP_Rider_Text;
 
@@ -410,6 +413,8 @@ public class DMS_2198PageObject extends PageObject {
             withAction().sendKeys(Keys.ENTER).build().perform();
             withAction().sendKeys(Keys.ARROW_DOWN).build().perform();
             withAction().sendKeys(Keys.ENTER).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            closeDropDown.click();
         } catch (Exception e) {
             log.error(" Unable to Select doc type " + e);
             Assert.fail();
@@ -614,13 +619,13 @@ public class DMS_2198PageObject extends PageObject {
     public void enterLEIPBDropdown() {
         try {
             Random random = new Random();
-            int randomNumber = Math.abs(random.nextInt(30));
+            int randomNumber = Math.abs(random.nextInt(10));
             log.info("randomNumber" + randomNumber);
             int randomIndex = random.nextInt(26);
             char a = (char) (randomIndex + 97);
             String randomLetter = String.valueOf(a);
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            withAction().moveToElement(selectPrimeBroker).click().sendKeys(randomLetter).build().perform();
+            withAction().moveToElement(selectUSPPB).click().sendKeys(randomLetter).build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             for (int i = 1; i < randomNumber; i++) {
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
@@ -636,13 +641,13 @@ public class DMS_2198PageObject extends PageObject {
     public void enterLEIClientDropdown() {
         try {
             Random random = new Random();
-            int randomNumber = Math.abs(random.nextInt(30));
+            int randomNumber = Math.abs(random.nextInt(10));
             log.info("randomNumber" + randomNumber);
             int randomIndex = random.nextInt(26);
             char a = (char) (randomIndex + 97);
             String randomLetter = String.valueOf(a);
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            withAction().moveToElement(selectClient).click().sendKeys(randomLetter).build().perform();
+            withAction().moveToElement(selectUSP_Client).click().sendKeys(randomLetter).build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             for (int i = 1; i < randomNumber; i++) {
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
