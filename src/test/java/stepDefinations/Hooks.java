@@ -101,33 +101,33 @@ public class Hooks extends PageObject {
             attempts++;
             withAction().pause(Duration.ofSeconds(5)).build().perform();
             System.out.println("Attempt: " + attempts);
-                try {
-                    username.waitUntilVisible().waitUntilClickable();
-                    $(username).click();
-                    $(username).sendKeys(configfileReader.getDataFromConfigFile("username"));
-                    $(login).click();
-                    withAction().pause(Duration.ofSeconds(2)).build().perform();
-                    $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
-                    $(submit).click();
-                    withAction().pause(Duration.ofSeconds(2)).build().perform();
-                    $(CantUseAuthenticator).click();
-                    withAction().pause(Duration.ofSeconds(1)).build().perform();
-                    $(UseVerificationCode).click();
-                    withAction().pause(Duration.ofSeconds(1)).build().perform();
-                    $(TotpCode).sendKeys(getTOTPCode(configfileReader.getDataFromConfigFile("secretKey")));
-                    $(submit).click();
+            try {
+                username.waitUntilVisible().waitUntilClickable();
+                $(username).click();
+                $(username).sendKeys(configfileReader.getDataFromConfigFile("username"));
+                $(login).click();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
+                $(submit).click();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                $(CantUseAuthenticator).click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                $(UseVerificationCode).click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                $(TotpCode).sendKeys(getTOTPCode(configfileReader.getDataFromConfigFile("secretKey")));
+                $(submit).click();
 //                    cookies.saveCookies(getDriver());
-                    withAction().pause(Duration.ofSeconds(8)).build().perform();
-                    cookies.saveCookies(getDriver());
-                    System.out.println("Code executed successfully.");
-                    cookiesResult = true;
-                    break;
-                } catch (NullPointerException e) {
-                    System.out.println("NullPointerException caught. Retrying..." + e);
-                    withAction().pause(Duration.ofSeconds(2)).build().perform();
-                } catch (Exception otherException) {
-                    System.out.println("An unexpected error occurred: " + otherException.getMessage());
-                }
+                withAction().pause(Duration.ofSeconds(8)).build().perform();
+                cookies.saveCookies(getDriver());
+                System.out.println("Code executed successfully.");
+                cookiesResult = true;
+                break;
+            } catch (NullPointerException e) {
+                System.out.println("NullPointerException caught. Retrying..." + e);
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+            } catch (Exception otherException) {
+                System.out.println("An unexpected error occurred: " + otherException.getMessage());
+            }
         }
 
     }
@@ -139,4 +139,3 @@ public class Hooks extends PageObject {
         return TOTP.getOTP(hexKey);
     }
 }
-
