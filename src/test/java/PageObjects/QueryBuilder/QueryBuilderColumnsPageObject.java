@@ -92,7 +92,9 @@ public class QueryBuilderColumnsPageObject extends PageObject {
                 withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
             }
             withAction().pause(Duration.ofSeconds(3)).build().perform();
-            closeDropDown.click();
+            if(!dataTable.get("Column Name").equalsIgnoreCase("Document Type")) {
+                closeDropDown.click();
+            }
             withAction().pause(Duration.ofSeconds(1)).build().perform();
         }
     }
