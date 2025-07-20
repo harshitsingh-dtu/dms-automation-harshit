@@ -30,6 +30,16 @@ public class AddNewProductGroupPageStep extends PageObject {
         productGroupAddNewPageObject.clickAddNewProductGroup_AddProduct(table);
         productGroupAddNewPageObject.getDrop_down_Close().click();
     }
+
+    @Then("User deletes the auth Lines")
+    public void DeleteAuthLines(DataTable table) {
+        productGroupAddNewPageObject.DeleteAuthLine(table);
+    }
+    @Then("User deletes the limit Lines")
+    public void DeleteLimitLines(DataTable table) {
+        productGroupAddNewPageObject.DeleteLimitLine(table);
+    }
+
     @Then("User Validates Other lines should be greyed out")
     public void auth_disabled_lines(DataTable table) {
         productGroupAddNewPageObject.clickAddNewProductGroup_AddAssetClass(table);

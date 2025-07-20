@@ -12,7 +12,7 @@ Scenario: Validate if restriction is created and in Draft state then the in app 
     | Acting As |
     | PB        |
   And User select the LEIs
-    | Prime Broker 1   |  OSTTRA               |
+    | Prime Broker 1   |  OSTTRA INDIA SERVICES PRIVATE LIMITED  |
     | EB 1             |  3243575 CANADA INC.  |
   Then User clicks on Next button
   And User clicks on enforcement rules tab for DF
@@ -38,6 +38,22 @@ Scenario: Validate if restriction is created and in Draft state then the in app 
     | Auth Tenor |
     | Years      |
   And User clicks on Add Auth Line
+  And User clicks on Next button
+  * User will input Calculation Type
+    | Calculation Type |
+    | NOP              |
+  * User will input Netting Type
+    | Netting Type |
+    | Greater      |
+  Then User enter Bullion Trades in Limit Scope
+    |Exclude Metals|
+  * User will input Delta
+    | Delta |
+    | No    |
+  * User will input Product family
+    | Product Family |
+    | Cash           |
+  Then User clicks on Add Limit button
   And User clicks on Next button
   And User Final Preview & Submit the Document
   And Validate User is on Document Framework Screen

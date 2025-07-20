@@ -27,7 +27,7 @@ Feature: Validating Bullion Trades & Volatility Swap (Dataset is getting created
       | FX          | Bullion |
     Then User validates there should be 3 products in Bullion Family
 
-  @TC=6258 @TC=6249 @TC=6250 @TC=6251 @TC=6258 @TC=6232
+  @TC=6258 @TC=6249 @TC=6250 @TC=6251 @TC=6258 @TC=6232 @TC=6772 @TC=6773
   Scenario: Validate preview/view as pdf of Bullion products & currency/currency pair for DN or 4 Ways doc type.
     Given User is on the all document screen
     And user will select Column Values on Document listing screen

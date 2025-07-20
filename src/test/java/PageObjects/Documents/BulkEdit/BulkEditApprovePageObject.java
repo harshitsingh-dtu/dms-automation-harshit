@@ -37,6 +37,8 @@ public class BulkEditApprovePageObject extends PageObject {
     private WebElementFacade approve_btn;
     @FindBy(xpath = "//*[text()='Error to CreditLink']")
     private WebElementFacade bulkErrorCL_btn;
+
+
     public void clickBulkEditBtn(){
         try{
             bulkAction_btn.click();
