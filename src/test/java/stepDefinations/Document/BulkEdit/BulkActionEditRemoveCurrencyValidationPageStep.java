@@ -44,6 +44,13 @@ public class BulkActionEditRemoveCurrencyValidationPageStep extends PageObject
     public void user_will_select_doc_type_for_edit(DataTable table) {
         bulkActionEditRemoveCurrencyPageObject.selectDocTypeAction(table);
     }
+    @Then("User will clear Selecting As filter")
+    public void user_will_clear_selectingAs() {
+        bulkActionEditRemoveCurrencyPageObject.getClearActingAsFilter().waitUntilVisible();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        bulkActionEditRemoveCurrencyPageObject.getClearActingAsFilter().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
     @Then("User will select acting as LEIs for edit")
     public void user_will_select_acting_as_leis_for_edit(DataTable table) {
         bulkActionEditRemoveCurrencyPageObject.selectActingAsAction(table);

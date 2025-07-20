@@ -1,5 +1,5 @@
 @document_type=4-way @orgmanagement @CRDS
-@Regression @US=4338 @US=4570 @US=3548 @US=5350
+@Regression @US=4338 @US=DMGS-4570 @US=DMGS-3548 @US=DMGS-5350
 
 Feature: Workflow of Organization Management Validation
 

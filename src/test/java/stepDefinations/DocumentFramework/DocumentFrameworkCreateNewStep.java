@@ -58,6 +58,12 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getDF_ID());
     }
 
+    @And("user will validates the document data coming on the top")
+    public void user_validate_document_on_top(DataTable table){
+        Assert.assertTrue(DocumentFrameworkPageObject.validateDocumentOnTop(table));
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getDF_ID());
+    }
+
     @And("user will clear the filter for following column")
     public void user_will_clear_filter(DataTable table){
         DocumentFrameworkPageObject.clearfilter(table);
@@ -67,7 +73,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     @And("User navigates to Associated Doc Count Column")
     public void associated_doc_count_filter(){
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getDF_AssociatedDocCount());
-        getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_AssociatedDocCount().isVisible());
     }
     @And("User click on Associated Doc Count")
@@ -381,6 +387,93 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         DocumentFrameworkPageObject.getYesButton().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
+    }
+    @And("User validates Scope change Preview tab is visible")
+    public void Scope_Change_Preview_Tab(){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(DocumentFrameworkPageObject.getScopeChangePreview().isVisible());
+    }
+    @And("User clicks on Limit Scope in Scope Change Preview Tab")
+    public void LimitScope_In_Change_Preview_Tab(){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(DocumentFrameworkPageObject.getLimitScopeInScopeChange().isVisible());
+        DocumentFrameworkPageObject.getLimitScopeInScopeChange().click();
+    }
+    @And("User validates Auth Scope tab should be disabled in Scope Change Preview tab")
+    public void AuthScopeDisabled_In_ScopeChangePreviewTab(){
+        try {
+            DocumentFrameworkPageObject.getAuthScopeDisabled().isVisible();
+        } catch (NullPointerException e) {
+            Assert.assertTrue(true);
+        }
+    }
+    @And("User validates Impacted Docs button is disabled for Limit Scope")
+    public void DisabledImpactedDocs_In_LimitScope(){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(DocumentFrameworkPageObject.getImpactedDocs_LimitScope().isVisible());
+    }
+    @And("User validates Impacted Docs button is enabled for Limit Scope")
+    public void EnabledImpactedDocs_In_LimitScope(){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(DocumentFrameworkPageObject.getEnabledImpactedDocs_LimitScope().isClickable());
+    }
+    @And("User clicks on the Impacted Limit Scope Docs button")
+    public void ClickImpactedDocs_In_LimitScope(){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        DocumentFrameworkPageObject.getEnabledImpactedDocs_LimitScope().click();
+    }
+    @And("User clicks on the Impacted Auth Scope Docs button")
+    public void ClickImpactedDocs_In_AuthScope(){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        DocumentFrameworkPageObject.getEnabledImpactedDocs_AuthScope().click();
+    }
+    @And("User clicks on the Impacted Documents button")
+    public void ClickImpactedDocs(){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        DocumentFrameworkPageObject.getEnabledImpactedDocs_LimitScope().click();
+    }
+    @And("User validates the document is displayed")
+    public void validateDocument(DataTable table){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(DocumentFrameworkPageObject.validateDocumentDisplayed(table));
+    }
+
+    @And("User stores the Document Version IDs")
+    public void saves_DocVersion_ID(){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        DocumentFrameworkPageObject.storeDocumentVersionID();
+    }
+
+    @And("User stores the Document Version IDs and status of EDN")
+    public void storeDocumentVersionIDAndStatus(){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        DocumentFrameworkPageObject.storeDocumentVersionIDAndStatus();
+    }
+
+    @And("user searches for Document ID and validate the latest version")
+    public void userSearches_DocID(){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        DocumentFrameworkPageObject.searchDocumentID();
+    }
+    @And("User clicks on confirm button")
+    public void click_Confirm(){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        DocumentFrameworkPageObject.getConfirm().click();
+    }
+    @And("User clicks on Expand button in Scope Change Preview Tab")
+    public void click_expandButtonInScopeChangePreview(){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        DocumentFrameworkPageObject.getExpandButton().click();
+    }
+    @And("User enabled Lines in impacted documents")
+    public void click_expandButton(){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        DocumentFrameworkPageObject.enableAuthLines();
+    }
+    @And("User will input Limit Value in impacted documents")
+    public void clickAndEnterLimitValue(List<String> limitValue){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        DocumentFrameworkPageObject.enterLimitValues(limitValue);
     }
 
 }

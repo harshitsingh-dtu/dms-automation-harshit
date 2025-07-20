@@ -11,6 +11,7 @@ import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
@@ -18,10 +19,13 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import PageObjects.Documents.DocumentPageObject;
+
 
 @Slf4j
 @Data
 public class DocumentFrameworkPageObject extends PageObject {
+    DocumentPageObject DocumentPageObject;
     Actions act=new Actions(getDriver());
 
     @FindBy(xpath = "//a/div[text()='Document Framework']")
@@ -233,6 +237,52 @@ public class DocumentFrameworkPageObject extends PageObject {
 
     @FindBy(xpath = "//button[text()='Yes']")
     private WebElementFacade YesButton;
+
+    @FindBy(xpath = "//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'scope change preview')]")
+    private WebElementFacade ScopeChangePreview;
+
+    @FindBy(xpath = "(//button[text()='Auth Scope'])[3]//span")
+    private WebElementFacade AuthScopeDisabled;
+
+    @FindBy(xpath = "(//button[text()='Limit Scope'])[3]")
+    private WebElementFacade LimitScopeInScopeChange;
+
+    @FindBy(xpath = "//div[@class='impact-limit-button']//button[@disabled]")
+    private WebElementFacade ImpactedDocs_LimitScope;
+
+    @FindBy(xpath = "//div[@class='impact-limit-button']//button")
+    private WebElementFacade EnabledImpactedDocs_LimitScope;
+    @FindBy(xpath = "//div[@class='impact-limit-button']//button")
+    private WebElementFacade EnabledImpactedDocs_AuthScope;
+
+    @FindBy(xpath = "//th[text()='Document ID']//input")
+    private WebElementFacade Document_ID;
+
+    @FindBy(xpath = "//tbody//td[2]/button")
+    private WebElementFacade Document_Version_ID_Value;
+    @FindBy(xpath = "//*[text()='Confirm']")
+    private WebElementFacade Confirm;
+
+    ArrayList<String> documentVersionIDList = new ArrayList<>();
+    @FindBy(xpath = "//table[@class='custom-batch-table']//tbody//td[2]")
+    List <WebElementFacade> DocVersionIDs;
+    HashMap<String,String> documentVersionID_statusList = new HashMap<>();
+    @FindBy(xpath = "//span[@id='version']/strong")
+    WebElementFacade DocVersionIDs_inImpactedScopeDocs;
+
+    @FindBy(xpath = "//*[@data-testid='ExpandMoreIcon']/..")
+    private WebElementFacade ExpandButton;
+    @FindBy(xpath = "//div[@class='enable-switch ']")
+    private List<WebElementFacade> Enable_AuthLines;
+    @FindBy(xpath = "//input[@type='text' and @value='$ 0']")
+    private List<WebElementFacade> LimitLines_inImpactedDocs;
+    @FindBy(xpath = "//tbody//tr[1]//td[3]/span")
+    private WebElementFacade Top_LifeCycleStatus;
+    @FindBy(xpath = "//tbody//tr[1]//td[4]")
+    private WebElementFacade Top_PBName;
+    @FindBy(xpath = "//tbody//tr[1]//td[5]")
+    private WebElementFacade Top_EBName;
+
     public void filterAndSelectColumnValues_DF(DataTable table)
     {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
@@ -280,7 +330,16 @@ public class DocumentFrameworkPageObject extends PageObject {
             withAction().pause(Duration.ofSeconds(3)).build().perform();
         }
     }
-
+    public boolean validateDocumentOnTop(DataTable table)
+    {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        boolean result = false;
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> dataTable_map : data) {
+            result= Top_LifeCycleStatus.getText().equalsIgnoreCase(dataTable_map.get("Lifecycle status")) && Top_PBName.getText().equalsIgnoreCase(dataTable_map.get("PB Name")) && Top_EBName.getText().equalsIgnoreCase(dataTable_map.get("EB Name"));
+        }
+        return result;
+    }
     public void validateStatus(){
         Document_Framework_Page.waitUntilVisible().isDisplayed();
         act.pause(Duration.ofSeconds(2)).build().perform();
@@ -522,4 +581,61 @@ public class DocumentFrameworkPageObject extends PageObject {
         }
     }
 
+    public void storeDocumentVersionID() {
+        for(WebElementFacade docVersionID : DocVersionIDs){
+            documentVersionIDList.add(docVersionID.getText());
+        }
+        System.out.println("Document Version ID" + documentVersionIDList);
+    }
+
+    public void storeDocumentVersionIDAndStatus() {
+        for(WebElementFacade docVersionID : DocVersionIDs){
+            WebElement EDNstatus = getDriver().findElement(By.xpath(docVersionID+"/following-sibling::td[4]"));
+            documentVersionID_statusList.put(EDNstatus.getText(),docVersionID.getText());
+        }
+        System.out.println("Maps" + documentVersionID_statusList);
+    }
+
+    public void searchDocumentID() {
+        for(String docVersionID : documentVersionIDList){
+            Document_ID.waitUntilVisible();
+            Document_ID.click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            Document_ID.clear();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+           String[] docID= docVersionID.split("-0");
+            Document_ID.sendKeys(docID[0]);
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            DocumentPageObject.getShowLatestVersion().click();
+            Assert.assertEquals(docVersionID,Document_Version_ID_Value.getText());
+        }
+    }
+    public boolean validateDocumentDisplayed(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        boolean result = false;
+        for(Map<String, String> DocumentData : data){
+            if(documentVersionID_statusList.containsKey(DocumentData.get("Status"))){
+                String DocumentVersionID=documentVersionID_statusList.get(DocumentData.get("Status"));
+                if(DocumentVersionID.equalsIgnoreCase(DocVersionIDs_inImpactedScopeDocs.getText()))
+                {
+                    result = true;
+                }
+            }
+        }
+    return result;
+    }
+    public void enableAuthLines() {
+        for(WebElementFacade enableAuthLine : Enable_AuthLines){
+            enableAuthLine.click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+        }
+    }
+    public void enterLimitValues(List<String> limitvalue) {
+        for(WebElementFacade limitline : LimitLines_inImpactedDocs){
+            limitline.click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            limitline.sendKeys(limitvalue.get(1));
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }
+    }
 }

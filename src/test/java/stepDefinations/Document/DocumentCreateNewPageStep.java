@@ -115,6 +115,20 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.user_select_document_type(table);
         documentCreateNewPageObject.user_select_acting_as(table);
     }
+    @Then("User clicks on Acting as DropDown")
+    public void user_clicks_typeacting_as() {
+        documentCreateNewPageObject.getSelectActingAs().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+
+    @Then("User Validates Client is not displayed in DropDown")
+    public void user_validates_Client_is_Not_Displayed() {
+        String DropDownValues = documentCreateNewPageObject.getDropDownValues().getText();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(DropDownValues.equalsIgnoreCase("PB\nEB"));
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+
     @Then("User validates document type")
     public void user_validate_doc_type() {
         Assert.assertTrue(documentCreateNewPageObject.getDocTypeValue_4way().isDisplayed());
@@ -561,6 +575,12 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_will_input_exclude_cls_from_calculation(DataTable table) {
         documentCreateNewPageObject.clickSelectExcludeCLS(table);
     }
+    @Then("User clicks on Add Limit button")
+    public void click_on_Add_Limit() {
+        Assert.assertTrue(documentCreateNewPageObject.getAddLimit_btn().isDisplayed());
+        documentCreateNewPageObject.getAddLimit_btn().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
     @Then("User enters values in Copied limit line")
     public void user_enters_values_in_copied_line(DataTable table) {
         documentCreateNewPageObject.copyLimitLine(table);
@@ -589,6 +609,14 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_final_preview_submit_the_document() {
         documentCreateNewPageObject.clickPreviewAndSubmit();
     }
+
+    @Then("User clicks on submit for approval button")
+    public void submit_for_approval() {
+        documentCreateNewPageObject.getSubmitForApprovalButton().waitUntilVisible();
+        documentCreateNewPageObject.getSubmitForApprovalButton().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+
     @Then("Users click on Commit button on the following functionality is not supported pop-up")
     public void functionality_Not_Supported() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
@@ -927,4 +955,32 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.getDocumentLink().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         }
+
+    @And("User validates the limit line")
+    public void User_validates_LimitLine(DataTable table){
+        documentCreateNewPageObject.validateLimitLine(table);
+    }
+    @And("User validates the limit line is deleted")
+    public void User_validates_LimitLine_deleted(DataTable table){
+        documentCreateNewPageObject.validateLimitLineDeleted(table);
+    }
+    @And("User validates the Auth line is added")
+    public void User_validates_AuthLine_added(DataTable table){
+        documentCreateNewPageObject.validateAuthLineAdded(table);
+    }
+    @And("User validates the Auth line is deleted")
+    public void User_validates_AuthLine_deleted(DataTable table){
+        documentCreateNewPageObject.validateAuthLineDeleted(table);
+    }
+    @And("User navigates to Limit Line in PDF")
+    public void User_navigates_to_LimitScope_inPDF(){
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getLimitScope());
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+    @And("User navigates to Auth Scope in PDF")
+    public void User_navigates_to_AuthScope_inPDF(){
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getAuthScope());
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+
 }

@@ -1,4 +1,4 @@
-@Regression @US=3162
+@Regression @US=DMGS-3162 @US=DMGS-2818
 @singleedit
 
 Feature: Validating workflow for Single Edit Documents
@@ -6,12 +6,12 @@ Feature: Validating workflow for Single Edit Documents
   @TC=1726 @TC=1598 @TC=2140 @TC=1749 @TC=1712
   Scenario: Verify if edit action is enabled for documents
     Given User is on the all document screen
-#    And User clicks on Column Selection button
-#    And User will search for column, selects it if not already selected and validates the same on Document listing screen
-#      | Column Name    |
-#      | PB-1 Legal Entity Name  |
-#      | Client-1 Legal Entity Name   |
-#      | EB-1 Legal Entity Name     |
+    And User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name    |
+      | PB-1 Legal Entity Name  |
+      | Client-1 Legal Entity Name   |
+      | EB-1 Legal Entity Name     |
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
@@ -39,7 +39,7 @@ Feature: Validating workflow for Single Edit Documents
     Then User clicks on Limit Scope
     And User will be able to See all the Information like all dropdowns and buttons
 
-  @TC=6897 @TC=6898
+  @TC=6897 @TC=6898 @TC=6771
   Scenario: Verify the enforcement screen functionality for a draft DN
     Given User is on the all document screen
     And user will select Column Values on Document listing screen

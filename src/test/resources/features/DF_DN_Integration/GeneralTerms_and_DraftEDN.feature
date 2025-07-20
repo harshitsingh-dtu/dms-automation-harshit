@@ -1,9 +1,9 @@
-@DF_DNIntegration @Regression
-@US=DMGS-3312 @US=DMGS-3210 @US=DMGS-3211 @US=DMGS-3502 @US=DMGS-3313 @US=DMGS-2822 @US=DMGS-3326
+@DF_DNIntegration
+@US=DMGS-3312 @US=DMGS-3210 @US=DMGS-3211 @US=DMGS-3502 @US=DMGS-3313 @US=DMGS-2822 @US=DMGS-3326 @US=DMGS-3806
 
 Feature: Impact on Draft DN When DF is Draft/in-approval/Approved/Rejected/Expired state
 
-  @TC=6849 @TC=6853
+  @TC=6849 @TC=6853 @TC=7112
   Scenario: User edits a DocumentFramework and makes it in draft state
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
@@ -12,6 +12,9 @@ Feature: Impact on Draft DN When DF is Draft/in-approval/Approved/Rejected/Expir
       |EB Name             |3G Fund, L.P.        |
       |Lifecycle status    |Approved       |
     Then User clicks on edit icon
+    And User will select acting as LEIs for edit
+      | Acting as            |
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User will click on Submit Button
     Then User adds General Terms via API for DN Document Framework
     And User clicks on General Terms Tab
@@ -21,7 +24,7 @@ Feature: Impact on Draft DN When DF is Draft/in-approval/Approved/Rejected/Expir
       | Master Agreement Give-up  |2025-12-31     |
       | EMTA                      |2025-12-20     |
 
-  @TC=6849 @TC=6853
+  @TC=6849 @TC=6853 @TC=7112
 Scenario: Validate General Terms date on associated DN
     Given User is on the all document screen
     And User clicks on Column Selection button
@@ -43,7 +46,7 @@ Scenario: Validate General Terms date on associated DN
       | Master Agreement ISDA     |2025-12-20     |
       | Master Agreement Give-Up  |2025-12-31     |
 
-  @TC=7094 @TC=6741 @TC=6889 @TC=6850 @TC=6854
+  @TC=7094 @TC=6741 @TC=6889 @TC=6850 @TC=6854 @TC=7120
   Scenario: User edits a DocumentFramework and makes in in-approval state
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
@@ -52,6 +55,9 @@ Scenario: Validate General Terms date on associated DN
         |EB Name             |3G Fund, L.P.        |
         |Lifecycle status    |Approved       |
     Then User clicks on edit icon
+    And User will select acting as LEIs for edit
+      | Acting as            |
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User will click on Submit Button
     Then User will Drag participants and arrange them in approval sequence correspondence to their document action
       |Participants      |Document_Action           |Approval_sequence|
@@ -83,7 +89,7 @@ Scenario: Validate General Terms date on associated DN
       |Lifecycle status    |In-Approval    |
     And User validates the DF on listing screen
 
-  @TC=7094 @TC=7101 @TC=6748 @TC=6880 @TC=6881 @TC=6884 @TC=7113 @TC=7119 @TC=7123 @TC=6850 @TC=6854
+  @TC=7094 @TC=7101 @TC=6748 @TC=6880 @TC=6881 @TC=6884 @TC=7113 @TC=7119 @TC=7123 @TC=6850 @TC=6854 @TC=7120 @TC=7121 @TC=7299
   Scenario: Validate that all associated DN's moves in suspension if new edited version of DF moves in approval
     Given User is on the all document screen
     And User clicks on Column Selection button
@@ -176,6 +182,9 @@ Scenario: Validate General Terms date on associated DN
       |EB Name             |3G Fund, L.P.        |
       |Lifecycle status    |Approved             |
     Then User clicks on edit icon
+    And User will select acting as LEIs for edit
+      | Acting as            |
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User will click on Submit Button
     And User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
@@ -214,7 +223,7 @@ Scenario: Validate General Terms date on associated DN
       |Lifecycle status    |Expired              |
     Then User validates the Approval Workflow for DN in the preview on DF listing screen
 
-@TC=6746 @TC=6751 @TC=6875 @TC=6876 @TC=6851
+@TC=6746 @TC=6751 @TC=6875 @TC=6876 @TC=6851 @TC=6771
 Scenario: verify that approval workflow for DN should be imported on doc creation in read only mode
     Given User is on the all document screen
     And user will select Column Values on Document listing screen

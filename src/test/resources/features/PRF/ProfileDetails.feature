@@ -4,7 +4,7 @@ Feature: Validation of Profile Details edit functionality
   Scenario: Verify User is able to update their Profile Details & successful notification
     Given User has logged in using the credentials
     When  User is on Profile details screen
-    And   User Click on edit icon
+    And User Click on edit icon
     And   User enter first & last name
       | First Name | Last Name |
       | test       | User      |

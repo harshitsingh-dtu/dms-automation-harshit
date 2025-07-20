@@ -1,8 +1,23 @@
 @DocumentCreate_DeleteWorkflow_DN @Regression
-@document_type=DN @US=DMGS-3206
+@document_type=DN @US=DMGS-3206 @US=DMGS-2818
 Feature: Workflow for Delete Document
 
-  @TC=6827 @TC=6228 @TC=6830 @TC=2688 @TC=6815 @TC=6979
+  @TC=6768
+  Scenario: User creates a DN such that no DF exists
+    Given User will go to Document screen
+    Then User clicks on Create New Document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | DN            | PB        |
+    And User select the LEIs
+      |Prime Broker 1   |CITIGROUP INC.           |
+      |EB 1             |CITIGROUP INC.           |
+      |Client 1         |CITIGROUP INC.           |
+    Then User clicks on Next button
+    Then User validates the message
+      |No approved DF version with selected PB, EB and currency exists.|
+
+  @TC=6827 @TC=6228 @TC=6830 @TC=2688 @TC=6815 @TC=6979 @TC=6766
   Scenario: User creates a Document & validate created on(Local time) and created on (UTC time) filters
     Given User will go to Document screen
     When User clicks on Column Selection button

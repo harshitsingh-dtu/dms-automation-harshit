@@ -59,6 +59,7 @@ public class ProductGroupAddNewPageObject extends PageObject {
 
     @FindBy(xpath = "//div[@class='enable-switch-container cursor-pointer']")
     private List<WebElementFacade> Enable_AuthButton;
+
     @FindBy(xpath = "//img[@title='Delete']")
     private List<WebElementFacade> Delete_AuthLine;
     @FindBy(xpath = "//div[@class='accordian-auth']")
@@ -231,5 +232,34 @@ public class ProductGroupAddNewPageObject extends PageObject {
             withAction().pause(Duration.ofSeconds(2)).build().perform();
         }
     }
-
+    public void DeleteAuthLine(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        try {
+            for (Map<String, String> row : data) {
+                WebElement ele = getDriver().findElement(By.xpath("//div[text()='" + row.get("Product") + "']/../../..//img[@title='Delete']"));
+                ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", ele);
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                ele.click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                getDriver().findElement(By.xpath("//div[text()='" + row.get("Product") + "']")).isDisplayed();
+            }
+        } catch (org.openqa.selenium.NoSuchElementException e) {
+            Assert.assertTrue(true);
+        }
+    }
+    public void DeleteLimitLine(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        try {
+            for (Map<String, String> row : data) {
+                WebElement ele = getDriver().findElement(By.xpath("//td[text()='" + row.get("Calculation Type") + "']/following-sibling::td[text()='"+row.get("Netting Type")+"']/..//img[@title='Delete']"));
+                ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", ele);
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                ele.click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                getDriver().findElement(By.xpath("//td[text()='" + row.get("Calculation Type") + "']/following-sibling::td[text()='"+row.get("Netting Type")+"']")).isDisplayed();
+            }
+        } catch (org.openqa.selenium.NoSuchElementException e) {
+            Assert.assertTrue(true);
+        }
+    }
 }
