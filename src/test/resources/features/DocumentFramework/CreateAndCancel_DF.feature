@@ -77,6 +77,7 @@ Feature: Workflow for Create and Cancel Document FrameWork
     * User will input Exclude CLS from calculation
       | Exclude CLS |
       | No          |
+    Then User clicks on Add Limit button
     And User clicks on Save As Draft button
     Then User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document

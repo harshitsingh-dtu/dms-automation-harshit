@@ -25,6 +25,8 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
     private WebElementFacade Doctype_Action;
     @FindBy(xpath = "//input[@class='lp-copy-sel__input']")
     private WebElementFacade actingAs_Action;
+    @FindBy(xpath = "//div[@class='lp-copy-sel__indicators css-1wy0on6']//div[1]")
+    private WebElementFacade clearActingAsFilter;
     @FindBy(xpath = "//div[@class='acting-content dif']/div/div/div/input")
     private WebElementFacade Action_type;
     @FindBy(xpath = "//button[text()='Next']")
@@ -135,10 +137,6 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
             Assert.assertEquals(searched_document_id.getText(),dataTable.get("Document ID"));
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             search_document_id.clear();
-
-
-
-
         }
         catch (Exception e){
             log.info("Search functionality is not working for Document ID" + e);

@@ -41,7 +41,6 @@ public class DocumentSingleEditStep extends PageObject {
         documentPageObject.verifyDocumentText();
     }
 
-
     @When("^User set the filter expect in approval$")
     public void user_set_the_filter_expect_inapproval(DataTable table) {
         documentPageObject.check_if_filterStatus_and_type(table);

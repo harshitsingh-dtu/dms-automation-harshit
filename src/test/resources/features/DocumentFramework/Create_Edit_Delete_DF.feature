@@ -1,9 +1,9 @@
 @DocumentFramework @Regression
-@CreateNewDF @US=DMGS-3213 @US=DMGS-3210
+@CreateNewDF @US=DMGS-3213 @US=DMGS-3210 @US=DMGS-3815
 
 Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Notification
 
-  @TC=6599 @TC=6574 @TC=6576 @TC=6599 @TC=6602 @TC=6969 @TC=6973
+  @TC=6599 @TC=6574 @TC=6576 @TC=6599 @TC=6602 @TC=6969 @TC=6973 @TC=7050
   Scenario: User creates a DN DocumentFramework and approves it
     Given User is on Document Framework Page
     Then User creates a document framework through API

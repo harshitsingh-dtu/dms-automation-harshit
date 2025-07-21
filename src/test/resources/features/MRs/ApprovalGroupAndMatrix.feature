@@ -15,7 +15,6 @@ Scenario: User creates an Empty Approval Group - Dataset for TC-2683
       |group name             |
       |Automation_MR_AG_Empty_|
 
-
   Scenario: User creates an Approval Group and adds it to approval matrix - Dataset for TC-2683
     Given User is on create new approval group screen
     Then User is able to see filters of group name, organisation name, LEI, org type and next button

@@ -24,9 +24,13 @@ public class QueryBuilderColumnsStep extends PageObject {
         Assert.assertTrue(queryBuilderColumnsPageObject.verifyColumn(columns));
     }
     @And("user will select Column Values on Document listing screen")
-    public void user_will_select_LEIsfor_the_filter(DataTable table){
-        queryBuilderColumnsPageObject.filterAndSelectColumnValues(table);
+    public void user_will_select_LEIsfor_the_filter(List<String> columns){
+        queryBuilderColumnsPageObject.verifyColumn(columns);
 
+    }
+    @And("User Validates the columns are displayed on Dashboard")
+    public void user_validates_theColumn_on_Dashboard(DataTable table){
+        queryBuilderColumnsPageObject.filterAndSelectColumnValues(table);
     }
     @And("User validates DN Documents are displayed")
     public void validate_filter_result(){

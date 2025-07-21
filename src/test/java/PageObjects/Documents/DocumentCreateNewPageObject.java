@@ -35,6 +35,9 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade selectDocType;
     @FindBy(xpath = "//*[@placeholder='Select Orgtype']")
     private WebElementFacade selectActingAs;
+    @FindBy(xpath = "//div[@role='presentation']")
+    private WebElementFacade DropDownValues;
+
     @FindBy(xpath = "//*[text()='Select Prime Broker - 1']")
     private WebElementFacade selectPB1;
     @FindBy(xpath = "//*[text()='Select Client - 1']")
@@ -437,8 +440,10 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade CommitButton;
     @FindBy(xpath = "//div[@class ='auth-tenure undefined']//div[2]")
     private List<WebElementFacade> TenorValues;
+    @FindBy(xpath = "//button[contains(text(),'Submit for approval')]")
+    private WebElementFacade SubmitForApprovalButton;
 
-    //LimitValue Fields
+    //LimitLine Fields
     @FindBy(xpath = "//th[text()='Include Limit Line']")
     private WebElementFacade LimitLineHeader;
     @FindBy(xpath = "//th[text()='Calculation type']")
@@ -462,6 +467,13 @@ public class DocumentCreateNewPageObject extends PageObject {
     @FindBy(xpath = "//label[text()='Deliverable']/input")
     private WebElementFacade deliverable;
 
+    //LimitLine Values
+    @FindBy(xpath = "//th[text()='Include Limit Line']")
+    private WebElementFacade CalculationTypeValue;
+    @FindBy(xpath = "//*[text()='Limit Scope']")
+    private WebElementFacade LimitScope;
+    @FindBy(xpath = "//*[text()='Auth Scope']")
+    private WebElementFacade AuthScope;
 
     public boolean clickNewDocument(){
         createNewDocument.waitUntilVisible();
@@ -1053,8 +1065,6 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             withAction().moveToElement(excludeCLS_tab).click().sendKeys(dataTable.get("Exclude CLS")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-            addLimit_btn.waitUntilVisible().click();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.error("Unable to input Exclude CLS-->"+e);
             Assert.fail();
@@ -1522,5 +1532,63 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
         return result;
     }
-}
 
+    public void validateLimitLine(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        for (Map<String, String> dataTable : data) {
+            getDriver().findElement(By.xpath(
+                    "//*[text()='" + dataTable.get("Calculation Type") + "']" +
+                            "/following-sibling::td[text()='" + dataTable.get("Netting Type") + "']" +
+                            "/following-sibling::td[text()='" + dataTable.get("Bullion trades") + "']" +
+                            "/following-sibling::td[text()='" + dataTable.get("Delta") + "']" +
+                            "/following-sibling::td[text()='" + dataTable.get("Product Family") + "']"
+            )).isDisplayed();
+        }
+    }
+    public void validateLimitLineDeleted(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        try{
+            for (Map<String, String> dataTable : data) {
+                getDriver().findElement(By.xpath(
+                        "//*[text()='" + dataTable.get("Calculation Type") + "']" +
+                                "/following-sibling::td[text()='" + dataTable.get("Netting Type") + "']" +
+                                "/following-sibling::td[text()='" + dataTable.get("Bullion trades") + "']" +
+                                "/following-sibling::td[text()='" + dataTable.get("Delta") + "']" +
+                                "/following-sibling::td[text()='" + dataTable.get("Product Family") + "']"
+                )).isDisplayed();
+            }
+        } catch (NoSuchElementException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void validateAuthLineAdded(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        for (Map<String, String> dataTable : data) {
+            getDriver().findElement(By.xpath(
+                    "//*/text()[normalize-space(.)='" + dataTable.get("Asset Class") + " " +
+                            dataTable.get("Product Family ") + " " +
+                            dataTable.get("Product") + "']"
+            )).isDisplayed();
+        }
+    }
+    public void validateAuthLineDeleted(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        try{
+            for (Map<String, String> dataTable : data) {
+                getDriver().findElement(By.xpath(
+                        "//*/text()[normalize-space(.)='" + dataTable.get("Asset Class") + " " +
+                                dataTable.get("Product Family ") + " " +
+                                dataTable.get("Product") + "']"
+                )).isDisplayed();
+            }
+        } catch (NoSuchElementException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+}
