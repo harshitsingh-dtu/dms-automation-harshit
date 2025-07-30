@@ -63,7 +63,7 @@ public class QueryBuilderColumnsPageObject extends PageObject {
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             for (int begin = 1; begin < filter.size(); begin++) {
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
-                WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + filter.get(begin) + "']"));
+                WebElementFacade filterOnListingScreen = find(By.xpath("//*[text()='" + filter.get(begin) + "']"));
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 result= filterOnListingScreen.isDisplayed();
             }
@@ -104,7 +104,7 @@ public class QueryBuilderColumnsPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> dataTable_map : data) {
-            WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable_map.get("Column Name") + "']//input"));
+            Assert.assertTrue(find(By.xpath("//*[text()='" + dataTable_map.get("Column Name") + "']")).isVisible());
             withAction().pause(Duration.ofSeconds(2)).build().perform();
         }
     }

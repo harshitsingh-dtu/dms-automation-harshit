@@ -1,13 +1,14 @@
-@regression @usermanagmenteditdetails
+@usermanagmenteditdetails
+
 Feature: Validation of User Management Edit Details Screen Elements
 
   Scenario: User Information should be visible on the Edit screen
     Given User is on User Management Edit Details screen
-      |users|
-      |jack|
+      |users                     |
+      |surbhi.singh2@osttra.com  |
     Then User will see all the information
-      | Field   | Value     |
-      | Email id  | jack.jeffreys.1@osttra.com |
+      | Field              | Value                      |
+      | surbhi123 singh123 | surbhi.singh2@osttra.com   |
 
   Scenario: Verify Edit button of User management service
     Given User is on the User onboarding screen

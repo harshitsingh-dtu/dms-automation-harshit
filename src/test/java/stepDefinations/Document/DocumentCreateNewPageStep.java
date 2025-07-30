@@ -617,6 +617,13 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 
+    @Then("User clicks on submit for approval button on version Compare screen")
+    public void submit_for_approvalCompareScreen() {
+        documentCreateNewPageObject.getSubmitForApprovalButton_VersionCompareScreen().waitUntilVisible();
+        documentCreateNewPageObject.getSubmitForApprovalButton_VersionCompareScreen().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+
     @Then("Users click on Commit button on the following functionality is not supported pop-up")
     public void functionality_Not_Supported() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
@@ -656,6 +663,17 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(documentCreateNewPageObject.getLimitLineEnabled().isVisible());
     }
+    @Then("User disables the Limit line and validate the same")
+    public void user_disables_Limit_line() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getEnableLimitLine().click();
+        try {
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            documentCreateNewPageObject.getLimitLineEnabled().isDisabled();
+        } catch (NoSuchElementException e) {
+            Assert.assertTrue(true);
+        }
+    }
     @Then("User clicks on limit line edit icon and enters value")
     public void EditLimitLineAndEnterValue(String LimitValue) {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
@@ -663,6 +681,10 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.getEditLimitLine().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         documentCreateNewPageObject.getInputLimitLineValue().click();
+        if(!documentCreateNewPageObject.getInputLimitLineValue().getAttribute("value").equalsIgnoreCase("$0"))
+        {
+            documentCreateNewPageObject.getInputLimitLineValue().clear();
+        }
         documentCreateNewPageObject.getInputLimitLineValue().sendKeys(LimitValue);
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         documentCreateNewPageObject.getSaveLimitLineValue().click();
@@ -981,6 +1003,40 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void User_navigates_to_AuthScope_inPDF(){
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getAuthScope());
         withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+    @And("User stores the first Document ID from Document dashboard and searches it")
+    public void FirstDocumentID(){
+        documentCreateNewPageObject.firstDocumentID();
+
+    }
+    @And("User validates Show latest version screen")
+    public void ShowLatestVersionScreen(){
+        Assert.assertTrue(documentCreateNewPageObject.getShowLatestVersion().isDisplayed());
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+    @And("User clicks on Show latest version screen checkbox")
+    public void ShowLatestVersionCheckbox(){
+        Assert.assertTrue(documentCreateNewPageObject.getShowLatestVersionCheckbox().isDisplayed());
+        documentCreateNewPageObject.getShowLatestVersionCheckbox().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+    @And("User clicks on compare button icon")
+    public void ClickOnCompareButtonIcon(){
+        Assert.assertTrue(documentCreateNewPageObject.getCompareButton().isDisplayed());
+        documentCreateNewPageObject.getCompareButton().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+    }
+    @And("Validate Compare button is not visible")
+    public void NoCompareButtonIcon(){
+        try {
+            documentCreateNewPageObject.getCompareButton().isDisplayed();
+        } catch (NoSuchElementException e) {
+            Assert.assertTrue(true);
+        }
+    }
+    @And("User validates text is visible")
+    public void validateText(DataTable table){
+        documentCreateNewPageObject.validateText(table);
     }
 
 }

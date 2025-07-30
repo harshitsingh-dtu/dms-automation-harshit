@@ -1,25 +1,23 @@
 @Regression @UserManagement
-@UserManagementValidationsWorkflow @US=DMGS-4553
+@UserManagementValidationsWorkflow @US=DMGS-4553 @US=DMGS-3920 @US=DMGS-4347
 Feature: User Management validation workflows for listing screen
 
-  @TC-1369 @TC-1371 @TC-1375 @TC-1367 @1366 @TC-1365
-  Scenario: Verify User,search, values & toggle functionality for a user
+  @TC-1371 @TC-1375 @TC-1367 @1366 @TC-1365 @TC-7384 @Sanity
+  Scenario: Verify User,search, values functionality
     Given User has logged in
     When User clicks on User management
     Then User reaches the User Management screen
     When user will search in find and add user and click on Add and Verify User already exists
       |user|
-      |jack.jeffreys.1@osttra.com|
+      |surbhi.singh2@osttra.com|
     When User will search for the User
       |User|
-      |jack.jeffreys.1@osttra.com|
+      |surbhi.singh2@osttra.com|
     Then User will see all the information
-    |Name |Email ID |MobileNo |Org |
-    |Od Admin|jack.jeffreys.1@osttra.com|91 |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+    |Name              |Email ID                |MobileNo     |Org                                   |
+    |surbhi123 singh123|surbhi.singh2@osttra.com|1 6289292928 |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User can see Active in Active toggle button
     And user will be able to see update button
-    Then User should be able to able the status of toggle button
-    Then User should be able to able the status of toggle button
 
   @TC-1739
   Scenario: Edit User details screen - 4 Way
@@ -126,16 +124,34 @@ Feature: User Management validation workflows for listing screen
     And user will submit the changes
     And User reaches the User Management screen
 
-  @TC-1365
-  Scenario: Verify features on the page
+  @TC-1365 @TC-1369 @TC-7736
+  Scenario: Verify features on the page and toggle button functionality
     Given User is on the User onboarding screen
-    When User will set the organization,status,roles filters
-      | organisation  | status | roles       |
-      |OSTTRA INDIA SERVICES PRIVATE LIMITED          | Active | OSTTRA_PSUSER |
+    When User will search for the User
+      |User|
+      |surbhi.singh2@spglobal.com|
+    Then User should be able to change the status using toggle button
+    And User validates the message
+      |User Status updated to in-active |
+    Then User should be able to change the status using toggle button
+    And User validates the message
+      |User Status updated to active |
+    Then User will set the organization,status,roles filters
+      | organisation                           | status | roles         |
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED   | Active | OSTTRA_PSUSER |
     Then User validates no record found should Not be displayed
 
   @TC-7476
   Scenario: Verify that Create new User button has been removed from Users Management screen.
     Given User is on the User onboarding screen
     Then User validates Create new User button has been removed
+
+  @TC-7382
+  Scenario: Validate that on searching invalid email no record found error should appear
+    Given User is on the User onboarding screen
+    When User will search for the User
+      |User|
+      |dummy@spglobal.com|
+    And User validates text is visible
+       |No Record Found |
 

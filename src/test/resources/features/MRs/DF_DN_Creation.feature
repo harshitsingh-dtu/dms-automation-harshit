@@ -14,10 +14,10 @@ Scenario:User creates this DF for DF-DN Integration
   Then User adds General Terms via API for DN Document Framework
   Then User adds LimitScope via API for Document or Document Framework
   And user will select Column Values on Document Framework screen
-    |Column Name   |value                          |
-    |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-    |EB Name       |ACE URBAN RACE PRIVATE LIMITED |
-    |Lifecycle status    |Draft       |
+    |Column Name         |value                                 |
+    |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+    |EB Name             |ACE URBAN RACE PRIVATE LIMITED        |
+    |Lifecycle status    |Draft                                 |
   Then User clicks on edit icon
   Then User clicks on Next button
   And User validates the approval Wokflow for DN
@@ -115,8 +115,8 @@ Scenario: User creates an Enforced EDN from DocumentFramework
       | DN            | PB        |
     And User select the LEIs
       |Prime Broker 1   |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB 1             |CITIGROUP INC.       |
-      |Client 1         |3G Fund, L.P.        |
+      |EB 1             |CITIGROUP INC.                        |
+      |Client 1         |3G Fund, L.P.                         |
     Then User clicks on Next button
     Then User clicks on Auth Scope Tab
     Then User Add Asset Class, Product Family, Product to the Auth Scope
@@ -132,5 +132,6 @@ Scenario: User creates an Enforced EDN from DocumentFramework
     Then User validates the message
       |Limit scope updated successfully|
     Then User Final Preview & Submit the Document
+    Then Users click on Commit button on the following functionality is not supported pop-up
     Then User validates the message
       |Document is Approved|

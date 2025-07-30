@@ -399,7 +399,16 @@ public class DocumentSingleEditStep extends PageObject {
     public void user_performs_add_products_for_the_limit_scope_in_the_single_edit_document_and_submit() {
         documentSingleEditPageObject.getTab_limiscope().click();
     }
-
+    @Then("^User is on Limit Scope tab$")
+    public void user_is_on_LimitScopeTab() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentSingleEditPageObject.getTab_limiscope().isDisabled());
+    }
+    @Then("^User is on Auth Scope tab$")
+    public void user_is_on_AuthScopeTab() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentSingleEditPageObject.getTab_limiscope().isDisabled());
+    }
     @Then("Click on + Add currencies")
     public void click_on_add_currencies() {
         Assert.assertTrue(documentSingleEditPageObject.getAdd_currency_button().isVisible());

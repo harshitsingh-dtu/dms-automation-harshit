@@ -442,6 +442,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private List<WebElementFacade> TenorValues;
     @FindBy(xpath = "//button[contains(text(),'Submit for approval')]")
     private WebElementFacade SubmitForApprovalButton;
+    @FindBy(xpath = "//button[contains(text(),'Submit For Approval')]")
+    private WebElementFacade SubmitForApprovalButton_VersionCompareScreen;
 
     //LimitLine Fields
     @FindBy(xpath = "//th[text()='Include Limit Line']")
@@ -474,6 +476,17 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade LimitScope;
     @FindBy(xpath = "//*[text()='Auth Scope']")
     private WebElementFacade AuthScope;
+
+    @FindBy(xpath = "//*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = 'show only latest version']")
+    private WebElementFacade ShowLatestVersion;
+    @FindBy(xpath = "//*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = 'show only latest version']//input")
+    private WebElementFacade ShowLatestVersionCheckbox;
+    @FindBy(xpath = "(//table[@class='doc-table']//tbody//td[1])[1]")
+    private WebElementFacade firstDocID;
+    @FindBy(xpath = "//*[text()='Document ID']//input")
+    private WebElementFacade DocumentIDsearchBox;
+    @FindBy(xpath = "(//img[@alt='Compare'])[1]")
+    private WebElementFacade CompareButton;
 
     public boolean clickNewDocument(){
         createNewDocument.waitUntilVisible();
@@ -1590,5 +1603,15 @@ public class DocumentCreateNewPageObject extends PageObject {
             throw new RuntimeException(e);
         }
     }
+    public void firstDocumentID(){
+        withAction().moveToElement(DocumentIDsearchBox).click().sendKeys(firstDocID.getText()).pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
 
+    public void validateText(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> dataTable : data) {
+            getDriver().findElement(By.xpath("//*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '"+dataTable.get("Text").toLowerCase()+"']"));
+        }
+        }
 }
