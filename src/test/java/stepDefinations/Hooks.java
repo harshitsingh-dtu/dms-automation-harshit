@@ -57,6 +57,26 @@ public class Hooks extends PageObject {
     private static boolean globalSetupDone = false;
 
     @Before(order =1)
+    public static void globalSetup() {
+        if (!globalSetupDone) {
+            try{
+                Hooks obj = new Hooks();
+                obj.open();
+                WebElementFacade dummy = (WebElementFacade) driver.findElement(By.xpath("//input[@type='email']"));
+                String abc = dummy.getShadowRoot().toString();
+                System.out.println("Performing global setup once before all features..."+abc);
+                dummy.waitUntilVisible();
+                dummy.waitUntilClickable();
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", dummy);
+                globalSetupDone = true;
+            }
+            catch (Exception e) {
+                System.out.println("Throwing exception"+ e);
+            }
+        }
+    }
+
+    @Before(order =2)
     public void beforeHookBrowserLaunch() throws IOException {
         if(!cookiesResult)
         {
