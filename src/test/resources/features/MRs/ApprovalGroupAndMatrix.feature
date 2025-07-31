@@ -1,4 +1,4 @@
-@Global_MRs @document_type=DN
+ @document_type=DN
 @ApprovalGroupAndMatrix
 Feature: Validate one time data exists or not
 

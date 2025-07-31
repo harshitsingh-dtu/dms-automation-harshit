@@ -23,7 +23,7 @@ Feature: Workflow for Create new Approval group
     And user is redirected to second screen for new approval screen
     And User will search for the users to be added and add them
       |user|
-      |surbhi.singh2@osttra.com|
+      |hsbc.test1@testsso.osttra.com|
     And  User will submit the changes after adding users to the approval group
     And  Validates User added successfully notification and lands on approval group page
     Then User validates for the Approval group name

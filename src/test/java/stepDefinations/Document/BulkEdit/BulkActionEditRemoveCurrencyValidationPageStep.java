@@ -9,6 +9,7 @@ import io.cucumber.java.en.Then;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
 
+import javax.xml.crypto.Data;
 import java.time.Duration;
 import java.util.List;
 
@@ -54,6 +55,10 @@ public class BulkActionEditRemoveCurrencyValidationPageStep extends PageObject
     @Then("User will select acting as LEIs for edit")
     public void user_will_select_acting_as_leis_for_edit(DataTable table) {
         bulkActionEditRemoveCurrencyPageObject.selectActingAsAction(table);
+    }
+    @And("User will type into action type for edit")
+    public void user_will_Type_in_select_action_type(DataTable table) {
+        bulkActionEditRemoveCurrencyPageObject.TypeIntoActionType(table);
     }
     @And("User will select action type for edit")
     public void user_will_select_action_type_for_edit(DataTable table) {
@@ -131,6 +136,12 @@ public class BulkActionEditRemoveCurrencyValidationPageStep extends PageObject
         Assert.assertTrue(bulkActionEditRemoveCurrencyPageObject.getConfirmation_popup_yes_btn().isVisible());
         bulkActionEditRemoveCurrencyPageObject.Click_Popup_yes_button();
 
+    }
+    @Then("User enters limit value on Edit limit screen")
+    public void enterLimitValueOnEditLimitScreen(DataTable table)
+    {
+        Assert.assertTrue(bulkActionEditRemoveCurrencyPageObject.getBack_btn().isVisible());
+        bulkActionEditRemoveCurrencyPageObject.limitValueOnEditLimitScreen(table);
     }
 
 

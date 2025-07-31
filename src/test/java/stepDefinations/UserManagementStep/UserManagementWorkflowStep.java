@@ -170,7 +170,7 @@ public class UserManagementWorkflowStep extends PageObject {
         userManagementEditDetailsPageObject.clickSubmit_btn();
     }
 
-    @Then("^User should be able to able the status of toggle button$")
+    @Then("^User should be able to change the status using toggle button$")
     public void user_should_be_able_to_able_the_status_of_toggle_button(){
         userManagementPageObject.change_toggle_status();
     }

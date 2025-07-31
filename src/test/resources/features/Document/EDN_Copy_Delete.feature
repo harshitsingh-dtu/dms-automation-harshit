@@ -1,5 +1,5 @@
 @EDN_Copy_Delete @Regression
-@US=DMGS-3206 @US=DMGS-2818
+@US=DMGS-3206 @US=DMGS-2818 @US=DMGS-3484
 
 Feature: Validate Client is removed from DN edits
 
@@ -68,3 +68,66 @@ Feature: Validate Client is removed from DN edits
       |Client          |
     Then Validate No options should be displayed
     Then User clicks on Cancel button
+
+  @TC=7138 @TC=7141
+  Scenario: Validate the copy functionality for DN - Document already exists
+    Given User will go to Document screen
+    And user will select Column Values on Document listing screen
+      |Column Name                   |value                |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB-1 Legal Entity Name        |CITIGROUP INC.       |
+      |Client-1 Legal Entity Name    |3G Fund, L.P.        |
+      |Lifecycle status              |Enforced             |
+    Then User validates the Copy icon and clicks on it
+    Then User select acting as
+      | Acting As |
+      | PB        |
+    Then User validates the PB and EB values
+      |Column Name                   |value                |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB-1 Legal Entity Name        |CITIGROUP INC.       |
+    And User select the LEIs
+      |Client 1         |3G Fund, L.P.          |
+    And User validates the message
+      |Document already exists with this combination.|
+
+  @TC=7142 @TC-7144
+  Scenario: Validate the copy functionality for DN
+    Given User will go to Document screen
+    And user will select Column Values on Document listing screen
+      |Column Name                   |value                |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB-1 Legal Entity Name        |CITIGROUP INC.       |
+      |Client-1 Legal Entity Name    |3G Fund, L.P.        |
+      |Lifecycle status              |Enforced             |
+    Then User validates the Copy icon and clicks on it
+    Then User select acting as
+      | Acting As |
+      | PB        |
+    And User select the LEIs
+      |Client 1         |OSTTRA INDIA SERVICES PRIVATE LIMITED   |
+    Then User clicks on Next button
+    Then User validates the message
+      |Document copied successfully.|
+    And User clicks on Preview & Submit tab
+    Then User Final Preview & Submit the Document
+    Then User waits for some time, refreshes the page and validates the status
+
+  @TC=6938 @TC=6939
+  Scenario: Validate while editing enforced document  "Approval Workflow" option is not seen in Action type
+    Given User will go to Document screen
+    And user will select Column Values on Document listing screen
+      |Column Name                   |value                                 |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB-1 Legal Entity Name        |CITIGROUP INC.                        |
+      |Client-1 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |Lifecycle status              |Enforced                              |
+    Then User clicks on edit icon
+    And User will select acting as LEIs for edit
+      | Acting as            |
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+    And User will type into action type for edit
+      | Action type |
+      | Approval Workflow   |
+      | Enforcement Rule    |
+    And Validate No options should be displayed

@@ -122,6 +122,11 @@ public class AddNewProductGroupPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         productGroupAddNewPageObject.DeleteAll_AuthLines();
     }
+    @Then("User deletes all the auth Lines in Remove Products action")
+    public void delete_AllAuthLines() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        productGroupAddNewPageObject.DeleteAll_AuthLinesInRemoveProducts();
+    }
 
     @Then("User validate Add Auth Line is disabled")
     public void addAuthLineDisbled() {

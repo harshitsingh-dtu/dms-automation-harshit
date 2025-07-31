@@ -37,4 +37,9 @@ public class QueryBuilderColumnsStep extends PageObject {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
        Assert.assertTrue(queryBuilderColumnsPageObject.getFilterResults().getText().equalsIgnoreCase("DN"));
     }
+    @And("User validates the PB and EB values")
+    public void validate_PB_EB(DataTable table){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        queryBuilderColumnsPageObject.validateColumnValues(table);
+    }
 }

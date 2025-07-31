@@ -35,7 +35,7 @@ Feature: Edit/Copy/Delete Auth Lines in an EDN
       |Duplicate authorisation lines for|
     Then User deletes the copied line and validate the same
 
-@TC=6864 @TC=6865 @TC=6869 @TC=6989 @TC=6988 @TC=6977 @TC=7284 @TC=7026
+@TC=6864 @TC=6865 @TC=6869 @TC=6989 @TC=6988 @TC=6977 @TC=7284 @TC=7026 @TC=7033
   Scenario: Validate that User is able to edit the copied Auth Line in EDN
     Given User is on the all document screen
     And User clicks on Column Selection button

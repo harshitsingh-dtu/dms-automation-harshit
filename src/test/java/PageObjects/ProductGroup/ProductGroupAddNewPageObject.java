@@ -84,6 +84,8 @@ public class ProductGroupAddNewPageObject extends PageObject {
     private WebElementFacade SaveAsDraft_button;
     @FindBy(xpath = "//*[contains(text(),'No options')]")
     private WebElementFacade NoOptions;
+    @FindBy(xpath = "//*[text()='Yes']")
+    private WebElementFacade YesButton;
 
     public void clickProductGroupSearch_bar(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -230,6 +232,17 @@ public class ProductGroupAddNewPageObject extends PageObject {
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             deleteButton.waitUntilClickable().click();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }
+    }
+    public void DeleteAll_AuthLinesInRemoveProducts() {
+        for(WebElementFacade deleteButton : Delete_AuthLine)
+        {
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", deleteButton);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            deleteButton.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            YesButton.click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
         }
     }
     public void DeleteAuthLine(DataTable table) {

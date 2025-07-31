@@ -90,7 +90,7 @@ public class UserManagementPageObject extends PageObject {
     @FindBy(xpath="//tr//td//button[text()='Update']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade editDetails_btn;
 
-    @FindBy(xpath="//td//div//label")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    @FindBy(xpath="//td//div//label/span")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade status_btn;
 
     @FindBy(xpath = "//div[@class='no-record-found']")

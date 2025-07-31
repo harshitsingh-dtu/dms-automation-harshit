@@ -72,9 +72,9 @@ public class DocumentSingleEditPageObject extends PageObject {
     private WebElementFacade tab_enforcementrules;
     @FindBy(xpath = "//button[text()='Legal term']")
     private WebElementFacade tab_legalterms;
-    @FindBy(xpath = "//button[text()='Limit scope']")
+    @FindBy(xpath = "//button[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = 'limit scope']")
     private WebElementFacade tab_limiscope;
-    @FindBy(xpath = "//button[text()='Auth scope']")
+    @FindBy(xpath = "//button[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = 'auth scope']")
     private WebElementFacade tab_authscope;
     @FindBy(xpath = "//button[text()='Preview & Submit']")
     private WebElementFacade tab_previewandsubmit;
