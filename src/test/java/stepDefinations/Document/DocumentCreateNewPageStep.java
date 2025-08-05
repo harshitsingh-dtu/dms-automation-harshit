@@ -12,6 +12,7 @@ import org.junit.Assert;
 import org.openqa.selenium.*;
 
 import java.time.Duration;
+import java.util.HashMap;
 import java.util.List;
 
 public class DocumentCreateNewPageStep extends PageObject {
@@ -274,38 +275,33 @@ public class DocumentCreateNewPageStep extends PageObject {
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getCurrentDate_picker());
         documentCreateNewPageObject.getCurrentDate_picker().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        documentCreateNewPageObject.getDate_value().click();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getCurrentDate();
     }
     @Then("User enters the Reference date")
     public void user_enters_reference_date() {
         documentCreateNewPageObject.getReferenceDate_picker().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        documentCreateNewPageObject.getDate_value().click();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getCurrentDate();
     }
     @Then("User enters the First Issue date")
     public void user_enters_FirstIssue_date() {
         documentCreateNewPageObject.getFirstIssue_picker().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        documentCreateNewPageObject.getDate_value().click();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getCurrentDate();
     }
     @Then("User enter the Current Enforcement Time")
     public void user_enters_CurrentEnfrcmntTime() {
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getCurrentEnforcementTime_picker());
         documentCreateNewPageObject.getCurrentEnforcementTime_picker().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        documentCreateNewPageObject.getDate_value().click();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getCurrentDate();
     }
     @Then("User enters the Current Return Time")
     public void user_enters_current_ReturnTime() {
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getCurrentReturnTime_picker());
         documentCreateNewPageObject.getCurrentReturnTime_picker().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        documentCreateNewPageObject.getDate_value().click();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getCurrentDate();
     }
     @Then("User edits the bullion dates")
     public void user_edits_bullion_dates() {
@@ -333,7 +329,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User validates Notes are visible for Prime Broker and not for Client")
     public void user_Validates_Notes_for_PB() {
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getPB_Notes());
         Assert.assertTrue(documentCreateNewPageObject.getPB_Notes().isVisible());
         documentCreateNewPageObject.getPB_Notes_textarea().click();
@@ -1038,5 +1034,16 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void validateText(DataTable table){
         documentCreateNewPageObject.validateText(table);
     }
-
+    @And("User validates text is visible in preview")
+    public void validateTextInPreview(DataTable table){
+        documentCreateNewPageObject.validateTextInPreview(table);
+    }
+    @And("User validates text is NOT visible")
+    public void ValidateTextNotdisplayed(DataTable table){
+        documentCreateNewPageObject.ValidateTextNotdisplayed(table);
+    }
+    @And("User validates the Dates data on the Dashboard")
+    public void ValidateDataOnDashboard(){
+        documentCreateNewPageObject.validateDocumentData();
+    }
 }

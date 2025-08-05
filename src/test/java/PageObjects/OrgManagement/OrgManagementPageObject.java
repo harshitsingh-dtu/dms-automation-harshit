@@ -26,6 +26,7 @@ public class OrgManagementPageObject extends PageObject {
 //    }
     Actions act = new Actions(getDriver());
     String predictiveSearchBarText = "JPMORGAN CHASE & CO.";
+    String RandomCharacters ="aB3!c@D$e%F^g&H*i(J)k-L+m=N[o]{P|q;R:s'Tu<V,w>X.?y0z1A2b4C5d6E7f8G9h!I@j#K$l%M^n&O*p(Q)r-S+t=U[v]{W|x;Y:z'0A1B2C3D4E5F6G7H8I9J0K1L2M3N4O5P6Q7R8S9T0U1V2W3X4Y5Z6a7b8c9d0e1f2g3h4i5j6k7l8m8n9o0p1q2r3s4t5u6v7w8x9y0z1A2B3C4D5E6F6G7H8I9J0K1L2M3N4O5P6Q7R8S9T0U1V2W3X4Y5Z6a7b8c9d0e1f2g3h4i5j6k7l8m9n0o1p2q3r4s5t6u7v8w9x0y1z2A3B4C5D6E7F8G9H0I1J2K3L3M4N5O6P7Q8R0S1T2U3V4W5X6Y7Z8a9b0c1d2e3f4g5h6i7j8k9l0m1n2o3p4q5r6s7t8u9v0w1x2y3z4A5B6C7D8E9F0G1H2I3J4K5L6M7N8O9P0Q1R2S3T4U5V6W7X8Y9Z0a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y3z4!@#$%^&*()_+-=[]{}|;':,.<>?qwertyuiop";
 
 
     @FindBy(xpath = "//div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")
@@ -125,6 +126,24 @@ public class OrgManagementPageObject extends PageObject {
     private WebElementFacade warningYes;
     @FindBy(xpath = "//*[contains(text(),'DN Push Notification')]")
     private WebElementFacade DNPushNotifications_OrgScreen;
+    @FindBy(xpath = "//input[@type='checkbox']/..')]")
+    private WebElementFacade EnableDNPushNotifications_button;
+    @FindBy(xpath = "//*[contains(text(),'Alternate Executing Broker ID')]/following-sibling::input")
+    private WebElementFacade AlternateEB_ID;
+    @FindBy(xpath = "//*[contains(text(),'Alternate Client ID')]/following-sibling::input")
+    private WebElementFacade AlternateClient_ID;
+    @FindBy(xpath = "(//button[text()='+ Alternate ID'])[1]")
+    private WebElementFacade Alternate_ID;
+    @FindBy(xpath = "//*[@placeholder='Enter Alternate ID']")
+    private WebElementFacade Alternate_ID_textField;
+    @FindBy(xpath = "//div[@class='action-btn']/*[name()='svg'][2]")
+    private WebElementFacade clickonTickbutton;
+    @FindBy(xpath = "(//div[@class='edit-email'])[1]")
+    private WebElementFacade Alternate_ID_Value;
+    @FindBy(xpath = "(//div[@class='edit-email'])[1]/*[name()='svg']")
+    private WebElementFacade Alternate_ID_EdiIcon;
+
+
 
     public void navigateToOrganizationScreen() {
             navigation_btn.isVisible();

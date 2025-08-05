@@ -20,6 +20,10 @@ public class ApprovalMatrixCreateStep extends PageObject {
         approvalMatrixPageObject.getCreate_btn().click();
         Assert.assertTrue(approvalMatrixCreatePageObject.getCreatenewapprovalmatrix_txt().isVisible());
     }
+    @Given("User enter the org value on create approval matrix screen")
+    public void user_enter_Org_Value(DataTable table)  {
+        approvalMatrixCreatePageObject.checkiforganizationfilter_and_type(table);
+    }
     @Then("user validates and fills the organization filter,LEI filter,org type filter,doc type filter on create approval matrix screen")
     public void user_will_perform_actionsthen_user_can_see_and_able_to_fill_in_all_the_fields(DataTable table)  {
         approvalMatrixCreatePageObject.checkiforganizationfilter_and_type(table);

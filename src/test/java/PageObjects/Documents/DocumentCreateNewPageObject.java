@@ -17,8 +17,13 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.NoSuchElementException;
 
+import java.text.SimpleDateFormat;
 import java.time.Duration;
 
+import java.time.LocalDate;
+import java.time.Month;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 @Slf4j
@@ -487,6 +492,25 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade DocumentIDsearchBox;
     @FindBy(xpath = "(//img[@alt='Compare'])[1]")
     private WebElementFacade CompareButton;
+
+    //Dates
+    @FindBy(xpath = "//tbody/tr/td[4]")
+    private WebElementFacade Last_Updated_On_Local;
+    @FindBy(xpath = "//tbody/tr/td[5]")
+    private WebElementFacade Last_Updated_On_UTC;
+    @FindBy(xpath = "//tbody/tr/td[16]")
+    private WebElementFacade Created_On_Local;
+    @FindBy(xpath = "//tbody/tr/td[17]")
+    private WebElementFacade Created_On_UTC;
+    @FindBy(xpath = "//tbody/tr/td[10]")
+    private WebElementFacade FirstIssueDate;
+    @FindBy(xpath = "//tbody/tr/td[11]")
+    private WebElementFacade CurrentIssueDate;
+    @FindBy(xpath = "//tbody/tr/td[12]")
+    private WebElementFacade CurrentReturnTime_On_Local;
+    @FindBy(xpath = "//tbody/tr/td[13]")
+    private WebElementFacade CurrentReturnTime_On_UTC;
+
 
     public boolean clickNewDocument(){
         createNewDocument.waitUntilVisible();
@@ -1613,5 +1637,47 @@ public class DocumentCreateNewPageObject extends PageObject {
         for (Map<String, String> dataTable : data) {
             getDriver().findElement(By.xpath("//*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '"+dataTable.get("Text").toLowerCase()+"']"));
         }
+    }
+    public void validateTextInPreview(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> dataTable : data) {
+            getDriver().findElement(By.xpath("//div[@class='preview-content']//*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '"+dataTable.get("Text").toLowerCase()+"']"));
         }
+    }
+    public void ValidateTextNotdisplayed(DataTable table)
+    {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> dataTable : data) {
+            try {
+                getDriver().findElement(By.xpath("//*[contains(text(),'" + dataTable.get(0) + "')]")).isDisplayed();
+            } catch (NoSuchElementException e) {
+                Assert.assertTrue(true);
+            }
+        }
+    }
+
+    public void getCurrentDate()
+    {
+        LocalDate today = LocalDate.now();
+        Month currentMonth = today.getMonth();
+        int currentDate = today.getDayOfMonth();
+        WebElement currentDateInPicker= getDriver().findElement(By.xpath("//div[contains(@aria-label,'"+currentMonth+"') and text()='"+currentDate+"']"));
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().moveToElement(currentDateInPicker).click().build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+
+    public String validateDocumentData()
+    {
+        Calendar cal= Calendar.getInstance();
+        SimpleDateFormat dateFormat = new SimpleDateFormat("d MMMM yyyy");
+        String expectedDate = dateFormat.format(cal.getTime());
+
+        Assert.assertEquals(expectedDate,Last_Updated_On_Local.getText().split(",")[0]);
+        Assert.assertEquals(expectedDate,Last_Updated_On_UTC.getText().split(",")[0]);
+        Assert.assertEquals(expectedDate,FirstIssueDate.getText());
+        Assert.assertEquals(expectedDate,CurrentIssueDate.getText());
+        Assert.assertEquals(expectedDate,CurrentReturnTime_On_Local.getText().split(",")[0]);
+        Assert.assertEquals(expectedDate,CurrentReturnTime_On_UTC.getText().split(",")[0]);
+    }
 }

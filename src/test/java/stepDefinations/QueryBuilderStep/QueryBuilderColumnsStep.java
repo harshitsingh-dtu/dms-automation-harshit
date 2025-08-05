@@ -18,14 +18,15 @@ public class QueryBuilderColumnsStep extends PageObject {
         queryBuilderColumnsPageObject.getColumnsSelection_btn().waitUntilVisible().click();
     }
     @Then("User will search for column, selects it if not already selected and validates the same on Document listing screen")
-    public void user_enter_the_required_column_to_be_selected(List<String> columns) {
+    public void user_enter_the_required_column_to_be_selected(DataTable columns) {
         queryBuilderColumnsPageObject.selectSearchBar();
         queryBuilderColumnsPageObject.columnText_search(columns);
-        Assert.assertTrue(queryBuilderColumnsPageObject.verifyColumn(columns));
+        queryBuilderColumnsPageObject.validateColumnAreAdded(columns);
     }
     @And("user will select Column Values on Document listing screen")
-    public void user_will_select_LEIsfor_the_filter(List<String> columns){
+    public void user_will_select_LEIsfor_the_filter(DataTable columns){
         queryBuilderColumnsPageObject.verifyColumn(columns);
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", queryBuilderColumnsPageObject.getDocumentTitle());
 
     }
     @And("User Validates the columns are displayed on Dashboard")

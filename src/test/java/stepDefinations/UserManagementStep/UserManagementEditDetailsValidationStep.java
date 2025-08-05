@@ -30,6 +30,10 @@ public class UserManagementEditDetailsValidationStep {
     public void user_will_see_all_the_information(DataTable table)  {
         userManagementEditDetailsPageObject.userInformation(table);
     }
+    @Then("User validates all the information on User Access Page")
+    public void user_validates_information_UserAccessPage(DataTable table)  {
+        userManagementEditDetailsPageObject.userInformationInUserAccessScreen(table);
+    }
     @Then("^User can see Active in Active toggle button$")
     public void user_can_see_active_in_active_toggle_button(){
         Assert.assertTrue(userManagementEditDetailsPageObject.getActive_btn().isVisible());
