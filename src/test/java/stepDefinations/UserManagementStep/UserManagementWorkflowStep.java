@@ -72,8 +72,12 @@ public class UserManagementWorkflowStep extends PageObject {
         userManagementPageObject.organizationFilter(table);
         userManagementPageObject.statusFilter(table);
         userManagementPageObject.rolesFilter(table);
-
     }
+    @When("User searches for the role in User Access Screen")
+    public void user_seacrhesForTheRole(DataTable table) {
+        userManagementPageObject.searchRole(table);
+    }
+
     @And("User validates no record found should Not be displayed")
     public void No_record_Found_ISNOT_Displayed(){
         Assert.assertFalse(userManagementPageObject.getNoRecordFound_text().isCurrentlyVisible());
@@ -135,7 +139,6 @@ public class UserManagementWorkflowStep extends PageObject {
         Assert.assertTrue(userManagementEditDetailsPageObject.getDoctype().isVisible());
         Assert.assertTrue(userManagementEditDetailsPageObject.getSearch_LEI().isVisible());
         Assert.assertTrue(userManagementEditDetailsPageObject.getSearch_orgType().isVisible());
-
     }
 
     @And("^User is able to select Doc type from Doc type dropdown$")

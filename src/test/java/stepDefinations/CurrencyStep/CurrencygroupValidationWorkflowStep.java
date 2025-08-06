@@ -8,6 +8,7 @@ import io.cucumber.java.en.Then;
 import net.serenitybdd.core.pages.PageObject;
 import java.time.Duration;
 import org.junit.Assert;
+import org.openqa.selenium.By;
 
 import java.util.List;
 
@@ -67,4 +68,5 @@ public class CurrencygroupValidationWorkflowStep extends PageObject {
     public void update_button_is_visible_to_the_user() {
         Assert.assertTrue(currencygroupPageObject.getUpdate_btn().isVisible());
     }
+
 }

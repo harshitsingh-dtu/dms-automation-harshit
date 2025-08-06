@@ -1,9 +1,9 @@
-@document_type=4-way @orgmanagement @CRDS
-@Regression @US=4338 @US=DMGS-4570 @US=DMGS-3548 @US=DMGS-5350
+@Organisation @OrgManagementValidationWorkflow
+@Regression @US=4338 @US=4347 @US=DMGS-4570 @US=DMGS-3548 @US=DMGS-5350 @US=DMGS-4338
 
 Feature: Workflow of Organization Management Validation
 
-  @TC-1353
+  @TC-1353 @TC-7558 @Sanity
    Scenario: Verify the search functionality, where search by LEI ID
     Given User navigates to the organisation screen
     Then User searches the Organisation
@@ -82,12 +82,12 @@ Feature: Workflow of Organization Management Validation
     Then for doc type DN Org type status column should be contain three further columns Which each will have tabs Online Neutral and Lite
 
 
-  @TC1635 @TC=7582
+  @TC1635 @TC=7582 @TC-7557
   Scenario: verify bulk update to Online functionality for 4 way doc type and org type PB
     Given User will reach the Organization section
     Then User searches the Organisation
       |search_orgname|
-      |3G Fund, L.P. |
+      |BNP PARIBAS   |
     And User is on the update screen
     When Click on Org type Status for Bulk Update to Online
       |Org type|
@@ -100,7 +100,7 @@ Feature: Workflow of Organization Management Validation
     Given User will reach the Organization section
     Then User searches the Organisation
       |search_orgname|
-      |3G Fund, L.P. |
+      |BNP PARIBAS   |
     And User is on the update screen
     And Set DN doc type in update organization
     When  Click on Org type Status for Bulk Update to Online
@@ -114,7 +114,7 @@ Feature: Workflow of Organization Management Validation
     Given User will reach the Organization section
     Then User searches the Organisation
       |search_orgname|
-      |3G Fund, L.P. |
+      |BNP PARIBAS   |
     And User is on the update screen
     And  Click on Org type Status for Bulk Update to Online
       |Org type|
@@ -127,7 +127,7 @@ Feature: Workflow of Organization Management Validation
     Given User will reach the Organization section
     Then User searches the Organisation
       |search_orgname|
-      |3G Fund, L.P. |
+      |BNP PARIBAS   |
     And User is on the update screen
     And Set DN doc type in update organization
     Then Click on Org type Status for Bulk Update to Lite
@@ -142,7 +142,7 @@ Feature: Workflow of Organization Management Validation
     Given User will reach the Organization section
     Then User searches the Organisation
       |search_orgname|
-      |3G Fund, L.P. |
+      |BNP PARIBAS   |
     And User is on the update screen
     And Set Doc type filter on Organisation update screen
       |doc type|
@@ -157,7 +157,7 @@ Feature: Workflow of Organization Management Validation
     Given User will reach the Organization section
     Then User searches the Organisation
       |search_orgname|
-      |3G Fund, L.P. |
+      |BNP PARIBAS   |
     And User is on the update screen
     And Set DN doc type in update organization
     Then Click on Org type Status for Bulk Update to Lite
@@ -172,7 +172,7 @@ Feature: Workflow of Organization Management Validation
     Given User will reach the Organization section
     Then User searches the Organisation
       |search_orgname|
-      |3G Fund, L.P. |
+      |BNP PARIBAS   |
     And User is on the update screen
     Then Click on Org type Status for Bulk Update to Lite
       |Org type|
@@ -187,7 +187,7 @@ Feature: Workflow of Organization Management Validation
     Given User will reach the Organization section
     Then User searches the Organisation
       |search_orgname|
-      |3G Fund, L.P. |
+      |BNP PARIBAS   |
     And User is on the update screen
     And Click on Org type status for individual LEI to Lite
       |org type|
@@ -201,7 +201,7 @@ Feature: Workflow of Organization Management Validation
     Given User will reach the Organization section
     Then User searches the Organisation
       |search_orgname|
-      |3G Fund, L.P. |
+      |BNP PARIBAS   |
     And User is on the update screen
     And Set DN doc type in update organization
     When Search for random LEI on organisation update screen
@@ -217,7 +217,7 @@ Feature: Workflow of Organization Management Validation
     Given User will reach the Organization section
     Then User searches the Organisation
       |search_orgname|
-      |3G Fund, L.P. |
+      |BNP PARIBAS   |
     And User is on the update screen
     And Set DN doc type in update organization
     When Search for random LEI on organisation update screen
@@ -237,7 +237,7 @@ Feature: Workflow of Organization Management Validation
     Given User will reach the Organization section
     Then User searches the Organisation
       |search_orgname|
-      |3G Fund, L.P. |
+      |BNP PARIBAS   |
     And User is on the update screen
     And Set Doc type filter on Organisation update screen
       |doc type|
@@ -254,7 +254,7 @@ Feature: Workflow of Organization Management Validation
       |Address  |
     Then User searches the Organisation
       |search_orgname|
-      |3G Fund, L.P. |
+      |BNP PARIBAS   |
     And User is on the update screen
     And Validate following field is not displayed
       |Field    |

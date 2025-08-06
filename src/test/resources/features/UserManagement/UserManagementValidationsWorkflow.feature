@@ -2,7 +2,7 @@
 @UserManagementValidationsWorkflow @US=DMGS-4553 @US=DMGS-3920 @US=DMGS-4347
 Feature: User Management validation workflows for listing screen
 
-  @TC-1371 @TC-1375 @TC-1367 @1366 @TC-1365 @TC-7384 @Sanity
+  @TC-1371 @TC-1375 @TC-1367 @1366 @TC-1365 @TC-7384 @Sanity @TC=7641 @TC-7643
   Scenario: Verify User,search, values functionality
     Given User has logged in
     When User clicks on User management
@@ -124,7 +124,7 @@ Feature: User Management validation workflows for listing screen
     And user will submit the changes
     And User reaches the User Management screen
 
-  @TC-1365 @TC-1369 @TC-7736
+  @TC-1365 @TC-1369 @TC-7736 @TC-7644
   Scenario: Verify features on the page and toggle button functionality
     Given User is on the User onboarding screen
     When User will search for the User
@@ -146,7 +146,7 @@ Feature: User Management validation workflows for listing screen
     Given User is on the User onboarding screen
     Then User validates Create new User button has been removed
 
-  @TC-7382
+  @TC-7382 @TC-7647
   Scenario: Validate that on searching invalid email no record found error should appear
     Given User is on the User onboarding screen
     When User will search for the User
@@ -155,3 +155,13 @@ Feature: User Management validation workflows for listing screen
     And User validates text is visible
        |No Record Found |
 
+  @TC-7645
+  Scenario: Validate that correct details appear for newly added user at User Access page
+    Given User is on the User onboarding screen
+    When User will search for the User
+      |User|
+      |surbhi.singh2@osttra.com|
+    Then User clicks on update button
+    Then User validates all the information on User Access Page
+      |FirstName | LastName    |Email ID                |MobileNo     |Org                                   |
+      |surbhi123 | singh123     |surbhi.singh2@osttra.com|1 6289292928 |OSTTRA INDIA SERVICES PRIVATE LIMITED |

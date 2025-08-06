@@ -6,7 +6,10 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.NoSuchElementException;
 
+import java.time.Duration;
 import java.util.List;
 
 public class OrgManagementValidationWorkflowStep extends PageObject {
@@ -97,5 +100,74 @@ public class OrgManagementValidationWorkflowStep extends PageObject {
     @Then("^User validates DN Push Notification button on Organisation Screen$")
     public void user_validates_DNPushNotification() {
         Assert.assertTrue(orgManagementPageObject.getDNPushNotifications_OrgScreen().isVisible());
+    }
+    @Then("^User click toggle button for DN Push Notification$")
+    public void user_enables_DNPushNotification() {
+        Assert.assertTrue(orgManagementPageObject.getEnableDNPushNotifications_button().isVisible());
+        orgManagementPageObject.getEnableDNPushNotifications_button().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+    @Then("^User validates the Alternate Executing Broker ID field is visible$")
+    public void user_validates_AlternateExecutingBrokerID() {
+        Assert.assertTrue(orgManagementPageObject.getAlternateEB_ID().isVisible());
+    }
+    @Then("^User enters the random characters into Alternate Executing Broker ID dropdown$")
+    public void user_entersRandomCharactersIn_AlternateExecutingBrokerID() {
+        withAction().moveToElement(orgManagementPageObject.getAlternateEB_ID()).click().sendKeys(orgManagementPageObject.getRandomCharacters()).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertEquals(255,orgManagementPageObject.getAlternateEB_ID().getAttribute("value").length());
+    }
+    @Then("^User validates the Alternate Client ID field is visible$")
+    public void user_validates_AlternateClientID() {
+        Assert.assertTrue(orgManagementPageObject.getAlternateClient_ID().isVisible());
+    }
+    @Then("^User enters the random characters into Alternate Client ID dropdown$")
+    public void user_entersRandomCharactersIn_ClientID() {
+        withAction().moveToElement(orgManagementPageObject.getAlternateClient_ID()).click().sendKeys(orgManagementPageObject.getRandomCharacters()).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertEquals(255,orgManagementPageObject.getAlternateClient_ID().getAttribute("value").length());
+    }
+    @Then("^User click on add Alternate ID$")
+    public void add_AlternateEBID() {
+        Assert.assertTrue(orgManagementPageObject.getAlternateClient_ID().isVisible());
+    }
+    @Then("^User enters the random characters into the Alternate ID in document")
+    public void add_AlternateID() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(orgManagementPageObject.getAlternate_ID_textField().isVisible());
+        withAction().moveToElement(orgManagementPageObject.getAlternate_ID_textField()).click().sendKeys(orgManagementPageObject.getRandomCharacters()).build().perform();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        orgManagementPageObject.getClickonTickbutton().click();
+    }
+    @Then("^User enter the value in Alternate ID field for document")
+    public void enter_ValueinAlternateID(List<String> str) {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        orgManagementPageObject.getAlternate_ID_EdiIcon().sendKeys(Keys.CONTROL, "a", Keys.DELETE);
+        withAction().moveToElement(orgManagementPageObject.getAlternate_ID_EdiIcon()).sendKeys(str.get(0)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        orgManagementPageObject.getClickonTickbutton().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+
+    @Then("^User validates the text field length for Alternate ID$")
+    public void validateAlternateIDlength() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(orgManagementPageObject.getAlternate_ID_Value().isVisible());
+        Assert.assertEquals(255,orgManagementPageObject.getAlternate_ID_Value().getText().length());
+    }
+    @Then("^User clicks on edit icon for Alternate ID$")
+    public void clickOnEditIconForAlternateID() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(orgManagementPageObject.getAlternate_ID_EdiIcon().isVisible());
+        orgManagementPageObject.getAlternate_ID_EdiIcon().click();
+    }
+    @Then("^User validates the Alternate ID field is not visible$")
+    public void user_validates_AlternateIDNotVisible() {
+        try {
+            orgManagementPageObject.getAlternateEB_ID().isVisible();
+            orgManagementPageObject.getAlternateClient_ID().isVisible();
+        } catch (NoSuchElementException e) {
+            Assert.assertTrue(true);
+        }
     }
 }

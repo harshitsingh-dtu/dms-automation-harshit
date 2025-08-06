@@ -112,6 +112,8 @@ public class UserManagementPageObject extends PageObject {
     private WebElementFacade noRecordFound_text;
     @FindBy(xpath = "//*[contains(translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'create new user')]")
     private WebElementFacade CreateNewUser;
+    @FindBy(xpath = "//input[@placeholder='Select Role']")
+    private WebElementFacade searchRole;
 
     public void navigateToUserManagement() {
         try {
@@ -212,6 +214,19 @@ public class UserManagementPageObject extends PageObject {
         catch (Exception e){log.error("Not able to set the roles filter"+e);
             Assert.fail();}
 
+    }
+    public void searchRole(DataTable roles){
+        List<Map<String, String>> data = roles.asMaps(String.class, String.class);
+        for(Map<String,String> dataTable : data) {
+            try {
+                Assert.assertTrue(searchRole.isVisible());
+                withAction().moveToElement(searchRole).click().sendKeys(dataTable.get("Roles")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
+            } catch (Exception e) {
+                log.error("Not able to set the roles filter" + e);
+                Assert.fail();
+            }
+        }
     }
     public void checkifstatus_btn(){
         try {

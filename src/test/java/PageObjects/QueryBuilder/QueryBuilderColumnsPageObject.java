@@ -35,39 +35,58 @@ public class QueryBuilderColumnsPageObject extends PageObject {
     private WebElementFacade filterResults;
     @FindBy(xpath = "//button[@title='Close']")
     private WebElementFacade closeDropDown;
+    @FindBy(xpath = "//div[@class = 'title' and text()='Documents']")
+    private WebElementFacade DocumentTitle;
+    @FindBy(xpath = "(//div[@class='icon']/*[name()='svg'])[1]")
+    private WebElementFacade clickOnCrossIcon;
 
     public void selectSearchBar() { search_bar.waitUntilVisible().click();
     }
-    public void columnText_search(List<String> filters) {
-        try {
-            for (int begin = 1; begin < filters.size(); begin++) {
-                search_bar.clear();
-                search_bar.sendKeys(filters.get(begin));
-                withAction().pause(Duration.ofSeconds(3)).build().perform();
-                if (checkbox_search.isSelected()) {
-                    cancel_search.waitUntilVisible();
-                    withAction().moveToElement(cancel_search).click();
-                } else {
+    public void columnText_search(DataTable columns) {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        List<Map<String, String>> data = columns.asMaps(String.class, String.class);
+        for (Map<String, String> dataTable : data) {
+            search_bar.clear();
+            withAction().moveToElement(search_bar).click().sendKeys(dataTable.get("Column Name")).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            if (checkbox_search.isSelected()) {
+                clickOnCrossIcon.waitUntilVisible();
+                withAction().moveToElement(clickOnCrossIcon).click();
+            } else {
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                withAction().moveToElement(checkbox_search).click().pause(Duration.ofSeconds(2)).build().perform();
+            }
+        }
+            withAction().moveToElement(apply_search).click().pause(Duration.ofSeconds(2)).build().perform();
+     }
+    public void verifyColumn(DataTable columns) {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        List<Map<String, String>> data = columns.asMaps(String.class, String.class);
+        for (Map<String, String> dataTable_map : data) {
+            HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+            WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
+            filterOnListingScreen.click();
+            filterOnListingScreen.clear();
+            if(dataTable.get("Column Name").contains("PB") || dataTable.get("Column Name").contains("EB") || dataTable.get("Column Name").contains("Client"))
+            {
+                if(dataTable.get("value").trim().equalsIgnoreCase("A1 Fund SPC"))
+                {
+                    withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+                }
+                else {
+                    withAction().sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(3)).build().perform();
+                    WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[text()='" + dataTable.get("value") + "']"));
                     withAction().pause(Duration.ofSeconds(2)).build().perform();
-                    withAction().moveToElement(checkbox_search).click().pause(Duration.ofSeconds(2)).build().perform();
+                    valueOnListingScreen.waitUntilVisible().click();
                 }
             }
-            withAction().moveToElement(apply_search).click().pause(Duration.ofSeconds(2)).build().perform();
-        }catch (Exception e) {
-            log.error("Unable to add Column-->" + e);
-            Assert.fail();
-        }
-     }
-    public boolean verifyColumn(List<String> filter) {
-        boolean result = false;
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            for (int begin = 1; begin < filter.size(); begin++) {
-                withAction().pause(Duration.ofSeconds(2)).build().perform();
-                WebElementFacade filterOnListingScreen = find(By.xpath("//*[text()='" + filter.get(begin) + "']"));
-                withAction().pause(Duration.ofSeconds(2)).build().perform();
-                result= filterOnListingScreen.isDisplayed();
+            else {
+                withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
             }
-            return result;
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
+        }
     }
 
     public void filterAndSelectColumnValues(DataTable table)
@@ -100,6 +119,15 @@ public class QueryBuilderColumnsPageObject extends PageObject {
     }
 
     public void validateColumnValues(DataTable table)
+    {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> dataTable_map : data) {
+            Assert.assertTrue(find(By.xpath("//*[text()='" + dataTable_map.get("Column Name") + "']")).isVisible());
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }
+    }
+    public void validateColumnAreAdded(DataTable table)
     {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);

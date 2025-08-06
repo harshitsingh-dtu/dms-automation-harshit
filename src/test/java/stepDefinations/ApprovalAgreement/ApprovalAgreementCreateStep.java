@@ -13,6 +13,7 @@ import io.cucumber.java.en.When;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
+import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 
@@ -197,5 +198,8 @@ public class ApprovalAgreementCreateStep extends PageObject {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(approvalAgreementCreatePageObject.validateDate());
     }
-
+    @And("^User validates the updated org name is coming for approval agreement$")
+    public void validateOrgNameUSPRider(List<String> LEIName) {
+        Assert.assertTrue(getDriver().findElement(By.xpath("//*[text()='"+LEIName.get(0)+"']")).isDisplayed());
+    }
 }
