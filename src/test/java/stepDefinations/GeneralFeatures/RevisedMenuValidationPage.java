@@ -7,12 +7,14 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
+import java.time.Duration;
 
 public class RevisedMenuValidationPage extends PageObject {
     DocumentPageObject documentPageObject;
     @Then("Validate osttra details in bottom")
     public void Validate_osttra_details_in_bottom() {
         String bottomtext = documentPageObject.getBottomtext().getText();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertEquals("Proprietary and Confidential",bottomtext);
     }
     @Then("Validate the dashboard")
@@ -22,6 +24,7 @@ public class RevisedMenuValidationPage extends PageObject {
     @Then("Validate Env details beside X icon")
     public void Validate_Env_details_beside_X_icon() {
         String env = documentPageObject.getEnviroment().getText();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertEquals("QA",env);
     }
     @When("User is on about osttra page")

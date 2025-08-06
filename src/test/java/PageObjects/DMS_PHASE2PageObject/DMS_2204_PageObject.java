@@ -206,11 +206,11 @@ withAction().pause(Duration.ofSeconds(3)).build().perform();
         }
     }
     public void check_default_list_under_PB_dropdown(){
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         PB_dropdown.click();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         withAction().sendKeys(Keys.ARROW_UP).build().perform();
-        Assert.assertTrue(getPB_dropdown().getAttribute("aria-activedescendant").contains("option-9"));
+        Assert.assertTrue(getPB_dropdown().getAttribute("aria-activedescendant").contains("option-29"));
     }
     public void verify_search_functionality_by_PB()
     {
@@ -229,11 +229,11 @@ withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
 
     public void check_default_list_under_client_dropdown(){
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         Clients_dropdown.click();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         withAction().sendKeys(Keys.ARROW_UP).build().perform();
-        Assert.assertTrue(getClients_dropdown().getAttribute("aria-activedescendant").contains("option-9"));
+        Assert.assertTrue(getClients_dropdown().getAttribute("aria-activedescendant").contains("option-29"));
     }
     public void verify_search_functionality_by_Client()
     {

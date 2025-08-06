@@ -110,7 +110,7 @@ public class UserManagementEditDetailsPageObject extends PageObject {
     private WebElementFacade serached_addedLEI;
     @FindBy(xpath = "//div[@class='lei-org-table-container']//tbody//td[text()='Resource not available']")
     private WebElementFacade nodatafound_txt;
-    @FindBy(xpath = "//input[@id='mui-50']")
+    @FindBy(xpath = "//input[@placeholder='Select Doc Type']")
     private WebElementFacade doctype;
     @FindBy(xpath = "//button[text()='Yes']")
     private  WebElementFacade confirmation_YES_btn;
@@ -122,15 +122,19 @@ public class UserManagementEditDetailsPageObject extends PageObject {
     private WebElementFacade alert_toast;
     @FindBy(xpath = "//div[@role='presentation']")
     private WebElementFacade NoOptions;
+    @FindBy(xpath = "//button[@title='Close']")
+    private WebElementFacade closeDropDown;
 
     public void typerolemapping(DataTable rolemapping){
         List<Map<String, String>> data = rolemapping.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             roleMapping.waitUntilClickable();
             if (!selectedRole_list.getText().contains(dataTable.get("role mapping"))){
                 withAction().moveToElement(roleMapping).click().sendKeys(dataTable.get("role mapping")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();}
+                closeDropDown.click();
         }
         catch (Exception e){
             log.error("Not able to do rolemapping"+e);
@@ -237,6 +241,7 @@ public class UserManagementEditDetailsPageObject extends PageObject {
         try {
             act.moveToElement(search_orgType).pause(Duration.ofSeconds(2)).click().sendKeys(dataTable.get("Org type")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(4)).build().perform();
+            search_orgType.clear();
         }catch (Exception e){
             log.error("Not able to search org type"+e);
             Assert.fail();

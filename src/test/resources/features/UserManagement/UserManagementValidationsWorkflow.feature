@@ -21,6 +21,7 @@ Feature: User Management validation workflows for listing screen
     Then User should be able to able the status of toggle button
     Then User should be able to able the status of toggle button
 
+   #Failed due to DMGS-6048
   @TC-1739
   Scenario: Edit User details screen - 4 Way
     Given User is on the User onboarding screen
@@ -45,6 +46,7 @@ Feature: User Management validation workflows for listing screen
       |Org type|
       |EB|
 
+#Failed due to DMGS-6048
   @TC-1740 @TC-1377
   Scenario: Edit User details screen - DN
     Given User is on the User onboarding screen
@@ -69,6 +71,7 @@ Feature: User Management validation workflows for listing screen
       |Org type|
       |EB|
 
+    #Failed due to DMGS-6048
   @TC-1741 @TC-1377
   Scenario: Mapping Already exists error
     Given User is on the User onboarding screen
@@ -89,6 +92,7 @@ Feature: User Management validation workflows for listing screen
     And User is able to add the LEI Org type combination
     And User gets the Mapping already exists warning
 
+    #Failed due to DMGS-6048
   @TC=1742 @TC=2709 @TC-1616
   Scenario: Verify Removing LEIs
     Given User is on User Management Edit Details screen
@@ -96,15 +100,15 @@ Feature: User Management validation workflows for listing screen
       |jack.jeffreys.1@osttra.com|
     Then User will search for LEI org type and remove it on the user management service edit screen
       | Org LEI       |Doc Type| Org type |
-      | OSTTRA        |DN      | PB       |
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED        |DN      | PB       |
     And user will submit the changes
     And User reaches the User Management screen
     Then User will search for the User
       |User|
       |jack.jeffreys.1@osttra.com|
-    Then User clicks on update button
-    And User reaches the User Management screen
+    Then User Click on Update button and redirect to update screen
 
+    #Failed due to DMGS-6048
   @TC=1742 @TC=2709 @TC-1616
   Scenario: Verify adding of LEI
     Given User is on the User onboarding screen
@@ -138,4 +142,3 @@ Feature: User Management validation workflows for listing screen
   Scenario: Verify that Create new User button has been removed from Users Management screen.
     Given User is on the User onboarding screen
     Then User validates Create new User button has been removed
-

@@ -171,7 +171,7 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade bottomtext;
     @FindBy(xpath = "//div[text()='Dashboard']")
     private WebElementFacade Dashboard;
-    @FindBy(xpath = "//div[@class=\"environment flex qa\"]")
+    @FindBy(xpath = "//div[@class='environment flex qa']")
     private WebElementFacade enviroment;
     @FindBy(xpath = "//span[@class=\"help-text\"]")
     private WebElementFacade help;

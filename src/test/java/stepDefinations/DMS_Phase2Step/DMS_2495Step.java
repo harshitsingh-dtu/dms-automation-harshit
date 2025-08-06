@@ -55,7 +55,7 @@ public class DMS_2495Step extends PageObject {
     @And("Verify user is on bulk request screen")
     public void verifyUserIsOnBulkRequestScreen()
     {
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         Assert.assertTrue(DMS_2495.getBulk_request_screen().isVisible());
 
     }
@@ -97,6 +97,7 @@ public class DMS_2495Step extends PageObject {
     @And("Verify user is on lite user alert screen")
     public void verifyUserIsOnLiteUserAlertScreen()
     {
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
         Assert.assertTrue( DMS_2495.getLite_user_alert_screen().isVisible());
     }
 

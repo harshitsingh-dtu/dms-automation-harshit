@@ -83,7 +83,7 @@ public class DMS_2199Step extends PageObject {
     public void user_will_click_on_next_button_and_get_Success_message_then_redirected_to_edit_document_screen(){
         Assert.assertTrue(dms1571PageObject.getNext_button().isVisible());
         dms1571PageObject.getNext_button().click();
-        withAction().pause(Duration.ofSeconds(4)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         if (dms2199pageobject.getSuccessmessage().getText().contains("Document Created.")){
             Assert.assertTrue(dms2199pageobject.getSuccessmessage().getText().contains("Document Created."));
         } else {

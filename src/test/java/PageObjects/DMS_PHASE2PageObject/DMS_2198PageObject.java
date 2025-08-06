@@ -143,6 +143,9 @@ public class DMS_2198PageObject extends PageObject {
     @FindBy(xpath = "//div[@id='react-select-3-listbox']")
     private WebElementFacade searchedResult2;
 
+    @FindBy(xpath = "//div[@class='select-head select-label']")
+    private WebElementFacade searchedResult3;
+
     @FindBy(xpath = "//button[text()='Cancel']")
     private WebElementFacade cancel_btn;
 
@@ -446,10 +449,12 @@ public class DMS_2198PageObject extends PageObject {
                     skipFirst = false;
                     continue;
                 }
-                withAction().moveToElement(selectPrimeBroker).click().sendKeys(listItem).sendKeys(Keys.ARROW_DOWN).pause(Duration.ofSeconds(3)).build().perform();
-                String SearchedResultText = searchedResult.getText();
+                withAction().moveToElement(selectUSPPB).click().sendKeys(listItem).sendKeys(Keys.ARROW_DOWN).sendKeys(Keys.ENTER).pause(Duration.ofSeconds(3)).build().perform();
+                withAction().pause(Duration.ofSeconds(4)).build().perform();
+                String SearchedResultText = searchedResult3.getText();
+                withAction().pause(Duration.ofSeconds(4)).build().perform();
                 if (SearchedResultText.contains(listItem.trim())) {
-                    withAction().moveToElement(selectPrimeBroker).sendKeys(Keys.ENTER).pause(Duration.ofSeconds(1)).build().perform();
+                    log.info("Correct LEI is selected");
                 } else {
                     log.info("No options is visible");
                 }
@@ -680,10 +685,11 @@ public class DMS_2198PageObject extends PageObject {
             withAction().moveToElement(createNewTemplate_btn).click().build().perform();
             withAction().pause(Duration.ofSeconds(4)).build().perform();
             withAction().moveToElement(createDocType_dropdown).click().sendKeys(FirstDocTypeText).pause(Duration.ofSeconds(4)).sendKeys(Keys.ARROW_DOWN, Keys.ENTER).build().perform();
+            closeDropDown.click();
             withAction().pause(Duration.ofSeconds(4)).build().perform();
-            withAction().moveToElement(selectPrimeBroker).click().sendKeys(FirstPBLEIText).pause(Duration.ofSeconds(4)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            withAction().moveToElement(selectUSPPB).click().sendKeys(FirstPBLEIText).pause(Duration.ofSeconds(4)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(4)).build().perform();
-            withAction().moveToElement(selectClient).click().sendKeys(FirstClientLEIText).pause(Duration.ofSeconds(4)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            withAction().moveToElement(selectUSP_Client).click().sendKeys(FirstClientLEIText).pause(Duration.ofSeconds(4)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(4)).build().perform();
         } catch (Exception e) {
             log.error("Unable to select doc type and LEI in both PB and Client dropdown" + e);
