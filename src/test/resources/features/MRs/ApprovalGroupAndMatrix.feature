@@ -1,4 +1,4 @@
-@Global_MRs @document_type=DN
+ @document_type=DN
 @ApprovalGroupAndMatrix
 Feature: Validate one time data exists or not
 
@@ -14,7 +14,6 @@ Scenario: User creates an Empty Approval Group - Dataset for TC-2683
     And User validates for the Approval group name
       |group name             |
       |Automation_MR_AG_Empty_|
-
 
   Scenario: User creates an Approval Group and adds it to approval matrix - Dataset for TC-2683
     Given User is on create new approval group screen

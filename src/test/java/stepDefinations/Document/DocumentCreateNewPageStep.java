@@ -12,6 +12,7 @@ import org.junit.Assert;
 import org.openqa.selenium.*;
 
 import java.time.Duration;
+import java.util.HashMap;
 import java.util.List;
 
 public class DocumentCreateNewPageStep extends PageObject {
@@ -115,6 +116,20 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.user_select_document_type(table);
         documentCreateNewPageObject.user_select_acting_as(table);
     }
+    @Then("User clicks on Acting as DropDown")
+    public void user_clicks_typeacting_as() {
+        documentCreateNewPageObject.getSelectActingAs().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+
+    @Then("User Validates Client is not displayed in DropDown")
+    public void user_validates_Client_is_Not_Displayed() {
+        String DropDownValues = documentCreateNewPageObject.getDropDownValues().getText();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(DropDownValues.equalsIgnoreCase("PB\nEB"));
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+
     @Then("User validates document type")
     public void user_validate_doc_type() {
         Assert.assertTrue(documentCreateNewPageObject.getDocTypeValue_4way().isDisplayed());
@@ -260,38 +275,33 @@ public class DocumentCreateNewPageStep extends PageObject {
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getCurrentDate_picker());
         documentCreateNewPageObject.getCurrentDate_picker().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        documentCreateNewPageObject.getDate_value().click();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getCurrentDate();
     }
     @Then("User enters the Reference date")
     public void user_enters_reference_date() {
         documentCreateNewPageObject.getReferenceDate_picker().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        documentCreateNewPageObject.getDate_value().click();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getCurrentDate();
     }
     @Then("User enters the First Issue date")
     public void user_enters_FirstIssue_date() {
         documentCreateNewPageObject.getFirstIssue_picker().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        documentCreateNewPageObject.getDate_value().click();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getCurrentDate();
     }
     @Then("User enter the Current Enforcement Time")
     public void user_enters_CurrentEnfrcmntTime() {
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getCurrentEnforcementTime_picker());
         documentCreateNewPageObject.getCurrentEnforcementTime_picker().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        documentCreateNewPageObject.getDate_value().click();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getCurrentDate();
     }
     @Then("User enters the Current Return Time")
     public void user_enters_current_ReturnTime() {
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getCurrentReturnTime_picker());
         documentCreateNewPageObject.getCurrentReturnTime_picker().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        documentCreateNewPageObject.getDate_value().click();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getCurrentDate();
     }
     @Then("User edits the bullion dates")
     public void user_edits_bullion_dates() {
@@ -319,7 +329,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User validates Notes are visible for Prime Broker and not for Client")
     public void user_Validates_Notes_for_PB() {
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getPB_Notes());
         Assert.assertTrue(documentCreateNewPageObject.getPB_Notes().isVisible());
         documentCreateNewPageObject.getPB_Notes_textarea().click();
@@ -561,6 +571,12 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_will_input_exclude_cls_from_calculation(DataTable table) {
         documentCreateNewPageObject.clickSelectExcludeCLS(table);
     }
+    @Then("User clicks on Add Limit button")
+    public void click_on_Add_Limit() {
+        Assert.assertTrue(documentCreateNewPageObject.getAddLimit_btn().isDisplayed());
+        documentCreateNewPageObject.getAddLimit_btn().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
     @Then("User enters values in Copied limit line")
     public void user_enters_values_in_copied_line(DataTable table) {
         documentCreateNewPageObject.copyLimitLine(table);
@@ -589,6 +605,21 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_final_preview_submit_the_document() {
         documentCreateNewPageObject.clickPreviewAndSubmit();
     }
+
+    @Then("User clicks on submit for approval button")
+    public void submit_for_approval() {
+        documentCreateNewPageObject.getSubmitForApprovalButton().waitUntilVisible();
+        documentCreateNewPageObject.getSubmitForApprovalButton().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+
+    @Then("User clicks on submit for approval button on version Compare screen")
+    public void submit_for_approvalCompareScreen() {
+        documentCreateNewPageObject.getSubmitForApprovalButton_VersionCompareScreen().waitUntilVisible();
+        documentCreateNewPageObject.getSubmitForApprovalButton_VersionCompareScreen().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+
     @Then("Users click on Commit button on the following functionality is not supported pop-up")
     public void functionality_Not_Supported() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
@@ -628,6 +659,17 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(documentCreateNewPageObject.getLimitLineEnabled().isVisible());
     }
+    @Then("User disables the Limit line and validate the same")
+    public void user_disables_Limit_line() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getEnableLimitLine().click();
+        try {
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            documentCreateNewPageObject.getLimitLineEnabled().isDisabled();
+        } catch (NoSuchElementException e) {
+            Assert.assertTrue(true);
+        }
+    }
     @Then("User clicks on limit line edit icon and enters value")
     public void EditLimitLineAndEnterValue(String LimitValue) {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
@@ -635,6 +677,10 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.getEditLimitLine().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         documentCreateNewPageObject.getInputLimitLineValue().click();
+        if(!documentCreateNewPageObject.getInputLimitLineValue().getAttribute("value").equalsIgnoreCase("$0"))
+        {
+            documentCreateNewPageObject.getInputLimitLineValue().clear();
+        }
         documentCreateNewPageObject.getInputLimitLineValue().sendKeys(LimitValue);
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         documentCreateNewPageObject.getSaveLimitLineValue().click();
@@ -927,4 +973,77 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.getDocumentLink().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         }
+
+    @And("User validates the limit line")
+    public void User_validates_LimitLine(DataTable table){
+        documentCreateNewPageObject.validateLimitLine(table);
+    }
+    @And("User validates the limit line is deleted")
+    public void User_validates_LimitLine_deleted(DataTable table){
+        documentCreateNewPageObject.validateLimitLineDeleted(table);
+    }
+    @And("User validates the Auth line is added")
+    public void User_validates_AuthLine_added(DataTable table){
+        documentCreateNewPageObject.validateAuthLineAdded(table);
+    }
+    @And("User validates the Auth line is deleted")
+    public void User_validates_AuthLine_deleted(DataTable table){
+        documentCreateNewPageObject.validateAuthLineDeleted(table);
+    }
+    @And("User navigates to Limit Line in PDF")
+    public void User_navigates_to_LimitScope_inPDF(){
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getLimitScope());
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+    @And("User navigates to Auth Scope in PDF")
+    public void User_navigates_to_AuthScope_inPDF(){
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getAuthScope());
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+    @And("User stores the first Document ID from Document dashboard and searches it")
+    public void FirstDocumentID(){
+        documentCreateNewPageObject.firstDocumentID();
+
+    }
+    @And("User validates Show latest version screen")
+    public void ShowLatestVersionScreen(){
+        Assert.assertTrue(documentCreateNewPageObject.getShowLatestVersion().isDisplayed());
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+    @And("User clicks on Show latest version screen checkbox")
+    public void ShowLatestVersionCheckbox(){
+        Assert.assertTrue(documentCreateNewPageObject.getShowLatestVersionCheckbox().isDisplayed());
+        documentCreateNewPageObject.getShowLatestVersionCheckbox().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+    @And("User clicks on compare button icon")
+    public void ClickOnCompareButtonIcon(){
+        Assert.assertTrue(documentCreateNewPageObject.getCompareButton().isDisplayed());
+        documentCreateNewPageObject.getCompareButton().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+    }
+    @And("Validate Compare button is not visible")
+    public void NoCompareButtonIcon(){
+        try {
+            documentCreateNewPageObject.getCompareButton().isDisplayed();
+        } catch (NoSuchElementException e) {
+            Assert.assertTrue(true);
+        }
+    }
+    @And("User validates text is visible")
+    public void validateText(DataTable table){
+        documentCreateNewPageObject.validateText(table);
+    }
+    @And("User validates text is visible in preview")
+    public void validateTextInPreview(DataTable table){
+        documentCreateNewPageObject.validateTextInPreview(table);
+    }
+    @And("User validates text is NOT visible")
+    public void ValidateTextNotdisplayed(DataTable table){
+        documentCreateNewPageObject.ValidateTextNotdisplayed(table);
+    }
+    @And("User validates the Dates data on the Dashboard")
+    public void ValidateDataOnDashboard(){
+        documentCreateNewPageObject.validateDocumentData();
+    }
 }

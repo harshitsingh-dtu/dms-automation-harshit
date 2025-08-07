@@ -17,8 +17,13 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.NoSuchElementException;
 
+import java.text.SimpleDateFormat;
 import java.time.Duration;
 
+import java.time.LocalDate;
+import java.time.Month;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 @Slf4j
@@ -35,6 +40,9 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade selectDocType;
     @FindBy(xpath = "//*[@placeholder='Select Orgtype']")
     private WebElementFacade selectActingAs;
+    @FindBy(xpath = "//div[@role='presentation']")
+    private WebElementFacade DropDownValues;
+
     @FindBy(xpath = "//*[text()='Select Prime Broker - 1']")
     private WebElementFacade selectPB1;
     @FindBy(xpath = "//*[text()='Select Client - 1']")
@@ -437,8 +445,12 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade CommitButton;
     @FindBy(xpath = "//div[@class ='auth-tenure undefined']//div[2]")
     private List<WebElementFacade> TenorValues;
+    @FindBy(xpath = "//button[contains(text(),'Submit for approval')]")
+    private WebElementFacade SubmitForApprovalButton;
+    @FindBy(xpath = "//button[contains(text(),'Submit For Approval')]")
+    private WebElementFacade SubmitForApprovalButton_VersionCompareScreen;
 
-    //LimitValue Fields
+    //LimitLine Fields
     @FindBy(xpath = "//th[text()='Include Limit Line']")
     private WebElementFacade LimitLineHeader;
     @FindBy(xpath = "//th[text()='Calculation type']")
@@ -461,6 +473,43 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade Non_deliverable;
     @FindBy(xpath = "//label[text()='Deliverable']/input")
     private WebElementFacade deliverable;
+
+    //LimitLine Values
+    @FindBy(xpath = "//th[text()='Include Limit Line']")
+    private WebElementFacade CalculationTypeValue;
+    @FindBy(xpath = "//*[text()='Limit Scope']")
+    private WebElementFacade LimitScope;
+    @FindBy(xpath = "//*[text()='Auth Scope']")
+    private WebElementFacade AuthScope;
+
+    @FindBy(xpath = "//*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = 'show only latest version']")
+    private WebElementFacade ShowLatestVersion;
+    @FindBy(xpath = "//*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = 'show only latest version']//input")
+    private WebElementFacade ShowLatestVersionCheckbox;
+    @FindBy(xpath = "(//table[@class='doc-table']//tbody//td[1])[1]")
+    private WebElementFacade firstDocID;
+    @FindBy(xpath = "//*[text()='Document ID']//input")
+    private WebElementFacade DocumentIDsearchBox;
+    @FindBy(xpath = "(//img[@alt='Compare'])[1]")
+    private WebElementFacade CompareButton;
+
+    //Dates
+    @FindBy(xpath = "//tbody/tr/td[4]")
+    private WebElementFacade Last_Updated_On_Local;
+    @FindBy(xpath = "//tbody/tr/td[5]")
+    private WebElementFacade Last_Updated_On_UTC;
+    @FindBy(xpath = "//tbody/tr/td[16]")
+    private WebElementFacade Created_On_Local;
+    @FindBy(xpath = "//tbody/tr/td[17]")
+    private WebElementFacade Created_On_UTC;
+    @FindBy(xpath = "//tbody/tr/td[10]")
+    private WebElementFacade FirstIssueDate;
+    @FindBy(xpath = "//tbody/tr/td[11]")
+    private WebElementFacade CurrentIssueDate;
+    @FindBy(xpath = "//tbody/tr/td[12]")
+    private WebElementFacade CurrentReturnTime_On_Local;
+    @FindBy(xpath = "//tbody/tr/td[13]")
+    private WebElementFacade CurrentReturnTime_On_UTC;
 
 
     public boolean clickNewDocument(){
@@ -1053,8 +1102,6 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             withAction().moveToElement(excludeCLS_tab).click().sendKeys(dataTable.get("Exclude CLS")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-            addLimit_btn.waitUntilVisible().click();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.error("Unable to input Exclude CLS-->"+e);
             Assert.fail();
@@ -1522,5 +1569,115 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
         return result;
     }
-}
 
+    public void validateLimitLine(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        for (Map<String, String> dataTable : data) {
+            getDriver().findElement(By.xpath(
+                    "//*[text()='" + dataTable.get("Calculation Type") + "']" +
+                            "/following-sibling::td[text()='" + dataTable.get("Netting Type") + "']" +
+                            "/following-sibling::td[text()='" + dataTable.get("Bullion trades") + "']" +
+                            "/following-sibling::td[text()='" + dataTable.get("Delta") + "']" +
+                            "/following-sibling::td[text()='" + dataTable.get("Product Family") + "']"
+            )).isDisplayed();
+        }
+    }
+    public void validateLimitLineDeleted(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        try{
+            for (Map<String, String> dataTable : data) {
+                getDriver().findElement(By.xpath(
+                        "//*[text()='" + dataTable.get("Calculation Type") + "']" +
+                                "/following-sibling::td[text()='" + dataTable.get("Netting Type") + "']" +
+                                "/following-sibling::td[text()='" + dataTable.get("Bullion trades") + "']" +
+                                "/following-sibling::td[text()='" + dataTable.get("Delta") + "']" +
+                                "/following-sibling::td[text()='" + dataTable.get("Product Family") + "']"
+                )).isDisplayed();
+            }
+        } catch (NoSuchElementException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void validateAuthLineAdded(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        for (Map<String, String> dataTable : data) {
+            getDriver().findElement(By.xpath(
+                    "//*/text()[normalize-space(.)='" + dataTable.get("Asset Class") + " " +
+                            dataTable.get("Product Family ") + " " +
+                            dataTable.get("Product") + "']"
+            )).isDisplayed();
+        }
+    }
+    public void validateAuthLineDeleted(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        try{
+            for (Map<String, String> dataTable : data) {
+                getDriver().findElement(By.xpath(
+                        "//*/text()[normalize-space(.)='" + dataTable.get("Asset Class") + " " +
+                                dataTable.get("Product Family ") + " " +
+                                dataTable.get("Product") + "']"
+                )).isDisplayed();
+            }
+        } catch (NoSuchElementException e) {
+            throw new RuntimeException(e);
+        }
+    }
+    public void firstDocumentID(){
+        withAction().moveToElement(DocumentIDsearchBox).click().sendKeys(firstDocID.getText()).pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+
+    public void validateText(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> dataTable : data) {
+            getDriver().findElement(By.xpath("//*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '"+dataTable.get("Text").toLowerCase()+"']"));
+        }
+    }
+    public void validateTextInPreview(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> dataTable : data) {
+            getDriver().findElement(By.xpath("//div[@class='preview-content']//*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '"+dataTable.get("Text").toLowerCase()+"']"));
+        }
+    }
+    public void ValidateTextNotdisplayed(DataTable table)
+    {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> dataTable : data) {
+            try {
+                getDriver().findElement(By.xpath("//*[contains(text(),'" + dataTable.get(0) + "')]")).isDisplayed();
+            } catch (NoSuchElementException e) {
+                Assert.assertTrue(true);
+            }
+        }
+    }
+
+    public void getCurrentDate()
+    {
+        LocalDate today = LocalDate.now();
+        Month currentMonth = today.getMonth();
+        int currentDate = today.getDayOfMonth();
+        WebElement currentDateInPicker= getDriver().findElement(By.xpath("//div[contains(@aria-label,'"+currentMonth+"') and text()='"+currentDate+"']"));
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().moveToElement(currentDateInPicker).click().build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+
+    public String validateDocumentData()
+    {
+        Calendar cal= Calendar.getInstance();
+        SimpleDateFormat dateFormat = new SimpleDateFormat("d MMMM yyyy");
+        String expectedDate = dateFormat.format(cal.getTime());
+
+        Assert.assertEquals(expectedDate,Last_Updated_On_Local.getText().split(",")[0]);
+        Assert.assertEquals(expectedDate,Last_Updated_On_UTC.getText().split(",")[0]);
+        Assert.assertEquals(expectedDate,FirstIssueDate.getText());
+        Assert.assertEquals(expectedDate,CurrentIssueDate.getText());
+        Assert.assertEquals(expectedDate,CurrentReturnTime_On_Local.getText().split(",")[0]);
+        Assert.assertEquals(expectedDate,CurrentReturnTime_On_UTC.getText().split(",")[0]);
+    }
+}

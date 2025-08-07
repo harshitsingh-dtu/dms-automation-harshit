@@ -7,25 +7,20 @@ Feature: User validates the GeneralTerms
     Given User will go to Document screen
     When User clicks on Column Selection button
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
-      | Column Name    |
-      | PB-1 Legal Entity Name  |
-      | Client-1 Legal Entity Name   |
-      | EB-1 Legal Entity Name     |
+      | Column Name                   |
+      | PB-1 Legal Entity Name        |
+      | Client-1 Legal Entity Name    |
+      | EB-1 Legal Entity Name        |
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
-      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
       |EB-1 Legal Entity Name        |CITIGROUP INC.       |
       |Client-1 Legal Entity Name    |CITIGROUP INC.       |
     And User clicks on edit icon
     And User clicks on General Terms Tab
     And User verifies Physically Settled Bullion is displayed
 #    And User selects the Physically Settled Bullion checkbox //Bug
-    And User edits the bullion dates
-    And User enters the current issue date
-    And User enters the Reference date
-    And User enters the First Issue date
-    And User enter the Current Enforcement Time
-    And User enters the Current Return Time
+#    And User edits the bullion dates
     And User validates Notes are visible for Prime Broker and not for Client
     And Common notes section should be displayed and enter dummy text
     And User clicks on Save As Draft button

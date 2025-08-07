@@ -45,7 +45,11 @@ Feature: Associated Doc Count & Enforcement Rule validation
       |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |EB Name             |3G Fund, L.P.     |
       |Lifecycle status    |Approved          |
-    And User Click on edit icon then submit button
+    Then User clicks on edit icon
+    And User will select acting as LEIs for edit
+      | Acting as            |
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+    And User will click on Submit Button
     Then User validates the Associated DNs tab
     Then User clicks on enforcement rules tab for DF
     And User validates the enforcement screen

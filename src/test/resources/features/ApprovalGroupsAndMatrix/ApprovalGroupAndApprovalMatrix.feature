@@ -2,7 +2,8 @@
 @Regression
 Feature: Empty Approval group and approval matrix validations
 
-@TC-1339 @Sanity
+#Script needs to be fixed shweta - sanity pack
+@TC-1339
 Scenario: edit approval matrix and add the Approval Group - DN
     Given user is on approval matrix listing screen
     When user searches for a approval matrix and validates the results
@@ -22,7 +23,8 @@ Scenario: edit approval matrix and add the Approval Group - DN
     And user will click on Submit button of confirmation pop-up
     And user validates the approval matrix screen
 
-@TC-1747 @Sanity
+# Script Needs to be fixed Shweta - Sanity pack
+@TC-1747
 Scenario: User can remove approval groups from approval matrix
     Given user is on approval matrix listing screen
     When user searches for a approval matrix and validates the results

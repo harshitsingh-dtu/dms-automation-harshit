@@ -18,19 +18,29 @@ public class QueryBuilderColumnsStep extends PageObject {
         queryBuilderColumnsPageObject.getColumnsSelection_btn().waitUntilVisible().click();
     }
     @Then("User will search for column, selects it if not already selected and validates the same on Document listing screen")
-    public void user_enter_the_required_column_to_be_selected(List<String> columns) {
+    public void user_enter_the_required_column_to_be_selected(DataTable columns) {
         queryBuilderColumnsPageObject.selectSearchBar();
         queryBuilderColumnsPageObject.columnText_search(columns);
-        Assert.assertTrue(queryBuilderColumnsPageObject.verifyColumn(columns));
+        queryBuilderColumnsPageObject.validateColumnAreAdded(columns);
     }
     @And("user will select Column Values on Document listing screen")
-    public void user_will_select_LEIsfor_the_filter(DataTable table){
-        queryBuilderColumnsPageObject.filterAndSelectColumnValues(table);
+    public void user_will_select_LEIsfor_the_filter(DataTable columns){
+        queryBuilderColumnsPageObject.verifyColumn(columns);
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", queryBuilderColumnsPageObject.getDocumentTitle());
 
+    }
+    @And("User Validates the columns are displayed on Dashboard")
+    public void user_validates_theColumn_on_Dashboard(DataTable table){
+        queryBuilderColumnsPageObject.filterAndSelectColumnValues(table);
     }
     @And("User validates DN Documents are displayed")
     public void validate_filter_result(){
         withAction().pause(Duration.ofSeconds(3)).build().perform();
        Assert.assertTrue(queryBuilderColumnsPageObject.getFilterResults().getText().equalsIgnoreCase("DN"));
+    }
+    @And("User validates the PB and EB values")
+    public void validate_PB_EB(DataTable table){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        queryBuilderColumnsPageObject.validateColumnValues(table);
     }
 }

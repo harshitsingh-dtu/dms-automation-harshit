@@ -1,4 +1,4 @@
-@DF_DNIntegration  @Regression
+@DF_DNIntegration
 @US=DMGS-3326 @US=DMGS-3303
 
 Feature: Impact on In-Approval/Enforced EDN when DF changes
@@ -27,7 +27,7 @@ Scenario: User updates the Generic Terms dates in DF & approves it
   And User clicks on Submit for Scope Change Preview
   And User validates the DF on listing screen
 
-  @TC=6855
+  @TC=6855 @TC=7118 @TC=7122
   Scenario: User validates that General Terms date is updated silently in an In-Approval EDN
     Given User will go to Document screen
     And user will select Column Values on Document listing screen
@@ -42,7 +42,7 @@ Scenario: User updates the Generic Terms dates in DF & approves it
       | Master Agreement ISDA     |Current Date     |
       | Master Agreement Give-Up  |Current Date     |
 
-  @TC=6856
+  @TC=6856 @TC=7118
   Scenario: User updates the Generic Terms dates in another DF & approves it
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
@@ -69,7 +69,7 @@ Scenario: User updates the Generic Terms dates in DF & approves it
     And User clicks on Submit for Scope Change Preview
     And User validates the DF on listing screen
 
-  @TC=6856
+  @TC=6856 @TC=7118 @TC=7122
 #    Failing due to DMGS-5902
   Scenario: User validates that General Terms date is updated silently in an Enforced EDN
     Given User will go to Document screen

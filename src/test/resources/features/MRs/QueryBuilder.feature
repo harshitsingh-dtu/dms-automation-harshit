@@ -1,4 +1,4 @@
-@Global_MRs @document_type=4-way @QueryBuilder
+ @document_type=4-way @QueryBuilder
 Feature: Validate one time data exists or not
 
 Scenario: User creates a Add/Edit Query for Document listing screen - Dataset for @TC-1563,TC-1568,TC-1567

@@ -11,7 +11,7 @@ Feature: Validate Auth Scope Tab and Limit Scope tabs Document Framework
       | Acting As |
       | PB        |
     And User select the LEIs
-      | Prime Broker 1   |  OSTTRA               |
+      | Prime Broker 1   |  OSTTRA INDIA SERVICES PRIVATE LIMITED                |
       | EB 1             |  1355 STORM PARKWAY LLC   |
     Then User clicks on Next button
     Then User clicks on Auth Scope Tab
@@ -84,6 +84,7 @@ Scenario: Validate Limit Scope Tab on Document Framework
   * User will input Exclude CLS from calculation
     | Exclude CLS |
     | No          |
+  And User clicks on Add Limit button
   And User clicks on Save As Draft button
   And User clicks on copy icon for lines to be copied
   And User deletes the lines created

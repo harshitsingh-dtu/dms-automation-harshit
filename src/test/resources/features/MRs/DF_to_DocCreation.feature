@@ -12,9 +12,9 @@ Scenario: TC-1 - User creates a DN DocumentFramework and approves it
     Then User adds General Terms via API for DN Document Framework
     Then User adds LimitScope via API for Document or Document Framework
     And user will select Column Values on Document Framework screen
-        |Column Name   |value                |
-        |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
-        |EB Name       |CITIGROUP INC.       |
+        |Column Name   |value                                 |
+        |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+        |EB Name       |CITIGROUP INC.                        |
     Then User clicks on edit icon
     And User clicks on Auth Scope Tab
     Then User Add Asset Class, Product Family, Product to the Auth Scope
@@ -48,7 +48,6 @@ Scenario: TC-1 - User creates a DN DocumentFramework and approves it
         |XPD|
         |XPT|
     And User will submit the changes
-    And User enables Tenor
     * User will input Auth Tenor value
         | Auth Value |
         | 100        |
@@ -65,7 +64,7 @@ Scenario: TC-1 - User creates a DN DocumentFramework and approves it
         |EB Name       |CITIGROUP INC.       |
     Then User validates the Document Framework status as approved
 
-@DraftDocument
+@DraftEDN
 Scenario: TC-1 - User creates a draft document from DocumentFramework
     When User creates a document through API
     |Payload path|
@@ -121,7 +120,6 @@ Scenario: TC-2 - User creates another DN DocumentFramework and approves it
         |XPD|
         |XPT|
     And User will submit the changes
-    And User enables Tenor
     * User will input Auth Tenor value
         | Auth Value |
         | 10          |
@@ -154,7 +152,6 @@ Scenario: User creates an Approved EDN from DocumentFramework
     When User creates a document through API
         |Payload path|
         |src/test/java/resources/DocCreation_MR3.json|
-    Then User adds General Terms via API for DN Document Framework
     Then User Add Asset Class, Product Family, Product to the Auth Scope
         | Asset Class | Product Family | Product |
         | FX          | Exotic Options | Double Barrier |
@@ -171,6 +168,7 @@ Scenario: User creates an Approved EDN from DocumentFramework
     And User click on save icon for limit line
     Then User clicks on Next button
     Then User Final Preview & Submit the Document
+    Then Users click on Commit button on the following functionality is not supported pop-up
     Then User validates the message
     |Document is Approved|
 
@@ -187,3 +185,66 @@ Scenario: Creating Draft DF
         |EB 1                |ABC ARBITRAGE   |
     Then User clicks on Next button
     Then User clicks on Cancel button
+
+
+@DocumentFrameworkCreation4
+Scenario: TC-1 - User creates a DN DocumentFramework and approves it
+    Given User is on Document Framework Page
+    Then User creates a document framework through API
+        |Payload path|
+        |src/test/java/resources/DF_Creation_MR4.json|
+    Then User adds immediate enforcement rules via API for DN Document or Document Framework
+    Then User adds General Terms via API for DN Document Framework
+    Then User adds LimitScope via API for Document or Document Framework
+    And user will select Column Values on Document Framework screen
+        |Column Name   |value                                        |
+        |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED        |
+        |EB Name       |Osttra Group Ltd.                            |
+    Then User clicks on edit icon
+    And User clicks on Auth Scope Tab
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+        | Asset Class | Product Family | Product |
+        | FX          | Volatility | Volatility Swap |
+    And Click on + Add currencies
+    And User will search for the currency and select them
+        |currency list|
+        |AED|
+        |CLF|
+        |COP|
+        |CRC|
+        |ISK|
+    And User will submit the changes
+    And User enables Tenor
+    * User will input Auth Tenor value
+        | Auth Value |
+        | 3          |
+    * User will select tenor in Auth Tenor
+        | Auth Tenor |
+        | Years      |
+    And User clicks on Add Auth Line
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+        | Asset Class | Product Family | Product |
+        | FX          | Bullion        | Bullion Exotic Options,Bullion Vanilla Options,Bullion Spot or Forward|
+    And Click on + Add currencies
+    And User will search for the currency and select them
+        |currency list|
+        |XAG|
+        |XAU|
+        |XPD|
+        |XPT|
+    And User will submit the changes
+    * User will input Auth Tenor value
+        | Auth Value |
+        | 100        |
+    * User will select tenor in Auth Tenor
+        | Auth Tenor |
+        | Business Days      |
+    And User clicks on Add Auth Line
+    Then User clicks on Next button
+    And User clicks on Preview & Submit tab
+    Then User Final Preview & Submit the Document
+    And user will select Column Values on Document Framework screen
+        |Column Name   |value                                        |
+        |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED        |
+        |EB Name       |Osttra Group Ltd.                            |
+    Then User validates the Document Framework status as approved

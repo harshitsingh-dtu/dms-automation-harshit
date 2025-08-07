@@ -326,6 +326,21 @@ public class UserManagementEditDetailsPageObject extends PageObject {
             log.info("some elements are not visible");
         }
     }
+    public void userInformationInUserAccessScreen(DataTable UserInfo){
+        List<Map<String, String>> data = UserInfo.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            Assert.assertTrue(getDriver().findElement(By.xpath("////*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '"+dataTable.get("FirstName")+"']")).isDisplayed());
+            Assert.assertTrue(getDriver().findElement(By.xpath("////*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '"+dataTable.get("LastName")+"']")).isDisplayed());
+            Assert.assertTrue(getDriver().findElement(By.xpath("////*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '"+dataTable.get("Email ID")+"']")).isDisplayed());
+            Assert.assertTrue(getDriver().findElement(By.xpath("////*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '"+dataTable.get("MobileNo")+"']")).isDisplayed());
+            Assert.assertTrue(getDriver().findElement(By.xpath("////*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '"+dataTable.get("Org")+"']")).isDisplayed());
+        }catch (AssertionError e){
+            log.info("some elements are not visible");
+        }
+    }
     public void checkifaddedLEI(){
         try {
             withAction().pause(Duration.ofSeconds(2)).build().perform();

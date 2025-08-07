@@ -1,9 +1,24 @@
 @DocumentCreate_DeleteWorkflow_DN @Regression
-@document_type=DN @US=DMGS-3206
+@document_type=DN @US=DMGS-3206 @US=DMGS-2818 @US=DMGS-3377 @US=DMGS-3190
 Feature: Workflow for Delete Document
 
-  @TC=6827 @TC=6228 @TC=6830 @TC=2688 @TC=6815 @TC=6979
-  Scenario: User creates a Document & validate created on(Local time) and created on (UTC time) filters
+  @TC=6768
+  Scenario: User creates a DN such that no DF exists
+    Given User will go to Document screen
+    Then User clicks on Create New Document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | DN            | PB        |
+    And User select the LEIs
+      |Prime Broker 1   |CITIGROUP INC.           |
+      |EB 1             |CITIGROUP INC.           |
+      |Client 1         |CITIGROUP INC.           |
+    Then User clicks on Next button
+    Then User validates the message
+      |No approved DF version with selected PB, EB and currency exists.|
+
+  @TC=7143 @TC=6941 @TC=7026 @TC=7027
+  Scenario: User validates enforcement rule is read only and auth scope cannot be empty message
     Given User will go to Document screen
     When User clicks on Column Selection button
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
@@ -20,32 +35,17 @@ Feature: Workflow for Delete Document
       |Client 1         |123-57 Sanford Avenue, LLC             |
     Then User clicks on Next button
     And User is able to see approval workflow tab
+    Then User clicks on Next button
+    Then User validates the enforcement screen
+    And User validates the enforcement screen is read only
     And User clicks on General Terms Tab
     And User verifies Physically Settled Bullion is displayed
-    Then User clicks on Auth Scope Tab
-    Then User Add Asset Class, Product Family, Product to the Auth Scope
-      | Asset Class | Product Family | Product |
-      | FX          | Exotic Options | Double Barrier  |
-    And User clicks on Add Auth Line
-    Then User enables all Auth Lines
-    Then Clicks on ExpandAll button
-    Then User selects the Settlement type
-      |Non Deliverable|
-    Then User clicks on Save As Draft button
+    Then User clicks on Preview & Submit tab
+    Then User clicks on submit for approval button
     Then User validates the message
-      |There is a mismatch in settlement type and selected currencies in product group|
-    And User clicks on Cancel button
-    Then User applies filter of the current date for CreatedOn Local Time
-    And user will select Column Values on Document listing screen
-      |Column Name                   |value                       |
-      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                       |
-      |EB-1 Legal Entity Name        |3G Fund, L.P.               |
-      |Client-1 Legal Entity Name    |123-57 Sanford Avenue, LLC  |
-    And user validates the document is created
-    Then User applies filter of the current date for CreatedOn UTC Time
-    And user validates the document is created
+      |Auth Scope can not be empty|
 
-  @TC=6831 @TC=6832 @TC=6833 @TC=6834
+  @TC=6831 @TC=6832 @TC=6833 @TC=6834 @TC=7026
   Scenario: User creates an Add/Edit Query for CreatedOn Local & UTC Time
     Given User is on the all document screen
     And User will click on the Add Edit query button
@@ -63,17 +63,126 @@ Feature: Workflow for Delete Document
     And validates query is applied successfully
     And user validates the document is created
 
+  @TC=7026 @TC=6827 @TC=6228 @TC=6830 @TC=2688 @TC=6815 @TC=6979 @TC=6766
+  Scenario: Validate created on(Local time) and created on (UTC time) filters and toast message when Limit scope is empty
+    Given User will go to Document screen
+    And user will select Column Values on Document listing screen
+      |Column Name                   |value                            |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                            |
+      |EB-1 Legal Entity Name        |3G Fund, L.P.                    |
+      |Client-1 Legal Entity Name    |123-57 Sanford Avenue, LLC       |
+      |Document Status               |Draft                            |
+    Then User clicks on edit icon
+    Then User clicks on Next button
+    Then User clicks on Auth Scope Tab
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+      | Asset Class | Product Family | Product |
+      | FX          | Exotic Options | Double Barrier  |
+    And Click on + Add currencies
+    And User will search for the currency and select them
+      |currency list|
+      |AED|
+      |CAD|
+      |DJF|
+    And User will submit the changes
+    And User clicks on Add Auth Line
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+      | Asset Class | Product Family | Product |
+      | FX          | Bullion        | Bullion Vanilla Options|
+    And Click on + Add currencies
+    And User will search for the currency and select them
+      |currency list|
+      |XAG|
+      |XAU|
+      |XPD|
+      |XPT|
+    And User will submit the changes
+    And User clicks on Add Auth Line
+    Then User enables all Auth Lines
+    Then Clicks on ExpandAll button
+    Then User selects the Settlement type
+      |Non Deliverable|
+    Then User clicks on Save As Draft button
+    Then User validates the message
+      |There is a mismatch in settlement type and selected currencies in product group|
+    Then User selects the Settlement type
+      |Deliverable|
+    Then User clicks on Save As Draft button
+    Then User clicks on Preview & Submit tab
+    Then User clicks on submit for approval button
+    Then User validates the message
+      |Limit Scope can not be empty|
+    And User clicks on Cancel button
+    Then User applies filter of the current date for CreatedOn Local Time
+    And user will select Column Values on Document listing screen
+      |Column Name                   |value                       |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                       |
+      |EB-1 Legal Entity Name        |3G Fund, L.P.               |
+      |Client-1 Legal Entity Name    |123-57 Sanford Avenue, LLC  |
+    And user validates the document is created
+    Then User applies filter of the current date for CreatedOn UTC Time
+    And user validates the document is created
+
+ @TC=7028 @TC=7035 @TC=7036 @TC=7037 @TC=7038 @TC=7040 @TC=7041 @TC=7146
+  Scenario: Validate no toast message when both authorisation scope and position limits added prior to submission for approval.
+    Given User will go to Document screen
+    And user will select Column Values on Document listing screen
+      |Column Name                   |value                            |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                            |
+      |EB-1 Legal Entity Name        |3G Fund, L.P.                    |
+      |Client-1 Legal Entity Name    |123-57 Sanford Avenue, LLC       |
+      |Document Status               |Draft                            |
+    Then User clicks on edit icon
+    Then User clicks on Next button
+    Then User clicks on Limit Scope
+     * User will input Calculation Type
+       | Calculation Type |
+       | NOP              |
+     * User will input Netting Type
+       | Netting Type |
+       | Greater L/S  |
+     Then User enter Bullion Trades in Limit Scope
+       |Exclude Metals|
+     * User will input Delta
+       | Delta |
+       | No    |
+     * User will input Product family
+       | Product Family |
+       | Cash           |
+     Then User clicks on Add Limit button
+     Then User clicks on Preview & Submit tab
+     Then User clicks on submit for approval button
+     Then User validates the message
+       |The following functionality is not supported in CreditLink|
+     Then User validates the message
+       |NOP and DSL calculations are based on forward rates (defaults to spot).|
+     Then User validates the message
+       |Currency authorization for exotic options.|
+     Then User validates the message
+       |Bullion products are considered as regular FX products for credit calculations.|
+     Then User clicks on Cancel button
+     Then User clicks on submit for approval button
+     And Users click on Commit button on the following functionality is not supported pop-up
+     Then User validates the message
+       |Document is Approved|
+    Then User waits for some time, refreshes the page and validates the status
+
 @ResetData
-    Scenario: User is deleted the document
+    Scenario: User is Terminates the document
       Given User will go to Document screen
       And user will select Column Values on Document listing screen
         |Column Name                   |value                            |
         |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                            |
         |EB-1 Legal Entity Name        |3G Fund, L.P.                    |
         |Client-1 Legal Entity Name    |123-57 Sanford Avenue, LLC       |
-      And User will click on delete icon from action column for the document
+        |Document Status               |Enforced                         |
+      And User will click on terminate icon
+      And User will select acting as LEIs for edit
+        | Acting as            |
+        | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      And Click on Yes button
       Then User validates the message
-            |Document is deleted|
+        |Document is terminated|
 
     @Sanity
     Scenario: Validate delete functionality for DN
@@ -91,10 +200,10 @@ Feature: Workflow for Delete Document
     And User clicks on Cancel button
       When User clicks on Column Selection button
       And User will search for column, selects it if not already selected and validates the same on Document listing screen
-        | Column Name    |
-        | PB-1 Legal Entity Name  |
+        | Column Name                  |
+        | PB-1 Legal Entity Name       |
         | Client-1 Legal Entity Name   |
-        |   EB-1 Legal Entity Name|
+        | EB-1 Legal Entity Name       |
     And user will select Column Values on Document listing screen
       |Column Name                   |value             |
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED             |

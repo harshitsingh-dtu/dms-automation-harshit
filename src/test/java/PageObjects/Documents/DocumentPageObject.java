@@ -192,7 +192,8 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade submit_button;
     @FindBy(xpath="//button[text()='Approval Workflow']")
     private WebElementFacade ApprovalWorkflowTab;
-
+    @FindBy(xpath="//label[@class='csm_checkbox']/input")
+    private WebElementFacade ShowLatestVersion;
 
 
     public void checkTitle(){

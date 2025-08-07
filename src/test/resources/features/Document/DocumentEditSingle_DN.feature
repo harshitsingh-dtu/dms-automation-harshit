@@ -1,4 +1,4 @@
-@Regression @US=3162
+@Regression @US=DMGS-3162 @US=DMGS-2818
 @singleedit
 
 Feature: Validating workflow for Single Edit Documents
@@ -6,12 +6,12 @@ Feature: Validating workflow for Single Edit Documents
   @TC=1726 @TC=1598 @TC=2140 @TC=1749 @TC=1712
   Scenario: Verify if edit action is enabled for documents
     Given User is on the all document screen
-#    And User clicks on Column Selection button
-#    And User will search for column, selects it if not already selected and validates the same on Document listing screen
-#      | Column Name    |
-#      | PB-1 Legal Entity Name  |
-#      | Client-1 Legal Entity Name   |
-#      | EB-1 Legal Entity Name     |
+    And User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name    |
+      | PB-1 Legal Entity Name  |
+      | Client-1 Legal Entity Name   |
+      | EB-1 Legal Entity Name     |
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
@@ -28,7 +28,7 @@ Feature: Validating workflow for Single Edit Documents
       |Document Type|
       | FX, BULLION|
     Then User validates the PB,EB and Client on edit screen
-      |PB     |EB           |Client|
+      |PB                                    |EB            |Client        |
       |OSTTRA INDIA SERVICES PRIVATE LIMITED |CITIGROUP INC.|CITIGROUP INC.|
     Then User validates the tabs on edit screen
 #    Then User performs approval workflow for the Single edit document and submit
@@ -39,14 +39,15 @@ Feature: Validating workflow for Single Edit Documents
     Then User clicks on Limit Scope
     And User will be able to See all the Information like all dropdowns and buttons
 
-  @TC=6897 @TC=6898
+  @TC=6897 @TC=6898 @TC=6771 @TC=6940
   Scenario: Verify the enforcement screen functionality for a draft DN
     Given User is on the all document screen
     And user will select Column Values on Document listing screen
-      |Column Name                   |value                |
-      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
-      |EB-1 Legal Entity Name        |3G Fund, L.P.        |
-      |Client-1 Legal Entity Name    |3G Fund, L.P.        |
+      |Column Name                   |value                                 |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB-1 Legal Entity Name        |3G Fund, L.P.                         |
+      |Client-1 Legal Entity Name    |3G Fund, L.P.                         |
+      |Document Status               |Draft                                 |
     Then User clicks on edit icon
     Then User clicks on Next button
     Then User validates the enforcement screen
@@ -63,6 +64,7 @@ Feature: Validating workflow for Single Edit Documents
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
       |EB-1 Legal Entity Name        |3G Fund, L.P.        |
       |Client-1 Legal Entity Name    |3G Fund, L.P.        |
+      |Document Status               |Draft                |
     Then User clicks on edit icon
     And User clicks on Auth Scope Tab
     And Validate following field is not displayed

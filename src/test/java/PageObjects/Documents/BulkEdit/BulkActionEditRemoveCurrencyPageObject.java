@@ -25,6 +25,8 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
     private WebElementFacade Doctype_Action;
     @FindBy(xpath = "//input[@class='lp-copy-sel__input']")
     private WebElementFacade actingAs_Action;
+    @FindBy(xpath = "//div[@class='lp-copy-sel__indicators css-1wy0on6']//div[1]")
+    private WebElementFacade clearActingAsFilter;
     @FindBy(xpath = "//div[@class='acting-content dif']/div/div/div/input")
     private WebElementFacade Action_type;
     @FindBy(xpath = "//button[text()='Next']")
@@ -63,6 +65,8 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
 
     @FindBy(xpath =" //button[text()='Submit for approval']")
     private WebElementFacade submit_for_approval_btn;
+    @FindBy(xpath ="//*[text()='Action type']/..//button[@title='Clear']")
+    private WebElementFacade CrossButton;
 
     @FindBy(xpath =" //button[text()='Cancel']")
     private WebElementFacade cancel_btn;
@@ -74,6 +78,9 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
     private WebElementFacade Confirmation_popup_no_btn;
     @FindBy(xpath ="//button[text()='Yes']")
     private WebElementFacade Confirmation_popup_yes_btn;
+    @FindBy(xpath ="//tbody//tr//td[3]//input")
+    private WebElementFacade LimitValue;
+
 
     public void clickOnBulkActionEditButton(){
         edit_btn.click();
@@ -93,14 +100,28 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
     }
     public void selectActingAsAction(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try{
-            actingAs_Action.waitUntilVisible();
-            withAction().moveToElement(actingAs_Action).click().sendKeys(dataTable.get("Acting as")).pause(Duration.ofSeconds(2)).build().perform();
-            withAction().sendKeys(Keys.ARROW_DOWN,Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-        }catch (Exception e){
-            log.info("Unable to select Acting As LEIs" + e);
+        for(Map<String,String> dataTable : data){
+            try{
+                actingAs_Action.waitUntilVisible();
+                withAction().moveToElement(actingAs_Action).click().sendKeys(dataTable.get("Acting as")).pause(Duration.ofSeconds(2)).build().perform();
+                withAction().sendKeys(Keys.ARROW_DOWN,Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            }catch (Exception e){
+                log.info("Unable to select Acting As LEIs" + e);
+            }
+        }
+    }
+
+    public void TypeIntoActionType(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for(Map<String,String> dataTable : data){
+            try{
+                Action_type.waitUntilVisible();
+                withAction().moveToElement(Action_type).click().sendKeys(dataTable.get("Action type")).pause(Duration.ofSeconds(2)).build().perform();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                CrossButton.waitUntilVisible().click();
+            }catch (Exception e){
+                log.info("Unable to select Acting As LEIs" + e);
+            }
         }
     }
 
@@ -135,10 +156,6 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
             Assert.assertEquals(searched_document_id.getText(),dataTable.get("Document ID"));
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             search_document_id.clear();
-
-
-
-
         }
         catch (Exception e){
             log.info("Search functionality is not working for Document ID" + e);
@@ -246,7 +263,14 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
     public void Click_Popup_yes_button() {
         Confirmation_popup_yes_btn.click();
     }
+    public void limitValueOnEditLimitScreen(DataTable table)
+    {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for(Map<String,String> dataTable : data)
+            {
+                withAction().moveToElement(LimitValue).click().sendKeys(dataTable.get("Limit Value")).pause(Duration.ofSeconds(2)).build().perform();
+            }
 
-
+    }
 }
 
