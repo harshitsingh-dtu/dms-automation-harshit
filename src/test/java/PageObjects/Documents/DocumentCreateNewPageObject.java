@@ -1667,7 +1667,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 
-    public String validateDocumentData()
+    public void validateDocumentData()
     {
         Calendar cal= Calendar.getInstance();
         SimpleDateFormat dateFormat = new SimpleDateFormat("d MMMM yyyy");
