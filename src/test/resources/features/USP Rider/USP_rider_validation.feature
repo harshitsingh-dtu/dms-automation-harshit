@@ -3,13 +3,13 @@
 Feature: Validation of USP rider creation
 
   @TC-2286
-  Scenario: Validate default value of Client dropdown should be 10
+  Scenario: Validate default value of Client dropdown should be 30
     Given Click on USP rider template tab under Groups & Template tab
     Then Verify Client dropdown default list
 
 
   @TC-2288
-  Scenario: Validate default value of PB dropdown should be 10
+  Scenario: Validate default value of PB dropdown should be 30
     Given Click on USP rider template tab under Groups & Template tab
     Then Verify PB dropdown default list
 
@@ -90,6 +90,7 @@ Feature: Validation of USP rider creation
     And Click on USP rider template tab under Groups & Template tab
     Then Verify elements on USP rider template listing screen
 
+    #Failed due to DMGS-6350
   @TC-2346 @TC-2611 @TC-2622
   Scenario: Validate PB Client USP Rider Template combinations are visible for New 4 Way Document
     Given User clicks on Create New Document
@@ -142,6 +143,7 @@ Feature: Validation of USP rider creation
     And Verify user is on Impacted Documents screen
     And Verify Apply USP template functionality
 
+    #Failed Due to DMGS-6065
   @TC-2372
   Scenario:	Verify hyperlink on impacted documents drawer
     Given User is on document screen
@@ -152,6 +154,7 @@ Feature: Validation of USP rider creation
     When Verify user is on Impacted Documents screen
     Then Verify hyperlink on Impacted Documents screen
 
+    #Failed Due to DMGS-6065
   @TC-2374
   Scenario:	Verify version compare pop-up elements
     Given User is on document screen
@@ -197,7 +200,6 @@ Feature: Validation of USP rider creation
     And Select Apply USP Rider from Document Action dropdown
     Then Verify only Apply USP Rider is present under action type column
 
-
 #  @TC-2727 @TC-6165  @Sanity
   Scenario:Verify update journey when clicked Yes on pop-up after submit button -Bulk Request Screen
     Given User is on document screen
@@ -209,9 +211,7 @@ Feature: Validation of USP rider creation
     And select impacted document
     And Click on Apply button on Impacted Documents screen
     And Verify user is on lite user alert screen
-    And Click on Submit button on lite user alert screen
     Then Verify user is on bulk request screen
-
 
   @Sanity @TC-2596 @TC-2594 @TC-5912
   Scenario:Verify USP rider update functionality - Enforced Document
@@ -251,6 +251,7 @@ Feature: Validation of USP rider creation
       |Document Status               |Draft                           |
     And User deletes the 4 Way document if it exists
 
+    #Failed due to DMGS-5907
   @TC-2591
   Scenario:Verify USP rider update functionality
     Given Click on USP rider template tab under Groups & Template tab

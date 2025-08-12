@@ -120,7 +120,7 @@ public class UserManagementPageObject extends PageObject {
             withAction().pause(Duration.ofSeconds(10)).build().perform();
             navigation_btn.waitUntilVisible().isVisible();
             navigation_btn.click();
-            withAction().pause(Duration.ofSeconds(4)).build().perform();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
             usermanagement_btn.waitUntilVisible().isVisible();
             withAction().moveToElement(usermanagement_btn).click().pause(Duration.ofSeconds(3)).build().perform();
             log.info("Clicked on user management button");
@@ -251,7 +251,7 @@ public class UserManagementPageObject extends PageObject {
         try {
             editDetails_btn.waitUntilClickable();
             editDetails_btn.click();
-            withAction().pause(Duration.ofSeconds(5)).build().perform();}
+            withAction().pause(Duration.ofSeconds(6)).build().perform();}
         catch (Exception e){log.error("Not able to reach Edit screen -->"+e);
             Assert.fail();}
     }
@@ -277,7 +277,7 @@ public class UserManagementPageObject extends PageObject {
         for (int user=1;user<users.size();user++){
             search_added_Users.waitUntilVisible();
             search_added_Users.clear();
-            withAction().moveToElement(search_added_Users).click().sendKeys(users.get(user)).pause(Duration.ofSeconds(5)).build().perform();
+            withAction().moveToElement(search_added_Users).click().sendKeys(users.get(user)).pause(Duration.ofSeconds(6)).build().perform();
             getJavascriptExecutorFacade().executeScript("window.scrollBy(-100,0)");
             searched_added_Users.waitUntilVisible();
             log.info(searched_added_Users.getText().trim());

@@ -14,21 +14,20 @@ Feature: Validation of User Management Edit Details Screen Elements
     Given User is on the User onboarding screen
     When User will search for the User
       |User|
-      |jack|
+      |jack.jeffreys.1@osttra.com |
     And User will reach on the Edit Details screen
     Then User can see role mapping,LEI,Org type actions
 
   Scenario: verify active button on user service Edit screen
     Given User is on User Management Edit Details screen
       |users|
-      |jack|
+      |jack.jeffreys.1@osttra.com |
     Then User can see Active in Active toggle button
-
 
   Scenario: User should be able to see all the LEI's
     Given User is on User Management Edit Details screen
       |users|
-      |jack|
+      |jack.jeffreys.1@osttra.com |
     When User will search lei on the screen Org LEI
       |Org LEI|
       |CITIGROUP INC.|
@@ -37,51 +36,63 @@ Feature: Validation of User Management Edit Details Screen Elements
       |Client|
     Then User should get a list of LEI's
 
+    #Failed Due to DMGS-6048
   Scenario: User will be able to Edit Details of a LEI
     Given User is on the User onboarding screen
     When User will search for the User
       | User        |
-      |jack|
+      |jack.jeffreys.1@osttra.com |
     And User will reach on the Edit Details screen
     Then User will perform role mapping,Doc type,LEI,Org type actions
       |role mapping|Doc Type|LEI|Org type|
-      |4W_ORG_USER|4 Way|OSTTRA INDIA SERVICES PRIVATE LIMITED |PB|
+      |4W Org View Only|4 Way|OSTTRA INDIA SERVICES PRIVATE LIMITED |PB|
     And user will submit the changes
 
   Scenario: Verify role mapping dropdown on user management service edit screen
     Given User is on the User onboarding screen
     And User will search for the User
-      |jack|
+      | User       |
+      |jack.jeffreys.1@osttra.com |
     And User will reach on the Edit Details screen
     Then User is able to see role mapping dropdown
     And User is able to assign a role
       |role mapping|
-      |4W_ORG_USER|
+      |4W Org View Only|
     And User is able to remove a role
       |role mapping|
-      |4W_ORG_USER|
+      |4W Org View Only|
     And user will submit the changes
 
   Scenario: Verify remove role mapping dropdown on user management service edit screen
     Given User is on the User onboarding screen
-    When User will set the organization,status,roles filters
-      | organisation        | status | roles       |
-      |OSTTRA INDIA SERVICES PRIVATE LIMITED  | Active | 4W_ORG_USER |
     And User will search for the User
       | User       |
-      | jack |
+      | jack.jeffreys.1@osttra.com |
+    And User will reach on the Edit Details screen
+    Then User is able to see role mapping dropdown
+    And User is able to assign a role
+      |role mapping|
+      |4W Org View Only|
+    And user will submit the changes
+    Then User will set the organization,status,roles filters
+      | organisation        | status | roles       |
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED  | Active | 4W Org View Only |
+    And User will search for the User
+      | User       |
+      | jack.jeffreys.1@osttra.com |
     And User will reach on the Edit Details screen
     Then User is able to see role mapping dropdown
     And User is able to remove a role
       |role mapping|
-      |4W_ORG_USER|
+      |4W Org View Only|
     And user will submit the changes
 
+    #Failed Due to DMGS-6048
   Scenario: verify LEI/Org type mapping on user management service Edit screen
     Given User is on the User onboarding screen
     And User will search for the User
       |User|
-      |jack|
+      |jack.jeffreys.1@osttra.com |
     And User will reach on the Edit Details screen
     Then User checks LEIs,Doc Type and Orgtype dropdowns
     And User is able to select Doc type from Doc type dropdown
@@ -100,7 +111,5 @@ Feature: Validation of User Management Edit Details Screen Elements
     Given User is on the User onboarding screen
     When User will search for the User
       |User|
-      |jack|
+      |jack.jeffreys.1@osttra.com |
     Then corresponding information of user will be visible on the screen
-
-
