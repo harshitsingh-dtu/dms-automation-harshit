@@ -106,6 +106,9 @@ public class ProfileDetailsPageObject extends PageObject {
     @FindBy(xpath = "//div[@class='helpline-list']")
     private WebElementFacade HelplineList;
 
+    @FindBy(xpath = "//li[text()=\"Reset Password\"]")
+    private WebElementFacade ResetPassword;
+
 
 
     public void clickProfileButton(){
@@ -162,11 +165,11 @@ public class ProfileDetailsPageObject extends PageObject {
         try{
             Assert.assertTrue(ProfileDetailsTab.isVisible());
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-            Assert.assertTrue(ResetPasswordTab.isVisible());
+            Assert.assertFalse(ResetPasswordTab.isVisible());
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             Assert.assertTrue(HelpSupportTab.isVisible());
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-            log.info("All three tabs are visible");
+            log.info("ProfileDetailsTab and HelpSupportTab are visible and ResetPasswordTab is removed");
         }
         catch (Exception e){
             log.info("Something is missing among three");
@@ -280,6 +283,25 @@ public class ProfileDetailsPageObject extends PageObject {
         }
         catch(Exception e){
             log.error("Unable to validate help & support screen");
+        }
+    }
+
+    public void validateResetPassword(){
+        try {
+            Assert.assertFalse(ResetPassword.isVisible());
+        }
+        catch(Exception e){
+            log.error("Unable to validate the reset password");
+        }
+    }
+
+    public void clickProfileButtonOnly(){
+        try {
+            Profileicon.waitUntilVisible();
+            Profileicon.click();
+        }
+        catch(Exception e){
+            log.error("Unable to click on Profile ICon");
         }
     }
 }
