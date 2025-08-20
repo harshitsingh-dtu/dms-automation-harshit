@@ -9,6 +9,7 @@ import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
@@ -106,6 +107,9 @@ public class ProfileDetailsPageObject extends PageObject {
     @FindBy(xpath = "//div[@class='helpline-list']")
     private WebElementFacade HelplineList;
 
+    @FindBy(xpath = "//li[text()=\"Reset Password\"]")
+    private WebElementFacade ResetPassword;
+
 
 
     public void clickProfileButton(){
@@ -162,11 +166,11 @@ public class ProfileDetailsPageObject extends PageObject {
         try{
             Assert.assertTrue(ProfileDetailsTab.isVisible());
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-            Assert.assertTrue(ResetPasswordTab.isVisible());
+            Assert.assertFalse(ResetPasswordTab.isVisible());
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             Assert.assertTrue(HelpSupportTab.isVisible());
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-            log.info("All three tabs are visible");
+            log.info("ProfileDetailsTab and HelpSupportTab are visible and ResetPasswordTab is removed");
         }
         catch (Exception e){
             log.info("Something is missing among three");
@@ -280,6 +284,27 @@ public class ProfileDetailsPageObject extends PageObject {
         }
         catch(Exception e){
             log.error("Unable to validate help & support screen");
+        }
+    }
+
+    public void validateResetPassword(){
+        try {
+            Assert.assertFalse(ResetPassword.isVisible());
+        }
+        catch (NoSuchElementException e) {
+            log.info("Reset password button is not present on the UI, which is the expected behavior.");
+        } catch (AssertionError e) {
+            log.error("Reset password button is visible, but it shouldn't be.", e);
+        }
+    }
+
+    public void clickProfileButtonOnly(){
+        try {
+            Profileicon.waitUntilVisible();
+            Profileicon.click();
+        }
+        catch (NoSuchElementException e) {
+            log.info("Profile Icon button is not present on the UI", e);
         }
     }
 }

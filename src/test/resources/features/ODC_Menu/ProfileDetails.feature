@@ -31,3 +31,10 @@ Feature: Validation of Profile Details features/functionality
     Then User clicks on the Help and Support Tab
     And Validate the Help and Support Screen
 
+  @DMGS-5887
+  Scenario: Validate the Reset Password is removed from profile dropdown
+    Given User has logged in using the credentials
+    Then User clicks on the profile button only
+    And Validate the Reset Password is removed
+
+

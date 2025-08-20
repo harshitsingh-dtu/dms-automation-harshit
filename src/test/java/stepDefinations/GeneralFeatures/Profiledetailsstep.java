@@ -87,5 +87,15 @@ public class Profiledetailsstep extends PageObject{
     public void Validate_the_Help_and_Support_Screen(){
         profileDetailsPageObject.validateHelpSupportScreen();
     }
+
+    @And("Validate the Reset Password is removed")
+    public void validateTheResetPasswordIsRemoved() {
+        profileDetailsPageObject.validateResetPassword();
+    }
+
+    @Then("User clicks on the profile button only")
+    public void userClicksOnTheProfileButtonOnly() {
+        profileDetailsPageObject.clickProfileButtonOnly();
+    }
 }
 
