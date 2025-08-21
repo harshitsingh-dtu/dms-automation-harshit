@@ -43,4 +43,20 @@ public class QueryBuilderColumnsStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         queryBuilderColumnsPageObject.validateColumnValues(table);
     }
+    @And("Search for fund name")
+    public void Search_for_fund_name(DataTable table){
+        queryBuilderColumnsPageObject.SearchFund(table);
+    }
+    @And("User clicks on Client-2 Funds fund count")
+    public void user_clicks_on_fund_count() {
+        queryBuilderColumnsPageObject.ClientFund();
+    }
+    @And("Validate No Funds appear if fund is not added")
+    public void validates_no_funds() {
+        queryBuilderColumnsPageObject.NoFundsVisible();
+    }
+    @And("User validate the Fund count")
+    public void validates_funds_count() {
+        Assert.assertTrue(queryBuilderColumnsPageObject.getFundCountValue().getText().equalsIgnoreCase("1"));
+    }
 }

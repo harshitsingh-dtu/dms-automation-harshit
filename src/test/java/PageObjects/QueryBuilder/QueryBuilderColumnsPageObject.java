@@ -2,6 +2,7 @@ package PageObjects.QueryBuilder;
 
 import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.When;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
@@ -39,6 +40,15 @@ public class QueryBuilderColumnsPageObject extends PageObject {
     private WebElementFacade DocumentTitle;
     @FindBy(xpath = "(//div[@class='icon']/*[name()='svg'])[1]")
     private WebElementFacade clickOnCrossIcon;
+    @FindBy(xpath = "//input[@placeholder='Search']/ancestor::div//th[text()='Client-2 Funds']")
+    private WebElementFacade FundSearch;
+    @FindBy(xpath = "//button[@class='funds-count link']")
+    private WebElementFacade FundCount;
+    @FindBy(xpath = "//button[@class ='funds-count ' and text()='No Funds']")
+    private WebElementFacade NoFunds;
+    @FindBy(xpath = "//button[@class ='funds-count link' and text()='1']")
+    private WebElementFacade FundCountValue;
+
 
     public void selectSearchBar() { search_bar.waitUntilVisible().click();
     }
@@ -135,5 +145,28 @@ public class QueryBuilderColumnsPageObject extends PageObject {
             Assert.assertTrue(find(By.xpath("//*[text()='" + dataTable_map.get("Column Name") + "']")).isVisible());
             withAction().pause(Duration.ofSeconds(2)).build().perform();
         }
+    }
+    public void ClientFund(){
+        FundCount.waitUntilClickable();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        FundCount.click();
+    }
+    public void SearchFund(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
+        try {
+            withAction().moveToElement(FundSearch).click().sendKeys(dataTable.get("value")).build().perform();
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
+        }catch (Exception e){
+            log.error("Unable to search the Fund"+e);
+            Assert.fail();
+        }
+}
+    public void NoFundsVisible(){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(NoFunds.isVisible());
     }
 }

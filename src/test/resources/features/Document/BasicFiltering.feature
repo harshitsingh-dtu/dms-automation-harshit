@@ -101,3 +101,47 @@ Feature: Workflow for Basic filtering of Document page
 #    And User is able to type into Document actions filter
 #      |filter |
 #      |EDIT APPROVAL WORKFLOW|
+
+@US=DMGS-5909 @TC-8067 @TC-8068 @TC-8069 @TC-8070 @TC-8071 @TC-8072 @TC-8074 @TC-8075
+  Scenario: Validate Client-2 Funds filter and Fund value
+    Given User is on Document Page
+    When User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name    |
+      | Client-2 Funds  |
+    Then Search for document version
+      |document version ID|
+      |4W-253830-A-001|
+    And Search for fund name
+      | Column Name    | value               |
+      | Client-2 Funds | 1355 STORM PARKWAY LLC  |
+    And User validate the Fund count
+    And User clicks on Client-2 Funds fund count
+    Then User validates the added funds
+      |Funds      |Value|
+      |LEI Name   |1355 STORM PARKWAY LLC|
+      |LEI ID     |9845008BSEED6B1A9984|
+   And Refresh web page
+   Then Search for document version
+    |document version ID|
+    |4W-424781-A-001|
+   And Validate No Funds appear if fund is not added
+
+  @US=DMGS-5909 @TC-8071
+  Scenario: Validate Query filter for Client-2 Funds
+    Given User is on Document Page
+    And User will click on the Add Edit query button
+    And User will be redirected to Add Edit query screen
+    When User gives the unique query name on Add Edit screen
+      |query name|
+      |Client-2 Fund|
+    And User clicks on Add query block
+    And User selects the field operator and value
+      |field            |operator|value |
+      |Client-2 Funds  |IS     |1355 STORM PARKWAY LLC |
+    Then User clicks on save and apply
+    And User clicks on Client-2 Funds fund count
+    Then User validates the added funds
+      |Funds      |Value|
+      |LEI Name   |1355 STORM PARKWAY LLC|
+      |LEI ID     |9845008BSEED6B1A9984|
