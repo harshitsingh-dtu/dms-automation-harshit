@@ -178,7 +178,7 @@ public class QueryBuilderPageObject extends PageObject {
             withAction().moveToElement(AddEdit_Documentfield).click().sendKeys(dataTable.get("field")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             AddEdit_Documentoperator.waitUntilVisible();
             withAction().moveToElement(AddEdit_Documentoperator).click().sendKeys(dataTable.get("operator")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-            if((dataTable.get("field").equalsIgnoreCase("Document Version ID")) ||(dataTable.get("field").equalsIgnoreCase("Limit Value"))||(dataTable.get("field").equalsIgnoreCase("Document ID")) )
+            if((dataTable.get("field").equalsIgnoreCase("Document Version ID")) ||(dataTable.get("field").equalsIgnoreCase("Limit Value"))||(dataTable.get("field").equalsIgnoreCase("Document ID"))||(dataTable.get("field").equalsIgnoreCase("Client-2 Funds")) )
             {
                 withAction().moveToElement(AddEdit_DocumentIDValue).click().sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             }
@@ -195,6 +195,7 @@ public class QueryBuilderPageObject extends PageObject {
             else {
                 withAction().moveToElement(AddEdit_Documentvalue).click().sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             }
+
         }catch (Exception e) {
             log.error("Unable to make query"+e);
         }
