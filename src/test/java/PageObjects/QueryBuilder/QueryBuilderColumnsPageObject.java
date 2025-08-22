@@ -147,6 +147,8 @@ public class QueryBuilderColumnsPageObject extends PageObject {
         }
     }
     public void ClientFund(){
+        WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + ("Client-2 Funds")+"']//input"));
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
         FundCount.waitUntilClickable();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         FundCount.click();

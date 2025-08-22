@@ -109,9 +109,16 @@ Feature: Workflow for Basic filtering of Document page
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
       | Column Name    |
       | Client-2 Funds  |
-    Then Search for document version
-      |document version ID|
-      |4W-253830-A-001|
+      | PB-1 Legal Entity Name  |
+      | PB-2 Legal Entity Name  |
+      | Client-1 Legal Entity Name   |
+      | Client-2 Legal Entity Name   |
+  And user will select Column Values on Document listing screen
+    |Column Name                   |value                |
+    |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
+    |Client-1 Legal Entity Name    |CITIGROUP INC.       |
+    |PB-2 Legal Entity Name        |CITIGROUP INC.       |
+    |Client-2 Legal Entity Name    |3G Fund, L.P.              |
     And Search for fund name
       | Column Name    | value               |
       | Client-2 Funds | 1355 STORM PARKWAY LLC  |
@@ -122,9 +129,12 @@ Feature: Workflow for Basic filtering of Document page
       |LEI Name   |1355 STORM PARKWAY LLC|
       |LEI ID     |9845008BSEED6B1A9984|
    And Refresh web page
-   Then Search for document version
-    |document version ID|
-    |4W-424781-A-001|
+   And user will select Column Values on Document listing screen
+    |Column Name                   |value                |
+    |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
+    |Client-1 Legal Entity Name    |CITIGROUP INC.       |
+    |PB-2 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED       |
+    |Client-2 Legal Entity Name    |CITIGROUP INC.              |
    And Validate No Funds appear if fund is not added
 
   @US=DMGS-5909 @TC-8071
