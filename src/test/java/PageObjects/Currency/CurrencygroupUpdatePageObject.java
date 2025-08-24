@@ -23,10 +23,10 @@ import java.util.Map;
 @Data
 public class CurrencygroupUpdatePageObject extends PageObject {
     Actions act=new Actions(getDriver());
-    @FindBy(xpath ="//div[@class='currency-card']//input")
+    @FindBy(xpath ="//div[@class='input-search']//input")
     private WebElementFacade searchSelectCurrency;
 
-    @FindBy(xpath ="(//div[@class='card  pink-icon' or @class='card  '])[1]")
+    @FindBy(xpath ="(//*[@class='card  pink-icon' or @class='card  '])[1]")
     private WebElementFacade searchedCurrency;
 
 
@@ -104,6 +104,7 @@ public class CurrencygroupUpdatePageObject extends PageObject {
             if (searchedCurrency.isVisible()){
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 searchedCurrency.click();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
             }
             else {
                 Assert.assertTrue(currency_nodata.isVisible());

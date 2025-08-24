@@ -22,6 +22,7 @@ public class CurrencygroupValidationWorkflowStep extends PageObject {
 
     @Given("User is on the Currency screen")
     public void user_is_on_the_currency_screen(){
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
         currencygroupPageObject.navigateToCurrencyscreen();
         currencygroupPageObject.checkifonCurrencygrpscreen();
     }
