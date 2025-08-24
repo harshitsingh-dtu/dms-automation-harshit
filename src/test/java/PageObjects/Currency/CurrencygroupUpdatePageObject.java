@@ -33,7 +33,7 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     @FindBy(xpath ="//div[contains(@class,'filter')]//input[contains(@placeholder,'Search currencies')]")
     private WebElementFacade searchRemoveCurrency;
 
-    @FindBy(xpath ="//div[contains(@class,'card card-select')]")
+    @FindBy(xpath ="//*[contains(@class,'card card-select')]")
     private WebElementFacade searchedRemoveCurrency;
     @FindBy(xpath = "//input[@placeholder='Currencies Group']")
     private WebElementFacade searchCurrencyName;
@@ -152,9 +152,9 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     public void remove_the_currency_after_searching_them(List<String> remove_currencyList){
 
         for (int begin=1;begin<remove_currencyList.size();begin++){
-            searchRemoveCurrency.waitUntilVisible();
-            searchRemoveCurrency.clear();
-            searchRemoveCurrency.type(remove_currencyList.get(begin));
+            searchSelectCurrency.waitUntilVisible();
+            searchSelectCurrency.clear();
+            searchSelectCurrency.type(remove_currencyList.get(begin));
             if (searchedRemoveCurrency.isVisible()){
                 withAction().pause(Duration.ofSeconds(3)).build().perform();
                 searchedRemoveCurrency.click();
