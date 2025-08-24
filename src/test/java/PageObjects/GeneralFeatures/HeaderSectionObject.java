@@ -1,19 +1,14 @@
 package PageObjects.GeneralFeatures;
 
-import com.google.common.collect.Maps;
-import io.cucumber.datatable.DataTable;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
+import net.thucydides.core.annotations.findby.By;
 import org.junit.Assert;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
-
-import java.time.Duration;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 @Slf4j
 @Data
@@ -31,6 +26,15 @@ public class HeaderSectionObject extends PageObject {
     private WebElementFacade HelpSection;
     @FindBy(xpath = "//img[@alt='logo']")
     private WebElementFacade Applogo;
+    private WebElement searchText;
+    @FindBy(xpath = "//ul[@class='support-list']/li[1]//a")
+    private WebElementFacade mail;
+    @FindBy(xpath = "//ul[@class='support-list']/li[2]//a")
+    private WebElementFacade web;
+    @FindBy(xpath = "//button[@class='osttra-modal-close']")
+    private WebElementFacade closeIcon;
+    @FindBy(xpath = "//*[text()='FX-support@osttra.com']")
+    private WebElementFacade supportEmail;
 
     public void validateEnv(){
         env.waitUntilVisible();
@@ -51,5 +55,10 @@ public class HeaderSectionObject extends PageObject {
     public void validateHelpSection(){
         HelpSection.waitUntilVisible();
         Assert.assertTrue(HelpSection.isDisplayed());
+    }
+    public void clickOnTExt(String text){
+        searchText = getDriver().findElement(By.xpath("//*[text() = '"+text+"']"));
+        Assert.assertTrue(searchText.isDisplayed());
+        searchText.click();
     }
 }
