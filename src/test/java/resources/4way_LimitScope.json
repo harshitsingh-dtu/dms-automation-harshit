@@ -15,6 +15,6 @@
         "error": false,
         "isEnabled": true,
         "bullionTrades": "INCLUDE_METALS",
-        "limitValue": 0
+        "limitValue": 999999999
     }
 ]
