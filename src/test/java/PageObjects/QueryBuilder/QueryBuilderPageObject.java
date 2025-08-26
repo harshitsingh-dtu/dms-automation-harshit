@@ -88,10 +88,10 @@ public class QueryBuilderPageObject extends PageObject {
     private WebElementFacade currenciesTab;
     @FindBy(xpath = "//button[text()='Currencies pair']")
     private WebElementFacade currenciesPairTab;
-    @FindBy(xpath = "//div[text()='Available currencies']")
-    private WebElementFacade AvailableCurrencies;
-    @FindBy(xpath = "//div[text()='Selected currencies']")
-    private WebElementFacade selectedCurrencies;
+    @FindBy(xpath = "//div[text()='All currencies']")
+    private WebElementFacade AllCurrencies;
+    @FindBy(xpath = "//div[text()='Both - Deliverable & Non Deliverable']")
+    private WebElementFacade BothCurrencies;
     @FindBy(xpath = "//h4[text()='Limit Scope']")
     private WebElementFacade limitScope;
     @FindBy(xpath = "//label[text()='Calculation type']")
@@ -248,9 +248,11 @@ public class QueryBuilderPageObject extends PageObject {
         authCurrencies.waitUntilVisible();
         currenciesTab.waitUntilVisible();
         currenciesPairTab.waitUntilVisible();
-        AvailableCurrencies.waitUntilVisible();
-        selectedCurrencies.waitUntilVisible();
+        AllCurrencies.waitUntilVisible();
+        BothCurrencies.waitUntilVisible();
         //Limit Scope
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", calculationTypeLabel);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         calculationTypeLabel.waitUntilVisible();
         calculationType.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();

@@ -23,17 +23,17 @@ import java.util.Map;
 @Data
 public class CurrencygroupUpdatePageObject extends PageObject {
     Actions act=new Actions(getDriver());
-    @FindBy(xpath ="//div[@class='currency-card']//input")
+    @FindBy(xpath ="//div[@class='input-search']//input")
     private WebElementFacade searchSelectCurrency;
 
-    @FindBy(xpath ="(//div[@class='card  pink-icon' or @class='card  '])[1]")
+    @FindBy(xpath ="(//*[@class='card  pink-icon' or @class='card  '])[1]")
     private WebElementFacade searchedCurrency;
 
 
     @FindBy(xpath ="//div[contains(@class,'filter')]//input[contains(@placeholder,'Search currencies')]")
     private WebElementFacade searchRemoveCurrency;
 
-    @FindBy(xpath ="//div[contains(@class,'card card-select')]")
+    @FindBy(xpath ="//*[contains(@class,'card card-select')]")
     private WebElementFacade searchedRemoveCurrency;
     @FindBy(xpath = "//input[@placeholder='Currencies Group']")
     private WebElementFacade searchCurrencyName;
@@ -104,6 +104,7 @@ public class CurrencygroupUpdatePageObject extends PageObject {
             if (searchedCurrency.isVisible()){
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 searchedCurrency.click();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
             }
             else {
                 Assert.assertTrue(currency_nodata.isVisible());
@@ -151,9 +152,9 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     public void remove_the_currency_after_searching_them(List<String> remove_currencyList){
 
         for (int begin=1;begin<remove_currencyList.size();begin++){
-            searchRemoveCurrency.waitUntilVisible();
-            searchRemoveCurrency.clear();
-            searchRemoveCurrency.type(remove_currencyList.get(begin));
+            searchSelectCurrency.waitUntilVisible();
+            searchSelectCurrency.clear();
+            searchSelectCurrency.type(remove_currencyList.get(begin));
             if (searchedRemoveCurrency.isVisible()){
                 withAction().pause(Duration.ofSeconds(3)).build().perform();
                 searchedRemoveCurrency.click();

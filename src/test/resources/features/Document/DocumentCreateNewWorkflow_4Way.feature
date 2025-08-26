@@ -5,13 +5,13 @@ Feature: Workflow for Create New Document
 @TC=2482 @TC=2495 @TC=2498 @TC=1748 @TC=6248 @TC-6778
 Scenario: User creates a 4way document and enforce it
     Given User is on Document Page
-    When User clicks on Column Selection button
-    And User will search for column, selects it if not already selected and validates the same on Document listing screen
-      | Column Name    |
-      | PB-1 Legal Entity Name  |
-      | PB-2 Legal Entity Name  |
-      | Client-1 Legal Entity Name   |
-      | Client-2 Legal Entity Name   |
+#    When User clicks on Column Selection button
+#    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+#      | Column Name    |
+#      | PB-1 Legal Entity Name  |
+#      | PB-2 Legal Entity Name  |
+#      | Client-1 Legal Entity Name   |
+#      | Client-2 Legal Entity Name   |
     Then User creates a document through API
       |Payload path|
       |src/test/java/resources/DocCreation_4way.json|
@@ -214,20 +214,24 @@ Scenario: User copies the above document.
     Then User select document type,acting as
       | Document Type | Acting As |
       | 4 Way         | PB        |
-    When User select unique parties as Client1,PrimeBroker2
-      | Clients 1    | Prime Broker 2 |
-      |AURIOLUS FINVEST PRIVATE LIMITED |  Datavail Corporation    |
+    Then User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
+      | Prime Broker 1                       | Clients 1                       | Prime Broker 2                   |Clients 2           |
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |AURIOLUS FINVEST PRIVATE LIMITED | AURIOLUS FINVEST PRIVATE LIMITED |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     Then User clicks on Next button
     And User clicks on Cancel button
     When User clicks on Column Selection button
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
-      | Column Name    |
-      | PB-2 Legal Entity Name  |
+      | Column Name                  |
+      | PB-1 Legal Entity Name       |
+      | PB-2 Legal Entity Name       |
       | Client-1 Legal Entity Name   |
+      | Client-2 Legal Entity Name   |
     And user will select Column Values on Document listing screen
-      |Column Name                   |value             |
-      |PB-2 Legal Entity Name        |Datavail Corporation            |
-      |Client-1 Legal Entity Name    |AURIOLUS FINVEST PRIVATE LIMITED|
+      |Column Name                   |value                                       |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED       |
+      |Client-1 Legal Entity Name    |AURIOLUS FINVEST PRIVATE LIMITED            |
+      |PB-2 Legal Entity Name        |AURIOLUS FINVEST PRIVATE LIMITED            |
+      |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED       |
     And User click on delete button
     Then User validates the message
       |Document is deleted|

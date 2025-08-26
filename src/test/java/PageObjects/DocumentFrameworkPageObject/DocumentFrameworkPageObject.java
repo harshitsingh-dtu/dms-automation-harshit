@@ -516,7 +516,9 @@ public class DocumentFrameworkPageObject extends PageObject {
                 Assert.assertTrue(foramendment_immediateRadio.isVisible());
                 foramendment_immediateRadio.waitUntilClickable().click();
             }else if (dataTable.get("For amendment").equalsIgnoreCase(foramendment_ScheduleRadio.getText())) {
-                withAction().pause(Duration.ofSeconds(3)).build().perform();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", foramendment_ScheduleRadio);
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
                 Assert.assertTrue(foramendment_ScheduleRadio.isVisible());
                 foramendment_ScheduleRadio.waitUntilClickable().click();
                 withAction().pause(Duration.ofSeconds(3)).build().perform();
