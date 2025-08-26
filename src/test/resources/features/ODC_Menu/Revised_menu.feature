@@ -22,3 +22,14 @@ Feature: Validate Revised side menu
     When User validates the Messages in header section
     And User validates the User Details in header section
     Then User validates the Help in header section
+
+  Scenario: Validate Customer Support Url and email
+    Given User has logged in using the credentials
+    Then User clicks on "Help"
+    Then User clicks on "About OSTTRA"
+    And Verify mail and web are hyperlinks
+    Then Click on close icon
+    Then User clicks on "OSTTRA INDIA SE..."
+    Then User clicks on "View Profile"
+    Then User clicks on "Help & Support"
+    And Verify the email mentioned is hyperlink

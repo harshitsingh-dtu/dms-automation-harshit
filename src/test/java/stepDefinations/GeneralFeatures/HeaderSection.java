@@ -1,8 +1,10 @@
 package stepDefinations.GeneralFeatures;
 
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import net.serenitybdd.core.pages.PageObject;
 import PageObjects.GeneralFeatures.HeaderSectionObject;
+import org.junit.Assert;
 
 public class HeaderSection extends PageObject {
     HeaderSectionObject HeaderSection;
@@ -33,5 +35,26 @@ public class HeaderSection extends PageObject {
     public void validate_Help_Section()
     {
         HeaderSection.validateHelpSection();
+    }
+    @Then("User clicks on {string}")
+    public void userClicksOn(String text) {
+        HeaderSection.clickOnTExt(text);
+    }
+
+    @And("Verify mail and web are hyperlinks")
+    public void verifyMailAndWebAreHyperlinks() {
+        Assert.assertEquals(HeaderSection.getWeb().getTagName(),"a");
+        Assert.assertEquals(HeaderSection.getMail().getTagName(),"a");
+    }
+
+    @Then("Click on close icon")
+    public void clickOnCloseIcon() {
+        Assert.assertTrue(HeaderSection.getCloseIcon().isClickable());
+        HeaderSection.getCloseIcon().click();
+    }
+
+    @And("Verify the email mentioned is hyperlink")
+    public void verifyTheEmailMentionedIsHyperlink() {
+        Assert.assertEquals(HeaderSection.getSupportEmail().getTagName(),"a");
     }
 }
