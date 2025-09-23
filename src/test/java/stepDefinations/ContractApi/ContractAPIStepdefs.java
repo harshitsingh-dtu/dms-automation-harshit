@@ -49,7 +49,6 @@ public class ContractAPIStepdefs {
 
         List<Map<String, String>> rows = dataTable.asMaps(String.class, String.class);
 
-        // Loop through each row and perform the validation.
         for (Map<String, String> row : rows) {
             String jsonPath = row.get("jsonPath");
             String dataType = row.get("dataType");
@@ -64,34 +63,5 @@ public class ContractAPIStepdefs {
                     fail("Unsupported response source in step definition: " + response);
             }
         }
-
-//        List<Map<String, String>> rows = dataTable.asMaps(String.class, String.class);
-//
-//        // Parse the JSON ONCE before the loop
-//        JsonNode rootNode;
-//        ObjectMapper objectMapper = new ObjectMapper();
-//
-//        switch (response.toUpperCase()) {
-//            case "EMAIL":
-//                try {
-//                    rootNode = objectMapper.readTree(responseFromEmail.asString());
-//                } catch (Exception e) {
-//                    fail("Failed to parse JSON from 'EMAIL' response: " + e.getMessage());
-//                    return;
-//                }
-//                break;
-//            default:
-//                fail("Unsupported response source in step definition: " + response);
-//                return; // Exit if source is unsupported
-//        }
-//
-//        // Loop through each row and perform the validation using the parsed rootNode.
-//        for (Map<String, String> row : rows) {
-//            String jsonPath = row.get("jsonPath");
-//            String dataType = row.get("dataType");
-//            contractApiPageObject.validateJsonKeyAndItsType(rootNode, jsonPath, dataType); // Pass rootNode now
-//        }
-
     }
-
 }

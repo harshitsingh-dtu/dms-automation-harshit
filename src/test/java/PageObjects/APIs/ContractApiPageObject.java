@@ -332,17 +332,10 @@ public class ContractApiPageObject extends PageObject {
         }
     }
 
-    /**
-     * Converts a dot-notation path to a JSON Pointer path (e.g., "a.b" -> "/a/b").
-     */
     private String convertPathToJsonPointer(String dotPath) {
         if (dotPath == null || dotPath.isEmpty()) {
             return "";
         }
         return "/" + dotPath.replace('.', '/');
     }
-
-
 }
-
-
