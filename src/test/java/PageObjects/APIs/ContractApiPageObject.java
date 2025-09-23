@@ -2,9 +2,9 @@ package PageObjects.APIs;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import io.cucumber.datatable.DataTable;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 import lombok.Data;
@@ -30,7 +30,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static com.ibm.icu.impl.Assert.fail;
 import static io.restassured.RestAssured.given;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 @EqualsAndHashCode(callSuper = true)
 @Slf4j
@@ -48,6 +51,9 @@ public class ContractApiPageObject extends PageObject {
     private static final String JIGSAW_ENDPOINT;
     private static final String FETCHINGUSERDETAILSBYMULTIPLEIDS_ENDPOINT;
     private static final String FETCHINGUSERDETAILSVIASEARCH_ENDPOINT;
+
+    private ObjectMapper objectMapper = new ObjectMapper(); // Jackson's main object
+//    JsonNode rootNode;
 
     final OkHttpClient client = new OkHttpClient();
     Gson gson = new Gson();
@@ -266,6 +272,74 @@ public class ContractApiPageObject extends PageObject {
         System.out.println("Response Body:");
         System.out.println(response.asPrettyString());
         return response;
+    }
+
+    public void validateJsonKeyAndItsType(Response response, String key, String dataType){
+
+        ObjectMapper objectMapper = new ObjectMapper();
+        JsonNode rootNode;
+        try {
+            rootNode = objectMapper.readTree(response.asString());
+        } catch (Exception e) {
+            fail("Failed to parse JSON response: " + e.getMessage());
+            return; // Exit if parsing fails
+        }
+        if (key.contains("[*]")) {
+            String[] parts = key.split("\\[\\*\\]\\.?");
+            String basePath = parts[0];
+            String subPath = (parts.length > 1) ? parts[1] : "";
+
+            // 2. Find the array node
+            JsonNode arrayNode = rootNode.at(convertPathToJsonPointer(basePath));
+            assertTrue("Path " + basePath + " did not point to an array.", arrayNode.isArray());
+
+            // 3. Iterate through the array and validate the type of each element's sub-path
+            for (JsonNode element : (ArrayNode) arrayNode) {
+                JsonNode finalNode = subPath.isEmpty() ? element : element.at(convertPathToJsonPointer(subPath));
+                validateNodeType(finalNode, dataType, key);
+            }
+        } else {
+            // Handle a single, direct path
+            JsonNode finalNode = rootNode.at(convertPathToJsonPointer(key));
+            validateNodeType(finalNode, dataType, key);
+        }
+    }
+    private void validateNodeType(JsonNode node, String expectedType, String path) {
+        String errorMsg = "Data type mismatch at path '" + path + "'. Expected " + expectedType + " but found ";
+
+        switch (expectedType.toLowerCase()) {
+            case "string":
+                assertTrue(errorMsg + node.getNodeType(), node.isTextual());
+                break;
+            case "number":
+                assertTrue(errorMsg + node.getNodeType(), node.isNumber());
+                break;
+            case "array":
+                assertTrue(errorMsg + node.getNodeType(), node.isArray());
+                break;
+            case "object":
+                assertTrue(errorMsg + node.getNodeType(), node.isObject());
+                break;
+            case "boolean":
+                assertTrue(errorMsg + node.getNodeType(), node.isBoolean());
+                break;
+            case "null":
+                assertTrue(errorMsg + node.getNodeType(), node.isNull());
+                break;
+            default:
+                fail("Unsupported data type in feature file: " + expectedType);
+                break;
+        }
+    }
+
+    /**
+     * Converts a dot-notation path to a JSON Pointer path (e.g., "a.b" -> "/a/b").
+     */
+    private String convertPathToJsonPointer(String dotPath) {
+        if (dotPath == null || dotPath.isEmpty()) {
+            return "";
+        }
+        return "/" + dotPath.replace('.', '/');
     }
 
 
