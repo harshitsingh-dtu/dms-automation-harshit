@@ -6,7 +6,7 @@ import org.junit.runner.RunWith;
 import org.openqa.selenium.WebDriver;
 
 @RunWith(CucumberSerenityRunner.class)
-@CucumberOptions(features = "src/test/resources/features/Contract API/ContractApi.feature",
+@CucumberOptions(features = "src/test/resources/features/",
         plugin = "pretty",
 //        tags = "@cookiesCode or ",
         tags = "@Sanity",
