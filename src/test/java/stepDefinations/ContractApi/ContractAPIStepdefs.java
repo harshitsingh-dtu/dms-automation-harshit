@@ -16,6 +16,9 @@ import java.util.Map;
 public class ContractAPIStepdefs {
     ContractApiPageObject contractApiPageObject = new ContractApiPageObject();
     private Response responseFromEmail;
+    private Response responseFromId;
+    private Response responseFromFilter;
+    private Response responseFromMultipleId;
 
 
     @When("The user is fetched from the email {string} from {string} environment")
@@ -30,18 +33,18 @@ public class ContractAPIStepdefs {
 
     @When("The user is fetched from the id {string} from {string} environment")
     public void theUserIsFetchedFromTheIdFromEnvironment(String id, String env) throws IOException {
-        Response response = contractApiPageObject.fetchUserFromId(id, env);
+        responseFromId = contractApiPageObject.fetchUserFromId(id, env);
     }
 
 
     @When("The user is fetched from ids from {string} environment")
     public void theUserIsFetchedFromIdsFromEnvironment(String env, List<String> ids) throws IOException {
-        Response response = contractApiPageObject.fetchUserFromIds(env, ids);
+        responseFromMultipleId = contractApiPageObject.fetchUserFromIds(env, ids);
     }
 
-    @When("The user is fetched by searching emailId {string} from {string} environment")
+    @When("The user is fetched by searching filter {string} from {string} environment")
     public void theUserIsFetchedBySearchingEmailIdFilterFromEnvironment(String emailFilter, String env) throws IOException {
-        contractApiPageObject.fetchUserFromListingFilter(emailFilter, env);
+        responseFromFilter = contractApiPageObject.fetchUserFromListingFilter(emailFilter, env);
     }
 
     @Then("The response from {string} should have the following key and datatype")
@@ -54,9 +57,17 @@ public class ContractAPIStepdefs {
             String dataType = row.get("dataType");
 
             switch (response.toUpperCase()) {
-                case "EMAIL": // Corrected typo from "EMIAL"
-                    // The validation method is called for each row of the table.
+                case "EMAIL":
                     contractApiPageObject.validateJsonKeyAndItsType(responseFromEmail, jsonPath, dataType);
+                    break;
+                case "ID":
+                    contractApiPageObject.validateJsonKeyAndItsType(responseFromId, jsonPath, dataType);
+                    break;
+                case "FILTER":
+                    contractApiPageObject.validateJsonKeyAndItsType(responseFromFilter, jsonPath, dataType);
+                    break;
+                case "MULTIPLEID":
+                    contractApiPageObject.validateJsonKeyAndItsType(responseFromMultipleId, jsonPath, dataType);
                     break;
                 default:
                     // Handle other cases or throw an error if needed.

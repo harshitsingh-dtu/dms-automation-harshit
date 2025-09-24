@@ -25,10 +25,7 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import static com.ibm.icu.impl.Assert.fail;
 import static io.restassured.RestAssured.given;
@@ -228,9 +225,13 @@ public class ContractApiPageObject extends PageObject {
                 .baseUri(CONTRACT_BASE_URL + FETCHINGUSERDETAILSBYMULTIPLEIDS_ENDPOINT)
                 .header("Authorization", "Bearer " + token);
 
-        for (String id : ids) {
-            request.formParam("id", id);
+        Iterator<String> str = ids.iterator();
+        str.next();
+        while (str.hasNext()){
+            request.queryParam("id", str.next());
         }
+
+        request.log().all().when().post();
 
         response = request.when().get();
         System.out.println("My Token:- " + token);
