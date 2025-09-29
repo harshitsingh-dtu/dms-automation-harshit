@@ -1046,4 +1046,24 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void ValidateDataOnDashboard(){
         documentCreateNewPageObject.validateDocumentData();
     }
+
+    @And("User deletes all the document if available")
+    public void userDeletesAllTheDocumentIfAvailable() {
+        documentCreateNewPageObject.deletAllAvailableDocument();
+    }
+
+    @And("Select rules for the document")
+    public void selectRulesForTheDocument() {
+        documentCreateNewPageObject.selectRulesForDocument();
+    }
+
+    @And("Add document terms")
+    public void addDocumentTerms() {
+        documentCreateNewPageObject.addTermsToYour4WayDoc();
+    }
+
+    @And("The user Select all the dates")
+    public void theUserSelctAllTheDates(DataTable table) {
+        documentCreateNewPageObject.selectDates(table);
+    }
 }

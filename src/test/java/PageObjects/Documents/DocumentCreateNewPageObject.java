@@ -510,7 +510,126 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade CurrentReturnTime_On_Local;
     @FindBy(xpath = "//tbody/tr/td[13]")
     private WebElementFacade CurrentReturnTime_On_UTC;
+    @FindBy(xpath = "//*[text()='Immediate']")
+    private WebElementFacade RuleButton;
+    @FindBy(xpath = "//p[@data-placeholder]")
+    private WebElementFacade DocumentTermTextBox;
+    @FindBy(xpath = "//*[@class=\"react-datepicker__current-month\"]")
+    private WebElementFacade DisplayMonthYear;
+    @FindBy(xpath = "//*[@aria-label=\"Previous Month\"]")
+    private WebElementFacade PreviousMonth;
+    @FindBy(xpath = "//*[@aria-label=\"Next Month\"]")
+    private WebElementFacade NextMonth;
 
+    public void selectDates(DataTable dataTable){
+        List<Map<String, String>> rows = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> columns : rows) {
+            String calendarFieldName = columns.get("Calendar name");
+            String dateToSelect = columns.get("date");
+
+            System.out.println("Attempting to select date '" + dateToSelect + "' for field '" + calendarFieldName + "'");
+            selectDateForField(calendarFieldName, dateToSelect);
+        }
+    }
+
+    private void selectDateForField(String fieldName, String dateString) {
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        LocalDate targetDate = LocalDate.parse(dateString, formatter);
+        int targetYear = targetDate.getYear();
+        int targetMonthValue = targetDate.getMonthValue();
+        int targetDay = targetDate.getDayOfMonth();
+
+        switch(fieldName){
+            case "Reference Date":
+                getDriver().findElement(By.xpath("//*[text()='"+fieldName+"']/parent::div//input")).click();
+                break;
+            case "Master Agreement ISDA":
+                getDriver().findElement(By.xpath("//*[text()='"+fieldName+"']/parent::div//input")).click();
+                break;
+            case "First Issue Date":
+                getDriver().findElement(By.xpath("//*[text()='"+fieldName+"']/parent::div//input")).click();
+                break;
+            case "Current Issue Date":
+                getDriver().findElement(By.xpath("//*[text()='"+fieldName+"']/parent::div//input")).click();
+                break;
+            case "Master Agreement Give-Up":
+                getDriver().findElement(By.xpath("//*[text()='"+fieldName+"']/parent::div//input")).click();
+                break;
+            case "Current Return Time":
+                getDriver().findElement(By.xpath("//*[text()='"+fieldName+"']/parent::div//input")).click();
+                break;
+            default:
+                log.info("Not such calendar existed"+fieldName);
+        }
+        System.out.println("Action: Clicking calendar input for '" + fieldName + "'");
+
+
+        while (true) {
+            // These XPaths are EXAMPLES. You MUST adapt them for your calendar's HTML.
+            // String displayedMonthText = driver.findElement(By.className("calendar-month")).getText();
+            // String displayedYearText = driver.findElement(By.className("calendar-year")).getText();
+
+            // Simulating the calendar's state for this example.
+            String displayMonthYear = DisplayMonthYear.getText();
+            String displayedMonthText = displayMonthYear.substring(displayMonthYear.length()-4);
+            log.info("Month: -"+displayedMonthText);
+            String displayedYearText = displayMonthYear.substring(0,displayMonthYear.length()-5);
+            log.info("Year: -"+displayedYearText);
+            int displayedMonth = Month.valueOf(displayedMonthText.toUpperCase()).getValue();
+            int displayedYear = Integer.parseInt(displayedYearText);
+
+            if (displayedYear == targetYear && displayedMonth == targetMonthValue) {
+                System.out.println("Success: Navigated to " + targetMonthValue + " " + targetYear);
+                getDriver().findElement(By.xpath("//[text()='"+targetDay+"']")).click();
+                break;
+            }
+
+            // Determine whether to click next or previous
+            if (displayedYear < targetYear || (displayedYear == targetYear && displayedMonth < targetMonthValue)) {
+                NextMonth.click();
+                System.out.println("Action: Clicking 'Next Month'.");
+            } else {
+                PreviousMonth.click();
+                System.out.println("Action: Clicking 'Previous Month'.");
+            }
+        }
+
+        // 4. Select the specific day.
+        // String dayXPath = String.format("//td[not(contains(@class, 'disabled'))]/a[text()='%d']", targetDay);
+        System.out.println("Action: Clicking on day '" + targetDay + "'.\n");
+    }
+
+    public void addTermsToYour4WayDoc(){
+        DocumentTermTextBox.click();
+        DocumentTermTextBox.sendKeys("Dummy Data");
+
+    }
+
+    public void selectRulesForDocument(){
+        List<WebElement> rules = getDriver().findElements(By.xpath("//*[text()='Immediate']"));
+        Iterator<WebElement> itr = rules.iterator();
+        if(!rules.isEmpty()){
+            while(itr.hasNext()){
+                WebElement instance = itr.next();
+                instance.click();
+            }
+        }
+    }
+
+    public void deletAllAvailableDocument(){
+        List<WebElement> docCount = getDriver().findElements(By.xpath("//img[@alt='Delete']"));
+        Iterator<WebElement> itr = docCount.iterator();
+        if(!docCount.isEmpty()){
+            while(itr.hasNext()){
+                WebElement instance = itr.next();
+                instance.click();
+                popup_Yes_btn.click();
+            }
+        }else{
+            log.info("No document is available with the above values.");
+        }
+    }
 
     public boolean clickNewDocument(){
         createNewDocument.waitUntilVisible();

@@ -235,3 +235,66 @@ Scenario: User copies the above document.
     And User click on delete button
     Then User validates the message
       |Document is deleted|
+
+  Scenario: User creates a 4way document complete flow
+    Given User is on Document Page
+    When User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name                  |
+      | PB-1 Legal Entity Name       |
+      | PB-2 Legal Entity Name       |
+      | Client-1 Legal Entity Name   |
+      | Client-2 Legal Entity Name   |
+    And user will select Column Values on Document listing screen
+      |Column Name               |value                                 |
+      |PB-1 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |Client-1 Legal Entity Name|OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |PB-2 Legal Entity Name    |CITIC Capital China Partners III, L.P.|
+      |Client-2 Legal Entity Name|CITIC Capital China Partners III, L.P.|
+    And User deletes all the document if available
+    When User clicks on Create New Document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | 4 Way         | PB        |
+    Then User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
+      | Prime Broker 1                       | Clients 1                           |Prime Broker 2                        |Clients 2                             |
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |OSTTRA INDIA SERVICES PRIVATE LIMITED|CITIC Capital China Partners III, L.P.|CITIC Capital China Partners III, L.P.|
+    Then User clicks on Next button
+  #    Then User will use drag and drop PB1 to approval Seq 1 in DF
+  #    Then User clicks on Next button
+    Then User select rules in Enforcement rule
+#    And User clicks on Limit Scope
+#    And User will input Calculation Type
+#      |Calculation Type|
+#      |DSL|
+#    And User will input Limit Value
+#      |Limit Value|
+#      |999999999999999|
+#    And User will input Netting Type
+#      |Netting Type|
+#      |Greater L/S |
+#    Then User will input Product family
+#      |Product Family|
+#      | Bullion      |
+#    Then User will input Delta
+#      |Delta|
+#      |Yes  |
+#    Then User enter Bullion Trades in Limit Scope
+#      |Exclude Metals|
+#    Then User will input Exclude CLS from calculation
+#      |Exclude CLS|
+#      |Yes        |
+#    Then User clicks on "Add Limit"
+    Then User clicks on "Enforcement Rules"
+    And Select rules for the document
+    Then User clicks on "Next"
+    And Add document terms
+    Then User clicks on "Next"
+    And The user Select all the dates
+      | Calendar name          | date   |
+      |Reference Date          |2020-11-15|
+      |Master Agreement ISDA   |        |
+      |Master Agreement Give-Up|        |
+      |First Issue Date        |        |
+      |Current Issue Date      |        |
+      |Current Return Time     |        |
