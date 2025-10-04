@@ -799,7 +799,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     public void clickCancelbtn(){
-        cancel_btn.waitUntilClickable();
+        cancel_btn.waitUntilPresent();
         cancel_btn.click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }

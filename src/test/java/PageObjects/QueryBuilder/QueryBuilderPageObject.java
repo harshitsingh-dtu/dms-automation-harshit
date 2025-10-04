@@ -15,10 +15,7 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 
 import java.time.Duration;
-import java.util.Calendar;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @Data
 @Slf4j
@@ -78,8 +75,8 @@ public class QueryBuilderPageObject extends PageObject {
     private WebElementFacade auth_Tenor;
     @FindBy(xpath = "//input[@placeholder='Select tenor']")
     private WebElementFacade auth_SelectTenor;
-    @FindBy(xpath = "//div[@class='select-filter']//div[@role='presentation']")
-    private WebElementFacade auth_TenorValues;
+    @FindBy(xpath = "//div[@class='select-filter']//div[@role='presentation']//ul/li")
+    private WebElement auth_TenorValues;
     @FindBy(xpath = "//div[@class='auth-header']//div[@class='btn-clear clear-disabled']")
     private WebElementFacade clearFilter;
     @FindBy(xpath = "//h4[text()='Auth Currencies']")
@@ -96,25 +93,27 @@ public class QueryBuilderPageObject extends PageObject {
     private WebElementFacade limitScope;
     @FindBy(xpath = "//label[text()='Calculation type']")
     private WebElementFacade calculationTypeLabel;
-    @FindBy(xpath = "//label[text()='Calculation type']//parent::div//input[@placeholder='Select']")
+    @FindBy(xpath = "//*[text() = 'Calculation type']//parent::div//input[@placeholder='Select']")
     private WebElementFacade calculationType;
-    @FindBy(xpath = "//label[text()='Calculation type']//parent::div//div[@role='presentation']")
+    @FindBy(xpath = "//div[@role = 'presentation' and @data-popper-placement = 'bottom']//div/ul[@id = 'calc-type-select-listbox']/li/p")
     private WebElementFacade calculationTypeValues;
     @FindBy(xpath = "//input[@placeholder='$ Limit value']")
     private WebElementFacade limitValue;
-    @FindBy(xpath = "//label[text()='Netting type']//parent::div//input[@placeholder='Select']")
+    @FindBy(xpath = "//*[text() = 'Netting type']//parent::div//input[@placeholder='Select']")
     private WebElementFacade NettingType;
-    @FindBy(xpath = "//label[text()='Bullion Trades']//parent::div//input[@placeholder='Select']")
+    @FindBy(xpath = "//div[@role = 'presentation' and @data-popper-placement = 'top']//div/ul[@id = 'netting-type-select-listbox']/li/p")
+    private WebElementFacade NettingTypeValues;
+    @FindBy(xpath = "//*[text() = 'Bullion Trades']//parent::div//input[@placeholder='Select']")
     private WebElementFacade bullionTrades;
-    @FindBy(xpath = "//label[text()='Bullion Trades']//parent::div//div[@role='presentation']")
+    @FindBy(xpath = "//label[text()='Bullion Trades']//parent::div//div[@role='presentation']//div/ul[@id = 'bullion-trades-select-listbox']/li/p")
     private WebElementFacade bullionTradesValues;
     @FindBy(xpath = "//label[text()='Delta']//parent::div//input[@placeholder='Select']")
     private WebElementFacade delta;
-    @FindBy(xpath = "//label[text()='Delta']//parent::div//div[@role='presentation']")
+    @FindBy(xpath = "//label[text()='Delta']//parent::div//div[@role='presentation']//div/ul[@id = 'delta-select-listbox']/li/p")
     private WebElementFacade deltaValues;
     @FindBy(xpath = "//label[text()='Exclude CLS from calculation']//parent::div//input[@placeholder='Select']")
     private WebElementFacade excludeCLS;
-    @FindBy(xpath = "//label[text()='Exclude CLS from calculation']//parent::div//div[@role='presentation']")
+    @FindBy(xpath = "//label[text()='Exclude CLS from calculation']//parent::div//div[@role='presentation']//div/ul[@id = 'cls-select-listbox']/li/p")
     private WebElementFacade excludeCLSValues;
     @FindBy(xpath = "//button[text()='Apply filters']")
     private WebElementFacade ApplyFilters;
@@ -232,8 +231,7 @@ public class QueryBuilderPageObject extends PageObject {
             }
         }
     }
-    public boolean verifyAdvanceFilterFields(){
-        boolean result =false;
+    public void verifyAdvanceFilterFields(){
         //Auth Scope
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         auth_ProductFamily.waitUntilVisible();
@@ -241,8 +239,23 @@ public class QueryBuilderPageObject extends PageObject {
         auth_Tenor.waitUntilVisible();
         auth_SelectTenor.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
-        Assert.assertTrue(auth_TenorValues.getText().equalsIgnoreCase("Calendar Days\nBusiness Days\nMonths\nYears"));
-        auth_SelectTenor.waitUntilVisible().click();
+        List<WebElement> tenorValues = getDriver().findElements(By.xpath("//div[@class='select-filter']//div[@role='presentation']//ul/li"));
+        log.info("Tenor Values List: " + String.valueOf(tenorValues.size()));
+        List<String> Values = new ArrayList<String>();
+        Iterator<WebElement> itr = tenorValues.iterator();
+        while(itr.hasNext()){
+            Values.add(itr.next().getText());
+        }
+        List<String> expectedValues = Arrays.asList("Calendar Days", "Business Days", "Months", "Years", "Spot-only", "Up-to-spot");
+        System.out.println("Actual values found on page: " + Values);
+        System.out.println("Expected values to verify: " + expectedValues);
+        for(String expectedValue : expectedValues) {
+            Assert.assertTrue(
+                    "Validation Failed: Expected text '" + expectedValue + "' was not found in the actual list.",
+                    Values.contains(expectedValue)
+            );
+        }
+
         clearFilter.waitUntilVisible();
         //Auth Currencies
         authCurrencies.waitUntilVisible();
@@ -255,25 +268,112 @@ public class QueryBuilderPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         calculationTypeLabel.waitUntilVisible();
         calculationType.waitUntilVisible().click();
+        calculationTypeValues.waitUntilVisible();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        Assert.assertTrue(calculationTypeValues.getText().equalsIgnoreCase("NOP\nDSL"));
+
+        List<WebElement> CalValues = getDriver().findElements(By.xpath("//div[@role = 'presentation' and @data-popper-placement = 'bottom']//div/ul[@id = 'calc-type-select-listbox']/li/p"));
+        log.info("Calculation Values List: " + String.valueOf(CalValues.size()));
+        List<String> calculation = new ArrayList<String>();
+        Iterator<WebElement> itr1 = CalValues.iterator();
+        while(itr1.hasNext()){
+            calculation.add(itr1.next().getText());
+        }
+        List<String> expectedCalculationValues = Arrays.asList("NOP", "DSL");
+        System.out.println("Actual values found on page: " + calculation);
+        System.out.println("Expected values to verify: " + expectedCalculationValues);
+        for(String expectedCalValue : expectedCalculationValues) {
+            Assert.assertTrue(
+                    "Validation Failed: Expected text '" + expectedCalValue + "' was not found in the actual list.",
+                    calculation.contains(expectedCalValue)
+            );
+        }
+
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         limitValue.waitUntilVisible();
-        NettingType.waitUntilVisible();
-        bullionTrades.click();
+
+        NettingType.waitUntilVisible().click();
+        NettingTypeValues.waitUntilVisible();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        Assert.assertTrue(bullionTradesValues.getText().equalsIgnoreCase("Include Metals\nExclude Metals\nOnly Metals"));
-        bullionTrades.click();
-        delta.click();
+        List<WebElement> nettingValues = getDriver().findElements(By.xpath("//div[@role = 'presentation' and @data-popper-placement = 'top']//div/ul[@id = 'netting-type-select-listbox']/li/p"));
+        log.info("Netting Values List: " + String.valueOf(nettingValues.size()));
+        List<String> netting = new ArrayList<String>();
+        Iterator<WebElement> itr2 = nettingValues.iterator();
+        while(itr2.hasNext()){
+            netting.add(itr2.next().getText());
+        }
+        List<String> expectednettingValues = Arrays.asList("Net excluding USD", "Net including USD", "Gross excluding USD", "Gross including USD", "Longs", "Shorts", "Greater L/S", "Lesser L/S", "Net-Gross including USD", "Net-Gross excluding USD");
+        System.out.println("Actual values found on page: " + netting);
+        System.out.println("Expected values to verify: " + expectednettingValues);
+        for(String expectedNetValue : expectednettingValues) {
+            Assert.assertTrue(
+                    "Validation Failed: Expected text '" + expectedNetValue + "' was not found in the actual list.",
+                    netting.contains(expectedNetValue)
+            );
+        }
+
+        bullionTrades.waitUntilVisible().click();
+        bullionTradesValues.waitUntilVisible();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        Assert.assertTrue(deltaValues.getText().equalsIgnoreCase("No\nYes"));
-        delta.click();
-        excludeCLS.click();
+
+        List<WebElement> bullionValues = getDriver().findElements(By.xpath("//label[text()='Bullion Trades']//parent::div//div[@role='presentation']//div/ul[@id = 'bullion-trades-select-listbox']/li/p"));
+        log.info("Bullion Values List: " + String.valueOf(bullionValues.size()));
+        List<String> BullionTradeValues = new ArrayList<String>();
+        Iterator<WebElement> itr3 = bullionValues.iterator();
+        while(itr3.hasNext()){
+            BullionTradeValues.add(itr3.next().getText());
+        }
+        List<String> expectedBullionValues = Arrays.asList("Include Metals", "Exclude Metals", "Only Metals");
+        System.out.println("Actual values found on page: " + BullionTradeValues);
+        System.out.println("Expected values to verify: " + expectedBullionValues);
+        for(String expectedTradeValue : expectedBullionValues) {
+            Assert.assertTrue(
+                    "Validation Failed: Expected text '" + expectedTradeValue + "' was not found in the actual list.",
+                    BullionTradeValues.contains(expectedTradeValue)
+            );
+        }
+
+        delta.waitUntilVisible().click();
+        deltaValues.waitUntilVisible();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        result= excludeCLSValues.getText().equalsIgnoreCase("No\nYes");
-        excludeCLS.click();
+
+        List<WebElement> deltaValues = getDriver().findElements(By.xpath("//label[text()='Delta']//parent::div//div[@role='presentation']//div/ul[@id = 'delta-select-listbox']/li/p"));
+        log.info("Delta Values List: " + String.valueOf(deltaValues.size()));
+        List<String> delValues = new ArrayList<String>();
+        Iterator<WebElement> itr4 = deltaValues.iterator();
+        while(itr4.hasNext()){
+            delValues.add(itr4.next().getText());
+        }
+        List<String> expectedDeltaValues = Arrays.asList("No", "Yes");
+        System.out.println("Actual values found on page: " + delValues);
+        System.out.println("Expected values to verify: " + expectedDeltaValues);
+        for(String DeltaexpectedValue : expectedDeltaValues) {
+            Assert.assertTrue(
+                    "Validation Failed: Expected text '" + DeltaexpectedValue + "' was not found in the actual list.",
+                    delValues.contains(DeltaexpectedValue)
+            );
+        }
+
+//        delta.click();
+        excludeCLS.waitUntilVisible().click();
+        excludeCLSValues.waitUntilVisible();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        return result;
+
+        List<WebElement> clsValues = getDriver().findElements(By.xpath("//label[text()='Exclude CLS from calculation']//parent::div//div[@role='presentation']//div/ul[@id = 'cls-select-listbox']/li/p"));
+        log.info("Delta Values List: " + String.valueOf(clsValues.size()));
+        List<String> ValuesCLS = new ArrayList<String>();
+        Iterator<WebElement> itr5 = clsValues.iterator();
+        while(itr5.hasNext()){
+            ValuesCLS.add(itr5.next().getText());
+        }
+        List<String> expectedCLSValues = Arrays.asList("No", "Yes");
+        System.out.println("Actual values found on page: " + ValuesCLS);
+        System.out.println("Expected values to verify: " + expectedCLSValues);
+        for(String CLSCalexpectedValue : expectedCLSValues) {
+            Assert.assertTrue(
+                    "Validation Failed: Expected text '" + CLSCalexpectedValue + "' was not found in the actual list.",
+                    ValuesCLS.contains(CLSCalexpectedValue)
+            );
+        }
     }
     public void AddAuthScopeValuesInAdvanceFilters(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);

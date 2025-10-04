@@ -119,7 +119,7 @@ public class ProductGroupCreatePageObject extends PageObject {
     }
     public void AddProductLine(){
         Assert.assertTrue( AddProductLine_btn.isVisible());
-        AddProductLine_btn.waitUntilClickable().click();
+        AddProductLine_btn.waitUntilPresent().click();
     }
     public void Submit_btn(){
         Submit_btn.waitUntilClickable().click();
