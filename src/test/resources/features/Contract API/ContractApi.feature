@@ -1,5 +1,6 @@
 Feature: Contract API's
 
+  @CRDS_ContractTest
   Scenario: Retrieve user details using an Email
     When The user is fetched from the email "akshita.sharma2@osttra.com" from "CRDS" environment
     Then The response from "email" should have the following key and datatype
@@ -40,7 +41,7 @@ Feature: Contract API's
       | mapLegacyUserCrmTicketId                                                    | Null     |
       | legacyUserAppId                                                             | Null     |
 
-
+  @CRDS_ContractTest
   Scenario: Retrieve user details using an Id
     When The user is fetched from the id "1537aa08-f527-47ef-90c9-0e12d6f7a8c3" from "CRDS" environment
     Then The response from "id" should have the following key and datatype
@@ -81,7 +82,7 @@ Feature: Contract API's
       | mapLegacyUserCrmTicketId                                                    | Null     |
       | legacyUserAppId                                                             | Null     |
 
-
+  @CRDS_ContractTest
   Scenario: Fetch the user details via Search
     When The user is fetched by searching filter "akshita.sharma2@osttra.com" from "CRDS" environment
     Then The response from "filter" should have the following key and datatype
@@ -109,6 +110,7 @@ Feature: Contract API's
       | sortColumns                            | Array    |
       | sortColumns[*]                         | String   |
 
+  @CRDS_ContractTest
   Scenario: Retrieve user details using multiple Ids
     When The user is fetched from ids from "CRDS" environment
       | userId                               |
@@ -132,5 +134,6 @@ Feature: Contract API's
       | *.institutionId                         | String   |
       | *.id                                    | String   |
 
+  @Jigsaw_ContractTest
   Scenario: Fetch User Details via jigsaw Api
     When User fetch lei from Customer Reference Data from "JIGSAW" environment
