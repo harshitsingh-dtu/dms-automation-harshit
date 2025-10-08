@@ -237,31 +237,31 @@ public class QueryBuilderPageObject extends PageObject {
     public boolean verifyAdvanceFilterFields(){
         boolean result =false;
         //Auth Scope
-//        withAction().pause(Duration.ofSeconds(3)).build().perform();
-//        auth_ProductFamily.waitUntilVisible();
-//        auth_Product.waitUntilVisible();
-//        auth_Tenor.waitUntilVisible();
-//        auth_SelectTenor.waitUntilVisible().click();
-//        withAction().pause(Duration.ofSeconds(3)).build().perform();
-//        Assert.assertTrue(auth_TenorValues.getText().equalsIgnoreCase("Calendar Days\nBusiness Days\nMonths\nYears\nSpot-only\nUp-to-spot"));
-//        auth_SelectTenor.waitUntilVisible().click();
-//        clearFilter.waitUntilVisible();
-//        //Auth Currencies
-//        authCurrencies.waitUntilVisible();
-//        currenciesTab.waitUntilVisible();
-//        currenciesPairTab.waitUntilVisible();
-//        AllCurrencies.waitUntilVisible();
-//        BothCurrencies.waitUntilVisible();
-//        //Limit Scope
-//        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", calculationTypeLabel);
-//        withAction().pause(Duration.ofSeconds(2)).build().perform();
-//        calculationTypeLabel.waitUntilVisible();
-//        calculationType.waitUntilVisible().click();
-//        withAction().pause(Duration.ofSeconds(2)).build().perform();
-//        Assert.assertTrue(calculationTypeValues.getText().equalsIgnoreCase("NOP\nDSL"));
-//        withAction().pause(Duration.ofSeconds(2)).build().perform();
-//        limitValue.waitUntilVisible();
-//        NettingType.waitUntilVisible();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        auth_ProductFamily.waitUntilVisible();
+        auth_Product.waitUntilVisible();
+        auth_Tenor.waitUntilVisible();
+        auth_SelectTenor.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        Assert.assertTrue(auth_TenorValues.getText().equalsIgnoreCase("Calendar Days\nBusiness Days\nMonths\nYears\nSpot-only\nUp-to-spot"));
+        auth_SelectTenor.waitUntilVisible().click();
+        clearFilter.waitUntilVisible();
+        //Auth Currencies
+        authCurrencies.waitUntilVisible();
+        currenciesTab.waitUntilVisible();
+        currenciesPairTab.waitUntilVisible();
+        AllCurrencies.waitUntilVisible();
+        BothCurrencies.waitUntilVisible();
+        //Limit Scope
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", calculationTypeLabel);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        calculationTypeLabel.waitUntilVisible();
+        calculationType.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(calculationTypeValues.getText().equalsIgnoreCase("NOP\nDSL"));
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        limitValue.waitUntilVisible();
+        NettingType.waitUntilVisible();
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", bullionTradesLabel);
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         bullionTradesLabel.waitUntilVisible();
