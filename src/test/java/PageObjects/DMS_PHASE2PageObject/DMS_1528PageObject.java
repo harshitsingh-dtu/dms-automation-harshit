@@ -131,7 +131,7 @@ public class DMS_1528PageObject extends PageObject{
     private WebElementFacade Durationfor_fortermination_Schedule;
 
     //legal term screen
-    @FindBy(xpath = "//div[@class='ck ck-presence-list__counter']")
+    @FindBy(xpath = "//div[@class='ck ck-presence-list__counter ck-presence-list__counter--hidden']")
     private WebElementFacade connecteduser_text;
     @FindBy(xpath = "//p[@data-placeholder='Type or paste your content here!']")
     private WebElementFacade Ck_editor;
