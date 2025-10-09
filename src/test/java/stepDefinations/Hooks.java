@@ -30,7 +30,7 @@ public class Hooks extends PageObject {
     private Actions act;
     ConfigFileReader configfileReader;
 
-    @FindBy(xpath = "//input[@type='email']")
+    @FindBy(xpath = "//input[@placeholder='Enter email address']")
     private WebElementFacade username;
 
     @FindBy(xpath = "//div[text()='Sign in']")

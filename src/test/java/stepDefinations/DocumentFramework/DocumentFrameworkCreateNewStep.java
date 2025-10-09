@@ -383,7 +383,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
 
     @And("User click on delete button")
     public void User_click_on_delete_button (){
-        DocumentFrameworkPageObject.getDeleteIcon().click();
+        DocumentFrameworkPageObject.getDeleteIcon().waitUntilClickable().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         DocumentFrameworkPageObject.getYesButton().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();

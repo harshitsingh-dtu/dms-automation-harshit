@@ -104,6 +104,8 @@ public class QueryBuilderPageObject extends PageObject {
     private WebElementFacade limitValue;
     @FindBy(xpath = "//label[text()='Netting type']//parent::div//input[@placeholder='Select']")
     private WebElementFacade NettingType;
+    @FindBy(xpath = "//label[text()='Bullion Trades']")
+    private WebElementFacade bullionTradesLabel;
     @FindBy(xpath = "//label[text()='Bullion Trades']//parent::div//input[@placeholder='Select']")
     private WebElementFacade bullionTrades;
     @FindBy(xpath = "//label[text()='Bullion Trades']//parent::div//div[@role='presentation']")
@@ -241,7 +243,7 @@ public class QueryBuilderPageObject extends PageObject {
         auth_Tenor.waitUntilVisible();
         auth_SelectTenor.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
-        Assert.assertTrue(auth_TenorValues.getText().equalsIgnoreCase("Calendar Days\nBusiness Days\nMonths\nYears"));
+        Assert.assertTrue(auth_TenorValues.getText().equalsIgnoreCase("Calendar Days\nBusiness Days\nMonths\nYears\nSpot-only\nUp-to-spot"));
         auth_SelectTenor.waitUntilVisible().click();
         clearFilter.waitUntilVisible();
         //Auth Currencies
@@ -260,7 +262,10 @@ public class QueryBuilderPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         limitValue.waitUntilVisible();
         NettingType.waitUntilVisible();
-        bullionTrades.click();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", bullionTradesLabel);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        bullionTradesLabel.waitUntilVisible();
+        bullionTrades.waitUntilPresent().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(bullionTradesValues.getText().equalsIgnoreCase("Include Metals\nExclude Metals\nOnly Metals"));
         bullionTrades.click();
