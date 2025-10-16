@@ -420,6 +420,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     }
 
     public void drapanddropforapprovalworkflow(DataTable table){
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         List<String> participantsList = new ArrayList<>();
         for (Map<String, String> approvalworkflow : data) {
