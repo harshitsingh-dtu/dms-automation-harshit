@@ -208,8 +208,8 @@ public class GlobalData extends PageObject {
     public void Check_required_approval_matrix_exist_or_not(DataTable table) {
         dms1523PageObject.navigateToApprovalMatrixListingScreen();
         dms1523PageObject.selectLEI(table);
-        dms1523PageObject.checkIfOrgTypeFilter_and_type(table);
         dms1523PageObject.checkIfDocTypeFilter_and_type(table);
+        dms1523PageObject.checkIfOrgTypeFilter_and_type(table);
         result = dms1523PageObject.getSearchedresult_grpname().getText().equalsIgnoreCase(dms1523PageObject.getSelectLEI().getAttribute("value"));
         if (result) {
             log.info("APPROVAL matrix already present");
@@ -222,7 +222,7 @@ public class GlobalData extends PageObject {
             Assert.assertTrue(dms1523PageObject.getNext_btn().isEnabled());
             dms1523PageObject.getNext_btn().click();
             withAction().pause(Duration.ofSeconds(4)).build().perform();
-            approvalMatrixUpdatePageObject.typeDocumentActionandapprovalgroup(table);
+            approvalMatrixUpdatePageObject.DocumentActionandapprovalgroup(table);
         }
     }
 

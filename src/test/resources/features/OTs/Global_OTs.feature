@@ -6,15 +6,25 @@ Feature: Validate one time data exists or not
       | group name                              | organisation name | doc type  | LEI's    | org type | user |
       |Automation_OT_ApprovalGroup_4way_Osttra  | OSTTRA INDIA SERVICES PRIVATE LIMITED            | 4 Way     | OSTTRA INDIA SERVICES PRIVATE LIMITED   | PB       |hsbc.test1@testsso.osttra.com|
 
-  Scenario: User creates an approval group exist or not for DN
+  Scenario: User creates an approval group exist or not for DN -PB
     Given Check required approval group exist or not
       | group name                           | organisation name   | doc type | LEI's          | org type | user |
       |Automation_OT_ApprovalGroup_DN_Osttra | OSTTRA INDIA SERVICES PRIVATE LIMITED              | DN       | OSTTRA INDIA SERVICES PRIVATE LIMITED  | PB       |hsbc.test1@testsso.osttra.com|
 
-  Scenario: User creates an approval matrix & check if already exist for DN
+  Scenario: User creates an approval group exist or not for DN - EB
+    Given Check required approval group exist or not
+      | group name       | organisation name                      | doc type | LEI's          | org type | user |
+      |Automation_MR_EB  | OSTTRA INDIA SERVICES PRIVATE LIMITED  | DN       | OSTTRA INDIA SERVICES PRIVATE LIMITED  | EB       |hsbc.test1@testsso.osttra.com|
+
+  Scenario: User creates an approval matrix & check if already exist for DN - PB
     Given Check required approval matrix exist or not
       |Select LEI    |doc type filter| org type filter |organisation name|LEI filter| Document Action    | approval groups |
       |OSTTRA INDIA SERVICES PRIVATE LIMITED        |     DN	       |PB	           |OSTTRA INDIA SERVICES PRIVATE LIMITED            |OSTTRA INDIA SERVICES PRIVATE LIMITED | New Document       | Automation_OT_ApprovalGroup_DN_Osttra|
+
+  Scenario: User creates an approval matrix & check if already exist for DN- EB
+    Given Check required approval matrix exist or not
+      |Select LEI    |doc type filter| org type filter |organisation name|LEI filter| Document Action    |approval groups |
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED        |     DN	       |EB	           |OSTTRA INDIA SERVICES PRIVATE LIMITED            |OSTTRA INDIA SERVICES PRIVATE LIMITED | New Document       |Automation_MR_EB |
 
   Scenario: User creates an approval matrix & check if already exist for 4 way
     And Check required approval matrix exist or not

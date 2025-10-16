@@ -129,6 +129,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade limitValue_tab;
     @FindBy(xpath = "//*[@placeholder='Limit value']")
     private WebElementFacade limitValue_tab_copy;
+    @FindBy(xpath = "//tbody//td[2]/input")
+    private WebElementFacade edit_limitValue_LimitAction;
 
     @FindBy(xpath = "//td[text()='include metals']")
     private WebElementFacade BullionTrade_includeMetals;
@@ -526,7 +528,6 @@ public class DocumentCreateNewPageObject extends PageObject {
         for (Map<String, String> columns : rows) {
             String calendarFieldName = columns.get("Calendar name");
             String dateToSelect = columns.get("date");
-
             System.out.println("Attempting to select date '" + dateToSelect + "' for field '" + calendarFieldName + "'");
             selectDateForField(calendarFieldName, dateToSelect);
         }
@@ -598,12 +599,6 @@ public class DocumentCreateNewPageObject extends PageObject {
         // 4. Select the specific day.
         // String dayXPath = String.format("//td[not(contains(@class, 'disabled'))]/a[text()='%d']", targetDay);
         System.out.println("Action: Clicking on day '" + targetDay + "'.\n");
-    }
-
-    public void addTermsToYour4WayDoc(){
-        DocumentTermTextBox.click();
-        DocumentTermTextBox.sendKeys("Dummy Data");
-
     }
 
     public void selectRulesForDocument(){
@@ -961,6 +956,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
     public void clickSelectEnforcementRules(){
         try{
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             approvalEnforcement_btn.waitUntilVisible();
             enforcenew.waitUntilClickable().click();
             enforceammendment.waitUntilClickable().click();
@@ -1306,17 +1302,18 @@ public class DocumentCreateNewPageObject extends PageObject {
         Assert.assertEquals("+ Notification recipient email ID",lite_text);
     }
     public void refresh_and_validate(){
-        withAction().pause(Duration.ofSeconds(60)).build().perform();
+        withAction().pause(Duration.ofSeconds(30)).build().perform();
         getDriver().navigate().refresh();
         createNewDocument.waitUntilVisible();
         act.pause(Duration.ofSeconds(5)).build().perform();
         String doc_status = status.getText();
         Assert.assertEquals("Enforced",doc_status);
     }
-    public void validate_document_status(){
-        status.click();
-        status.clear();
-        status.waitUntilVisible();
+    public void wait_and_refresh(){
+        withAction().pause(Duration.ofSeconds(30)).build().perform();
+        getDriver().navigate().refresh();
+        createNewDocument.waitUntilVisible();
+        act.pause(Duration.ofSeconds(5)).build().perform();
     }
     public void CheckDocumentTerms(){
         DocumentTerms.waitUntilVisible();
