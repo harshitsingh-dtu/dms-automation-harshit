@@ -124,8 +124,8 @@ public class ApprovalMatrixCreatePageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
             withAction().pause(Duration.ofSeconds(5)).build().perform();
             String document_action=dataTable.get("Document Action");
-            String group=dataTable.get("approval groups");
-            withAction().moveToElement(find(By.xpath("//td[text()='"+document_action+"']//parent::tr//child::td[2]//div//div//child::span[text()='"+group+"']//following-sibling::div"))).click().pause(Duration.ofSeconds(4)).build().perform();
+            String sequence=dataTable.get("Approval Sequence");
+            withAction().moveToElement(find(By.xpath("(//td[text()='"+document_action+"']//parent::tr//button[@title='Clear'])["+sequence+"]"))).click().pause(Duration.ofSeconds(4)).build().perform();
 
     }
 }

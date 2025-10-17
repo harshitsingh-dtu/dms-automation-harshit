@@ -1,4 +1,4 @@
-@Regression
+@ApprovalGroupAndApprovalMatrix @Regression
 @ApprovalGroup @ApprovalGroupCreateWorkflow
 Feature: Workflow for Create new Approval group
 
@@ -8,7 +8,7 @@ Feature: Workflow for Create new Approval group
     Then User is able to see filters of group name, organisation name, LEI, org type and next button
     And User generates unique the group name,organization name,LEI's,org type
       | group name | organisation name   | doc type | LEI's          | org type |
-      | Automation_AG_empty_test_ | OSTTRA     | DN    | OSTTRA | PB       |
+      | Automation_AG_empty_test_ | OSTTRA INDIA SERVICES PRIVATE LIMITED      | DN    | OSTTRA | PB       |
     Then clicks on next
     And User validates approval group created successfully notification
 
@@ -18,7 +18,7 @@ Feature: Workflow for Create new Approval group
     Given User is on create new approval group screen
     When User generates unique the group name,organization name,LEI's,org type
       | group name | organisation name   | doc type | LEI's          | org type |
-      |Automation_AG_with_User_| OSTTRA      | 4 Way    | OSTTRA | PB       |
+      |Automation_AG_with_User_| OSTTRA INDIA SERVICES PRIVATE LIMITED       | 4 Way    | OSTTRA | PB       |
     Then clicks on next
     And user is redirected to second screen for new approval screen
     And User will search for the users to be added and add them

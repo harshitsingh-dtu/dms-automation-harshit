@@ -1,5 +1,6 @@
+@ApprovalGroupAndApprovalMatrix @Regression
 @ApprovalMatrix @ApprovalMatrixCreate
-@Regression
+
 Feature: Workflows for create screen of Approval matrix
 
   @TC-1660
