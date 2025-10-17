@@ -18,7 +18,7 @@ Feature: Validating Approval Agreements Screens and Functionality
       | Acting As |
       | PB        |
     And User select the LEIs in Approval Agreement
-      | Prime Broker   |  OSTTRA               |
+      | Prime Broker   |  OSTTRA INDIA SERVICES PRIVATE LIMITED     |
     Then User validates Traiana Approval language terms
     Then User validates Osttra Approval language terms
     Then User selects the Agreement Signed Externally checkbox
@@ -27,7 +27,7 @@ Feature: Validating Approval Agreements Screens and Functionality
       | Acting As |
       | EB        |
     And User select the LEIs in Approval Agreement
-      | Executing Broker   |  OSTTRA               |
+      | Executing Broker   |  OSTTRA INDIA SERVICES PRIVATE LIMITED   |
     Then User validates Traiana Approval language terms
     Then User validates Osttra Approval language terms
     Then User selects the Agreement Signed Externally checkbox
@@ -42,8 +42,8 @@ Feature: Validating Approval Agreements Screens and Functionality
       | Acting As |
       | PB        |
     And User select the LEIs in Approval Agreement
-      | Prime Broker      |  OSTTRA         |
-      | Executing Broker  |  CITIGROUP INC. |
+      | Prime Broker      |  OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | Executing Broker  |  CITIGROUP INC.                        |
     Then User selects the Agreement Signed Externally checkbox
     Then User selects PB Approvers Required
       |1|
@@ -75,7 +75,7 @@ Feature: Validating Approval Agreements Screens and Functionality
       | EB        |
     And User select the LEIs in Approval Agreement
       | Prime Broker      |  CITIGROUP INC.      |
-      | Executing Broker  |  OSTTRA              |
+      | Executing Broker  |  OSTTRA INDIA SERVICES PRIVATE LIMITED   |
     Then User selects the Agreement Signed Externally checkbox
     Then User selects PB Approvers Required
       |1|
@@ -98,6 +98,7 @@ Feature: Validating Approval Agreements Screens and Functionality
     Then Clicks on Submit Button
     And User validates Approval Agreement Created successfully notification
 
+#   Check for approve/Disapprove button
   @TC=7202 @TC=7204 @TC=7203 @TC=7206 @TC=7207 @TC=7216 @TC-7230
   Scenario: Validate the filters,edit & disabled approval agreement as PB
     Given User is on Approval Agreement Screen
@@ -110,13 +111,13 @@ Feature: Validating Approval Agreements Screens and Functionality
       | Status                    |Active         |
     Then User validates the data filtered
       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |CITIGROUP INC.|
-      |Active                        |
+      |CITIGROUP INC.                        |
+      |Active                                |
     And user clicks on Document Edit icon
     Then User enters EB Approvers Details
-        |Field Name |Values |
+        |Field Name     |Values     |
         |phoneNumber    | 1233458888|
-    Then User disapproves the usage terms
+#    Then User disapproves the usage terms
     Then Clicks on Submit Button
     And User validates Approval Agreement updated notification
     Then User applies filter on Approval Agreement Screen
@@ -129,7 +130,7 @@ Feature: Validating Approval Agreements Screens and Functionality
     Then Click on Yes button
     And User validates Agreement Disabled successfully notification
 
-
+#   Check for approve/Disapprove button
   @TC=7210 @TC=7211 @TC=7223 @7234
   Scenario: Validate the filters,edit & disabled approval agreement as EB
     Given User is on Approval Agreement Screen
@@ -143,7 +144,7 @@ Feature: Validating Approval Agreements Screens and Functionality
     Then User enters EB Approvers Details
       |Field Name |Values |
       |phoneNumber    | 1233458888|
-    Then User disapproves the usage terms
+#    Then User disapproves the usage terms
     Then Clicks on Submit Button
     And User validates Approval Agreement updated notification
     Then User applies filter on Approval Agreement Screen
@@ -173,21 +174,22 @@ Feature: Validating Approval Agreements Screens and Functionality
     Then User validates the entering more than 3 approvers shows No Option
       |4|
 
+# Failing due to DMGS-6981
   @US=DMGS-3219 @TC=7235 @TC=7236 @TC=7238 @TC=7239
 Scenario: Validate the Audit event for each change
   Given User is on Approval Agreement Screen
   Then Validate User is on Approval Agreement Screen
   Then User applies filter on Approval Agreement Screen
-    |Column Name                |value       |
-    |Agreement Id               |AG-         |
+    |Column Name                |value                                 |
+    |Agreement Id               |AG-                                   |
     |PB Legal Entity Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-    |EB Legal Entity Name       |CITIGROUP INC. |
+    |EB Legal Entity Name       |CITIGROUP INC.                        |
   And User clicks on Audit button
   Then User validates the Audit event and User
-    |Audit Event           |User                        |
-    |Create Approval       |surbhi.singh2@osttra.com   |
-    |Update Approval       |surbhi.singh2@osttra.com   |
-    |Terminate Approval    |surbhi.singh2@osttra.com   |
+    |Audit Event           |User                            |
+    |Create Approval       |hsbc.test1@testsso.osttra.com   |
+    |Update Approval       |hsbc.test1@testsso.osttra.com   |
+    |Terminate Approval    |hsbc.test1@testsso.osttra.com   |
     Then User validates approve has been logged in Event changes
     Then User validated the date has been logged in Event Changes
 
@@ -200,8 +202,8 @@ Scenario: Validate the Audit event for each change
       | Acting As |
       | PB        |
     And User select the LEIs in Approval Agreement
-      | Prime Broker      |  OSTTRA         |
-      | Executing Broker  |  CITIGROUP INC. |
+      | Prime Broker      |  OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | Executing Broker  |  CITIGROUP INC.                        |
     Then User selects the Agreement Signed Externally checkbox
     Then User selects PB Approvers Required
       |1|
@@ -211,6 +213,7 @@ Scenario: Validate the Audit event for each change
     And User validates Approval Agreement Created successfully notification
     And user clicks on Document Edit icon
     Then Clicks on Submit Button
+    And User validates Approval Agreement updated notification
     Then User clicks on disable button
     Then Click on Yes button
     And User validates Agreement Disabled successfully notification

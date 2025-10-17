@@ -8,6 +8,8 @@ import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
 
+import java.time.Duration;
+
 public class ProductGroupUpdatePageStep extends PageObject {
     ProductGroupUpdatePageObject productGroupUpdatePageObject;
     @When("User clicks on search for the product group to update")
