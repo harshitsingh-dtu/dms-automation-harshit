@@ -24,6 +24,12 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentPageObject.clickMenuButton();
         documentPageObject.clickDocumentTab();
     }
+
+    @Then("Verify Approval Workflow is not copied")
+    public void verifyApprovalWorkflowIsNotCopied() {
+        documentCreateNewPageObject.ApprovalWorkflowNotCopied();
+    }
+
     @Then("User clicks on Create New Document")
     public void user_clicks_on_create_new_document() {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
@@ -1046,4 +1052,6 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void ValidateDataOnDashboard(){
         documentCreateNewPageObject.validateDocumentData();
     }
+
+
 }

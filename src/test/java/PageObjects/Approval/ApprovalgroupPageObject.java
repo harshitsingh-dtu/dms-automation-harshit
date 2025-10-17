@@ -110,7 +110,8 @@ public class ApprovalgroupPageObject extends PageObject {
     private WebElementFacade LEI_dropdown;
 
     public void navigateToApprovalgrpScreen() {
-            navigation_btn.waitUntilPresent().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+            navigation_btn.waitUntilVisible().click();
             groupstemplate_btn.waitUntilPresent().click();
             approvalgroup_btn.waitUntilPresent().click();
     }

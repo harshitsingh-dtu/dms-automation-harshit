@@ -96,7 +96,14 @@ public class ApprovalMatrixPageObject extends PageObject {
     private WebElementFacade approvalMatrixNotificationMessage;
 
 
-
+    public void navigateToApprovalMatrixListingScreenAlone(){
+        withAction().pause(Duration.ofSeconds(6)).build().perform();
+        navigation_btn.waitUntilClickable();
+        navigation_btn.click();
+        withAction().pause(Duration.ofSeconds(6)).build().perform();
+        approvalMatrix_btn.waitUntilClickable();
+        approvalMatrix_btn.click();
+    }
 
     public void navigateToApprovalMatrixListingScreen(){
         try {

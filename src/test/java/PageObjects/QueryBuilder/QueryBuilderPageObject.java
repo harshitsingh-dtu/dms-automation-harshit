@@ -243,6 +243,8 @@ public class QueryBuilderPageObject extends PageObject {
         auth_Tenor.waitUntilVisible();
         auth_SelectTenor.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
+        log.info("Actual Values :" + auth_TenorValues.getText());
+        log.info("Calendar Days\nBusiness Days\nMonths\nYears\nSpot-only\nUp-to-spot");
         Assert.assertTrue(auth_TenorValues.getText().equalsIgnoreCase("Calendar Days\nBusiness Days\nMonths\nYears\nSpot-only\nUp-to-spot"));
         auth_SelectTenor.waitUntilVisible().click();
         clearFilter.waitUntilVisible();

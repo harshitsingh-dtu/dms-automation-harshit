@@ -168,7 +168,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade add_EUR_XAU;
     @FindBy(xpath="//button[text()='Yes']")
     private WebElementFacade popup_Yes_btn;
-    @FindBy(xpath = "(//button[@aria-label='Copy'])[1]")
+    @FindBy(xpath = "(//button[@aria-label='Copy'][1]")
     private WebElementFacade copy_icon;
     @FindBy(xpath = "//*[text()='Discard']")
     private WebElementFacade discard_btn;
@@ -511,6 +511,10 @@ public class DocumentCreateNewPageObject extends PageObject {
     @FindBy(xpath = "//tbody/tr/td[13]")
     private WebElementFacade CurrentReturnTime_On_UTC;
 
+
+    public void ApprovalWorkflowNotCopied(){
+        Assert.assertEquals("Drag and Drop here the participant",approvalSeq1.getText().trim());
+    }
 
     public boolean clickNewDocument(){
         createNewDocument.waitUntilVisible();
@@ -1144,6 +1148,7 @@ public class DocumentCreateNewPageObject extends PageObject {
 //        button_Yes.waitUntilVisible().click();
     }
     public void clickCopyIcon(){
+        act.pause(Duration.ofSeconds(5)).build().perform();
         copy_icon.waitUntilVisible().click();
     }
 
