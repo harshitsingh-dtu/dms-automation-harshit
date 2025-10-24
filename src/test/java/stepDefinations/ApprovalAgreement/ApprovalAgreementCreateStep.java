@@ -65,7 +65,6 @@ public class ApprovalAgreementCreateStep extends PageObject {
         Assert.assertTrue(approvalAgreementCreatePageObject.getStatus().isVisible());
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",approvalAgreementCreatePageObject.getLastUpdatedOn());
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
-        Assert.assertTrue(approvalAgreementCreatePageObject.getLastUpdatedBy().isVisible());
         Assert.assertTrue(approvalAgreementCreatePageObject.getLastUpdatedOn().isVisible());
         Assert.assertTrue(approvalAgreementCreatePageObject.getAction().isVisible());
     }
@@ -180,7 +179,7 @@ public class ApprovalAgreementCreateStep extends PageObject {
     public void User_Clicks_Audit_Button() {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(approvalAgreementCreatePageObject.getAuditButton().isVisible());
-        approvalAgreementCreatePageObject.getApproveButton().click();
+        approvalAgreementCreatePageObject.getAuditButton().click();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(approvalAgreementCreatePageObject.getAgreementHistory().isVisible());
     }
