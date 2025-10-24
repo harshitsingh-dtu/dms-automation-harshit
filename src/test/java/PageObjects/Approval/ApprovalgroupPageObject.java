@@ -170,7 +170,7 @@ public class ApprovalgroupPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         Searchbar.waitUntilClickable().clear();
         Searchbar.typeAndEnter(dataTable.get("group name")).waitUntilVisible();
-        act.pause(Duration.ofSeconds(3)).build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         if (searchedresult_grpname.getText().equalsIgnoreCase(dataTable.get("group name"))) {
             return true;
         } else {

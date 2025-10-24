@@ -561,6 +561,12 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_will_input_limit_value(DataTable table) {
         documentCreateNewPageObject.clickSelectLimitValue(table);
     }
+    @Then("User will edit Limit Value in Edit Limit Action")
+    public void user_edit_limit_value(List<String> limitValue) {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getEdit_limitValue_LimitAction().isClickable());
+        documentCreateNewPageObject.getEdit_limitValue_LimitAction().sendKeys(limitValue.get(1));
+    }
     @Then("User will input Netting Type")
     public void user_will_input_netting_type(DataTable table) {
         documentCreateNewPageObject.clickSelectNettingType(table);
@@ -722,6 +728,10 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User waits for some time, refreshes the page and validates the status")
     public void user_refresh_and_Validate() {
         documentCreateNewPageObject.refresh_and_validate();
+    }
+    @Then("User waits for some time, refreshes the page")
+    public void user_wait_and_refresh() {
+        documentCreateNewPageObject.wait_and_refresh();
     }
     @Then("User validates the document status")
     public void user_Validate_Document_status(List<String> docStatus) {
@@ -1053,5 +1063,18 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.validateDocumentData();
     }
 
+    @And("User deletes all the document if available")
+    public void userDeletesAllTheDocumentIfAvailable() {
+        documentCreateNewPageObject.deletAllAvailableDocument();
+    }
 
+    @And("Select rules for the document")
+    public void selectRulesForTheDocument() {
+        documentCreateNewPageObject.selectRulesForDocument();
+    }
+
+    @And("The user Select all the dates")
+    public void theUserSelctAllTheDates(DataTable table) {
+        documentCreateNewPageObject.selectDates(table);
+    }
 }

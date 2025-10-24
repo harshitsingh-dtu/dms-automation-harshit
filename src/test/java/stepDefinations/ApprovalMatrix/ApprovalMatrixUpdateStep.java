@@ -9,6 +9,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
+import org.openqa.selenium.By;
 
 import java.time.Duration;
 import java.util.List;
@@ -57,21 +58,11 @@ public class ApprovalMatrixUpdateStep extends PageObject {
     @And("^User validates the document action dropdown$")
     public void user_validate_document_action_dropdown() {
         Assert.assertTrue(approvalMatrixUpdatePageObject.getDocumentAction_filter_txt().isVisible());
-        Assert.assertTrue(approvalMatrixUpdatePageObject.getDocumentAction_filter().isVisible());
-
     }
 
-    @And("^User validates the approval groups dropdown$")
-    public void user_validates_approval_groups_dropdown() {
-        Assert.assertTrue(approvalMatrixUpdatePageObject.getApprovalGroups_filter_txt().isVisible());
-        Assert.assertTrue(approvalMatrixUpdatePageObject.getApprovalGroups_filter().isVisible());
-    }
     @Then("user will select document action and approval groups")
     public void user_will_select_document_action_and_approval_groups(DataTable table){
-        approvalMatrixUpdatePageObject.typeDocumentActionandapprovalgroup(table);
-//        approvalMatrixUpdatePageObject.typeDocumentAction(documentAction);
-//        approvalMatrixUpdatePageObject.typeApprovalgroups(approvalGroups);
-//        approvalMatrixUpdatePageObject.add_btn();
+        approvalMatrixUpdatePageObject.DocumentActionandapprovalgroup(table);
     }
 
     @And("user reaches on the update screen of the approval matrix")

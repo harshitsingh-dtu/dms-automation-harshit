@@ -54,11 +54,11 @@ public class ApprovalAgreementCreatePageObject extends PageObject {
     private WebElementFacade AgreementID;
     @FindBy(xpath = "//table[@class='doc-table']//th[text()='PB Legal Entity Name']")
     private WebElementFacade PBLegalEntityName;
-    @FindBy(xpath = "//table[@class='doc-table']//th[text()='PB LEI ID']")
+    @FindBy(xpath = "//table[@class='doc-table']//th[text()='PB LEI']")
     private WebElementFacade PBLEI_ID;
     @FindBy(xpath = "//table[@class='doc-table']//th[text()='EB Legal Entity Name']")
     private WebElementFacade EBLegalEntityName;
-    @FindBy(xpath = "//table[@class='doc-table']//th[text()='EB LEI ID']")
+    @FindBy(xpath = "//table[@class='doc-table']//th[text()='EB LEI']")
     private WebElementFacade EBLEI_ID;
     @FindBy(xpath = "//table[@class='doc-table']//th[text()='Status']")
     private WebElementFacade Status;
@@ -127,8 +127,7 @@ public class ApprovalAgreementCreatePageObject extends PageObject {
             withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
             }
             withAction().pause(Duration.ofSeconds(3)).build().perform();
-            filterOnListingScreen.click();
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
         }
     }
 

@@ -1,5 +1,6 @@
+@ApprovalGroupAndApprovalMatrix @Regression
 @approvalMatrixWorkflow @ApprovalMatrix
-@Regression
+
 Feature: Validation workflows for Approval matrix listing page
 
 
@@ -47,6 +48,6 @@ Feature: Validation workflows for Approval matrix listing page
   Scenario: Validate org type dropdown data when doc type- DN
     Given User is on the create approval matrix screen
     Then user validates and fills the organization filter,LEI filter,org type filter,doc type filter on create approval matrix screen
-      | organisation name | LEI filter   | org type filter | doc type filter |
-      |CITIGROUP INC.      |OSTTRA INDIA SERVICES PRIVATE LIMITED        |PB         |DN         |
+      | organisation name                       | LEI filter   | org type filter | doc type filter |
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED    |OSTTRA INDIA SERVICES PRIVATE LIMITED        |PB         |DN         |
     Then User validates the select org type dropdown values
