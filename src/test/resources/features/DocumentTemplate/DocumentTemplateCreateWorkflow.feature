@@ -4,6 +4,8 @@
 Feature: Document template create new template workflows
 
   @TC-1760 @TC-1761 @1762 @1763 @TC-6814 @TC-6807 @Sanity @TC-6761 @TC-196 @TC-197 @TC-198
+
+#  fix
   Scenario: validate create new template functionality for Doc type 4 way
     Given User will go to Document template screen
     And User will click on create new template button and get redirected to create new document template screen

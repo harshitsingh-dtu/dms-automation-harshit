@@ -207,8 +207,8 @@ public class DocumentPageObject extends PageObject {
     }
     public void clickMenuButton(){
         try {
-            act.pause(Duration.ofSeconds(1)).build().perform();
-            menu_btn.waitUntilPresent().click();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            menu_btn.waitUntilVisible().click();
             act.pause(Duration.ofSeconds(1)).build().perform();
 
         }catch (Exception e) {
