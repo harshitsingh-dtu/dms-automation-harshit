@@ -36,9 +36,8 @@ Feature: Associated Doc Count & Enforcement Rule validation
     |Status|
     |Active|
 
-#  known Bug in Drop 2A
 @TC=6787 @TC=6825
-  Scenario: Validate Associated DN button is visible on DF edit - failing due to Bug
+  Scenario: Validate Associated DN button is visible on DF edit (functionality changed)
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name         |value             |
@@ -50,15 +49,11 @@ Feature: Associated Doc Count & Enforcement Rule validation
       | Acting as            |
       | OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User will click on Submit Button
-    Then User validates the Associated DNs tab
     Then User clicks on enforcement rules tab for DF
     And User validates the enforcement screen
     And User will select Enforcement rule for new document for amendment and for termination
-      |For new document   |For amendment      |
-      |Immediate          |Immediate       |
-    Then User validates the Associated DNs tab
-    And User clicks on Next button
-    Then User validates the Associated DNs tab
+      |For new document   |For amendment    |
+      |Immediate          |Immediate        |
     And User clicks on Cancel button
     Then user will select Column Values on Document Framework screen
       |Column Name         |value             |
@@ -86,12 +81,15 @@ Feature: Associated Doc Count & Enforcement Rule validation
     And User clicks on Next button
     And User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
+    Then User validates Scope change Preview tab is visible
+    Then User validates for "amendment" value changed from "Immediate" to "Scheduled"
+    And User clicks on submit for approval button
     And user will select Column Values on Document Framework screen
-      |Column Name         |value             |
-      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB Name             |3G Fund, L.P.     |
-      |Lifecycle status    |Approved          |
-  And Validate No options should Not be displayed
+        |Column Name         |value             |
+        |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+        |EB Name             |3G Fund, L.P.     |
+        |Lifecycle status    |Approved          |
+    And Validate No options should Not be displayed
 
   @TC=7093
   Scenario: Validate there is no impact on DN when an approved & active DF is edited

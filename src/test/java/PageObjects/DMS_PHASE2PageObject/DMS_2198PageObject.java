@@ -77,9 +77,6 @@ public class DMS_2198PageObject extends PageObject {
     @FindBy(xpath = "//*[text()='Select Client']/..//input")
     private WebElementFacade selectUSP_Client;
 
-    @FindBy(xpath = "//input[@placeholder='Client']")
-    private WebElementFacade selectUSPClient;
-
     @FindBy(xpath = "//header[text()='Client*']/following-sibling::div[@class='custom-select-container create-select']")
     private WebElementFacade selectClient;
 
@@ -367,6 +364,9 @@ public class DMS_2198PageObject extends PageObject {
     }
 
     public void checkCharacterLengthOfPBContactField() {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",enterPBContact);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+
         try {
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             int length = 150; // Change the length as per your requirement
@@ -378,7 +378,6 @@ public class DMS_2198PageObject extends PageObject {
             }
             String generatedString = sb.toString();
             withAction().moveToElement(enterPBContact).click().sendKeys(generatedString).pause(Duration.ofSeconds(2)).build().perform();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
             int EnteredStringLength = enterPBContact.getAttribute("value").length();
             Assert.assertEquals(100, EnteredStringLength);
 
@@ -443,22 +442,15 @@ public class DMS_2198PageObject extends PageObject {
 
     public void searchLei_PBDropdown(List<String> lei) {
         try {
-            boolean skipFirst = true;  // Flag to skip the first item
-            for (String listItem : lei) {
-                if (skipFirst) {
-                    skipFirst = false;
-                    continue;
-                }
-                withAction().moveToElement(selectUSPPB).click().sendKeys(listItem).sendKeys(Keys.ARROW_DOWN).sendKeys(Keys.ENTER).pause(Duration.ofSeconds(3)).build().perform();
-                withAction().pause(Duration.ofSeconds(4)).build().perform();
+                withAction().moveToElement(selectUSPPB).click().sendKeys(lei.get(1)).pause(Duration.ofSeconds(3)).build().perform();
+                withAction().sendKeys(Keys.ARROW_DOWN, Keys.ENTER).pause(Duration.ofSeconds(1)).build().perform();
                 String SearchedResultText = searchedResult3.getText();
                 withAction().pause(Duration.ofSeconds(4)).build().perform();
-                if (SearchedResultText.contains(listItem.trim())) {
+                if (SearchedResultText.contains(lei.get(1).trim())) {
                     log.info("Correct LEI is selected");
                 } else {
                     log.info("No options is visible");
                 }
-            }
         } catch (Exception e) {
             log.error("Unable to validate search in PB dropdown" + e);
             Assert.fail();
@@ -467,23 +459,14 @@ public class DMS_2198PageObject extends PageObject {
 
     public void searchLei_clientDropdown(List<String> lei) {
         try {
-            boolean skipFirst = true;  // Flag to skip the first item
-            for (String listItem : lei) {
-                if (skipFirst) {
-                    skipFirst = false;  // Unset the flag after skipping the first item
-                    continue;           // Continue to the next iteration
-                }
-                System.out.println(listItem);
-                withAction().pause(Duration.ofSeconds(2)).build().perform();// This will print from the second item onwards
-                withAction().moveToElement(selectClient).click().sendKeys(Keys.END).keyDown(Keys.SHIFT).sendKeys(Keys.HOME).keyUp(Keys.SHIFT).sendKeys(Keys.DELETE).perform();
-                withAction().moveToElement(selectClient).click().sendKeys(listItem).sendKeys(Keys.ARROW_DOWN).pause(Duration.ofSeconds(3)).build().perform();
+                withAction().moveToElement(selectClient).click().sendKeys(lei.get(1)).pause(Duration.ofSeconds(3)).build().perform();
+                withAction().sendKeys(Keys.ARROW_DOWN, Keys.ENTER).pause(Duration.ofSeconds(1)).build().perform();
                 String SearchedResultText = searchedResult.getText().trim();
-                if (SearchedResultText.contains(listItem.trim())) {
-                    searchedResult.click();
+                if (SearchedResultText.contains(lei.get(1).trim())) {
+                    log.info("Correct LEI is selected");
                 } else {
                     log.info("No options is visible");
                 }
-            }
         } catch (Exception e) {
             log.error("Unable to validate search in Client dropdown" + e);
             Assert.fail();
@@ -843,10 +826,10 @@ public class DMS_2198PageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-            selectUSPClient.waitUntilVisible().click();
-            typeInto(selectUSPClient, dataTable.get("Client"));
+            selectUSP_Client.waitUntilVisible().click();
+            typeInto(selectUSP_Client, dataTable.get("Client"));
             withAction().pause(Duration.ofSeconds(4)).build().perform();
-            withAction().moveToElement(selectUSPClient).sendKeys(Keys.ARROW_DOWN).sendKeys(Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(selectUSP_Client).sendKeys(Keys.ARROW_DOWN).sendKeys(Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
         } catch (Exception e) {
             log.info("unable to client dropdown-->" + e);
             Assert.fail();
@@ -911,9 +894,9 @@ public class DMS_2198PageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            selectPrimeBroker.waitUntilClickable();
-            Assert.assertTrue(selectPrimeBroker.isVisible());
-            withAction().moveToElement(selectPrimeBroker).click().sendKeys(dataTable.get("PB Name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.ENTER).build().perform();
+            selectUSPPB.waitUntilClickable();
+            Assert.assertTrue(selectUSPPB.isVisible());
+            withAction().moveToElement(selectUSPPB).click().sendKeys(dataTable.get("PB Name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.ENTER).build().perform();
         } catch (Exception e) {
             log.error("Unable to input PB Name-->" + e);
             Assert.fail();
@@ -926,9 +909,9 @@ public class DMS_2198PageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            selectClient.waitUntilClickable();
-            Assert.assertTrue(selectClient.isVisible());
-            withAction().moveToElement(selectClient).click().sendKeys(dataTable.get("Client Name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.ENTER).build().perform();
+            selectUSP_Client.waitUntilClickable();
+            Assert.assertTrue(selectUSP_Client.isVisible());
+            withAction().moveToElement(selectUSP_Client).click().sendKeys(dataTable.get("Client Name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.ENTER).build().perform();
         } catch (Exception e) {
             log.error("Unable to input PB Name-->" + e);
             Assert.fail();

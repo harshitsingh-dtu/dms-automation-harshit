@@ -18,6 +18,8 @@ import io.cucumber.java.en.Then;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
 
+import java.time.Duration;
+
 public class NotificationValidationPageStep extends PageObject {
     NotificationPageObject notificationPageObject;
     DocumentCreateNewPageObject documentCreateNewPageObject;
@@ -138,10 +140,9 @@ public class NotificationValidationPageStep extends PageObject {
         notificationPageObject.emailRequiredNotification();
     }
 
-    @Then("User waits for \"([^\"]*)\" seconds")
-    public void user_waits(String dur) {
-        int time = Integer.parseInt(dur);
-        notificationPageObject.waitTime(time);
+    @Then("User waits for {int} seconds")
+    public void user_waits(int dur) {
+        withAction().pause(Duration.ofSeconds(dur)).build().perform();
     }
     @Then("User is able to check the notification for new draft DF")
     public void User_is_able_to_check_the_notification_for_new_document_draft(){
