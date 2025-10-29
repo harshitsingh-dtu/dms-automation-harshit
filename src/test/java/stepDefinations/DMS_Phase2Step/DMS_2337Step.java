@@ -172,7 +172,6 @@ public class DMS_2337Step extends PageObject
     {
         DMS_2337.check_Apply_button_functionality();
     }
-
     @Then("Verify values under Word Clause should true or False")
     public void verifyValuesUnderWordClauseShouldTrueOrFalse()
     {

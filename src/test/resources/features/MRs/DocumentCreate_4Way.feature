@@ -10,8 +10,8 @@ Feature: Workflow for Create New 4 way Draft Document
       | Document Type | Acting As |
       | 4 Way         | PB        |
     Then User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
-      | Prime Broker 1 | Clients 1    | Prime Broker 2 |Clients 2     |
-      |OSTTRA INDIA SERVICES PRIVATE LIMITED |CITIGROUP INC.        |OSTTRA INDIA SERVICES PRIVATE LIMITED |CITIGROUP INC. |
+      | Prime Broker 1                       | Clients 1                            | Prime Broker 2 |Clients 2     |
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |OSTTRA INDIA SERVICES PRIVATE LIMITED |CITIGROUP INC.  |CITIGROUP INC. |
     Then User clicks on Next button
 
   @US=DMGS-5909

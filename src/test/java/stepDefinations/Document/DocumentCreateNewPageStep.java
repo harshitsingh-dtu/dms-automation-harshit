@@ -24,6 +24,12 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentPageObject.clickMenuButton();
         documentPageObject.clickDocumentTab();
     }
+
+    @Then("Verify Approval Workflow is not copied")
+    public void verifyApprovalWorkflowIsNotCopied() {
+        documentCreateNewPageObject.ApprovalWorkflowNotCopied();
+    }
+
     @Then("User clicks on Create New Document")
     public void user_clicks_on_create_new_document() {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
@@ -188,12 +194,12 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.clickSelectPartiesAsPB2(table);
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         documentCreateNewPageObject.clickSelectPartiesAsClient2(table);
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     @Then("User clicks on Next button")
     public void user_clicks_on_next_button() {
         documentCreateNewPageObject.clickNextbtn();
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     @Then("User clicks on Cancel button")
     public void user_clicks_on_cancel_button() {
@@ -555,6 +561,12 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_will_input_limit_value(DataTable table) {
         documentCreateNewPageObject.clickSelectLimitValue(table);
     }
+    @Then("User will edit Limit Value in Edit Limit Action")
+    public void user_edit_limit_value(List<String> limitValue) {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getEdit_limitValue_LimitAction().isClickable());
+        documentCreateNewPageObject.getEdit_limitValue_LimitAction().sendKeys(limitValue.get(1));
+    }
     @Then("User will input Netting Type")
     public void user_will_input_netting_type(DataTable table) {
         documentCreateNewPageObject.clickSelectNettingType(table);
@@ -655,6 +667,8 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User enable the Limit line and validate the same")
     public void user_enable_Limit_line() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getEnableLimitLine());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         documentCreateNewPageObject.getEnableLimitLine().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(documentCreateNewPageObject.getLimitLineEnabled().isVisible());
@@ -694,6 +708,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User clicks on Discard button")
     public void user_clicks_on_Discard() {
         documentCreateNewPageObject.getDiscard_btn().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     @Then("user validates copy icon should not be there")
     public void user_validates_no_copy_icon() {
@@ -716,6 +731,10 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User waits for some time, refreshes the page and validates the status")
     public void user_refresh_and_Validate() {
         documentCreateNewPageObject.refresh_and_validate();
+    }
+    @Then("User waits for some time, refreshes the page")
+    public void user_wait_and_refresh() {
+        documentCreateNewPageObject.wait_and_refresh();
     }
     @Then("User validates the document status")
     public void user_Validate_Document_status(List<String> docStatus) {
@@ -809,7 +828,7 @@ public class DocumentCreateNewPageStep extends PageObject {
         Assert.assertTrue(documentCreateNewPageObject.getTemp_preview().isVisible());
     }
 
-    @When("Verify ApprovalWorkflow , Enforcement Rule , Legal Term Text and dropdown button are visible of templates")
+    @When("Verify ApprovalWorkflow , Enforcement Rule , Document Terms Text and dropdown button are visible of templates")
     public void verify_approval_workflow_enforcement_rule_legal_term_text_and_dropdown_button_are_visible_of_templates()
     {
         Assert.assertTrue(documentCreateNewPageObject.getApproval_workflow().isVisible());
@@ -1045,5 +1064,20 @@ public class DocumentCreateNewPageStep extends PageObject {
     @And("User validates the Dates data on the Dashboard")
     public void ValidateDataOnDashboard(){
         documentCreateNewPageObject.validateDocumentData();
+    }
+
+    @And("User deletes all the document if available")
+    public void userDeletesAllTheDocumentIfAvailable() {
+        documentCreateNewPageObject.deletAllAvailableDocument();
+    }
+
+    @And("Select rules for the document")
+    public void selectRulesForTheDocument() {
+        documentCreateNewPageObject.selectRulesForDocument();
+    }
+
+    @And("The user Select all the dates")
+    public void theUserSelctAllTheDates(DataTable table) {
+        documentCreateNewPageObject.selectDates(table);
     }
 }

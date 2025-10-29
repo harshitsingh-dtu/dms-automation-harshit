@@ -46,8 +46,6 @@ public class QueryBuilderColumnsPageObject extends PageObject {
     private WebElementFacade FundCount;
     @FindBy(xpath = "//button[@class ='funds-count ' and text()='No Funds']")
     private WebElementFacade NoFunds;
-    @FindBy(xpath = "//button[@class ='funds-count link' and text()='1']")
-    private WebElementFacade FundCountValue;
 
 
     public void selectSearchBar() {
@@ -78,6 +76,7 @@ public class QueryBuilderColumnsPageObject extends PageObject {
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
             WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
             filterOnListingScreen.click();
             filterOnListingScreen.clear();
             if(dataTable.get("Column Name").contains("PB") || dataTable.get("Column Name").contains("EB") || dataTable.get("Column Name").contains("Client"))
@@ -149,8 +148,6 @@ public class QueryBuilderColumnsPageObject extends PageObject {
         }
     }
     public void ClientFund(){
-        WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + ("Client-2 Funds")+"']//input"));
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
         FundCount.waitUntilClickable();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         FundCount.click();
@@ -162,8 +159,8 @@ public class QueryBuilderColumnsPageObject extends PageObject {
         WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
         try {
-            withAction().moveToElement(FundSearch).click().sendKeys(dataTable.get("value")).build().perform();
-            withAction().pause(Duration.ofSeconds(4)).build().perform();
+            withAction().moveToElement(FundSearch).click().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.error("Unable to search the Fund"+e);
             Assert.fail();

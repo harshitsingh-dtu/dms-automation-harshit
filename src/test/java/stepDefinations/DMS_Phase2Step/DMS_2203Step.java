@@ -6,7 +6,9 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
+import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
+import org.openqa.selenium.By;
 
 import java.time.Duration;
 import java.util.List;
@@ -198,6 +200,7 @@ public class DMS_2203Step extends PageObject {
 
     @Then("User able to see atleast one highlighted New Update available link text correspondence USP Rider")
     public void User_able_to_see_atleast_one_highlighted_New_Update_available_link_text_correspondence_USP_Rider(){
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", dms_2203PageObject.getDateFilter());
         Assert.assertTrue(dms_2203PageObject.getNewUpdateAvailable_linktext().isVisible());
     }
 

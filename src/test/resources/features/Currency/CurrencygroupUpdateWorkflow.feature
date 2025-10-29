@@ -46,6 +46,7 @@ Feature: Workflow of Currency group update screen
     Given User is one the currency group update screen
       |search currency group|
       |Automation_Test_Curr_01 |
+    Then User will search all currency
     And Verify if the User is able to deselect all the currencies at the same time using 'Remove All'
 
   @TC-1342 @TC-6187
@@ -57,6 +58,7 @@ Feature: Workflow of Currency group update screen
     And User clicks on the update button for Currency
     Then Verify if the User is able to deselect all the currencies at the same time using 'Remove All'
 
+# DMGS-6964 Bug
   @TC-6191 @TC-6187
   Scenario: User is able to update the currency group
     Given User is on the Currency screen
@@ -75,6 +77,7 @@ Feature: Workflow of Currency group update screen
       |BYN|
     And User will submit the changes
 
+# DMGS-6964 Bug
 @TC-6191 @TC-6187
   Scenario: User is able to update the currency pair group
     Given User is on the Currency pair screen

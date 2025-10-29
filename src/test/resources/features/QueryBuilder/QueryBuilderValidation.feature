@@ -49,7 +49,6 @@ Feature: Validation for Query Builder
       |status|
       |Draft |
 
-#Needs to be fixed
   @TC-1568
   Scenario: Add query block to a existing query
     Given User is on the all document screen
@@ -82,7 +81,6 @@ Feature: Validation for Query Builder
       |status|
       |Draft |
 
-#  Bug Id = DMGS-3317
   @TC-1914
   Scenario: Create Query block using Document Version ID field to filter all DN doc type documents
     Given User is on the all document screen
@@ -125,15 +123,15 @@ Feature: Validation for Query Builder
     When User clicks on Column Selection button
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
       | Column Name    |
-      | EB-1 LEI ID  |
+      | EB-1 LEI       |
       | EB-1 Legal Entity Name  |
     And User will click on the Add Edit query button
     And User will be redirected to Add Edit query screen
     And User clicks on Add query block
     And User selects the field operator and value
       |field        |operator  |value |
-      |EB-1 LEI ID  |=         |635400FTZXSGQHOTSO25|
+      |EB-1 LEI     |=         |6SHGI4ZSSLCXXQSBB395|
     Then User clicks on Apply
     Then User validates the EB-1 Data
-    |EB-1 LEI ID|EB-1 Legal Entity Name|
-    |635400FTZXSGQHOTSO25|ABCA Opportunities Fund|
+    |EB-1 LEI            |EB-1 Legal Entity Name|
+    |6SHGI4ZSSLCXXQSBB395|CITIGROUP INC.|

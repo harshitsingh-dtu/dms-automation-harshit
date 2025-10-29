@@ -47,8 +47,8 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     @FindBy(xpath ="//input[@placeholder='Enter currencies group name']")
     private WebElementFacade groupname;
 
-    @FindBy(xpath = "//button[normalize-space()='Remove All']")
-    private WebElementFacade removeall_btn;
+    @FindBy(xpath = "//input[@id = 'select-all-checkbox-id-Deliverable']")
+    private WebElementFacade selectAll_Deliverable;
 
     @FindBy(xpath = "//input[@placeholder='Select Organisation']")
     private WebElementFacade organizationName;
@@ -184,10 +184,9 @@ public class CurrencygroupUpdatePageObject extends PageObject {
 
     }
 
-
     public void removeallcurrency(){
-        removeall_btn.waitUntilClickable();
-        removeall_btn.click();
+        selectAll_Deliverable.waitUntilPresent();
+        selectAll_Deliverable.waitUntilClickable().click();
     }
 
     public void submitChanges(){

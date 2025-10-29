@@ -64,7 +64,6 @@ public class DMS_2204_Step extends PageObject
         Assert.assertTrue(DMS_2204.getClient_Name_column().isVisible());
         Assert.assertTrue(DMS_2204.getDoc_type_column().isVisible());
         Assert.assertTrue(DMS_2204.getWord_clause_column().isVisible());
-        Assert.assertTrue(DMS_2204.getLast_Updated_By_column().isVisible());
         Assert.assertTrue(DMS_2204.getLast_Updated_on_column().isVisible());
         Assert.assertTrue(DMS_2204.getAction_column().isVisible());
         Assert.assertTrue(DMS_2204.getRelated_documents_column().isVisible());

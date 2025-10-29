@@ -2,6 +2,7 @@
 @TotalRecordCount
 Feature: Validation of Total Record count on BulkEdit
 
+#  Failing Due to DMGS-6984
   @TC-2467 @TC-2471
   Scenario: Validate text label updated to display 'Total record count:' & results remain same on next page
     Given User is on document screen

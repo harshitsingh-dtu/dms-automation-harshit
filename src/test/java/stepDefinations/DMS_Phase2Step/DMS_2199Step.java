@@ -48,6 +48,8 @@ public class DMS_2199Step extends PageObject {
         if (dms1553PageObject.getNObuttonOnpopup().isVisible()){
             dms1553PageObject.getNObuttonOnpopup().click();
         }
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",dms2199pageobject.getUSPRider_button());
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(dms2199pageobject.getUSPRider_button().isVisible());
         dms2199pageobject.getUSPRider_button().click();
         withAction().pause(Duration.ofSeconds(4)).build().perform();
@@ -126,6 +128,9 @@ public class DMS_2199Step extends PageObject {
     }
     @And("User able to verify datepicker")
     public void User_able_to_verify_datepicker(){
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",dms2199pageobject.getDatepickercheckbox());
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+
         dms2199pageobject.getDatepickercheckbox().click();
         Assert.assertTrue(dms2199pageobject.getDatepicker().isVisible());
     }

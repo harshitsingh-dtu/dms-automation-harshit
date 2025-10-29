@@ -61,6 +61,8 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade DF_AssociatedDocCount;
     @FindBy(xpath = "//button[@class='link document-count']")
     private WebElementFacade DF_AssociatedDocCountLink;
+    @FindBy(xpath = "//button[@class=' document-count']")
+    private WebElementFacade DF_AssociatedDocCount_Value;
     @FindBy(xpath = "//div[contains(text(),'Associated Documents for')]")
     private WebElementFacade Associated_Doc_Count_pop_up;
     @FindBy(xpath = "//th[contains(text(),'Document id')]")
@@ -106,6 +108,8 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade approvalSeq1;
     @FindBy(xpath = "//td[text()='Edit Document Framework']/..//td[2]/div[1]/div")
     private WebElementFacade approvalSeq2;
+    @FindBy(xpath = "//td[text()='Edit Document']/..//td[2]/div[1]/div")
+    private WebElementFacade editDocumentAW;
     @FindBy(xpath = "//button[text()='Reject']")
     private WebElementFacade RejectButton;
     @FindBy(xpath = "//p[text()='Reject']")
@@ -282,6 +286,10 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade Top_PBName;
     @FindBy(xpath = "//tbody//tr[1]//td[5]")
     private WebElementFacade Top_EBName;
+    @FindBy(xpath = "//div[@class='scope-change']/p/div/span")
+    private WebElementFacade ScopeChangeText1;
+    @FindBy(xpath = "//div[@class='scope-change']/p/div/b")
+    private WebElementFacade ScopeChangeText2;
 
     public void filterAndSelectColumnValues_DF(DataTable table)
     {
@@ -346,8 +354,17 @@ public class DocumentFrameworkPageObject extends PageObject {
         String doc_status = Life_cycle_status.getText();
         Assert.assertTrue(doc_status.equalsIgnoreCase("Approved"));
     }
-    public void selectApprovalWorkflowPB1toSeq1() {
+
+    public void selectApprovalWorkflowforEditDocument() {
 //        approvalWorkflowForDF_btn.waitUntilPresent();
+        getJavascriptExecutorFacade().executeScript("arguments[1].scrollIntoView({ block: 'center', inline: 'center' });", editDocumentAW);
+        getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-20)");
+        act.dragAndDrop(PB1_participant, editDocumentAW);
+        act.pause(Duration.ofSeconds(2)).build().perform();
+    }
+
+    public void selectApprovalWorkflowPB1toSeq1() {
+        //approvalWorkflowForDF_btn.waitUntilPresent();
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", approvalSeq1);
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-20)");
         act.dragAndDrop(PB1_participant, approvalSeq1);
@@ -420,6 +437,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     }
 
     public void drapanddropforapprovalworkflow(DataTable table){
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         List<String> participantsList = new ArrayList<>();
         for (Map<String, String> approvalworkflow : data) {
@@ -477,6 +495,7 @@ public class DocumentFrameworkPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",forNewDocument_immediateRadio);
             if(dataTable.get("For new document").equalsIgnoreCase(forNewDocument_immediateRadio.getText())){
                 withAction().pause(Duration.ofSeconds(3)).build().perform();
                 Assert.assertTrue(forNewDocument_immediateRadio.isVisible());
@@ -512,6 +531,7 @@ public class DocumentFrameworkPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",foramendment_immediateRadio);
             if(dataTable.get("For amendment").equalsIgnoreCase(foramendment_immediateRadio.getText())){
                 withAction().pause(Duration.ofSeconds(3)).build().perform();
                 Assert.assertTrue(foramendment_immediateRadio.isVisible());
@@ -640,5 +660,11 @@ public class DocumentFrameworkPageObject extends PageObject {
             limitline.sendKeys(limitvalue.get(1));
             withAction().pause(Duration.ofSeconds(2)).build().perform();
         }
+    }
+    public boolean scopeChangeTextCompare(String s1,String s2,String s3 ) {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        String Expected = "For "+s1+", value changed from "+s2+" to "+s3;
+        String actual = ScopeChangeText1.getText() +" "+ScopeChangeText2.getText();
+       return Expected.equalsIgnoreCase(actual);
     }
 }

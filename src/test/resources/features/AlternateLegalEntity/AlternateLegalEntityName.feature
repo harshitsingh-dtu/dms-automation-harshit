@@ -30,9 +30,8 @@ Scenario: Validate the approval agreement Screen Elements
       | Data               |
       |2763TSAJ0VP4CVMFM028|
 
-#Failed due to bug - need to log
   @TC-7897 @TC-7900
-  Scenario: Validate the approval agreement Screen Elements
+  Scenario: Verify User is able to update the name of the org
     Given User is on Alternate Legal Entity names Screen
     Then Validate User is on Alternate Legal Entity names Screen
     Then User searches for the LEI in the search bar
@@ -49,8 +48,10 @@ Scenario: Validate the approval agreement Screen Elements
       |Text                      |
       |Confirm new alternate name|
     Then User clicks on confirm button
+    Then User waits for 2 seconds
     And User validates the message
       |New legal name has been updated|
+    Then User clicks on versions button
     Then User validates the history record values
       |Alternate Legal entity Name |Updated By                    |Created On (Local Time)|Created On (UTC Time)|
       |Testing LEI                 |hsbc.test1@testsso.osttra.com |Current Date           |Current Date         |
@@ -67,7 +68,7 @@ Scenario: Validate the approval agreement Screen Elements
     Then User validates the LEI has name has been updated
       |Updated LEI Name|
       |Testing LEI     |
-    Then User clicks on Cancel button
+    Then User clicks on Discard button
     And user will select Column Values on Document listing screen
       |Column Name                   |value       |
       |PB-1 Legal Entity Name        |Testing LEI |
@@ -87,7 +88,7 @@ Scenario: Validate the approval agreement Screen Elements
     Then User validates the LEI has name has been updated
       |Updated LEI Name|
       |Testing LEI     |
-    Then User clicks on Cancel button
+    Then User clicks on Discard button
     And user will select Column Values on Document Framework screen
       |Column Name   |value         |
       |PB Name       |Testing LEI   |
@@ -103,7 +104,7 @@ Scenario: Validate the approval agreement Screen Elements
     Then User validates the LEI has name has been updated
       |Updated LEI Name|
       |Testing LEI     |
-    Then User clicks on Cancel button
+    Then User clicks on Discard button
     And user will select Column Values on Document listing screen
       |Column Name                   |value       |
       |PB-1 Legal Entity Name        |Testing LEI |
@@ -203,12 +204,12 @@ Scenario: Validate the approval agreement Screen Elements
       | Acting As |
       | PB        |
     And User select the LEIs in Approval Agreement
-      | Prime Broker   |  OSTTRA               |
+      | Prime Broker   |  Testing LEI           |
     Then User validates the updated org name is coming for approval agreement
       |Testing LEI|
 
    @ResetData
-  Scenario: Validate the approval agreement Screen Elements
+  Scenario: Resetting back to Original name
     Given User is on Alternate Legal Entity names Screen
     Then Validate User is on Alternate Legal Entity names Screen
     Then User searches for the LEI in the search bar
@@ -225,5 +226,6 @@ Scenario: Validate the approval agreement Screen Elements
       |Text                      |
       |Confirm new alternate name|
     Then User clicks on confirm button
-    And User validates the message
-      |New legal name has been updated|
+     Then User waits for 2 seconds
+     And User validates the message
+       |New legal name has been updated|

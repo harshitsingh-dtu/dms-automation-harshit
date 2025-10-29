@@ -1,4 +1,5 @@
-@ApprovalGroup @approvalGroupValidation @Regression
+@ApprovalGroupAndApprovalMatrix @Regression
+@ApprovalGroup @approvalGroupValidation
 Feature: Workflow for Approval Groups Validation
 
   @TC-1387

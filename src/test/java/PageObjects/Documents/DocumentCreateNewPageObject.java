@@ -129,6 +129,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade limitValue_tab;
     @FindBy(xpath = "//*[@placeholder='Limit value']")
     private WebElementFacade limitValue_tab_copy;
+    @FindBy(xpath = "//tbody//td[2]/input")
+    private WebElementFacade edit_limitValue_LimitAction;
 
     @FindBy(xpath = "//td[text()='include metals']")
     private WebElementFacade BullionTrade_includeMetals;
@@ -168,7 +170,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade add_EUR_XAU;
     @FindBy(xpath="//button[text()='Yes']")
     private WebElementFacade popup_Yes_btn;
-    @FindBy(xpath = "(//button[@aria-label='Copy'])[1]")
+    @FindBy(xpath = "(//button[@aria-label='Copy'][1]")
     private WebElementFacade copy_icon;
     @FindBy(xpath = "//*[text()='Discard']")
     private WebElementFacade discard_btn;
@@ -361,7 +363,6 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade approveButton;
     @FindBy(xpath = "//table[@class='doc-table']//tr[1]//td[2]")
     private WebElementFacade docVersionID;
-//    @FindBy(xpath = "//button[@class='link']")
     @FindBy(xpath = "//div[@class='content-label']")
     private WebElementFacade docVersionID_Edit;
     @FindBy(xpath = "//td[contains(text(),'DN-')]")
@@ -388,6 +389,10 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade search_versionID;
     @FindBy (xpath = "//div[text()='Bullion Trades']/..//input")
     private WebElementFacade BullionTrade_inputField;
+    @FindBy (xpath = "//th[text()='EB-1 LEI']")
+    private WebElementFacade EB1_LEI_Column;
+    @FindBy (xpath = "//th[text()='EB-1 Legal Entity Name']")
+    private WebElementFacade EB1_LegalEntityName_Column;
 
     @FindBy(xpath = "//div[@role='alert']")
     private WebElementFacade toastMessage_alert;
@@ -511,7 +516,123 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade CurrentReturnTime_On_Local;
     @FindBy(xpath = "//tbody/tr/td[13]")
     private WebElementFacade CurrentReturnTime_On_UTC;
+    @FindBy(xpath = "//*[text()='Immediate']")
+    private WebElementFacade RuleButton;
+    @FindBy(xpath = "//p[@data-placeholder]")
+    private WebElementFacade DocumentTermTextBox;
+    @FindBy(xpath = "//*[@class=\"react-datepicker__current-month\"]")
+    private WebElementFacade DisplayMonthYear;
+    @FindBy(xpath = "//*[@aria-label=\"Previous Month\"]")
+    private WebElementFacade PreviousMonth;
+    @FindBy(xpath = "//*[@aria-label=\"Next Month\"]")
+    private WebElementFacade NextMonth;
 
+    public void selectDates(DataTable dataTable){
+        List<Map<String, String>> rows = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> columns : rows) {
+            String calendarFieldName = columns.get("Calendar name");
+            String dateToSelect = columns.get("date");
+            System.out.println("Attempting to select date '" + dateToSelect + "' for field '" + calendarFieldName + "'");
+            selectDateForField(calendarFieldName, dateToSelect);
+        }
+    }
+
+    private void selectDateForField(String fieldName, String dateString) {
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        LocalDate targetDate = LocalDate.parse(dateString, formatter);
+        int targetYear = targetDate.getYear();
+        int targetMonthValue = targetDate.getMonthValue();
+        int targetDay = targetDate.getDayOfMonth();
+
+        switch(fieldName){
+            case "Reference Date":
+                getDriver().findElement(By.xpath("//*[text()='"+fieldName+"']/parent::div//input")).click();
+                break;
+            case "Master Agreement ISDA":
+                getDriver().findElement(By.xpath("//*[text()='"+fieldName+"']/parent::div//input")).click();
+                break;
+            case "First Issue Date":
+                getDriver().findElement(By.xpath("//*[text()='"+fieldName+"']/parent::div//input")).click();
+                break;
+            case "Current Issue Date":
+                getDriver().findElement(By.xpath("//*[text()='"+fieldName+"']/parent::div//input")).click();
+                break;
+            case "Master Agreement Give-Up":
+                getDriver().findElement(By.xpath("//*[text()='"+fieldName+"']/parent::div//input")).click();
+                break;
+            case "Current Return Time":
+                getDriver().findElement(By.xpath("//*[text()='"+fieldName+"']/parent::div//input")).click();
+                break;
+            default:
+                log.info("Not such calendar existed"+fieldName);
+        }
+        System.out.println("Action: Clicking calendar input for '" + fieldName + "'");
+
+
+        while (true) {
+            // These XPaths are EXAMPLES. You MUST adapt them for your calendar's HTML.
+            // String displayedMonthText = driver.findElement(By.className("calendar-month")).getText();
+            // String displayedYearText = driver.findElement(By.className("calendar-year")).getText();
+
+            // Simulating the calendar's state for this example.
+            String displayMonthYear = DisplayMonthYear.getText();
+            String displayedMonthText = displayMonthYear.substring(displayMonthYear.length()-4);
+            log.info("Month: -"+displayedMonthText);
+            String displayedYearText = displayMonthYear.substring(0,displayMonthYear.length()-5);
+            log.info("Year: -"+displayedYearText);
+            int displayedMonth = Month.valueOf(displayedMonthText.toUpperCase()).getValue();
+            int displayedYear = Integer.parseInt(displayedYearText);
+
+            if (displayedYear == targetYear && displayedMonth == targetMonthValue) {
+                System.out.println("Success: Navigated to " + targetMonthValue + " " + targetYear);
+                getDriver().findElement(By.xpath("//[text()='"+targetDay+"']")).click();
+                break;
+            }
+
+            // Determine whether to click next or previous
+            if (displayedYear < targetYear || (displayedYear == targetYear && displayedMonth < targetMonthValue)) {
+                NextMonth.click();
+                System.out.println("Action: Clicking 'Next Month'.");
+            } else {
+                PreviousMonth.click();
+                System.out.println("Action: Clicking 'Previous Month'.");
+            }
+        }
+
+        // 4. Select the specific day.
+        // String dayXPath = String.format("//td[not(contains(@class, 'disabled'))]/a[text()='%d']", targetDay);
+        System.out.println("Action: Clicking on day '" + targetDay + "'.\n");
+    }
+
+    public void selectRulesForDocument(){
+        List<WebElement> rules = getDriver().findElements(By.xpath("//*[text()='Immediate']"));
+        Iterator<WebElement> itr = rules.iterator();
+        if(!rules.isEmpty()){
+            while(itr.hasNext()){
+                WebElement instance = itr.next();
+                instance.click();
+            }
+        }
+    }
+
+    public void deletAllAvailableDocument(){
+        List<WebElement> docCount = getDriver().findElements(By.xpath("//img[@alt='Delete']"));
+        Iterator<WebElement> itr = docCount.iterator();
+        if(!docCount.isEmpty()){
+            while(itr.hasNext()){
+                WebElement instance = itr.next();
+                instance.click();
+                popup_Yes_btn.click();
+            }
+        }else{
+            log.info("No document is available with the above values.");
+        }
+    }
+
+    public void ApprovalWorkflowNotCopied(){
+        Assert.assertEquals("Drag and Drop here the participant",approvalSeq1.getText().trim());
+    }
 
     public boolean clickNewDocument(){
         createNewDocument.waitUntilVisible();
@@ -785,8 +906,15 @@ public class DocumentCreateNewPageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        String EB1_ID="//td[text()='"+dataTable.get("EB-1 LEI ID")+"']";
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",EB1_LEI_Column);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+        String EB1_ID="//td[text()='"+dataTable.get("EB-1 LEI")+"']";
         getDriver().findElement(By.xpath(EB1_ID)).isDisplayed();
+
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",EB1_LegalEntityName_Column);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+
         String EB1_LEIName="//td[text()='"+dataTable.get("EB-1 Legal Entity Name")+"']";
         return getDriver().findElement(By.xpath(EB1_LEIName)).isDisplayed();
     }
@@ -843,6 +971,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
     public void clickSelectEnforcementRules(){
         try{
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             approvalEnforcement_btn.waitUntilVisible();
             enforcenew.waitUntilClickable().click();
             enforceammendment.waitUntilClickable().click();
@@ -1145,6 +1274,7 @@ public class DocumentCreateNewPageObject extends PageObject {
 //        button_Yes.waitUntilVisible().click();
     }
     public void clickCopyIcon(){
+        act.pause(Duration.ofSeconds(5)).build().perform();
         copy_icon.waitUntilVisible().click();
     }
 
@@ -1188,17 +1318,18 @@ public class DocumentCreateNewPageObject extends PageObject {
         Assert.assertEquals("+ Notification recipient email ID",lite_text);
     }
     public void refresh_and_validate(){
-        withAction().pause(Duration.ofSeconds(60)).build().perform();
+        withAction().pause(Duration.ofSeconds(30)).build().perform();
         getDriver().navigate().refresh();
         createNewDocument.waitUntilVisible();
         act.pause(Duration.ofSeconds(5)).build().perform();
         String doc_status = status.getText();
         Assert.assertEquals("Enforced",doc_status);
     }
-    public void validate_document_status(){
-        status.click();
-        status.clear();
-        status.waitUntilVisible();
+    public void wait_and_refresh(){
+        withAction().pause(Duration.ofSeconds(30)).build().perform();
+        getDriver().navigate().refresh();
+        createNewDocument.waitUntilVisible();
+        act.pause(Duration.ofSeconds(5)).build().perform();
     }
     public void CheckDocumentTerms(){
         DocumentTerms.waitUntilVisible();
@@ -1260,6 +1391,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void verify_prefilled_data()
     {
         try{
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",approval_workflow);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             approval_workflow.waitUntilVisible();
             approval_workflow.click();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
@@ -1271,6 +1404,8 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
         try{
             withAction().pause(Duration.ofSeconds(1)).build().perform();
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",enforcement_rule);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             enforcement_rule.waitUntilVisible();
             enforcement_rule.click();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
