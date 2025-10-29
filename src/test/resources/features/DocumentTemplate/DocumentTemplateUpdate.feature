@@ -33,6 +33,7 @@ Feature: Document template update workflows
       | testing     |
     And User will click on Submit button and redirect to Document template listing screen
 
+#    fix
   @TC-6765 @TC-6811, @TC-6812 @TC-6804 @TC-2714 @TC-1352 @TC-6765
   Scenario: Validate Document template update functionality for DN
     Given User will go to Document template screen
@@ -75,6 +76,7 @@ Feature: Document template update workflows
 #      |Automation_OT_DocumentTemplate_DN|
 #    Then Validate No options should be displayed
 
+#  we have to create doc temp first na?
 @TC=6757 @TC=6759
   Scenario: Validate document template while document creation for 4W and DN
     Given User is on Document Page
