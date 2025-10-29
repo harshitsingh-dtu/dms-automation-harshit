@@ -18,6 +18,11 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     DocumentFrameworkPageObject DocumentFrameworkPageObject;
     DocumentPageObject DocumentPageObject;
 
+    @Then("User will drag and drop to Edit Document option")
+    public void userWillDragAndDropToEditDocumentOption() {
+        DocumentFrameworkPageObject.selectApprovalWorkflowforEditDocument();
+    }
+
     @Given("User is on Document Framework Page")
     public void user_is_on_document_Framework_page() {
         withAction().pause(Duration.ofSeconds(10)).build().perform();
@@ -475,5 +480,4 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         DocumentFrameworkPageObject.enterLimitValues(limitValue);
     }
-
 }

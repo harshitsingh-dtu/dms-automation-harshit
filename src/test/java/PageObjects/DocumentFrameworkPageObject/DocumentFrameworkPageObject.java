@@ -106,6 +106,8 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade approvalSeq1;
     @FindBy(xpath = "//td[text()='Edit Document Framework']/..//td[2]/div[1]/div")
     private WebElementFacade approvalSeq2;
+    @FindBy(xpath = "//td[text()='Edit Document']/..//td[2]/div[1]/div")
+    private WebElementFacade editDocumentAW;
     @FindBy(xpath = "//button[text()='Reject']")
     private WebElementFacade RejectButton;
     @FindBy(xpath = "//p[text()='Reject']")
@@ -346,8 +348,17 @@ public class DocumentFrameworkPageObject extends PageObject {
         String doc_status = Life_cycle_status.getText();
         Assert.assertTrue(doc_status.equalsIgnoreCase("Approved"));
     }
-    public void selectApprovalWorkflowPB1toSeq1() {
+
+    public void selectApprovalWorkflowforEditDocument() {
 //        approvalWorkflowForDF_btn.waitUntilPresent();
+        getJavascriptExecutorFacade().executeScript("arguments[1].scrollIntoView({ block: 'center', inline: 'center' });", editDocumentAW);
+        getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-20)");
+        act.dragAndDrop(PB1_participant, editDocumentAW);
+        act.pause(Duration.ofSeconds(2)).build().perform();
+    }
+
+    public void selectApprovalWorkflowPB1toSeq1() {
+        //approvalWorkflowForDF_btn.waitUntilPresent();
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", approvalSeq1);
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-20)");
         act.dragAndDrop(PB1_participant, approvalSeq1);

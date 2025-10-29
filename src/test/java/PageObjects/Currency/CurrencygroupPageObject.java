@@ -79,7 +79,14 @@ public class CurrencygroupPageObject extends PageObject {
     @FindBy(xpath = "//table[@class=\"csm_standard_table undefined\"]//tbody//tr//td[1]")
     private WebElementFacade searchedresult_grpname;
 
+    @FindBy(xpath = "//input[@id = 'select-all-checkbox-id-Deliverable']")
+    private WebElementFacade selectAll_Deliverable;
 
+
+    public void Selectallcurrency(){
+        selectAll_Deliverable.waitUntilPresent();
+        selectAll_Deliverable.waitUntilClickable().click();
+    }
 
     public  void navigateToCurrencyscreen(){
         try {
@@ -106,8 +113,15 @@ public class CurrencygroupPageObject extends PageObject {
         }
 
     }
+
+    public void navigatetoCurrencyPairgroupscreenAlone(){
+        currencyPairgrp_tab.waitUntilClickable();
+        currencyPairgrp_tab.click();
+    }
+
     public void navigatetoCurrencyPairgroupscreen(){
         try {
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
             currencyPairgrp_tab.waitUntilClickable();
             currencyPairgrp_tab.click();
             currencyPairgrp_text.waitUntilVisible();
@@ -121,7 +135,7 @@ public class CurrencygroupPageObject extends PageObject {
     }
 
     public void searchCurrencygroup(List<String> currency_group){
-        search.waitUntilVisible();
+        search.waitUntilPresent();
         search.type(currency_group.get(1));
         withAction().pause(Duration.ofSeconds(6)).build().perform();
     }
@@ -157,7 +171,7 @@ public class CurrencygroupPageObject extends PageObject {
     }
 
     public void navigateToCurrencygroupUpdatescreen(){
-        // update_btn.waitUntilClickable();
+        update_btn.waitUntilClickable();
         update_btn.click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
