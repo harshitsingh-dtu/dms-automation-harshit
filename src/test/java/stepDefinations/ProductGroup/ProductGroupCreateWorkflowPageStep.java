@@ -20,6 +20,7 @@ public class ProductGroupCreateWorkflowPageStep extends PageObject {
     ProductGroupCreatePageObject productGroupCreatePageObject;
     @Given("^User is on the Dashboard page and navigate to Product Group$")
     public void user_is_on_the_dashboard_page_and_navigate_to_product_group() {
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
         documentPageObject.clickMenuButton();
         act.pause(Duration.ofSeconds(2)).build().perform();
         productGroupValidationPageObject.clickProductGroupTab();

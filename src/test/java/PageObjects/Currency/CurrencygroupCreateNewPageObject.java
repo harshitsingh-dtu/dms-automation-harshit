@@ -38,16 +38,22 @@ public class CurrencygroupCreateNewPageObject extends PageObject {
     private WebElementFacade search;
     @FindBy(xpath ="//button[text()='Currencies-pair group']")
     private WebElementFacade currencyPairgrptab;
-    @FindBy(xpath ="//div[@class='header-label' and text()='Deliverable']")
+    @FindBy(xpath ="//div[@class='header-title' and text()='Deliverable']")
     List<WebElementFacade> deliverable;
-    @FindBy(xpath ="//div[@class='header-label' and text()='Non Deliverable']")
+    @FindBy(xpath ="//div[@class='header-title' and text()='Non Deliverable']")
     List<WebElementFacade> non_deliverable;
     @FindBy(xpath ="//div[@class='header-label' and text()='Deliverable and Non Deliverable']")
     List<WebElementFacade> non_deliverable_deliverable;
-    @FindBy(xpath ="//div[@class='card-content']//div")
-    List<WebElementFacade> available_currencies;
+    @FindBy(xpath ="//button[@class='card  ']")
+    List<WebElementFacade> deliverable_available_currencies;
     @FindBy(xpath ="//div[@class='header-label' and text()='Deliverable']")
     List<WebElementFacade> deliverabletext;
+    @FindBy(xpath ="//button[@class='card  pink-icon']")
+    List<WebElementFacade> deliverable_nondeliverable_available_currencies;
+    @FindBy(xpath ="//button[@class='card  ']")
+    List<WebElementFacade> bullion_currency;
+    @FindBy(xpath ="//button[@class='card  ']")
+    List<WebElementFacade> bullion_currency_pair;
 
     String groupnametxt="auto_test";
     public void clickcreatenewgrp_btn(){

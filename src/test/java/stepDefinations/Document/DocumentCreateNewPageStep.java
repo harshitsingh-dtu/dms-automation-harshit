@@ -24,6 +24,12 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentPageObject.clickMenuButton();
         documentPageObject.clickDocumentTab();
     }
+
+    @Then("Verify Approval Workflow is not copied")
+    public void verifyApprovalWorkflowIsNotCopied() {
+        documentCreateNewPageObject.ApprovalWorkflowNotCopied();
+    }
+
     @Then("User clicks on Create New Document")
     public void user_clicks_on_create_new_document() {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
@@ -41,7 +47,7 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User validates the document version ID on Edit screen")
     public void user_validates_document_version_ID(List<String> docVersionID) {
-        withAction().pause(Duration.ofSeconds(6)).build().perform();
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
         documentCreateNewPageObject.getDocVersionID_Edit().waitUntilVisible();
         Assert.assertTrue(documentCreateNewPageObject.getDocVersionID_Edit().getText().contains(docVersionID.get(1)));
     }
@@ -614,9 +620,9 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User clicks on submit for approval button")
     public void submit_for_approval() {
-        documentCreateNewPageObject.getSubmitForApprovalButton().waitUntilVisible();
+        documentCreateNewPageObject.getSubmitForApprovalButton().waitUntilPresent();
         documentCreateNewPageObject.getSubmitForApprovalButton().click();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
 
     @Then("User clicks on submit for approval button on version Compare screen")
@@ -661,6 +667,8 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User enable the Limit line and validate the same")
     public void user_enable_Limit_line() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getEnableLimitLine());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         documentCreateNewPageObject.getEnableLimitLine().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(documentCreateNewPageObject.getLimitLineEnabled().isVisible());
@@ -700,6 +708,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User clicks on Discard button")
     public void user_clicks_on_Discard() {
         documentCreateNewPageObject.getDiscard_btn().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     @Then("user validates copy icon should not be there")
     public void user_validates_no_copy_icon() {
@@ -819,12 +828,12 @@ public class DocumentCreateNewPageStep extends PageObject {
         Assert.assertTrue(documentCreateNewPageObject.getTemp_preview().isVisible());
     }
 
-    @When("Verify ApprovalWorkflow , Enforcement Rule , Legal Term Text and dropdown button are visible of templates")
+    @When("Verify ApprovalWorkflow , Enforcement Rule , Document Terms Text and dropdown button are visible of templates")
     public void verify_approval_workflow_enforcement_rule_legal_term_text_and_dropdown_button_are_visible_of_templates()
     {
         Assert.assertTrue(documentCreateNewPageObject.getApproval_workflow().isVisible());
         Assert.assertTrue(documentCreateNewPageObject.getEnforcement_rule().isVisible());
-        Assert.assertTrue(documentCreateNewPageObject.getLegal_term().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getDocument_term().isVisible());
 
 
     }

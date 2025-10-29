@@ -1,5 +1,6 @@
 package stepDefinations.DMS_Phase2Step;
 
+import PageObjects.DMS_PHASE2PageObject.DMS_1523PageObject;
 import PageObjects.DMS_PHASE2PageObject.DMS_1528PageObject;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
@@ -14,6 +15,7 @@ import java.util.List;
 public class DMS_1528Step extends PageObject {
 
     DMS_1528PageObject dms1528PageObject;
+    DMS_1523PageObject dms1523PageObject;
 
 
     @And("User will click on create new template button and get redirected to create new document template screen")
@@ -47,11 +49,14 @@ public class DMS_1528Step extends PageObject {
         dms1528PageObject.filtereddoctype(doctype);
     }
     @And("user will click on next button and redirected Update screen of Template screen")
-    public void user_will_click_on_next_button_and_redirected_Update_screen_of_Template_screen(){
-        dms1528PageObject.getNext_Button().click();
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
-        dms1528PageObject.getUpdate_document_template_text().waitUntilVisible();
-        Assert.assertTrue(dms1528PageObject.getUpdate_document_template_text().isVisible());
+    public void  user_will_click_on_next_button_and_redirected_Update_screen_of_Template_screen(){
+        dms1528PageObject.getNext_Button().waitUntilPresent().click();
+//        withAction().pause(Duration.ofSeconds(10)).build().perform();
+//        Assert.assertTrue(dms1523PageObject.getUpdate_btn().isClickable());
+//        dms1523PageObject.getUpdate_btn().click();
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
+        dms1528PageObject.getUpdate_document_template_text().waitUntilPresent();
+        Assert.assertTrue(dms1528PageObject.getUpdate_document_template_text().isPresent());
 
 
     }

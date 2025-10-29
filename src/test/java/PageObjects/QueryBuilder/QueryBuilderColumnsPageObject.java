@@ -46,14 +46,14 @@ public class QueryBuilderColumnsPageObject extends PageObject {
     private WebElementFacade FundCount;
     @FindBy(xpath = "//button[@class ='funds-count ' and text()='No Funds']")
     private WebElementFacade NoFunds;
-    @FindBy(xpath = "//button[@class ='funds-count link' and text()='1']")
-    private WebElementFacade FundCountValue;
 
 
-    public void selectSearchBar() { search_bar.waitUntilVisible().click();
+    public void selectSearchBar() {
+        search_bar.waitUntilVisible().click();
     }
+
     public void columnText_search(DataTable columns) {
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         List<Map<String, String>> data = columns.asMaps(String.class, String.class);
         for (Map<String, String> dataTable : data) {
             search_bar.clear();
@@ -70,31 +70,32 @@ public class QueryBuilderColumnsPageObject extends PageObject {
             withAction().moveToElement(apply_search).click().pause(Duration.ofSeconds(2)).build().perform();
      }
     public void verifyColumn(DataTable columns) {
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         List<Map<String, String>> data = columns.asMaps(String.class, String.class);
         for (Map<String, String> dataTable_map : data) {
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
             WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
             filterOnListingScreen.click();
             filterOnListingScreen.clear();
             if(dataTable.get("Column Name").contains("PB") || dataTable.get("Column Name").contains("EB") || dataTable.get("Column Name").contains("Client"))
             {
                 if(dataTable.get("value").trim().equalsIgnoreCase("A1 Fund SPC"))
                 {
-                    withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+                    withAction().pause(Duration.ofSeconds(5)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
                 }
                 else {
-                    withAction().sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(3)).build().perform();
+                    withAction().sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(5)).build().perform();
                     WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[text()='" + dataTable.get("value") + "']"));
-                    withAction().pause(Duration.ofSeconds(2)).build().perform();
-                    valueOnListingScreen.waitUntilVisible().click();
+                    withAction().pause(Duration.ofSeconds(5)).build().perform();
+                    valueOnListingScreen.waitUntilPresent().click();
                 }
             }
             else {
-                withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+                withAction().pause(Duration.ofSeconds(5)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
             }
-            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
             withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
         }
     }
@@ -147,8 +148,6 @@ public class QueryBuilderColumnsPageObject extends PageObject {
         }
     }
     public void ClientFund(){
-        WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + ("Client-2 Funds")+"']//input"));
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
         FundCount.waitUntilClickable();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         FundCount.click();
@@ -160,8 +159,8 @@ public class QueryBuilderColumnsPageObject extends PageObject {
         WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
         try {
-            withAction().moveToElement(FundSearch).click().sendKeys(dataTable.get("value")).build().perform();
-            withAction().pause(Duration.ofSeconds(4)).build().perform();
+            withAction().moveToElement(FundSearch).click().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.error("Unable to search the Fund"+e);
             Assert.fail();

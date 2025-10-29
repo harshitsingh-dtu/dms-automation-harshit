@@ -197,12 +197,14 @@
 <!--            <include>**/*TestSuite.java</include>-->
 <!--            <include>**/When*.java</include>-->
           </includes>
+          <forkCount>4</forkCount>
+          <reuseForks>true</reuseForks>
           <systemPropertyVariables>
             <webdriver.base.url>${webdriver.base.url}</webdriver.base.url>
           </systemPropertyVariables>
-          <parallel>classes</parallel>
-          <parallel>methods</parallel>
-          <useUnlimitedThreads>true</useUnlimitedThreads>
+<!--          <parallel>classes</parallel>-->
+<!--          <parallel>methods</parallel>-->
+<!--          <useUnlimitedThreads>true</useUnlimitedThreads>-->
         </configuration>
         <executions>
           <execution>

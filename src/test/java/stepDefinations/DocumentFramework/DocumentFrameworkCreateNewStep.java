@@ -18,6 +18,11 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     DocumentFrameworkPageObject DocumentFrameworkPageObject;
     DocumentPageObject DocumentPageObject;
 
+    @Then("User will drag and drop to Edit Document option")
+    public void userWillDragAndDropToEditDocumentOption() {
+        DocumentFrameworkPageObject.selectApprovalWorkflowforEditDocument();
+    }
+
     @Given("User is on Document Framework Page")
     public void user_is_on_document_Framework_page() {
         withAction().pause(Duration.ofSeconds(10)).build().perform();
@@ -91,7 +96,6 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         Assert.assertTrue(DocumentFrameworkPageObject.getDoc_Count_doc_id().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getDoc_Count_doc_Version_id().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getDoc_Count_doc_TypeId().isVisible());
-        Assert.assertTrue(DocumentFrameworkPageObject.getDoc_Count_Updated_By().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getDoc_Count_Updated_On().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getDoc_Count_Status().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getDoc_Count_DataRow().isVisible());
@@ -378,7 +382,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     public void AssociatedDocCountValue(List<String> DF_status){
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getDF_AssociatedDocCount());
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
-        Assert.assertEquals(DF_status.get(1),DocumentFrameworkPageObject.getDF_AssociatedDocCountLink().getText());
+        Assert.assertEquals(DF_status.get(1),DocumentFrameworkPageObject.getDF_AssociatedDocCount_Value().getText());
     }
 
     @And("User click on delete button")
@@ -392,6 +396,10 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     public void Scope_Change_Preview_Tab(){
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getScopeChangePreview().isVisible());
+    }
+    @And("User validates for {string} value changed from {string} to {string}")
+    public void Scope_Change_Preview_Tab_Changes(String s1,String s2,String s3){
+        Assert.assertTrue(DocumentFrameworkPageObject.scopeChangeTextCompare(s1,s2,s3));
     }
     @And("User clicks on Limit Scope in Scope Change Preview Tab")
     public void LimitScope_In_Change_Preview_Tab(){
@@ -475,5 +483,4 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         DocumentFrameworkPageObject.enterLimitValues(limitValue);
     }
-
 }

@@ -24,14 +24,14 @@ Feature: Workflow for Basic filtering of Document page
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
       | Column Name    |
       | Document Type  |
-      | EB-1 LEI ID    |
+      | EB-1 LEI    |
       | PB-1 Legal Entity Name     |
-      |Allowed Currencies          |
+      | Allowed Currencies         |
     And user will select Column Values on Document listing screen
       |Column Name            |value               |
       |Document Type          |DN                  |
       |PB-1 Legal Entity Name |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
-      |EB-1 LEI ID            |CITIGROUP INC.      |
+      |EB-1 LEI            |6SHGI4ZSSLCXXQSBB395      |
     Then Search for document version ID
       |document version ID|
       |DN-|
@@ -42,7 +42,7 @@ Feature: Workflow for Basic filtering of Document page
     And User can see Document type filter
 
   @TC-1704
-  Scenario: Verify item list for Acting as & select parties dropdown when doc type = 4 way/DN
+  Scenario: Verify listing of Acting as & select parties dropdown when doc type = 4 way/DN
     Given User is on Document Page
     When User clicks on Create New Document
     Then User select document type,acting as
@@ -55,7 +55,7 @@ Feature: Workflow for Basic filtering of Document page
     Then User validates the PB,EB and Client
 
   @TC-1710
-  Scenario: Verify item list for Acting as & select parties dropdown when doc type = 4 way/DN
+  Scenario: Verify document template data in tabs when creating a document using template
     Given User is on Document Page
     When User clicks on Create New Document
     Then User select document type,acting as
@@ -64,7 +64,7 @@ Feature: Workflow for Basic filtering of Document page
     And Verify user is able to select Templates
       |Templates|
       |Automation_OT_DocumentTemplate_4Way|
-    Then Verify ApprovalWorkflow , Enforcement Rule , Legal Term Text and dropdown button are visible of templates
+    Then Verify ApprovalWorkflow , Enforcement Rule , Document Terms Text and dropdown button are visible of templates
     Then verify prefilled data
 
 #  Scenario: User is able to set Allowed currency filter on the document screen
@@ -105,6 +105,35 @@ Feature: Workflow for Basic filtering of Document page
 @US=DMGS-5909 @TC-8067 @TC-8068 @TC-8069 @TC-8070 @TC-8071 @TC-8072 @TC-8074 @TC-8075
   Scenario: Validate Client-2 Funds filter and Fund value
     Given User is on Document Page
+    Then User clicks on Create New Document
+    Then User select document type,acting as
+    | Document Type | Acting As |
+    | 4 Way         | PB        |
+    Then User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
+    | Prime Broker 1                       | Clients 1                       | Prime Broker 2                   |Clients 2           |
+    |OSTTRA INDIA SERVICES PRIVATE LIMITED |CITIGROUP INC. | CITIGROUP INC. |3G Fund, L.P. |
+  And User clicks on Add fund button
+  Then User add the funds
+    |Funds               |
+    |1355 STORM PARKWAY LLC|
+    |9845008BSEED6B1A9984|
+  And User clicks on Save button
+  And User clicks on Add fund button
+  Then User validates the added funds
+    |Funds      |Value|
+    |LEI Name   |1355 STORM PARKWAY LLC|
+    |LEI ID     |9845008BSEED6B1A9984|
+  And Search for fund name
+    | Column Name    | value               |
+    | Client-2 Funds | 1355 STORM PARKWAY LLC  |
+  And User validate the Fund count
+  And User clicks on Client-2 Funds fund count
+  Then User validates the added funds
+    |Funds      |Value|
+    |LEI Name   |1355 STORM PARKWAY LLC|
+    |LEI ID     |9845008BSEED6B1A9984|
+  Then User clicks on Next button
+    Then User clicks on Cancel button
     When User clicks on Column Selection button
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
       | Column Name    |
@@ -114,11 +143,11 @@ Feature: Workflow for Basic filtering of Document page
       | Client-1 Legal Entity Name   |
       | Client-2 Legal Entity Name   |
   And user will select Column Values on Document listing screen
-    |Column Name                   |value                |
-    |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
-    |Client-1 Legal Entity Name    |CITIGROUP INC.       |
-    |PB-2 Legal Entity Name        |CITIGROUP INC.       |
-    |Client-2 Legal Entity Name    |3G Fund, L.P.              |
+    |Column Name                   |value                                  |
+    |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
+    |Client-1 Legal Entity Name    |CITIGROUP INC.                         |
+    |PB-2 Legal Entity Name        |CITIGROUP INC.                         |
+    |Client-2 Legal Entity Name    |3G Fund, L.P.                          |
     And Search for fund name
       | Column Name    | value               |
       | Client-2 Funds | 1355 STORM PARKWAY LLC  |
@@ -130,12 +159,27 @@ Feature: Workflow for Basic filtering of Document page
       |LEI ID     |9845008BSEED6B1A9984|
    And Refresh web page
    And user will select Column Values on Document listing screen
-    |Column Name                   |value                |
-    |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
-    |Client-1 Legal Entity Name    |CITIGROUP INC.       |
-    |PB-2 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED       |
-    |Client-2 Legal Entity Name    |CITIGROUP INC.              |
+    |Column Name                   |value                                   |
+    |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED   |
+    |Client-1 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED   |
+    |PB-2 Legal Entity Name        |CITIGROUP INC.                          |
+    |Client-2 Legal Entity Name    |CITIGROUP INC.                          |
    And Validate No Funds appear if fund is not added
+  And User will search for column, selects it if not already selected and validates the same on Document listing screen
+    | Column Name                  |
+    | PB-1 Legal Entity Name       |
+    | PB-2 Legal Entity Name       |
+    | Client-1 Legal Entity Name   |
+    | Client-2 Legal Entity Name   |
+  And user will select Column Values on Document listing screen
+    |Column Name                   |value                                       |
+    |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED       |
+    |Client-1 Legal Entity Name    |AURIOLUS FINVEST PRIVATE LIMITED            |
+    |PB-2 Legal Entity Name        |AURIOLUS FINVEST PRIVATE LIMITED            |
+    |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED       |
+  And User click on delete button
+  Then User validates the message
+    |Document is deleted|
 
   @US=DMGS-5909 @TC-8071
   Scenario: Validate Query filter for Client-2 Funds

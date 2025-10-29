@@ -65,7 +65,7 @@ public class DMS_1523PageObject extends PageObject {
     @FindBy(xpath = "//tr//th//div[text()='Action']")
     private WebElementFacade action_col;
 
-    @FindBy(xpath = "//tr//button[text()='Update']")
+    @FindBy(xpath = "(//tr//button[text()='Update'])[1]")
     private WebElementFacade update_btn;
 
     @FindBy(xpath = "//div[text()='Create new approval matrix']")

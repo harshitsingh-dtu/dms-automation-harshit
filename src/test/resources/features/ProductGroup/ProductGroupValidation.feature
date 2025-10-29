@@ -106,10 +106,28 @@ Feature: Workflow for Product Group Validation
       | Prime Broker 1 | Clients 1                  | Prime Broker 2                  | Clients 2                  |
       | OSTTRA         | Acuitas Group Holdings LLC | CHECKOUT PAYMENTS GROUP LIMITED | BROADSTONE SUMMERHILL, LLC |
     Then User clicks on Next button
-    Then User clicks on Next button
+#    Then User clicks on Next button
     Then User select rules in Enforcement rule
     Then User clicks on Auth Scope Tab
 #    Then User add Auth line in Auth Scope
+    When User clicks on Create Product Group
+    And Enters the new Product group name
+      | Product Group Name |
+      | Test_Automation_PG |
+    And Select the Organisation Name
+      | Organisation Name |
+      | All               |
+    Then Select asset class in Auth Products
+      | Asset Class |
+      | FX          |
+    Then Select product family in Auth Products
+      | Product Family |
+      | Cash           |
+    And Select product in Auth Product
+      | Product |
+      | Spot    |
+    Then Click on Add Product Line
+    And Click on Submit
     * User will select Auth Product Group
       | Auth Product Group |
       | TestAutomationAuth |

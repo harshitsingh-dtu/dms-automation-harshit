@@ -1,5 +1,6 @@
 package stepDefinations.ProductGroup;
 
+import PageObjects.Documents.BulkEdit.BulkActionEditRemoveCurrencyPageObject;
 import PageObjects.ProductGroup.ProductGroupAddNewPageObject;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
@@ -78,8 +79,9 @@ public class AddNewProductGroupPageStep extends PageObject {
     }
     @Then("User clicks on Currencies and enter currency in the advance filter")
     public void user_enter_currency_in_Advancefilter(DataTable table) {
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         productGroupAddNewPageObject.getCurrenciesButton().click();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         productGroupAddNewPageObject.addCurrencyPair(table);
     }
     @Then("User enables all Auth Lines")

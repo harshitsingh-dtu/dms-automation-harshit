@@ -10,6 +10,8 @@ import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
 
+import java.time.Duration;
+
 @Slf4j
 public class BasicFilteringStep extends PageObject {
     DocumentPageObject documentPageObject;
@@ -17,11 +19,15 @@ public class BasicFilteringStep extends PageObject {
 
     @Then("^User can see Allowed currency filter$")
     public void user_can_see_allowed_currency_filter(){
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",basicFilteringPageObject.getFilter_allowedcurrency());
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(basicFilteringPageObject.getFilter_allowedcurrency().isVisible());
     }
 
     @And("^User can see Document type filter$")
     public void user_can_see_document_type_filter() {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",basicFilteringPageObject.getFilter_documenttype());
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(basicFilteringPageObject.getFilter_documenttype().isVisible());
     }
 

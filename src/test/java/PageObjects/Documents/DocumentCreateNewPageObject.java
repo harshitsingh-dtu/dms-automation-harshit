@@ -170,7 +170,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade add_EUR_XAU;
     @FindBy(xpath="//button[text()='Yes']")
     private WebElementFacade popup_Yes_btn;
-    @FindBy(xpath = "(//button[@aria-label='Copy'])[1]")
+    @FindBy(xpath = "(//button[@aria-label='Copy'][1]")
     private WebElementFacade copy_icon;
     @FindBy(xpath = "//*[text()='Discard']")
     private WebElementFacade discard_btn;
@@ -282,14 +282,14 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade approval_workflow;
     @FindBy(xpath = "//*[text()='Prime Broker - 1']")
     private WebElementFacade approval_workflow_template_data;
-    @FindBy(xpath = " //p[text()='Enforcement Rule']")
+    @FindBy(xpath = " //p[text()='Enforcement Rules']")
     private WebElementFacade enforcement_rule;
     @FindBy(xpath = "//*[text()='Immediate']")
     private List<WebElementFacade> enforcement_rule_template_data;
-    @FindBy(xpath = " //p[text()='Legal Term']")
-    private WebElementFacade legal_term;
-    @FindBy(xpath = "//*[text()='Test for Legal Term']")
-    private WebElementFacade legal_term_templateData;
+    @FindBy(xpath = " //p[text()='Document Terms']")
+    private WebElementFacade document_term;
+    @FindBy(xpath = "//*[text()='Test for Document Terms']")
+    private WebElementFacade document_term_templateData;
     @FindBy(xpath = "//div[@class='header-name']")
     private WebElementFacade edit_document;
 
@@ -389,6 +389,10 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade search_versionID;
     @FindBy (xpath = "//div[text()='Bullion Trades']/..//input")
     private WebElementFacade BullionTrade_inputField;
+    @FindBy (xpath = "//th[text()='EB-1 LEI']")
+    private WebElementFacade EB1_LEI_Column;
+    @FindBy (xpath = "//th[text()='EB-1 Legal Entity Name']")
+    private WebElementFacade EB1_LegalEntityName_Column;
 
     @FindBy(xpath = "//div[@role='alert']")
     private WebElementFacade toastMessage_alert;
@@ -447,7 +451,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade CommitButton;
     @FindBy(xpath = "//div[@class ='auth-tenure undefined']//div[2]")
     private List<WebElementFacade> TenorValues;
-    @FindBy(xpath = "//button[contains(text(),'Submit for approval')]")
+    @FindBy(xpath = "//button[contains(text(),'Submit For Approval')]")
     private WebElementFacade SubmitForApprovalButton;
     @FindBy(xpath = "//button[contains(text(),'Submit For Approval')]")
     private WebElementFacade SubmitForApprovalButton_VersionCompareScreen;
@@ -624,6 +628,10 @@ public class DocumentCreateNewPageObject extends PageObject {
         }else{
             log.info("No document is available with the above values.");
         }
+    }
+
+    public void ApprovalWorkflowNotCopied(){
+        Assert.assertEquals("Drag and Drop here the participant",approvalSeq1.getText().trim());
     }
 
     public boolean clickNewDocument(){
@@ -898,8 +906,15 @@ public class DocumentCreateNewPageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        String EB1_ID="//td[text()='"+dataTable.get("EB-1 LEI ID")+"']";
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",EB1_LEI_Column);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+        String EB1_ID="//td[text()='"+dataTable.get("EB-1 LEI")+"']";
         getDriver().findElement(By.xpath(EB1_ID)).isDisplayed();
+
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",EB1_LegalEntityName_Column);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+
         String EB1_LEIName="//td[text()='"+dataTable.get("EB-1 Legal Entity Name")+"']";
         return getDriver().findElement(By.xpath(EB1_LEIName)).isDisplayed();
     }
@@ -908,14 +923,14 @@ public class DocumentCreateNewPageObject extends PageObject {
         allowedCurrencyFX.waitUntilVisible();
     }
     public void clickNextbtn(){
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         next_btn.waitUntilClickable().click();
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
     public void clickCancelbtn(){
-        cancel_btn.waitUntilPresent();
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
         cancel_btn.click();
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
     public void dragAndDrop(WebElement from, WebElement to) {
         JavascriptExecutor js = (JavascriptExecutor) getDriver();
@@ -1162,8 +1177,8 @@ public class DocumentCreateNewPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
-            calculationType_tab.click();
-            withAction().moveToElement(calculationType_tab).sendKeys(dataTable.get("Calculation Type")).pause(Duration.ofSeconds(5)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(5)).build().perform();
+            calculationType_tab.waitUntilPresent().click();
+            withAction().moveToElement(calculationType_tab).sendKeys(dataTable.get("Calculation Type")).pause(Duration.ofSeconds(10)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(10)).build().perform();
         }catch (Exception e){
             log.error("Unable to input Calculation Type-->"+e);
             Assert.fail();
@@ -1259,6 +1274,7 @@ public class DocumentCreateNewPageObject extends PageObject {
 //        button_Yes.waitUntilVisible().click();
     }
     public void clickCopyIcon(){
+        act.pause(Duration.ofSeconds(5)).build().perform();
         copy_icon.waitUntilVisible().click();
     }
 
@@ -1375,6 +1391,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void verify_prefilled_data()
     {
         try{
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",approval_workflow);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             approval_workflow.waitUntilVisible();
             approval_workflow.click();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
@@ -1386,6 +1404,8 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
         try{
             withAction().pause(Duration.ofSeconds(1)).build().perform();
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",enforcement_rule);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             enforcement_rule.waitUntilVisible();
             enforcement_rule.click();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
@@ -1398,11 +1418,11 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
 
         try{
-            legal_term.waitUntilVisible();
-            legal_term.click();
+            document_term.waitUntilVisible();
+            document_term.click();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            legal_term_templateData.isDisplayed();
-            legal_term.click();
+            document_term_templateData.isDisplayed();
+            document_term.click();
         }catch (Exception e){
             log.error("Unable to open Approval workflow -->"+e);
             Assert.fail();
