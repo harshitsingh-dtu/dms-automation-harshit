@@ -120,6 +120,7 @@ Scenario: TC-2 - User creates another DN DocumentFramework and approves it
         |XPD|
         |XPT|
     And User will submit the changes
+    And User enables Tenor
     * User will input Auth Tenor value
         | Auth Value |
         | 10          |

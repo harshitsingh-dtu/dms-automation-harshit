@@ -73,8 +73,10 @@ public class DMS_2203PageObject extends PageObject {
     private WebElementFacade YesButton_on_UpdateAvailableForUSP_POPUP;
     @FindBy(xpath = "//label[text()='Action type']/following::input")
     private WebElementFacade Actingtype_Input_ONEDIT_POPUP;
-    @FindBy(xpath = "//div[@class='usp-rider-check']//span[text()='New Update Available']")
+    @FindBy(xpath = "//div[@class='usp-rider-check']//*[text()='New Update Available']")
     private WebElementFacade NewUpdateAvailable_linktext;
+    @FindBy(xpath = "//input[@value='Select Date']")
+    private WebElementFacade DateFilter;
 
     @FindBy(xpath = "//th[text()='Document Status']//input")
     private WebElementFacade DocumentStatus_Column_Input;

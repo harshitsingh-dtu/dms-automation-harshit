@@ -50,7 +50,7 @@ public class DMS_2199PageObject extends PageObject {
     private WebElementFacade SubmitButtonONEDIT_POPUP;
     @FindBy(xpath = "//div[@class='Toastify__toast-body']")
     private WebElementFacade Successmessage;
-    @FindBy(xpath = "//table/tbody/tr[11]/td[1]")
+    @FindBy(xpath = "//table/tbody/tr[9]/td[1]")
     private WebElementFacade USPApprovalmatrix;
     @FindBy(xpath = "//div[@class='content-label']")
     private WebElementFacade Document_Version_ID_text;
@@ -135,9 +135,6 @@ public class DMS_2199PageObject extends PageObject {
     private WebElementFacade datepickercheckbox;
     @FindBy(xpath = "//input[@value=\"Select Date\"]")
     private WebElementFacade datepicker;
-
-
-
 
 
 

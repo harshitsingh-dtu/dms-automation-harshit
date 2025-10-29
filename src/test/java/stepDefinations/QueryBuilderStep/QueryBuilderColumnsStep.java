@@ -55,8 +55,11 @@ public class QueryBuilderColumnsStep extends PageObject {
     public void validates_no_funds() {
         queryBuilderColumnsPageObject.NoFundsVisible();
     }
+
     @And("User validate the Fund count")
     public void validates_funds_count() {
-        Assert.assertTrue(queryBuilderColumnsPageObject.getFundCountValue().getText().equalsIgnoreCase("1"));
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",queryBuilderColumnsPageObject.getFundCount());
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(queryBuilderColumnsPageObject.getFundCount().getText().equalsIgnoreCase("1"));
     }
 }
