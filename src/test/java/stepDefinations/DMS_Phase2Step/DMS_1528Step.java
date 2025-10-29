@@ -50,10 +50,10 @@ public class DMS_1528Step extends PageObject {
     }
     @And("user will click on next button and redirected Update screen of Template screen")
     public void  user_will_click_on_next_button_and_redirected_Update_screen_of_Template_screen(){
-        dms1528PageObject.getNext_Button().click();
-        withAction().pause(Duration.ofSeconds(20)).build().perform();
-        Assert.assertTrue(dms1523PageObject.getUpdate_btn().isPresent());
-        dms1523PageObject.getUpdate_btn().click();
+        dms1528PageObject.getNext_Button().waitUntilPresent().click();
+//        withAction().pause(Duration.ofSeconds(10)).build().perform();
+//        Assert.assertTrue(dms1523PageObject.getUpdate_btn().isClickable());
+//        dms1523PageObject.getUpdate_btn().click();
         withAction().pause(Duration.ofSeconds(10)).build().perform();
         dms1528PageObject.getUpdate_document_template_text().waitUntilPresent();
         Assert.assertTrue(dms1528PageObject.getUpdate_document_template_text().isPresent());

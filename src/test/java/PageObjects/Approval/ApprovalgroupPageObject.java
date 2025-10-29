@@ -168,8 +168,8 @@ public class ApprovalgroupPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         Searchbar.waitUntilClickable().clear();
-        Searchbar.typeAndEnter(dataTable.get("group name")).waitUntilVisible();
-        act.pause(Duration.ofSeconds(3)).build().perform();
+        Searchbar.typeAndEnter(dataTable.get("group name")).waitUntilPresent();
+        act.pause(Duration.ofSeconds(5)).build().perform();
         if (searchedresult_grpname.getText().equalsIgnoreCase(dataTable.get("group name"))) {
             return true;
         } else {

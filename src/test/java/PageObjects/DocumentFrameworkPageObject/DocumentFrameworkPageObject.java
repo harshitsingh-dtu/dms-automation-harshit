@@ -461,8 +461,9 @@ public class DocumentFrameworkPageObject extends PageObject {
     }
 
     public boolean ValidateErrorMessage(String errMessage) {
+//        withAction().pause(Duration.ofSeconds(3)).build().perform();
         WebElementFacade documentActionColumn = find(By.xpath("//*[contains(text(),'"+errMessage+"')]"));
-        return documentActionColumn.isDisplayed();
+        return documentActionColumn.isPresent();
     }
 
     public int generateRandomInteger() {

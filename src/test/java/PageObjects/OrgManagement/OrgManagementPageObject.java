@@ -126,7 +126,7 @@ public class OrgManagementPageObject extends PageObject {
     private WebElementFacade warningYes;
     @FindBy(xpath = "//*[contains(text(),'DN Push Notification')]")
     private WebElementFacade DNPushNotifications_OrgScreen;
-    @FindBy(xpath = "//input[@type='checkbox']/..')]")
+    @FindBy(xpath = "(//input[@type='checkbox'])[1]")
     private WebElementFacade EnableDNPushNotifications_button;
     @FindBy(xpath = "//*[contains(text(),'Alternate Executing Broker ID')]/following-sibling::input")
     private WebElementFacade AlternateEB_ID;
@@ -146,7 +146,8 @@ public class OrgManagementPageObject extends PageObject {
 
 
     public void navigateToOrganizationScreen() {
-            navigation_btn.isVisible();
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
+            navigation_btn.isPresent();
             navigation_btn.click();
             organization_btn.waitUntilClickable();
             organization_btn.click();

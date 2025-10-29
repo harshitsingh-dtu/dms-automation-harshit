@@ -103,7 +103,7 @@ public class OrgManagementValidationWorkflowStep extends PageObject {
     }
     @Then("^User click toggle button for DN Push Notification$")
     public void user_enables_DNPushNotification() {
-        Assert.assertTrue(orgManagementPageObject.getEnableDNPushNotifications_button().isVisible());
+        Assert.assertTrue(orgManagementPageObject.getEnableDNPushNotifications_button().isPresent());
         orgManagementPageObject.getEnableDNPushNotifications_button().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }

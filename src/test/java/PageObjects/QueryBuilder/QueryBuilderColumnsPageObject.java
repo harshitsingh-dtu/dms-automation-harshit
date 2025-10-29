@@ -50,10 +50,12 @@ public class QueryBuilderColumnsPageObject extends PageObject {
     private WebElementFacade FundCountValue;
 
 
-    public void selectSearchBar() { search_bar.waitUntilVisible().click();
+    public void selectSearchBar() {
+        search_bar.waitUntilVisible().click();
     }
+
     public void columnText_search(DataTable columns) {
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         List<Map<String, String>> data = columns.asMaps(String.class, String.class);
         for (Map<String, String> dataTable : data) {
             search_bar.clear();
@@ -70,7 +72,7 @@ public class QueryBuilderColumnsPageObject extends PageObject {
             withAction().moveToElement(apply_search).click().pause(Duration.ofSeconds(2)).build().perform();
      }
     public void verifyColumn(DataTable columns) {
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         List<Map<String, String>> data = columns.asMaps(String.class, String.class);
         for (Map<String, String> dataTable_map : data) {
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
@@ -82,19 +84,19 @@ public class QueryBuilderColumnsPageObject extends PageObject {
             {
                 if(dataTable.get("value").trim().equalsIgnoreCase("A1 Fund SPC"))
                 {
-                    withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+                    withAction().pause(Duration.ofSeconds(5)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
                 }
                 else {
-                    withAction().sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(3)).build().perform();
+                    withAction().sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(5)).build().perform();
                     WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[text()='" + dataTable.get("value") + "']"));
-                    withAction().pause(Duration.ofSeconds(2)).build().perform();
-                    valueOnListingScreen.waitUntilVisible().click();
+                    withAction().pause(Duration.ofSeconds(5)).build().perform();
+                    valueOnListingScreen.waitUntilPresent().click();
                 }
             }
             else {
-                withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+                withAction().pause(Duration.ofSeconds(5)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
             }
-            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
             withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
         }
     }

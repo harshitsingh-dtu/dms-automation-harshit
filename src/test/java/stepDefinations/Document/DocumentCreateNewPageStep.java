@@ -41,7 +41,7 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User validates the document version ID on Edit screen")
     public void user_validates_document_version_ID(List<String> docVersionID) {
-        withAction().pause(Duration.ofSeconds(6)).build().perform();
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
         documentCreateNewPageObject.getDocVersionID_Edit().waitUntilVisible();
         Assert.assertTrue(documentCreateNewPageObject.getDocVersionID_Edit().getText().contains(docVersionID.get(1)));
     }
@@ -188,12 +188,12 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.clickSelectPartiesAsPB2(table);
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         documentCreateNewPageObject.clickSelectPartiesAsClient2(table);
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
     @Then("User clicks on Next button")
     public void user_clicks_on_next_button() {
         documentCreateNewPageObject.clickNextbtn();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
     @Then("User clicks on Cancel button")
     public void user_clicks_on_cancel_button() {
@@ -608,9 +608,9 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User clicks on submit for approval button")
     public void submit_for_approval() {
-        documentCreateNewPageObject.getSubmitForApprovalButton().waitUntilVisible();
+        documentCreateNewPageObject.getSubmitForApprovalButton().waitUntilPresent();
         documentCreateNewPageObject.getSubmitForApprovalButton().click();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
 
     @Then("User clicks on submit for approval button on version Compare screen")
@@ -814,7 +814,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     {
         Assert.assertTrue(documentCreateNewPageObject.getApproval_workflow().isVisible());
         Assert.assertTrue(documentCreateNewPageObject.getEnforcement_rule().isVisible());
-        Assert.assertTrue(documentCreateNewPageObject.getLegal_term().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getDocument_term().isVisible());
 
 
     }
