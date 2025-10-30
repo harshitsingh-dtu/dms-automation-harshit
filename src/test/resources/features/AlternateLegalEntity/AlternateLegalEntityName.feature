@@ -19,7 +19,7 @@ Scenario: Validate the approval agreement Screen Elements
     Then User validates user is on Organisation information screen
     Then User searches for the LEI in the search bar
       |update screen search lei|
-      |BNP PARIBAS PB|
+      |BNP PARIBAS             |
     And User validates data
       | Data                |
       | LEI                 |

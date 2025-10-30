@@ -413,6 +413,7 @@ public class DocumentSingleEditStep extends PageObject {
     public void click_on_add_currencies() {
         Assert.assertTrue(documentSingleEditPageObject.getAdd_currency_button().isVisible());
         documentSingleEditPageObject.getAdd_currency_button().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     @Then("Select currency group and click submit")
     public void select_currency_group_and_click_submit(DataTable table) {

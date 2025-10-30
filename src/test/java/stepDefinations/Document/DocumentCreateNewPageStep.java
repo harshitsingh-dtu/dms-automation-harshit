@@ -625,7 +625,15 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.getSubmitForApprovalButton_VersionCompareScreen().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
-
+    @Then("User clicks on ignore button for name change")
+    public void click_on_ignore_button() {
+        try{
+            documentCreateNewPageObject.getIgnoreButton_Screen().click();
+        }
+        catch(NoSuchElementException e){
+            Assert.assertTrue(true);
+        }
+    }
     @Then("Users click on Commit button on the following functionality is not supported pop-up")
     public void functionality_Not_Supported() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
