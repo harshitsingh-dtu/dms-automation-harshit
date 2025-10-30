@@ -50,7 +50,7 @@ public class DocumentCountNewStep extends PageObject {
     @And("User Click on edit icon then select acting as")
     public void userClickOnEditIconThenSelectActingAs() {
         documentCountPageObject.getEditicon().click();
-        documentCountPageObject.selectActingAs();
+        documentCountPageObject.selectActing();
 
     }
     @And("User click on submit button on DF")

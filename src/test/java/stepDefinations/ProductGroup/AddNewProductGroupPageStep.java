@@ -29,7 +29,7 @@ public class AddNewProductGroupPageStep extends PageObject {
         productGroupAddNewPageObject.clickAddNewProductGroup_AddAssetClass(table);
         productGroupAddNewPageObject.clickAddNewProductGroup_AddProductFamily(table);
         productGroupAddNewPageObject.clickAddNewProductGroup_AddProduct(table);
-        productGroupAddNewPageObject.getDrop_down_Close().click();
+//        productGroupAddNewPageObject.getDrop_down_Close().click();
     }
 
     @Then("User deletes the auth Lines")

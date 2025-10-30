@@ -209,7 +209,7 @@ public class DocumentPageObject extends PageObject {
         try {
             withAction().pause(Duration.ofSeconds(10)).build().perform();
             menu_btn.waitUntilPresent().click();
-            act.pause(Duration.ofSeconds(1)).build().perform();
+            act.pause(Duration.ofSeconds(5)).build().perform();
 
         }catch (Exception e) {
             log.error("Unable to click Menu button-->" + e);
@@ -218,13 +218,24 @@ public class DocumentPageObject extends PageObject {
     }
     public void clickDocumentTab(){
         try{
-            document_tab.waitUntilVisible().click();
+            document_tab.waitUntilPresent().click();
             allDocument_tab.waitUntilClickable().click();
         }catch (Exception e){
             log.error("Unable to click document tab-->"+e);
             Assert.fail();
         }
     }
+
+    public void clickDocumentTabAgain(){
+        try{
+//            document_tab.waitUntilPresent().click();
+            allDocument_tab.waitUntilClickable().click();
+        }catch (Exception e){
+            log.error("Unable to click document tab-->"+e);
+            Assert.fail();
+        }
+    }
+
     public void clickDocumentDownloadButton(){
         try{
             documentdownload_btn.waitUntilVisible().click();

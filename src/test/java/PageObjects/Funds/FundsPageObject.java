@@ -25,7 +25,7 @@ public class FundsPageObject extends PageObject {
     private List<WebElementFacade> AddFunds_Size;
     @FindBy(xpath = "(//button[text()='+ Add Fund'])[1]")
     private WebElementFacade AddFunds;
-    @FindBy(xpath = "((//button[text()='+ Add Fund'])[2]")
+    @FindBy(xpath = "(//button[text()='+ Add Fund'])[2]")
     private WebElementFacade AddFundsClient2;
     @FindBy(xpath = "(//button[text() = 'Edit']")
     private WebElementFacade EditFunds;

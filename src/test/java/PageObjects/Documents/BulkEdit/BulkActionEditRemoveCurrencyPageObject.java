@@ -52,10 +52,10 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
     private WebElementFacade AuthScope_tab;
     @FindBy(xpath = "//button[@class='add-cur-btn']")
     private WebElementFacade add_currency_btn;
-    @FindBy(xpath ="//div[@class='currency-card']//input")
-    private WebElementFacade searchSelectCurrency;
-    @FindBy(xpath ="//div[@class='card ']")
-    private WebElementFacade searchedCurrency;
+    @FindBy(xpath ="//input[@placeholder = 'Search currencies']")
+    private WebElementFacade searchSelectCurrency;//div[@class='currency-card']//input
+    @FindBy(xpath ="//button[@class='card  ']")//button[@class='card  ']
+    private WebElementFacade searchedCurrency;//div[@class='card ']
     @FindBy(xpath = "//div[text()='No Data']")
     private WebElementFacade currency_nodata;
     @FindBy(xpath ="//div[contains(@class,'filter')]//input[contains(@placeholder,'Search currencies')]")

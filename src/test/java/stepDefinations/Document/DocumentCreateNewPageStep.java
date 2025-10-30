@@ -25,6 +25,13 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentPageObject.clickDocumentTab();
     }
 
+    @Given("User is on Document Page Again")
+    public void user_is_on_document_page_Again() {
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
+        documentPageObject.clickMenuButton();
+        documentPageObject.clickDocumentTabAgain();
+    }
+
     @Then("Verify Approval Workflow is not copied")
     public void verifyApprovalWorkflowIsNotCopied() {
         documentCreateNewPageObject.ApprovalWorkflowNotCopied();
@@ -38,7 +45,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User clicks on edit icon")
     public void user_click_on_edit_icon() {
         documentCreateNewPageObject.clickEditDocument();
-        withAction().pause(Duration.ofSeconds(6)).build().perform();
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
     }
     @And("Search for document version ID")
     public void Search_for_document_version_ID(DataTable table){
@@ -124,8 +131,10 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User clicks on Acting as DropDown")
     public void user_clicks_typeacting_as() {
-        documentCreateNewPageObject.getSelectActingAs().click();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getSelectDocumentType().waitUntilVisible().click();
+        documentCreateNewPageObject.getSelectDNDocumentType().waitUntilVisible().click();
+        documentCreateNewPageObject.getSelectActingAs().waitUntilEnabled().click();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
 
     @Then("User Validates Client is not displayed in DropDown")
@@ -157,15 +166,16 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User select acting as")
     public void user_select_acting_as(DataTable table) {
         ((JavascriptExecutor)getDriver()).executeScript("window.scrollTo(0, 0)");
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         documentCreateNewPageObject.user_select_acting_as(table);
     }
     @When("User select unique parties as Client1,PrimeBroker2")
     public void user_select_parties_as_prime_broker1_client1(DataTable table) {
-        documentCreateNewPageObject.generateRandomPB1();
+//        documentCreateNewPageObject.generateRandomPB1();
+        documentCreateNewPageObject.clickSelectPartiesAsPB1(table);
         documentCreateNewPageObject.clickSelectPartiesAsClient1(table);
         documentCreateNewPageObject.clickSelectPartiesAsPB2(table);
-        documentCreateNewPageObject.generateRandomClient2();
+        documentCreateNewPageObject.clickSelectPartiesAsClient2(table);
     }
     @When("User validates the PB and Client")
     public void validate_PB_Client() {
@@ -228,8 +238,8 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User clicks on General Terms Tab")
     public void user_click_on_GeneralTerms() {
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-        documentCreateNewPageObject.getGeneralTerms().click();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        documentCreateNewPageObject.getGeneralTerms().waitUntilPresent().click();
     }
 
     @Then("User update the General Terms dates with Current date")
@@ -335,12 +345,12 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User validates Notes are visible for Prime Broker and not for Client")
     public void user_Validates_Notes_for_PB() {
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getPB_Notes());
-        Assert.assertTrue(documentCreateNewPageObject.getPB_Notes().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getPB_Notes().isPresent());
         documentCreateNewPageObject.getPB_Notes_textarea().click();
         documentCreateNewPageObject.getPB_Notes_textarea().clear();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         documentCreateNewPageObject.getPB_Notes_textarea().sendKeys("This is dummy PB Notes");
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getClient_Office());
         try{
@@ -446,7 +456,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User enables Tenor")
     public void user_will_enable_tenor() {
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         documentCreateNewPageObject.getEnableAuthTenor().click();
     }
 

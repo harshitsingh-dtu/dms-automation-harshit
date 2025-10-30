@@ -201,7 +201,7 @@ public class DocumentCountPageObject extends PageObject {
         Assert.assertEquals(documentVerID.getText(),documentVersion);
     }
 
-    public void selectActingAs() {
+    public void selectActing() {
         withAction().moveToElement(actingAs).click().sendKeys(Keys.ENTER).pause(Duration.ofSeconds(1)).build().perform();
     }
 
