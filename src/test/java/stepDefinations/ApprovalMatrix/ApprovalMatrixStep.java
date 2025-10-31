@@ -48,6 +48,12 @@ public class ApprovalMatrixStep extends PageObject {
     public void user_will_be_able_to_see_update_button() {
         approvalMatrixPageObject.checkifupdatebtn();
     }
+
+    @And("^user will be able to see View button$")
+    public void user_will_be_able_to_see_view_button() {
+        approvalMatrixPageObject.checkifviewbtn();
+    }
+
     @When("^user searches for a approval matrix$")
     public void user_searches_for_a_approval_matrix(List<String> approvaMatrix)  {
         approvalMatrixPageObject.searchapprovalMatrix(approvaMatrix);
