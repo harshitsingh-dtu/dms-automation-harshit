@@ -1,4 +1,4 @@
-@EndToEndScenarios @Regression
+@EndToEndScenarios
 @document_type=4-way
 
 Feature: Covering End to End 4 way Scenarios

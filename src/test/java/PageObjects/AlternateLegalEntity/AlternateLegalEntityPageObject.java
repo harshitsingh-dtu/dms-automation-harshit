@@ -38,7 +38,7 @@ public class AlternateLegalEntityPageObject extends PageObject {
     private WebElementFacade AlternateLegalEntityScreen;
     @FindBy(xpath = "//*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = 'organisation information']")
     private WebElementFacade OrganisationInformation;
-    @FindBy(xpath = "//*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = 'versions']")
+    @FindBy(xpath = "(//*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = 'versions'])[1]")
     private WebElementFacade VersionButton;
     @FindBy(xpath = "//*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = 'add new']")
     private WebElementFacade AddNewButton;
@@ -63,8 +63,8 @@ public class AlternateLegalEntityPageObject extends PageObject {
         {
            withAction().moveToElement(newAlternateName).click().sendKeys(DataTable.get("New Alternate Name")).build().perform();
            withAction().pause(Duration.ofSeconds(2)).build().perform();
-           withAction().moveToElement(enterComment).click().sendKeys(DataTable.get("Comments")).build().perform();
-           withAction().pause(Duration.ofSeconds(2)).build().perform();
+           withAction().moveToElement(enterComment).click().pause(Duration.ofSeconds(2)).build().perform();
+           withAction().sendKeys(DataTable.get("Comments")).pause(Duration.ofSeconds(2)).build().perform();
         }
     }
 

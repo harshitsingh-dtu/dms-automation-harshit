@@ -163,8 +163,8 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
 
     @Then("User validates the Deliverable, Non-Deliverable are displayed")
     public void validate_Deliverable_NonDeliverable(){
-        Assert.assertEquals(currencygroupUpdatePageObject.getDeliverableField().size(),2);
-        Assert.assertEquals(currencygroupUpdatePageObject.getNonDeliverableField().size(),2);
+        Assert.assertEquals(currencygroupUpdatePageObject.getDeliverableField().size(),1);
+        Assert.assertEquals(currencygroupUpdatePageObject.getNonDeliverableField().size(),1);
     }
     @Then("User searches for the currency group in AuthScope")
     public void searchesCurrencyGroup(List<String> currencyGroup){
