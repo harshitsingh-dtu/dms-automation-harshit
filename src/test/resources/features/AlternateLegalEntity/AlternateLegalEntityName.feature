@@ -19,7 +19,7 @@ Scenario: Validate the approval agreement Screen Elements
     Then User validates user is on Organisation information screen
     Then User searches for the LEI in the search bar
       |update screen search lei|
-      |BNP PARIBAS PB|
+      |BNP PARIBAS             |
     And User validates data
       | Data                |
       | LEI                 |
@@ -51,7 +51,6 @@ Scenario: Validate the approval agreement Screen Elements
     Then User waits for 2 seconds
     And User validates the message
       |New legal name has been updated|
-    Then User clicks on versions button
     Then User validates the history record values
       |Alternate Legal entity Name |Updated By                    |Created On (Local Time)|Created On (UTC Time)|
       |Testing LEI                 |hsbc.test1@testsso.osttra.com |Current Date           |Current Date         |

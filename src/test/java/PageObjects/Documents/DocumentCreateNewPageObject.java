@@ -460,8 +460,12 @@ public class DocumentCreateNewPageObject extends PageObject {
     private List<WebElementFacade> TenorValues;
     @FindBy(xpath = "//button[contains(text(),'Submit For Approval')]")
     private WebElementFacade SubmitForApprovalButton;
-    @FindBy(xpath = "//button[contains(text(),'Submit For Approval')]")
+    @FindBy(xpath = "//button[contains(text(),'Submit for approval')]")
     private WebElementFacade SubmitForApprovalButton_VersionCompareScreen;
+    @FindBy(xpath = "//*[contains(text(),'Legal Name(s) Changed!')]")
+    private WebElementFacade LegalNameChangeScreen;
+    @FindBy(xpath = "//*[contains(text(),'Ignore')]")
+    private WebElementFacade IgnoreButton_Screen;
 
     //LimitLine Fields
     @FindBy(xpath = "//th[text()='Include Limit Line']")
@@ -1299,6 +1303,8 @@ public class DocumentCreateNewPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     public void clickLimitScope(){
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",LimitScope_tab);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         LimitScope_tab.waitUntilVisible().click();
 //        button_Yes.waitUntilVisible().click();
     }

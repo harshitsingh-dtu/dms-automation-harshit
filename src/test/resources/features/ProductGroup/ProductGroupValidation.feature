@@ -126,8 +126,8 @@ Feature: Workflow for Product Group Validation
       | Cash           |
     And Select product in Auth Product
       | Product |
-      | Spot
-      | Future |
+      | Spot    |
+      | Future  |
     Then Click on Add Product Line
     And Click on Submit
     Then User is on Document Page Again
