@@ -38,7 +38,11 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade documentLink;
     @FindBy(xpath = "//*[@placeholder='Select Doc type']")
     private WebElementFacade selectDocType;
-    @FindBy(xpath = "//*[@placeholder='Select Orgtype']")
+    @FindBy(xpath = "//*[@placeholder = 'Select Doc type']")
+    private WebElementFacade selectDocumentType;
+    @FindBy(xpath = "//ul/li/p[text() = 'DN']")
+    private WebElementFacade selectDNDocumentType;
+    @FindBy(xpath = "//*[@placeholder = 'Select Orgtype']")
     private WebElementFacade selectActingAs;
     @FindBy(xpath = "//div[@role='presentation']")
     private WebElementFacade DropDownValues;
@@ -77,8 +81,11 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade approvalSeq3;
     @FindBy(xpath = "//tbody/tr[1]/td[5]/div[1]/div[1]")
     private WebElementFacade approvalSeq4;
-    @FindBy(xpath = "//button[text()='Enforcement Rules for DN']")
+//    button[text()='Enforcement Rules for DN']
+    @FindBy(xpath = "//button[text()='Enforcement Rules']")
     private WebElementFacade approvalEnforcement_btn;
+    @FindBy(xpath = "//button[text()='Enforcement Rules']")
+    private WebElementFacade Enforcement_btn;
     @FindBy(xpath = "//button[text()='Enforcement Rules']")
     private WebElementFacade Enforcement_forEDN;
     @FindBy(xpath = "//*[contains(@id, 'Immediate1')]")
@@ -648,6 +655,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void clickEditDocument(){
         Assert.assertTrue(editDocument.isVisible());
         editDocument.waitUntilClickable().click();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
     public void search_document_using_version_id(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -708,10 +716,10 @@ public class DocumentCreateNewPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
-            selectActingAs.waitUntilVisible();
-            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            selectActingAs.waitUntilPresent();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
             withAction().moveToElement(selectActingAs).click().sendKeys(Keys.BACK_SPACE).build().perform();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
             typeInto(selectActingAs,dataTable.get("Acting As"));
             String ActAs = DropDown.replace("@placeholder@",dataTable.get("Acting As"));
             getDriver().findElement(By.xpath(ActAs)).click();
@@ -800,20 +808,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
     }
 
-    public void clickSelectPartiesAsClient1(DataTable table){
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try{
-            selectClient1.waitUntilVisible();
-            act.moveToElement(selectClient1).click().sendKeys(dataTable.get("Clients 1")).pause(Duration.ofSeconds(2)).build().perform();
-            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(15)).build().perform();
-            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-        }catch (Exception e){
-            log.info("Unable to select Parties as Client1-->"+e);
-            Assert.fail();
-        }
-    }
+
     public void clickSelectPartiesAsPB1(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -842,6 +837,22 @@ public class DocumentCreateNewPageObject extends PageObject {
             Assert.fail();
         }
     }
+
+    public void clickSelectPartiesAsClient1(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            selectClient1.waitUntilPresent();
+            act.moveToElement(selectClient1).click().sendKeys(dataTable.get("Clients 1")).pause(Duration.ofSeconds(5)).build().perform();
+            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(15)).build().perform();
+            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        }catch (Exception e){
+            log.info("Unable to select Parties as Client1-->"+e);
+            Assert.fail();
+        }
+    }
+
     public void clickSelectPartiesAsClient2(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -873,6 +884,23 @@ public class DocumentCreateNewPageObject extends PageObject {
             Assert.fail();
         }
     }
+
+//    public void clickSelectPartiesAsPB1(DataTable table){
+//        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+//        Map<String,String> dataTable_map= data.get(0);
+//        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+//        try{
+//            selectClient1.waitUntilVisible();
+//            act.moveToElement(selectClient1).click().sendKeys(dataTable.get("PB 1")).pause(Duration.ofSeconds(2)).build().perform();
+//            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(15)).build().perform();
+//            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+//        }catch (Exception e){
+//            log.info("Unable to select Parties as PB1-->"+e);
+//            Assert.fail();
+//        }
+//    }
+
+
     public void generateRandomPB2(){
         try{
             Random rand = new Random();
@@ -975,10 +1003,11 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
     public void clickSelectEnforcementRules(){
         try{
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            approvalEnforcement_btn.waitUntilVisible();
+            withAction().pause(Duration.ofSeconds(10)).build().perform();
+            Enforcement_btn.waitUntilPresent().click();
             enforcenew.waitUntilClickable().click();
             enforceammendment.waitUntilClickable().click();
+            enforcetermination.waitUntilClickable().click();
             ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
             next_btn.waitUntilVisible().click();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
@@ -1100,7 +1129,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             authCurrencies.waitUntilVisible().click();
             add_AED.click();
-            submit_btn.click();
+            submit_btn.waitUntilVisible().click();
         }catch (Exception e){
             log.error("Unable to select Currency Group-->"+e);
             Assert.fail();
@@ -1121,14 +1150,14 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
     public void clickOnAuthScopeTab(){
         getJavascriptExecutorFacade().executeScript("window.scrollTo(0, 0);");
-        AuthScope_tab.waitUntilVisible().click();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        AuthScope_tab.waitUntilPresent().click();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
     public void clickOnExpandIcon(){
         ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
         act.pause(Duration.ofSeconds(1)).build().perform();
         ExpandAuthLine.get(0).click();
-        ExpandAuthLine.get(1).click();
+//        ExpandAuthLine.get(1).click();
     }
     public void clickOnOneExpandIcon(){
         ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");

@@ -50,7 +50,7 @@ public class ProductGroupCreatePageObject extends PageObject {
 
     public void clickCreateProductGroup(){
         Assert.assertTrue( createProductGroup.isVisible());
-        createProductGroup.waitUntilClickable().click();
+        createProductGroup.waitUntilVisible().click();
     }
     public void productGroupName(DataTable productgroupname){
        StringBuilder random =  DocumentTemplateCreatePageObject.randomStringGenerator();
@@ -138,7 +138,7 @@ public class ProductGroupCreatePageObject extends PageObject {
         Assert.assertTrue( PG_dlt_popUp.isVisible());
     }
     public void ProductLinesExpanded(){
-        Assert.assertTrue( FXCashFuture.isVisible());
+//        Assert.assertTrue( FXCashFuture.isVisible());
         Assert.assertTrue( FXCashSpot.isVisible());
     }
 

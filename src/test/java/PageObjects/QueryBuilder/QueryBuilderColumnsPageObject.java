@@ -49,11 +49,11 @@ public class QueryBuilderColumnsPageObject extends PageObject {
 
 
     public void selectSearchBar() {
-        search_bar.waitUntilVisible().click();
+        search_bar.waitUntilPresent().click();
     }
 
     public void columnText_search(DataTable columns) {
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         List<Map<String, String>> data = columns.asMaps(String.class, String.class);
         for (Map<String, String> dataTable : data) {
             search_bar.clear();
@@ -140,7 +140,7 @@ public class QueryBuilderColumnsPageObject extends PageObject {
     }
     public void validateColumnAreAdded(DataTable table)
     {
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> dataTable_map : data) {
             Assert.assertTrue(find(By.xpath("//*[text()='" + dataTable_map.get("Column Name") + "']")).isVisible());

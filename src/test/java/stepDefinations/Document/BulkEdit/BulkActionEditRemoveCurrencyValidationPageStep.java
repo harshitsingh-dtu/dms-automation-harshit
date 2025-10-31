@@ -48,7 +48,7 @@ public class BulkActionEditRemoveCurrencyValidationPageStep extends PageObject
     @Then("User will clear Selecting As filter")
     public void user_will_clear_selectingAs() {
         bulkActionEditRemoveCurrencyPageObject.getClearActingAsFilter().waitUntilVisible();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         bulkActionEditRemoveCurrencyPageObject.getClearActingAsFilter().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }

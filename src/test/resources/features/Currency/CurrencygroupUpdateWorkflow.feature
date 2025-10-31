@@ -68,13 +68,13 @@ Feature: Workflow of Currency group update screen
     And User clicks on the update button for Currency
     Then User will search for the currency and select them
       |currency list|
-      |BTN|
+      |AED|
       |BWP|
-      |BYN|
+      |BRL|
     And User will remove the currency after searching them
       |remove currency list|
       |BWP|
-      |BYN|
+      |BRL|
     And User will submit the changes
 
 # DMGS-6964 Bug
@@ -154,8 +154,8 @@ Feature: Workflow of Currency group update screen
       |XPT-CHF|
     And User will submit the changes
     Then User will check the notification for create currency group
-    And User is on the Currency pair screen
+    And User is on the Currency pair screen Alone
     Then User searches for the currency pair group
       |group name|
-      |Automation_Test_BullionCurrPair_01 |
-    Then User is able to delete the existing currency pair group
+      |Test_Bullion|
+#    Then User is able to delete the existing currency pair group

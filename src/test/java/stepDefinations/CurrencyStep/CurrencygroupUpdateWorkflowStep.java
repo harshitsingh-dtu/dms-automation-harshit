@@ -140,8 +140,16 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
 
     @Given("User is on the Currency pair screen")
     public void user_is_on_the_currency_pair_screen(){
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
         currencygroupPageObject.navigateToCurrencyscreen();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        currencygroupPageObject.navigatetoCurrencyPairgroupscreenAlone();
+    }
+
+    @Given("User is on the Currency pair screen Alone")
+    public void user_is_on_the_currency_pair_screen_alone(){
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
+        currencygroupPageObject.navigateToCurrencyscreenAgain();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         currencygroupPageObject.navigatetoCurrencyPairgroupscreenAlone();
     }

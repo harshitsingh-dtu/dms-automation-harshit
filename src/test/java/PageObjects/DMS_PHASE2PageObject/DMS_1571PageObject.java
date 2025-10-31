@@ -127,6 +127,8 @@ public class DMS_1571PageObject extends PageObject{
     private WebElementFacade authtenorvalue_filter;
     @FindBy(xpath = "//input[@placeholder='Select Tenor']")
     private WebElementFacade selecttenor_filter;
+    @FindBy(xpath = "//ul/li/p[text()='Calendar Days']")
+    private WebElementFacade selecttenor_value;
     @FindBy(xpath = "//button[text()='+ Add currencies']")
     private WebElementFacade addCurrencies_button;
     @FindBy(xpath = "//div[text()='Select currencies & currencies pair']")

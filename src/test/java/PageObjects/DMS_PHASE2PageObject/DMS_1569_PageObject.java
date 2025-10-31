@@ -189,14 +189,16 @@ public class DMS_1569_PageObject extends PageObject
     private WebElementFacade Currencies_pair_tab;
 
 //    =========================================================
-    @FindBy(xpath = "//button[text()='Limit scope']")
+    @FindBy(xpath = "//button[text()='Limit Scope']")
     private WebElementFacade LimitScope_tab;
     @FindBy(xpath = "//div[text()='Calculation Type']//following-sibling::div//child::input")
     private WebElementFacade calculationType_tab;
-    @FindBy(xpath = "//*[@placeholder='Limit value']")
+    @FindBy(xpath = "//*[@placeholder='$ Limit value']")
     private WebElementFacade limitValue_tab;
     @FindBy(xpath = "//div[text()='Netting Type']//following-sibling::div//child::input")
     private WebElementFacade nettingType_tab;
+    @FindBy(xpath = "//div[text()='Bullion Trades']//following-sibling::div//child::input")
+    private WebElementFacade bullion_Trades;
     @FindBy(xpath = "//div[text()='Delta']//following-sibling::div//child::input")
     private WebElementFacade delta_tab;
     @FindBy(xpath = "//div[text()='Product family']//following-sibling::div//child::input")

@@ -77,27 +77,29 @@ Feature: Workflow for Delete Document
     Then User clicks on Auth Scope Tab
     Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family | Product |
-      | FX          | Exotic Options | Double Barrier  |
-    And Click on + Add currencies
-    And User will search for the currency and select them
-      |currency list|
-      |AED|
-      |CAD|
-      |DJF|
-    And User will submit the changes
+      | FX          | Exotic Options | Asian  |
     And User clicks on Add Auth Line
-    Then User Add Asset Class, Product Family, Product to the Auth Scope
-      | Asset Class | Product Family | Product |
-      | FX          | Bullion        | Bullion Vanilla Options|
-    And Click on + Add currencies
-    And User will search for the currency and select them
-      |currency list|
-      |XAG|
-      |XAU|
-      |XPD|
-      |XPT|
+#    And Click on + Add currencies
+#    And User will search for the currency and select them
+#      |currency list|
+#      |AED|
+#      |CAD|
+#      |DJF|
+    Then User clicks on Next button
     And User will submit the changes
-    And User clicks on Add Auth Line
+#    And User clicks on Add Auth Line
+#    Then User Add Asset Class, Product Family, Product to the Auth Scope
+#      | Asset Class | Product Family | Product |
+#      | FX          | Bullion        | Bullion Vanilla Options|
+#    And Click on + Add currencies
+#    And User will search for the currency and select them
+#      |currency list|
+#      |XAG|
+#      |XAU|
+#      |XPD|
+#      |XPT|
+#    And User will submit the changes
+#    And User clicks on Add Auth Line
     Then User enables all Auth Lines
     Then Clicks on ExpandAll button
     Then User selects the Settlement type

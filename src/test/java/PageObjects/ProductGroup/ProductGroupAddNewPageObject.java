@@ -133,10 +133,10 @@ public class ProductGroupAddNewPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         String ProductValues = dataTable_map.get("Product");
         String[] splitValuesArray = ProductValues.split(",");
-        SelectProduct.waitUntilClickable().click();
+        SelectProduct.waitUntilPresent().click();
         for (String eachValue : splitValuesArray) {
             WebElement eachValueElement = getDriver().findElement(By.xpath("//*[contains(text(),'"+eachValue+"')]"));
-            act.moveToElement(eachValueElement).click().pause(Duration.ofSeconds(1)).build().perform();
+            act.moveToElement(eachValueElement).click().pause(Duration.ofSeconds(5)).build().perform();
         }
     }
     public void Validate_Product_disabled(DataTable table) {

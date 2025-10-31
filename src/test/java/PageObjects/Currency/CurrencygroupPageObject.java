@@ -102,6 +102,23 @@ public class CurrencygroupPageObject extends PageObject {
         }
 
     }
+
+    public  void navigateToCurrencyscreenAgain(){
+        try {
+            navigation_btn.waitUntilVisible();
+            navigation_btn.click();
+//            groupstemplate_btn.waitUntilVisible();
+//            groupstemplate_btn.click();
+            currencygrp_btn.waitUntilClickable();
+            currencygrp_btn.click();
+        }catch (Exception e){
+            log.error("Not able to navigate to the currency screen");
+            Assert.fail();
+        }
+
+    }
+
+
     public void checkifonCurrencygrpscreen(){
         try {
             withAction().pause(Duration.ofSeconds(5)).build().perform();
@@ -153,10 +170,10 @@ public class CurrencygroupPageObject extends PageObject {
     }
 
     public void mapCurrencypairgroup(){
-        if(searchedCurrency.isVisible()){
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
-            delete_btn.click();
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
+        if(searchedCurrency.isPresent()){
+            withAction().pause(Duration.ofSeconds(10)).build().perform();
+            delete_btn.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
             log.info("Successfully Deleted the currency pair group");
         }
         else{
@@ -165,9 +182,9 @@ public class CurrencygroupPageObject extends PageObject {
     }
     public void searchCurrencyPairgroup(List<String> name){
 
-        search.waitUntilVisible();
-        search.type(name.get(1));
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        search.waitUntilPresent();
+        search.type(name.get(1)).waitUntilPresent();
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
     }
 
     public void navigateToCurrencygroupUpdatescreen(){

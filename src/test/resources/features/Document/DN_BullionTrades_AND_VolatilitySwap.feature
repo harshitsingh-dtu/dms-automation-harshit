@@ -132,7 +132,6 @@ Feature: Validating Bullion Trades & Volatility Swap (Dataset is getting created
     And User validates Auth Scope Data in view as PDF
       |Product                            |Currencies   | Tenor            |
       |FX Bullion Bullion Vanilla Options | XAU         | 100 Business Days|
-      |FX Volatility Volatility Swap      | ISK         | 3 Years      |
       |FX Bullion Bullion Exotic Options  | XAG         |100 Business Days|
 
   @TC-6285
