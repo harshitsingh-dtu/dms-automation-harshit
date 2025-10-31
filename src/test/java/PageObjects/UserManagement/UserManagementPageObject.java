@@ -90,6 +90,9 @@ public class UserManagementPageObject extends PageObject {
     @FindBy(xpath="//tr//td//button[text()='Update']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade editDetails_btn;
 
+    @FindBy(xpath="//button[text() = 'View']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    private WebElementFacade viewDetails_btn;
+
     @FindBy(xpath="//td//div//label/span")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade status_btn;
 
@@ -255,6 +258,16 @@ public class UserManagementPageObject extends PageObject {
         catch (Exception e){log.error("Not able to reach Edit screen -->"+e);
             Assert.fail();}
     }
+
+    public void clickViewDeatils_btn() {
+        try {
+            viewDetails_btn.waitUntilClickable();
+            viewDetails_btn.click();
+            withAction().pause(Duration.ofSeconds(6)).build().perform();}
+        catch (Exception e){log.error("Not able to reach Edit screen -->"+e);
+            Assert.fail();}
+    }
+
     public void checkSearch_forExisting(){
         try {
             Assert.assertTrue(search_added_Users.isVisible());

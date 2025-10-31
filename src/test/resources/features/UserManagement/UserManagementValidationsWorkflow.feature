@@ -19,7 +19,22 @@ Feature: User Management validation workflows for listing screen
     And User can see Active in Active toggle button
     And user will be able to see update button
 
-   #Failed due to DMGS-6048
+  Scenario: Verify User,search, values functionality for View Only User
+    Given User has logged in
+    When User clicks on User management
+    Then User reaches the User Management screen
+    When user will search in find and add user and click on Add and Verify User already exists
+      |user|
+      |hsbc.test1@testsso.osttra.com|
+    When User will search for the User
+      |User|
+      |hsbc.test1@testsso.osttra.com|
+    Then User will see all the information
+      |Name              |Email ID                |MobileNo     |Org                                   |
+      |Dummy Automation|hsbc.test1@testsso.osttra.com|0 |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+    And user will be able to see View button
+
+#   Failed due to DMGS-6048
   @TC-1739
   Scenario: Edit User details screen - 4 Way
     Given User is on the User onboarding screen
@@ -133,7 +148,7 @@ Feature: User Management validation workflows for listing screen
     Given User is on the User onboarding screen
     When User will search for the User
       |User|
-      |surbhi.singh2@spglobal.com|
+      |jack.jeffreys.1@osttra.com|
     Then User should be able to change the status using toggle button
     And User validates the message
       |User Status updated to in-active |
