@@ -212,3 +212,76 @@ Feature: Workflow for Delete Document
       And User click on delete button
       Then User validates the message
         |Document is deleted|
+
+
+
+  Scenario: User creates a DN such that DF exists
+    Given User is on Document Framework Page
+    Then User creates a document framework through API
+      |Payload path|
+      |src/test/java/resources/DF_Creation.json|
+    Then User adds immediate enforcement rules via API for DN Document or Document Framework
+    Then User adds General Terms via API for DN Document Framework
+    Then User adds LimitScope via API for Document or Document Framework
+    And user will select Column Values on Document Framework screen
+      |Column Name   |value             |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED             |
+      |EB Name       |1230381 ONTARIO INC.       |
+    Then User clicks on edit icon
+    Then User will use drag and drop PB1 to approval Seq 1 in DF
+    Then User clicks on Next button
+    And User clicks on Auth Scope Tab
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+      | Asset Class | Product Family | Product |
+      | FX          | Volatility | Volatility Swap |
+    And Click on + Add currencies
+    And User validates the Deliverable, Non-Deliverable are displayed
+    And User searches for the currency group pair in AuthScope
+      |Automation_OT_CurrencyPairGroup|
+    And User searches for the currency group in AuthScope
+      |Automation_OT_currencyGroup|
+    And User will search for the currency and select them
+      |currency list|
+      |AED|
+      |CLF|
+      |COP|
+      |CRC|
+      |ISK|
+    And User will submit the changes
+    And User enables Tenor
+    * User will input Auth Tenor value
+      | Auth Value |
+      | 3          |
+    * User will select tenor in Auth Tenor
+      | Auth Tenor |
+      | Years      |
+    And User clicks on Add Auth Line
+    Then User clicks on Next button
+    And User clicks on Preview & Submit tab
+    Then User Final Preview & Submit the Document
+    Then User will go to Document screen
+    Then User clicks on Create New Document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | DN            | PB        |
+    And User select the LEIs
+      |Prime Broker 1   |OSTTRA INDIA SERVICES PRIVATE LIMITED           |
+      |EB 1             |1230381 ONTARIO INC.           |
+      |Client 1         |CITIGROUP INC.           |
+    Then User clicks on Next button
+  Then User is on create new approval group screen
+    When User generates unique the group name,organization name,LEI's,org type
+      | group name | organisation name   | doc type | LEI's          | org type |
+      |Automation_Akshita| OSTTRA INDIA SERVICES PRIVATE LIMITED      | DN    | 121 WACKER, LLC | PB       |
+    Then clicks on next
+    And user is redirected to second screen for new approval screen
+    And User will search for the users to be added and add them
+      |user|
+      |hsbc.test1@testsso.osttra.com|
+    And  User will submit the changes after adding users to the approval group
+    Given User is on the create approval matrix screen
+    Then user validates and fills the organization filter,LEI filter,org type filter,doc type filter on create approval matrix screen
+      |organisation name|LEI filter |org type filter|doc type filter|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED            |121 WACKER, LLC      |PB             |DN          |
+    Then User will drag and drop to Edit Document option
+    Then User will use drag and drop PB1 to approval Seq 1 in DF

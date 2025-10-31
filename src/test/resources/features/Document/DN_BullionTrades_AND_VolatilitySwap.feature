@@ -123,7 +123,8 @@ Feature: Validating Bullion Trades & Volatility Swap (Dataset is getting created
     Then User enters Auth Scope values in Advance filters
     |Product Family|Product                                         |Tenor Value|Tenor         |
     |Bullion       |Bullion Exotic Options,Bullion Vanilla Options  |100        |Business Days |
-    Then User clicks on Currencies and enter currency in the advance filter
+#    Then User clicks on Currencies and enter currency in the advance filter
+    Then Verify user able to addCurrency
     |Currencies|
     |XPD|
     Then Click on Apply Filters

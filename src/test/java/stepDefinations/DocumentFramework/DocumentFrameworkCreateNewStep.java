@@ -18,6 +18,11 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     DocumentFrameworkPageObject DocumentFrameworkPageObject;
     DocumentPageObject DocumentPageObject;
 
+    @Then("User will drag and drop to Edit Document option")
+    public void userWillDragAndDropToEditDocumentOption() {
+        DocumentFrameworkPageObject.selectApprovalWorkflowforEditDocument();
+    }
+
     @Given("User is on Document Framework Page")
     public void user_is_on_document_Framework_page() {
         withAction().pause(Duration.ofSeconds(10)).build().perform();
@@ -382,7 +387,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
 
     @And("User click on delete button")
     public void User_click_on_delete_button (){
-        DocumentFrameworkPageObject.getDeleteIcon().click();
+        DocumentFrameworkPageObject.getDeleteIcon().waitUntilClickable().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         DocumentFrameworkPageObject.getYesButton().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
@@ -478,5 +483,4 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         DocumentFrameworkPageObject.enterLimitValues(limitValue);
     }
-
 }

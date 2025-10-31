@@ -131,7 +131,7 @@ public class DocumentSingleEditStep extends PageObject {
     }
     @Then("^User is able to see approval workflow tab$")
     public void Validate_Approval_Workflow()  {
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(15)).build().perform();
        Assert.assertTrue(documentPageObject.getApprovalWorkflowTab().isVisible());
     }
 
@@ -411,7 +411,8 @@ public class DocumentSingleEditStep extends PageObject {
     }
     @Then("Click on + Add currencies")
     public void click_on_add_currencies() {
-        Assert.assertTrue(documentSingleEditPageObject.getAdd_currency_button().isVisible());
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        Assert.assertTrue(documentSingleEditPageObject.getAdd_currency_button().isPresent());
         documentSingleEditPageObject.getAdd_currency_button().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }

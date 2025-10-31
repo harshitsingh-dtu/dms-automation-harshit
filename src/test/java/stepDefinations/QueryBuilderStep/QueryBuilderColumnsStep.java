@@ -15,7 +15,8 @@ public class QueryBuilderColumnsStep extends PageObject {
     QueryBuilderColumnsPageObject queryBuilderColumnsPageObject;
     @When("User clicks on Column Selection button")
     public void user_is_able_to_select_columns_selections() {
-        queryBuilderColumnsPageObject.getColumnsSelection_btn().waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        queryBuilderColumnsPageObject.getColumnsSelection_btn().click();
     }
     @Then("User will search for column, selects it if not already selected and validates the same on Document listing screen")
     public void user_enter_the_required_column_to_be_selected(DataTable columns) {

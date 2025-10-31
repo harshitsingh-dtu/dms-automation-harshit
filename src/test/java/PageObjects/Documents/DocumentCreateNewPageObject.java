@@ -170,7 +170,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade add_EUR_XAU;
     @FindBy(xpath="//button[text()='Yes']")
     private WebElementFacade popup_Yes_btn;
-    @FindBy(xpath = "(//button[@aria-label='Copy'])[1]")
+    @FindBy(xpath = "(//button[@aria-label='Copy'][1]")
     private WebElementFacade copy_icon;
     @FindBy(xpath = "//*[text()='Discard']")
     private WebElementFacade discard_btn;
@@ -286,8 +286,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade enforcement_rule;
     @FindBy(xpath = "//*[text()='Immediate']")
     private List<WebElementFacade> enforcement_rule_template_data;
-    @FindBy(xpath = "//p[text()='Document Terms']")
-    private WebElementFacade Document_terms;
+    @FindBy(xpath = " //p[text()='Document Terms']")
+    private WebElementFacade document_term;
     @FindBy(xpath = "//*[text()='Test for Document Terms']")
     private WebElementFacade document_term_templateData;
     @FindBy(xpath = "//div[@class='header-name']")
@@ -634,6 +634,10 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
     }
 
+    public void ApprovalWorkflowNotCopied(){
+        Assert.assertEquals("Drag and Drop here the participant",approvalSeq1.getText().trim());
+    }
+
     public boolean clickNewDocument(){
         createNewDocument.waitUntilVisible();
         createNewDocument.waitUntilClickable().click();
@@ -923,14 +927,14 @@ public class DocumentCreateNewPageObject extends PageObject {
         allowedCurrencyFX.waitUntilVisible();
     }
     public void clickNextbtn(){
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         next_btn.waitUntilClickable().click();
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
     public void clickCancelbtn(){
-        cancel_btn.waitUntilClickable();
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
         cancel_btn.click();
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
     public void dragAndDrop(WebElement from, WebElement to) {
         JavascriptExecutor js = (JavascriptExecutor) getDriver();
@@ -1177,8 +1181,8 @@ public class DocumentCreateNewPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
-            calculationType_tab.click();
-            withAction().moveToElement(calculationType_tab).sendKeys(dataTable.get("Calculation Type")).pause(Duration.ofSeconds(5)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(5)).build().perform();
+            calculationType_tab.waitUntilPresent().click();
+            withAction().moveToElement(calculationType_tab).sendKeys(dataTable.get("Calculation Type")).pause(Duration.ofSeconds(10)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(10)).build().perform();
         }catch (Exception e){
             log.error("Unable to input Calculation Type-->"+e);
             Assert.fail();
@@ -1276,6 +1280,7 @@ public class DocumentCreateNewPageObject extends PageObject {
 //        button_Yes.waitUntilVisible().click();
     }
     public void clickCopyIcon(){
+        act.pause(Duration.ofSeconds(5)).build().perform();
         copy_icon.waitUntilVisible().click();
     }
 
@@ -1419,14 +1424,11 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
 
         try{
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
-            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",Document_terms);
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            Document_terms.waitUntilVisible();
-            Document_terms.click();
+            document_term.waitUntilVisible();
+            document_term.click();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             document_term_templateData.isDisplayed();
-            Document_terms.click();
+            document_term.click();
         }catch (Exception e){
             log.error("Unable to open Approval workflow -->"+e);
             Assert.fail();

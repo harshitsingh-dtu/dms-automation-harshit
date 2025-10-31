@@ -21,6 +21,11 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
         currencygroupPageObject.searchCurrencygroup(currency_group);
     }
 
+    @Then("User will search all currency")
+    public void userWillSearchAllCurrency() {
+        currencygroupPageObject.Selectallcurrency();
+    }
+
     @Then("User is able to delete the existing currency group")
     public void User_is_able_to_delete_the_existing_currency_group(){
         currencygroupPageObject.mapCurrencygroup();
@@ -135,9 +140,10 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
 
     @Given("User is on the Currency pair screen")
     public void user_is_on_the_currency_pair_screen(){
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         currencygroupPageObject.navigateToCurrencyscreen();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
-        currencygroupPageObject.navigatetoCurrencyPairgroupscreen();
+        currencygroupPageObject.navigatetoCurrencyPairgroupscreenAlone();
     }
 
     @When("User searches for the currency pair group")
@@ -170,5 +176,4 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
         Assert.assertTrue(currencygroupUpdatePageObject.searchForCurrency(currencyGroup));
 
     }
-
 }

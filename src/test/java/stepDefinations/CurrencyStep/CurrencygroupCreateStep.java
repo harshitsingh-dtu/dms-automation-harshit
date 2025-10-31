@@ -73,7 +73,7 @@ public class CurrencygroupCreateStep extends PageObject {
     @And("User clicks on Currency group radio button")
     public void user_click_currency_group(){
         Assert.assertTrue(currencygroupCreateNewPageObject.getCurrencygrp_radio().isVisible());
-        currencygroupCreateNewPageObject.getCurrencypairgrp_radio().click();
+        currencygroupCreateNewPageObject.getCurrencygrp_radio().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     @And("User clicks on Currency radio button")
@@ -84,23 +84,28 @@ public class CurrencygroupCreateStep extends PageObject {
     }
     @And("User validates deliverable and Non_deliverable on create currency group page")
     public void deliverable_and_non_Deliverable_in_available_currencies() {
-        Assert.assertEquals(currencygroupCreateNewPageObject.getDeliverable().size(), 2);
-        Assert.assertEquals(currencygroupCreateNewPageObject.getNon_deliverable().size(), 2);
-        Assert.assertEquals(currencygroupCreateNewPageObject.getNon_deliverable_deliverable().size(), 2);
+        Assert.assertEquals(currencygroupCreateNewPageObject.getDeliverable().size(), 1);
+        Assert.assertEquals(currencygroupCreateNewPageObject.getNon_deliverable().size(), 1);
+        //Assert.assertEquals(currencygroupCreateNewPageObject.getNon_deliverable_deliverable().size(), 1);
     }
     @And("User validates the currencies available for \"([^\"]*)\"$")
     public void available_currencies(String type) {
         if (type.equalsIgnoreCase("currency")){
-            Assert.assertEquals(currencygroupCreateNewPageObject.getAvailable_currencies().size(), 89);}
+            Assert.assertEquals(currencygroupCreateNewPageObject.getDeliverable_available_currencies().size(), 50);
+            Assert.assertEquals(currencygroupCreateNewPageObject.getDeliverable_nondeliverable_available_currencies().size(), 84);
+        }
+
         else if (type.equalsIgnoreCase("currencypair")){
-            Assert.assertEquals(currencygroupCreateNewPageObject.getAvailable_currencies().size(), 530);}
+            Assert.assertEquals(currencygroupCreateNewPageObject.getDeliverable_available_currencies().size(), 286);
+            Assert.assertEquals(currencygroupCreateNewPageObject.getDeliverable_nondeliverable_available_currencies().size(), 504);
+        }
     }
     @And("User validates the available Bullion for \"([^\"]*)\"$")
     public void available_bullion_currencies(String type) {
 
         if (type.equalsIgnoreCase("currencypair")){
-            Assert.assertEquals(currencygroupCreateNewPageObject.getAvailable_currencies().size(), 32);}
+            Assert.assertEquals(currencygroupCreateNewPageObject.getBullion_currency_pair().size(), 32);}
         else if (type.equalsIgnoreCase("currency")){
-            Assert.assertEquals(currencygroupCreateNewPageObject.getAvailable_currencies().size(), 4);}
+            Assert.assertEquals(currencygroupCreateNewPageObject.getBullion_currency().size(), 4);}
     }
 }

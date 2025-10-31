@@ -45,7 +45,7 @@ public class ProductGroupCreatePageObject extends PageObject {
     private WebElementFacade FXCashSpot;
     @FindBy(xpath = "//div[contains(text(),'Product Group deleted successfully!')]")
     private WebElementFacade PG_dlt_popUp;
-    @FindBy(xpath = "//div[contains(text(),'There should be at least one line to create this product group..')]")
+    @FindBy(xpath = "//div[contains(text(),'At least one product line is required. ')]")
     private WebElementFacade alert_popUp;
 
     public void clickCreateProductGroup(){
@@ -119,7 +119,7 @@ public class ProductGroupCreatePageObject extends PageObject {
     }
     public void AddProductLine(){
         Assert.assertTrue( AddProductLine_btn.isVisible());
-        AddProductLine_btn.waitUntilClickable().click();
+        AddProductLine_btn.waitUntilPresent().click();
     }
     public void Submit_btn(){
         Submit_btn.waitUntilClickable().click();

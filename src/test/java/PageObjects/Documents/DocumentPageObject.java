@@ -39,8 +39,8 @@ public class DocumentPageObject extends PageObject {
     @FindBy(xpath = "//div[@class='title']")
     private WebElementFacade document_text;
 
-    @FindBy(xpath = "//*[contains(text(),'DN-')]")
-    private WebElementFacade DN_Document;
+    @FindBy(xpath = "//button[@class = 'link']")//button[@class = 'link']
+    private WebElementFacade DN_Document;  //*[contains(text(),'DN-')]
     @FindBy(xpath = "//*[contains(text(),'4W-')]")
     private WebElementFacade Way_Document;
     @FindBy(xpath = "//button[text()='Bulk Action']")
@@ -207,8 +207,8 @@ public class DocumentPageObject extends PageObject {
     }
     public void clickMenuButton(){
         try {
-            act.pause(Duration.ofSeconds(1)).build().perform();
-            menu_btn.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(10)).build().perform();
+            menu_btn.waitUntilPresent().click();
             act.pause(Duration.ofSeconds(1)).build().perform();
 
         }catch (Exception e) {

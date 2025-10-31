@@ -212,10 +212,10 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
     public void Validate_Add_currency(List<String> updated_currencyList) {
 
         for (int begin=1;begin<updated_currencyList.size();begin++){
-            searchSelectCurrency.waitUntilVisible();
+            searchSelectCurrency.waitUntilPresent();
             searchSelectCurrency.clear();
             searchSelectCurrency.type(updated_currencyList.get(begin));
-            if (searchedCurrency.isVisible()){
+            if (searchedCurrency.isPresent()){
                 searchedCurrency.click();
             }
             else {
