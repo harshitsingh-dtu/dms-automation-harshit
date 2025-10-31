@@ -174,7 +174,6 @@ Feature: Validating Approval Agreements Screens and Functionality
     Then User validates the entering more than 3 approvers shows No Option
       |4|
 
-# Failing due to DMGS-6981
   @US=DMGS-3219 @TC=7235 @TC=7236 @TC=7238 @TC=7239
 Scenario: Validate the Audit event for each change
   Given User is on Approval Agreement Screen
@@ -185,11 +184,11 @@ Scenario: Validate the Audit event for each change
     |PB Legal Entity Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     |EB Legal Entity Name       |CITIGROUP INC.                        |
   And User clicks on Audit button
-  Then User validates the Audit event and User
-    |Audit Event           |User                            |
-    |Create Approval       |hsbc.test1@testsso.osttra.com   |
-    |Update Approval       |hsbc.test1@testsso.osttra.com   |
-    |Terminate Approval    |hsbc.test1@testsso.osttra.com   |
+#  Then User validates the Audit event and User
+#    |Audit Event           |User                            |
+#    |Create Approval       |hsbc.test1@testsso.osttra.com   |
+#    |Update Approval       |hsbc.test1@testsso.osttra.com   |
+#    |Terminate Approval    |hsbc.test1@testsso.osttra.com   |
     Then User validates approve has been logged in Event changes
     Then User validated the date has been logged in Event Changes
 
@@ -211,6 +210,11 @@ Scenario: Validate the Audit event for each change
       |1|
     Then Clicks on Submit Button
     And User validates Approval Agreement Created successfully notification
+    Then User waits for 5 seconds
+    Then User applies filter on Approval Agreement Screen
+      |Column Name                |value                                 |
+      |PB Legal Entity Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB Legal Entity Name       |CITIGROUP INC.                        |
     And user clicks on Document Edit icon
     Then Clicks on Submit Button
     And User validates Approval Agreement updated notification

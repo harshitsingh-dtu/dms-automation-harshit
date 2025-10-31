@@ -83,7 +83,9 @@ Feature: Associated Doc Count & Enforcement Rule validation
     Then User Final Preview & Submit the Document
     Then User validates Scope change Preview tab is visible
     Then User validates for "amendment" value changed from "Immediate" to "Scheduled"
-    And User clicks on submit for approval button
+    And User waits for 5 seconds
+    And User clicks on submit for approval button on version Compare screen
+    And User clicks on ignore button for name change
     And user will select Column Values on Document Framework screen
         |Column Name         |value             |
         |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
@@ -100,5 +102,6 @@ Feature: Associated Doc Count & Enforcement Rule validation
       |EB-1 Legal Entity Name        |3G Fund, L.P.        |
       |Client-1 Legal Entity Name    |3G Fund, L.P.        |
     Then User clicks on edit icon
+    And User waits for 5 seconds
     Then User clicks on Limit Scope
     Then User enable the Limit line and validate the same

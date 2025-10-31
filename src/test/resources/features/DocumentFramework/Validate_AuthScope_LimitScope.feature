@@ -100,3 +100,16 @@ Scenario: Validate Limit Scope Tab on Document Framework
   And User clicks on Limit Scope
   And User clicks on Cancel button
   And User validates the renaming to showing all DF on listing screen
+
+  @ResetData
+  Scenario: Deleting the DF created
+    Given User is on Document Framework Page
+    And user will select Column Values on Document Framework screen
+      |Column Name         |value                                 |
+      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB Name             |1355 STORM PARKWAY LLC                |
+      |Lifecycle status    |Draft                                 |
+    And User waits for 5 seconds
+    Then User clicks on Delete icon
+    And User validates the message
+      |Document is deleted|
