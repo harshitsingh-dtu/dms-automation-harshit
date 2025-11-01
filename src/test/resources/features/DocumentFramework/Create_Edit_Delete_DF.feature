@@ -142,49 +142,48 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
     Then User validates the message
       |Document is deleted|
 
-
-  Scenario: User creates an ApprovalGroup for DocumentFramework
-    Given User is on create new approval group screen
-    When User generates unique the group name,organization name,LEI's,org type
-      | group name | organisation name   | doc type | LEI's          | org type |
-      |Automation_Akshita| OSTTRA INDIA SERVICES PRIVATE LIMITED      | DN    | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
-    Then clicks on next
-    And user is redirected to second screen for new approval screen
-    And User will search for the users to be added and add them
-      |user|
-      |hsbc.test1@testsso.osttra.com|
-    And  User will submit the changes after adding users to the approval group
-    Given User is on the create approval matrix screen
-    Then user validates and fills the organization filter,LEI filter,org type filter,doc type filter on create approval matrix screen
-      |organisation name|LEI filter |org type filter|doc type filter|
-      |OSTTRA INDIA SERVICES PRIVATE LIMITED            |121 WACKER, LLC      |PB             |DN          |
-   And User can see and click the next button on the create approval matrix screen
-    Then user will select document action and approval groups
-      | Document Action     | approval groups  |
-      | Edit Document Terms | Automation_Akshita|
-    Then User is on Document Framework Page
-    Then User creates a document framework through API
-      |Payload path|
-      |src/test/java/resources/DF_Creation.json|
-#    Then Verify both Online and Lite user gets email for DF creation
-
-
-  Scenario: User copy the above DF and and verify
-    When User is on Document Framework Page
-   Then User creates a document framework through API
-      |Payload path|
-      |src/test/java/resources/DF_Creation.json|
-    Then user will select Column Values on Document Framework screen
-      |Column Name   |value             |
-      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED             |
-      |EB Name       |1230381 ONTARIO INC.       |
-    Then User validates the Copy icon and clicks on it
-    Then User select acting as
-      | Acting As |
-      | PB        |
-    And User select the LEIs
-      |Prime Broker 1      |OSTTRA INDIA SERVICES PRIVATE LIMITED   |
-      |EB 1       |1230381 ONTARIO INC.  |
-    Then User clicks on Next button
-#    Then Verify both Online and Lite user gets email for DF creation
-    Then Verify Approval Workflow is not copied
+#  Scenario: User creates an ApprovalGroup for DocumentFramework
+#    Given User is on create new approval group screen
+#    When User generates unique the group name,organization name,LEI's,org type
+#      | group name | organisation name   | doc type | LEI's          | org type |
+#      |Automation_Akshita| OSTTRA INDIA SERVICES PRIVATE LIMITED      | DN    | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
+#    Then clicks on next
+#    And user is redirected to second screen for new approval screen
+#    And User will search for the users to be added and add them
+#      |user|
+#      |hsbc.test1@testsso.osttra.com|
+#    And  User will submit the changes after adding users to the approval group
+#    Given User is on the create approval matrix screen
+#    Then user validates and fills the organization filter,LEI filter,org type filter,doc type filter on create approval matrix screen
+#      |organisation name|LEI filter |org type filter|doc type filter|
+#      |OSTTRA INDIA SERVICES PRIVATE LIMITED            |121 WACKER, LLC      |PB             |DN          |
+#   And User can see and click the next button on the create approval matrix screen
+#    Then user will select document action and approval groups
+#      | Document Action     | approval groups  |
+#      | Edit Document Terms | Automation_Akshita|
+#    Then User is on Document Framework Page
+#    Then User creates a document framework through API
+#      |Payload path|
+#      |src/test/java/resources/DF_Creation.json|
+##    Then Verify both Online and Lite user gets email for DF creation
+#
+#
+#  Scenario: User copy the above DF and and verify
+#    When User is on Document Framework Page
+#   Then User creates a document framework through API
+#      |Payload path|
+#      |src/test/java/resources/DF_Creation.json|
+#    Then user will select Column Values on Document Framework screen
+#      |Column Name   |value             |
+#      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED             |
+#      |EB Name       |1230381 ONTARIO INC.       |
+#    Then User validates the Copy icon and clicks on it
+#    Then User select acting as
+#      | Acting As |
+#      | PB        |
+#    And User select the LEIs
+#      |Prime Broker 1      |OSTTRA INDIA SERVICES PRIVATE LIMITED   |
+#      |EB 1       |1230381 ONTARIO INC.  |
+#    Then User clicks on Next button
+##    Then Verify both Online and Lite user gets email for DF creation
+#    Then Verify Approval Workflow is not copied

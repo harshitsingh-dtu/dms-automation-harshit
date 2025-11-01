@@ -67,6 +67,8 @@ public class QueryBuilderColumnsPageObject extends PageObject {
                 withAction().moveToElement(checkbox_search).click().pause(Duration.ofSeconds(2)).build().perform();
             }
         }
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", apply_search);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             withAction().moveToElement(apply_search).click().pause(Duration.ofSeconds(2)).build().perform();
      }
     public void verifyColumn(DataTable columns) {

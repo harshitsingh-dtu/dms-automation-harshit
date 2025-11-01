@@ -2,7 +2,7 @@
 @ProfileDetails @PulseCheck
 Feature: Validation of Profile Details functionality
   Scenario: Verify User is able to update their Profile Details & successful notification
-    Given User has logged in using the credentials
+    Given User is on the all document screen
     When  User is on Profile details screen
     And   User Click on edit icon
     And   User enter first & last name
@@ -12,7 +12,7 @@ Feature: Validation of Profile Details functionality
     Then  Validate successful message & updated name
 
   Scenario: Verify is able to reset their Profile Details
-    Given User has logged in using the credentials
+    Given User is on the all document screen
     When  User is on Profile details screen
     And   User Click on edit icon
     And   User enter first & last name

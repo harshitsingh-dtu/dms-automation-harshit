@@ -5,13 +5,13 @@ Feature: Validate Revised side menu
 
   @TC-2665 @TC-2666
   Scenario: Verify User is able see osttra details in bottom of menu
-    Given User has logged in using the credentials
+    Given User is on the all document screen
     When  User clicks on Menu bar on Dashboard
     Then  Validate osttra details in bottom
 
   @TC-2667 @TC-2668
   Scenario: Verify the dashboard in side menu
-    Given User has logged in using the credentials
+    Given User is on the all document screen
     When  User clicks on Menu bar on Dashboard
     And  Validate the dashboard
     Then Validate Env details beside X icon
@@ -24,7 +24,7 @@ Feature: Validate Revised side menu
     Then User validates the Help in header section
 
   Scenario: Validate Customer Support Url and email
-    Given User has logged in using the credentials
+    Given User is on the all document screen
     Then User clicks on "Help"
     Then User clicks on "About OSTTRA"
     And Verify mail and web are hyperlinks

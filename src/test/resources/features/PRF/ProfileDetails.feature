@@ -2,7 +2,7 @@
 @ProfileDetails
 Feature: Validation of Profile Details edit functionality
   Scenario: Verify User is able to update their Profile Details & successful notification
-    Given User has logged in using the credentials
+    Given User is on the all document screen
     When  User is on Profile details screen
     And User Click on edit icon
     And   User enter first & last name
@@ -14,7 +14,7 @@ Feature: Validation of Profile Details edit functionality
 
 
   Scenario: Verify error message if there is no change found
-    Given User has logged in using the credentials
+    Given User is on the all document screen
     When  User is on Profile details screen
     And   User Click on edit icon
     And   User enter first & last name
@@ -25,7 +25,7 @@ Feature: Validation of Profile Details edit functionality
 
 
   Scenario: Verify error message if first name have more then 30 characters
-    Given User has logged in using the credentials
+    Given User is on the all document screen
     When  User is on Profile details screen
     And   User Click on edit icon
     And   User enter first & last name
@@ -35,7 +35,7 @@ Feature: Validation of Profile Details edit functionality
     Then  Validate unsuccessful message when first name limit exceed
 
   Scenario: Verify error message if last name have more then 30 characters
-    Given User has logged in using the credentials
+    Given User is on the all document screen
     When  User is on Profile details screen
     And   User Click on edit icon
     And   User enter first & last name
