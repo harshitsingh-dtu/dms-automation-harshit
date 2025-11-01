@@ -82,12 +82,6 @@ public class LoginStep extends PageObject {
         loginPageObject.checkifonLoginscreen();
     }
 
-    @Given("User has logged in using the credentials")
-    public void user_has_logged_in_using_the_credentials() {
-        //hooks
-        act.pause(Duration.ofSeconds(20)).build().perform();
-    }
-
     @When("user go to new tab and try to login")
     public void user_go_to_new_tab_and_try_to_login() {
         loginPageObject.redirectTonewtab();

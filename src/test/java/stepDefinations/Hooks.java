@@ -83,6 +83,7 @@ public class Hooks extends PageObject {
             open();
             withAction().pause(Duration.ofSeconds(10)).build().perform();
             login();
+            withAction().pause(Duration.ofSeconds(10)).build().perform();
         }
         else{
             cookies.loadCookies(getDriver(), configfileReader.getDataFromConfigFile("webdriver.base.url"));

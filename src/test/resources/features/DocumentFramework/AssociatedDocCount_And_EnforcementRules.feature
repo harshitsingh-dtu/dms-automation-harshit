@@ -54,6 +54,7 @@ Feature: Associated Doc Count & Enforcement Rule validation
     And User will select Enforcement rule for new document for amendment and for termination
       |For new document   |For amendment    |
       |Immediate          |Immediate        |
+    And User clicks on Save As Draft button
     And User clicks on Cancel button
     Then user will select Column Values on Document Framework screen
       |Column Name         |value             |
@@ -77,7 +78,7 @@ Feature: Associated Doc Count & Enforcement Rule validation
     And User validates the enforcement screen
     And User will select Enforcement rule for new document for amendment and for termination
       |For new document   |For amendment      |value |Duration |
-      |Immediate          |Schedule        |1     |hour  |
+      |Immediate          |Schedule           |1     |hour     |
     And User clicks on Next button
     And User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
