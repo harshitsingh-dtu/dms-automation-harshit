@@ -228,7 +228,7 @@ Feature: Workflow for Delete Document
     And user will select Column Values on Document Framework screen
       |Column Name   |value             |
       |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED             |
-      |EB Name       |1230381 ONTARIO INC.       |
+      |EB Name       |2778372 ONTARIO INC.       |
     Then User clicks on edit icon
     Then User will use drag and drop PB1 to approval Seq 1 in DF
     Then User clicks on Next button
@@ -268,13 +268,13 @@ Feature: Workflow for Delete Document
       | DN            | PB        |
     And User select the LEIs
       |Prime Broker 1   |OSTTRA INDIA SERVICES PRIVATE LIMITED           |
-      |EB 1             |1230381 ONTARIO INC.           |
+      |EB 1             |2778372 ONTARIO INC.           |
       |Client 1         |CITIGROUP INC.           |
     Then User clicks on Next button
   Then User is on create new approval group screen
     When User generates unique the group name,organization name,LEI's,org type
       | group name | organisation name   | doc type | LEI's          | org type |
-      |Automation_Akshita| OSTTRA INDIA SERVICES PRIVATE LIMITED      | DN    | 121 WACKER, LLC | PB       |
+      |Automation_| OSTTRA INDIA SERVICES PRIVATE LIMITED      | DN    | 121 WACKER, LLC | PB       |
     Then clicks on next
     And user is redirected to second screen for new approval screen
     And User will search for the users to be added and add them

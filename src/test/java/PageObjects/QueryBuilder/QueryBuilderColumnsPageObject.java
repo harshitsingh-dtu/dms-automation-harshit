@@ -40,7 +40,7 @@ public class QueryBuilderColumnsPageObject extends PageObject {
     private WebElementFacade DocumentTitle;
     @FindBy(xpath = "(//div[@class='icon']/*[name()='svg'])[1]")
     private WebElementFacade clickOnCrossIcon;
-    @FindBy(xpath = "//input[@placeholder='Search']/ancestor::div//th[text()='Client-2 Funds']")
+    @FindBy(xpath = "//*[@class ='fund-name-header']//div[1]//div[1]//div[1]//div[1]//div[1]")//input[@placeholder='Search']/ancestor::div//th[text()='Client-2 Funds']
     private WebElementFacade FundSearch;
     @FindBy(xpath = "//button[@class='funds-count link']")
     private WebElementFacade FundCount;

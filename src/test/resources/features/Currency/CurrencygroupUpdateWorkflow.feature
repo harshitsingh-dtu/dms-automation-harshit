@@ -29,7 +29,7 @@ Feature: Workflow of Currency group update screen
     When User go to create new group screen
     And User types the currency pair group name
       | group name         |
-      | Automation_Test_CurrPair_01 |
+      |Automation_Test_CurrPair_01|
     And User types the organization name
       |organisation name|
       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
@@ -54,7 +54,7 @@ Feature: Workflow of Currency group update screen
     Given User is on the Currency pair screen
     When User searches for the currency pair group
       |group name|
-      |Automation_Test_CurrPair_01 |
+      |Automation_Test_CurrPair_01|
     And User clicks on the update button for Currency
     Then Verify if the User is able to deselect all the currencies at the same time using 'Remove All'
 
@@ -110,7 +110,7 @@ Feature: Workflow of Currency group update screen
     Given User is on the Currency pair screen
     When User searches for the currency pair group
       |group name|
-      | Automation_Test_CurrPair_01 |
+      |Automation_Test_CurrPair_01|
     Then User is able to delete the existing currency pair group
 
   @TC=6262
@@ -157,5 +157,5 @@ Feature: Workflow of Currency group update screen
     And User is on the Currency pair screen Alone
     Then User searches for the currency pair group
       |group name|
-      |Test_Bullion|
+      |Test_Bullion_|
 #    Then User is able to delete the existing currency pair group
