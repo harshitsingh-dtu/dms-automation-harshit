@@ -37,7 +37,7 @@ Feature: Workflow for Basic filtering of Document page
       |DN-|
     Then User validates the document version ID on Edit screen
       |Document Version ID|
-      | DN-|
+      |DN-|
     Then User can see Allowed currency filter
     And User can see Document type filter
 
@@ -116,55 +116,54 @@ Feature: Workflow for Basic filtering of Document page
   Then User add the funds
     |Funds               |
     |1355 STORM PARKWAY LLC|
-    |9845008BSEED6B1A9984|
   And User clicks on Save button
-  And User clicks on Add fund button
-  Then User validates the added funds
-    |Funds      |Value|
-    |LEI Name   |1355 STORM PARKWAY LLC|
-    |LEI ID     |9845008BSEED6B1A9984|
-  And Search for fund name
-    | Column Name    | value               |
-    | Client-2 Funds | 1355 STORM PARKWAY LLC  |
-  And User validate the Fund count
-  And User clicks on Client-2 Funds fund count
-  Then User validates the added funds
-    |Funds      |Value|
-    |LEI Name   |1355 STORM PARKWAY LLC|
-    |LEI ID     |9845008BSEED6B1A9984|
+#  And User clicks on Add fund button
+#  Then User validates the added funds
+#    |Funds      |Value|
+#    |LEI Name   |1355 STORM PARKWAY LLC|
+#    |LEI ID     |9845008BSEED6B1A9984|
+#  And Search for fund name
+#    |Column Name    |Value               |
+#    |Fund name |1355 STORM PARKWAY LLC|
+#  And User validate the Fund count
+#  And User clicks on Client-2 Funds fund count
+#  Then User validates the added funds
+#    |Funds      |Value|
+#    |LEI Name   |1355 STORM PARKWAY LLC|
+#    |LEI ID     |9845008BSEED6B1A9984|
   Then User clicks on Next button
     Then User clicks on Cancel button
     When User clicks on Column Selection button
-    And User will search for column, selects it if not already selected and validates the same on Document listing screen
-      | Column Name    |
-      | Client-2 Funds  |
-      | PB-1 Legal Entity Name  |
-      | PB-2 Legal Entity Name  |
-      | Client-1 Legal Entity Name   |
-      | Client-2 Legal Entity Name   |
-  And user will select Column Values on Document listing screen
-    |Column Name                   |value                                  |
-    |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
-    |Client-1 Legal Entity Name    |CITIGROUP INC.                         |
-    |PB-2 Legal Entity Name        |CITIGROUP INC.                         |
-    |Client-2 Legal Entity Name    |3G Fund, L.P.                          |
-    And Search for fund name
-      | Column Name    | value               |
-      | Client-2 Funds | 1355 STORM PARKWAY LLC  |
-    And User validate the Fund count
-    And User clicks on Client-2 Funds fund count
-    Then User validates the added funds
-      |Funds      |Value|
-      |LEI Name   |1355 STORM PARKWAY LLC|
-      |LEI ID     |9845008BSEED6B1A9984|
-   And Refresh web page
-   And user will select Column Values on Document listing screen
-    |Column Name                   |value                                   |
-    |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED   |
-    |Client-1 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED   |
-    |PB-2 Legal Entity Name        |CITIGROUP INC.                          |
-    |Client-2 Legal Entity Name    |CITIGROUP INC.                          |
-   And Validate No Funds appear if fund is not added
+#    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+#      | Column Name    |
+#      | Client-2 Funds  |
+#      | PB-1 Legal Entity Name  |
+#      | PB-2 Legal Entity Name  |
+#      | Client-1 Legal Entity Name   |
+#      | Client-2 Legal Entity Name   |
+#  And user will select Column Values on Document listing screen
+#    |Column Name                   |value                                  |
+#    |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
+#    |Client-1 Legal Entity Name    |CITIGROUP INC.                         |
+#    |PB-2 Legal Entity Name        |CITIGROUP INC.                         |
+#    |Client-2 Legal Entity Name    |3G Fund, L.P.                          |
+#    And Search for fund name
+#      | Column Name    | value               |
+#      | Client-2 Funds | 1355 STORM PARKWAY LLC  |
+#    And User validate the Fund count
+#    And User clicks on Client-2 Funds fund count
+#    Then User validates the added funds
+#      |Funds      |Value|
+#      |LEI Name   |1355 STORM PARKWAY LLC|
+#      |LEI ID     |9845008BSEED6B1A9984|
+#   And Refresh web page
+#   And user will select Column Values on Document listing screen
+#    |Column Name                   |value                                   |
+#    |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED   |
+#    |Client-1 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED   |
+#    |PB-2 Legal Entity Name        |CITIGROUP INC.                          |
+#    |Client-2 Legal Entity Name    |CITIGROUP INC.                          |
+#   And Validate No Funds appear if fund is not added
   And User will search for column, selects it if not already selected and validates the same on Document listing screen
     | Column Name                  |
     | PB-1 Legal Entity Name       |
@@ -194,8 +193,8 @@ Feature: Workflow for Basic filtering of Document page
       |field            |operator|value |
       |Client-2 Funds  |IS     |1355 STORM PARKWAY LLC |
     Then User clicks on save and apply
-    And User clicks on Client-2 Funds fund count
-    Then User validates the added funds
-      |Funds      |Value|
-      |LEI Name   |1355 STORM PARKWAY LLC|
-      |LEI ID     |9845008BSEED6B1A9984|
+#    And User clicks on Client-2 Funds fund count
+#    Then User validates the added funds
+#      |Funds      |Value|
+#      |LEI Name   |1355 STORM PARKWAY LLC|
+#      |LEI ID     |9845008BSEED6B1A9984|

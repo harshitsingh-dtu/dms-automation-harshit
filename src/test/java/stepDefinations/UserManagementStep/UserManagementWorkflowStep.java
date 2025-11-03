@@ -127,6 +127,11 @@ public class UserManagementWorkflowStep extends PageObject {
     public void user_will_reach_on_the_edit_details_screen(){
         userManagementPageObject.clickEditDeatils_btn();
     }
+    @And("User will reach on the View Details screen")
+    public void user_will_reach_on_the_view_details_screen(){
+        userManagementPageObject.clickViewDeatils_btn();
+    }
+
     @Then("^User can see role mapping,LEI,Org type actions$")
     public void user_can_see_role_mappingleiorg_type_actions() {
         Assert.assertTrue( userManagementEditDetailsPageObject.getRolemappingDropbox().isDisplayed());
@@ -134,6 +139,13 @@ public class UserManagementWorkflowStep extends PageObject {
         Assert.assertTrue(userManagementEditDetailsPageObject.getSearch_addedOrgtype().isVisible());
         log.info("All three are visible");
     }
+
+    @Then("^User can see Selected Roles$")
+    public void user_can_see_selected_roles() {
+        Assert.assertTrue(userManagementEditDetailsPageObject.getSelectedRoles().isVisible());
+        log.info("Selected Roles are visible");
+    }
+
     @Then("^User checks LEIs,Doc Type and Orgtype dropdowns")
     public void user_checks_leis_and_orgtype_dropdowns() {
         Assert.assertTrue(userManagementEditDetailsPageObject.getDoctype().isVisible());
@@ -166,7 +178,7 @@ public class UserManagementWorkflowStep extends PageObject {
     }
     @And("^User gets the Mapping already exists warning$")
     public void MappingAlreadyExists() {
-        Assert.assertTrue(userManagementEditDetailsPageObject.getAlert_popup().isDisplayed());
+        Assert.assertTrue(userManagementEditDetailsPageObject.getAlert_popup().isVisible());
     }
     @And("user will submit the changes")
     public void user_will_submit_the_changes() {

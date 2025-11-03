@@ -126,8 +126,8 @@ Feature: Workflow for Product Group Validation
       | Cash           |
     And Select product in Auth Product
       | Product |
-      | Spot
-      | Future |
+      | Spot    |
+      | Future  |
     Then Click on Add Product Line
     And Click on Submit
     Then User is on Document Page Again
@@ -184,15 +184,29 @@ Feature: Workflow for Product Group Validation
   @TC-2574
   Scenario: Validates the expand All functionality when all attributes are already expanded of Draft Document (Run TC-2573 of DocumentCreation before this)
     Given User is on Document Page
-    Then User clicks on Create New Document
-    Then User select document type,acting as
-      | Document Type | Acting As |
-      | 4 Way         | PB        |
-    When User select unique parties as Client1,PrimeBroker2
-      | Prime Broker 1 | Clients 1                  | Prime Broker 2                  | Clients 2                  |
-      | OSTTRA         | Acuitas Group Holdings LLC | CHECKOUT PAYMENTS GROUP LIMITED | BROADSTONE SUMMERHILL, LLC |
-    Then User clicks on Next button
+    When User clicks on Column Selection button
+    Then User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name    |
+      | PB-1 Legal Entity Name  |
+      | PB-2 Legal Entity Name  |
+      | Client-1 Legal Entity Name   |
+      | Client-2 Legal Entity Name   |
+    And user will select Column Values on Document listing screen
+      |Column Name                   |value                |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
+      |PB-2 Legal Entity Name        |CHECKOUT PAYMENTS GROUP LIMITED       |
+      |Client-1 Legal Entity Name    |Acuitas Group Holdings LLC       |
+      |Client-2 Legal Entity Name    |BROADSTONE SUMMERHILL, LLC|
+#    Then User clicks on Create New Document
+#    Then User select document type,acting as
+#      | Document Type | Acting As |
+#      | 4 Way         | PB        |
+#    When User select unique parties as Client1,PrimeBroker2
+#      | Prime Broker 1 | Clients 1                  | Prime Broker 2                  | Clients 2                  |
+#      | OSTTRA         | Acuitas Group Holdings LLC | CHECKOUT PAYMENTS GROUP LIMITED | BROADSTONE SUMMERHILL, LLC |
 #    Then User clicks on Next button
+#    Then User clicks on Next button
+    And User clicks on edit icon
     Then User select rules in Enforcement rule
     Then User clicks on Auth Scope Tab
 #    Then User add Auth line in Auth Scope

@@ -5,18 +5,26 @@ Feature: Validation of User Management Edit Details Screen Elements
   Scenario: User Information should be visible on the Edit screen
     Given User is on User Management Edit Details screen
       |users                     |
-      |surbhi.singh2@osttra.com  |
+      |hsbc.test1@testsso.osttra.com  |
     Then User will see all the information
       | Field              | Value                      |
-      | surbhi123 singh123 | surbhi.singh2@osttra.com   |
+      | Dummy Automation | hsbc.test1@testsso.osttra.com   |
 
   Scenario: Verify Edit button of User management service
     Given User is on the User onboarding screen
     When User will search for the User
       |User|
-      |jack.jeffreys.1@osttra.com |
+      |surbhi.singh2@osttra.com |
     And User will reach on the Edit Details screen
     Then User can see role mapping,LEI,Org type actions
+
+  Scenario: Verify View button of User management service
+    Given User is on the User onboarding screen
+    When User will search for the User
+      |User|
+      |hsbc.test1@testsso.osttra.com |
+    And User will reach on the View Details screen
+    Then User can see Selected Roles
 
   Scenario: verify active button on user service Edit screen
     Given User is on User Management Edit Details screen
@@ -36,7 +44,6 @@ Feature: Validation of User Management Edit Details Screen Elements
       |Client|
     Then User should get a list of LEI's
 
-    #Failed Due to DMGS-6048
   Scenario: User will be able to Edit Details of a LEI
     Given User is on the User onboarding screen
     When User will search for the User
@@ -111,5 +118,5 @@ Feature: Validation of User Management Edit Details Screen Elements
     Given User is on the User onboarding screen
     When User will search for the User
       |User|
-      |jack.jeffreys.1@osttra.com |
+      |hsbc.test1@testsso.osttra.com |
     Then corresponding information of user will be visible on the screen

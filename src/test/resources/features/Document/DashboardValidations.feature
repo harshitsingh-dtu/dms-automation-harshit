@@ -24,6 +24,6 @@ Feature: Validate Columns and filters on Dashboards
   Scenario: DNM MA ID,DNM MA Main ID should display for migrated EDN on DF dashboard
     Given User is on Document Framework Page
     And User Validates the columns are displayed on Dashboard
-      | Column Name        |
-      | DNM MA ID          |
-      | DNM MA Main ID     |
+      |Column Name        |
+      |DNM MA ID          |
+      |DNM MA Main ID     |

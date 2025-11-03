@@ -33,7 +33,7 @@ public class UserManagementEditDetailsPageObject extends PageObject {
     @FindBy(xpath ="//tr[1]/td[6]/button[1]")
     private WebElementFacade editDetails_btn;
 
-    @FindBy(xpath ="//div[@id='react-select-2-placeholder']")
+    @FindBy(xpath ="//div[text()=\"Select LEIs\"]")
     private WebElementFacade search_LEI;
 
     @FindBy(xpath ="//div[@class='select-container']//input[@placeholder='Select Org Type']")
@@ -100,11 +100,11 @@ public class UserManagementEditDetailsPageObject extends PageObject {
 
     @FindBy(xpath = "//div[@role='alert']//div[text()='Mapping already exists']")
     private WebElementFacade alert_popup;
-    @FindBy(xpath = "//input[@placeholder=\"Legal entity name\"]")
-    private WebElementFacade search_addedLEI;
-    @FindBy(xpath = "//input[@type='text' and @placeholder='Org type']")
+    @FindBy(xpath = "//div[text()=\"Select LEIs\"]")
+    private WebElementFacade search_addedLEI;//input[@placeholder="Legal entity name"]
+    @FindBy(xpath = "//input[@type='text' and @placeholder='Select Org Type']")
     private WebElementFacade search_addedOrgtype;
-    @FindBy(xpath = "//input[@type='text' and @placeholder='Doc type']")
+    @FindBy(xpath = "//input[@type='text' and @placeholder='Select Doc Type']")
     private WebElementFacade search_Doctype;
     @FindBy(xpath = "//div[@class='lei-org-table-container']//tbody//tr")
     private WebElementFacade serached_addedLEI;
@@ -332,11 +332,16 @@ public class UserManagementEditDetailsPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-            Assert.assertTrue(getDriver().findElement(By.xpath("////*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '"+dataTable.get("FirstName")+"']")).isDisplayed());
-            Assert.assertTrue(getDriver().findElement(By.xpath("////*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '"+dataTable.get("LastName")+"']")).isDisplayed());
-            Assert.assertTrue(getDriver().findElement(By.xpath("////*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '"+dataTable.get("Email ID")+"']")).isDisplayed());
-            Assert.assertTrue(getDriver().findElement(By.xpath("////*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '"+dataTable.get("MobileNo")+"']")).isDisplayed());
-            Assert.assertTrue(getDriver().findElement(By.xpath("////*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '"+dataTable.get("Org")+"']")).isDisplayed());
+            Assert.assertTrue(getDriver().findElement(By.xpath("//*[translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '" + dataTable.get("FirstName").toLowerCase() + "']")).isDisplayed());
+            Assert.assertTrue(getDriver().findElement(By.xpath("//*[translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '" + dataTable.get("LastName").toLowerCase() + "']")).isDisplayed());
+            Assert.assertTrue(getDriver().findElement(By.xpath("//*[translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '" + dataTable.get("Email ID").toLowerCase() + "']")).isDisplayed());
+            Assert.assertTrue(getDriver().findElement(By.xpath("//*[translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '" + dataTable.get("MobileNo").toLowerCase() + "']")).isDisplayed());
+            Assert.assertTrue(getDriver().findElement(By.xpath("//*[translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '" + dataTable.get("Org").toLowerCase() + "']")).isDisplayed());
+//            Assert.assertTrue(getDriver().findElement(By.xpath("////*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '"+dataTable.get("FirstName")+"']")).isDisplayed());
+//            Assert.assertTrue(getDriver().findElement(By.xpath("////*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '"+dataTable.get("LastName")+"']")).isDisplayed());
+//            Assert.assertTrue(getDriver().findElement(By.xpath("////*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '"+dataTable.get("Email ID")+"']")).isDisplayed());
+//            Assert.assertTrue(getDriver().findElement(By.xpath("////*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '"+dataTable.get("MobileNo")+"']")).isDisplayed());
+//            Assert.assertTrue(getDriver().findElement(By.xpath("////*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '"+dataTable.get("Org")+"']")).isDisplayed());
         }catch (AssertionError e){
             log.info("some elements are not visible");
         }

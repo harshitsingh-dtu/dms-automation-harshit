@@ -26,8 +26,8 @@ public class CurrencygroupPageObject extends PageObject {
     @FindBy(xpath="//div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade navigation_btn;
 
-    @FindBy(xpath ="//div[text()='Currencies Group']")
-    private WebElementFacade currencygrp_btn;
+    @FindBy(xpath ="//div[text()='Currencies Group']")//div[text()='Currencies Group']
+    private WebElementFacade currencygrp_btn;//button[text()='Currencies groups']
     @FindBy(xpath ="//div[normalize-space()='Groups & template']")
     private WebElementFacade groupstemplate_btn;
 
@@ -43,8 +43,8 @@ public class CurrencygroupPageObject extends PageObject {
     @FindBy(xpath ="//input[@placeholder='Search by currencies group name']")
     private WebElementFacade search;
 
-    @FindBy(xpath ="//button[text()='Update']")
-    private WebElementFacade update_btn;
+    @FindBy(xpath ="(//button[text()='Update'])")//button[text()='Update']
+    private WebElementFacade update_btn;//button[text()='Update'][1]
 
     @FindBy(xpath = "//button[text()='+ Create New Group']")
     private WebElementFacade createnewgroup_btn;
@@ -90,9 +90,10 @@ public class CurrencygroupPageObject extends PageObject {
 
     public  void navigateToCurrencyscreen(){
         try {
-            navigation_btn.waitUntilVisible();
+            withAction().pause(Duration.ofSeconds(10)).build().perform();
+            navigation_btn.waitUntilClickable();
             navigation_btn.click();
-            groupstemplate_btn.waitUntilVisible();
+            groupstemplate_btn.waitUntilClickable();
             groupstemplate_btn.click();
             currencygrp_btn.waitUntilClickable();
             currencygrp_btn.click();
@@ -182,15 +183,15 @@ public class CurrencygroupPageObject extends PageObject {
     }
     public void searchCurrencyPairgroup(List<String> name){
 
-        search.waitUntilPresent();
-        search.type(name.get(1)).waitUntilPresent();
+        search.waitUntilVisible();
+        search.type(name.get(1)).waitUntilVisible();
         withAction().pause(Duration.ofSeconds(10)).build().perform();
     }
 
     public void navigateToCurrencygroupUpdatescreen(){
         update_btn.waitUntilClickable();
         update_btn.click();
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
     public void checkifCreatenewbtn(){
         Assert.assertTrue(createnewgroup_btn.isVisible());

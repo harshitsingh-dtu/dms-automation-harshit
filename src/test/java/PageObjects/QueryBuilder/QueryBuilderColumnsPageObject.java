@@ -40,7 +40,7 @@ public class QueryBuilderColumnsPageObject extends PageObject {
     private WebElementFacade DocumentTitle;
     @FindBy(xpath = "(//div[@class='icon']/*[name()='svg'])[1]")
     private WebElementFacade clickOnCrossIcon;
-    @FindBy(xpath = "//input[@placeholder='Search']/ancestor::div//th[text()='Client-2 Funds']")
+    @FindBy(xpath = "//*[@class ='fund-name-header']//div[1]//div[1]//div[1]//div[1]//div[1]")//input[@placeholder='Search']/ancestor::div//th[text()='Client-2 Funds']
     private WebElementFacade FundSearch;
     @FindBy(xpath = "//button[@class='funds-count link']")
     private WebElementFacade FundCount;
@@ -67,6 +67,8 @@ public class QueryBuilderColumnsPageObject extends PageObject {
                 withAction().moveToElement(checkbox_search).click().pause(Duration.ofSeconds(2)).build().perform();
             }
         }
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", apply_search);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             withAction().moveToElement(apply_search).click().pause(Duration.ofSeconds(2)).build().perform();
      }
     public void verifyColumn(DataTable columns) {

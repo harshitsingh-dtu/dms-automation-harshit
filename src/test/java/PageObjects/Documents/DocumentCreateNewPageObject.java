@@ -370,8 +370,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade approveButton;
     @FindBy(xpath = "//table[@class='doc-table']//tr[1]//td[2]")
     private WebElementFacade docVersionID;
-    @FindBy(xpath = "//div[@class='content-label']")
-    private WebElementFacade docVersionID_Edit;
+    @FindBy(xpath = "//table[@class='doc-table']//button[@class='link'][1]")//table[@class='doc-table']//button[@class='link'][1]//div[@class='content-label']
+    private WebElementFacade docVersionID_Edit;//table[@class='doc-table']//button[@class='link'][1]
     @FindBy(xpath = "//td[contains(text(),'DN-')]")
     private WebElementFacade DN_doc_Listing_screen;
     @FindBy(xpath = "//td[text()='4 Way']")

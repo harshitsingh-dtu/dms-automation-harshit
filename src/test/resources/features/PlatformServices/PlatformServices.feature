@@ -5,7 +5,7 @@ Feature: Validate Platform Services Functionality is no longer visible for ODC
 
   @TC-7489
   Scenario: Validate that ‘OSTTRA Platform Services’ user role should be removed from user profile
-    Given User has logged in using the credentials
+    Given User is on the all document screen
     When User is on Profile details screen
     And User validates text is NOT visible
       |OSTTRA Platform Services|
