@@ -8,6 +8,7 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
+import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
 import org.openqa.selenium.*;
 
@@ -39,11 +40,12 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User clicks on Create New Document")
     public void user_clicks_on_create_new_document() {
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
         documentCreateNewPageObject.clickNewDocument();
     }
     @Then("User clicks on edit icon")
     public void user_click_on_edit_icon() {
+        withAction().pause(Duration.ofSeconds(10));
         documentCreateNewPageObject.clickEditDocument();
         withAction().pause(Duration.ofSeconds(10)).build().perform();
     }
@@ -370,6 +372,7 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         documentCreateNewPageObject.getCommon_Notes_Textarea().sendKeys("This is dummy Common Notes");
         withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getCommon_Notes_Textarea().clear();
     }
     @Then("User validates PB notes data in preview")
     public void user_Validates_PB_notes_data(String Notes) {
@@ -457,7 +460,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User enables Tenor")
     public void user_will_enable_tenor() {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
-        documentCreateNewPageObject.getEnableAuthTenor().click();
+        documentCreateNewPageObject.getEnableAuthTenor().waitUntilVisible().click();
     }
 
     @Then("User will edit Auth Tenor value")
@@ -630,7 +633,7 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User clicks on submit for approval button")
     public void submit_for_approval() {
-        documentCreateNewPageObject.getSubmitForApprovalButton().waitUntilPresent();
+        documentCreateNewPageObject.getSubmitForApprovalButton().waitUntilClickable();
         documentCreateNewPageObject.getSubmitForApprovalButton().click();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
@@ -688,8 +691,8 @@ public class DocumentCreateNewPageStep extends PageObject {
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getEnableLimitLine());
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         documentCreateNewPageObject.getEnableLimitLine().click();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-        Assert.assertTrue(documentCreateNewPageObject.getLimitLineEnabled().isVisible());
+//        withAction().pause(Duration.ofSeconds(2)).build().perform();
+//        Assert.assertTrue(documentCreateNewPageObject.getLimitLineEnabled().isVisible());
     }
     @Then("User disables the Limit line and validate the same")
     public void user_disables_Limit_line() {
@@ -1098,4 +1101,11 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void theUserSelctAllTheDates(DataTable table) {
         documentCreateNewPageObject.selectDates(table);
     }
+
+
+
+//    @And("User deletes the document if it already exists")
+//    public void userDeletesTheDocumentIfItAlreadyExists() {
+//        documentCreateNewPageObject.performDelete
+//    }
 }

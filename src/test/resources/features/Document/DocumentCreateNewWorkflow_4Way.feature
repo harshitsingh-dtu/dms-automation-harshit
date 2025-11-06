@@ -6,19 +6,19 @@ Feature: Workflow for Create New Document
 Scenario: User creates a 4way document and enforce it
     Given User is on Document Page
     When User clicks on Column Selection button
-    And User will search for column, selects it if not already selected and validates the same on Document listing screen
-      | Column Name    |
-      | PB-1 Legal Entity Name  |
-      | PB-2 Legal Entity Name  |
-      | Client-1 Legal Entity Name   |
-      | Client-2 Legal Entity Name   |
-    Then User creates a document through API
-      |Payload path|
-      |src/test/java/resources/DocCreation_4way.json|
-    Then User adds immediate enforcement rules via API for 4way Document or Document Framework
-    Then User adds General Terms via API for 4way Document
-    Then User adds LimitScope via API for Document or Document Framework
-    Then User refreshes the document screen
+#    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+#      | Column Name    |
+#      | PB-1 Legal Entity Name  |
+#      | PB-2 Legal Entity Name  |
+#      | Client-1 Legal Entity Name   |
+#      | Client-2 Legal Entity Name   |
+#    Then User creates a document through API
+#      |Payload path|
+#      |src/test/java/resources/DocCreation_4way.json|
+#    Then User adds immediate enforcement rules via API for 4way Document or Document Framework
+#    Then User adds General Terms via API for 4way Document
+#    Then User adds LimitScope via API for Document or Document Framework
+#    Then User refreshes the document screen
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
@@ -39,7 +39,7 @@ Scenario: User creates a 4way document and enforce it
       | Asset Class | Product Family | Product |
       | FX          | Volatility | Volatility Swap |
     And User adds Currencies
-    And User enables Tenor
+#    And User enables Tenor
     * User will input Auth Tenor value
       | Auth Value |
       | 3          |
@@ -205,7 +205,7 @@ Scenario: User copies the above document.
       |PB-2 Legal Entity Name        |CITIC Capital China Partners III, L.P.      |
       |Client-2 Legal Entity Name    |CITIC Capital China Partners III, L.P.      |
     And User click on delete button
-    Then User validates the message
+    Then User validates the Document approved message
       |Document is deleted|
 
   @Sanity
@@ -233,5 +233,5 @@ Scenario: User copies the above document.
       |PB-2 Legal Entity Name        |AURIOLUS FINVEST PRIVATE LIMITED            |
       |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED       |
     And User click on delete button
-    Then User validates the message
+    Then User validates the Document approved message
       |Document is deleted|

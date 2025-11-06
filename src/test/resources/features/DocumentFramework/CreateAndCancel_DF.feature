@@ -84,7 +84,7 @@ Feature: Workflow for Create and Cancel Document FrameWork
     Then Now user will enter email in email pop up for lite user.
       |Enter Email 1            |
       |surbhi.singh2@osttra.com |
-    Then User validates the message
+    Then User validates the Document approved message
       |Document is In-approval|
 
   @TC=6745

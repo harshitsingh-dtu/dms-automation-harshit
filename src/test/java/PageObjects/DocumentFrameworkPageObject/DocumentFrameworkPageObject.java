@@ -26,8 +26,14 @@ import PageObjects.Documents.DocumentPageObject;
 @Data
 public class DocumentFrameworkPageObject extends PageObject {
     DocumentPageObject DocumentPageObject;
-    Actions act=new Actions(getDriver());
+    Actions act = new Actions(getDriver());
 
+    @FindBy(xpath = "//input[@class='lp-copy-sel__input']")
+    private WebElementFacade actingasTerminate;
+    @FindBy(xpath = "//button[text()='Submit']")
+    private WebElementFacade Submit_btn_Terminate;
+    @FindBy(xpath = "//button[text()='Yes']")
+    private WebElementFacade YesButtonDelete;
     @FindBy(xpath = "//a/div[text()='Document Framework']")
     private WebElementFacade Document_Framework_tab;
     @FindBy(xpath = "//button[text()='+ Create new Document Framework']")
@@ -102,7 +108,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade NewDF_tab;
     @FindBy(xpath = "//td[contains(text(),'Edit Document Framework')]")
     private WebElementFacade EditDF_tab;
-    @FindBy(xpath="//div[@class='dragBox']//div[contains(text(),'Prime Broker - 1')]")
+    @FindBy(xpath = "//div[@class='dragBox']//div[contains(text(),'Prime Broker - 1')]")
     private WebElementFacade PB1_participant;
     @FindBy(xpath = "(//div[text()='Drag and Drop here the participant'])[1]")
     private WebElementFacade approvalSeq1;
@@ -195,7 +201,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade valuefor_foramendment_Schedule;
     @FindBy(xpath = "//div[contains(@class, 'rule-container')][2]//input[@placeholder='Duration']")
     private WebElementFacade Durationfor_foramendment_Schedule;
-    @FindBy(xpath ="//label[@for='Immediate3']")
+    @FindBy(xpath = "//label[@for='Immediate3']")
     private WebElementFacade fortermination_immediateRadio;
     @FindBy(xpath = "//label[@for='Scheduled3']")
     private WebElementFacade fortermination_ScheduleRadio;
@@ -269,8 +275,8 @@ public class DocumentFrameworkPageObject extends PageObject {
 
     ArrayList<String> documentVersionIDList = new ArrayList<>();
     @FindBy(xpath = "//table[@class='custom-batch-table']//tbody//td[2]")
-    List <WebElementFacade> DocVersionIDs;
-    HashMap<String,String> documentVersionID_statusList = new HashMap<>();
+    List<WebElementFacade> DocVersionIDs;
+    HashMap<String, String> documentVersionID_statusList = new HashMap<>();
     @FindBy(xpath = "//span[@id='version']/strong")
     WebElementFacade DocVersionIDs_inImpactedScopeDocs;
 
@@ -290,9 +296,11 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade ScopeChangeText1;
     @FindBy(xpath = "//div[@class='scope-change']/p/div/b")
     private WebElementFacade ScopeChangeText2;
+    @FindBy(xpath = "//button//img[@alt='Terminate']")
+    private WebElementFacade documentterminate;
 
-    public void filterAndSelectColumnValues_DF(DataTable table)
-    {
+
+    public void filterAndSelectColumnValues_DF(DataTable table) {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> dataTable_map : data) {
@@ -301,20 +309,16 @@ public class DocumentFrameworkPageObject extends PageObject {
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
             filterOnListingScreen.click();
             filterOnListingScreen.clear();
-            if(dataTable.get("Column Name").contains("PB") || dataTable.get("Column Name").contains("EB") || dataTable.get("Column Name").contains("Client"))
-            {
-                if(dataTable.get("value").trim().equalsIgnoreCase("A1 Fund SPC"))
-                {
+            if (dataTable.get("Column Name").contains("PB") || dataTable.get("Column Name").contains("EB") || dataTable.get("Column Name").contains("Client")) {
+                if (dataTable.get("value").trim().equalsIgnoreCase("A1 Fund SPC")) {
                     withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
-                }
-                else {
+                } else {
                     withAction().sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(3)).build().perform();
                     WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[text()='" + dataTable.get("value") + "']"));
                     withAction().pause(Duration.ofSeconds(2)).build().perform();
                     valueOnListingScreen.waitUntilVisible().click();
                 }
-            }
-            else {
+            } else {
                 withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
             }
             withAction().pause(Duration.ofSeconds(3)).build().perform();
@@ -322,8 +326,7 @@ public class DocumentFrameworkPageObject extends PageObject {
         }
     }
 
-    public void clearfilter(DataTable table)
-    {
+    public void clearfilter(DataTable table) {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> dataTable_map : data) {
@@ -338,17 +341,18 @@ public class DocumentFrameworkPageObject extends PageObject {
             withAction().pause(Duration.ofSeconds(3)).build().perform();
         }
     }
-    public boolean validateDocumentOnTop(DataTable table)
-    {
+
+    public boolean validateDocumentOnTop(DataTable table) {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         boolean result = false;
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> dataTable_map : data) {
-            result= Top_LifeCycleStatus.getText().equalsIgnoreCase(dataTable_map.get("Lifecycle status")) && Top_PBName.getText().equalsIgnoreCase(dataTable_map.get("PB Name")) && Top_EBName.getText().equalsIgnoreCase(dataTable_map.get("EB Name"));
+            result = Top_LifeCycleStatus.getText().equalsIgnoreCase(dataTable_map.get("Lifecycle status")) && Top_PBName.getText().equalsIgnoreCase(dataTable_map.get("PB Name")) && Top_EBName.getText().equalsIgnoreCase(dataTable_map.get("EB Name"));
         }
         return result;
     }
-    public void validateStatus(){
+
+    public void validateStatus() {
         Document_Framework_Page.waitUntilVisible().isDisplayed();
         act.pause(Duration.ofSeconds(2)).build().perform();
         String doc_status = Life_cycle_status.getText();
@@ -370,6 +374,7 @@ public class DocumentFrameworkPageObject extends PageObject {
         act.dragAndDrop(PB1_participant, approvalSeq1);
         act.pause(Duration.ofSeconds(2)).build().perform();
     }
+
     //This isn't working need to debug line no.85
     public void selectApprovalWorkflowPB1ToSeq2() {
         approvalWorkflowForDF_btn.waitUntilPresent();
@@ -379,26 +384,30 @@ public class DocumentFrameworkPageObject extends PageObject {
         act.dragAndDrop(PB1_participant, approvalSeq2);
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
+
     public void enterRejectionReason(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         withAction().moveToElement(RejectionReasonBox).click().sendKeys(dataTable.get("Rejection Reason")).build().perform();
     }
+
     public void actingAs_Edit_pop_Up(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        withAction().moveToElement(ActingAs_Input_ONEDIT_POPUP).click().sendKeys(dataTable.get("Acting As")).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        withAction().moveToElement(ActingAs_Input_ONEDIT_POPUP).click().sendKeys(dataTable.get("Acting As")).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
+
     public void actionType_Edit_pop_Up(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        withAction().moveToElement(Actingtype_Input_ONEDIT_POPUP).click().sendKeys(dataTable.get("Action Type")).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        withAction().moveToElement(Actingtype_Input_ONEDIT_POPUP).click().sendKeys(dataTable.get("Action Type")).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
+
     public boolean validateRejectionReasonInDFPreview() {
         DF_on_listingScreen.click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
@@ -412,23 +421,23 @@ public class DocumentFrameworkPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         return LifeCycleStatusValue.getText().contains(dataTable.get("Status"));
     }
+
     public void LifeCycleStatusFilter(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        withAction().moveToElement(lifecycle_Filter).click().sendKeys(dataTable.get("lifeCycle status")).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        withAction().moveToElement(lifecycle_Filter).click().sendKeys(dataTable.get("lifeCycle status")).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
+
     public boolean ValidateSearchFunctionality() {
-        boolean result=false;
-        String searchVersionID= AssociatedDoc_VersionID_Value.getText();
+        boolean result = false;
+        String searchVersionID = AssociatedDoc_VersionID_Value.getText();
         withAction().moveToElement(Associated_Doc_Search_with_DocVersionID).click().sendKeys(searchVersionID).build().perform();
-        if(Doc_Count_DataRow.isDisplayed())
-        {
-            String searchDocID= AssociatedDoc_Value.getText();
+        if (Doc_Count_DataRow.isDisplayed()) {
+            String searchDocID = AssociatedDoc_Value.getText();
             withAction().moveToElement(Associated_Doc_Search_with_DocID).click().sendKeys(searchDocID).build().perform();
-            if(Doc_Count_DataRow.isDisplayed())
-            {
+            if (Doc_Count_DataRow.isDisplayed()) {
                 result = true;
             }
         }
@@ -436,7 +445,7 @@ public class DocumentFrameworkPageObject extends PageObject {
         return result;
     }
 
-    public void drapanddropforapprovalworkflow(DataTable table){
+    public void drapanddropforapprovalworkflow(DataTable table) {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         List<String> participantsList = new ArrayList<>();
@@ -444,9 +453,9 @@ public class DocumentFrameworkPageObject extends PageObject {
             String participant = approvalworkflow.get("Participants");
             String documentation = approvalworkflow.get("Document_Action");
             String Approvalsequence = approvalworkflow.get("Approval_sequence");
-            if (find(By.xpath("//div[@class='dragBox']//div[contains(text(),'"+participant+"')]")).isDisplayed()) {
-                WebElementFacade source = find(By.xpath("//div[@class='dragBox']//div[contains(text(),'"+participant+"')]"));
-                WebElementFacade destination = find(By.xpath("(//td[text()='"+documentation+"']/following-sibling::td/div[@class='cell-container']/div[@class='drag-over'])["+Approvalsequence+"]"));
+            if (find(By.xpath("//div[@class='dragBox']//div[contains(text(),'" + participant + "')]")).isDisplayed()) {
+                WebElementFacade source = find(By.xpath("//div[@class='dragBox']//div[contains(text(),'" + participant + "')]"));
+                WebElementFacade destination = find(By.xpath("(//td[text()='" + documentation + "']/following-sibling::td/div[@class='cell-container']/div[@class='drag-over'])[" + Approvalsequence + "]"));
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
                 getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", destination);
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
@@ -456,18 +465,18 @@ public class DocumentFrameworkPageObject extends PageObject {
         }
     }
 
-    public Boolean validateDataInApprovalworkflow(DataTable table){
+    public Boolean validateDataInApprovalworkflow(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         boolean result = false;
         for (Map<String, String> approvalworkflow : data) {
             String participant = approvalworkflow.get("Participants");
             String documentAction = approvalworkflow.get("Document_Action");
-            WebElementFacade documentActionColumn = find(By.xpath("//td[text()='"+documentAction+"']"));
-            int Approvalsequence = Integer.parseInt(approvalworkflow.get("Approval_sequence"))+1;
+            WebElementFacade documentActionColumn = find(By.xpath("//td[text()='" + documentAction + "']"));
+            int Approvalsequence = Integer.parseInt(approvalworkflow.get("Approval_sequence")) + 1;
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentActionColumn);
-            WebElementFacade source = find(By.xpath("//td[text()='"+documentAction+"']//..//td["+Approvalsequence+"]//div[text()='"+participant+"']"));
-            if(source.isDisplayed())
-            {result = true;
+            WebElementFacade source = find(By.xpath("//td[text()='" + documentAction + "']//..//td[" + Approvalsequence + "]//div[text()='" + participant + "']"));
+            if (source.isDisplayed()) {
+                result = true;
             }
         }
         return result;
@@ -479,9 +488,15 @@ public class DocumentFrameworkPageObject extends PageObject {
     }
 
     public boolean ValidateErrorMessage(String errMessage) {
-//        withAction().pause(Duration.ofSeconds(3)).build().perform();
-        WebElementFacade documentActionColumn = find(By.xpath("//*[contains(text(),'"+errMessage+"')]"));
-        return documentActionColumn.isPresent();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        WebElementFacade documentActionColumn = find(By.xpath("//*[contains(text(),'" + errMessage + "')]"));
+        return documentActionColumn.isDisplayed();
+    }
+
+    public boolean ValidateDocumentErrorMessage(String errMessage) {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        WebElementFacade documentActionColumn = find(By.xpath("//*[contains(text(),'" + errMessage + "')]"));
+        return documentActionColumn.isDisplayed();
     }
 
     public int generateRandomInteger() {
@@ -490,17 +505,17 @@ public class DocumentFrameworkPageObject extends PageObject {
         return (int) (Math.random() * (max - min + 1)) + min;
     }
 
-    public void provideEnforcementrulefornewdoctype(DataTable table){
+    public void provideEnforcementrulefornewdoctype(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
+        Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",forNewDocument_immediateRadio);
-            if(dataTable.get("For new document").equalsIgnoreCase(forNewDocument_immediateRadio.getText())){
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", forNewDocument_immediateRadio);
+            if (dataTable.get("For new document").equalsIgnoreCase(forNewDocument_immediateRadio.getText())) {
                 withAction().pause(Duration.ofSeconds(3)).build().perform();
                 Assert.assertTrue(forNewDocument_immediateRadio.isVisible());
                 forNewDocument_immediateRadio.waitUntilClickable().click();
-            }else if (dataTable.get("For new document").equalsIgnoreCase(fornewdocument_ScheduleRadio.getText())) {
+            } else if (dataTable.get("For new document").equalsIgnoreCase(fornewdocument_ScheduleRadio.getText())) {
                 withAction().pause(Duration.ofSeconds(3)).build().perform();
                 Assert.assertTrue(fornewdocument_ScheduleRadio.isVisible());
                 fornewdocument_ScheduleRadio.waitUntilClickable().click();
@@ -508,37 +523,36 @@ public class DocumentFrameworkPageObject extends PageObject {
                 Assert.assertTrue(valuefor_fornewdocument_Schedule.isVisible());
                 valuefor_fornewdocument_Schedule.waitUntilClickable().click();
                 valuefor_fornewdocument_Schedule.clear();
-                if(dataTable.get("value").equalsIgnoreCase("random"))
-                {
-                    withAction().moveToElement(valuefor_fornewdocument_Schedule).sendKeys(generateRandomInteger()+"").build().perform();
-                }
-                else {
+                if (dataTable.get("value").equalsIgnoreCase("random")) {
+                    withAction().moveToElement(valuefor_fornewdocument_Schedule).sendKeys(generateRandomInteger() + "").build().perform();
+                } else {
                     withAction().moveToElement(valuefor_fornewdocument_Schedule).sendKeys(dataTable.get("value")).build().perform();
                 }
                 withAction().pause(Duration.ofSeconds(3)).build().perform();
                 Assert.assertTrue(Durationfor_fornewdocument_Schedule.isVisible());
                 Durationfor_fornewdocument_Schedule.waitUntilClickable().click();
 //                   Durationfor_fornewdocument_Schedule.clear();
-                withAction().moveToElement(Durationfor_fornewdocument_Schedule).sendKeys(dataTable.get("Duration")).pause(Duration.ofSeconds(3)).sendKeys(Keys.DOWN,Keys.ENTER).build().perform();
+                withAction().moveToElement(Durationfor_fornewdocument_Schedule).sendKeys(dataTable.get("Duration")).pause(Duration.ofSeconds(3)).sendKeys(Keys.DOWN, Keys.ENTER).build().perform();
             }
         } catch (Exception e) {
             log.error("unable to provide Enforcement rule for new document" + e);
             Assert.fail();
         }
     }
-    public void provideEnforcementrulesforamendment(DataTable table){
+
+    public void provideEnforcementrulesforamendment(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
+        Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",foramendment_immediateRadio);
-            if(dataTable.get("For amendment").equalsIgnoreCase(foramendment_immediateRadio.getText())){
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", foramendment_immediateRadio);
+            if (dataTable.get("For amendment").equalsIgnoreCase(foramendment_immediateRadio.getText())) {
                 withAction().pause(Duration.ofSeconds(3)).build().perform();
                 Assert.assertTrue(foramendment_immediateRadio.isVisible());
                 foramendment_immediateRadio.waitUntilClickable().click();
-            }else if (dataTable.get("For amendment").equalsIgnoreCase(foramendment_ScheduleRadio.getText())) {
+            } else if (dataTable.get("For amendment").equalsIgnoreCase(foramendment_ScheduleRadio.getText())) {
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
-                ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", foramendment_ScheduleRadio);
+                ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", foramendment_ScheduleRadio);
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 Assert.assertTrue(foramendment_ScheduleRadio.isVisible());
                 foramendment_ScheduleRadio.waitUntilClickable().click();
@@ -552,23 +566,24 @@ public class DocumentFrameworkPageObject extends PageObject {
                 Assert.assertTrue(Durationfor_foramendment_Schedule.isVisible());
                 Durationfor_foramendment_Schedule.clear();
                 Durationfor_foramendment_Schedule.waitUntilClickable().click();
-                withAction().moveToElement(Durationfor_foramendment_Schedule).sendKeys(dataTable.get("Duration")).pause(Duration.ofSeconds(3)).sendKeys(Keys.DOWN,Keys.ENTER).build().perform();
+                withAction().moveToElement(Durationfor_foramendment_Schedule).sendKeys(dataTable.get("Duration")).pause(Duration.ofSeconds(3)).sendKeys(Keys.DOWN, Keys.ENTER).build().perform();
             }
         } catch (Exception e) {
             log.error("unable to provide Enforcement rule for amandment" + e);
             Assert.fail();
         }
     }
-    public void provideEnforcementrulesfortermination(DataTable table){
+
+    public void provideEnforcementrulesfortermination(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
+        Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            if(dataTable.get("For termination").equalsIgnoreCase(fortermination_immediateRadio.getText())){
+            if (dataTable.get("For termination").equalsIgnoreCase(fortermination_immediateRadio.getText())) {
                 withAction().pause(Duration.ofSeconds(3)).build().perform();
                 Assert.assertTrue(fortermination_immediateRadio.isVisible());
                 fortermination_immediateRadio.waitUntilClickable().click();
-            }else if (dataTable.get("For termination").equalsIgnoreCase(fortermination_ScheduleRadio.getText())) {
+            } else if (dataTable.get("For termination").equalsIgnoreCase(fortermination_ScheduleRadio.getText())) {
                 withAction().pause(Duration.ofSeconds(3)).build().perform();
                 Assert.assertTrue(fortermination_ScheduleRadio.isVisible());
                 fortermination_ScheduleRadio.waitUntilClickable().click();
@@ -581,90 +596,129 @@ public class DocumentFrameworkPageObject extends PageObject {
                 Assert.assertTrue(Durationfor_fortermination_Schedule.isVisible());
                 Durationfor_fortermination_Schedule.waitUntilClickable().click();
 //                Durationfor_fortermination_Schedule.clear();
-                withAction().moveToElement(Durationfor_fortermination_Schedule).sendKeys(dataTable.get("Duration")).pause(Duration.ofSeconds(3)).sendKeys(Keys.DOWN,Keys.ENTER).build().perform();
+                withAction().moveToElement(Durationfor_fortermination_Schedule).sendKeys(dataTable.get("Duration")).pause(Duration.ofSeconds(3)).sendKeys(Keys.DOWN, Keys.ENTER).build().perform();
             }
         } catch (Exception e) {
             log.error("unable to provide Enforcement rule for termination" + e);
             Assert.fail();
         }
     }
-    public void validateEnforcementRuleData(DataTable table){
+
+    public void validateEnforcementRuleData(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
+        Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
 
-        if(dataTable.get("For new document").equalsIgnoreCase("Immediate") || dataTable.get("For amendment").equalsIgnoreCase("Immediate")){
+        if (dataTable.get("For new document").equalsIgnoreCase("Immediate") || dataTable.get("For amendment").equalsIgnoreCase("Immediate")) {
             withAction().pause(Duration.ofSeconds(3)).build().perform();
             WebElementFacade documentActionColumn = find(By.xpath("//*[text()='Immediate']"));
             Assert.assertTrue(documentActionColumn.isVisible());
-        }else if (dataTable.get("For new document").equalsIgnoreCase("Schedule") || dataTable.get("For amendment").equalsIgnoreCase("Schedule")) {
+        } else if (dataTable.get("For new document").equalsIgnoreCase("Schedule") || dataTable.get("For amendment").equalsIgnoreCase("Schedule")) {
             withAction().pause(Duration.ofSeconds(3)).build().perform();
-            WebElementFacade documentActionColumn = find(By.xpath("//*[@value='"+dataTable.get("Duration")+"']"));
+            WebElementFacade documentActionColumn = find(By.xpath("//*[@value='" + dataTable.get("Duration") + "']"));
             Assert.assertTrue(documentActionColumn.isVisible());
         }
     }
 
     public void storeDocumentVersionID() {
-        for(WebElementFacade docVersionID : DocVersionIDs){
+        for (WebElementFacade docVersionID : DocVersionIDs) {
             documentVersionIDList.add(docVersionID.getText());
         }
         System.out.println("Document Version ID" + documentVersionIDList);
     }
 
     public void storeDocumentVersionIDAndStatus() {
-        for(WebElementFacade docVersionID : DocVersionIDs){
-            WebElement EDNstatus = getDriver().findElement(By.xpath(docVersionID+"/following-sibling::td[4]"));
-            documentVersionID_statusList.put(EDNstatus.getText(),docVersionID.getText());
+        for (WebElementFacade docVersionID : DocVersionIDs) {
+            WebElement EDNstatus = getDriver().findElement(By.xpath(docVersionID + "/following-sibling::td[4]"));
+            documentVersionID_statusList.put(EDNstatus.getText(), docVersionID.getText());
         }
         System.out.println("Maps" + documentVersionID_statusList);
     }
 
     public void searchDocumentID() {
-        for(String docVersionID : documentVersionIDList){
+        for (String docVersionID : documentVersionIDList) {
             Document_ID.waitUntilVisible();
             Document_ID.click();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             Document_ID.clear();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-           String[] docID= docVersionID.split("-0");
+            String[] docID = docVersionID.split("-0");
             Document_ID.sendKeys(docID[0]);
             withAction().pause(Duration.ofSeconds(3)).build().perform();
             DocumentPageObject.getShowLatestVersion().click();
-            Assert.assertEquals(docVersionID,Document_Version_ID_Value.getText());
+            Assert.assertEquals(docVersionID, Document_Version_ID_Value.getText());
         }
     }
+
     public boolean validateDocumentDisplayed(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         boolean result = false;
-        for(Map<String, String> DocumentData : data){
-            if(documentVersionID_statusList.containsKey(DocumentData.get("Status"))){
-                String DocumentVersionID=documentVersionID_statusList.get(DocumentData.get("Status"));
-                if(DocumentVersionID.equalsIgnoreCase(DocVersionIDs_inImpactedScopeDocs.getText()))
-                {
+        for (Map<String, String> DocumentData : data) {
+            if (documentVersionID_statusList.containsKey(DocumentData.get("Status"))) {
+                String DocumentVersionID = documentVersionID_statusList.get(DocumentData.get("Status"));
+                if (DocumentVersionID.equalsIgnoreCase(DocVersionIDs_inImpactedScopeDocs.getText())) {
                     result = true;
                 }
             }
         }
-    return result;
+        return result;
     }
+
     public void enableAuthLines() {
-        for(WebElementFacade enableAuthLine : Enable_AuthLines){
+        for (WebElementFacade enableAuthLine : Enable_AuthLines) {
             enableAuthLine.click();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
         }
     }
+
     public void enterLimitValues(List<String> limitvalue) {
-        for(WebElementFacade limitline : LimitLines_inImpactedDocs){
+        for (WebElementFacade limitline : LimitLines_inImpactedDocs) {
             limitline.click();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             limitline.sendKeys(limitvalue.get(1));
             withAction().pause(Duration.ofSeconds(2)).build().perform();
         }
     }
-    public boolean scopeChangeTextCompare(String s1,String s2,String s3 ) {
+
+    public boolean scopeChangeTextCompare(String s1, String s2, String s3) {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        String Expected = "For "+s1+", value changed from "+s2+" to "+s3;
-        String actual = ScopeChangeText1.getText() +" "+ScopeChangeText2.getText();
-       return Expected.equalsIgnoreCase(actual);
+        String Expected = "For " + s1 + ", value changed from " + s2 + " to " + s3;
+        String actual = ScopeChangeText1.getText() + " " + ScopeChangeText2.getText();
+        return Expected.equalsIgnoreCase(actual);
+    }
+
+//    public void performDelete() {
+//        getDeleteIcon().waitUntilClickable().click();
+//        getYesButton().withTimeoutOf(Duration.ofSeconds(5)).waitUntilClickable().click();
+//    }
+//    public WebElementFacade getDeleteIcon() {
+//        return find(By.xpath("//img[@alt='Delete']"));
+//    }
+//
+//    public WebElementFacade getYesButton() {
+//        return find(By.xpath("//button[text()='Yes']"));
+//    }
+
+    public void documentisPresent() {
+        if(documentterminate.isVisible()){
+            documentterminate.click();
+            actingasTerminate.waitUntilVisible().click();
+            actingasTerminate.sendKeys("OSTTRA INDIA SERVICES PRIVATE LIMITED");
+//            withAction().moveToElement(actingasTerminate).click().sendKeys(dataTable.get("Acting as")).pause(Duration.ofSeconds(2)).build().perform();
+            withAction().sendKeys(Keys.ARROW_DOWN,Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            Submit_btn_Terminate.click();
+        } else if (getDeleteIcon().isVisible()) {
+            getDeleteIcon().click();
+            YesButtonDelete.click();
+        }
+    }
+
+    public void documentisterminated() {
+        for (int i = 0; i < 2; i++) {
+            if (getDeleteIcon().isVisible()) {
+                getDeleteIcon().click();
+                YesButtonDelete.click();
+            }
+        }
     }
 }

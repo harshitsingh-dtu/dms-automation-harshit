@@ -97,6 +97,8 @@ public class DocumentSingleEditPageObject extends PageObject {
     private WebElementFacade delete_product_icon;
     @FindBy(xpath ="//button[text()='+ Add currencies']")
     private WebElementFacade add_currency_button;
+    @FindBy(xpath ="//img[@alt ='edit-line']")
+    private WebElementFacade DN_add_currency_button;
     @FindBy(xpath ="//input[@placeholder='Currencies Group']")
     private WebElementFacade currency_grp_text_box;
     @FindBy(xpath ="//input[@placeholder='Select Tenor']")

@@ -411,11 +411,20 @@ public class DocumentSingleEditStep extends PageObject {
     }
     @Then("Click on + Add currencies")
     public void click_on_add_currencies() {
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+//        withAction().pause(Duration.ofSeconds(5)).build().perform();
         Assert.assertTrue(documentSingleEditPageObject.getAdd_currency_button().isVisible());
         documentSingleEditPageObject.getAdd_currency_button().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
+
+    @Then("Click on DN Edit currencies")
+    public void click_on_DN_edit_currencies() {
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        Assert.assertTrue(documentSingleEditPageObject.getDN_add_currency_button().isVisible());
+        documentSingleEditPageObject.getDN_add_currency_button().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+    }
+
     @Then("Select currency group and click submit")
     public void select_currency_group_and_click_submit(DataTable table) {
         documentSingleEditPageObject.Add_currency_grp(table);

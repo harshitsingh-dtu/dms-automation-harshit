@@ -26,7 +26,7 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     @FindBy(xpath ="//div[@class='input-search']//input")
     private WebElementFacade searchSelectCurrency;
 
-    @FindBy(xpath ="(//*[@class='card  pink-icon' or @class='card  '])[1]")
+    @FindBy(xpath ="//button[@class='card card-select ']//span")
     private WebElementFacade searchedCurrency;
 
 
@@ -91,9 +91,12 @@ public class CurrencygroupUpdatePageObject extends PageObject {
             searchSelectCurrency.waitUntilVisible();
             searchSelectCurrency.clear();
             searchSelectCurrency.type(selectcurrencyList.get(begin));
-            searchedCurrency.waitUntilVisible();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            searchedCurrency.waitUntilEnabled();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
             searchedCurrency.click();
+//            searchSelectCurrency.clear();
+//            searchSelectCurrency.type(selectcurrencyList.get(begin));
+//            searchedCurrency.click();
         }
     }
     public void updated_search_for_the_currency_and_select_them(List<String> updated_currencyList){
@@ -103,7 +106,7 @@ public class CurrencygroupUpdatePageObject extends PageObject {
             searchSelectCurrency.type(updated_currencyList.get(begin));
             if (searchedCurrency.isVisible()){
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
-                searchedCurrency.click();
+                searchedCurrency.waitUntilVisible().click();
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
             }
             else {
@@ -190,9 +193,9 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     }
 
     public void submitChanges(){
-        submit_btn.waitUntilClickable();
+        submit_btn.waitUntilVisible();
         withAction().moveToElement(submit_btn).click().build().perform();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
 
     public void cancelChanges(){

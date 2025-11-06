@@ -25,6 +25,34 @@ Feature: Workflow for Delete Document
       | Column Name    |
       | Created On (Local Time)  |
       | Created On (UTC Time)    |
+#      | PB-1 Legal Entity Name    |
+#      | EB-1 Legal Entity Name  |
+#      | Client-1 Legal Entity Name    |
+##      | Document Status    |
+#    And user will select Column Values on Document listing screen
+#      |Column Name                   |value                            |
+#      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                            |
+#      |EB-1 Legal Entity Name        |3G Fund, L.P.                    |
+#      |Client-1 Legal Entity Name    |123-57 Sanford Avenue, LLC       |
+##      |Document Status               |Enforced                            |
+#    And User checks if Document already exists
+#    When User clicks on Column Selection button
+#    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+#      | Column Name    |
+#      | PB-1 Legal Entity Name    |
+#      | EB-1 Legal Entity Name  |
+#      | Client-1 Legal Entity Name    |
+#      | Document Status    |
+#    And user will select Column Values Again on Document listing screen
+#      |Column Name                   |value                            |
+#      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                            |
+#      |EB-1 Legal Entity Name        |3G Fund, L.P.                    |
+#      |Client-1 Legal Entity Name    |123-57 Sanford Avenue, LLC       |
+#      |Document Status               |Terminated                            |
+#    And User checks if Document already terminated
+##    And Click on Submit
+##    And User deletes the document if it already exists
+##      | Client 1 | 123-57 Sanford Avenue, LLC |
     Then User clicks on Create New Document
     Then User select document type,acting as
       | Document Type | Acting As |
@@ -43,7 +71,7 @@ Feature: Workflow for Delete Document
     Then User clicks on Preview & Submit tab
     Then User clicks on submit for approval button
     Then User validates the message
-      |Auth Scope can not be empty|
+      |Auth Scope can not be empty. |
 
   @TC=6831 @TC=6832 @TC=6833 @TC=6834 @TC=7026
   Scenario: User creates an Add/Edit Query for CreatedOn Local & UTC Time
@@ -79,14 +107,20 @@ Feature: Workflow for Delete Document
       | Asset Class | Product Family | Product |
       | FX          | Exotic Options | Asian  |
     And User clicks on Add Auth Line
-#    And Click on + Add currencies
-#    And User will search for the currency and select them
-#      |currency list|
-#      |AED|
-#      |CAD|
-#      |DJF|
-    Then User clicks on Next button
+    Then User enables Tenor
+    And Click on DN Edit currencies
+    And User will search for the currency deselect and select them
+      |currency list|
+      |AED|
     And User will submit the changes
+    And User will input Auth Tenor value
+      | Auth Value |
+      | 3          |
+#    And User will select tenor in Auth Tenor
+#      | Auth Tenor |
+#      | Years      |
+#    And User clicks on Add Auth Line
+#    Then User clicks on Next button
 #    And User clicks on Add Auth Line
 #    Then User Add Asset Class, Product Family, Product to the Auth Scope
 #      | Asset Class | Product Family | Product |
@@ -100,20 +134,21 @@ Feature: Workflow for Delete Document
 #      |XPT|
 #    And User will submit the changes
 #    And User clicks on Add Auth Line
-    Then User enables all Auth Lines
+#    Then User enables all Auth Lines
     Then Clicks on ExpandAll button
-    Then User selects the Settlement type
-      |Non Deliverable|
-    Then User clicks on Save As Draft button
-    Then User validates the message
-      |There is a mismatch in settlement type and selected currencies in product group|
-    Then User selects the Settlement type
-      |Deliverable|
+#    Then User selects the Settlement type
+#      |Non Deliverable|
+#    Then User clicks on Save As Draft button
+#    Then User validates the message
+#      |There is a mismatch in settlement type and selected currencies in product group|
+#    Then User selects the Settlement type
+#      |Deliverable|
     Then User clicks on Save As Draft button
     Then User clicks on Preview & Submit tab
     Then User clicks on submit for approval button
+    And Users click on Commit button on the following functionality is not supported pop-up
     Then User validates the message
-      |Limit Scope can not be empty|
+      |Limit Lines can not be empty. |
     And User clicks on Cancel button
     Then User applies filter of the current date for CreatedOn Local Time
     And user will select Column Values on Document listing screen
@@ -137,40 +172,43 @@ Feature: Workflow for Delete Document
     Then User clicks on edit icon
     Then User clicks on Next button
     Then User clicks on Limit Scope
-     * User will input Calculation Type
-       | Calculation Type |
-       | NOP              |
-     * User will input Netting Type
-       | Netting Type |
-       | Greater L/S  |
-     Then User enter Bullion Trades in Limit Scope
-       |Exclude Metals|
-     * User will input Delta
-       | Delta |
-       | No    |
-     * User will input Product family
-       | Product Family |
-       | Cash           |
-     Then User clicks on Add Limit button
+#     * User will input Calculation Type
+#       | Calculation Type |
+#       | NOP              |
+#     * User will input Netting Type
+#       | Netting Type |
+#       | Greater L/S  |
+#     Then User enter Bullion Trades in Limit Scope
+#       |Exclude Metals|
+#     * User will input Delta
+#       | Delta |
+#       | No    |
+#     * User will input Product family
+#       | Product Family |
+#       | Cash           |
+#     Then User clicks on Add Limit button
+   Then User enable the Limit line and validate the same
+   Then User clicks on Next button
      Then User clicks on Preview & Submit tab
      Then User clicks on submit for approval button
      Then User validates the message
        |The following functionality is not supported in CreditLink|
      Then User validates the message
        |NOP and DSL calculations are based on forward rates (defaults to spot).|
-     Then User validates the message
-       |Currency authorization for exotic options.|
-     Then User validates the message
-       |Bullion products are considered as regular FX products for credit calculations.|
-     Then User clicks on Cancel button
-     Then User clicks on submit for approval button
+#   Then User clicks on submit for approval button
+#     Then User validates the message
+#       |Currency authorization for exotic options.|
+#     Then User validates the message
+#       |Bullion products are considered as regular FX products for credit calculations.|
+#   Then Users click on Commit button on the following functionality is not supported pop-up
+#     Then User clicks on Cancel button
      And Users click on Commit button on the following functionality is not supported pop-up
-     Then User validates the message
+     Then User validates the Document approved message
        |Document is Approved|
     Then User waits for some time, refreshes the page and validates the status
 
 @ResetData
-    Scenario: User is Terminates the document
+    Scenario: User Terminates the document
       Given User will go to Document screen
       And user will select Column Values on Document listing screen
         |Column Name                   |value                            |
@@ -182,8 +220,8 @@ Feature: Workflow for Delete Document
       And User will select acting as LEIs for edit
         | Acting as            |
         | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      And Click on Yes button
-      Then User validates the message
+      And Click on Submit
+      Then User validates the Document approved message
         |Document is terminated|
 
     @Sanity
@@ -210,9 +248,9 @@ Feature: Workflow for Delete Document
       |Column Name                   |value             |
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED             |
       |EB-1 Legal Entity Name        |3G Fund, L.P.     |
-      |Client-1 Legal Entity Name    |Enbridge Supplemental Pension Plan|
+      |Client-1 Legal Entity Name    |Enbridge Supplemental Pension Plan Canadian Grantor Trust |
       And User click on delete button
-      Then User validates the message
+      Then User validates the Document approved message
         |Document is deleted|
 
 

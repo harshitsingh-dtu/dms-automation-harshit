@@ -139,7 +139,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
       |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED            |
       |EB Name       |Enbridge Supplemental Pension Plan        |
     And User click on delete button
-    Then User validates the message
+    Then User validates the Document approved message
       |Document is deleted|
 
 #  Scenario: User creates an ApprovalGroup for DocumentFramework

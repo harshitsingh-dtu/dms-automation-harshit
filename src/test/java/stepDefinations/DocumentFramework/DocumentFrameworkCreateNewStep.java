@@ -129,6 +129,11 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         Assert.assertTrue(DocumentFrameworkPageObject.ValidateErrorMessage(errMessage));
     }
 
+    @And("User validates the Document approved message")
+    public void Validate_Document_Error_Message(String errMessage){
+        Assert.assertTrue(DocumentFrameworkPageObject.ValidateDocumentErrorMessage(errMessage));
+    }
+
     @And("User validates the data in approval Workflow")
     public void Validate_data_In_Approval_workflow(DataTable dataTable){
         Assert.assertTrue(DocumentFrameworkPageObject.validateDataInApprovalworkflow(dataTable));
@@ -392,6 +397,12 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         DocumentFrameworkPageObject.getYesButton().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
+
+    @And("User checks if Document already exists")
+    public void userChecksIfDocumentAlreadyExists() {
+        DocumentFrameworkPageObject.documentisPresent();
+    }
+
     @And("User validates Scope change Preview tab is visible")
     public void Scope_Change_Preview_Tab(){
         withAction().pause(Duration.ofSeconds(2)).build().perform();
@@ -482,5 +493,10 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     public void clickAndEnterLimitValue(List<String> limitValue){
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         DocumentFrameworkPageObject.enterLimitValues(limitValue);
+    }
+
+    @And("User checks if Document already terminated")
+    public void userChecksIfDocumentAlreadyTerminated() {
+        DocumentFrameworkPageObject.documentisterminated();
     }
 }
