@@ -199,7 +199,7 @@ Feature: Covering End to End 4 way Scenarios
     And User clicks on submit for approval button
     Then User validates the message
       |Limit scope updated successfully|
-    Then User validates the message
+    Then User validates the Document approved message
       |Document is Approved|
 
   @Updating4WayApprovalMatrix

@@ -108,18 +108,22 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade AuthProducts_group;
     @FindBy(xpath = "//button[text()='+ Add currencies']")
     private WebElementFacade authCurrencies;
-    @FindBy(xpath = "//div[@class='enable-switch ']//span[1]")
-    private WebElementFacade enableAuthTenor;
+    @FindBy(xpath = "//div[@class = 'enable-switch-container cursor-pointer']")//div[@class='enable-switch disabled']//label[.//span[normalize-space()='Disabled']]//input[@type='checkbox']
+    private WebElementFacade enableAuthTenor;//div[@class='enable-switch ']//span[1]//div[@class = 'enable-switch-container cursor-pointer']
     @FindBy(xpath = "//button[text()='Currencies-pair']")
     private WebElementFacade CurrenciesPair;
     @FindBy(xpath = "//*[@placeholder='Currencies Group']")
     private WebElementFacade currenciesGroup;
-    @FindBy(xpath = "//input[@placeholder='Value']")
+    @FindBy(xpath = "//input[@class='accordion-input' and @type = 'text']")
     private WebElementFacade authTenorValue;
+    @FindBy(xpath = "//input[@class='tenor-input' and @type = 'text']")
+    private WebElementFacade authTenorValue4W;
     @FindBy(xpath = "(//div[@class='tenor-input']/span/div/input)[1]")
     private WebElementFacade EditTenorValue;
-    @FindBy(xpath = "//*[@placeholder='Select Tenor']")
+    @FindBy(xpath = "//input[@placeholder='Select' and @type='text']")
     private WebElementFacade authSelectTenor;
+    @FindBy(xpath = "//input[@placeholder='Select Tenor' and @type='text']")
+    private WebElementFacade authSelectTenor4W;
     @FindBy(xpath = "//button[text()=\"Add Auth Line\"]")
     private WebElementFacade addAuthLine;
     @FindBy(xpath = "//*[@data-testid='ArrowForwardIosSharpIcon']")
@@ -247,15 +251,15 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade CurrentReturnTime_picker;
     @FindBy(xpath = "//div[text()='Current Enforcement Time']//..//img")
     private WebElementFacade CurrentEnforcementTime_picker;
-    @FindBy(xpath = "//div[text()='Prime Broker']//..//..//div[text()='Notes']")
+    @FindBy(xpath = "//div[normalize-space(.)='Prime Broker']/../..//div[text()='Notes']")//div[text()='Prime Broker']//..//..//div[text()='Notes']
     private WebElementFacade PB_Notes;
-    @FindBy(xpath = "//div[text()='Prime Broker']//..//..//div[text()='Notes']/following-sibling::textarea")
+    @FindBy(xpath = "//div[normalize-space(.)='Prime Broker']/../..//div[text()='Notes']/following-sibling::textarea[@placeholder = 'Enter notes (max. 1000 characters)']")
     private WebElementFacade PB_Notes_textarea;
-    @FindBy(xpath = "//div[text()='Prime Broker (PB)']//..//..//div[text()='Notes']/following-sibling::div")
+    @FindBy(xpath = "//div[normalize-space(.)='Prime Broker']/../..//div[text()='Notes']/following-sibling::textarea[@placeholder = 'Enter notes (max. 1000 characters)']")
     private WebElementFacade PB_Notes_Preview;
-    @FindBy(xpath = "//div[text()='Client']//..//..//div[text()='Notes']")
+    @FindBy(xpath = "//div[normalize-space(.)='Client']/../..//div[text()='Notes']")
     private WebElementFacade Client_Notes;
-    @FindBy(xpath = "//div[text()='Client']//..//..//div[text()='Specified Office']")
+    @FindBy(xpath = "//div[normalize-space(.)='Client']/../..//div[text()='Specified Office']")
     private WebElementFacade Client_Office;
     @FindBy(xpath = "//div[@class='common-notes']")
     private WebElementFacade Common_Notes;
@@ -267,8 +271,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade Address_field_PB;
     @FindBy(xpath = "(//div[text()='Contact'])[1]/following-sibling::textarea")
     private WebElementFacade Contact_field_PB;
-    @FindBy(xpath = "(//div[text()='Contact'])[1]/following-sibling::input[@value='']")
-    private WebElementFacade Empty_Contact_field_PB;
+    @FindBy(xpath = "//div[normalize-space(.)='Prime Broker']/../..//div[text()='Contact']/following-sibling::textarea[@placeholder = 'Enter contact (max. 4000 characters)']")
+    private WebElementFacade Empty_Contact_field_PB;//div[normalize-space(.)='Prime Broker']/../..//div[text()='Notes']
     @FindBy(xpath = "(//div[text()='Relationship'])[1]/..//input")
     private WebElementFacade Relationship_PB;
     @FindBy(xpath = "(//div[text()='Relationship'])[1]/..//div[@role='presentation']")
@@ -370,7 +374,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade approveButton;
     @FindBy(xpath = "//table[@class='doc-table']//tr[1]//td[2]")
     private WebElementFacade docVersionID;
-    @FindBy(xpath = "//table[@class='doc-table']//button[@class='link'][1]")//table[@class='doc-table']//button[@class='link'][1]//div[@class='content-label']
+    @FindBy(xpath = "//div[@class='content-label']")//table[@class='doc-table']//button[@class='link'][1]//div[@class='content-label']
     private WebElementFacade docVersionID_Edit;//table[@class='doc-table']//button[@class='link'][1]
     @FindBy(xpath = "//td[contains(text(),'DN-')]")
     private WebElementFacade DN_doc_Listing_screen;
@@ -961,7 +965,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
     public void clickCancelbtn(){
         withAction().pause(Duration.ofSeconds(10)).build().perform();
-        cancel_btn.click();
+        cancel_btn.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
     public void dragAndDrop(WebElement from, WebElement to) {
@@ -1140,8 +1144,8 @@ public class DocumentCreateNewPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
-            authTenorValue.waitUntilClickable().clear();
-            withAction().moveToElement(authTenorValue).click().sendKeys(dataTable.get("Auth Value")).pause(Duration.ofSeconds(3)).build().perform();
+            authTenorValue4W.waitUntilVisible().clear();
+            withAction().moveToElement(authTenorValue4W).click().sendKeys(dataTable.get("Auth Value")).pause(Duration.ofSeconds(3)).build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.error("Unable to select Auth Value-->"+e);
@@ -1171,8 +1175,9 @@ public class DocumentCreateNewPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
-            authSelectTenor.waitUntilVisible().click();
-            typeInto(authSelectTenor,dataTable.get("Auth Tenor"));
+            authSelectTenor4W.waitUntilVisible().clear();
+            authSelectTenor4W.waitUntilVisible().click();
+            typeInto(authSelectTenor4W,dataTable.get("Auth Tenor"));
             act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.error("Unable to select Auth Tenor-->"+e);
@@ -1353,7 +1358,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         Assert.assertEquals("+ Notification recipient email ID",lite_text);
     }
     public void refresh_and_validate(){
-        withAction().pause(Duration.ofSeconds(30)).build().perform();
+        withAction().pause(Duration.ofSeconds(80)).build().perform();
         getDriver().navigate().refresh();
         createNewDocument.waitUntilVisible();
         act.pause(Duration.ofSeconds(5)).build().perform();
@@ -1371,8 +1376,8 @@ public class DocumentCreateNewPageObject extends PageObject {
         Assert.assertTrue(DocumentTerms.isVisible());
     }
     public void approveDocument(){
-        approveDocument.waitUntilVisible().click();
-        approveButton.waitUntilVisible().click();
+        approveDocument.waitUntilPresent().click();
+        approveButton.waitUntilClickable().click();
     }
     public void approvalGroupSelect(){
         approvalGroupDropDown.waitUntilVisible().click();

@@ -36,7 +36,7 @@ public class Funds extends PageObject {
     }
     @Then("^User clicks on Add fund button$")
     public void click_AddFunds() {
-        Funds.getAddFunds().waitUntilVisible().click();
+        Funds.getAddFundsClient2().waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         Assert.assertTrue(Funds.getSearchFundBar().isVisible());
     }

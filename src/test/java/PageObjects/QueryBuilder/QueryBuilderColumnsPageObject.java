@@ -40,7 +40,7 @@ public class QueryBuilderColumnsPageObject extends PageObject {
     private WebElementFacade DocumentTitle;
     @FindBy(xpath = "(//div[@class='icon']/*[name()='svg'])[1]")
     private WebElementFacade clickOnCrossIcon;
-    @FindBy(xpath = "//*[@class ='fund-name-header']//div[1]//div[1]//div[1]//div[1]//div[1]")//input[@placeholder='Search']/ancestor::div//th[text()='Client-2 Funds']
+    @FindBy(xpath = "//th[text() = 'Client-2 Funds']//input[@placeholder = 'Search']")//input[@placeholder='Search']/ancestor::div//th[text()='Client-2 Funds']
     private WebElementFacade FundSearch;
     @FindBy(xpath = "//button[@class='funds-count link']")
     private WebElementFacade FundCount;
@@ -67,10 +67,56 @@ public class QueryBuilderColumnsPageObject extends PageObject {
                 withAction().moveToElement(checkbox_search).click().pause(Duration.ofSeconds(2)).build().perform();
             }
         }
-            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", apply_search);
+//            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", apply_search);
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             withAction().moveToElement(apply_search).click().pause(Duration.ofSeconds(2)).build().perform();
      }
+
+    public void verifyAllColumns(DataTable columns) {
+
+        List<Map<String, String>> data = columns.asMaps(String.class, String.class);
+
+        for (Map<String, String> dataTable : data) {
+            String columnName = dataTable.get("Column Name");
+            String valueToType = dataTable.get("value").trim();
+
+            String filterXPath = "//th[normalize-space(.)='" + columnName + "']//input";
+
+            try {
+                WebElementFacade filterOnListingScreen = find(By.xpath(filterXPath));
+
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
+
+                // Wait for it to be clickable (replaces pause())
+                filterOnListingScreen.waitUntilClickable();
+
+                if (columnName.contains("PB") || columnName.contains("EB") || columnName.contains("Client")) {
+                    if (valueToType.equalsIgnoreCase("A1 Fund SPC")) {
+                        filterOnListingScreen.type(valueToType);find(By.xpath("//div[@role='presentation']")).withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible();
+                        Actions act = new Actions(getDriver());
+                        act.sendKeys(Keys.ARROW_DOWN).sendKeys(Keys.RETURN).build().perform();
+                    } else {
+                        filterOnListingScreen.type(valueToType);
+                        String dropdownOptionXPath = "//div[@role='presentation']//*[normalize-space()='" + valueToType + "']";
+                        WebElementFacade valueOnListingScreen = find(By.xpath(dropdownOptionXPath));
+                        valueOnListingScreen.withTimeoutOf(Duration.ofSeconds(10)).shouldBeVisible();
+                        valueOnListingScreen.click();
+                    }
+                } else {
+                    filterOnListingScreen.typeAndEnter(valueToType);
+                }
+                Actions shiftTabAction = new Actions(getDriver());
+                shiftTabAction.keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
+            } catch (AssertionError e) {
+                log.error("Validation FAILED: Column '{}', value '{}'. Element not visible. Error: {}", columnName, valueToType, e.getMessage(), e);
+                Assert.fail("Validation FAILED: Column '" + columnName + "'. Element not visible. See logs.");
+            } catch (Exception e) {
+                log.error("Failed to filter column '{}' with value '{}'. Error: {}", columnName, valueToType, e.getMessage(), e);
+                Assert.fail("Test failed: Could not filter column '" + columnName + "'. See logs.");
+            }
+        }
+    }
+
     public void verifyColumn(DataTable columns) {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         List<Map<String, String>> data = columns.asMaps(String.class, String.class);
@@ -99,6 +145,26 @@ public class QueryBuilderColumnsPageObject extends PageObject {
             }
             withAction().pause(Duration.ofSeconds(5)).build().perform();
             withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
+        }
+    }
+
+    public void user_Validates_the_columns_are_displayed_on_Dashboard(DataTable table) {
+
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+
+        for (Map<String, String> dataTable : data) {
+            String columnName = dataTable.get("Column Name");
+            String columnHeaderXPath = "//th[normalize-space(.)='" + columnName + "']";
+            try {
+                WebElementFacade columnHeader = find(By.xpath(columnHeaderXPath));
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'nearest', inline: 'nearest' });", columnHeader);
+                columnHeader.withTimeoutOf(Duration.ofSeconds(10)).shouldBeVisible();
+                log.info("Validation successful: Column '{}' is displayed.", columnName);
+            }
+            catch (AssertionError e) {
+                log.error("Validation FAILED: Column '{}' was not found or is not visible.", columnName, e);
+                Assert.fail("Validation FAILED: Column '" + columnName + "' was not found or is not visible.");
+            }
         }
     }
 
@@ -158,8 +224,10 @@ public class QueryBuilderColumnsPageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
+//        WebElementFacade filterOnListingScreen = find(By.xpath("//th[contains(., 'Client-2 Funds') and contains(., '"+dataTable.get("Column Name")+"')]//input)"));
+//        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
+//        WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
+//        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
         try {
             withAction().moveToElement(FundSearch).click().pause(Duration.ofSeconds(2)).build().perform();
             withAction().sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(2)).build().perform();
@@ -169,7 +237,9 @@ public class QueryBuilderColumnsPageObject extends PageObject {
         }
 }
     public void NoFundsVisible(){
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",NoFunds);
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+
         Assert.assertTrue(NoFunds.isVisible());
     }
 }

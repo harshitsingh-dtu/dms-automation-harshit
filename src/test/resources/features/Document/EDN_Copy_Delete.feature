@@ -107,7 +107,7 @@ Feature: Validate Client is removed from DN edits
     And User select the LEIs
       |Client 1         |OSTTRA INDIA SERVICES PRIVATE LIMITED   |
     Then User clicks on Next button
-    Then User validates the message
+    Then User validates the Document approved message
       |Document copied successfully.|
     And User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document

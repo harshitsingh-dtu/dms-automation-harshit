@@ -170,7 +170,7 @@ Scenario: User creates an Approved EDN from DocumentFramework
     Then User clicks on Next button
     Then User Final Preview & Submit the Document
     Then Users click on Commit button on the following functionality is not supported pop-up
-    Then User validates the message
+    Then User validates the Document approved message
     |Document is Approved|
 
 @DraftDF
