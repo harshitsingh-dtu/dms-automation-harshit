@@ -186,7 +186,7 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
     }
     @Then("User searches for the currency group pair in AuthScope")
     public void searchesCurrencyPairGroup(List<String> currencyGroup){
-        Assert.assertTrue(currencygroupUpdatePageObject.searchForCurrency(currencyGroup));
+        Assert.assertTrue(currencygroupUpdatePageObject.searchForCurrencyPair(currencyGroup));
 
     }
 }

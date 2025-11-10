@@ -30,7 +30,7 @@ public class DMS_1569_PageObject extends PageObject
     private WebElementFacade document_edit_btn;
     @FindBy(xpath = "//img[@alt='Delete']")
     private WebElementFacade documentDelete_btn;
-    @FindBy(xpath = "//img[@alt='Cancel']")
+    @FindBy(xpath = "//button[text()='Cancel']")
     private WebElementFacade documentCancel_btn;
     @FindBy (xpath = "//tr/th[text()='Document Version ID']//input")
     private WebElementFacade search_versionID;

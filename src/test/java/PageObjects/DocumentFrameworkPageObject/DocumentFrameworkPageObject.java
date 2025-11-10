@@ -216,18 +216,20 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade Draft_DF_Notification;
     @FindBy(xpath = "//div[text()='Master Agreement ISDA']")
     private WebElementFacade MSDA_text;
-    @FindBy(xpath = "//div[text()='Master Agreement ISDA']/..//input[@value='Select Date']")
+    @FindBy(xpath = "//div[text()='Master Agreement ISDA']/..//input[@class='date-range-picker']")//div[text()='Master Agreement ISDA']/..//input[@value='Select Date']
     private WebElementFacade MSDA_date_input;
-    @FindBy(xpath = "(//div[@class='react-datepicker__week'])[1]/div[1]")
-    private WebElementFacade date_selection;
-    @FindBy(xpath = "//div[text()='Master Agreement Give-up']")
+    @FindBy(xpath = "(//div[@class='react-datepicker__week'])[1]")
+    private WebElementFacade date_selection;//div[@class='react-datepicker__week'])[1]/div[1]
+    @FindBy(xpath = "//div[text()='Master Agreement Give-Up']")
     private WebElementFacade MasterGiveUp_text;
-    @FindBy(xpath = "//div[text()='Master Agreement Give-up']/..//input[@value='Select Date']")
+    @FindBy(xpath = "//div[text()='Master Agreement Give-up']/..//input[@class='date-range-picker']")
     private WebElementFacade MasterGiveUp_date_input;
     @FindBy(xpath = "//div[text()='EMTA']")
     private WebElementFacade EMTA_text;
-    @FindBy(xpath = "//div[text()='EMTA']/..//input[@value='Select Date']")
+    @FindBy(xpath = "//div[text()='EMTA']/..//input[@class='date-range-picker']")
     private WebElementFacade EMTA_date_input;
+    @FindBy(xpath = "//div[text()='EMTA']/..//*[@data-testid='CloseIcon']")
+    private WebElementFacade DeselectIcon;
     @FindBy(xpath = "//input[@value='Select Date']")
     private WebElementFacade selectDatetext;
     @FindBy(xpath = "//div[@role='alert']")
@@ -301,7 +303,7 @@ public class DocumentFrameworkPageObject extends PageObject {
 
 
     public void filterAndSelectColumnValues_DF(DataTable table) {
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> dataTable_map : data) {
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
@@ -372,7 +374,7 @@ public class DocumentFrameworkPageObject extends PageObject {
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", approvalSeq1);
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-20)");
         act.dragAndDrop(PB1_participant, approvalSeq1);
-        act.pause(Duration.ofSeconds(2)).build().perform();
+        act.pause(Duration.ofSeconds(5)).build().perform();
     }
 
     //This isn't working need to debug line no.85
@@ -681,16 +683,17 @@ public class DocumentFrameworkPageObject extends PageObject {
     }
 
     public boolean scopeChangeTextCompare(String s1, String s2, String s3) {
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
+//        withAction().pause(Duration.ofSeconds(10)).build().perform();
         String Expected = "For " + s1 + ", value changed from " + s2 + " to " + s3;
         String actual = ScopeChangeText1.getText() + " " + ScopeChangeText2.getText();
         return Expected.equalsIgnoreCase(actual);
     }
 
-//    public void performDelete() {
-//        getDeleteIcon().waitUntilClickable().click();
-//        getYesButton().withTimeoutOf(Duration.ofSeconds(5)).waitUntilClickable().click();
-//    }
+    public void performDelete() {
+        getDeleteIcon().waitUntilClickable().click();
+        getYesButton().withTimeoutOf(Duration.ofSeconds(5)).waitUntilClickable().click();
+    }
 //    public WebElementFacade getDeleteIcon() {
 //        return find(By.xpath("//img[@alt='Delete']"));
 //    }
@@ -720,5 +723,12 @@ public class DocumentFrameworkPageObject extends PageObject {
                 YesButtonDelete.click();
             }
         }
+    }
+
+    public void documentisdeleted() {
+            if (getDeleteIcon().isVisible()) {
+                getDeleteIcon().click();
+                YesButtonDelete.click();
+            }
     }
 }

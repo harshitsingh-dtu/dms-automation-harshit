@@ -135,6 +135,12 @@ public class DocumentSingleEditStep extends PageObject {
        Assert.assertTrue(documentPageObject.getApprovalWorkflowTab().isVisible());
     }
 
+    @Then("^User is able to see approval workflow tab for DF$")
+    public void Validate_Approval_Workflow_DF()  {
+        withAction().pause(Duration.ofSeconds(15)).build().perform();
+        Assert.assertTrue(documentPageObject.getApprovalWorkflowTabDF().isVisible());
+    }
+
     @Then("^Edit popup window should appear$")
     public void edit_popup_window_should_appear()  {
         documentSingleEditPageObject.check_editScreen_columns();

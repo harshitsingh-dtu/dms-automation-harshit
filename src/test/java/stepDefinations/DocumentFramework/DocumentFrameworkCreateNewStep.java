@@ -32,6 +32,17 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getDocument_Framework_Page().isDisplayed());
     }
+
+    @Given("User is on Document Framework Page Again")
+    public void user_is_on_document_Framework_page_again() {
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
+        DocumentPageObject.clickMenuButton();
+//        DocumentFrameworkPageObject.getDocument_tab().click();
+        DocumentFrameworkPageObject.getDocument_Framework_tab().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(DocumentFrameworkPageObject.getDocument_Framework_Page().isDisplayed());
+    }
+
     @ And("Validate User is on Document Framework Screen")
     public void Validate_user_is_on_document_Framework_page() {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
@@ -260,7 +271,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     }
     @And("User validates ISDA dates is visible and select random date")
     public void generalTerms_ISDADate(){
-        Assert.assertTrue(DocumentFrameworkPageObject.getMSDA_text().waitUntilVisible().isVisible());
+        DocumentFrameworkPageObject.getMSDA_text().shouldBeVisible();
         DocumentFrameworkPageObject.getMSDA_date_input().click();
         DocumentFrameworkPageObject.getDate_selection().click();
     }
@@ -276,6 +287,14 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         DocumentFrameworkPageObject.getEMTA_date_input().click();
         DocumentFrameworkPageObject.getDate_selection().click();
     }
+
+    @And("User validates EMTA dates is visible and deselect random date")
+    public void generalTerms_EMTADeselect(){
+        Assert.assertTrue(DocumentFrameworkPageObject.getDeselectIcon().waitUntilVisible().isVisible());
+        DocumentFrameworkPageObject.getDeselectIcon().click();
+//        DocumentFrameworkPageObject.getDate_selection().click();
+    }
+
     @And("User validates the Dates in preview screen")
     public void generalTerms_dates(){
         Assert.assertTrue(DocumentFrameworkPageObject.getEMTA_text().waitUntilVisible().isVisible());
@@ -370,8 +389,8 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     }
     @And("validate General Terms saved successfully message is displayed")
     public void GeneralTermsNotification(){
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
-        Assert.assertTrue(DocumentFrameworkPageObject.getToastMessage_alert().getText().equalsIgnoreCase("Limit scope updated successfully"));
+//        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(DocumentFrameworkPageObject.getToastMessage_alert().waitUntilVisible().getText().equalsIgnoreCase("General terms saved successfully"));
     }
     @And("User validates the Framework status")
     public void Framework_status(List<String> DF_status){
@@ -400,7 +419,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
 
     @And("User checks if Document already exists")
     public void userChecksIfDocumentAlreadyExists() {
-        DocumentFrameworkPageObject.documentisPresent();
+        DocumentFrameworkPageObject.documentisdeleted();
     }
 
     @And("User validates Scope change Preview tab is visible")
@@ -410,6 +429,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     }
     @And("User validates for {string} value changed from {string} to {string}")
     public void Scope_Change_Preview_Tab_Changes(String s1,String s2,String s3){
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.scopeChangeTextCompare(s1,s2,s3));
     }
     @And("User clicks on Limit Scope in Scope Change Preview Tab")

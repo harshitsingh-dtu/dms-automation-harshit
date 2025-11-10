@@ -405,6 +405,12 @@ public class DMS_1569_Step extends PageObject
         }
 
     }
+    @And("User will click on GT cancel button")
+    public void userWillClickOnGTCancelButton()
+    {
+        Assert.assertTrue(single_edit_document_doc_type_dn_pageObject.getDocumentCancel_btn().isVisible());
+        single_edit_document_doc_type_dn_pageObject.getDocumentCancel_btn().click();
+    }
 
     @And("Verify pop up {string}")
     public void verifyPopUp(String popUp_text)

@@ -223,6 +223,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User clicks on enforcement rules tab for DF")
     public void User_clicks_on_enforcement_rules_tab_on_document_template_update_screen(){
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
         documentCreateNewPageObject.getEnforcementRuleTab_documentTemplateScreen().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         documentCreateNewPageObject.getRedirected_enforcementRuleTab().waitUntilVisible();
@@ -292,7 +293,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_enters_current_issue_date() {
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getCurrentDate_picker());
         documentCreateNewPageObject.getCurrentDate_picker().click();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         documentCreateNewPageObject.getCurrentDate();
     }
     @Then("User enters the Reference date")
@@ -460,7 +461,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User enables Tenor")
     public void user_will_enable_tenor() {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
-        documentCreateNewPageObject.getEnableAuthTenor().waitUntilVisible().click();
+        documentCreateNewPageObject.getEnableAuthTenorDF().waitUntilEnabled().click();
     }
 
     @Then("User will edit Auth Tenor value")
@@ -496,7 +497,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User clicks on Reset Current Changes button")
     public void click_on_Reset_Current_Changes() {
         documentCreateNewPageObject.getReset_Current_Changes().waitUntilVisible().click();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
     @Then("User clicks on Auth Scope Tab in Final Preview")
     public void user_click_on_Auth_Scope_inPReview() {
@@ -538,7 +539,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User validates Auth Scope is visible")
     public void user_validate_AuthScope_isVisible() {
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         Assert.assertTrue(documentCreateNewPageObject.getAuthCurrencies().isVisible());
     }
 

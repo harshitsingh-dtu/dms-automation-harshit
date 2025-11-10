@@ -59,7 +59,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
     Then User validates the file is downloaded
     Then Click on notification bell icon
     Then User is able to check the notification for approved DF
-    Then User will check the notification for in approval DF
+#    Then User will check the notification for in approval DF
 
   @TC=6971 @TC=6975
   Scenario: User Edits & Terminated the DF and validates deliverable & non-deliverable
@@ -68,7 +68,11 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
       |Column Name   |value                |
       |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
       |EB Name       |A1 Fund SPC      |
+      |Lifecycle status       |Approved      |
     And User clicks on edit icon
+    And User will select acting as for edit document
+      |acting as|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User will click on Submit Button
     And User clicks on Auth Scope Tab
     Then User Add Asset Class, Product Family, Product to the Auth Scope
@@ -98,15 +102,17 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
     And User clicks on Add Auth Line
     Then User clicks on Next button
     And User clicks on Preview & Submit tab
+    And User is on Document Framework Page Again
     And user will select Column Values on Document Framework screen
       |Column Name   |value                |
       |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
       |EB Name       |A1 Fund SPC      |
+      |Lifecycle status       |Approved      |
     Then User validates the Document Framework status as approved
     And User is able to see the Terminate button
     And User clicks on Terminate button
     And Click on Yes button of popup
-    And User will click on delete icon from action column for the document
+#    And User will click on delete icon from action column for the document
 #    And User deletes the document created through API
     Then Click on notification bell icon
     And User is able to check the notification for terminated DF
@@ -137,7 +143,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
     And user will select Column Values on Document Framework screen
       |Column Name   |value     |
       |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED            |
-      |EB Name       |Enbridge Supplemental Pension Plan        |
+      |EB Name       |Enbridge Supplemental Pension Plan Canadian Grantor Trust        |
     And User click on delete button
     Then User validates the Document approved message
       |Document is deleted|

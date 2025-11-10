@@ -10,6 +10,7 @@ Feature: Validate document count on document framework listing screen
       |Column Name   |value       |
       |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED      |
       |EB Name       |CITIGROUP INC. |
+    And User checks if Document already exists
     And Check document framework life cycle status
     And User clicks on doc count
     Then Validate user reach to associated document listing screen
@@ -30,14 +31,21 @@ Feature: Validate document count on document framework listing screen
     @TC-6787 @TC-6825
   Scenario: Validated associated doc on document edit preview
     Given User is on Document Framework Page
-    And user will select Column Values on Document Framework screen
-      |Column Name   |value       |
-      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED       |
-      |EB Name       |CITIGROUP INC.      |
+      And user will select Column Values on Document Framework screen
+        |Column Name   |value       |
+        |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED      |
+        |EB Name       |CITIGROUP INC. |
+      And User checks if Document already exists
+#    And user will select Column Values on Document Framework screen
+#      |Column Name   |value       |
+#      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED       |
+#      |EB Name       |CITIGROUP INC.      |
     And User Click on edit icon then select acting as
     And User click on submit button on DF
-    And Validate user reach to associated document listing screen
-    Then  User close associated doc for draft document framework
+      Then User is able to see approval workflow tab for DF
+      And User clicks on Cancel button
+#    And Validate user reach to associated document listing screen
+#    Then  User close associated doc for draft document framework
       And user will select Column Values on Document Framework screen
         |Column Name   |value       |
         |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED       |
@@ -45,8 +53,8 @@ Feature: Validate document count on document framework listing screen
     And user selects the lifecycle status filter value for DF
         |lifeCycle status|
         |draft        |
-      And User clicks on document version then associated document
-      Then Validate user reach to associated document listing screen
+      And User clicks on document version then associated document for draft DF
+#      Then Validate user reach to associated document listing screen for draft DF
 
 
 

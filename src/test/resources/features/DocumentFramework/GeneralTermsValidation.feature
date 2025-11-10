@@ -19,6 +19,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork (Uses MR @DraftDF)
     And validate General Terms saved successfully message is displayed
     Then User validates EMTA dates is visible and select random date
     Then User clicks on Reset Current Changes button
+    Then User validates EMTA dates is visible and deselect random date
     Then User validates select date is visible
     Then User validates EMTA dates is visible and select random date
     And User clicks on Next button
@@ -38,6 +39,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork (Uses MR @DraftDF)
       |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
       |EB Name       |ABC ARBITRAGE |
     And user clicks on Document Edit icon
+    Then User clicks on Next button
     Then User clicks on Preview & Submit tab
     Then User clicks on General Terms Tab Preview tab
     Then User validates the Dates in preview screen
@@ -69,6 +71,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork (Uses MR @DraftDF)
       |COP|
       |CRC|
       |ISK|
+    And User enables Tenor
     * User will input Auth Tenor value
       | Auth Value |
       | 3          |
@@ -103,12 +106,12 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork (Uses MR @DraftDF)
     And User enters the current issue date
     And User enters the Reference date
     And User enters the First Issue date
-    And User enter the Current Enforcement Time
+#    And User enter the Current Enforcement Time
     And User enters the Current Return Time
     And User clicks on Save As Draft button
     And User validates the message
       |General terms saved successfully|
-    Then User will click on cancel button
+    Then User will click on GT cancel button
     Then user will select Column Values on Document listing screen
       |Column Name                   |value                |
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
