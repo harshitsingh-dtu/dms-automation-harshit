@@ -38,8 +38,8 @@ public class AlternateLegalEntityPageObject extends PageObject {
     private WebElementFacade AlternateLegalEntityScreen;
     @FindBy(xpath = "//*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = 'organisation information']")
     private WebElementFacade OrganisationInformation;
-    @FindBy(xpath = "(//*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = 'versions'])[1]")
-    private WebElementFacade VersionButton;
+    @FindBy(xpath = "(//*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = 'versions'])[2]")
+    private WebElementFacade VersionButton;//*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = 'versions'])[1]
     @FindBy(xpath = "//*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = 'add new']")
     private WebElementFacade AddNewButton;
     @FindBy(xpath = "//input[@placeholder='Enter New Alternate name']")

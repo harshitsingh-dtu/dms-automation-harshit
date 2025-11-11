@@ -6,6 +6,10 @@ Feature: Workflow for Create and Cancel Document FrameWork
   @TC=6737 @TC=6738 @TC=6739
   Scenario: Verify the screen of Approval workflow for DN
     Given User is on Document Framework Page
+#    And User select the LEIs
+#      | Prime Broker 1   |  3G Fund, L.P.                          |
+#      | EB 1             |  OSTTRA INDIA SERVICES PRIVATE LIMITED  |
+#    And User checks if Document already exists
     And Click on create New Document Framework button
     Then User select acting as
       | Acting As |

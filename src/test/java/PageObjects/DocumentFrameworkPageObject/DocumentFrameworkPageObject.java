@@ -458,11 +458,11 @@ public class DocumentFrameworkPageObject extends PageObject {
             if (find(By.xpath("//div[@class='dragBox']//div[contains(text(),'" + participant + "')]")).isDisplayed()) {
                 WebElementFacade source = find(By.xpath("//div[@class='dragBox']//div[contains(text(),'" + participant + "')]"));
                 WebElementFacade destination = find(By.xpath("(//td[text()='" + documentation + "']/following-sibling::td/div[@class='cell-container']/div[@class='drag-over'])[" + Approvalsequence + "]"));
-                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                withAction().pause(Duration.ofSeconds(5)).build().perform();
                 getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", destination);
-                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                withAction().pause(Duration.ofSeconds(5)).build().perform();
                 withAction().clickAndHold(source).moveToElement(destination).release().build().perform();
-                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                withAction().pause(Duration.ofSeconds(5)).build().perform();
             }
         }
     }
@@ -490,7 +490,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     }
 
     public boolean ValidateErrorMessage(String errMessage) {
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+//        withAction().pause(Duration.ofSeconds(1)).build().perform();
         WebElementFacade documentActionColumn = find(By.xpath("//*[contains(text(),'" + errMessage + "')]"));
         return documentActionColumn.isDisplayed();
     }

@@ -137,6 +137,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     }
     @And("User validates the message")
     public void Validate_Error_Message(String errMessage){
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.ValidateErrorMessage(errMessage));
     }
 

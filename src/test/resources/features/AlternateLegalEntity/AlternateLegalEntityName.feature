@@ -24,11 +24,11 @@ Scenario: Validate the approval agreement Screen Elements
       | Data                |
       | LEI                 |
       | BNP PARIBAS         |
-      | 2763TSAJ0VP4CVMFM028|
+      | R0MUWSFPU8MPRO8K5P83|
     Then User clicks on versions button
     And User validates data
       | Data               |
-      |2763TSAJ0VP4CVMFM028|
+      |R0MUWSFPU8MPRO8K5P83|
 
   @TC-7897 @TC-7900
   Scenario: Verify User is able to update the name of the org
@@ -160,7 +160,7 @@ Scenario: Validate the approval agreement Screen Elements
 
   @TC-7913
   Scenario: Verify that approval matrix listing should use latest alternate organisation name
-    Given User is on the create approval matrix screen
+    Given User is on the create approvali matrix screen
     Then User enter the org value on create approval matrix screen
       |organisation name|
       |Testing LEI      |
@@ -219,7 +219,7 @@ Scenario: Validate the approval agreement Screen Elements
     Then User click on Add new button
     And User enters new Alternate name and Comments
       |New Alternate Name|Comments        |
-      |Ngarro            | Resetting Data |
+      |testing            | Resetting Data |
     Then Clicks on Submit Button
     Then User validates text is visible
       |Text                      |

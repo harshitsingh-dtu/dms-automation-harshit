@@ -1,4 +1,4 @@
-@Regression @BasicFiltering
+@Regression @Basic123
 Feature: Workflow for Basic filtering of Document page
 
   @TC=1673
