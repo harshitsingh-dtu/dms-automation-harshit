@@ -36,7 +36,7 @@ Scenario: Validate the approval agreement Screen Elements
     Then Validate User is on Alternate Legal Entity names Screen
     Then User searches for the LEI in the search bar
       |update screen search lei   |
-      |Ngarro                     |
+      |Bank BTB                     |
     Then User clicks on update button
     Then User clicks on versions button
     Then User click on Add new button
@@ -160,7 +160,7 @@ Scenario: Validate the approval agreement Screen Elements
 
   @TC-7913
   Scenario: Verify that approval matrix listing should use latest alternate organisation name
-    Given User is on the create approvali matrix screen
+    Given User is on the create approval matrix screen
     Then User enter the org value on create approval matrix screen
       |organisation name|
       |Testing LEI      |

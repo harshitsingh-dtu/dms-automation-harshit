@@ -37,7 +37,7 @@ Feature: Workflow of Currency group update screen
       |currency list|
       |AUD-DKK|
       |USD-SEK|
-      |GPB-OMR|
+      |GBP-OMR|
     And User will submit the changes
     Then User will check the notification for create currency group
 
