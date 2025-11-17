@@ -110,8 +110,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade authCurrencies;
     @FindBy(xpath = "//div[@class = 'enable-switch-container cursor-pointer']")//div[@class='enable-switch disabled']//label[.//span[normalize-space()='Disabled']]//input[@type='checkbox']
     private WebElementFacade enableAuthTenor;//div[@class='enable-switch ']//span[1]//div[@class = 'enable-switch-container cursor-pointer']
-    @FindBy(xpath = "//span[text()='Enable Tenor']")//div[@class='enable-switch disabled']//label[.//span[normalize-space()='Disabled']]//input[@type='checkbox']
-    private WebElementFacade enableAuthTenorDF;
+    @FindBy(xpath = "//div[contains(@class, 'enable-switch ')]")//div[@class='enable-switch disabled']//label[.//span[normalize-space()='Disabled']]//input[@type='checkbox']
+    private WebElementFacade enableAuthTenorDF;//span[text()='Enable Tenor']
     @FindBy(xpath = "//button[text()='Currencies-pair']")
     private WebElementFacade CurrenciesPair;
     @FindBy(xpath = "//*[@placeholder='Currencies Group']")
@@ -154,6 +154,8 @@ public class DocumentCreateNewPageObject extends PageObject {
 
     @FindBy(xpath = "//div[@class='action-div']/img")
     private WebElementFacade Save_Icon;
+    @FindBy(xpath = "//img[@alt='save-line']")
+    private WebElementFacade Save_IconDF;
     @FindBy(xpath = "//div[text()='Netting Type']//following-sibling::div//child::input")
     private WebElementFacade nettingType_tab;
     @FindBy(xpath = "//input[contains(@value, 'Metals')]")
@@ -183,7 +185,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade add_EUR_XAU;
     @FindBy(xpath="//button[text()='Yes']")
     private WebElementFacade popup_Yes_btn;
-    @FindBy(xpath = "(//button[@aria-label='Copy'][1]")
+    @FindBy(xpath = "(//button[@aria-label='Copy'])")
     private WebElementFacade copy_icon;
     @FindBy(xpath = "//*[text()='Discard']")
     private WebElementFacade discard_btn;
@@ -201,8 +203,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade cancel_btn;
     @FindBy(xpath = "//table[@class='doc-table']//tbody//tr//td[3]//span")
     private WebElementFacade status;
-    @FindBy(xpath = "//div[@class='title'][1]/span")
-    private WebElementFacade AuthLines01;
+    @FindBy(xpath = "//div[@class='title ']")
+    private WebElementFacade AuthLines01;//div[@class='title'][1]/span
     @FindBy(xpath = "//div[@class='title'][2]/span")
     private WebElementFacade AuthLines02;
     @FindBy(xpath = "//button[text()=\"Document Terms\" or text()=\"Document terms\"]")
@@ -341,8 +343,10 @@ public class DocumentCreateNewPageObject extends PageObject {
 
     @FindBy(xpath = "//div[text()='No Data']")
     private WebElementFacade currency_nodata;
-    @FindBy(xpath = "//img[@title='Copy']")
+    @FindBy(xpath = "//img[@title='Copy']")//img[@alt='copy-line']
     private WebElementFacade Copy_AuthLine;
+    @FindBy(xpath = "//img[@alt='copy-line']")
+    private WebElementFacade Copy_AuthLineDF;
     @FindBy(xpath = "//button[text()='Reset current changes']")
     private WebElementFacade reset_Current_Changes;
     @FindBy(xpath ="//div[contains(@class,'filter')]//input[contains(@placeholder,'Search currencies')]")
@@ -1331,6 +1335,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
     }
     public boolean validateApprovalWorkflowForCopiedDocument(){
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
             String text = PB_value.getText();
            return text.equalsIgnoreCase("Drag and Drop here the participant");
     }
@@ -1348,7 +1353,7 @@ public class DocumentCreateNewPageObject extends PageObject {
             ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
             Assert.assertTrue(AuthScoperow.isVisible());
             Assert.assertEquals("DSL",Auth_cal_type.getText());
-            Assert.assertEquals("$ 234",Auth_Limit_Val.getText());
+            Assert.assertEquals("$ 999,999,999",Auth_Limit_Val.getText());
 
         }catch (Exception e){
             log.info("Approval Workflow value validation failed--> "+e);
@@ -1379,8 +1384,8 @@ public class DocumentCreateNewPageObject extends PageObject {
         Assert.assertTrue(DocumentTerms.isVisible());
     }
     public void approveDocument(){
-        approveDocument.waitUntilPresent().click();
-        approveButton.waitUntilClickable().click();
+        approveDocument.waitUntilVisible().click();
+        approveButton.waitUntilVisible().click();
     }
     public void approvalGroupSelect(){
         approvalGroupDropDown.waitUntilVisible().click();

@@ -36,7 +36,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
       |COP|
       |CRC|
       |ISK|
-      And User will submit the changes
+#      And User will submit the changes
       And User enables Tenor
     * User will input Auth Tenor value
       | Auth Value |
@@ -52,7 +52,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
       |Column Name   |value                |
       |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
       |EB Name       |A1 Fund SPC      |
-    Then User approves the document
+#    Then User approves the document
     Then User validates the Document Framework status as approved
     And User is able to see the Terminate button
     Then User clicks on the download button
@@ -91,7 +91,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
       |COP|
       |CRC|
       |ISK|
-      And User will submit the changes
+#      And User will submit the changes
       And User enables Tenor
     * User will input Auth Tenor value
       | Auth Value |

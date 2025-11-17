@@ -32,7 +32,7 @@ Feature: Edit/Copy/Delete Auth Lines in an EDN
       | 8         |
     Then User clicks on Save As Draft button
     Then User validates the message
-      |Duplicate authorisation lines for|
+      |Duplicate authorization lines for Bullion Bullion Vanilla Options products. |
     Then User deletes the copied line and validate the same
 
 @TC=6864 @TC=6865 @TC=6869 @TC=6989 @TC=6988 @TC=6977 @TC=7284 @TC=7026 @TC=7033

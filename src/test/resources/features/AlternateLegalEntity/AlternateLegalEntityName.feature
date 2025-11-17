@@ -219,7 +219,7 @@ Scenario: Validate the approval agreement Screen Elements
     Then User click on Add new button
     And User enters new Alternate name and Comments
       |New Alternate Name|Comments        |
-      |testing            | Resetting Data |
+      |Bank BTB            | Resetting Data |
     Then Clicks on Submit Button
     Then User validates text is visible
       |Text                      |

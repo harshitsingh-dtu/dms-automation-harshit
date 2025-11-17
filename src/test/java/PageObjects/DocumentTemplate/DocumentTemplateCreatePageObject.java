@@ -8,10 +8,7 @@ import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.NoSuchElementException;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
@@ -19,8 +16,13 @@ import org.openqa.selenium.WebElement;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import java.util.List;
+import org.junit.Assert;
 
 @Slf4j
 @Data
@@ -73,6 +75,8 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     private WebElementFacade duration_schedule;
     @FindBy(xpath = "//div[text()='Immediate']")//input[@value='Immediate']
     private WebElementFacade EnforcementRule_immediate;//div[text()='Immediate']
+    @FindBy(xpath = "//input[@value='Immediate']")
+    private WebElementFacade EnforcementRule_immediate_DF;//div[text()='Immediate']
     @FindBy(xpath = "//p[@data-placeholder='Type or paste your content here!']")
     private WebElementFacade Ck_editor;
     @FindBy(xpath = "//button[text()=\"Submit\"]")
@@ -279,6 +283,17 @@ public class DocumentTemplateCreatePageObject extends PageObject {
             log.error("Element does not exist "+e);
         }
     }
+
+    public void verifySingleImmediateInputIsPresentAndVisible() {
+        List<WebElement> immediateElements = getDriver().findElements(By.xpath("//label[text()='Immediate']"));
+        if (immediateElements.size() == 3) {
+            Assert.assertTrue("Error: The 'Immediate' label was found, but it is NOT visible.", immediateElements.get(0).isDisplayed());
+        } else {
+            Assert.fail(
+                    "Error: Expected exactly 3 'Immediate' label, but found " + immediateElements.size());
+        }
+    }
+
     public void typeinto_fornewdocument(){
         try{
             fornewdocument_immediate.waitUntilClickable().click();

@@ -10,8 +10,11 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 
 import java.time.Duration;
+import java.util.List;
 
 public class DocumentTemplateCreateStep extends PageObject {
     DocumentPageObject documentPageObject;
@@ -71,8 +74,14 @@ public class DocumentTemplateCreateStep extends PageObject {
     }
     @When("^User validates the enforcement data as immediate$")
     public void validates_enforcement_data_immediate() {
-        Assert.assertTrue(documentTemplateCreatePageObject.getEnforcementRule_immediate().isVisible());
+        Assert.assertTrue(documentTemplateCreatePageObject.getEnforcementRule_immediate_DF().isVisible());
     }
+
+    @Then("^User validates the enforcement data as immediate in DF$")
+    public void validates_enforcement_data_immediate_in_DF() {
+    documentTemplateCreatePageObject.verifySingleImmediateInputIsPresentAndVisible();
+    }
+
     @And("^User will fill the required enforcement rules and click next$")
     public void user_will_fill_the_required_enforcement_rules_and_click_next() {
         documentTemplateCreatePageObject.typeinto_fornewdocument();

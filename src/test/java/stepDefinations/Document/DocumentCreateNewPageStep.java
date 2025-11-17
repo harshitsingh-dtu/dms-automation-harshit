@@ -461,7 +461,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User enables Tenor")
     public void user_will_enable_tenor() {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
-        documentCreateNewPageObject.getEnableAuthTenorDF().waitUntilEnabled().click();
+        documentCreateNewPageObject.getEnableAuthTenorDF().click();
     }
 
     @Then("User will edit Auth Tenor value")
@@ -492,8 +492,15 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User clicks on copy icon for lines to be copied")
     public void user_copy_AuthLines() {
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getCopy_AuthLine());
         documentCreateNewPageObject.getCopy_AuthLine().waitUntilVisible().click();
     }
+    @Then("User clicks on copy icon for lines to be copied for DF")
+    public void user_copy_AuthLines_DF() {
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getCopy_AuthLineDF());
+        documentCreateNewPageObject.getCopy_AuthLineDF().waitUntilVisible().click();
+    }
+
     @Then("User clicks on Reset Current Changes button")
     public void click_on_Reset_Current_Changes() {
         documentCreateNewPageObject.getReset_Current_Changes().waitUntilVisible().click();
@@ -605,11 +612,16 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User enters values in Copied limit line")
     public void user_enters_values_in_copied_line(DataTable table) {
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getCopy_AuthLineDF());
         documentCreateNewPageObject.copyLimitLine(table);
     }
     @Then("User click on save icon for limit line")
     public void click_On_Save_Icon() {
         documentCreateNewPageObject.getSave_Icon().click();
+    }
+    @Then("User click on save icon for limit line for DF")
+    public void click_On_Save_IconDF() {
+        documentCreateNewPageObject.getSave_IconDF().click();
     }
     @And("User validates General Terms saved successfully is displayed")
     public void GeneralTermsNotification(){
@@ -765,6 +777,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User approves the document")
     public void user_approves_document() {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         documentCreateNewPageObject.approveDocument();
     }
 

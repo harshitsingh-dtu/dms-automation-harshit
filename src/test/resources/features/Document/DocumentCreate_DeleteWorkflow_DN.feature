@@ -107,7 +107,7 @@ Feature: Workflow for Delete Document
       | Asset Class | Product Family | Product |
       | FX          | Exotic Options | Asian  |
     And User clicks on Add Auth Line
-    Then User enables Tenor
+    Then User clicks on "Disabled"
     And Click on DN Edit currencies
     And User will search for the currency deselect and select them
       |currency list|

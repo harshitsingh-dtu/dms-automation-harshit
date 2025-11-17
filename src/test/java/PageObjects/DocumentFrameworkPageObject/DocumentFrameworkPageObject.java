@@ -373,7 +373,7 @@ public class DocumentFrameworkPageObject extends PageObject {
         //approvalWorkflowForDF_btn.waitUntilPresent();
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", approvalSeq1);
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-20)");
-        act.dragAndDrop(PB1_participant, approvalSeq1);
+        act.dragAndDrop(PB1_participant, approvalSeq1).build().perform();
         act.pause(Duration.ofSeconds(5)).build().perform();
     }
 

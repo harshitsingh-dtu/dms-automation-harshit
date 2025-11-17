@@ -172,6 +172,7 @@ public class ApiIntegrationPageObject extends PageObject {
                     .addHeader("Userroles", USER_ROLES)
 //                    .addHeader("Cookie", getCookies())
                     .build();
+            System.out.println("Response Body: " + USER_ROLES);
             return client.newCall(request).execute();
         }
         catch (Exception e)
