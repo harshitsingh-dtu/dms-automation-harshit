@@ -30,7 +30,39 @@ public class AddNewProductGroupPageStep extends PageObject {
         productGroupAddNewPageObject.clickAddNewProductGroup_AddProduct(table);
         productGroupAddNewPageObject.getDrop_down_Close().click();
     }
+    @Then("User clicks select All in Auth Scope Product Family")
+    public void selectAllAuthScope_ProductFamily(DataTable table) {
+        productGroupAddNewPageObject.clickAddNewProductGroup_AddAssetClass(table);
+        productGroupAddNewPageObject.clickSelectAllProductFamily();
+        productGroupAddNewPageObject.clickAddNewProductGroup_AddProduct(table);
+        productGroupAddNewPageObject.getDrop_down_Close().click();
+    }
+    @Then("User clicks select All in Auth Scope Product")
+    public void selectAllAuthScope_Product(DataTable table) {
+        productGroupAddNewPageObject.clickAddNewProductGroup_AddAssetClass(table);
+        productGroupAddNewPageObject.clickSelectAllProductFamily();
+        productGroupAddNewPageObject.clickSelectAllProduct();
+        productGroupAddNewPageObject.getDrop_down_Close().click();
+    }
+    @Then("User DeSelects all currencies and validate")
+    public void DeSelect_AuthScope_selectAllandValidate() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        productGroupAddNewPageObject.getProductFamilyValueDropDown().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        productGroupAddNewPageObject.getSelectAllProductFamilyCheckbox().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(productGroupAddNewPageObject.getSelectProductFamily().isDisplayed());
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
 
+    @Then("User validates all Product Families should be selected")
+    public void Validate_AuthScope_SelectAll() {
+       Assert.assertEquals("Cash +3",productGroupAddNewPageObject.validateSelectAllProductFamily());
+    }
+    @Then("User validates all Products should be selected")
+    public void Validate_AuthScope_SelectAll_Products() {
+        Assert.assertEquals("Future +22",productGroupAddNewPageObject.validateSelectAllProductFamily());
+    }
     @Then("User deletes the auth Lines")
     public void DeleteAuthLines(DataTable table) {
         productGroupAddNewPageObject.DeleteAuthLine(table);

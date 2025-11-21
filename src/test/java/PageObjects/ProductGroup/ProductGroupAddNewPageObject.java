@@ -86,7 +86,18 @@ public class ProductGroupAddNewPageObject extends PageObject {
     private WebElementFacade NoOptions;
     @FindBy(xpath = "//*[text()='Yes']")
     private WebElementFacade YesButton;
-
+    @FindBy(xpath = "//button[@title='Close']")
+    private WebElementFacade closeDropDown;
+    @FindBy(xpath = "//div[@role='presentation']//*[text()='Select All']")
+    private WebElementFacade selectAllProductFamilyCheckbox;
+    @FindBy(xpath = "//*[@class='auth-child']//div[3]")
+    private WebElementFacade ProductFamilyValueDropDown;
+    @FindBy(xpath = "(//*[@class='selected-values-container'])[1]")
+    private WebElementFacade selectAllProductFamilyValue;
+    @FindBy(xpath = "//div[@role='presentation']//*[text()='Select All']")
+    private List<WebElementFacade> selectAllProductCheckbox;
+    
+    
     public void clickProductGroupSearch_bar(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -102,27 +113,58 @@ public class ProductGroupAddNewPageObject extends PageObject {
     }
     public void clickAddNewProductGroup_AddAssetClass(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
+            for (Map<String, String> row : data) {
             ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, 0)");
             SelectAssetClass.waitUntilClickable().click();
-            act.moveToElement(SelectAssetClass).click().sendKeys(dataTable.get("Asset Class")).pause(Duration.ofSeconds(2)).build().perform();
+            act.moveToElement(SelectAssetClass).click().sendKeys(row.get("Asset Class")).pause(Duration.ofSeconds(2)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
-        } catch (Exception e) {
+        }
+        }
+        catch (Exception e) {
             log.error("Unable to add Product Group-->" + e);
             Assert.fail();
         }
     }
-    public void clickAddNewProductGroup_AddProductFamily(DataTable table) {
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+    public void clickSelectAllProductFamily() {
         try {
             SelectProductFamily.waitUntilClickable().click();
-            act.moveToElement(SelectProductFamily).click().sendKeys(dataTable.get("Product Family")).pause(Duration.ofSeconds(2)).build().perform();
-            act.sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            selectAllProductFamilyCheckbox.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            closeDropDown.click();
         } catch (Exception e) {
+            log.error("Unable to add selectAll-->" + e);
+            Assert.fail();
+        }
+    }
+    public void clickSelectAllProduct() {
+        try {
+            SelectProduct.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            for(WebElementFacade selectAll:selectAllProductCheckbox)
+            {
+                selectAll.waitUntilVisible().click();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+            }
+            closeDropDown.click();
+        } catch (Exception e) {
+            log.error("Unable to add selectAll-->" + e);
+            Assert.fail();
+        }
+    }
+    public String validateSelectAllProductFamily() {
+        return selectAllProductFamilyValue.getText().replace("\n","");
+    }
+    public void clickAddNewProductGroup_AddProductFamily(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        try {
+            for (Map<String, String> row : data) {
+                SelectProductFamily.waitUntilClickable().click();
+                act.moveToElement(SelectProductFamily).click().sendKeys(row.get("Product Family")).pause(Duration.ofSeconds(2)).build().perform();
+                act.sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            }
+        }catch (Exception e) {
             log.error("Unable to add Product Group-->" + e);
             Assert.fail();
         }
