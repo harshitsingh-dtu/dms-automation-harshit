@@ -142,6 +142,8 @@ public class DocumentCountPageObject extends PageObject {
     private WebElementFacade docStatus;
     @FindBy(xpath = "//*[@id=\"scroll-container\"]/div/table/tbody/tr/td[1]")
     private WebElementFacade documentId;
+    @FindBy(xpath = "(//*[@id=\"scroll-container\"]/div/table/tbody/tr/td[1])[1]")
+    private WebElementFacade documentIdDFDoc;
     @FindBy(xpath = "//*[@id=\"scroll-container\"]/div/table/tbody/tr/td[2]")
     private WebElementFacade documentVerID;
 
@@ -200,6 +202,17 @@ public class DocumentCountPageObject extends PageObject {
         Assert.assertEquals(documentId.getText(),documentID);
         Assert.assertEquals(documentVerID.getText(),documentVersion);
     }
+
+    public void checkDocIDAndVersionDFDoc() {
+        String documentID = documentIdDFDoc.getText();
+        String documentVersion = documentVerID.getText();
+        searchDocumentId.sendKeys(documentID);
+        searchDocumentVerID.sendKeys(documentVersion);
+        act.pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertEquals(documentId.getText(),documentID);
+        Assert.assertEquals(documentVerID.getText(),documentVersion);
+    }
+
 
     public void selectActing() {
         withAction().moveToElement(actingAs).click().sendKeys(Keys.ENTER).pause(Duration.ofSeconds(5)).build().perform();

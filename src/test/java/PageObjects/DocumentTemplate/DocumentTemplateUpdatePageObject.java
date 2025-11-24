@@ -10,6 +10,8 @@ import net.serenitybdd.core.pages.WebElementFacade;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.junit.Assert;
+import org.openqa.selenium.WebElement;
+
 import java.time.Duration;
 import java.time.LocalDate;
 import java.util.HashMap;
@@ -236,7 +238,8 @@ public class DocumentTemplateUpdatePageObject extends PageObject {
         documenttemplateapproval.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         List<WebElementFacade> ApprovalWorkflowData = findAll(By.xpath("//div[text()='" + dataTable.get("Approval Workflow") + "']"));
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", ApprovalWorkflowData);
+        WebElement targetElement = getDriver().findElement(By.xpath("//p[text()='Approval Workflow']"));
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", targetElement);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         if(!ApprovalWorkflowData.isEmpty())
         {

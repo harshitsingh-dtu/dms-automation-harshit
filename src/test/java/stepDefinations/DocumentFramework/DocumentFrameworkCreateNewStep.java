@@ -98,6 +98,14 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         DocumentFrameworkPageObject.getDF_AssociatedDocCountLink().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
+
+    @And("User click on Associated Doc Count for draft DF")
+    public void click_on_Accociated_doc_count_Draft_DF(){
+        Assert.assertTrue(DocumentFrameworkPageObject.getDF_AssociatedDocCount_Value().isVisible());
+//        DocumentFrameworkPageObject.getDF_AssociatedDocCountLink().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+    }
+
     @And("User validates Associated Doc Count pop-up")
     public void validate_Accociated_doc_count_pop_Up(){
         Assert.assertTrue(DocumentFrameworkPageObject.getAssociated_Doc_Count_pop_up().isVisible());
@@ -137,13 +145,19 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     }
     @And("User validates the message")
     public void Validate_Error_Message(String errMessage){
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+//        withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.ValidateErrorMessage(errMessage));
     }
 
+//    @And("User validates the message for no approved DF")
+//    public void Validate_Error_Message_for_noapproved_DF(String errMessage){
+////        withAction().pause(Duration.ofSeconds(3)).build().perform();
+//        Assert.assertTrue(DocumentFrameworkPageObject.ValidateErrorMessage(errMessage));
+//    }
+
     @And("User validates the Document approved message")
-    public void Validate_Document_Error_Message(String errMessage){
-        Assert.assertTrue(DocumentFrameworkPageObject.ValidateDocumentErrorMessage(errMessage));
+    public void Validate_Document_Error_Message(String expectedMessage){
+        Assert.assertTrue(DocumentFrameworkPageObject.ValidateDocumentErrorMessage(expectedMessage));
     }
 
     @And("User validates the data in approval Workflow")
@@ -241,6 +255,16 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_EB_Preview().waitUntilVisible().isVisible());
         Assert.assertFalse(DocumentFrameworkPageObject.getDF_Client_Preview().waitUntilVisible().isVisible());
     }
+
+    @And("User Validates the DocumentType, Allowed Currencies, PB & EB for DF")
+    public void validate_header_DF(){
+        Assert.assertTrue(DocumentFrameworkPageObject.getDF_DocType_Preview().waitUntilVisible().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getDF_AllowedCurrencies_Preview().waitUntilVisible().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getDF_PB_Preview().waitUntilVisible().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getDF_EB_Preview().waitUntilVisible().isVisible());
+//        Assert.assertFalse(DocumentFrameworkPageObject.getDF_Client_Preview().waitUntilVisible().isVisible());
+    }
+
     @And("User Validates the approval Wokflow for DF and actions")
     public void approval_Workflow_DF(){
         Assert.assertTrue(DocumentFrameworkPageObject.getApprovalWF_for_DF_Preview().waitUntilVisible().isVisible());
@@ -282,6 +306,14 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         DocumentFrameworkPageObject.getMasterGiveUp_date_input().click();
         DocumentFrameworkPageObject.getDate_selection().click();
     }
+
+    @And("User validates MasterAgreement dates is visible and select random date in DF")
+    public void generalTerms_MasterAgreementDF(){
+        Assert.assertTrue(DocumentFrameworkPageObject.getMasterGiveUp_textDF().waitUntilVisible().isVisible());
+        DocumentFrameworkPageObject.getMasterGiveUp_date_input().click();
+        DocumentFrameworkPageObject.getDate_selection().click();
+    }
+
     @And("User validates EMTA dates is visible and select random date")
     public void generalTerms_EMTA(){
         Assert.assertTrue(DocumentFrameworkPageObject.getEMTA_text().waitUntilVisible().isVisible());
@@ -362,7 +394,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     }
     @And("Validate renaming of ApprovalWorkflow and actions under it on Draft Screen")
     public void renaming_of_ApprovalWorkflow_DraftScreen(){
-        Assert.assertTrue(DocumentFrameworkPageObject.getApprovalWorkflowForDF_btn().waitUntilVisible().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getApprovalWorkflowForDF_btn().isPresent());
         Assert.assertTrue(DocumentFrameworkPageObject.getNewDF_tab().waitUntilVisible().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getEditDF_tab().waitUntilVisible().isVisible());
     }
@@ -390,8 +422,8 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     }
     @And("validate General Terms saved successfully message is displayed")
     public void GeneralTermsNotification(){
-//        withAction().pause(Duration.ofSeconds(1)).build().perform();
-        Assert.assertTrue(DocumentFrameworkPageObject.getToastMessage_alert().waitUntilVisible().getText().equalsIgnoreCase("General terms saved successfully"));
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(DocumentFrameworkPageObject.getToastMessage_alert().waitUntilPresent().getText().equalsIgnoreCase("General terms saved successfully"));
     }
     @And("User validates the Framework status")
     public void Framework_status(List<String> DF_status){

@@ -34,6 +34,12 @@ public class DocumentCountNewStep extends PageObject {
     public void validateDocumentIDVersionIDSearchBoxInAssociatedDocument() {
         documentCountPageObject.checkDocIDAndVersion();
     }
+
+    @Then("Validate document ID & version ID search box in Associated Document on DF")
+    public void validateDocumentIDVersionIDSearchBoxInAssociatedDocumentonDF() {
+        documentCountPageObject.checkDocIDAndVersionDFDoc();
+    }
+
     @And("User clicks on document version then associated document")
     public void userClicksOnDocumentVersionThenAssociatedDocument() {
         documentCountPageObject.getVersionID().click();

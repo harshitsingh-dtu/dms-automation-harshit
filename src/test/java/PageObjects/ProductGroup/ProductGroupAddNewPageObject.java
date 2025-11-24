@@ -50,12 +50,16 @@ public class ProductGroupAddNewPageObject extends PageObject {
     private WebElementFacade Currency_pair;
     @FindBy(xpath = "//button[text()='Currencies pair']")
     private WebElementFacade Currency_pair_InFilter;
+    @FindBy(xpath = "//button[text()='Currencies-pair']")
+    private WebElementFacade Currency_pair_InFilterDF;
     @FindBy(xpath = "//button[text()='Currencies']")
     private WebElementFacade CurrenciesButton;
     @FindBy(xpath = "(//*[@placeholder='Search currencies'])[1]")
     private WebElementFacade Search_currency;
     @FindBy(xpath = "//div[@class='card ']/span")
     private WebElementFacade Add_Currency;
+    @FindBy(xpath = "//button[@class='card  ']")
+    private WebElementFacade Add_CurrencyDF;
 
     @FindBy(xpath = "//div[@class='enable-switch-container cursor-pointer']")
     private List<WebElementFacade> Enable_AuthButton;
@@ -190,6 +194,15 @@ public class ProductGroupAddNewPageObject extends PageObject {
         act.moveToElement(Search_currency).click().sendKeys(dataTable.get("Currencies")).pause(Duration.ofSeconds(2)).build().perform();
         Add_Currency.waitUntilVisible().click();
     }
+
+    public void addCurrencyPairDF(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        act.moveToElement(Search_currency).click().sendKeys(dataTable.get("Currencies-pair")).pause(Duration.ofSeconds(5)).build().perform();
+        Add_CurrencyDF.waitUntilClickable().click();
+    }
+
 
     public String windowPeriodTab(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);

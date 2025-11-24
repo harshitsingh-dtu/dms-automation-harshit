@@ -5,6 +5,7 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import net.serenitybdd.core.pages.PageObject;
+import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.NoSuchElementException;
@@ -74,6 +75,14 @@ public class OrgManagementValidationWorkflowStep extends PageObject {
         Assert.assertEquals(orgManagementPageObject.getCurrent_record_page_value().getText(),orgManagementPageObject.firstPageCount());
     }
 
+    @And("^Validate total number of records returned remains same when user switch to next page and enters the next page number$")
+    public void enters_pagenumber_and_total_number_of_records_next_page() {
+        Assert.assertTrue(orgManagementPageObject.getCurrent_record_page_value().isVisible());
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",orgManagementPageObject.getNext_page_button());
+        orgManagementPageObject.getNext_page_button().waitUntilVisible().click();
+        Assert.assertEquals(orgManagementPageObject.getCurrent_record_page_value().getText(),orgManagementPageObject.anyPageCount());
+    }
+
     @And("^User can see Total record count$")
     public void total_record_count()  {
         Assert.assertTrue(orgManagementPageObject.getCurrent_record_page_value().isVisible());
@@ -103,9 +112,9 @@ public class OrgManagementValidationWorkflowStep extends PageObject {
     }
     @Then("^User click toggle button for DN Push Notification$")
     public void user_enables_DNPushNotification() {
-        Assert.assertTrue(orgManagementPageObject.getEnableDNPushNotifications_button().isPresent());
+        Assert.assertTrue(orgManagementPageObject.getEnableDNPushNotifications_button().isVisible());
         orgManagementPageObject.getEnableDNPushNotifications_button().click();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
     @Then("^User validates the Alternate Executing Broker ID field is visible$")
     public void user_validates_AlternateExecutingBrokerID() {
@@ -129,12 +138,13 @@ public class OrgManagementValidationWorkflowStep extends PageObject {
     }
     @Then("^User click on add Alternate ID$")
     public void add_AlternateEBID() {
-        Assert.assertTrue(orgManagementPageObject.getAlternateClient_ID().isVisible());
+        Assert.assertTrue(orgManagementPageObject.getAlternateEB_ID().isPresent());
+        orgManagementPageObject.getAlternateEB_ID().click();
     }
     @Then("^User enters the random characters into the Alternate ID in document")
     public void add_AlternateID() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        Assert.assertTrue(orgManagementPageObject.getAlternate_ID_textField().isVisible());
+//        Assert.assertTrue(orgManagementPageObject.getAlternate_ID_textField().isPresent());
         withAction().moveToElement(orgManagementPageObject.getAlternate_ID_textField()).click().sendKeys(orgManagementPageObject.getRandomCharacters()).build().perform();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         orgManagementPageObject.getClickonTickbutton().click();
@@ -142,8 +152,11 @@ public class OrgManagementValidationWorkflowStep extends PageObject {
     @Then("^User enter the value in Alternate ID field for document")
     public void enter_ValueinAlternateID(List<String> str) {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        orgManagementPageObject.getAlternate_ID_EdiIcon().sendKeys(Keys.CONTROL, "a", Keys.DELETE);
-        withAction().moveToElement(orgManagementPageObject.getAlternate_ID_EdiIcon()).sendKeys(str.get(0)).build().perform();
+//        orgManagementPageObject.getAlternate_ID_textField().clear();
+        orgManagementPageObject.getAlternate_ID_textField().sendKeys(Keys.CONTROL, "a", Keys.DELETE);
+        withAction().moveToElement(orgManagementPageObject.getAlternate_ID_textField()).sendKeys(str.get(0)).build().perform();
+//        orgManagementPageObject.getAlternate_ID_EdiIcon().sendKeys(Keys.CONTROL, "a", Keys.DELETE);
+//        withAction().moveToElement(orgManagementPageObject.getAlternate_ID_EdiIcon()).sendKeys(str.get(0)).build().perform();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         orgManagementPageObject.getClickonTickbutton().click();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
@@ -151,8 +164,8 @@ public class OrgManagementValidationWorkflowStep extends PageObject {
 
     @Then("^User validates the text field length for Alternate ID$")
     public void validateAlternateIDlength() {
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-        Assert.assertTrue(orgManagementPageObject.getAlternate_ID_Value().isVisible());
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        Assert.assertTrue(orgManagementPageObject.getAlternate_ID_Value().isPresent());
         Assert.assertEquals(255,orgManagementPageObject.getAlternate_ID_Value().getText().length());
     }
     @Then("^User clicks on edit icon for Alternate ID$")

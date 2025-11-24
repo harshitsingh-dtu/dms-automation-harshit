@@ -42,8 +42,10 @@ public class ProductGroupUpdatePageObject extends PageObject {
     private WebElementFacade ExpandAll_btn;
     @FindBy(xpath = "//*[text()='Collapse All']")
     private WebElementFacade CollapseAll_btn;
-    @FindBy(xpath = "//img[@title='Delete']")
-    private WebElementFacade Delete_icon;
+    @FindBy(xpath = "//img[@title='Delete']")//img[@alt='Delete']
+    private WebElementFacade Delete_icon;//img[@alt='Delete']
+    @FindBy(xpath = "//img[@alt='Delete']")
+    private WebElementFacade Delete_iconDF;
     @FindBy(xpath = "//div[@class='cross-icon delete']")
     private WebElementFacade PG_Delete_btn;
     @FindBy(xpath = "//div[text()='There should be atleast one line to create this product group.']")
@@ -153,8 +155,13 @@ public class ProductGroupUpdatePageObject extends PageObject {
     public void no_expandAll_btn_Visible(){
         Assert.assertFalse(ExpandAll_btn.isVisible());
     }
+
     public void deleteIcon(){
         Delete_icon.waitUntilClickable().click();
+    }
+
+    public void deleteIconDF(){
+        Delete_iconDF.waitUntilClickable().click();
     }
 
     public boolean checkresult() {

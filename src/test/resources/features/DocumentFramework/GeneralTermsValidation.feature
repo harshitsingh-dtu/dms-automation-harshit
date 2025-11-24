@@ -14,7 +14,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork (Uses MR @DraftDF)
     Then User clicks on Next button
     And User clicks on General Terms Tab
     Then User validates ISDA dates is visible and select random date
-    Then User validates MasterAgreement dates is visible and select random date
+    Then User validates MasterAgreement dates is visible and select random date in DF
     Then User clicks on Save As Draft button
     And validate General Terms saved successfully message is displayed
     Then User validates EMTA dates is visible and select random date
@@ -22,8 +22,10 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork (Uses MR @DraftDF)
     Then User validates EMTA dates is visible and deselect random date
     Then User validates select date is visible
     Then User validates EMTA dates is visible and select random date
-    And User clicks on Next button
+    Then User clicks on Save As Draft button
+#    And User clicks on Next button
     And validate General Terms saved successfully message is displayed
+    And User clicks on Next button
     And User validates Auth Scope is visible
     And Verify and click back button
     And Verify and click back button
@@ -112,6 +114,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork (Uses MR @DraftDF)
     And User validates the message
       |General terms saved successfully|
     Then User will click on GT cancel button
+    Then User refreshes the browser
     Then user will select Column Values on Document listing screen
       |Column Name                   |value                |
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED  |

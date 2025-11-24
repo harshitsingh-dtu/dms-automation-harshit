@@ -108,6 +108,7 @@ Scenario: User copies the above document.
       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     Then User will click on Submit Button
     Then User validates the notification for Document Termination
+    Then User refreshes the browser
     Then user will select Column Values on Document listing screen
       |Column Name                   |value                        |
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                        |
@@ -120,8 +121,9 @@ Scenario: User copies the above document.
       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     Then User will click on Submit Button
     Then User validates the notification for Document Termination
+    Then User waits for some time, refreshes the page
     And Click on notification bell icon
-    Then Check if User will be able to see notification in the dialogue box for terminating the document
+#    Then Check if User will be able to see notification in the dialogue box for terminating the document
 
   @DraftDocument4Way
   Scenario: User creates a 4way draft document

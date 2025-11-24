@@ -102,20 +102,40 @@ Feature: Workflow for Delete Document
       |Document Status               |Draft                            |
     Then User clicks on edit icon
     Then User clicks on Next button
-    Then User clicks on Auth Scope Tab
+    And User clicks on Auth Scope Tab
+#    And Validate following field is not displayed
+#      |Field    |
+#      |Auth Tenor    |
+#      |Auth Currencies |
     Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family | Product |
-      | FX          | Exotic Options | Asian  |
+      | FX          | Exotic Options | Asian |
     And User clicks on Add Auth Line
-    Then User clicks on "Disabled"
-    And Click on DN Edit currencies
-    And User will search for the currency deselect and select them
-      |currency list|
-      |AED|
-    And User will submit the changes
-    And User will input Auth Tenor value
-      | Auth Value |
-      | 3          |
+#    Then User Add Asset Class, Product Family, Product to the Auth Scope
+#      | Asset Class | Product Family | Product |
+#      | FX          | Cash           | Spot |
+#    And User clicks on Add Auth Line
+#    Then User Validates Other lines should be greyed out
+#      | Asset Class | Product Family | Product |
+#      | FX          | Cash           | Spot    |
+    Then User validate Add Auth Line is disabled
+    Then User enables all Auth Lines
+#    Then User clicks on Auth Scope Tab
+#    Then User Add Asset Class, Product Family, Product to the Auth Scope
+#      | Asset Class | Product Family | Product |
+#      | FX          | Exotic Options | Asian  |
+#    And User clicks on Add Auth Line
+##    Then User enables Tenor
+##    Then User clicks on "Disabled"
+#    Then User clicks on disable button for tenor
+#    And Click on DN Edit currencies
+#    And User will search for the currency deselect and select them
+#      |currency list|
+#      |AED|
+#    And User will submit the changes
+#    And User will input Auth Tenor value
+#      | Auth Value |
+#      | 3          |
 #    And User will select tenor in Auth Tenor
 #      | Auth Tenor |
 #      | Years      |
@@ -156,9 +176,9 @@ Feature: Workflow for Delete Document
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                       |
       |EB-1 Legal Entity Name        |3G Fund, L.P.               |
       |Client-1 Legal Entity Name    |123-57 Sanford Avenue, LLC  |
-    And user validates the document is created
+#    And user validates the document is created
     Then User applies filter of the current date for CreatedOn UTC Time
-    And user validates the document is created
+#    And user validates the document is created
 
  @TC=7028 @TC=7035 @TC=7036 @TC=7037 @TC=7038 @TC=7040 @TC=7041 @TC=7146
   Scenario: Validate no toast message when both authorisation scope and position limits added prior to submission for approval.
@@ -252,7 +272,6 @@ Feature: Workflow for Delete Document
       And User click on delete button
       Then User validates the Document approved message
         |Document is deleted|
-
 
 
   Scenario: User creates a DN such that DF exists

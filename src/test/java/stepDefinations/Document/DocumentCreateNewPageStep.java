@@ -171,6 +171,14 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         documentCreateNewPageObject.user_select_acting_as(table);
     }
+
+    @Then("User select acting as in DF DN Screen")
+    public void user_select_acting_as_in_DF_DN(DataTable table) {
+        ((JavascriptExecutor)getDriver()).executeScript("window.scrollTo(0, 0)");
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        documentCreateNewPageObject.user_select_acting_as_in_DF_DN(table);
+    }
+
     @When("User select unique parties as Client1,PrimeBroker2")
     public void user_select_parties_as_prime_broker1_client1(DataTable table) {
 //        documentCreateNewPageObject.generateRandomPB1();
@@ -195,7 +203,7 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @When("User select the LEIs")
     public void user_select_LEIs(DataTable table) {
-        documentCreateNewPageObject.selectLEI(table);
+        documentCreateNewPageObject.selectLEIForNotification(table);
     }
     @When("User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2")
     public void user_select_parties_as_prime_broker1_client1_prime_broker2_and_client2(DataTable table) {
@@ -211,7 +219,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User clicks on Next button")
     public void user_clicks_on_next_button() {
         documentCreateNewPageObject.clickNextbtn();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+//        withAction().pause(Duration.ofSeconds(10)).build().perform();
     }
     @Then("User clicks on Cancel button")
     public void user_clicks_on_cancel_button() {
@@ -458,11 +466,41 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_will_input_auth_tenor_value(DataTable table) {
         documentCreateNewPageObject.clickSelectAuthTenorvalue(table);
     }
+
+    @Then("User will input Auth Tenor value Again")
+    public void user_will_input_auth_tenor_value_again(DataTable table) {
+        documentCreateNewPageObject.clickSelectAuthTenorvalueafterSelectingValue(table);
+    }
+
+    @Then("User will clear the Auth Tenor Value in DF")
+    public void user_will_clear_auth_tenor_value_in_DF() {
+        documentCreateNewPageObject.clickClearAuthTenorvalue();
+    }
+
     @Then("User enables Tenor")
     public void user_will_enable_tenor() {
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
-        documentCreateNewPageObject.getEnableAuthTenorDF().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentCreateNewPageObject.getEnableAuthTenorDF());
+//        withAction().moveToElement(documentCreateNewPageObject.getEnableAuthTenorDF()).click().build().perform();
+        documentCreateNewPageObject.getEnableAuthTenorDF().waitUntilPresent().click();
     }
+
+    @Then("User clicks on disable button for tenor")
+    public void user_will_enable_tenor_disablebutton() {
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentCreateNewPageObject.getEnableAuthTenorDF());
+//        withAction().moveToElement(documentCreateNewPageObject.getEnableAuthTenorDF()).click().build().perform();
+        documentCreateNewPageObject.getEnableAuthTenorDF().waitUntilClickable().click();
+    }
+
+    @Then("User clicks on disable button for tenor on DN")
+    public void user_will_enable_tenor_disablebutton_on_DN() {
+//        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentCreateNewPageObject.getEnableAuthTenorDF());
+        withAction().moveToElement(documentCreateNewPageObject.getEnableAuthTenorDF()).click().build().perform();
+//        documentCreateNewPageObject.getEnableAuthTenorDF().waitUntilClickable().click();
+    }
+
 
     @Then("User will edit Auth Tenor value")
     public void user_will_edit_auth_tenor_value(String TenorValue) {
@@ -537,7 +575,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User clicks on edit icon in Auth line")
     public void user_click_on_edit_Auth_line() {
         Assert.assertTrue(documentCreateNewPageObject.getEdit_In_Auth_Line().isVisible());
-        documentCreateNewPageObject.getEdit_In_Auth_Line().click();
+        documentCreateNewPageObject.getEdit_In_Auth_Line().waitUntilVisible().click();
     }
 
     @Then("User validates Auth Scope data")
@@ -913,6 +951,13 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_select_document_filter(DataTable table) {
         documentCreateNewPageObject.selectDocumentStatus(table);
     }
+
+    @When("user will select value for Lifecycle Status filter value")
+    public void user_select_document_filter_for_lifecycleStatus(DataTable table) {
+        documentCreateNewPageObject.selectLifecycleStatus(table);
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+    }
+
     @When("Verify that No Terminate button is visible")
     public void Verify_No_Terminate_Button() {
         Assert.assertFalse(documentCreateNewPageObject.getTerminate_btn().isVisible());
@@ -929,12 +974,12 @@ public class DocumentCreateNewPageStep extends PageObject {
     @When("User validates the BullionTrade in Preview in DF")
     public void BullionTradeInPDF_DF() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        Assert.assertTrue(documentCreateNewPageObject.getBullionVanilla_inPreview().getText().contains("Bullion Vanilla"));
+        Assert.assertTrue(documentCreateNewPageObject.getBullionVanilla_inPreviewDF().getText().contains("Bullion Vanilla"));
     }
     @When("User validates the BullionTrade in Preview in DF in view as PDF")
     public void BullionTradeInPDF_InDF() {
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getBullionVanilla_inPreview());
-        Assert.assertTrue(documentCreateNewPageObject.getBullionVanilla_inPreview().getText().contains("Bullion Vanilla"));
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getBullionVanilla_inPreviewDF());
+        Assert.assertTrue(documentCreateNewPageObject.getBullionVanilla_inPreviewDF().getText().contains("Bullion Vanilla"));
     }
     @When("User clicks on view as PDF button")
     public void Click_view_as_pdf() {

@@ -113,11 +113,16 @@ public class OrgManagementPageObject extends PageObject {
     @FindBy(xpath = "//span[@class='page-size-num']")
     private WebElementFacade current_record_page_value;
 
+    @FindBy(xpath = "//input[@class='page-number']")
+    private WebElementFacade change_page_number;
+
     @FindBy(xpath = "//div[@class='btn-container']//button[1]")
     private WebElementFacade previous_page_button;
 
     @FindBy(xpath = "//div[@class='btn-container']//button[2]")
     private WebElementFacade next_page_button;
+
+
 
     @FindBy(xpath = "//input[@placeholder='Select Doc Type']")
     private WebElementFacade doctype_filter;
@@ -126,9 +131,9 @@ public class OrgManagementPageObject extends PageObject {
     private WebElementFacade warningYes;
     @FindBy(xpath = "//*[contains(text(),'DN Push Notification')]")
     private WebElementFacade DNPushNotifications_OrgScreen;
-    @FindBy(xpath = "(//input[@type='checkbox'])[1]")
+    @FindBy(xpath = "//span[text()='Disabled']/ancestor::label//input[@type='checkbox']")//input[@type='checkbox'])[1]
     private WebElementFacade EnableDNPushNotifications_button;
-    @FindBy(xpath = "//*[contains(text(),'Alternate Executing Broker ID')]/following-sibling::input")
+    @FindBy(xpath = "(//*[contains(text(),'+ Alternate ID')])[1]")//*[contains(text(),'Alternate Executing Broker ID')]/following-sibling::input
     private WebElementFacade AlternateEB_ID;
     @FindBy(xpath = "//*[contains(text(),'Alternate Client ID')]/following-sibling::input")
     private WebElementFacade AlternateClient_ID;
@@ -139,7 +144,7 @@ public class OrgManagementPageObject extends PageObject {
     @FindBy(xpath = "//div[@class='action-btn']/*[name()='svg'][2]")
     private WebElementFacade clickonTickbutton;
     @FindBy(xpath = "(//div[@class='edit-email'])[1]")
-    private WebElementFacade Alternate_ID_Value;
+    private WebElementFacade Alternate_ID_Value;//div[@class='edit-email'])//span
     @FindBy(xpath = "(//div[@class='edit-email'])[1]/*[name()='svg']")
     private WebElementFacade Alternate_ID_EdiIcon;
 
@@ -296,6 +301,14 @@ public class OrgManagementPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         return first;
     }
+
+    public String anyPageCount() {
+        String anyPageNum= current_record_page_value.getText();
+//        next_page_button.click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        return anyPageNum;
+    }
+
 }
 
 

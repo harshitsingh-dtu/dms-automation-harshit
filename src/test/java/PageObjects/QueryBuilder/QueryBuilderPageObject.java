@@ -100,6 +100,9 @@ public class QueryBuilderPageObject extends PageObject {
     private WebElementFacade calculationType;
     @FindBy(xpath = "//label[text()='Calculation type']//parent::div//div[@role='presentation']")
     private WebElementFacade calculationTypeValues;
+    //ul[@id='calc-type-select-listbox']
+    @FindBy(xpath = "//ul[@id='calc-type-select-listbox']")
+    private WebElementFacade calculationTypeValuesSecond;
     @FindBy(xpath = "//input[@placeholder='$ Limit value']")
     private WebElementFacade limitValue;
     @FindBy(xpath = "//label[text()='Netting type']//parent::div//input[@placeholder='Select']")
@@ -180,7 +183,7 @@ public class QueryBuilderPageObject extends PageObject {
             withAction().moveToElement(AddEdit_Documentfield).click().sendKeys(dataTable.get("field")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             AddEdit_Documentoperator.waitUntilVisible();
             withAction().moveToElement(AddEdit_Documentoperator).click().sendKeys(dataTable.get("operator")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-            if((dataTable.get("field").equalsIgnoreCase("Document Version ID")) ||(dataTable.get("field").equalsIgnoreCase("Limit Value"))||(dataTable.get("field").equalsIgnoreCase("Document ID"))||(dataTable.get("field").equalsIgnoreCase("Client-2 Funds")) )
+            if((dataTable.get("field").equalsIgnoreCase("Document Version ID")) ||(dataTable.get("field").equalsIgnoreCase("Limit Value"))||(dataTable.get("field").equalsIgnoreCase("Document ID"))||(dataTable.get("field").equalsIgnoreCase("Client-2 Funds"))||(dataTable.get("field").equalsIgnoreCase("EB Alternate ID")))
             {
                 withAction().moveToElement(AddEdit_DocumentIDValue).click().sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             }
@@ -196,6 +199,7 @@ public class QueryBuilderPageObject extends PageObject {
             }
             else {
                 withAction().moveToElement(AddEdit_Documentvalue).click().sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+//                withAction().moveToElement(AddEdit_Documentvalue).click().sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(2)).build().perform();
             }
 
         }catch (Exception e) {
@@ -264,7 +268,9 @@ public class QueryBuilderPageObject extends PageObject {
         calculationTypeLabel.waitUntilVisible();
         calculationType.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        Assert.assertTrue(calculationTypeValues.getText().equalsIgnoreCase("NOP\nDSL"));
+        log.info("Actual Values :" + calculationTypeValuesSecond.getText());
+        log.info("NOP\nDSL");
+        Assert.assertTrue(calculationTypeValuesSecond.getText().equalsIgnoreCase("NOP\nDSL"));
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         limitValue.waitUntilVisible();
         NettingType.waitUntilVisible();

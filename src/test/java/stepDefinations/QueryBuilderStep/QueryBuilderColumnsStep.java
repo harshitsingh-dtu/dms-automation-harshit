@@ -52,6 +52,7 @@ public class QueryBuilderColumnsStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         queryBuilderColumnsPageObject.validateColumnValues(table);
     }
+
     @And("Search for fund name")
     public void Search_for_fund_name(DataTable table){
         queryBuilderColumnsPageObject.SearchFund(table);

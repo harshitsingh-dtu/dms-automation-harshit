@@ -303,6 +303,25 @@ public class UserManagementPageObject extends PageObject {
             }
         }
     }
+
+    public void searchUserNotfound(List<String> users){
+        for (int user=1;user<users.size();user++){
+            search_added_Users.waitUntilVisible();
+            search_added_Users.clear();
+            withAction().moveToElement(search_added_Users).click().sendKeys(users.get(user)).pause(Duration.ofSeconds(6)).build().perform();
+//            getJavascriptExecutorFacade().executeScript("window.scrollBy(-100,0)");
+//            searched_added_Users.waitUntilVisible();
+//            log.info(searched_added_Users.getText().trim());
+//            if (users.get(user).equalsIgnoreCase(searched_emailidColumn.getText().trim())){
+//                log.info("User found");
+//            }
+//            else {
+//                Assert.assertNotEquals(users.get(user),searched_emailidColumn.getText().trim());
+//                log.error("Not able to search for the users");
+//            }
+        }
+    }
+
     public void check_searched_columns(){
         try {
             Assert.assertTrue(searched_usernameColumn.isVisible());

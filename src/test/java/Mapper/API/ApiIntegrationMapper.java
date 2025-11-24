@@ -68,6 +68,7 @@ public class ApiIntegrationMapper extends PageObject {
     public void LimitScope_4way() throws IOException {
         Response response = apiIntegration.LimitScope_4way(docData.getDocumentId(),docData.getDocumentVersionId());
         Assert.assertEquals(200,response.code());
+        System.out.println(response.toString());
     }
     public void immEnforcementRule_DN() throws IOException {
         Response response = apiIntegration.immediateEnforcementRule_DN(docData.getDocumentId(),docData.getDocumentVersionId());

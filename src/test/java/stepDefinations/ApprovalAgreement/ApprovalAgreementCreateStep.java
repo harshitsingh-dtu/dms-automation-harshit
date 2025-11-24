@@ -189,7 +189,7 @@ public class ApprovalAgreementCreateStep extends PageObject {
     }
     @When("User validates approve has been logged in Event changes")
     public void User_validates_ApproveStatus() {
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertTrue(approvalAgreementCreatePageObject.getApproveStatusInAudit().isVisible());
     }
     @When("User validated the date has been logged in Event Changes")

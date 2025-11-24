@@ -69,6 +69,11 @@ public class BulkActionEditRemoveCurrencyValidationPageStep extends PageObject
         bulkActionEditRemoveCurrencyPageObject.click_Nextbtn();
     }
 
+    @Then("User clicks on NextButton Again")
+    public void user_clicks_on_nextButtonAgain() {
+        bulkActionEditRemoveCurrencyPageObject.click_Nextbtn();
+    }
+
     @Then("Verify user is able to see Document ID, Document Version ID, Document Status")
     public void verify_user_is_able_to_see_document_id_document_version_id_document_status()
     {
@@ -141,6 +146,13 @@ public class BulkActionEditRemoveCurrencyValidationPageStep extends PageObject
     public void enterLimitValueOnEditLimitScreen(DataTable table)
     {
         Assert.assertTrue(bulkActionEditRemoveCurrencyPageObject.getBack_btn().isVisible());
+        bulkActionEditRemoveCurrencyPageObject.limitValueOnEditLimitScreen(table);
+    }
+
+    @Then("User enters limit value on Edit limit screen Again")
+    public void enterLimitValueOnEditLimitScreenAgain(DataTable table)
+    {
+//        Assert.assertTrue(bulkActionEditRemoveCurrencyPageObject.getBack_btn().isVisible());
         bulkActionEditRemoveCurrencyPageObject.limitValueOnEditLimitScreen(table);
     }
 

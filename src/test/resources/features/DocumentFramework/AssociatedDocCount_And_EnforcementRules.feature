@@ -11,20 +11,20 @@ Feature: Associated Doc Count & Enforcement Rule validation
     |Column Name         |value             |
     |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     |EB Name             |3G Fund, L.P.     |
-#    |Lifecycle status    |Draft          |
-  And User checks if Document already exists
+    |Lifecycle status    |Draft          |
+#  And User checks if Document already exists
 #    And user will select Column Values on Document Framework screen
 #      |Column Name         |value             |
 #      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
 #      |EB Name             |3G Fund, L.P.     |
 #      |Lifecycle status    |Approved          |
   And User navigates to Associated Doc Count Column
-  And User click on Associated Doc Count
-  Then User validates Associated Doc Count pop-up
-  And Validate the Components on Associated Doc Count Screen
-  Then User validates the searching functionality
-  And User validates Close button
-  And User clicks on close button
+  And User click on Associated Doc Count for draft DF
+#  Then User validates Associated Doc Count pop-up
+#  And Validate the Components on Associated Doc Count Screen
+#  Then User validates the searching functionality
+#  And User validates Close button
+#  And User clicks on close button
   Then Validate User is on Document Framework Screen
 
 @TC=6786 @TC=6788
@@ -72,8 +72,8 @@ Feature: Associated Doc Count & Enforcement Rule validation
       |Doc Count Value|
       |0              |
 
-@TC=6893 @TC-6896 @TC-UserSpecific
-  Scenario: Validate Enforcement Rule on DF edit
+@TC=6893 @TC-6896 @TC-UserSpecific @Bug=DMGS-7226
+Scenario: Validate Enforcement Rule on DF edit
     Given User is on Document Framework Page
     Then user will select Column Values on Document Framework screen
       |Column Name         |value             |

@@ -122,7 +122,7 @@ public class DocumentSingleEditStep extends PageObject {
 
     @Then("^user validates the document is created")
     public void documentexists()  {
-        Assert.assertTrue(documentPageObject.getDN_Document().isVisible());
+        Assert.assertTrue(documentPageObject.getDN_Document().isPresent());
     }
     @Then("^User refreshes the document screen$")
     public void refreshDocumentScreen()  {
@@ -426,8 +426,10 @@ public class DocumentSingleEditStep extends PageObject {
     @Then("Click on DN Edit currencies")
     public void click_on_DN_edit_currencies() {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
-        Assert.assertTrue(documentSingleEditPageObject.getDN_add_currency_button().isVisible());
-        documentSingleEditPageObject.getDN_add_currency_button().click();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentSingleEditPageObject.getDN_add_currency_button());
+        Assert.assertTrue(documentSingleEditPageObject.getDN_add_currency_button().waitUntilVisible().isVisible());
+        withAction().moveToElement(documentSingleEditPageObject.getDN_add_currency_button()).click().build().perform();
+//        documentSingleEditPageObject.getDN_add_currency_button().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
 

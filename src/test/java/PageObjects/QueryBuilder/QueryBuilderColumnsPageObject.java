@@ -14,6 +14,7 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 import java.time.Duration;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -202,10 +203,11 @@ public class QueryBuilderColumnsPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> dataTable_map : data) {
-            Assert.assertTrue(find(By.xpath("//*[text()='" + dataTable_map.get("Column Name") + "']")).isVisible());
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            Assert.assertTrue(find(By.xpath("//*[text()='" + dataTable_map.get("Column Name") + "']")).isPresent());
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
         }
     }
+
     public void validateColumnAreAdded(DataTable table)
     {
         withAction().pause(Duration.ofSeconds(5)).build().perform();

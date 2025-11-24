@@ -176,8 +176,32 @@ Feature: Workflow for Product Group Validation
       | Years      |
     And User clicks on Add Auth Line
     Then User clicks on Next button
-    Then User adds LimitScope via API for Document or Document Framework
-    Then User clicks on Preview & Submit tab
+    * User will input Calculation Type
+       | Calculation Type |
+       | DSL              |
+    Then User enters limit value on Edit limit screen Again
+      |Limit Value|
+      |99999      |
+     * User will input Netting Type
+       | Netting Type |
+       | Greater L/S  |
+     Then User enter Bullion Trades in Limit Scope
+       |Exclude Metals|
+     * User will input Delta
+       | Delta |
+       | No    |
+     * User will input Product family
+       | Product Family |
+       | Cash           |
+    Then User will input Exclude CLS from calculation
+      |Exclude CLS|
+      |No        |
+     Then User clicks on Add Limit button
+    Then User clicks on NextButton Again
+#    Then Verify no click elements
+#    Then User clicks on "No"
+#    Then User adds LimitScope via API for Document or Document Framework
+#    Then User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
     Then User waits for some time, refreshes the page and validates the status
 

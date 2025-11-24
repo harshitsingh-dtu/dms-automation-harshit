@@ -36,7 +36,7 @@ Scenario: Validate the approval agreement Screen Elements
     Then Validate User is on Alternate Legal Entity names Screen
     Then User searches for the LEI in the search bar
       |update screen search lei   |
-      |Bank BTB                     |
+      |	Axos Bank                     |
     Then User clicks on update button
     Then User clicks on versions button
     Then User click on Add new button
@@ -219,7 +219,7 @@ Scenario: Validate the approval agreement Screen Elements
     Then User click on Add new button
     And User enters new Alternate name and Comments
       |New Alternate Name|Comments        |
-      |Bank BTB            | Resetting Data |
+      |Axos Bank            | Resetting Data |
     Then Clicks on Submit Button
     Then User validates text is visible
       |Text                      |

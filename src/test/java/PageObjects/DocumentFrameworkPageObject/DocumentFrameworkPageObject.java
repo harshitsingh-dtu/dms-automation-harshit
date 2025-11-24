@@ -20,6 +20,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import PageObjects.Documents.DocumentPageObject;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 
 @Slf4j
@@ -60,7 +62,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade DF_status_Value;
     @FindBy(xpath = "(//td[contains(text(),'DF-')])[1]")
     private WebElementFacade DF_Abbreviation_ID;
-    @FindBy(xpath = "(//div[contains(text(),'DF-')])[1]")
+    @FindBy(xpath = "(//button[contains(text(),'DF-')])[1]")//div[contains(text(),'DF-')])[1]
     private WebElementFacade DF_Abbreviation_VersionID;
 
     @FindBy(xpath = "//*[text()='Associated Doc Count']")
@@ -222,6 +224,8 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade date_selection;//div[@class='react-datepicker__week'])[1]/div[1]
     @FindBy(xpath = "//div[text()='Master Agreement Give-Up']")
     private WebElementFacade MasterGiveUp_text;
+    @FindBy(xpath = "//div[text()='Master Agreement Give-up']")
+    private WebElementFacade MasterGiveUp_textDF;
     @FindBy(xpath = "//div[text()='Master Agreement Give-up']/..//input[@class='date-range-picker']")
     private WebElementFacade MasterGiveUp_date_input;
     @FindBy(xpath = "//div[text()='EMTA']")
@@ -451,6 +455,24 @@ public class DocumentFrameworkPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         List<String> participantsList = new ArrayList<>();
+        String script =
+                "function simulateDragAndDrop(source, destination) {\n" +
+                        "    // Create a DataTransfer object\n" +
+                        "    const dataTransfer = new DataTransfer();\n" +
+                        "    \n" +
+                        "    // 1. Dispatch dragstart event on the source\n" +
+                        "    const dragStartEvent = new DragEvent('dragstart', {bubbles: true, cancelable: true, dataTransfer: dataTransfer});\n" +
+                        "    source.dispatchEvent(dragStartEvent);\n" +
+                        "    \n" +
+                        "    // 2. Dispatch drop event on the destination\n" +
+                        "    const dropEvent = new DragEvent('drop', {bubbles: true, cancelable: true, dataTransfer: dataTransfer});\n" +
+                        "    destination.dispatchEvent(dropEvent);\n" +
+                        "    \n" +
+                        "    // 3. Dispatch dragend event on the source\n" +
+                        "    const dragEndEvent = new DragEvent('dragend', {bubbles: true, cancelable: true, dataTransfer: dataTransfer});\n" +
+                        "    source.dispatchEvent(dragEndEvent);\n" +
+                        "}\n" +
+                        "simulateDragAndDrop(arguments[0], arguments[1]);";
         for (Map<String, String> approvalworkflow : data) {
             String participant = approvalworkflow.get("Participants");
             String documentation = approvalworkflow.get("Document_Action");
@@ -458,11 +480,21 @@ public class DocumentFrameworkPageObject extends PageObject {
             if (find(By.xpath("//div[@class='dragBox']//div[contains(text(),'" + participant + "')]")).isDisplayed()) {
                 WebElementFacade source = find(By.xpath("//div[@class='dragBox']//div[contains(text(),'" + participant + "')]"));
                 WebElementFacade destination = find(By.xpath("(//td[text()='" + documentation + "']/following-sibling::td/div[@class='cell-container']/div[@class='drag-over'])[" + Approvalsequence + "]"));
-                withAction().pause(Duration.ofSeconds(5)).build().perform();
-                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", destination);
-                withAction().pause(Duration.ofSeconds(5)).build().perform();
-                withAction().clickAndHold(source).moveToElement(destination).release().build().perform();
-                withAction().pause(Duration.ofSeconds(5)).build().perform();
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center' });", destination);
+                getJavascriptExecutorFacade().executeScript(script, source, destination);
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+//        for (Map<String, String> approvalworkflow : data) {
+//            String participant = approvalworkflow.get("Participants");
+//            String documentation = approvalworkflow.get("Document_Action");
+//            String Approvalsequence = approvalworkflow.get("Approval_sequence");
+//            if (find(By.xpath("//div[@class='dragBox']//div[contains(text(),'" + participant + "')]")).isDisplayed()) {
+//                WebElementFacade source = find(By.xpath("//div[@class='dragBox']//div[contains(text(),'" + participant + "')]"));
+//                WebElementFacade destination = find(By.xpath("(//td[text()='" + documentation + "']/following-sibling::td/div[@class='cell-container']/div[@class='drag-over'])[" + Approvalsequence + "]"));
+//                withAction().pause(Duration.ofSeconds(5)).build().perform();
+//                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", destination);
+//                withAction().pause(Duration.ofSeconds(5)).build().perform();
+//                withAction().clickAndHold(source).moveToElement(destination).release().build().perform();
+//                withAction().pause(Duration.ofSeconds(5)).build().perform();
             }
         }
     }
@@ -492,13 +524,29 @@ public class DocumentFrameworkPageObject extends PageObject {
     public boolean ValidateErrorMessage(String errMessage) {
 //        withAction().pause(Duration.ofSeconds(1)).build().perform();
         WebElementFacade documentActionColumn = find(By.xpath("//*[contains(text(),'" + errMessage + "')]"));
-        return documentActionColumn.isDisplayed();
+        return documentActionColumn.isPresent();
     }
+    private static final int TIMEOUT_SECONDS = 5;
+    public boolean ValidateDocumentErrorMessage(String expectedMessage) {
+//        withAction().pause(Duration.ofSeconds(1)).build().perform();
+//        WebElementFacade documentActionColumn = find(By.xpath("//*[contains(text(),'" + errMessage + "')]"));
+//        return documentActionColumn.isPresent();
+        By messageLocator = By.xpath("//*[contains(normalize-space(.), '" + expectedMessage.trim() + "')]");
 
-    public boolean ValidateDocumentErrorMessage(String errMessage) {
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
-        WebElementFacade documentActionColumn = find(By.xpath("//*[contains(text(),'" + errMessage + "')]"));
-        return documentActionColumn.isDisplayed();
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(TIMEOUT_SECONDS));
+
+        try {
+            // 2. Wait until the element is visible on the page
+            wait.until(ExpectedConditions.visibilityOfElementLocated(messageLocator));
+
+            // 3. If visibility succeeds, the element is present, return true
+            return true;
+
+        } catch (Exception e) {
+            // If the element is not found within the timeout, catch the exception and return false
+            System.err.println("Document message '" + expectedMessage + "' was not visible within " + TIMEOUT_SECONDS + " seconds.");
+            return false;
+        }
     }
 
     public int generateRandomInteger() {

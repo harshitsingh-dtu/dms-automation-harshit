@@ -10,11 +10,11 @@ Feature: Validate document count on document framework listing screen
       |Column Name   |value       |
       |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED      |
       |EB Name       |CITIGROUP INC. |
-    And User checks if Document already exists
+#    And User checks if Document already exists
     And Check document framework life cycle status
     And User clicks on doc count
     Then Validate user reach to associated document listing screen
-    Then Validate document ID & version ID search box in Associated Document
+    Then Validate document ID & version ID search box in Associated Document on DF
     Then Validate user click on close & return to document framwork screen
     And Validate user is on Document Framework Screen
 

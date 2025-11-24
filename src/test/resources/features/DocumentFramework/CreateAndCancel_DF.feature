@@ -15,8 +15,8 @@ Feature: Workflow for Create and Cancel Document FrameWork
       | Acting As |
       | EB        |
     And User select the LEIs
-      | Prime Broker 1   |  3G Fund, L.P.                          |
-      | EB 1             |  OSTTRA INDIA SERVICES PRIVATE LIMITED  |
+      |Prime Broker 1   |3G Fund, L.P. |
+      |EB 1             |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
     Then User clicks on Next button
     Then User will Drag participants and arrange them in approval sequence correspondence to their document action
       |Participants         |Document_Action           |Approval_sequence|
@@ -54,7 +54,7 @@ Feature: Workflow for Create and Cancel Document FrameWork
       |COP|
       |CRC|
       |ISK|
-    And User will submit the changes
+#    And User will submit the changes
     And User enables Tenor
     * User will input Auth Tenor value
       | Auth Value |
@@ -103,6 +103,7 @@ Feature: Workflow for Create and Cancel Document FrameWork
     And user will clear the filter for following column
       |Column Name         |
       |Lifecycle status    |
+    And User refreshes the browser
     And user will select Column Values on Document Framework screen
       |Column Name         |value                |
       |PB Name             |3G Fund, L.P.        |

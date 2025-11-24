@@ -42,8 +42,8 @@ private List<WebElementFacade> LEIid_list_listingscreen;
 private WebElementFacade search_LEI;
 @FindBy(xpath="//button[text()='Update']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
 private WebElementFacade update_btn;
-@FindBy(xpath = "//input[@placeholder='Search by LEIs id or name']")
-private WebElementFacade search_LEI_onUpdatescreen;
+@FindBy(xpath = "//input[@placeholder=\"Search by LEI's id or name\"]")//input[@placeholder='Search by LEIs id or name']
+private WebElementFacade search_LEI_onUpdatescreen;//input[@placeholder="Search by LEI's id or name"]
 @FindBy(xpath = "//tbody//td[1]")
 private List <WebElementFacade> LEIid_list_onUpdatescreen;
 @FindBy(xpath = "//table//thead//th[text()='Org type status']//following::th")
@@ -97,8 +97,8 @@ private WebElementFacade FourWay_PB_Online_button;
     private WebElementFacade DN_EB;
     @FindBy(xpath = "//tbody//tr[1]//td[2]")
     private WebElementFacade LEI_name;
-    @FindBy(xpath = "//div[@role='dialog']//button[text()='Yes']")
-    private WebElementFacade confirmation_yes_btn;
+    @FindBy(xpath = "(//div[@role='dialog']//button[text()='Yes'])[1]")//div[@role='dialog']//button[text()='Yes']
+    private WebElementFacade confirmation_yes_btn;//div[@role='dialog']//button[text()='Yes'])[1]
     @FindBy(xpath = "//div[@role='dialog']//button[text()='No']")
     private WebElementFacade confirmation_no_btn;
 
@@ -344,7 +344,8 @@ public void click_on_random_Organisation_Update_button(){
     }
 public void LEI_changeStatusTo_Online(List<String> list){
         try {
-            if (doctype_filter.getText().equalsIgnoreCase("DN")){
+//            if (doctype_filter.getText().equalsIgnoreCase("DN")){
+                if (doctype_filter.getText().equalsIgnoreCase("DN")){
                 if (list.get(1).trim().equalsIgnoreCase("PB") && DN_PB.getText().equalsIgnoreCase("Lite")){
                     withAction().moveToElement(DN_PB).click().build().perform();
                 } else if (list.get(1).trim().equalsIgnoreCase("EB") && DN_EB.getText().equalsIgnoreCase("Lite")) {
