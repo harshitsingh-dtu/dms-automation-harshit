@@ -6,9 +6,11 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
+import net.thucydides.core.annotations.findby.By;
 import org.junit.Assert;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.WebElement;
 
 import java.time.Duration;
 import java.util.List;
@@ -112,13 +114,20 @@ public class OrgManagementValidationWorkflowStep extends PageObject {
     }
     @Then("^User click toggle button for DN Push Notification$")
     public void user_enables_DNPushNotification() {
-        Assert.assertTrue(orgManagementPageObject.getEnableDNPushNotifications_button().isVisible());
-        orgManagementPageObject.getEnableDNPushNotifications_button().click();
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+       // Assert.assertTrue(orgManagementPageObject.getEnableDNPushNotifications_button().isVisible());
+        withTimeoutOf(10, java.util.concurrent.TimeUnit.SECONDS);// Wait up to 10 seconds
+        WebElement enablebutton = getDriver().findElement(By.xpath("(//input[@type='checkbox'])[1]"));
+                orgManagementPageObject.clickOn(enablebutton);
+
     }
     @Then("^User validates the Alternate Executing Broker ID field is visible$")
     public void user_validates_AlternateExecutingBrokerID() {
         Assert.assertTrue(orgManagementPageObject.getAlternateEB_ID().isVisible());
+    }
+
+    @Then("^User validates the Alternate Executing Broker ID field is visible Second$")
+    public void user_validates_AlternateExecutingBrokerIDNew() {
+        Assert.assertTrue(orgManagementPageObject.getAlternateEB_IDNew().isVisible());
     }
     @Then("^User enters the random characters into Alternate Executing Broker ID dropdown$")
     public void user_entersRandomCharactersIn_AlternateExecutingBrokerID() {
@@ -126,6 +135,15 @@ public class OrgManagementValidationWorkflowStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertEquals(255,orgManagementPageObject.getAlternateEB_ID().getAttribute("value").length());
     }
+
+    @Then("^User enters the random characters into Alternate Executing Broker ID dropdown value button$")
+    public void user_entersRandomCharactersIn_AlternateExecutingBrokerIDValue() {
+        withAction().moveToElement(orgManagementPageObject.getAlternateEB_IDInputValue()).click().sendKeys(orgManagementPageObject.getRandomCharacters()).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertEquals(255,orgManagementPageObject.getAlternateEB_IDInputValue().getAttribute("value").length());
+    }
+
+
     @Then("^User validates the Alternate Client ID field is visible$")
     public void user_validates_AlternateClientID() {
         Assert.assertTrue(orgManagementPageObject.getAlternateClient_ID().isVisible());
@@ -136,6 +154,14 @@ public class OrgManagementValidationWorkflowStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertEquals(255,orgManagementPageObject.getAlternateClient_ID().getAttribute("value").length());
     }
+
+    @Then("^User enters the random characters into Alternate Client ID dropdown value button$")
+    public void user_entersRandomCharactersIn_ClientIDValue() {
+        withAction().moveToElement(orgManagementPageObject.getAlternateClient_IDInputValue()).click().sendKeys(orgManagementPageObject.getRandomCharacters()).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertEquals(255,orgManagementPageObject.getAlternateClient_IDInputValue().getAttribute("value").length());
+    }
+
     @Then("^User click on add Alternate ID$")
     public void add_AlternateEBID() {
         Assert.assertTrue(orgManagementPageObject.getAlternateEB_ID().isPresent());

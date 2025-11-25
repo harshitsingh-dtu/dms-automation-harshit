@@ -123,6 +123,8 @@ public class OrgManagementPageObject extends PageObject {
     private WebElementFacade next_page_button;
 
 
+    @FindBy(xpath = "//*[@id=\"root\"]/div/div[3]/div/div/div[2]/table/tbody/tr/td[3]/div/div/label/span[1]/span[1]/input")
+    private WebElementFacade enablebutton;
 
     @FindBy(xpath = "//input[@placeholder='Select Doc Type']")
     private WebElementFacade doctype_filter;
@@ -131,12 +133,18 @@ public class OrgManagementPageObject extends PageObject {
     private WebElementFacade warningYes;
     @FindBy(xpath = "//*[contains(text(),'DN Push Notification')]")
     private WebElementFacade DNPushNotifications_OrgScreen;
-    @FindBy(xpath = "//span[text()='Disabled']/ancestor::label//input[@type='checkbox']")//input[@type='checkbox'])[1]
-    private WebElementFacade EnableDNPushNotifications_button;
+    @FindBy(xpath = "div[class='enable-switch ']")//input[@type='checkbox'])[1]
+    private WebElementFacade DNPushNotifications_button;
     @FindBy(xpath = "(//*[contains(text(),'+ Alternate ID')])[1]")//*[contains(text(),'Alternate Executing Broker ID')]/following-sibling::input
-    private WebElementFacade AlternateEB_ID;
-    @FindBy(xpath = "//*[contains(text(),'Alternate Client ID')]/following-sibling::input")
+    private WebElementFacade AlternateEB_ID;//*[contains(text(),'Alternate Executing Broker ID')])[1]
+    @FindBy(xpath = "//*[contains(text(),'Alternate Client ID')]")//*[contains(text(),'Alternate Client ID')]/following-sibling::input
     private WebElementFacade AlternateClient_ID;
+    @FindBy(xpath = "//*[contains(text(),'Alternate Client ID')]/following-sibling::input")
+    private WebElementFacade AlternateClient_IDInputValue;
+    @FindBy(xpath = "//*[contains(text(),'Alternate Executing Broker ID')]/following-sibling::input")
+    private WebElementFacade AlternateEB_IDInputValue;
+    @FindBy(xpath = "(//*[contains(text(),'Alternate Executing Broker ID')])[1]")//*[contains(text(),'Alternate Executing Broker ID')]/following-sibling::input
+    private WebElementFacade AlternateEB_IDNew;
     @FindBy(xpath = "(//button[text()='+ Alternate ID'])[1]")
     private WebElementFacade Alternate_ID;
     @FindBy(xpath = "//*[@placeholder='Enter Alternate ID']")

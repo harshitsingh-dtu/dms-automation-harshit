@@ -24,11 +24,11 @@ Scenario: Validate the approval agreement Screen Elements
       | Data                |
       | LEI                 |
       | BNP PARIBAS         |
-      | R0MUWSFPU8MPRO8K5P83|
+      | 2763TSAJ0VP4CVMFM028|
     Then User clicks on versions button
     And User validates data
       | Data               |
-      |R0MUWSFPU8MPRO8K5P83|
+      |2763TSAJ0VP4CVMFM028|
 
   @TC-7897 @TC-7900
   Scenario: Verify User is able to update the name of the org

@@ -51,4 +51,4 @@ Feature: Validation workflows for Approval matrix listing page
     Then user validates and fills the organization filter,LEI filter,org type filter,doc type filter on create approval matrix screen
       | organisation name                       | LEI filter   | org type filter | doc type filter |
       |OSTTRA INDIA SERVICES PRIVATE LIMITED    |OSTTRA INDIA SERVICES PRIVATE LIMITED        |PB         |DN         |
-    Then User validates the select org type dropdown values
+    Then User validates the select org type dropdown values for DN

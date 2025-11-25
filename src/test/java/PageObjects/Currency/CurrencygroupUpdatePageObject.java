@@ -28,6 +28,8 @@ public class CurrencygroupUpdatePageObject extends PageObject {
 
     @FindBy(xpath ="//button[@class='card card-select ']//span")
     private WebElementFacade searchedCurrency;
+    @FindBy(xpath ="//button[@class='card  ']")
+    private WebElementFacade searchedCurrencyCurrencyPair;
     @FindBy(xpath ="//div[@class='card-content']//button")
     private WebElementFacade searchedCurrencyDF;
 
@@ -129,6 +131,25 @@ public class CurrencygroupUpdatePageObject extends PageObject {
                 if (searchedCurrency.isVisible()){
                     withAction().pause(Duration.ofSeconds(2)).build().perform();
                     searchedCurrency.click();
+                }
+            }
+        }catch (Exception e){
+            log.error("Not able to search for the currency pair");
+        }
+
+    }
+
+
+    public void search_for_the_currency_pair_and_select_themSecond(List<String> selectcurrencyList){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        try {
+            for (int begin=1;begin<selectcurrencyList.size();begin++){
+                searchSelectCurrency.waitUntilVisible();
+                searchSelectCurrency.clear();
+                searchSelectCurrency.type(selectcurrencyList.get(begin));
+                if (searchedCurrencyCurrencyPair.isVisible()){
+                    withAction().pause(Duration.ofSeconds(2)).build().perform();
+                    searchedCurrencyCurrencyPair.click();
                 }
             }
         }catch (Exception e){

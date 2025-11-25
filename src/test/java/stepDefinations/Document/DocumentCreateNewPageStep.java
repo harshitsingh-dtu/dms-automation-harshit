@@ -1054,6 +1054,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @And("User selects the Settlement type")
     public void select_Settlement_Type(List<String> str) {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentCreateNewPageObject.getNon_deliverable());
         if(str.get(0).equalsIgnoreCase("Non Deliverable"))
         {
             documentCreateNewPageObject.getNon_deliverable().isVisible();

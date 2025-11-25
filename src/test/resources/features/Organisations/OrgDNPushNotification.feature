@@ -9,7 +9,7 @@ Feature: Workflow of DN PushNotifications for organisations
     Then User validates DN Push Notification button on Organisation Screen
     Then User searches the Organisation
       |search_orgname                           |
-      |	OSTTRA INDIA SERVICES PRIVATE LIMITED   |
+      |	Federal Life Insurance Company          |
     And User click toggle button for DN Push Notification
     And User validates the message
       |DN push notifications enabled for|
@@ -19,11 +19,11 @@ Feature: Workflow of DN PushNotifications for organisations
       | Document Type | Acting As |
       | DN            | PB        |
     And User select the LEIs
-      |Prime Broker 1   |	OSTTRA INDIA SERVICES PRIVATE LIMITED  |
-    And User validates the Alternate Executing Broker ID field is visible
+      |Prime Broker 1   |	Federal Life Insurance Company|
+    And User validates the Alternate Executing Broker ID field is visible Second
     And User validates the Alternate Client ID field is visible
-    Then User enters the random characters into Alternate Executing Broker ID dropdown
-    Then User enters the random characters into Alternate Client ID dropdown
+    Then User enters the random characters into Alternate Executing Broker ID dropdown value button
+    Then User enters the random characters into Alternate Client ID dropdown value button
 
   @TC-7662 @TC-7671
   Scenario: Validate amending a DN user can enter or change the alternate EB and Client identifier codes
@@ -92,7 +92,7 @@ Feature: Workflow of DN PushNotifications for organisations
     Then User validates DN Push Notification button on Organisation Screen
     Then User searches the Organisation
       | search_orgname                          |
-      |	OSTTRA INDIA SERVICES PRIVATE LIMITED   |
+      |	Federal Life Insurance Company          |
     Then User click toggle button for DN Push Notification
     And User validates the message
       |DN push notifications disabled for|
