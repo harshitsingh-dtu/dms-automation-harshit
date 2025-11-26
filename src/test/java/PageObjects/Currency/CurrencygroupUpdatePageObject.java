@@ -26,9 +26,12 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     @FindBy(xpath ="//div[@class='input-search']//input")
     private WebElementFacade searchSelectCurrency;
 
-    @FindBy(xpath ="(//*[@class='card  pink-icon' or @class='card  '])[1]")
+    @FindBy(xpath ="//button[@class='card card-select ']//span")
     private WebElementFacade searchedCurrency;
-
+    @FindBy(xpath ="//button[@class='card  ']")
+    private WebElementFacade searchedCurrencyCurrencyPair;
+    @FindBy(xpath ="//div[@class='card-content']//button")
+    private WebElementFacade searchedCurrencyDF;
 
     @FindBy(xpath ="//div[contains(@class,'filter')]//input[contains(@placeholder,'Search currencies')]")
     private WebElementFacade searchRemoveCurrency;
@@ -91,9 +94,12 @@ public class CurrencygroupUpdatePageObject extends PageObject {
             searchSelectCurrency.waitUntilVisible();
             searchSelectCurrency.clear();
             searchSelectCurrency.type(selectcurrencyList.get(begin));
-            searchedCurrency.waitUntilVisible();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            searchedCurrency.waitUntilEnabled();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
             searchedCurrency.click();
+//            searchSelectCurrency.clear();
+//            searchSelectCurrency.type(selectcurrencyList.get(begin));
+//            searchedCurrency.click();
         }
     }
     public void updated_search_for_the_currency_and_select_them(List<String> updated_currencyList){
@@ -101,15 +107,18 @@ public class CurrencygroupUpdatePageObject extends PageObject {
             searchSelectCurrency.waitUntilVisible();
             searchSelectCurrency.clear();
             searchSelectCurrency.type(updated_currencyList.get(begin));
-            if (searchedCurrency.isVisible()){
-                withAction().pause(Duration.ofSeconds(2)).build().perform();
-                searchedCurrency.click();
-                withAction().pause(Duration.ofSeconds(2)).build().perform();
+            if (searchedCurrencyDF.isVisible()){
+                withAction().pause(Duration.ofSeconds(5)).build().perform();
+                searchedCurrencyDF.waitUntilVisible().click();
+//                submit_btn.click();
+                withAction().pause(Duration.ofSeconds(5)).build().perform();
             }
             else {
                 Assert.assertTrue(currency_nodata.isVisible());
             }
+//            submit_btn.click();
         }
+        submit_btn.click();
     }
 
     public void search_for_the_currency_pair_and_select_them(List<String> selectcurrencyList){
@@ -122,6 +131,25 @@ public class CurrencygroupUpdatePageObject extends PageObject {
                 if (searchedCurrency.isVisible()){
                     withAction().pause(Duration.ofSeconds(2)).build().perform();
                     searchedCurrency.click();
+                }
+            }
+        }catch (Exception e){
+            log.error("Not able to search for the currency pair");
+        }
+
+    }
+
+
+    public void search_for_the_currency_pair_and_select_themSecond(List<String> selectcurrencyList){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        try {
+            for (int begin=1;begin<selectcurrencyList.size();begin++){
+                searchSelectCurrency.waitUntilVisible();
+                searchSelectCurrency.clear();
+                searchSelectCurrency.type(selectcurrencyList.get(begin));
+                if (searchedCurrencyCurrencyPair.isVisible()){
+                    withAction().pause(Duration.ofSeconds(2)).build().perform();
+                    searchedCurrencyCurrencyPair.click();
                 }
             }
         }catch (Exception e){
@@ -190,9 +218,9 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     }
 
     public void submitChanges(){
-        submit_btn.waitUntilClickable();
+        submit_btn.waitUntilVisible();
         withAction().moveToElement(submit_btn).click().build().perform();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+//        withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
 
     public void cancelChanges(){
@@ -225,7 +253,7 @@ public class CurrencygroupUpdatePageObject extends PageObject {
         searchCurrencyName.waitUntilVisible();
         withAction().moveToElement(searchCurrencyName).click().sendKeys(selectCurrencyGroup.get(0)).pause(Duration.ofSeconds(2)).build().perform();
         withAction().sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         return find(By.xpath("//input[@value='" + selectCurrencyGroup.get(0)+ "']")).isDisplayed();
 
     }
@@ -234,7 +262,7 @@ public class CurrencygroupUpdatePageObject extends PageObject {
         searchCurrencyName.waitUntilVisible();
         withAction().moveToElement(searchCurrencyName).click().sendKeys(selectCurrencyGroup.get(0)).pause(Duration.ofSeconds(2)).build().perform();
         withAction().sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         return find(By.xpath("//input[@value='" + selectCurrencyGroup.get(0)+ "']")).isDisplayed();
 
     }

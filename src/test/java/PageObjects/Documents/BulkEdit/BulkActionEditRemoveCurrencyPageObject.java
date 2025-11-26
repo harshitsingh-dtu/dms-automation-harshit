@@ -68,7 +68,7 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
     @FindBy(xpath ="//*[text()='Action type']/..//button[@title='Clear']")
     private WebElementFacade CrossButton;
 
-    @FindBy(xpath =" //button[text()='Cancel']")
+    @FindBy(xpath ="//button[text()='Cancel']")
     private WebElementFacade cancel_btn;
 
     @FindBy(xpath ="//button[text()='Back']")
@@ -80,6 +80,9 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
     private WebElementFacade Confirmation_popup_yes_btn;
     @FindBy(xpath ="//tbody//tr//td[3]//input")
     private WebElementFacade LimitValue;
+    //input[@placeholder='$ Limit value']
+    @FindBy(xpath ="//input[@placeholder='$ Limit value']")
+    private WebElementFacade EnterLimitValue;
 
 
     public void clickOnBulkActionEditButton(){
@@ -138,7 +141,7 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
         }
     }
     public void click_Nextbtn(){
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
+//        withAction().pause(Duration.ofSeconds(3)).build().perform();
         next_btn.waitUntilClickable().click();
     }
 
@@ -268,7 +271,7 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for(Map<String,String> dataTable : data)
             {
-                withAction().moveToElement(LimitValue).click().sendKeys(dataTable.get("Limit Value")).pause(Duration.ofSeconds(2)).build().perform();
+                withAction().moveToElement(EnterLimitValue).click().sendKeys(dataTable.get("Limit Value")).pause(Duration.ofSeconds(2)).build().perform();
             }
 
     }

@@ -41,6 +41,11 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
     public void user_will_search_for_the_currency_and_select_them(List<String> selectcurrencyList){
         currencygroupUpdatePageObject.updated_search_for_the_currency_and_select_them(selectcurrencyList);
     }
+    @Then("User will search for the currency deselect and select them")
+    public void user_will_search_for_the_currency_deselect_and_select_them(List<String> selectcurrencyList){
+        currencygroupUpdatePageObject.search_for_the_currency_and_select_them(selectcurrencyList);
+    }
+
     @Then("User selects the Bullion checkbox")
     public void user_select_bullion_checkbox(){
         currencygroupUpdatePageObject.getBullionCheckbox().waitUntilVisible().click();
@@ -164,6 +169,12 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
         currencygroupUpdatePageObject.search_for_the_currency_pair_and_select_them(selectcurrencyList);
     }
 
+    @Then("User will search for the currency pair and select them on Currency Pair Screen")
+    public void user_will_search_for_the_currency_pair_and_select_them_CPScreen(List<String> selectcurrencyList){
+        currencygroupUpdatePageObject.search_for_the_currency_pair_and_select_themSecond(selectcurrencyList);
+    }
+
+
     @And("User will remove the currency pair after searching them")
     public void user_will_remove_the_currency_pair_after_searching_them(List<String> removecurrencyList){
         currencygroupUpdatePageObject.remove_the_currency_pair_after_searching_them(removecurrencyList);
@@ -181,7 +192,7 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
     }
     @Then("User searches for the currency group pair in AuthScope")
     public void searchesCurrencyPairGroup(List<String> currencyGroup){
-        Assert.assertTrue(currencygroupUpdatePageObject.searchForCurrency(currencyGroup));
+        Assert.assertTrue(currencygroupUpdatePageObject.searchForCurrencyPair(currencyGroup));
 
     }
 }

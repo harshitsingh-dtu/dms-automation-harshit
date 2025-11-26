@@ -15,16 +15,18 @@ Feature: Validate Auth Scope Tab and Limit Scope tabs Document Framework
       | EB 1             |  1355 STORM PARKWAY LLC   |
     Then User clicks on Next button
     Then User clicks on Auth Scope Tab
+  And User enables Tenor
     * User will input Auth Tenor value
       | Auth Value |
       | PPPP       |
     Then User validate Non-Zero Value notification is displayed
+  And User will clear the Auth Tenor Value in DF
     Then User Add Asset Class, Product Family, Product to the Auth Scope
     | Asset Class | Product Family | Product |
     | FX          | Bullion | Bullion Vanilla Options  |
     And User adds bullion Currencies
-    And User enables Tenor
-  * User will input Auth Tenor value
+#    And User enables Tenor
+  * User will input Auth Tenor value Again
     | Auth Value |
     | 3          |
   * User will select tenor in Auth Tenor
@@ -33,7 +35,7 @@ Feature: Validate Auth Scope Tab and Limit Scope tabs Document Framework
   And User clicks on Add Auth Line
   And User clicks on edit icon in Auth line
   And User clicks on Currencies-Pair and enter currency pair in the filter
-    |Currency Pair|
+    |Currencies-pair|
     |EUR-XAU|
   And User will click on Submit Button
   And User clicks on Save As Draft button
@@ -86,7 +88,7 @@ Scenario: Validate Limit Scope Tab on Document Framework
     | No          |
   And User clicks on Add Limit button
   And User clicks on Save As Draft button
-  And User clicks on copy icon for lines to be copied
+  And User clicks on copy icon for lines to be copied for DF
   And User deletes the lines created
   And User clicks on Reset Current Changes button
   And Verify and click back button
@@ -110,6 +112,7 @@ Scenario: Validate Limit Scope Tab on Document Framework
       |EB Name             |1355 STORM PARKWAY LLC                |
       |Lifecycle status    |Draft                                 |
     And User waits for 5 seconds
-    Then User clicks on Delete icon
+    Then User clicks on Delete icon DF
+    And Click on Yes button of popup
     And User validates the message
       |Document is deleted|

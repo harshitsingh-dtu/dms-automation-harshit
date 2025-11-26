@@ -103,7 +103,7 @@ Scenario: User creates an In-Approval EDN from DocumentFramework
   Then User validates the message
     |Limit scope updated successfully|
   Then User Final Preview & Submit the Document
-  Then User validates the message
+  Then User validates the Document approved message
     |Document is In-approval|
 
 @Approved_EDN
@@ -133,5 +133,5 @@ Scenario: User creates an Enforced EDN from DocumentFramework
       |Limit scope updated successfully|
     Then User Final Preview & Submit the Document
     Then Users click on Commit button on the following functionality is not supported pop-up
-    Then User validates the message
+    Then User validates the Document approved message
       |Document is Approved|

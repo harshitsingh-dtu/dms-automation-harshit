@@ -33,11 +33,11 @@ Feature: Workflow of Currency group update screen
     And User types the organization name
       |organisation name|
       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-    And User will search for the currency pair and select them
+    And User will search for the currency pair and select them on Currency Pair Screen
       |currency list|
       |AUD-DKK|
       |USD-SEK|
-      |GPB-OMR|
+#      |GBP-OMR|
     And User will submit the changes
     Then User will check the notification for create currency group
 
@@ -147,7 +147,7 @@ Feature: Workflow of Currency group update screen
       |organisation name|
       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User selects the Bullion checkbox
-    Then User will search for the currency pair and select them
+    Then User will search for the currency pair and select them on Currency Pair Screen
       |currency list|
       |XPT-CAD|
       |XPT-AUD|
@@ -158,4 +158,4 @@ Feature: Workflow of Currency group update screen
     Then User searches for the currency pair group
       |group name|
       |Test_Bullion_|
-#    Then User is able to delete the existing currency pair group
+    Then User is able to delete the existing currency pair group

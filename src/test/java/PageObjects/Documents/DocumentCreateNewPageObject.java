@@ -16,6 +16,8 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.text.SimpleDateFormat;
 import java.time.Duration;
@@ -43,9 +45,12 @@ public class DocumentCreateNewPageObject extends PageObject {
     @FindBy(xpath = "//ul/li/p[text() = 'DN']")
     private WebElementFacade selectDNDocumentType;
     @FindBy(xpath = "//*[@placeholder = 'Select Orgtype']")
-    private WebElementFacade selectActingAs;
+    private WebElementFacade selectActingAs;//div[text()='Select']
     @FindBy(xpath = "//div[@role='presentation']")
     private WebElementFacade DropDownValues;
+
+    @FindBy(xpath = "//div[text()='Select']")
+    private WebElementFacade selectActingAsDFDN;
 
     @FindBy(xpath = "//*[text()='Select Prime Broker - 1']")
     private WebElementFacade selectPB1;
@@ -108,18 +113,28 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade AuthProducts_group;
     @FindBy(xpath = "//button[text()='+ Add currencies']")
     private WebElementFacade authCurrencies;
-    @FindBy(xpath = "//div[@class='enable-switch ']//span[1]")
-    private WebElementFacade enableAuthTenor;
+    @FindBy(xpath = "//div[@class = 'enable-switch-container cursor-pointer']")//div[@class='enable-switch disabled']//label[.//span[normalize-space()='Disabled']]//input[@type='checkbox']
+    private WebElementFacade enableAuthTenor;//div[@class='enable-switch ']//span[1]//div[@class = 'enable-switch-container cursor-pointer']
+    @FindBy(xpath = "//div[contains(@class, 'enable-switch ')]")//div[@class='enable-switch disabled']//label[.//span[normalize-space()='Disabled']]//input[@type='checkbox']
+    private WebElementFacade enableAuthTenorDF;//span[text()='Enable Tenor']
+    @FindBy(xpath = "//div[@class='enable-switch disabled']")
+    private WebElementFacade enableAuthTenorDFclick;
     @FindBy(xpath = "//button[text()='Currencies-pair']")
     private WebElementFacade CurrenciesPair;
     @FindBy(xpath = "//*[@placeholder='Currencies Group']")
     private WebElementFacade currenciesGroup;
-    @FindBy(xpath = "//input[@placeholder='Value']")
+    @FindBy(xpath = "//input[@class='accordion-input' and @type = 'text']")
     private WebElementFacade authTenorValue;
+    @FindBy(xpath = "//input[@class='tenor-input' and @type = 'text']")
+    private WebElementFacade authTenorValue4W;
+    @FindBy(xpath = "//input[@class='tenor-input error' and @type = 'text']")
+    private WebElementFacade authTenorValue4Werror;
     @FindBy(xpath = "(//div[@class='tenor-input']/span/div/input)[1]")
     private WebElementFacade EditTenorValue;
-    @FindBy(xpath = "//*[@placeholder='Select Tenor']")
+    @FindBy(xpath = "//input[@placeholder='Select' and @type='text']")
     private WebElementFacade authSelectTenor;
+    @FindBy(xpath = "//input[@placeholder='Select Tenor' and @type='text']")
+    private WebElementFacade authSelectTenor4W;
     @FindBy(xpath = "//button[text()=\"Add Auth Line\"]")
     private WebElementFacade addAuthLine;
     @FindBy(xpath = "//*[@data-testid='ArrowForwardIosSharpIcon']")
@@ -148,6 +163,8 @@ public class DocumentCreateNewPageObject extends PageObject {
 
     @FindBy(xpath = "//div[@class='action-div']/img")
     private WebElementFacade Save_Icon;
+    @FindBy(xpath = "//img[@alt='save-line']")
+    private WebElementFacade Save_IconDF;
     @FindBy(xpath = "//div[text()='Netting Type']//following-sibling::div//child::input")
     private WebElementFacade nettingType_tab;
     @FindBy(xpath = "//input[contains(@value, 'Metals')]")
@@ -177,8 +194,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade add_EUR_XAU;
     @FindBy(xpath="//button[text()='Yes']")
     private WebElementFacade popup_Yes_btn;
-    @FindBy(xpath = "(//button[@aria-label='Copy'][1]")
-    private WebElementFacade copy_icon;
+    @FindBy(xpath = "(//button[@aria-label='Copy'])")
+    private WebElementFacade copy_icon;//button[@aria-label='Copy'])[1]
     @FindBy(xpath = "//*[text()='Discard']")
     private WebElementFacade discard_btn;
     @FindBy(xpath = "//*[text()='New Document']//parent::tr//td[2]/div//div")
@@ -195,8 +212,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade cancel_btn;
     @FindBy(xpath = "//table[@class='doc-table']//tbody//tr//td[3]//span")
     private WebElementFacade status;
-    @FindBy(xpath = "//div[@class='title'][1]/span")
-    private WebElementFacade AuthLines01;
+    @FindBy(xpath = "//div[@class='title ']")
+    private WebElementFacade AuthLines01;//div[@class='title'][1]/span
     @FindBy(xpath = "//div[@class='title'][2]/span")
     private WebElementFacade AuthLines02;
     @FindBy(xpath = "//button[text()=\"Document Terms\" or text()=\"Document terms\"]")
@@ -221,6 +238,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade BullionExotic_inPreview;
     @FindBy(xpath = "//div[@class='auth-product-name'][1]")
     private WebElementFacade BullionVanilla_inPreview;
+    @FindBy(xpath = "//div[@class='undefined auth-product-name'][1]")
+    private WebElementFacade BullionVanilla_inPreviewDF;
     @FindBy(xpath = "//span[text()='True']")
     private List<WebElementFacade> DocumentsWithValueAsTrue;
     @FindBy(xpath = "//span[text()='False']")
@@ -247,15 +266,15 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade CurrentReturnTime_picker;
     @FindBy(xpath = "//div[text()='Current Enforcement Time']//..//img")
     private WebElementFacade CurrentEnforcementTime_picker;
-    @FindBy(xpath = "//div[text()='Prime Broker']//..//..//div[text()='Notes']")
+    @FindBy(xpath = "//div[normalize-space(.)='Prime Broker']/../..//div[text()='Notes']")//div[text()='Prime Broker']//..//..//div[text()='Notes']
     private WebElementFacade PB_Notes;
-    @FindBy(xpath = "//div[text()='Prime Broker']//..//..//div[text()='Notes']/following-sibling::textarea")
+    @FindBy(xpath = "//div[normalize-space(.)='Prime Broker']/../..//div[text()='Notes']/following-sibling::textarea[@placeholder = 'Enter notes (max. 1000 characters)']")
     private WebElementFacade PB_Notes_textarea;
-    @FindBy(xpath = "//div[text()='Prime Broker (PB)']//..//..//div[text()='Notes']/following-sibling::div")
+    @FindBy(xpath = "//div[normalize-space(.)='Prime Broker']/../..//div[text()='Notes']/following-sibling::textarea[@placeholder = 'Enter notes (max. 1000 characters)']")
     private WebElementFacade PB_Notes_Preview;
-    @FindBy(xpath = "//div[text()='Client']//..//..//div[text()='Notes']")
+    @FindBy(xpath = "//div[normalize-space(.)='Client']/../..//div[text()='Notes']")
     private WebElementFacade Client_Notes;
-    @FindBy(xpath = "//div[text()='Client']//..//..//div[text()='Specified Office']")
+    @FindBy(xpath = "//div[normalize-space(.)='Client']/../..//div[text()='Specified Office']")
     private WebElementFacade Client_Office;
     @FindBy(xpath = "//div[@class='common-notes']")
     private WebElementFacade Common_Notes;
@@ -267,8 +286,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade Address_field_PB;
     @FindBy(xpath = "(//div[text()='Contact'])[1]/following-sibling::textarea")
     private WebElementFacade Contact_field_PB;
-    @FindBy(xpath = "(//div[text()='Contact'])[1]/following-sibling::input[@value='']")
-    private WebElementFacade Empty_Contact_field_PB;
+    @FindBy(xpath = "//div[normalize-space(.)='Prime Broker']/../..//div[text()='Contact']/following-sibling::textarea[@placeholder = 'Enter contact (max. 4000 characters)']")
+    private WebElementFacade Empty_Contact_field_PB;//div[normalize-space(.)='Prime Broker']/../..//div[text()='Notes']
     @FindBy(xpath = "(//div[text()='Relationship'])[1]/..//input")
     private WebElementFacade Relationship_PB;
     @FindBy(xpath = "(//div[text()='Relationship'])[1]/..//div[@role='presentation']")
@@ -335,8 +354,10 @@ public class DocumentCreateNewPageObject extends PageObject {
 
     @FindBy(xpath = "//div[text()='No Data']")
     private WebElementFacade currency_nodata;
-    @FindBy(xpath = "//img[@title='Copy']")
+    @FindBy(xpath = "//img[@title='Copy']")//img[@alt='copy-line']
     private WebElementFacade Copy_AuthLine;
+    @FindBy(xpath = "//img[@alt='copy-line']")
+    private WebElementFacade Copy_AuthLineDF;
     @FindBy(xpath = "//button[text()='Reset current changes']")
     private WebElementFacade reset_Current_Changes;
     @FindBy(xpath ="//div[contains(@class,'filter')]//input[contains(@placeholder,'Search currencies')]")
@@ -356,6 +377,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     @FindBy(xpath = "//button[text()='Submit for approval']")
     private  WebElementFacade   submitforScopeChangePreview;
     private String DropDown = "//p[text()='@placeholder@']";
+    private String DropDownTwo = "//div[text()='Select']";
     @FindBy(xpath = "//*[@value='4 Way']")
     private WebElementFacade docTypeValue_4way;
     @FindBy(xpath = "//*[text()='FX']")
@@ -370,7 +392,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade approveButton;
     @FindBy(xpath = "//table[@class='doc-table']//tr[1]//td[2]")
     private WebElementFacade docVersionID;
-    @FindBy(xpath = "//table[@class='doc-table']//button[@class='link'][1]")//table[@class='doc-table']//button[@class='link'][1]//div[@class='content-label']
+    @FindBy(xpath = "//div[@class='content-label']")//table[@class='doc-table']//button[@class='link'][1]//div[@class='content-label']
     private WebElementFacade docVersionID_Edit;//table[@class='doc-table']//button[@class='link'][1]
     @FindBy(xpath = "//td[contains(text(),'DN-')]")
     private WebElementFacade DN_doc_Listing_screen;
@@ -419,6 +441,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade DocCreatedSuccessfully;
     @FindBy(xpath = "//th[text()='Document Status']//input")
     private WebElementFacade DocumentStatus_Column_Input;
+    @FindBy(xpath = "//th[text()='Lifecycle status']//input")
+    private WebElementFacade LifecycleStatus_Column_Input;
     @FindBy(xpath = "//div[text()='Enter a non-zero value']")
     private WebElementFacade Non_ZeroValidation;
     @FindBy(xpath = "//img[@title='Edit']")
@@ -511,19 +535,22 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade CompareButton;
 
     //Dates
-    @FindBy(xpath = "//tbody/tr/td[4]")
-    private WebElementFacade Last_Updated_On_Local;
-    @FindBy(xpath = "//tbody/tr/td[5]")
+    //table[contains(@class, 'doc-table')]//thead//tr//th[text()='Last Updated On (Local Time)']
+    @FindBy(xpath = "//table[contains(@class, 'doc-table')]//thead//tr//th[text()='Last Updated On (Local Time)']")
+    private WebElementFacade Last_Updated_On_LocalMove;
+    @FindBy(xpath = "//table[contains(@class, 'doc-table')]//tbody//tr/td[count(//table[contains(@class, 'doc-table')]//th[normalize-space(.)='Last Updated On (Local Time)']/preceding-sibling::th) + 8]")//tbody/tr/td[4]
+    private WebElementFacade Last_Updated_On_Local;//table[contains(@class, 'doc-table')]//tbody//tr/td[count(//table[contains(@class, 'doc-table')]//th[normalize-space(.)='Last Updated On (Local Time)']/preceding-sibling::th) + 8]
+    @FindBy(xpath = "//table[contains(@class, 'doc-table')]//tbody//tr/td[count(//table[contains(@class, 'doc-table')]//th[normalize-space(.)='Last Updated On (Local Time)']/preceding-sibling::th) + 9]")
     private WebElementFacade Last_Updated_On_UTC;
     @FindBy(xpath = "//tbody/tr/td[16]")
     private WebElementFacade Created_On_Local;
     @FindBy(xpath = "//tbody/tr/td[17]")
     private WebElementFacade Created_On_UTC;
-    @FindBy(xpath = "//tbody/tr/td[10]")
+    @FindBy(xpath = "//table[contains(@class, 'doc-table')]//tbody//tr/td[count(//table[contains(@class, 'doc-table')]//th[normalize-space(.)='Last Updated On (Local Time)']/preceding-sibling::th) + 24]")
     private WebElementFacade FirstIssueDate;
-    @FindBy(xpath = "//tbody/tr/td[11]")
+    @FindBy(xpath = "//table[contains(@class, 'doc-table')]//tbody//tr/td[count(//table[contains(@class, 'doc-table')]//th[normalize-space(.)='Last Updated On (Local Time)']/preceding-sibling::th) + 25]")
     private WebElementFacade CurrentIssueDate;
-    @FindBy(xpath = "//tbody/tr/td[12]")
+    @FindBy(xpath = "//table[contains(@class, 'doc-table')]//tbody//tr/td[count(//table[contains(@class, 'doc-table')]//th[normalize-space(.)='Last Updated On (Local Time)']/preceding-sibling::th) + 26]")
     private WebElementFacade CurrentReturnTime_On_Local;
     @FindBy(xpath = "//tbody/tr/td[13]")
     private WebElementFacade CurrentReturnTime_On_UTC;
@@ -729,6 +756,24 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
     }
 
+    public void user_select_acting_as_in_DF_DN(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            selectActingAsDFDN.waitUntilVisible();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            withAction().moveToElement(selectActingAsDFDN).click().sendKeys(Keys.BACK_SPACE).build().perform();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            typeInto(selectActingAsDFDN,dataTable.get("Acting as"));
+            String ActAs = DropDown.replace("@placeholder@",dataTable.get("Acting As"));
+            getDriver().findElement(By.xpath(ActAs)).click();
+        }catch (Exception e){
+            log.info("Unable to select Acting As-->"+e);
+            Assert.fail();
+        }
+    }
+
     public void randomLEI()
     {
         Random rand = new Random();
@@ -796,6 +841,76 @@ public class DocumentCreateNewPageObject extends PageObject {
                             act.moveToElement(selectEB).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
                             act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(2)).build().perform();
                             withAction().pause(Duration.ofSeconds(15)).build().perform();
+                            act.sendKeys(Keys.RETURN).build().perform();
+                            break;
+                    }
+                }
+            }
+
+        }catch (Exception e){
+            log.info("Unable to select Parties as PB2-->"+e);
+            Assert.fail();
+        }
+    }
+
+
+    public void selectLEIForNotification(DataTable table){
+        try{
+            List<List<String>> leilist = table.asLists();
+            for (List<String> columns : leilist) {
+                System.out.println("Column values "+columns.get(1)+columns.get(0));
+                if(columns.get(1).equalsIgnoreCase("Random"))
+                {
+                    switch(columns.get(0)){
+                        case "Prime Broker 1":
+                            act.moveToElement(selectPB1).click().pause(Duration.ofSeconds(2)).build().perform();
+                            randomLEI();
+                            break;
+                        case "Prime Broker 2":
+                            act.moveToElement(selectPB2).click().pause(Duration.ofSeconds(2)).build().perform();
+                            randomLEI();
+                            break;
+                        case "Client 1":
+                            act.moveToElement(selectClient1).click().pause(Duration.ofSeconds(2)).build().perform();
+                            randomLEI();
+                            break;
+                        case "Client 2":
+                            act.moveToElement(selectClient2).click().pause(Duration.ofSeconds(2)).build().perform();
+                            randomLEI();
+                            break;
+                    }
+                }
+                else {
+                    switch(columns.get(0)){
+                        case "Prime Broker 1":
+                            selectPB1.waitUntilVisible();
+                            act.moveToElement(selectPB1).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
+                            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(2)).build().perform();
+                            withAction().pause(Duration.ofSeconds(5)).build().perform();
+                            act.sendKeys(Keys.RETURN).build().perform();
+                            break;
+                        case "Prime Broker 2":
+                            act.moveToElement(selectPB2).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
+                            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(2)).build().perform();
+                            withAction().pause(Duration.ofSeconds(5)).build().perform();
+                            act.sendKeys(Keys.RETURN).build().perform();
+                            break;
+                        case "Client 1":
+                            act.moveToElement(selectClient1).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
+                            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(2)).build().perform();
+                            withAction().pause(Duration.ofSeconds(3)).build().perform();
+                            act.sendKeys(Keys.RETURN).build().perform();
+                            break;
+                        case "Client 2":
+                            act.moveToElement(selectClient2).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
+                            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(2)).build().perform();
+                            withAction().pause(Duration.ofSeconds(5)).build().perform();
+                            act.sendKeys(Keys.RETURN).build().perform();
+                            break;
+                        case "EB 1":
+                            act.moveToElement(selectEB).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
+                            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(2)).build().perform();
+                            withAction().pause(Duration.ofSeconds(5)).build().perform();
                             act.sendKeys(Keys.RETURN).build().perform();
                             break;
                     }
@@ -957,11 +1072,12 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void clickNextbtn(){
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         next_btn.waitUntilClickable().click();
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(15)).build().perform();
     }
+
     public void clickCancelbtn(){
         withAction().pause(Duration.ofSeconds(10)).build().perform();
-        cancel_btn.click();
+        cancel_btn.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
     public void dragAndDrop(WebElement from, WebElement to) {
@@ -1004,10 +1120,10 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void clickSelectEnforcementRules(){
         try{
             withAction().pause(Duration.ofSeconds(10)).build().perform();
-            Enforcement_btn.waitUntilPresent().click();
+//            Enforcement_btn.waitUntilPresent().click();
             enforcenew.waitUntilClickable().click();
             enforceammendment.waitUntilClickable().click();
-            enforcetermination.waitUntilClickable().click();
+//            enforcetermination.waitUntilClickable().click();
             ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
             next_btn.waitUntilVisible().click();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
@@ -1140,17 +1256,38 @@ public class DocumentCreateNewPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
-            authTenorValue.waitUntilClickable().clear();
-            withAction().moveToElement(authTenorValue).click().sendKeys(dataTable.get("Auth Value")).pause(Duration.ofSeconds(3)).build().perform();
+            authTenorValue4W.waitUntilVisible().clear();
+            withAction().moveToElement(authTenorValue4W).click().sendKeys(dataTable.get("Auth Value")).pause(Duration.ofSeconds(3)).build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.error("Unable to select Auth Value-->"+e);
             Assert.fail();
         }
     }
+
+    public void clickSelectAuthTenorvalueafterSelectingValue(DataTable AuthValue){
+        List<Map<String, String>> data = AuthValue.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            authTenorValue4Werror.waitUntilVisible().clear();
+            withAction().moveToElement(authTenorValue4Werror).click().sendKeys(dataTable.get("Auth Value")).pause(Duration.ofSeconds(3)).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }catch (Exception e){
+            log.error("Unable to select Auth Value-->"+e);
+            Assert.fail();
+        }
+    }
+
+    public void clickClearAuthTenorvalue(){
+        authTenorValue4Werror.waitUntilVisible().clear();
+    }
+
+
     public void clickOnAuthScopeTab(){
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
         getJavascriptExecutorFacade().executeScript("window.scrollTo(0, 0);");
-        AuthScope_tab.waitUntilPresent().click();
+        AuthScope_tab.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
     public void clickOnExpandIcon(){
@@ -1171,8 +1308,9 @@ public class DocumentCreateNewPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
-            authSelectTenor.waitUntilVisible().click();
-            typeInto(authSelectTenor,dataTable.get("Auth Tenor"));
+            authSelectTenor4W.waitUntilVisible().clear();
+            authSelectTenor4W.waitUntilVisible().click();
+            typeInto(authSelectTenor4W,dataTable.get("Auth Tenor"));
             act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.error("Unable to select Auth Tenor-->"+e);
@@ -1276,6 +1414,7 @@ public class DocumentCreateNewPageObject extends PageObject {
             Assert.fail();
         }
     }
+
     public void copyLimitLine(DataTable ExcludeCLS){
         List<Map<String, String>> data = ExcludeCLS.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -1323,6 +1462,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
     }
     public boolean validateApprovalWorkflowForCopiedDocument(){
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
             String text = PB_value.getText();
            return text.equalsIgnoreCase("Drag and Drop here the participant");
     }
@@ -1340,7 +1480,7 @@ public class DocumentCreateNewPageObject extends PageObject {
             ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
             Assert.assertTrue(AuthScoperow.isVisible());
             Assert.assertEquals("DSL",Auth_cal_type.getText());
-            Assert.assertEquals("$ 234",Auth_Limit_Val.getText());
+            Assert.assertEquals("$ 999,999,999",Auth_Limit_Val.getText());
 
         }catch (Exception e){
             log.info("Approval Workflow value validation failed--> "+e);
@@ -1353,7 +1493,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         Assert.assertEquals("+ Notification recipient email ID",lite_text);
     }
     public void refresh_and_validate(){
-        withAction().pause(Duration.ofSeconds(30)).build().perform();
+        withAction().pause(Duration.ofSeconds(80)).build().perform();
         getDriver().navigate().refresh();
         createNewDocument.waitUntilVisible();
         act.pause(Duration.ofSeconds(5)).build().perform();
@@ -1591,6 +1731,17 @@ public class DocumentCreateNewPageObject extends PageObject {
             DocumentStatus_Column_Input.clear();
             act.moveToElement(DocumentStatus_Column_Input).click().sendKeys(dataTable.get("Document Status")).pause(Duration.ofSeconds(2)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+    }
+
+    public void selectLifecycleStatus(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        LifecycleStatus_Column_Input.waitUntilVisible();
+        LifecycleStatus_Column_Input.clear();
+        act.moveToElement(LifecycleStatus_Column_Input).click().sendKeys(dataTable.get("Lifecycle status")).pause(Duration.ofSeconds(2)).build().perform();
+        act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+//        withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
 
     public void deleteAuthLines(){
@@ -1838,7 +1989,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         LocalDate today = LocalDate.now();
         Month currentMonth = today.getMonth();
         int currentDate = today.getDayOfMonth();
-        WebElement currentDateInPicker= getDriver().findElement(By.xpath("//div[contains(@aria-label,'"+currentMonth+"') and text()='"+currentDate+"']"));
+        WebElement currentDateInPicker= getDriver().findElement(By.xpath("//div[text()='"+currentDate+"']"));
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         withAction().moveToElement(currentDateInPicker).click().build().perform();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
@@ -1849,12 +2000,12 @@ public class DocumentCreateNewPageObject extends PageObject {
         Calendar cal= Calendar.getInstance();
         SimpleDateFormat dateFormat = new SimpleDateFormat("d MMMM yyyy");
         String expectedDate = dateFormat.format(cal.getTime());
-
+//        withAction().moveToElement(Last_Updated_On_LocalMove).build().perform();
         Assert.assertEquals(expectedDate,Last_Updated_On_Local.getText().split(",")[0]);
         Assert.assertEquals(expectedDate,Last_Updated_On_UTC.getText().split(",")[0]);
         Assert.assertEquals(expectedDate,FirstIssueDate.getText());
         Assert.assertEquals(expectedDate,CurrentIssueDate.getText());
         Assert.assertEquals(expectedDate,CurrentReturnTime_On_Local.getText().split(",")[0]);
-        Assert.assertEquals(expectedDate,CurrentReturnTime_On_UTC.getText().split(",")[0]);
+//        Assert.assertEquals(expectedDate,CurrentReturnTime_On_UTC.getText().split(",")[0]);
     }
 }

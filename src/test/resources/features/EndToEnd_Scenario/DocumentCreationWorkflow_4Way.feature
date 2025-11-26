@@ -6,28 +6,28 @@ Feature: Covering End to End 4 way Scenarios
   @4WayCreation
   Scenario: User creates a 4way document complete flow
     Given User is on Document Page
-#    When User clicks on Column Selection button
-#    And User will search for column, selects it if not already selected and validates the same on Document listing screen
-#      | Column Name                  |
-#      | PB-1 Legal Entity Name       |
-#      | PB-2 Legal Entity Name       |
-#      | Client-1 Legal Entity Name   |
-#      | Client-2 Legal Entity Name   |
-#    And user will select Column Values on Document listing screen
-#      |Column Name               |value                                 |
-#      |PB-1 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-#      |Client-1 Legal Entity Name|CITIC Capital China Partners III, L.P.|
-#      |PB-2 Legal Entity Name    |CITIC Capital China Partners III, L.P.|
-#      |Client-2 Legal Entity Name|OSTTRA INDIA SERVICES PRIVATE LIMITED |
-#    And User deletes all the document if available
-#    When User clicks on Create New Document
-#    Then User select document type,acting as
-#      | Document Type | Acting As |
-#      | 4 Way         | PB        |
-#    Then User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
-#      | Prime Broker 1                       | Clients 1                             |Prime Broker 2                        |Clients 2                             |
-#      |OSTTRA INDIA SERVICES PRIVATE LIMITED |CITIC Capital China Partners III, L.P. |CITIC Capital China Partners III, L.P.|OSTTRA INDIA SERVICES PRIVATE LIMITED |
-#    Then User clicks on Next button
+    When User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name                  |
+      | PB-1 Legal Entity Name       |
+      | PB-2 Legal Entity Name       |
+      | Client-1 Legal Entity Name   |
+      | Client-2 Legal Entity Name   |
+    And user will select Column Values on Document listing screen
+      |Column Name               |value                                 |
+      |PB-1 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |Client-1 Legal Entity Name|CITIC Capital China Partners III, L.P.|
+      |PB-2 Legal Entity Name    |CITIC Capital China Partners III, L.P.|
+      |Client-2 Legal Entity Name|OSTTRA INDIA SERVICES PRIVATE LIMITED |
+    And User deletes all the document if available
+    When User clicks on Create New Document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | 4 Way         | PB        |
+    Then User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
+      | Prime Broker 1                       | Clients 1                             |Prime Broker 2                        |Clients 2                             |
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |CITIC Capital China Partners III, L.P. |CITIC Capital China Partners III, L.P.|OSTTRA INDIA SERVICES PRIVATE LIMITED |
+    Then User clicks on Next button
     Then User will Drag participants and arrange them in approval sequence correspondence to their document action
       |Participants      |Document_Action     |Approval_sequence|
       |Prime Broker - 1  |Edit Document       |1                |
@@ -199,7 +199,7 @@ Feature: Covering End to End 4 way Scenarios
     And User clicks on submit for approval button
     Then User validates the message
       |Limit scope updated successfully|
-    Then User validates the message
+    Then User validates the Document approved message
       |Document is Approved|
 
   @Updating4WayApprovalMatrix

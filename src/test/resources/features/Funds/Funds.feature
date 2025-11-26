@@ -14,7 +14,7 @@ Feature: Validating Funds Functionality
         | Document Type | Acting As    |
         | DN            | PB        |
       And User validates the Add Funds Options for DN
-      And User clicks on Add fund button
+      And User clicks on Add fund button DN
       And Validate the elements on Funds Page
       And User validates no record found
       Then User add the funds
@@ -23,7 +23,7 @@ Feature: Validating Funds Functionality
         |6SHGI4ZSSLCXXQSBB395|
       Then Verify Add button visible while adding new Funds in Search box
       And User clicks on Save button
-      And User clicks on Add fund button
+      And User clicks on Add fund button DN
       Then User validates the added funds
         |Funds      |Value|
         |LEI Name   |1355 STORM PARKWAY LLC|

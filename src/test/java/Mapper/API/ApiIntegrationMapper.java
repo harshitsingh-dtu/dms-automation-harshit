@@ -30,8 +30,11 @@ public class ApiIntegrationMapper extends PageObject {
 
     public void createDFPostCall(DataTable table) throws IOException {
         Response response = apiIntegration.createDocumentFrameworkAPIcall(table);
+        String responseBody = response.body().string();
+        System.out.println("Response Code: " + response.code());
+        System.out.println("Response Body: " + responseBody);
         //Converting the API response to Json
-        docData= gson.fromJson(response.body().string(),DocumentPOJO.class);
+        docData= gson.fromJson(responseBody,DocumentPOJO.class);
         Assert.assertEquals(201,response.code());
     }
 
@@ -65,10 +68,15 @@ public class ApiIntegrationMapper extends PageObject {
     public void LimitScope_4way() throws IOException {
         Response response = apiIntegration.LimitScope_4way(docData.getDocumentId(),docData.getDocumentVersionId());
         Assert.assertEquals(200,response.code());
+        System.out.println(response.toString());
     }
     public void immEnforcementRule_DN() throws IOException {
         Response response = apiIntegration.immediateEnforcementRule_DN(docData.getDocumentId(),docData.getDocumentVersionId());
+        String responseBody = response.body().string();
+        System.out.println("Response Code: " + response.code());
+        System.out.println("Response Body: " + responseBody);
         Assert.assertEquals(200,response.code());
+
     }
     public void generalTerms_DN() throws IOException {
         Response response = apiIntegration.generalTerms_DN(docData.getDocumentId(),docData.getDocumentVersionId());

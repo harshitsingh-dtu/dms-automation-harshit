@@ -34,12 +34,26 @@ public class DocumentCountNewStep extends PageObject {
     public void validateDocumentIDVersionIDSearchBoxInAssociatedDocument() {
         documentCountPageObject.checkDocIDAndVersion();
     }
+
+    @Then("Validate document ID & version ID search box in Associated Document on DF")
+    public void validateDocumentIDVersionIDSearchBoxInAssociatedDocumentonDF() {
+        documentCountPageObject.checkDocIDAndVersionDFDoc();
+    }
+
     @And("User clicks on document version then associated document")
     public void userClicksOnDocumentVersionThenAssociatedDocument() {
         documentCountPageObject.getVersionID().click();
         documentCountPageObject.getAssociatedDN().waitUntilVisible().click();
 
     }
+
+    @And("User clicks on document version then associated document for draft DF")
+    public void userClicksOnDocumentVersionThenAssociatedDocumentdraftDF() {
+        documentCountPageObject.getVersionID().click();
+        documentCountPageObject.getAssociatedDN().shouldNotBeVisible();
+//        documentCountPageObject.getAssociatedDN().waitUntilVisible().click();
+    }
+
     @And("User Click on edit icon then submit button")
     public void userClickOnEditIconThenSubmitButton() {
         documentCountPageObject.getEditicon().click();
@@ -55,8 +69,8 @@ public class DocumentCountNewStep extends PageObject {
     }
     @And("User click on submit button on DF")
     public void userClickOnSubmitButtonOnDF() {
-        documentCountPageObject.getSubmitButton().click();
-        documentCountPageObject.getAssociatedDN().waitUntilVisible().click();
+        documentCountPageObject.getSubmitButton().waitUntilClickable().click();
+//        documentCountPageObject.getAssociatedDN().waitUntilVisible().click();
     }
     @And("Check document framework life cycle status")
     public void checkDocumentFrameworkLifeCycleStatus() {

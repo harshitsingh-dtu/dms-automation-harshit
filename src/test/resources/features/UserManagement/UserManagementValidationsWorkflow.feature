@@ -168,7 +168,7 @@ Feature: User Management validation workflows for listing screen
   @TC-7382 @TC-7647
   Scenario: Validate that on searching invalid email no record found error should appear
     Given User is on the User onboarding screen
-    When User will search for the User
+    When User will search for the User Not Found
       |User|
       |dummy@spglobal.com|
     And User validates text is visible

@@ -4,7 +4,7 @@
 Feature: Validating AlternateLegalEntityName screen and Functionality
 
 @TC=7888 @TC-7890 @TC-7891 @TC-7892 @TC-7893 @TC-7894 @TC-7895 @TC-7896
-Scenario: Validate the approval agreement Screen Elements
+Scenario: Validate all the approval agreement Screen Elements
     Given User is on Alternate Legal Entity names Screen
     Then Validate User is on Alternate Legal Entity names Screen
     Then User searches for the LEI in the search bar
@@ -36,7 +36,7 @@ Scenario: Validate the approval agreement Screen Elements
     Then Validate User is on Alternate Legal Entity names Screen
     Then User searches for the LEI in the search bar
       |update screen search lei   |
-      |Ngarro                     |
+      |	Axos Bank                     |
     Then User clicks on update button
     Then User clicks on versions button
     Then User click on Add new button
@@ -219,7 +219,7 @@ Scenario: Validate the approval agreement Screen Elements
     Then User click on Add new button
     And User enters new Alternate name and Comments
       |New Alternate Name|Comments        |
-      |Ngarro            | Resetting Data |
+      |Axos Bank            | Resetting Data |
     Then Clicks on Submit Button
     Then User validates text is visible
       |Text                      |

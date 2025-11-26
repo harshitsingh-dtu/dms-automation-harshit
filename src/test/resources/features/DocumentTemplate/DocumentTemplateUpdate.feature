@@ -88,7 +88,7 @@ Feature: Document template update workflows
       |Automation_OT_DocumentTemplate_4Way |
     Then User validates the data is loaded in preview for 4 way
       |Approval Workflow | Enforcement Rule | Document Terms|
-      |Prime Broker - 1  |  1 Hour        |    testing           |
+      |Prime Broker - 1  |  1 Hour        |Test for Document Terms           |
     Then User select document type,acting as
       | Document Type | Acting As |
       | DN        | PB        |
@@ -96,7 +96,7 @@ Feature: Document template update workflows
       |Automation_OT_DocumentTemplate_DN|
     Then User validates the data is loaded in preview for DN
       | Document Terms|
-      | testing       |
+      | Test for Document Terms       |
 
   @ResettingData
   Scenario: Validate Document template Data Reset functionality for 4 Way and DN

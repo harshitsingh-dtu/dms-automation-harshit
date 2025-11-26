@@ -190,8 +190,10 @@ public class DocumentPageObject extends PageObject {
 
     @FindBy(xpath="//div//button[text()='Submit']")
     private WebElementFacade submit_button;
-    @FindBy(xpath="//button[text()='Approval Workflow']")
+    @FindBy(xpath="//button[text()='Approval Workflow']")//button[text()='Approval Workflow for Document Framework']
     private WebElementFacade ApprovalWorkflowTab;
+    @FindBy(xpath="//button[text()='Approval Workflow for Document Framework']")
+    private WebElementFacade ApprovalWorkflowTabDF;
     @FindBy(xpath="//label[@class='csm_checkbox']/input")
     private WebElementFacade ShowLatestVersion;
 

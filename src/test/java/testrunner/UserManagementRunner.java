@@ -7,9 +7,13 @@ import org.openqa.selenium.WebDriver;
 
 @RunWith(CucumberSerenityRunner.class)
 @CucumberOptions(features = "src/test/resources/features/",
-        plugin = "pretty",
+//        plugin = "pretty",
 //        tags = "@cookiesCode or ",
-        tags = "@Sanity",
+        plugin = {
+                "pretty",
+                "rerun:target/rerun.txt"
+        },
+        tags = "@Regression",
         glue = "stepDefinations")
 public class UserManagementRunner extends PageObject {
 }

@@ -18,12 +18,22 @@ public class ApprovalMatrixCreateStep extends PageObject {
     ApprovalMatrixPageObject approvalMatrixPageObject;
     @Given("User is on the create approval matrix screen")
     public void user_is_on_the_create_approval_matrix_screen()  {
+        approvalMatrixPageObject.navigateToApprovalMatrixListingScreen();
+        approvalMatrixPageObject.checkifcreateApprovalMatrixbtn();
+        Assert.assertTrue(approvalMatrixPageObject.getCreate_btn().isVisible());
+        approvalMatrixPageObject.getCreate_btn().click();
+        Assert.assertTrue(approvalMatrixCreatePageObject.getCreatenewapprovalmatrix_txt().isVisible());
+    }
+
+    @Given("User is on the create approval matrix screen Alone")
+    public void user_is_on_the_create_approval_matrix_screen_alone()  {
         approvalMatrixPageObject.navigateToApprovalMatrixListingScreenAlone();
         approvalMatrixPageObject.checkifcreateApprovalMatrixbtn();
         Assert.assertTrue(approvalMatrixPageObject.getCreate_btn().isVisible());
         approvalMatrixPageObject.getCreate_btn().click();
         Assert.assertTrue(approvalMatrixCreatePageObject.getCreatenewapprovalmatrix_txt().isVisible());
     }
+
     @Given("User enter the org value on create approval matrix screen")
     public void user_enter_Org_Value(DataTable table)  {
         approvalMatrixCreatePageObject.checkiforganizationfilter_and_type(table);

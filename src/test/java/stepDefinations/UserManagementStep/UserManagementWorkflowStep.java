@@ -114,6 +114,12 @@ public class UserManagementWorkflowStep extends PageObject {
 
     }
 
+    @And("User will search for the User Not Found")
+    public void user_will_search_for_the_usernotfound(List<String> users){
+        userManagementPageObject.searchUserNotfound(users);
+
+    }
+
     @And("^User click on Edit button on the User management listing screen$")
     public void user_click_on_edit_button_on_the_user_management_listing_screen()  {
 

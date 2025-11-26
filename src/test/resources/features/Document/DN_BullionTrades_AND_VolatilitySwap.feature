@@ -20,7 +20,7 @@ Feature: Validating Bullion Trades & Volatility Swap (Dataset is getting created
     Then User clicks on edit icon
     Then User validates the document version ID on Edit screen
       |Document Version ID|
-      | DN-|
+      |DN-|
     And User clicks on Auth Scope Tab
     Then User Add Asset Class, Product Family to the Auth Scope
       | Asset Class | Product Family |

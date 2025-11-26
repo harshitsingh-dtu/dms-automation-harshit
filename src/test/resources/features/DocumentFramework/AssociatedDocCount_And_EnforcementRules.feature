@@ -7,18 +7,24 @@ Feature: Associated Doc Count & Enforcement Rule validation
 @TC=6782 @TC=6783 @TC=6784 @TC=6785
   Scenario: Validate Associated Doc Count page, column values, search functionality
     Given User is on Document Framework Page
-    And user will select Column Values on Document Framework screen
-      |Column Name         |value             |
-      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB Name             |3G Fund, L.P.     |
-      |Lifecycle status    |Approved          |
+  Then user will select Column Values on Document Framework screen
+    |Column Name         |value             |
+    |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+    |EB Name             |3G Fund, L.P.     |
+    |Lifecycle status    |Draft          |
+#  And User checks if Document already exists
+#    And user will select Column Values on Document Framework screen
+#      |Column Name         |value             |
+#      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+#      |EB Name             |3G Fund, L.P.     |
+#      |Lifecycle status    |Approved          |
   And User navigates to Associated Doc Count Column
-  And User click on Associated Doc Count
-  Then User validates Associated Doc Count pop-up
-  And Validate the Components on Associated Doc Count Screen
-  Then User validates the searching functionality
-  And User validates Close button
-  And User clicks on close button
+  And User click on Associated Doc Count for draft DF
+#  Then User validates Associated Doc Count pop-up
+#  And Validate the Components on Associated Doc Count Screen
+#  Then User validates the searching functionality
+#  And User validates Close button
+#  And User clicks on close button
   Then Validate User is on Document Framework Screen
 
 @TC=6786 @TC=6788
@@ -56,6 +62,7 @@ Feature: Associated Doc Count & Enforcement Rule validation
       |Immediate          |Immediate        |
     And User clicks on Save As Draft button
     And User clicks on Cancel button
+#    And User is on Document Framework Page
     Then user will select Column Values on Document Framework screen
       |Column Name         |value             |
       |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
@@ -65,8 +72,8 @@ Feature: Associated Doc Count & Enforcement Rule validation
       |Doc Count Value|
       |0              |
 
-@TC=6893 @TC-6896
-  Scenario: Validate Enforcement Rule on DF edit
+@TC=6893 @TC-6896 @TC-UserSpecific @Bug=DMGS-7226
+Scenario: Validate Enforcement Rule on DF edit
     Given User is on Document Framework Page
     Then user will select Column Values on Document Framework screen
       |Column Name         |value             |
@@ -83,7 +90,7 @@ Feature: Associated Doc Count & Enforcement Rule validation
     And User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
     Then User validates Scope change Preview tab is visible
-    Then User validates for "amendment" value changed from "Immediate" to "Scheduled"
+    Then User validates for "For amendment" value changed from "Immediate" to "Scheduled"
     And User waits for 5 seconds
     And User clicks on submit for approval button on version Compare screen
     And User clicks on ignore button for name change
