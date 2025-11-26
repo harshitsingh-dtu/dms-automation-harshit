@@ -4,7 +4,7 @@
 Feature: Validating AlternateLegalEntityName screen and Functionality
 
 @TC=7888 @TC-7890 @TC-7891 @TC-7892 @TC-7893 @TC-7894 @TC-7895 @TC-7896
-Scenario: Validate the approval agreement Screen Elements
+Scenario: Validate all the approval agreement Screen Elements
     Given User is on Alternate Legal Entity names Screen
     Then Validate User is on Alternate Legal Entity names Screen
     Then User searches for the LEI in the search bar
