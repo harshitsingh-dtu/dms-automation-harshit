@@ -1,4 +1,4 @@
-@DF_DNIntegration
+@DF_DNIntegration @Regression
 @US=DMGS-3806 @US=DMGS-3815
 
 Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where EDN is in In-Approval state

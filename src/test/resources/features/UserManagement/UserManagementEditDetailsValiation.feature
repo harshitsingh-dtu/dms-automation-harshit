@@ -1,4 +1,4 @@
-@usermanagmenteditdetails
+@Regression @usermanagmenteditdetails
 
 Feature: Validation of User Management Edit Details Screen Elements
 
