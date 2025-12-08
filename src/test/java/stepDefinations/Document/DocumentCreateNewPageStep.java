@@ -155,6 +155,26 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_validate_docVersionID(List<String> docVersionID) {
         Assert.assertTrue(documentCreateNewPageObject.getDocVersionID().getText().contains(docVersionID.get(1)));
     }
+
+    @Then("User validates the document version ID and compares both")
+    public void user_validate_docVersionID_and_compare() {
+        documentCreateNewPageObject.captureDocumentVersionID();
+        documentCreateNewPageObject.verifyBulkApproveVersionMatches();
+    }
+
+    @Then("User validates the document version ID on 4W creation Screen")
+    public void user_validate_docVersionID_on_4W_Creation() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.captureDocumentVersionID();
+//        documentCreateNewPageObject.verifyBulkApproveVersionMatches();
+    }
+
+    @Then("User validates the document version ID and compares both the ids")
+    public void user_validate_docVersionID_and_compare_both_the_ids() {
+//        documentCreateNewPageObject.captureDocumentVersionID();
+        documentCreateNewPageObject.verifyBulkApproveVersionMatches();
+    }
+
     @Then("User validates the EB-1 Data")
     public void user_validate_EB_LEI(DataTable table) {
         Assert.assertTrue(documentCreateNewPageObject.checkEB1Data(table));
@@ -723,6 +743,18 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(8)).build().perform();
     }
 
+    @Then("User refreshes the browser on Batch Details Screen")
+    public void RefreshBrowserBatchDetailsScreen(){
+        getDriver().navigate().refresh();
+        withAction().pause(Duration.ofSeconds(50)).build().perform();
+    }
+
+    @Then("User refreshes the browser on Batch Details Screen for status to be processed")
+    public void RefreshBrowserBatchDetailsScreenProcessed(){
+        withAction().pause(Duration.ofSeconds(40)).build().perform();
+        getDriver().navigate().refresh();
+    }
+
     @Then("User clicks on Preview & Submit tab")
     public void user_clicks_on_preview_submit_tab() {
         documentCreateNewPageObject.clickPreviewAndSubmitTab();
@@ -966,6 +998,17 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void Verify_Bullion_And_Volatility(DataTable table) {
         Assert.assertTrue(documentCreateNewPageObject.validateAuthScopeData(table));
         }
+
+    @When("User validates Auth Scope Data in Document Preview of Bulk Action")
+    public void Verify_Auth_Scope_in_Doc_Preview(DataTable table) {
+        Assert.assertTrue(documentCreateNewPageObject.validateDocumentData(table));
+    }
+
+    @When("User validates Limit Value in Document Preview")
+    public void Verify_Limit_Value_in_Doc_Preview(DataTable table) {
+        Assert.assertTrue(documentCreateNewPageObject.validateLimitValueData(table));
+    }
+
     @When("User validates Auth Scope Data in view as PDF")
     public void BullionTradeAndVolatilitySwapInPDF(DataTable table) {
 
@@ -1073,6 +1116,13 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.getDocumentLink().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         }
+
+    @And("User clicks on document version ID on Batch Details Dashboard")
+    public void clickOnBatchDetailsDocument(){
+        documentCreateNewPageObject.getBulkApproveVersionId().waitUntilVisible();
+        documentCreateNewPageObject.getBulkApproveVersionId().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
 
     @And("User validates the limit line")
     public void User_validates_LimitLine(DataTable table){
