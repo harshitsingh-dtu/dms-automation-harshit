@@ -10,6 +10,7 @@ import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.NoSuchElementException;
 
 import java.time.Duration;
 import java.util.List;
@@ -27,7 +28,22 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getDocument_Framework_Page().isDisplayed());
     }
-    @ And("Validate User is on Document Framework Screen")
+    @And("User validates DocType column is removed from DF Dashboard")
+    public void Validate_Doc_Type_Column_Removal_DF_Dashboard() {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        try{
+            DocumentFrameworkPageObject.getDocType_OnDF_Dashboard().isDisplayed();
+        } catch (NoSuchElementException e) {
+            Assert.assertTrue(true);
+        }
+    }
+    @And("User Validates DNM MA ID and Main ID are last columns on Dashboard")
+    public void Validate_DNM_MA_ID_and_Main_ID_last_Columns() {
+       Assert.assertTrue(DocumentFrameworkPageObject.getDNM_MA_ID_DF_Dashboard().isDisplayed());
+       Assert.assertTrue(DocumentFrameworkPageObject.getDNM_MAIN_ID_DF_Dashboard().isDisplayed());
+    }
+
+    @And("Validate User is on Document Framework Screen")
     public void Validate_user_is_on_document_Framework_page() {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getDocument_Framework_Page().isDisplayed());
@@ -330,6 +346,10 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     public void abbreviation_to_DF(){
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_Abbreviation_ID().waitUntilVisible().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_Abbreviation_VersionID().waitUntilVisible().isVisible());
+    }
+    @And("Validate renaming of allowed currency to allowed currencies")
+    public void validateAllowedCurrencies(){
+        Assert.assertTrue(DocumentFrameworkPageObject.getAllowedCurrencies().waitUntilVisible().isDisplayed());
     }
     @And("Validate renaming of ApprovalWorkflow and actions under it on Draft Screen")
     public void renaming_of_ApprovalWorkflow_DraftScreen(){

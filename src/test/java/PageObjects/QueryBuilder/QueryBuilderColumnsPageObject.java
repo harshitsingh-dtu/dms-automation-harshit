@@ -171,4 +171,23 @@ public class QueryBuilderColumnsPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(NoFunds.isVisible());
     }
+    public void validateColumnSequence_withDocumentAction(DataTable table)
+    {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> dataTable_map : data) {
+            Assert.assertTrue(find(By.xpath("//th[text()='Document Action']/following-sibling::th[text()='" + dataTable_map.get("Column Name") + "']")).isVisible());
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+        }
+    }
+    public void validateColumnSequence_withStatusAndCurrencies(DataTable table)
+    {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> dataTable_map : data) {
+            Assert.assertTrue(find(By.xpath("//th[text()='Document Type']/following-sibling::th[text()='" + dataTable_map.get("Column Name") + "']")).isVisible());
+            Assert.assertTrue(find(By.xpath("//th[text()='Allowed Currencies']/following-sibling::th[text()='" + dataTable_map.get("Column Name") + "']")).isVisible());
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+        }
+    }
 }

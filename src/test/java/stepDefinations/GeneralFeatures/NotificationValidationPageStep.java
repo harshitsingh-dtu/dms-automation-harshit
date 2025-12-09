@@ -138,7 +138,7 @@ public class NotificationValidationPageStep extends PageObject {
         notificationPageObject.emailRequiredNotification();
     }
 
-    @Then("User waits for \"([^\"]*)\" seconds")
+    @Then("User waits for {string} seconds")
     public void user_waits(String dur) {
         int time = Integer.parseInt(dur);
         notificationPageObject.waitTime(time);

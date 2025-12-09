@@ -1,4 +1,6 @@
 @Regression @BasicFiltering
+@US=DMGS-6364
+
 Feature: Workflow for Basic filtering of Document page
 
   @TC=1673
@@ -155,3 +157,45 @@ Feature: Workflow for Basic filtering of Document page
       |Funds      |Value|
       |LEI Name   |1355 STORM PARKWAY LLC|
       |LEI ID     |9845008BSEED6B1A9984|
+
+  @US=DMGS-6364 @TC=03
+  Scenario:Validate sequence of columns comes after Document Action
+    Given User is on Document Page
+    When User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name             |
+      | DF ID                   |
+      | DF Version ID           |
+      | Document Action         |
+      | PB-1 Legal Entity Name  |
+      | PB-1 LEI                |
+      | PB-2 Legal Entity Name  |
+      | PB-2 LEI                |
+      | Client-1 Legal Entity Name   |
+      | Client-2 Legal Entity Name   |
+    And User validates the sequence of below columns comes after Document Action
+      | Column Name             |
+      | PB-1 Legal Entity Name  |
+      | PB-1 LEI                |
+      | PB-2 Legal Entity Name  |
+      | PB-2 LEI                |
+      | Client-1 Legal Entity Name   |
+      | Client-2 Legal Entity Name   |
+
+  @US=DMGS-6364 @TC=04
+  Scenario:Validate 'Limit change' fields after Document Status and Allowed Currencies
+    Given User is on Document Page
+    When User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name          |
+      | Allowed Currencies   |
+      | NOP Old              |
+      | NOP New              |
+      | DSL Old              |
+      | DSL New              |
+    And User validates the sequence of below columns comes after Document Status and Allowed Currencies
+      | Column Name          |
+      | NOP Old              |
+      | NOP New              |
+      | DSL Old              |
+      | DSL New              |

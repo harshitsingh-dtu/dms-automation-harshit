@@ -32,7 +32,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade Document_Framework_tab;
     @FindBy(xpath = "//button[text()='+ Create new Document Framework']")
     private WebElementFacade Create_New_DF;
-    @FindBy(xpath = "//div/div[text()='Document Framework']")
+    @FindBy(xpath = "//div/div[text()='Document Framework (DF)']")
     private WebElementFacade Document_Framework_Page;
     @FindBy(xpath = "//div[text()='Create Document Framework']")
     private WebElementFacade Renaming_on_DF_createScreen;
@@ -42,11 +42,13 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade lifecycle_Filter;
     @FindBy(xpath = "//*[text()='Showing all Document Frameworks']")
     private WebElementFacade showing_all_DF;
-    @FindBy(xpath = "//*[text()='Document Framework ID']")
+    @FindBy(xpath = "//*[text()='DF ID']")
     private WebElementFacade DF_ID;
+    @FindBy(xpath = "//*[text()='Allowed Currencies']")
+    private WebElementFacade AllowedCurrencies;
     @FindBy(xpath = "//*[text()='Lifecycle status']")
     private WebElementFacade LifeCycle_Status;
-    @FindBy(xpath = "//*[text()='Document Framework Version ID']")
+    @FindBy(xpath = "//*[text()='DF Version ID']")
     private WebElementFacade DF_VersionID;
     @FindBy(xpath = "//*[text()='Document Framework Status']")
     private WebElementFacade DF_Status;
@@ -56,6 +58,8 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade DF_Abbreviation_ID;
     @FindBy(xpath = "(//div[contains(text(),'DF-')])[1]")
     private WebElementFacade DF_Abbreviation_VersionID;
+    @FindBy(xpath = "//table[@class='doc-table']//tbody//tr//td[3]//span")
+    private WebElementFacade Life_cycle_status;
 
     @FindBy(xpath = "//*[text()='Associated Doc Count']")
     private WebElementFacade DF_AssociatedDocCount;
@@ -88,10 +92,12 @@ public class DocumentFrameworkPageObject extends PageObject {
     @FindBy(xpath = "//table[@class='custom-batch-table']//tbody//tr[1]//td[1]")
     private WebElementFacade AssociatedDoc_Value;
 
-    @FindBy(xpath = "//*[text()='Allowed Currency']")
-    private WebElementFacade AllowedCurrency;
-    @FindBy(xpath = "//table[@class='doc-table']//tbody//tr//td[3]//span")
-    private WebElementFacade Life_cycle_status;
+    @FindBy(xpath = "//th[text()='Doc Type']")
+    private WebElementFacade DocType_OnDF_Dashboard;
+    @FindBy(xpath = "//table//th[12]")
+    private WebElementFacade DNM_MA_ID_DF_Dashboard;
+    @FindBy(xpath = "//table//th[13]")
+    private WebElementFacade DNM_MAIN_ID_DF_Dashboard;
     @FindBy(xpath = "//div[normalize-space()='Document']")
     private WebElementFacade document_tab;
     @FindBy(xpath = "//button[text()='Approval Workflow for Document Framework']")

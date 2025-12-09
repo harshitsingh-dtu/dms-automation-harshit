@@ -28,7 +28,8 @@ public class CurrencygroupUpdatePageObject extends PageObject {
 
     @FindBy(xpath ="(//*[@class='card  pink-icon' or @class='card  '])[1]")
     private WebElementFacade searchedCurrency;
-
+    @FindBy(xpath ="(//*[@class='card  pink-icon' or @class='card  '])[2]")
+    private WebElementFacade searchedNon_DeliverableCurrency;
 
     @FindBy(xpath ="//div[contains(@class,'filter')]//input[contains(@placeholder,'Search currencies')]")
     private WebElementFacade searchRemoveCurrency;
@@ -86,16 +87,7 @@ public class CurrencygroupUpdatePageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         searchedCurrency.waitUntilVisible();
     }
-    public void search_for_the_currency_and_select_them(List<String> selectcurrencyList){
-        for (int begin=1;begin<selectcurrencyList.size();begin++){
-            searchSelectCurrency.waitUntilVisible();
-            searchSelectCurrency.clear();
-            searchSelectCurrency.type(selectcurrencyList.get(begin));
-            searchedCurrency.waitUntilVisible();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            searchedCurrency.click();
-        }
-    }
+
     public void updated_search_for_the_currency_and_select_them(List<String> updated_currencyList){
         for (int begin=1;begin<updated_currencyList.size();begin++){
             searchSelectCurrency.waitUntilVisible();
@@ -104,6 +96,22 @@ public class CurrencygroupUpdatePageObject extends PageObject {
             if (searchedCurrency.isVisible()){
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 searchedCurrency.click();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+            }
+            else {
+                Assert.assertTrue(currency_nodata.isVisible());
+            }
+        }
+    }
+
+    public void search_for_the_NonDeliverablecurrency_and_select_them(List<String> updated_currencyList){
+        for (int begin=1;begin<updated_currencyList.size();begin++){
+            searchSelectCurrency.waitUntilVisible();
+            searchSelectCurrency.clear();
+            searchSelectCurrency.type(updated_currencyList.get(begin));
+            if (searchedNon_DeliverableCurrency.isVisible()){
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                searchedNon_DeliverableCurrency.click();
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
             }
             else {

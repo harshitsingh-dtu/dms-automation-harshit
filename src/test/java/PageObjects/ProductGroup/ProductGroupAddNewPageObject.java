@@ -88,15 +88,31 @@ public class ProductGroupAddNewPageObject extends PageObject {
     private WebElementFacade YesButton;
     @FindBy(xpath = "//button[@title='Close']")
     private WebElementFacade closeDropDown;
-    @FindBy(xpath = "//div[@role='presentation']//*[text()='Select All']")
+    @FindBy(xpath = "//div[@role='presentation']//*[text()='ALL']")
     private WebElementFacade selectAllProductFamilyCheckbox;
+    @FindBy(xpath = "(//div[@role='presentation']//*[text()='BULLION'])[1]")
+    private WebElementFacade selectBullionProductFamilyCheckbox;
     @FindBy(xpath = "//*[@class='auth-child']//div[3]")
     private WebElementFacade ProductFamilyValueDropDown;
     @FindBy(xpath = "(//*[@class='selected-values-container'])[1]")
     private WebElementFacade selectAllProductFamilyValue;
-    @FindBy(xpath = "//div[@role='presentation']//*[text()='Select All']")
-    private List<WebElementFacade> selectAllProductCheckbox;
-    
+    @FindBy(xpath = "(//*[@class='selected-values-container'])[2]")
+    private WebElementFacade selectAllProductValue;
+    @FindBy(xpath = "(//div[@role='presentation']//*[text()='Cash'])[1]")
+    private WebElementFacade CashProduct;
+    @FindBy(xpath = "(//div[@role='presentation']//*[text()='Exotic Options'])[1]")
+    private WebElementFacade exoticOptionsProduct;
+    @FindBy(xpath = "(//div[@role='presentation']//*[text()='Vanilla Options'])[1]")
+    private WebElementFacade vanillaOptionsProduct;
+    @FindBy(xpath = "(//div[@role='presentation']//*[text()='Volatility'])[1]")
+    private WebElementFacade VolatilityProduct;
+    @FindBy(xpath = "(//div[@role='presentation']//*[text()='Bullion'])[1]")
+    private WebElementFacade BullionProduct;
+
+    @FindBy(xpath = "(//*[@class='selected-values-container'])[1]/..")
+    private WebElementFacade ProductFamilyValueDropDown_EDN;
+    @FindBy(xpath = "(//div[contains(@class, 'auth-child')]//div[2]//div)[1]")
+    private WebElementFacade ProductValueDropDown_EDN;
     
     public void clickProductGroupSearch_bar(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -115,7 +131,8 @@ public class ProductGroupAddNewPageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         try {
             for (Map<String, String> row : data) {
-            ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, 0)");
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", SelectAssetClass);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             SelectAssetClass.waitUntilClickable().click();
             act.moveToElement(SelectAssetClass).click().sendKeys(row.get("Asset Class")).pause(Duration.ofSeconds(2)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
@@ -128,6 +145,8 @@ public class ProductGroupAddNewPageObject extends PageObject {
     }
     public void clickSelectAllProductFamily() {
         try {
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", SelectProductFamily);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             SelectProductFamily.waitUntilClickable().click();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             selectAllProductFamilyCheckbox.waitUntilVisible().click();
@@ -138,28 +157,82 @@ public class ProductGroupAddNewPageObject extends PageObject {
             Assert.fail();
         }
     }
-    public void clickSelectAllProduct() {
+    public void clickSelectBullionProductFamily() {
         try {
-            SelectProduct.waitUntilClickable().click();
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", SelectProductFamily);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            SelectProductFamily.waitUntilClickable().click();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            for(WebElementFacade selectAll:selectAllProductCheckbox)
-            {
-                selectAll.waitUntilVisible().click();
-                withAction().pause(Duration.ofSeconds(2)).build().perform();
-            }
+            selectBullionProductFamilyCheckbox.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             closeDropDown.click();
         } catch (Exception e) {
             log.error("Unable to add selectAll-->" + e);
             Assert.fail();
         }
     }
+    public void clickSelectAllBullionProduct() {
+        try {
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", SelectProduct);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            SelectProduct.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+            //Selecting All bullion options
+            BullionProduct.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        } catch (Exception e) {
+            log.error("Unable to add selectAll-->" + e);
+            Assert.fail();
+        }
+    }
+    public void clickSelectAllNon_BullionProduct() {
+        try {
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", SelectProduct);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            SelectProduct.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+            //Selecting All non-bullion options
+            CashProduct.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", exoticOptionsProduct);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            exoticOptionsProduct.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", vanillaOptionsProduct);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            vanillaOptionsProduct.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", VolatilityProduct);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            VolatilityProduct.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+        } catch (Exception e) {
+            log.error("Unable to add selectAll-->" + e);
+            Assert.fail();
+        }
+    }
     public String validateSelectAllProductFamily() {
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", selectAllProductFamilyValue);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         return selectAllProductFamilyValue.getText().replace("\n","");
+    }
+    public String validateSelectAllProduct() {
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", selectAllProductValue);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        return selectAllProductValue.getText().replace("\n","");
     }
     public void clickAddNewProductGroup_AddProductFamily(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         try {
             for (Map<String, String> row : data) {
+                ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", SelectProductFamily);
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
                 SelectProductFamily.waitUntilClickable().click();
                 act.moveToElement(SelectProductFamily).click().sendKeys(row.get("Product Family")).pause(Duration.ofSeconds(2)).build().perform();
                 act.sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
@@ -177,6 +250,8 @@ public class ProductGroupAddNewPageObject extends PageObject {
         SelectProduct.waitUntilClickable().click();
         for (String eachValue : splitValuesArray) {
             WebElement eachValueElement = getDriver().findElement(By.xpath("//*[contains(text(),'"+eachValue+"')]"));
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", eachValueElement);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             act.moveToElement(eachValueElement).click().pause(Duration.ofSeconds(1)).build().perform();
         }
     }

@@ -41,7 +41,21 @@ public class AddNewProductGroupPageStep extends PageObject {
     public void selectAllAuthScope_Product(DataTable table) {
         productGroupAddNewPageObject.clickAddNewProductGroup_AddAssetClass(table);
         productGroupAddNewPageObject.clickSelectAllProductFamily();
-        productGroupAddNewPageObject.clickSelectAllProduct();
+        productGroupAddNewPageObject.clickSelectAllNon_BullionProduct();
+        productGroupAddNewPageObject.getDrop_down_Close().click();
+    }
+    @Then("User clicks select All in Auth Scope for Bullion Product Family")
+    public void selectAllBullion_ProductFamily(DataTable table) {
+        productGroupAddNewPageObject.clickAddNewProductGroup_AddAssetClass(table);
+        productGroupAddNewPageObject.clickSelectBullionProductFamily();
+        productGroupAddNewPageObject.clickAddNewProductGroup_AddProduct(table);
+        productGroupAddNewPageObject.getDrop_down_Close().click();
+    }
+    @Then("User clicks select All in Auth Scope for Bullion Product")
+    public void selectAllBullion_Product(DataTable table) {
+        productGroupAddNewPageObject.clickAddNewProductGroup_AddAssetClass(table);
+        productGroupAddNewPageObject.clickSelectBullionProductFamily();
+        productGroupAddNewPageObject.clickSelectAllBullionProduct();
         productGroupAddNewPageObject.getDrop_down_Close().click();
     }
     @Then("User DeSelects all currencies and validate")
@@ -54,14 +68,27 @@ public class AddNewProductGroupPageStep extends PageObject {
         Assert.assertTrue(productGroupAddNewPageObject.getSelectProductFamily().isDisplayed());
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
-
+    @Then("User DeSelects Bullion Product family and validate")
+    public void DeSelect_bullionandValidate() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        productGroupAddNewPageObject.getProductFamilyValueDropDown_EDN().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        productGroupAddNewPageObject.getSelectBullionProductFamilyCheckbox().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(productGroupAddNewPageObject.getSelectProductFamily().isDisplayed());
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
     @Then("User validates all Product Families should be selected")
     public void Validate_AuthScope_SelectAll() {
-       Assert.assertEquals("Cash +3",productGroupAddNewPageObject.validateSelectAllProductFamily());
+       Assert.assertEquals("Cash+3",productGroupAddNewPageObject.validateSelectAllProductFamily());
     }
     @Then("User validates all Products should be selected")
     public void Validate_AuthScope_SelectAll_Products() {
-        Assert.assertEquals("Future +22",productGroupAddNewPageObject.validateSelectAllProductFamily());
+        Assert.assertEquals("Future+19",productGroupAddNewPageObject.validateSelectAllProduct());
+    }
+    @Then("User validates all Bullion Product should be selected")
+    public void Validate_AuthScope_SelectBullion() {
+        Assert.assertEquals("Bullion Vanilla Options+2",productGroupAddNewPageObject.validateSelectAllProduct());
     }
     @Then("User deletes the auth Lines")
     public void DeleteAuthLines(DataTable table) {
