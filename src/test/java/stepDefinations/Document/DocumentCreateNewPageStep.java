@@ -513,6 +513,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User clicks on Auth Scope Tab")
     public void user_click_on_Auth_Scope() {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         documentCreateNewPageObject.clickOnAuthScopeTab();
     }
     @Then("User validate Non-Zero Value notification is displayed")
@@ -521,7 +522,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User validates No Auth Lines are there")
     public void no_authLines_exists() {
-        Assert.assertTrue(documentCreateNewPageObject.NoAuthlines());
+        Assert.assertTrue(documentCreateNewPageObject.getNo_Auth_lines().isDisplayed());
          }
 
     @Then("User deletes the lines created")
@@ -546,6 +547,8 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User clicks on Auth Scope Tab in Final Preview")
     public void user_click_on_Auth_Scope_inPReview() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getAuthScope_InPreview());
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(documentCreateNewPageObject.getAuthScope_InPreview().isVisible());
         documentCreateNewPageObject.getAuthScope_InPreview().click();

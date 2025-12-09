@@ -76,4 +76,13 @@ public class QueryBuilderColumnsStep extends PageObject {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         Assert.assertTrue(queryBuilderColumnsPageObject.getFundCount().getText().equalsIgnoreCase("1"));
     }
+    @And("User validates the sequence of below columns comes after Document Action")
+    public void validate_PB_EB_Sequence(DataTable table){
+        queryBuilderColumnsPageObject.validateColumnSequence_withDocumentAction(table);
+    }
+    @And("User validates the sequence of below columns comes after Document Status and Allowed Currencies")
+    public void validate_Limit_fields(DataTable table){
+        queryBuilderColumnsPageObject.validateColumnSequence_withStatusAndCurrencies(table);
+    }
+
 }

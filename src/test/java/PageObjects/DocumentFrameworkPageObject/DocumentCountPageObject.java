@@ -36,12 +36,8 @@ public class DocumentCountPageObject extends PageObject {
     private WebElementFacade lifecycle_Filter;
     @FindBy(xpath = "//*[text()='Showing all Document Frameworks']")
     private WebElementFacade showing_all_DF;
-    @FindBy(xpath = "//*[text()='Document Framework ID']")
-    private WebElementFacade DF_ID;
     @FindBy(xpath = "//*[text()='Lifecycle status']")
     private WebElementFacade LifeCycle_Status;
-    @FindBy(xpath = "//*[text()='Document Framework Version ID']")
-    private WebElementFacade DF_VersionID;
     @FindBy(xpath = "//*[text()='Document Framework Status']")
     private WebElementFacade DF_Status;
     @FindBy(xpath = "//*[text()='Associated Doc Count']")
@@ -51,9 +47,6 @@ public class DocumentCountPageObject extends PageObject {
     @FindBy(xpath = "(//div[contains(text(),'DF-')])[1]")
     private WebElementFacade DF_Abbreviation_VersionID;
 
-
-    @FindBy(xpath = "//*[text()='Allowed Currency']")
-    private WebElementFacade AllowedCurrency;
     @FindBy(xpath = "//table[@class='doc-table']//tbody//tr//td[3]//span")
     private WebElementFacade status;
     @FindBy(xpath = "//div[normalize-space()='Document']")

@@ -554,6 +554,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade CurrentReturnTime_On_Local;
     @FindBy(xpath = "//tbody/tr/td[13]")
     private WebElementFacade CurrentReturnTime_On_UTC;
+    @FindBy(xpath = "(//div[normalize-space(.)='No Auth scope defined. Define it from above section.'])[3]")
+    private WebElementFacade NoAuthlines;
     @FindBy(xpath = "//*[text()='Immediate']")
     private WebElementFacade RuleButton;
     @FindBy(xpath = "//p[@data-placeholder]")
@@ -1754,18 +1756,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
 
     }
-    public boolean NoAuthlines(){
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
-        boolean authDisplay = false;
-        try {
-            allowedCurrencyBullion.isDisplayed();
-        }
-        catch (NoSuchElementException exception)
-        {
-            authDisplay = true;
-        }
-        return authDisplay;
-    }
+
     public int Validate_CommonNotes(){
         String randomString = RandomStringUtils.randomAlphanumeric(1002);
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", Common_Notes);
@@ -1933,11 +1924,21 @@ public class DocumentCreateNewPageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         for (Map<String, String> dataTable : data) {
-            getDriver().findElement(By.xpath(
-                    "//*/text()[normalize-space(.)='" + dataTable.get("Asset Class") + " " +
-                            dataTable.get("Product Family ") + " " +
-                            dataTable.get("Product") + "']"
-            )).isDisplayed();
+            Object productValue = dataTable.get("Product");
+            if(productValue != null) {
+                getDriver().findElement(By.xpath(
+                        "(//*[normalize-space(.) = '" + dataTable.get("Asset Class") + " " +
+                                dataTable.get("Product Family") + " " +
+                                dataTable.get("Product") + "'])[1]"
+                )).isDisplayed();
+            }
+            else
+            {
+                getDriver().findElement(By.xpath(
+                        "(//*[normalize-space(.) = '" + dataTable.get("Asset Class") + " " +
+                                dataTable.get("Product Family") + "'])[1]"
+                )).isDisplayed();
+            }
         }
     }
     public void validateAuthLineDeleted(DataTable table){
