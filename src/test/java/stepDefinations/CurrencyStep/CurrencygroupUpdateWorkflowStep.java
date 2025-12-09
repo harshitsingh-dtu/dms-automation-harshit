@@ -21,6 +21,11 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
         currencygroupPageObject.searchCurrencygroup(currency_group);
     }
 
+    @Then("User will search all currency")
+    public void userWillSearchAllCurrency() {
+        currencygroupPageObject.Selectallcurrency();
+    }
+
     @Then("User is able to delete the existing currency group")
     public void User_is_able_to_delete_the_existing_currency_group(){
         currencygroupPageObject.mapCurrencygroup();
@@ -39,6 +44,9 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
     @Then("User will search for the Non Deliverable currency and select them")
     public void user_will_search_for_the_Non_Deliverable_currency_and_select_them(List<String> selectcurrencyList){
         currencygroupUpdatePageObject.search_for_the_NonDeliverablecurrency_and_select_them(selectcurrencyList);
+    @Then("User will search for the currency deselect and select them")
+    public void user_will_search_for_the_currency_deselect_and_select_them(List<String> selectcurrencyList){
+        currencygroupUpdatePageObject.search_for_the_currency_and_select_them(selectcurrencyList);
     }
 
     @Then("User selects the Bullion checkbox")
@@ -140,9 +148,18 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
 
     @Given("User is on the Currency pair screen")
     public void user_is_on_the_currency_pair_screen(){
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         currencygroupPageObject.navigateToCurrencyscreen();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
-        currencygroupPageObject.navigatetoCurrencyPairgroupscreen();
+        currencygroupPageObject.navigatetoCurrencyPairgroupscreenAlone();
+    }
+
+    @Given("User is on the Currency pair screen Alone")
+    public void user_is_on_the_currency_pair_screen_alone(){
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
+        currencygroupPageObject.navigateToCurrencyscreenAgain();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        currencygroupPageObject.navigatetoCurrencyPairgroupscreenAlone();
     }
 
     @When("User searches for the currency pair group")
@@ -155,6 +172,12 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
         currencygroupUpdatePageObject.search_for_the_currency_pair_and_select_them(selectcurrencyList);
     }
 
+    @Then("User will search for the currency pair and select them on Currency Pair Screen")
+    public void user_will_search_for_the_currency_pair_and_select_them_CPScreen(List<String> selectcurrencyList){
+        currencygroupUpdatePageObject.search_for_the_currency_pair_and_select_themSecond(selectcurrencyList);
+    }
+
+
     @And("User will remove the currency pair after searching them")
     public void user_will_remove_the_currency_pair_after_searching_them(List<String> removecurrencyList){
         currencygroupUpdatePageObject.remove_the_currency_pair_after_searching_them(removecurrencyList);
@@ -162,8 +185,8 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
 
     @Then("User validates the Deliverable, Non-Deliverable are displayed")
     public void validate_Deliverable_NonDeliverable(){
-        Assert.assertEquals(currencygroupUpdatePageObject.getDeliverableField().size(),2);
-        Assert.assertEquals(currencygroupUpdatePageObject.getNonDeliverableField().size(),2);
+        Assert.assertEquals(currencygroupUpdatePageObject.getDeliverableField().size(),1);
+        Assert.assertEquals(currencygroupUpdatePageObject.getNonDeliverableField().size(),1);
     }
     @Then("User searches for the currency group in AuthScope")
     public void searchesCurrencyGroup(List<String> currencyGroup){
@@ -172,8 +195,7 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
     }
     @Then("User searches for the currency group pair in AuthScope")
     public void searchesCurrencyPairGroup(List<String> currencyGroup){
-        Assert.assertTrue(currencygroupUpdatePageObject.searchForCurrency(currencyGroup));
+        Assert.assertTrue(currencygroupUpdatePageObject.searchForCurrencyPair(currencyGroup));
 
     }
-
 }

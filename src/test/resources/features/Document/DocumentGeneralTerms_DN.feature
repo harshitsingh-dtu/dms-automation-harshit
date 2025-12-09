@@ -2,6 +2,7 @@
 @document_type=DN
 Feature: User validates the GeneralTerms
 
+  @Bug=7064
   @TC=6818 @TC=2780 @TC=2779 @TC=2778 @TC=2767 @TC=2765 @TC=2763 @TC=2764 @TC=2762 @TC=2759 @TC=2774 @TC=2271 @TC=2736 @TC=2738 @TC=2202 @TC=2270 @TC=2272 @TC=2203 @TC=2110 @TC=2206 @TC=2204 @TC=2205 @TC=2273
   Scenario: User validates the GeneralTerms dates & Notes
     Given User will go to Document screen

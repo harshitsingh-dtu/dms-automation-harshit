@@ -30,6 +30,8 @@ public class ApprovalMatrixPageObject extends PageObject {
     private WebElementFacade create_btn;
     @FindBy(xpath = "//tr[1]//button[text()='Update']")
     private WebElementFacade update_btn;
+    @FindBy(xpath = "//button[text()='View']")
+    private WebElementFacade view_btn;
     @FindBy(xpath = "//input[contains(@placeholder,'Search by organisation name')]")
     private WebElementFacade searchBar;
 
@@ -96,7 +98,14 @@ public class ApprovalMatrixPageObject extends PageObject {
     private WebElementFacade approvalMatrixNotificationMessage;
 
 
-
+    public void navigateToApprovalMatrixListingScreenAlone(){
+        withAction().pause(Duration.ofSeconds(6)).build().perform();
+        navigation_btn.waitUntilClickable();
+        navigation_btn.click();
+        withAction().pause(Duration.ofSeconds(6)).build().perform();
+        approvalMatrix_btn.waitUntilClickable();
+        approvalMatrix_btn.click();
+    }
 
     public void navigateToApprovalMatrixListingScreen(){
         try {
@@ -133,6 +142,11 @@ public class ApprovalMatrixPageObject extends PageObject {
     public void checkifupdatebtn(){
         Assert.assertTrue(update_btn.isVisible());
     }
+
+    public void checkifviewbtn(){
+        Assert.assertTrue(view_btn.isVisible());
+    }
+
     public void checkifAllcolumns(){
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(organizationName_col.isVisible());

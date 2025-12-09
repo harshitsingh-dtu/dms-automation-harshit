@@ -15,7 +15,8 @@ public class QueryBuilderColumnsStep extends PageObject {
     QueryBuilderColumnsPageObject queryBuilderColumnsPageObject;
     @When("User clicks on Column Selection button")
     public void user_is_able_to_select_columns_selections() {
-        queryBuilderColumnsPageObject.getColumnsSelection_btn().waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        queryBuilderColumnsPageObject.getColumnsSelection_btn().click();
     }
     @Then("User will search for column, selects it if not already selected and validates the same on Document listing screen")
     public void user_enter_the_required_column_to_be_selected(DataTable columns) {
@@ -25,13 +26,21 @@ public class QueryBuilderColumnsStep extends PageObject {
     }
     @And("user will select Column Values on Document listing screen")
     public void user_will_select_LEIsfor_the_filter(DataTable columns){
+//        getJavascriptExecutorFacade().executeScript("window.scrollTo(0, window.scrollY);");
         queryBuilderColumnsPageObject.verifyColumn(columns);
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", queryBuilderColumnsPageObject.getDocumentTitle());
-
     }
+
+    @And("user will select Column Values Again on Document listing screen")
+    public void user_will_select_LEIsfor_the_filter_Again(DataTable columns){
+//        getJavascriptExecutorFacade().executeScript("window.scrollTo(0, window.scrollY);");
+        queryBuilderColumnsPageObject.verifyAllColumns(columns);
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", queryBuilderColumnsPageObject.getDocumentTitle());
+    }
+
     @And("User Validates the columns are displayed on Dashboard")
     public void user_validates_theColumn_on_Dashboard(DataTable table){
-        queryBuilderColumnsPageObject.filterAndSelectColumnValues(table);
+        queryBuilderColumnsPageObject.user_Validates_the_columns_are_displayed_on_Dashboard(table);
     }
     @And("User validates DN Documents are displayed")
     public void validate_filter_result(){
@@ -43,6 +52,7 @@ public class QueryBuilderColumnsStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         queryBuilderColumnsPageObject.validateColumnValues(table);
     }
+
     @And("Search for fund name")
     public void Search_for_fund_name(DataTable table){
         queryBuilderColumnsPageObject.SearchFund(table);
@@ -55,9 +65,16 @@ public class QueryBuilderColumnsStep extends PageObject {
     public void validates_no_funds() {
         queryBuilderColumnsPageObject.NoFundsVisible();
     }
+
     @And("User validate the Fund count")
     public void validates_funds_count() {
-        Assert.assertTrue(queryBuilderColumnsPageObject.getFundCountValue().getText().equalsIgnoreCase("1"));
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",queryBuilderColumnsPageObject.getFundCount());
+//        getJavascriptExecutorFacade().executeScript(
+//                "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",
+//                queryBuilderColumnsPageObject.getFundCount()
+//        );
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        Assert.assertTrue(queryBuilderColumnsPageObject.getFundCount().getText().equalsIgnoreCase("1"));
     }
     @And("User validates the sequence of below columns comes after Document Action")
     public void validate_PB_EB_Sequence(DataTable table){

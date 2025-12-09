@@ -163,8 +163,15 @@ dms_1468PageObject.search_for_lei_id_or_name_that_does_not_belong_to_doc_type_se
         dms_1468PageObject.getConfirmation_no_btn().isVisible();
     }
 
+    @When("Verify no click elements")
+    public void Verify_noclick_elements() {
+//        dms_1468PageObject.getConfirmation_yes_btn().isVisible();
+        dms_1468PageObject.getConfirmation_no_btn().isVisible();
+        dms_1468PageObject.getConfirmation_no_btn().click();
+    }
+
     @And("Validate successful update message")
     public void Validate_successful_update_message() {
-        dms_1468PageObject.getSuccessmessage().waitUntilVisible().isDisplayed();
+        dms_1468PageObject.getSuccessmessage().waitUntilVisible().isVisible();
     }
 }

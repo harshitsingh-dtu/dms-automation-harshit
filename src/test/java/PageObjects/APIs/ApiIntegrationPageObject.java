@@ -143,11 +143,10 @@ public class ApiIntegrationPageObject extends PageObject {
     public Response createDocumentAPIcall(DataTable jsonPath) throws IOException {
         try{List<String> json = jsonPath.asList(String.class);
             String jsonPathValue= json.get(1);
-
             Request request = new Request.Builder()
                     .url(CREATE_DOCUMENT)
                     .post(getAPIBody(jsonPathValue))
-                    .addHeader("Authorization", "Bearer "+generateAuthToken())  // Add header
+                    .addHeader("Authorization","Bearer "+generateAuthToken())  // Add header
                     .addHeader("Content-Type", "application/json")  // Add another header
                     .addHeader("Userroles", USER_ROLES)
                     // .addHeader("Cookie", getCookies())
@@ -173,6 +172,7 @@ public class ApiIntegrationPageObject extends PageObject {
                     .addHeader("Userroles", USER_ROLES)
 //                    .addHeader("Cookie", getCookies())
                     .build();
+            System.out.println("Response Body: " + USER_ROLES);
             return client.newCall(request).execute();
         }
         catch (Exception e)
@@ -263,7 +263,7 @@ public class ApiIntegrationPageObject extends PageObject {
                     .post(getAPIArrayBody("src/test/java/resources/4way_LimitScope.json"))
                     .addHeader("Authorization", "Bearer "+generateAuthToken())  // Add header
                     .addHeader("Content-Type", "application/json")  // Add another header
-                    .addHeader("Userroles", USER_ROLES)
+//                    .addHeader("Userroles", USER_ROLES)
 //                    .addHeader("Cookie", getCookies())
                     .build();
 
@@ -280,7 +280,7 @@ public class ApiIntegrationPageObject extends PageObject {
                     .put(getAPIBody("src/test/java/resources/4way_ImmediateEnforcementRules.json"))
                     .addHeader("Authorization", "Bearer "+generateAuthToken())  // Add header
                     .addHeader("Content-Type", "application/json")  // Add another header
-                    .addHeader("Userroles", USER_ROLES)
+//                    .addHeader("Userroles", USER_ROLES)
 //                    .addHeader("Cookie", getCookies())
                     .build();
 
@@ -298,7 +298,7 @@ public class ApiIntegrationPageObject extends PageObject {
                     .put(getAPIBody("src/test/java/resources/DN_GeneralTerms.json"))
                     .addHeader("Authorization", "Bearer "+generateAuthToken())  // Add header
                     .addHeader("Content-Type", "application/json")  // Add another header
-                    .addHeader("Userroles", USER_ROLES)
+//                    .addHeader("Userroles", USER_ROLES)
 //                    .addHeader("Cookie", getCookies())
                     .build();
 

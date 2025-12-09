@@ -120,6 +120,7 @@ Scenario: TC-2 - User creates another DN DocumentFramework and approves it
         |XPD|
         |XPT|
     And User will submit the changes
+    And User enables Tenor
     * User will input Auth Tenor value
         | Auth Value |
         | 10          |
@@ -169,7 +170,7 @@ Scenario: User creates an Approved EDN from DocumentFramework
     Then User clicks on Next button
     Then User Final Preview & Submit the Document
     Then Users click on Commit button on the following functionality is not supported pop-up
-    Then User validates the message
+    Then User validates the Document approved message
     |Document is Approved|
 
 @DraftDF

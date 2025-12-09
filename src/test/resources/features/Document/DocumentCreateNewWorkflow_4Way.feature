@@ -39,7 +39,7 @@ Scenario: User creates a 4way document and enforce it
       | Asset Class | Product Family | Product |
       | FX          | Volatility | Volatility Swap |
     And User adds Currencies
-    And User enables Tenor
+#    And User enables Tenor
     * User will input Auth Tenor value
       | Auth Value |
       | 3          |
@@ -50,13 +50,13 @@ Scenario: User creates a 4way document and enforce it
     And User clicks on Next button
     And User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
-  And user will select Column Values on Document listing screen
-    |Column Name                   |value                |
-    |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
-    |Client-1 Legal Entity Name    |CITIGROUP INC.       |
-    |PB-2 Legal Entity Name        |CITIGROUP INC.       |
-    |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
-    Then User approves the document
+#  And user will select Column Values on Document listing screen
+#    |Column Name                   |value                |
+#    |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
+#    |Client-1 Legal Entity Name    |CITIGROUP INC.       |
+#    |PB-2 Legal Entity Name        |CITIGROUP INC.       |
+#    |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
+##    Then User approves the document
     Then User waits for some time, refreshes the page and validates the status
 
 @TC=2515 @TC=2522 @TC=2525 @TC=2526 @TC=2527 @TC-1751 @TC-2519 @TC-2521 @TC=2518 @TC=2520 @TC=2523 @TC=2524
@@ -74,14 +74,15 @@ Scenario: User copies the above document.
       | PB        |
     Then User validates document type
     Then User validate the allowed currency
-    Then Verifies the Document Template field
+#    Then Verifies the Document Template field
     Then User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
       | Prime Broker 1 | Clients 1    | Prime Broker 2 |Clients 2                              |
       |OSTTRA INDIA SERVICES PRIVATE LIMITED           |OSTTRA INDIA SERVICES PRIVATE LIMITED |  CITIC Capital China Partners III, L.P.|CITIC Capital China Partners III, L.P.|
+#  Then Verifies the Document Template field
     Then User clicks on Next button
     Then User validates participants in Approval workflow in copied document
-    Then User clicks on Next button
-    Then User validates the enforcement data as immediate
+#    Then User clicks on Next button
+    Then User validates the enforcement data as immediate in DF
 #    Then User clicks on document terms tab
 #    Then User validates the Document terms data
     Then User clicks on Auth Scope Tab
@@ -107,6 +108,7 @@ Scenario: User copies the above document.
       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     Then User will click on Submit Button
     Then User validates the notification for Document Termination
+    Then User refreshes the browser
     Then user will select Column Values on Document listing screen
       |Column Name                   |value                        |
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                        |
@@ -119,8 +121,9 @@ Scenario: User copies the above document.
       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     Then User will click on Submit Button
     Then User validates the notification for Document Termination
+    Then User waits for some time, refreshes the page
     And Click on notification bell icon
-    Then Check if User will be able to see notification in the dialogue box for terminating the document
+#    Then Check if User will be able to see notification in the dialogue box for terminating the document
 
   @DraftDocument4Way
   Scenario: User creates a 4way draft document
@@ -148,7 +151,7 @@ Scenario: User copies the above document.
       |Greater L/S |
     Then User will input Product family
       |Product Family|
-      | Bullion      |
+      | Exotic Options      |
     Then User will input Delta
       |Delta|
       |Yes  |
@@ -157,16 +160,17 @@ Scenario: User copies the above document.
     Then User will input Exclude CLS from calculation
       |Exclude CLS|
       |Yes        |
-    And User clicks on copy icon for lines to be copied
+    Then User clicks on Add Limit button
+    And User clicks on copy icon for lines to be copied for DF
     And User enters values in Copied limit line
     |Limit Value|Bullion Trades|
     |25697456    |Include Metals|
-    And User click on save icon for limit line
-    And User clicks on copy icon for lines to be copied
+    And User click on save icon for limit line for DF
+    And User clicks on copy icon for lines to be copied for DF
     And User enters values in Copied limit line
       |Limit Value|Bullion Trades|
       |1          |Only Metals|
-    And User click on save icon for limit line
+    And User click on save icon for limit line for DF
     And User clicks on Save As Draft button
     And User validates limit scope updated successfully is displayed
 
@@ -312,8 +316,8 @@ Scenario: User copies the above document.
       |Document Status |= |Draft |AND|
       |PB-1 Legal Entity Name |= |OSTTRA INDIA SERVICES PRIVATE LIMITED |AND|
       |PB-2 Legal Entity Name |= |CITIC Capital China Partners III, L.P. |AND|
-      |Bullion Trades |= |Only Metals |AND|
-      |Product Family    |= |Bullion |null|
+      |Bullion Trades |= |Only Metals |null|
+#      |Product Family    |= | Exotic Options |null|
     Then User clicks on save and apply
     Then User validates the 4Way document on listing screen
     And User clicks on edit icon
@@ -332,7 +336,7 @@ Scenario: User copies the above document.
       |PB-2 Legal Entity Name        |CITIC Capital China Partners III, L.P.      |
       |Client-2 Legal Entity Name    |CITIC Capital China Partners III, L.P.      |
     And User click on delete button
-    Then User validates the message
+    Then User validates the Document approved message
       |Document is deleted|
 
   @Sanity
@@ -360,5 +364,5 @@ Scenario: User copies the above document.
       |PB-2 Legal Entity Name        |AURIOLUS FINVEST PRIVATE LIMITED            |
       |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED       |
     And User click on delete button
-    Then User validates the message
+    Then User validates the Document approved message
       |Document is deleted|

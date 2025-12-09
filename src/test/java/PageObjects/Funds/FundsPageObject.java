@@ -25,8 +25,10 @@ public class FundsPageObject extends PageObject {
     private List<WebElementFacade> AddFunds_Size;
     @FindBy(xpath = "(//button[text()='+ Add Fund'])[1]")
     private WebElementFacade AddFunds;
-    @FindBy(xpath = "(//button[text()='+ Add Fund'])[2]")
+    @FindBy(xpath = "//div[text()='Client' and text()=' - ' and text() = '2']//button[text() = '+ Add Fund']")
     private WebElementFacade AddFundsClient2;
+    @FindBy(xpath = "(//button[text() = 'Edit']")
+    private WebElementFacade EditFunds;
     @FindBy(xpath = "//*[@class ='fund-name-header']//div[1]//div[1]//div[1]//div[1]//div[1]")
     private WebElementFacade SearchFundBar;
     @FindBy(xpath = "//header[text()='Funds']")
@@ -71,8 +73,10 @@ public class FundsPageObject extends PageObject {
 
         if(dataTable.get("Funds").equalsIgnoreCase("LEI Name"))
         {
-           visible= find(By.xpath("//header[contains(text(),'"+dataTable.get("Value")+"')]")).isVisible();
-           withAction().pause(Duration.ofSeconds(1)).build().perform();
+            visible= find(By.xpath("//div[@class = 'fund-item' and contains(., '"+dataTable.get("Value")+"')]")).isVisible();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+//           visible= find(By.xpath("//header[contains(text(),'"+dataTable.get("Value")+"')]")).isVisible();
+//           withAction().pause(Duration.ofSeconds(1)).build().perform();
         }
         else{
             visible= find(By.xpath("//div[contains(text(),'"+dataTable.get("Value")+"')]")).isVisible();

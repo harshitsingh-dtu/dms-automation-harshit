@@ -19,11 +19,11 @@ Feature: Validation of USP rider creation
     Given Click on USP rider template tab under Groups & Template tab
     Then Verify search functionality on USP rider template listing screen by ID
 
-
-  @TC-2303
-  Scenario:Verify Last Updated By format on USP Rider Template listing screen
-    Given Click on USP rider template tab under Groups & Template tab
-    Then Verify USP rider template Last Updated By format
+#Invalid TC Now - To be Deleted
+#  @TC-2303
+#  Scenario:Verify Last Updated By format on USP Rider Template listing screen
+#    Given Click on USP rider template tab under Groups & Template tab
+#    Then Verify USP rider template Last Updated By format
 
   @TC-2312
   Scenario: Verify elements on USP Rider Template Create New screen
@@ -90,16 +90,15 @@ Feature: Validation of USP rider creation
     And Click on USP rider template tab under Groups & Template tab
     Then Verify elements on USP rider template listing screen
 
-    #Failed due to DMGS-6350
   @TC-2346 @TC-2611 @TC-2622
   Scenario: Validate PB Client USP Rider Template combinations are visible for New 4 Way Document
     Given User clicks on Create New Document
     Then User select document type,acting as
       | Document Type | Acting As |
       | 4 Way         | PB        |
-    When User select unique parties as Client1,PrimeBroker1
-      | Clients 1    | Prime Broker 1 |
-      | CITIGROUP INC. |  OSTTRA  |
+    Then User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
+      | Prime Broker 1                       | Clients 1               | Prime Broker 2           |Clients 2     |
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |BNP Paribas (Suisse) SA  |BNP Paribas (Suisse) SA   |CITIGROUP INC. |
     And user will click on next button and get Success message then redirected to edit document screen
     And USer will Click on USP Rider tab and Redirected to USP Rider tab
     Then User is able to see all the Information on USP Rider Template
@@ -112,12 +111,19 @@ Feature: Validation of USP rider creation
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
       | Column Name    |
       | PB-1 Legal Entity Name  |
+      | PB-2 Legal Entity Name  |
       | Client-1 Legal Entity Name   |
+      | Client-2 Legal Entity Name   |
    And user will select Column Values on Document listing screen
-      |Column Name            |value               |
-      |Document Type          |4 Way               |
-      |Client-1 Legal Entity Name |CITIGROUP INC.  |
+      |Column Name                |value               |
+      |Document Type              |4 Way               |
+      |PB-1 Legal Entity Name     |OSTTRA INDIA SERVICES PRIVATE LIMITED     |
+      |PB-2 Legal Entity Name     |BNP Paribas (Suisse) SA                   |
+      |Client-1 Legal Entity Name |BNP Paribas (Suisse) SA                   |
+      |Client-2 Legal Entity Name |CITIGROUP INC.                            |
     And User deletes the 4 Way document if it exists
+    And User validates the message
+      |Document is deleted |
 
   @TC-2367
   Scenario:	Verify Search box for impacted documents drawer
@@ -142,8 +148,10 @@ Feature: Validation of USP rider creation
     And Click on template Related Documents count
     And Verify user is on Impacted Documents screen
     And Verify Apply USP template functionality
+#    And User waits for 3 seconds
+#    And User validates the message
+#     |Batch saved successfully |
 
-    #Failed Due to DMGS-6065
   @TC-2372
   Scenario:	Verify hyperlink on impacted documents drawer
     Given User is on document screen
@@ -154,7 +162,6 @@ Feature: Validation of USP rider creation
     When Verify user is on Impacted Documents screen
     Then Verify hyperlink on Impacted Documents screen
 
-    #Failed Due to DMGS-6065
   @TC-2374
   Scenario:	Verify version compare pop-up elements
     Given User is on document screen
@@ -251,7 +258,7 @@ Feature: Validation of USP rider creation
       |Document Status               |Draft                           |
     And User deletes the 4 Way document if it exists
 
-    #Failed due to DMGS-5907
+
   @TC-2591
   Scenario:Verify USP rider update functionality
     Given Click on USP rider template tab under Groups & Template tab
@@ -282,7 +289,9 @@ Feature: Validation of USP rider creation
       | PB-1 Legal Entity Name  |
       | Client-1 Legal Entity Name   |
     And user will select Column Values on Document listing screen
-      |Column Name            |value               |
-      |Document Type          |4 Way               |
-      |Client-1 Legal Entity Name |CITIGROUP INC.  |
+      |Column Name                 |value                                   |
+      |Document Status             |Draft                                   |
+      |Document Type               |4 Way                                   |
+      |PB-1 Legal Entity Name      |OSTTRA INDIA SERVICES PRIVATE LIMITED   |
+      |Client-1 Legal Entity Name  |CITIGROUP INC.                          |
     And User deletes the 4 Way document if it exists

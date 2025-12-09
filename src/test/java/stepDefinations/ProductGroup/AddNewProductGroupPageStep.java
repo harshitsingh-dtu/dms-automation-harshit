@@ -1,5 +1,6 @@
 package stepDefinations.ProductGroup;
 
+import PageObjects.Documents.BulkEdit.BulkActionEditRemoveCurrencyPageObject;
 import PageObjects.ProductGroup.ProductGroupAddNewPageObject;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
@@ -28,7 +29,7 @@ public class AddNewProductGroupPageStep extends PageObject {
         productGroupAddNewPageObject.clickAddNewProductGroup_AddAssetClass(table);
         productGroupAddNewPageObject.clickAddNewProductGroup_AddProductFamily(table);
         productGroupAddNewPageObject.clickAddNewProductGroup_AddProduct(table);
-        productGroupAddNewPageObject.getDrop_down_Close().click();
+//        productGroupAddNewPageObject.getDrop_down_Close().click();
     }
     @Then("User clicks select All in Auth Scope Product Family")
     public void selectAllAuthScope_ProductFamily(DataTable table) {
@@ -132,13 +133,22 @@ public class AddNewProductGroupPageStep extends PageObject {
     @Then("User clicks on Currencies-Pair and enter currency pair in the filter")
     public void user_enter_currency_pair_in_filter(DataTable table) {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
-        productGroupAddNewPageObject.getCurrency_pair_InFilter().click();
-        productGroupAddNewPageObject.addCurrencyPair(table);
+        productGroupAddNewPageObject.getCurrency_pair_InFilterDF().click();
+        productGroupAddNewPageObject.addCurrencyPairDF(table);
     }
+
+    @Then("User clicks on Currencies-Pair and enter currency pair in the filter of DF")
+    public void user_enter_currency_pair_in_filter_of_DF(DataTable table) {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        productGroupAddNewPageObject.getCurrency_pair_InFilterDF().click();
+        productGroupAddNewPageObject.addCurrencyPairDF(table);
+    }
+
     @Then("User clicks on Currencies and enter currency in the advance filter")
     public void user_enter_currency_in_Advancefilter(DataTable table) {
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         productGroupAddNewPageObject.getCurrenciesButton().click();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         productGroupAddNewPageObject.addCurrencyPair(table);
     }
     @Then("User enables all Auth Lines")

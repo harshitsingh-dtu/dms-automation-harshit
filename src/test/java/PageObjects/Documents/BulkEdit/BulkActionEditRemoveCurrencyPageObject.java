@@ -52,10 +52,10 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
     private WebElementFacade AuthScope_tab;
     @FindBy(xpath = "//button[@class='add-cur-btn']")
     private WebElementFacade add_currency_btn;
-    @FindBy(xpath ="//div[@class='currency-card']//input")
-    private WebElementFacade searchSelectCurrency;
-    @FindBy(xpath ="//div[@class='card ']")
-    private WebElementFacade searchedCurrency;
+    @FindBy(xpath ="//input[@placeholder = 'Search currencies']")
+    private WebElementFacade searchSelectCurrency;//div[@class='currency-card']//input
+    @FindBy(xpath ="//button[@class='card  ']")//button[@class='card  ']
+    private WebElementFacade searchedCurrency;//div[@class='card ']
     @FindBy(xpath = "//div[text()='No Data']")
     private WebElementFacade currency_nodata;
     @FindBy(xpath ="//div[contains(@class,'filter')]//input[contains(@placeholder,'Search currencies')]")
@@ -68,7 +68,7 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
     @FindBy(xpath ="//*[text()='Action type']/..//button[@title='Clear']")
     private WebElementFacade CrossButton;
 
-    @FindBy(xpath =" //button[text()='Cancel']")
+    @FindBy(xpath ="//button[text()='Cancel']")
     private WebElementFacade cancel_btn;
 
     @FindBy(xpath ="//button[text()='Back']")
@@ -80,6 +80,9 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
     private WebElementFacade Confirmation_popup_yes_btn;
     @FindBy(xpath ="//tbody//tr//td[3]//input")
     private WebElementFacade LimitValue;
+    //input[@placeholder='$ Limit value']
+    @FindBy(xpath ="//input[@placeholder='$ Limit value']")
+    private WebElementFacade EnterLimitValue;
 
 
     public void clickOnBulkActionEditButton(){
@@ -138,7 +141,7 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
         }
     }
     public void click_Nextbtn(){
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
+//        withAction().pause(Duration.ofSeconds(3)).build().perform();
         next_btn.waitUntilClickable().click();
     }
 
@@ -212,10 +215,10 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
     public void Validate_Add_currency(List<String> updated_currencyList) {
 
         for (int begin=1;begin<updated_currencyList.size();begin++){
-            searchSelectCurrency.waitUntilVisible();
+            searchSelectCurrency.waitUntilPresent();
             searchSelectCurrency.clear();
             searchSelectCurrency.type(updated_currencyList.get(begin));
-            if (searchedCurrency.isVisible()){
+            if (searchedCurrency.isPresent()){
                 searchedCurrency.click();
             }
             else {
@@ -268,7 +271,7 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for(Map<String,String> dataTable : data)
             {
-                withAction().moveToElement(LimitValue).click().sendKeys(dataTable.get("Limit Value")).pause(Duration.ofSeconds(2)).build().perform();
+                withAction().moveToElement(EnterLimitValue).click().sendKeys(dataTable.get("Limit Value")).pause(Duration.ofSeconds(2)).build().perform();
             }
 
     }

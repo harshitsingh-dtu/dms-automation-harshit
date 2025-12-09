@@ -26,8 +26,8 @@ public class CurrencygroupPageObject extends PageObject {
     @FindBy(xpath="//div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade navigation_btn;
 
-    @FindBy(xpath ="//div[text()='Currencies Group']")
-    private WebElementFacade currencygrp_btn;
+    @FindBy(xpath ="//div[text()='Currencies Group']")//div[text()='Currencies Group']
+    private WebElementFacade currencygrp_btn;//button[text()='Currencies groups']
     @FindBy(xpath ="//div[normalize-space()='Groups & template']")
     private WebElementFacade groupstemplate_btn;
 
@@ -43,8 +43,8 @@ public class CurrencygroupPageObject extends PageObject {
     @FindBy(xpath ="//input[@placeholder='Search by currencies group name']")
     private WebElementFacade search;
 
-    @FindBy(xpath ="//button[text()='Update']")
-    private WebElementFacade update_btn;
+    @FindBy(xpath ="(//button[text()='Update'])")//button[text()='Update']
+    private WebElementFacade update_btn;//button[text()='Update'][1]
 
     @FindBy(xpath = "//button[text()='+ Create New Group']")
     private WebElementFacade createnewgroup_btn;
@@ -79,13 +79,21 @@ public class CurrencygroupPageObject extends PageObject {
     @FindBy(xpath = "//table[@class=\"csm_standard_table undefined\"]//tbody//tr//td[1]")
     private WebElementFacade searchedresult_grpname;
 
+    @FindBy(xpath = "//input[@id = 'select-all-checkbox-id-Deliverable']")
+    private WebElementFacade selectAll_Deliverable;
 
+
+    public void Selectallcurrency(){
+        selectAll_Deliverable.waitUntilPresent();
+        selectAll_Deliverable.waitUntilClickable().click();
+    }
 
     public  void navigateToCurrencyscreen(){
         try {
-            navigation_btn.waitUntilVisible();
+            withAction().pause(Duration.ofSeconds(10)).build().perform();
+            navigation_btn.waitUntilClickable();
             navigation_btn.click();
-            groupstemplate_btn.waitUntilVisible();
+            groupstemplate_btn.waitUntilClickable();
             groupstemplate_btn.click();
             currencygrp_btn.waitUntilClickable();
             currencygrp_btn.click();
@@ -95,6 +103,23 @@ public class CurrencygroupPageObject extends PageObject {
         }
 
     }
+
+    public  void navigateToCurrencyscreenAgain(){
+        try {
+            navigation_btn.waitUntilVisible();
+            navigation_btn.click();
+//            groupstemplate_btn.waitUntilVisible();
+//            groupstemplate_btn.click();
+            currencygrp_btn.waitUntilClickable();
+            currencygrp_btn.click();
+        }catch (Exception e){
+            log.error("Not able to navigate to the currency screen");
+            Assert.fail();
+        }
+
+    }
+
+
     public void checkifonCurrencygrpscreen(){
         try {
             withAction().pause(Duration.ofSeconds(5)).build().perform();
@@ -106,8 +131,15 @@ public class CurrencygroupPageObject extends PageObject {
         }
 
     }
+
+    public void navigatetoCurrencyPairgroupscreenAlone(){
+        currencyPairgrp_tab.waitUntilClickable();
+        currencyPairgrp_tab.click();
+    }
+
     public void navigatetoCurrencyPairgroupscreen(){
         try {
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
             currencyPairgrp_tab.waitUntilClickable();
             currencyPairgrp_tab.click();
             currencyPairgrp_text.waitUntilVisible();
@@ -121,7 +153,7 @@ public class CurrencygroupPageObject extends PageObject {
     }
 
     public void searchCurrencygroup(List<String> currency_group){
-        search.waitUntilVisible();
+        search.waitUntilPresent();
         search.type(currency_group.get(1));
         withAction().pause(Duration.ofSeconds(6)).build().perform();
     }
@@ -139,10 +171,10 @@ public class CurrencygroupPageObject extends PageObject {
     }
 
     public void mapCurrencypairgroup(){
-        if(searchedCurrency.isVisible()){
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
-            delete_btn.click();
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
+        if(searchedCurrency.isPresent()){
+            withAction().pause(Duration.ofSeconds(10)).build().perform();
+            delete_btn.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
             log.info("Successfully Deleted the currency pair group");
         }
         else{
@@ -152,14 +184,14 @@ public class CurrencygroupPageObject extends PageObject {
     public void searchCurrencyPairgroup(List<String> name){
 
         search.waitUntilVisible();
-        search.type(name.get(1));
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        search.type(name.get(1)).waitUntilVisible();
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
     }
 
     public void navigateToCurrencygroupUpdatescreen(){
-        // update_btn.waitUntilClickable();
+        update_btn.waitUntilClickable();
         update_btn.click();
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
     public void checkifCreatenewbtn(){
         Assert.assertTrue(createnewgroup_btn.isVisible());

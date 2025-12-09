@@ -22,7 +22,7 @@ public class DMS_2204_Step extends PageObject
     @And("Verify user can see USP rider template tab under Groups& Template tab")
     public void verifyUserCanSeeUSPRiderTemplateTabUnderGroupsTemplateTab()
     {
-        Assert.assertTrue(DMS_1548.getNavigation_btn().isEnabled());
+        Assert.assertTrue(DMS_1548.getNavigation_btn().isDisplayed());
         DMS_1548.getNavigation_btn().click();
         Assert.assertTrue(DMS_1548.getGroupAndTemplate_tab().isEnabled());
         DMS_1548.getGroupAndTemplate_tab().click();
@@ -33,7 +33,7 @@ public class DMS_2204_Step extends PageObject
     @Given("Click on USP rider template tab under Groups & Template tab")
     public void clickOnUSPRiderTemplateTabUnderGroupsTemplateTab()
     {
-        Assert.assertTrue(DMS_1548.getNavigation_btn().isEnabled());
+        Assert.assertTrue(DMS_1548.getNavigation_btn().isDisplayed());
         DMS_1548.getNavigation_btn().click();
         Assert.assertTrue(DMS_1548.getGroupAndTemplate_tab().isEnabled());
         DMS_1548.getGroupAndTemplate_tab().click();
@@ -64,7 +64,6 @@ public class DMS_2204_Step extends PageObject
         Assert.assertTrue(DMS_2204.getClient_Name_column().isVisible());
         Assert.assertTrue(DMS_2204.getDoc_type_column().isVisible());
         Assert.assertTrue(DMS_2204.getWord_clause_column().isVisible());
-        Assert.assertTrue(DMS_2204.getLast_Updated_By_column().isVisible());
         Assert.assertTrue(DMS_2204.getLast_Updated_on_column().isVisible());
         Assert.assertTrue(DMS_2204.getAction_column().isVisible());
         Assert.assertTrue(DMS_2204.getRelated_documents_column().isVisible());

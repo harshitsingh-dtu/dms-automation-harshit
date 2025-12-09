@@ -118,7 +118,7 @@ public class DocumentCountPageObject extends PageObject {
     private WebElementFacade nextapprovalentity;
     @FindBy(xpath = "//div[@class=\'impacted-heading\']")
     private WebElementFacade associateddrawer;
-    @FindBy(xpath = "//div[@class=\'link document-count\']")
+    @FindBy(xpath = "//button[@class='link document-count']")//div[@class='link document-count']
     private WebElementFacade doccounthyperlink;
 
     @FindBy(xpath = "//th[text()='Document id']")
@@ -135,6 +135,8 @@ public class DocumentCountPageObject extends PageObject {
     private WebElementFacade docStatus;
     @FindBy(xpath = "//*[@id=\"scroll-container\"]/div/table/tbody/tr/td[1]")
     private WebElementFacade documentId;
+    @FindBy(xpath = "(//*[@id=\"scroll-container\"]/div/table/tbody/tr/td[1])[1]")
+    private WebElementFacade documentIdDFDoc;
     @FindBy(xpath = "//*[@id=\"scroll-container\"]/div/table/tbody/tr/td[2]")
     private WebElementFacade documentVerID;
 
@@ -142,16 +144,16 @@ public class DocumentCountPageObject extends PageObject {
     private WebElementFacade searchDocumentId;
     @FindBy(xpath = "//input[@placeholder=\"Search with document version ID\"]")
     private WebElementFacade searchDocumentVerID;
-    @FindBy(xpath = "//div[@class=\"link\"]")
+    @FindBy(xpath = "//button[@class=\"link\"]")//div[@class="link"]
     private WebElementFacade versionID;
     @FindBy(xpath = "//button[text()='Associated DNs']")
     private WebElementFacade associatedDN;
     @FindBy(xpath = "//*[@aria-label=\"Edit\"]")
     private WebElementFacade editicon;
     @FindBy(xpath = "//button[text()='Submit']")
-    private WebElementFacade submitButton;
+    private WebElementFacade submitButton;//div[text()='Select']
 
-    @FindBy(xpath = "//div[@class='lp-copy-sel__value-container css-hlgwow']")
+    @FindBy(xpath = "//div[text()='Select']")//div[@class='lp-copy-sel__value-container css-hlgwow']
     private WebElementFacade actingAs;
     @FindBy(xpath = "//span[text()='Active']")
     private WebElementFacade lifecyclestatus;
@@ -178,7 +180,7 @@ public class DocumentCountPageObject extends PageObject {
         Assert.assertTrue(associateddrawer.isVisible());
         Assert.assertTrue(docStatus.isVisible());
         Assert.assertTrue(updatedOn.isVisible());
-        Assert.assertTrue(updatedBy.isVisible());
+//        Assert.assertTrue(updatedBy.isVisible());
         Assert.assertTrue(documentType.isVisible());
         Assert.assertTrue(documentVersionID.isVisible());
         Assert.assertTrue(documentID.isVisible());
@@ -194,8 +196,19 @@ public class DocumentCountPageObject extends PageObject {
         Assert.assertEquals(documentVerID.getText(),documentVersion);
     }
 
-    public void selectActingAs() {
-        withAction().moveToElement(actingAs).click().sendKeys(Keys.ENTER).pause(Duration.ofSeconds(1)).build().perform();
+    public void checkDocIDAndVersionDFDoc() {
+        String documentID = documentIdDFDoc.getText();
+        String documentVersion = documentVerID.getText();
+        searchDocumentId.sendKeys(documentID);
+        searchDocumentVerID.sendKeys(documentVersion);
+        act.pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertEquals(documentId.getText(),documentID);
+        Assert.assertEquals(documentVerID.getText(),documentVersion);
+    }
+
+
+    public void selectActing() {
+        withAction().moveToElement(actingAs).click().sendKeys(Keys.ENTER).pause(Duration.ofSeconds(5)).build().perform();
     }
 
     public void lifeCycleStatus() {

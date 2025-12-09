@@ -38,8 +38,10 @@ public class AlternateLegalEntityPageObject extends PageObject {
     private WebElementFacade AlternateLegalEntityScreen;
     @FindBy(xpath = "//*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = 'organisation information']")
     private WebElementFacade OrganisationInformation;
-    @FindBy(xpath = "//*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = 'versions']")
+    @FindBy(xpath = "(//*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = 'versions'])[1]")
     private WebElementFacade VersionButton;
+    @FindBy(xpath = "(//*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = 'versions'])[1]")
+    private WebElementFacade VersionButtonFullLEI;
     @FindBy(xpath = "//*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = 'add new']")
     private WebElementFacade AddNewButton;
     @FindBy(xpath = "//input[@placeholder='Enter New Alternate name']")
@@ -61,10 +63,15 @@ public class AlternateLegalEntityPageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for(Map<String,String> DataTable : data)
         {
+           getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",newAlternateName);
+           withAction().pause(Duration.ofSeconds(2)).build().perform();
            withAction().moveToElement(newAlternateName).click().sendKeys(DataTable.get("New Alternate Name")).build().perform();
+           withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+           getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",enterComment);
            withAction().pause(Duration.ofSeconds(2)).build().perform();
-           withAction().moveToElement(enterComment).click().sendKeys(DataTable.get("New Alternate Name")).build().perform();
-           withAction().pause(Duration.ofSeconds(2)).build().perform();
+           withAction().moveToElement(enterComment).click().pause(Duration.ofSeconds(2)).build().perform();
+           withAction().sendKeys(DataTable.get("Comments")).pause(Duration.ofSeconds(2)).build().perform();
         }
     }
 
@@ -75,18 +82,18 @@ public class AlternateLegalEntityPageObject extends PageObject {
         SimpleDateFormat dateFormat = new SimpleDateFormat("d MMMM yyyy");
         // Use the format() method to convert the Calendar date to a string
         String currentExpectedDate = dateFormat.format(cal.getTime());
-
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for(Map<String,String> DataTable : data)
         {
-            WebElement alternateLEIName = getDriver().findElement(By.xpath("(//td[text()='"+DataTable.get("Alternate Legal entity Name")+"'])[1]"));
+            String alternateNameRow = "(//td[text()='"+DataTable.get("Alternate Legal entity Name")+"'])[1]";
+            WebElement alternateLEIName = getDriver().findElement(By.xpath(alternateNameRow));
             Assert.assertTrue(alternateLEIName.isDisplayed());
-            WebElement updatedBy = getDriver().findElement(By.xpath(alternateLEIName+"/following-sibling::td[1]"));
+            WebElement updatedBy = getDriver().findElement(By.xpath(alternateNameRow+"/following-sibling::td[1]"));
             Assert.assertEquals(DataTable.get("Updated By"),updatedBy.getText());
-            WebElement currentActualDateLocalTime = getDriver().findElement(By.xpath(alternateLEIName+"/following-sibling::td[2]"));
+            WebElement currentActualDateLocalTime = getDriver().findElement(By.xpath(alternateNameRow+"/following-sibling::td[2]"));
             String[] DateAndTimeLocal = currentActualDateLocalTime.getText().split(",");
             Assert.assertEquals(currentExpectedDate,DateAndTimeLocal[0]);
-            WebElement currentActualDateUTCTime = getDriver().findElement(By.xpath(alternateLEIName+"/following-sibling::td[2]"));
+            WebElement currentActualDateUTCTime = getDriver().findElement(By.xpath(alternateNameRow+"/following-sibling::td[3]"));
             String[] DateAndTimeUTC = currentActualDateUTCTime.getText().split(",");
             Assert.assertEquals(currentExpectedDate,DateAndTimeUTC[0]);
 

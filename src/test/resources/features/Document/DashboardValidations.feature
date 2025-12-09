@@ -16,16 +16,14 @@ Feature: Validate Columns and filters on Dashboards
     And User performs multiple Add query block
       |field           |operator|value |condition|
       |DNM EDN Id      |=       |123   |AND      |
-      |DNM EDN Main Id |=       |567   |AND      |
+      |DNM EDN Main Id |=       |567   |null     |
     Then User clicks on Apply
     And User validates no record found
-
 
   @TC=6912
   Scenario: DNM MA ID,DNM MA Main ID should display for migrated EDN on DF dashboard
     Given User is on Document Framework Page
     And User Validates the columns are displayed on Dashboard
-      | Column Name        |
-      | DNM MA ID          |
-      | DNM MA Main ID     |
-
+      |Column Name        |
+      |DNM MA ID          |
+      |DNM MA Main ID     |

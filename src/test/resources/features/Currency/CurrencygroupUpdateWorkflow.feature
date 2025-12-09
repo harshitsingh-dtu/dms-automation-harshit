@@ -29,15 +29,15 @@ Feature: Workflow of Currency group update screen
     When User go to create new group screen
     And User types the currency pair group name
       | group name         |
-      | Automation_Test_CurrPair_01 |
+      |Automation_Test_CurrPair_01|
     And User types the organization name
       |organisation name|
       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-    And User will search for the currency pair and select them
+    And User will search for the currency pair and select them on Currency Pair Screen
       |currency list|
       |AUD-DKK|
       |USD-SEK|
-      |GPB-OMR|
+#      |GBP-OMR|
     And User will submit the changes
     Then User will check the notification for create currency group
 
@@ -46,6 +46,7 @@ Feature: Workflow of Currency group update screen
     Given User is one the currency group update screen
       |search currency group|
       |Automation_Test_Curr_01 |
+    Then User will search all currency
     And Verify if the User is able to deselect all the currencies at the same time using 'Remove All'
 
   @TC-1342 @TC-6187
@@ -53,10 +54,11 @@ Feature: Workflow of Currency group update screen
     Given User is on the Currency pair screen
     When User searches for the currency pair group
       |group name|
-      |Automation_Test_CurrPair_01 |
+      |Automation_Test_CurrPair_01|
     And User clicks on the update button for Currency
     Then Verify if the User is able to deselect all the currencies at the same time using 'Remove All'
 
+# DMGS-6964 Bug
   @TC-6191 @TC-6187
   Scenario: User is able to update the currency group
     Given User is on the Currency screen
@@ -66,15 +68,16 @@ Feature: Workflow of Currency group update screen
     And User clicks on the update button for Currency
     Then User will search for the currency and select them
       |currency list|
-      |BTN|
+      |AED|
       |BWP|
-      |BYN|
+      |BRL|
     And User will remove the currency after searching them
       |remove currency list|
       |BWP|
-      |BYN|
+      |BRL|
     And User will submit the changes
 
+# DMGS-6964 Bug
 @TC-6191 @TC-6187
   Scenario: User is able to update the currency pair group
     Given User is on the Currency pair screen
@@ -107,7 +110,7 @@ Feature: Workflow of Currency group update screen
     Given User is on the Currency pair screen
     When User searches for the currency pair group
       |group name|
-      | Automation_Test_CurrPair_01 |
+      |Automation_Test_CurrPair_01|
     Then User is able to delete the existing currency pair group
 
   @TC=6262
@@ -144,15 +147,15 @@ Feature: Workflow of Currency group update screen
       |organisation name|
       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User selects the Bullion checkbox
-    Then User will search for the currency pair and select them
+    Then User will search for the currency pair and select them on Currency Pair Screen
       |currency list|
       |XPT-CAD|
       |XPT-AUD|
       |XPT-CHF|
     And User will submit the changes
     Then User will check the notification for create currency group
-    And User is on the Currency pair screen
+    And User is on the Currency pair screen Alone
     Then User searches for the currency pair group
       |group name|
-      |Automation_Test_BullionCurrPair_01 |
+      |Test_Bullion_|
     Then User is able to delete the existing currency pair group

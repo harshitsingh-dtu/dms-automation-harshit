@@ -50,6 +50,15 @@ public class AlternateLegalEntityCreateStep extends PageObject {
         AlternateLegalEntityPageObject.getVersionButton().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
+
+    @Then("^User clicks on versions button Full LEI$")
+    public void Click_On_Version_Button_Full_LEI(){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(AlternateLegalEntityPageObject.getVersionButtonFullLEI().isDisplayed());
+        AlternateLegalEntityPageObject.getVersionButton().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+
     @Then("^User click on Add new button$")
     public void Click_On_AddNew_Button(){
         Assert.assertTrue(AlternateLegalEntityPageObject.getAddNewButton().isDisplayed());

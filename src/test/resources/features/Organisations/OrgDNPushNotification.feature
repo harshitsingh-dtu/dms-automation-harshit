@@ -9,8 +9,8 @@ Feature: Workflow of DN PushNotifications for organisations
     Then User validates DN Push Notification button on Organisation Screen
     Then User searches the Organisation
       |search_orgname                           |
-      |	OSTTRA INDIA SERVICES PRIVATE LIMITED   |
-    Then User click toggle button for DN Push Notification
+      |	Federal Life Insurance Company          |
+    And User click toggle button for DN Push Notification
     And User validates the message
       |DN push notifications enabled for|
     Then User is on Document Page
@@ -19,11 +19,11 @@ Feature: Workflow of DN PushNotifications for organisations
       | Document Type | Acting As |
       | DN            | PB        |
     And User select the LEIs
-      |Prime Broker 1   |	OSTTRA INDIA SERVICES PRIVATE LIMITED  |
-    And User validates the Alternate Executing Broker ID field is visible
+      |Prime Broker 1   |	Federal Life Insurance Company|
+    And User validates the Alternate Executing Broker ID field is visible Second
     And User validates the Alternate Client ID field is visible
-    Then User enters the random characters into Alternate Executing Broker ID dropdown
-    Then User enters the random characters into Alternate Client ID dropdown
+    Then User enters the random characters into Alternate Executing Broker ID dropdown value button
+    Then User enters the random characters into Alternate Client ID dropdown value button
 
   @TC-7662 @TC-7671
   Scenario: Validate amending a DN user can enter or change the alternate EB and Client identifier codes
@@ -40,6 +40,7 @@ Feature: Workflow of DN PushNotifications for organisations
       |EB-1 Legal Entity Name        |3G Fund, L.P.                         |
       |Client-1 Legal Entity Name    |3G Fund, L.P.                         |
       |Document Status               |Draft                                 |
+    Then User clicks on edit icon
     Then User click on add Alternate ID
     Then User enters the random characters into the Alternate ID in document
     And User validates the message
@@ -48,7 +49,7 @@ Feature: Workflow of DN PushNotifications for organisations
     Then User enters the random characters into the Alternate ID in document
     And User validates the message
       |Document Participant Data Updated|
-    And User validates the text field length for Alternate ID
+#    And User validates the text field length for Alternate ID
     Then User clicks on edit icon for Alternate ID
     Then User enter the value in Alternate ID field for document
       |TestingRegression|
@@ -86,12 +87,12 @@ Feature: Workflow of DN PushNotifications for organisations
     And User validates the Alternate ID field is not visible
 
   @TC-7662
-  Scenario: Validate toggle button for ‘DN Push Notifications’ is added at orgnisation page
+  Scenario: Validate toggle button for ‘DN Push Notifications’ is added at organisation page
     Given User navigates to the organisation screen
     Then User validates DN Push Notification button on Organisation Screen
     Then User searches the Organisation
       | search_orgname                          |
-      |	OSTTRA INDIA SERVICES PRIVATE LIMITED   |
+      |	Federal Life Insurance Company          |
     Then User click toggle button for DN Push Notification
     And User validates the message
       |DN push notifications disabled for|

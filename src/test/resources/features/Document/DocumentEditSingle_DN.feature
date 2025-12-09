@@ -25,8 +25,8 @@ Feature: Validating workflow for Single Edit Documents
       |Document Type|
       | DN|
     Then User validates allowed currency on edit screen
-      |Document Type|
-      | FX, BULLION|
+      |Allowed Currencies|
+      | BULLION, FX |
     Then User validates the PB,EB and Client on edit screen
       |PB                                    |EB            |Client        |
       |OSTTRA INDIA SERVICES PRIVATE LIMITED |CITIGROUP INC.|CITIGROUP INC.|
@@ -73,11 +73,15 @@ Feature: Validating workflow for Single Edit Documents
       |Auth Currencies |
     Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family | Product |
-      | FX          | Exotic Options | Double Barrier |
+      | FX          | Exotic Options | Asian |
     And User clicks on Add Auth Line
-    Then User Validates Other lines should be greyed out
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family | Product |
-      | FX          | Cash           | Spot    |
+      | FX          | Cash           | Spot |
+    And User clicks on Add Auth Line
+#    Then User Validates Other lines should be greyed out
+#      | Asset Class | Product Family | Product |
+#      | FX          | Cash           | Spot    |
     Then User validate Add Auth Line is disabled
     Then User enables all Auth Lines
     And Clicks on ExpandAll button

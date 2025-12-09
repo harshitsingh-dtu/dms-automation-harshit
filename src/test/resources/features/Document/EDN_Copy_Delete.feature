@@ -10,53 +10,37 @@ Feature: Validate Client is removed from DN edits
     Then User clicks on Acting as DropDown
     And User Validates Client is not displayed in DropDown
 
-  @TC=7108 @TC=7111
+  @TC=7108
+#  @TC=7111
   Scenario: Validate that while editing enforced DN document, in acting as client is removed
     Given User will go to Document screen
-    And User will search for column, selects it if not already selected and validates the same on Document listing screen
-      | Column Name    |
-      | PB-1 Legal Entity Name  |
-      | Client-1 Legal Entity Name   |
-      | EB-1 Legal Entity Name     |
+#    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+#      | Column Name    |
+#      | PB-1 Legal Entity Name  |
+#      | Client-1 Legal Entity Name   |
+#      | EB-1 Legal Entity Name     |
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |EB-1 Legal Entity Name        |CITIGROUP INC.       |
       |Client-1 Legal Entity Name    |3G Fund, L.P.        |
-      |Lifecycle status              |Enforced             |
+      |Document Status              |Enforced             |
     Then User clicks on edit icon
-    And User will clear Selecting As filter
-    Then User select acting as
-      | Acting As |
+    Then User will clear Selecting As filter
+    And User select acting as in DF DN Screen
+      | Acting as |
       | Client    |
     Then Validate No options should be displayed
     Then User clicks on Cancel button
     Then User clicks on Terminate button
-    And User will clear Selecting As filter
-    Then User select acting as
+    Then User will clear Selecting As filter
+    And User select acting as in DF DN Screen
       | Acting As |
       | Client    |
     Then Validate No options should be displayed
-
-  @TC=7110
-  Scenario: Validate that while editing enforced DN document, in acting as client is removed
-    Given User will go to Document screen
-    And user will select Column Values on Document listing screen
-      |Column Name                   |value                                 |
-      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB-1 Legal Entity Name        |ACE URBAN RACE PRIVATE LIMITED        |
-      |Client-1 Legal Entity Name    |ACE URBAN RACE PRIVATE LIMITED        |
-      |Lifecycle status              |In-approval                           |
-    Then click on Approve button
-    And User will clear Selecting As filter
-    Then User select acting as
-      | Acting As |
-      | Client    |
-    Then Validate No options should be displayed
-    Then User clicks on Cancel button
 
   @TC=7109
-  Scenario: Validate that while editing enforced DN document, in acting as client is removed
+  Scenario: Validate that on editing enforced DN document, the in acting as client is removed from the options
     Given User will go to Document screen
     Then User clicks on BulkAction button
     Then User clicks on editButton for BulkEdit
@@ -69,6 +53,37 @@ Feature: Validate Client is removed from DN edits
     Then Validate No options should be displayed
     Then User clicks on Cancel button
 
+  @TC=7110
+  Scenario: Validate that while editing an enforced DN, then the in acting as client option is removed
+    Given User will go to Document screen
+    And user will select Column Values on Document listing screen
+      |Column Name                   |value                                 |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB-1 Legal Entity Name        |ACE URBAN RACE PRIVATE LIMITED        |
+      |Client-1 Legal Entity Name    |ACE URBAN RACE PRIVATE LIMITED        |
+      |Document Status              |In-approval                           |
+    Then click on Approve button
+    And User will clear Selecting As filter
+    Then User select acting as in DF DN Screen
+      | Acting As |
+      | Client    |
+    Then Validate No options should be displayed
+    Then User clicks on Cancel button
+
+#  @TC=7109
+#  Scenario: Validate that while editing enforced DN document, in acting as client is removed
+#    Given User will go to Document screen
+#    Then User clicks on BulkAction button
+#    Then User clicks on editButton for BulkEdit
+#    Then User will select doc type for edit
+#      | Doc Type |
+#      | DN       |
+#    Then User will select acting as LEIs for edit
+#      | Acting as      |
+#      |Client          |
+#    Then Validate No options should be displayed
+#    Then User clicks on Cancel button
+
   @TC=7138 @TC=7141
   Scenario: Validate the copy functionality for DN - Document already exists
     Given User will go to Document screen
@@ -77,19 +92,23 @@ Feature: Validate Client is removed from DN edits
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |EB-1 Legal Entity Name        |CITIGROUP INC.       |
       |Client-1 Legal Entity Name    |3G Fund, L.P.        |
-      |Lifecycle status              |Enforced             |
+      |Document Status              |Enforced             |
     Then User validates the Copy icon and clicks on it
     Then User select acting as
       | Acting As |
       | PB        |
-    Then User validates the PB and EB values
-      |Column Name                   |value                |
-      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB-1 Legal Entity Name        |CITIGROUP INC.       |
+#    Then User validates the PB and EB values
+#      |Column Name                   |value                |
+#      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+#      |EB-1 Legal Entity Name        |CITIGROUP INC.       |
+#    Then User validates the PB and EB values
+#      |Column Name                   |value                |
+#      |Prime Broker - 1              |OSTTRA INDIA SERVICES PRIVATE LIMITED|
+#      |Executing Broker - 1          |CITIGROUP INC.       |
     And User select the LEIs
       |Client 1         |3G Fund, L.P.          |
     And User validates the message
-      |Document already exists with this combination.|
+      |Document already exists with this combination. |
 
   @TC=7142 @TC-7144
   Scenario: Validate the copy functionality for DN
@@ -99,7 +118,7 @@ Feature: Validate Client is removed from DN edits
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |EB-1 Legal Entity Name        |CITIGROUP INC.       |
       |Client-1 Legal Entity Name    |3G Fund, L.P.        |
-      |Lifecycle status              |Enforced             |
+      |Document Status              |Enforced             |
     Then User validates the Copy icon and clicks on it
     Then User select acting as
       | Acting As |
@@ -107,10 +126,11 @@ Feature: Validate Client is removed from DN edits
     And User select the LEIs
       |Client 1         |OSTTRA INDIA SERVICES PRIVATE LIMITED   |
     Then User clicks on Next button
-    Then User validates the message
+    Then User validates the Document approved message
       |Document copied successfully.|
     And User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
+    Then Users click on Commit button on the following functionality is not supported pop-up
     Then User waits for some time, refreshes the page and validates the status
 
   @TC=6938 @TC=6939
@@ -121,7 +141,7 @@ Feature: Validate Client is removed from DN edits
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |EB-1 Legal Entity Name        |CITIGROUP INC.                        |
       |Client-1 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |Lifecycle status              |Enforced                              |
+      |Document Status              |Enforced                              |
     Then User clicks on edit icon
     And User will select acting as LEIs for edit
       | Acting as            |

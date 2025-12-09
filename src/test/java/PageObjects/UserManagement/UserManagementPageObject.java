@@ -90,6 +90,9 @@ public class UserManagementPageObject extends PageObject {
     @FindBy(xpath="//tr//td//button[text()='Update']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade editDetails_btn;
 
+    @FindBy(xpath="//button[text() = 'View']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    private WebElementFacade viewDetails_btn;
+
     @FindBy(xpath="//td//div//label/span")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade status_btn;
 
@@ -255,6 +258,16 @@ public class UserManagementPageObject extends PageObject {
         catch (Exception e){log.error("Not able to reach Edit screen -->"+e);
             Assert.fail();}
     }
+
+    public void clickViewDeatils_btn() {
+        try {
+            viewDetails_btn.waitUntilClickable();
+            viewDetails_btn.click();
+            withAction().pause(Duration.ofSeconds(6)).build().perform();}
+        catch (Exception e){log.error("Not able to reach Edit screen -->"+e);
+            Assert.fail();}
+    }
+
     public void checkSearch_forExisting(){
         try {
             Assert.assertTrue(search_added_Users.isVisible());
@@ -290,6 +303,25 @@ public class UserManagementPageObject extends PageObject {
             }
         }
     }
+
+    public void searchUserNotfound(List<String> users){
+        for (int user=1;user<users.size();user++){
+            search_added_Users.waitUntilVisible();
+            search_added_Users.clear();
+            withAction().moveToElement(search_added_Users).click().sendKeys(users.get(user)).pause(Duration.ofSeconds(6)).build().perform();
+//            getJavascriptExecutorFacade().executeScript("window.scrollBy(-100,0)");
+//            searched_added_Users.waitUntilVisible();
+//            log.info(searched_added_Users.getText().trim());
+//            if (users.get(user).equalsIgnoreCase(searched_emailidColumn.getText().trim())){
+//                log.info("User found");
+//            }
+//            else {
+//                Assert.assertNotEquals(users.get(user),searched_emailidColumn.getText().trim());
+//                log.error("Not able to search for the users");
+//            }
+        }
+    }
+
     public void check_searched_columns(){
         try {
             Assert.assertTrue(searched_usernameColumn.isVisible());

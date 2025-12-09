@@ -7,7 +7,11 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import net.serenitybdd.core.pages.PageObject;
+import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
+import org.openqa.selenium.By;
+
+import java.time.Duration;
 
 public class ApprovalMatrixCreateStep extends PageObject {
     ApprovalMatrixCreatePageObject approvalMatrixCreatePageObject;
@@ -20,6 +24,16 @@ public class ApprovalMatrixCreateStep extends PageObject {
         approvalMatrixPageObject.getCreate_btn().click();
         Assert.assertTrue(approvalMatrixCreatePageObject.getCreatenewapprovalmatrix_txt().isVisible());
     }
+
+    @Given("User is on the create approval matrix screen Alone")
+    public void user_is_on_the_create_approval_matrix_screen_alone()  {
+        approvalMatrixPageObject.navigateToApprovalMatrixListingScreenAlone();
+        approvalMatrixPageObject.checkifcreateApprovalMatrixbtn();
+        Assert.assertTrue(approvalMatrixPageObject.getCreate_btn().isVisible());
+        approvalMatrixPageObject.getCreate_btn().click();
+        Assert.assertTrue(approvalMatrixCreatePageObject.getCreatenewapprovalmatrix_txt().isVisible());
+    }
+
     @Given("User enter the org value on create approval matrix screen")
     public void user_enter_Org_Value(DataTable table)  {
         approvalMatrixCreatePageObject.checkiforganizationfilter_and_type(table);
@@ -51,5 +65,10 @@ public class ApprovalMatrixCreateStep extends PageObject {
     @Then("^User validates the Approval matrix already exists message$")
     public void approval_matrix_already_exists() {
     Assert.assertTrue(approvalMatrixCreatePageObject.getMatrix_already_exists().waitUntilVisible().isDisplayed());
+    }
+    @Then("User navigates to {string} action in Approval Matrix")
+    public void DocumentAction_approval_matrix(String DocAction) {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", getDriver().findElement(By.xpath("//*[text()='"+DocAction+"']")));
+       withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 }

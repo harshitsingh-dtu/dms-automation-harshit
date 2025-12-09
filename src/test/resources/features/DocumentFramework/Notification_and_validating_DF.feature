@@ -29,7 +29,7 @@ Scenario: Validate if restriction is created and in Draft state then the in app 
     |COP|
     |CRC|
     |ISK|
-  And User will submit the changes
+#  And User will submit the changes
   And User enables Tenor
   * User will input Auth Tenor value
     | Auth Value |
@@ -73,6 +73,8 @@ Scenario: Validate if restriction is created and in Draft state then the in app 
       |acting as|
       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User will click on Submit Button
+    And User clicks on Next button
+    And User Final Preview & Submit the Document
     Then Click on notification bell icon
     And User is able to check the notification for edited DF
     And validate that No notification is sent for expired DF
@@ -89,7 +91,7 @@ Scenario: Validate if restriction is created and in Draft state then the in app 
       |expired        |
     Then User clicks on Preview of DF
     Then User validates the DF version ID in the preview
-    Then User Validates the DocumentType, Allowed Currencies, PB & EB
+    Then User Validates the DocumentType, Allowed Currencies, PB & EB for DF
     Then User Validates the approval Wokflow for DF and actions
     Then User validates the approval Wokflow for DN
     Then User validates the enforcement rule for DN
@@ -98,18 +100,29 @@ Scenario: Validate if restriction is created and in Draft state then the in app 
     Then User validates the limit scope
 
 @TC=6569
-  Scenario: Validate clicking on Restriction Version ID of Expired & Draft Restriction on Restriction listing screen
+  Scenario: Validate clicking on Restriction Version ID of Expired & Draft Restriction on Restriction listing screen Again
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name   |value                |
       |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
       |EB Name       |3243575 CANADA INC.  |
+  And user clicks on Document Edit icon
+  And User will select acting as for edit document
+    |acting as|
+    |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+  And User will click on Submit Button
+  And User clicks on Cancel button
+#  And verify cancel button
+  And user will select Column Values on Document Framework screen
+    |Column Name   |value                |
+    |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
+    |EB Name       |3243575 CANADA INC.  |
     And user selects the lifecycle status filter value for DF
       |lifeCycle status|
       |Draft        |
     Then User clicks on Preview of DF
     Then User validates the DF version ID in the preview
-    Then User Validates the DocumentType, Allowed Currencies, PB & EB
+    Then User Validates the DocumentType, Allowed Currencies, PB & EB for DF
     Then User Validates the approval Wokflow for DF and actions
     Then User validates the approval Wokflow for DN
     Then User validates the enforcement rule for DN
@@ -124,4 +137,26 @@ Scenario: Validate if restriction is created and in Draft state then the in app 
         |Column Name   |value                |
         |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
         |EB Name       |3243575 CANADA INC.  |
+    And user selects the lifecycle status filter value for DF
+      |lifeCycle status|
+      |Draft        |
       And User will click on delete icon from action column for the document
+
+  @Resetting_Data
+  Scenario: Resetting the above data by Terminate
+    Given User is on Document Framework Page
+    And user will select Column Values on Document Framework screen
+      |Column Name   |value                |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
+      |EB Name       |3243575 CANADA INC.  |
+    And user selects the lifecycle status filter value for DF
+      |lifeCycle status|
+      |Approved        |
+    Then User clicks on Terminate button
+    And Click on Yes button of popup
+    And User refreshes the browser
+    And user will select Column Values on Document Framework screen
+      |Column Name   |value                |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
+      |EB Name       |3243575 CANADA INC. |
+    And User will click on delete icon from action column for the document

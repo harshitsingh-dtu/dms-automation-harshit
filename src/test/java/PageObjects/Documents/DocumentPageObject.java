@@ -39,8 +39,8 @@ public class DocumentPageObject extends PageObject {
     @FindBy(xpath = "//div[@class='title']")
     private WebElementFacade document_text;
 
-    @FindBy(xpath = "//*[contains(text(),'DN-')]")
-    private WebElementFacade DN_Document;
+    @FindBy(xpath = "//button[@class = 'link']")//button[@class = 'link']
+    private WebElementFacade DN_Document;  //*[contains(text(),'DN-')]
     @FindBy(xpath = "//*[contains(text(),'4W-')]")
     private WebElementFacade Way_Document;
     @FindBy(xpath = "//button[text()='Bulk Action']")
@@ -190,8 +190,10 @@ public class DocumentPageObject extends PageObject {
 
     @FindBy(xpath="//div//button[text()='Submit']")
     private WebElementFacade submit_button;
-    @FindBy(xpath="//button[text()='Approval Workflow']")
+    @FindBy(xpath="//button[text()='Approval Workflow']")//button[text()='Approval Workflow for Document Framework']
     private WebElementFacade ApprovalWorkflowTab;
+    @FindBy(xpath="//button[text()='Approval Workflow for Document Framework']")
+    private WebElementFacade ApprovalWorkflowTabDF;
     @FindBy(xpath="//label[@class='csm_checkbox']/input")
     private WebElementFacade ShowLatestVersion;
 
@@ -207,9 +209,9 @@ public class DocumentPageObject extends PageObject {
     }
     public void clickMenuButton(){
         try {
-            act.pause(Duration.ofSeconds(1)).build().perform();
-            menu_btn.waitUntilVisible().click();
-            act.pause(Duration.ofSeconds(1)).build().perform();
+            withAction().pause(Duration.ofSeconds(10)).build().perform();
+            menu_btn.waitUntilPresent().click();
+            act.pause(Duration.ofSeconds(5)).build().perform();
 
         }catch (Exception e) {
             log.error("Unable to click Menu button-->" + e);
@@ -218,13 +220,24 @@ public class DocumentPageObject extends PageObject {
     }
     public void clickDocumentTab(){
         try{
-            document_tab.waitUntilVisible().click();
+            document_tab.waitUntilPresent().click();
             allDocument_tab.waitUntilClickable().click();
         }catch (Exception e){
             log.error("Unable to click document tab-->"+e);
             Assert.fail();
         }
     }
+
+    public void clickDocumentTabAgain(){
+        try{
+//            document_tab.waitUntilPresent().click();
+            allDocument_tab.waitUntilClickable().click();
+        }catch (Exception e){
+            log.error("Unable to click document tab-->"+e);
+            Assert.fail();
+        }
+    }
+
     public void clickDocumentDownloadButton(){
         try{
             documentdownload_btn.waitUntilVisible().click();

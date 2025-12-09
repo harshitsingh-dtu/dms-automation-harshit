@@ -8,6 +8,8 @@ import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
 
+import java.time.Duration;
+
 public class ProductGroupUpdatePageStep extends PageObject {
     ProductGroupUpdatePageObject productGroupUpdatePageObject;
     @When("User clicks on search for the product group to update")
@@ -62,6 +64,11 @@ public class ProductGroupUpdatePageStep extends PageObject {
     @And("User clicks on Delete icon")
     public void Delete_button() {
         productGroupUpdatePageObject.deleteIcon();
+    }
+
+    @And("User clicks on Delete icon DF")
+    public void Delete_buttonDF() {
+        productGroupUpdatePageObject.deleteIconDF();
     }
 
     @And("User validates warning message")

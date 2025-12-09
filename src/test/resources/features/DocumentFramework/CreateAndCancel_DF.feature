@@ -6,13 +6,17 @@ Feature: Workflow for Create and Cancel Document FrameWork
   @TC=6737 @TC=6738 @TC=6739
   Scenario: Verify the screen of Approval workflow for DN
     Given User is on Document Framework Page
+#    And User select the LEIs
+#      | Prime Broker 1   |  3G Fund, L.P.                          |
+#      | EB 1             |  OSTTRA INDIA SERVICES PRIVATE LIMITED  |
+#    And User checks if Document already exists
     And Click on create New Document Framework button
     Then User select acting as
       | Acting As |
       | EB        |
     And User select the LEIs
-      | Prime Broker 1   |  3G Fund, L.P.    |
-      | EB 1             |  Osttra           |
+      |Prime Broker 1   |3G Fund, L.P. |
+      |EB 1             |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
     Then User clicks on Next button
     Then User will Drag participants and arrange them in approval sequence correspondence to their document action
       |Participants         |Document_Action           |Approval_sequence|
@@ -36,7 +40,7 @@ Feature: Workflow for Create and Cancel Document FrameWork
     And User validates the enforcement screen
     And User will select Enforcement rule for new document for amendment and for termination
       |For new document   |For amendment      |
-      |Immediate          |Immediate       |
+      |Immediate          |Immediate          |
     Then User clicks on Next button
     Then User clicks on Auth Scope Tab
     Then User Add Asset Class, Product Family, Product to the Auth Scope
@@ -50,7 +54,7 @@ Feature: Workflow for Create and Cancel Document FrameWork
       |COP|
       |CRC|
       |ISK|
-    And User will submit the changes
+#    And User will submit the changes
     And User enables Tenor
     * User will input Auth Tenor value
       | Auth Value |
@@ -82,9 +86,9 @@ Feature: Workflow for Create and Cancel Document FrameWork
     Then User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
     Then Now user will enter email in email pop up for lite user.
-    |Enter Email 1            |
-    |surbhi.singh2@osttra.com |
-    Then User validates the message
+      |Enter Email 1            |
+      |surbhi.singh2@osttra.com |
+    Then User validates the Document approved message
       |Document is In-approval|
 
   @TC=6745
@@ -99,6 +103,7 @@ Feature: Workflow for Create and Cancel Document FrameWork
     And user will clear the filter for following column
       |Column Name         |
       |Lifecycle status    |
+    And User refreshes the browser
     And user will select Column Values on Document Framework screen
       |Column Name         |value                |
       |PB Name             |3G Fund, L.P.        |

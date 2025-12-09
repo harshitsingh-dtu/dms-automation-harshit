@@ -7,6 +7,8 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import net.serenitybdd.core.pages.PageObject;
 
+import java.time.Duration;
+
 public class DocumentTrackPageStep extends PageObject {
     DocumentTrackPageObject documentTrackPageObject;
     DocumentPageObject documentPageObject;

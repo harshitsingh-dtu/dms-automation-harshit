@@ -34,10 +34,18 @@ public class Funds extends PageObject {
     public void ValidateAddFundsOptions_DN() {
         Assert.assertTrue(Funds.getAddFunds().isVisible());
     }
-    @Then("^User clicks on Add fund button$")
+
+    @Then("^User clicks on Add fund button DN$")
     public void click_AddFunds() {
-        Funds.getAddFunds().click();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Funds.getAddFunds().waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        Assert.assertTrue(Funds.getSearchFundBar().isVisible());
+    }
+
+    @Then("^User clicks on Add fund button$")
+    public void click_AddFundsClient() {
+        Funds.getAddFundsClient2().waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         Assert.assertTrue(Funds.getSearchFundBar().isVisible());
     }
     @Then("^Validate the elements on Funds Page$")

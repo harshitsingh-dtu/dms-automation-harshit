@@ -100,10 +100,15 @@ public class QueryBuilderPageObject extends PageObject {
     private WebElementFacade calculationType;
     @FindBy(xpath = "//label[text()='Calculation type']//parent::div//div[@role='presentation']")
     private WebElementFacade calculationTypeValues;
+    //ul[@id='calc-type-select-listbox']
+    @FindBy(xpath = "//ul[@id='calc-type-select-listbox']")
+    private WebElementFacade calculationTypeValuesSecond;
     @FindBy(xpath = "//input[@placeholder='$ Limit value']")
     private WebElementFacade limitValue;
     @FindBy(xpath = "//label[text()='Netting type']//parent::div//input[@placeholder='Select']")
     private WebElementFacade NettingType;
+    @FindBy(xpath = "//label[text()='Bullion Trades']")
+    private WebElementFacade bullionTradesLabel;
     @FindBy(xpath = "//label[text()='Bullion Trades']//parent::div//input[@placeholder='Select']")
     private WebElementFacade bullionTrades;
     @FindBy(xpath = "//label[text()='Bullion Trades']//parent::div//div[@role='presentation']")
@@ -178,7 +183,7 @@ public class QueryBuilderPageObject extends PageObject {
             withAction().moveToElement(AddEdit_Documentfield).click().sendKeys(dataTable.get("field")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             AddEdit_Documentoperator.waitUntilVisible();
             withAction().moveToElement(AddEdit_Documentoperator).click().sendKeys(dataTable.get("operator")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-            if((dataTable.get("field").equalsIgnoreCase("Document Version ID")) ||(dataTable.get("field").equalsIgnoreCase("Limit Value"))||(dataTable.get("field").equalsIgnoreCase("Document ID"))||(dataTable.get("field").equalsIgnoreCase("Client-2 Funds")) )
+            if((dataTable.get("field").equalsIgnoreCase("Document Version ID")) ||(dataTable.get("field").equalsIgnoreCase("Limit Value"))||(dataTable.get("field").equalsIgnoreCase("Document ID"))||(dataTable.get("field").equalsIgnoreCase("Client-2 Funds"))||(dataTable.get("field").equalsIgnoreCase("EB Alternate ID")))
             {
                 withAction().moveToElement(AddEdit_DocumentIDValue).click().sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             }
@@ -194,6 +199,7 @@ public class QueryBuilderPageObject extends PageObject {
             }
             else {
                 withAction().moveToElement(AddEdit_Documentvalue).click().sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+//                withAction().moveToElement(AddEdit_Documentvalue).click().sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(2)).build().perform();
             }
 
         }catch (Exception e) {
@@ -202,21 +208,25 @@ public class QueryBuilderPageObject extends PageObject {
     }
     public void AddEdit_multiple_queryblock_details(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-//        Map<String, String> dataTable_map = data.get(0);
-//        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        int no_of_row_data=data.size();
         int block=1;
         for (Map<String, String> row :data){
 
-                AddEdit_Documentfield.waitUntilVisible();
-                withAction().moveToElement(find(By.xpath("//div[@class='query-builder-rule']["+block+"]//input[@placeholder='Select field']"))).click().sendKeys(row.get("field")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-                AddEdit_Documentoperator.waitUntilVisible();
-                withAction().moveToElement(find(By.xpath("//div[@class='query-builder-rule']["+block+"]//input[@placeholder='Operators']"))).click().sendKeys(row.get("operator")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            AddEdit_Documentfield.waitUntilVisible();
+            withAction().moveToElement(find(By.xpath("//div[@class='query-builder-rule']["+block+"]//input[@placeholder='Select field']"))).click().sendKeys(row.get("field")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            AddEdit_Documentoperator.waitUntilVisible();
+            withAction().moveToElement(find(By.xpath("//div[@class='query-builder-rule']["+block+"]//input[@placeholder='Operators']"))).click().sendKeys(row.get("operator")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+
+            if (row.get("field").contains("Id")){
+                withAction().moveToElement(find(By.xpath("//div[@class='query-builder-rule']["+block+"]//div[3]//input"))).click().sendKeys(row.get("value")).pause(Duration.ofSeconds(2)).build().perform();
+            }
+            else
+            {
                 withAction().moveToElement(find(By.xpath("//div[@class='query-builder-rule']["+block+"]//div[3]//input"))).click().sendKeys(row.get("value")).pause(Duration.ofSeconds(2)).build().perform();
                 WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[text()='" + row.get("value") + "']"));
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 valueOnListingScreen.waitUntilVisible().click();
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
+            }
 
             if (row.get("condition").equalsIgnoreCase("and")){
                 add_queryblock.click();
@@ -241,7 +251,9 @@ public class QueryBuilderPageObject extends PageObject {
         auth_Tenor.waitUntilVisible();
         auth_SelectTenor.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
-        Assert.assertTrue(auth_TenorValues.getText().equalsIgnoreCase("Calendar Days\nBusiness Days\nMonths\nYears"));
+        log.info("Actual Values :" + auth_TenorValues.getText());
+        log.info("Calendar Days\nBusiness Days\nMonths\nYears\nSpot-only\nUp-to-spot");
+        Assert.assertTrue(auth_TenorValues.getText().equalsIgnoreCase("Calendar Days\nBusiness Days\nMonths\nYears\nSpot-only\nUp-to-spot"));
         auth_SelectTenor.waitUntilVisible().click();
         clearFilter.waitUntilVisible();
         //Auth Currencies
@@ -256,11 +268,16 @@ public class QueryBuilderPageObject extends PageObject {
         calculationTypeLabel.waitUntilVisible();
         calculationType.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        Assert.assertTrue(calculationTypeValues.getText().equalsIgnoreCase("NOP\nDSL"));
+        log.info("Actual Values :" + calculationTypeValuesSecond.getText());
+        log.info("NOP\nDSL");
+        Assert.assertTrue(calculationTypeValuesSecond.getText().equalsIgnoreCase("NOP\nDSL"));
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         limitValue.waitUntilVisible();
         NettingType.waitUntilVisible();
-        bullionTrades.click();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", bullionTradesLabel);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        bullionTradesLabel.waitUntilVisible();
+        bullionTrades.waitUntilPresent().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(bullionTradesValues.getText().equalsIgnoreCase("Include Metals\nExclude Metals\nOnly Metals"));
         bullionTrades.click();

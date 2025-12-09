@@ -4,7 +4,7 @@
 Feature: Validating AlternateLegalEntityName screen and Functionality
 
 @TC=7888 @TC-7890 @TC-7891 @TC-7892 @TC-7893 @TC-7894 @TC-7895 @TC-7896
-Scenario: Validate the approval agreement Screen Elements
+Scenario: Validate all the approval agreement Screen Elements
     Given User is on Alternate Legal Entity names Screen
     Then Validate User is on Alternate Legal Entity names Screen
     Then User searches for the LEI in the search bar
@@ -19,7 +19,7 @@ Scenario: Validate the approval agreement Screen Elements
     Then User validates user is on Organisation information screen
     Then User searches for the LEI in the search bar
       |update screen search lei|
-      |BNP PARIBAS PB|
+      |BNP PARIBAS             |
     And User validates data
       | Data                |
       | LEI                 |
@@ -30,14 +30,13 @@ Scenario: Validate the approval agreement Screen Elements
       | Data               |
       |2763TSAJ0VP4CVMFM028|
 
-#Failed due to bug - need to log
   @TC-7897 @TC-7900
-  Scenario: Validate the approval agreement Screen Elements
+  Scenario: Verify User is able to update the name of the org
     Given User is on Alternate Legal Entity names Screen
     Then Validate User is on Alternate Legal Entity names Screen
     Then User searches for the LEI in the search bar
       |update screen search lei   |
-      |Ngarro                     |
+      |	Axos Bank                     |
     Then User clicks on update button
     Then User clicks on versions button
     Then User click on Add new button
@@ -49,6 +48,7 @@ Scenario: Validate the approval agreement Screen Elements
       |Text                      |
       |Confirm new alternate name|
     Then User clicks on confirm button
+    Then User waits for 2 seconds
     And User validates the message
       |New legal name has been updated|
     Then User validates the history record values
@@ -67,7 +67,7 @@ Scenario: Validate the approval agreement Screen Elements
     Then User validates the LEI has name has been updated
       |Updated LEI Name|
       |Testing LEI     |
-    Then User clicks on Cancel button
+    Then User clicks on Discard button
     And user will select Column Values on Document listing screen
       |Column Name                   |value       |
       |PB-1 Legal Entity Name        |Testing LEI |
@@ -87,7 +87,7 @@ Scenario: Validate the approval agreement Screen Elements
     Then User validates the LEI has name has been updated
       |Updated LEI Name|
       |Testing LEI     |
-    Then User clicks on Cancel button
+    Then User clicks on Discard button
     And user will select Column Values on Document Framework screen
       |Column Name   |value         |
       |PB Name       |Testing LEI   |
@@ -103,7 +103,7 @@ Scenario: Validate the approval agreement Screen Elements
     Then User validates the LEI has name has been updated
       |Updated LEI Name|
       |Testing LEI     |
-    Then User clicks on Cancel button
+    Then User clicks on Discard button
     And user will select Column Values on Document listing screen
       |Column Name                   |value       |
       |PB-1 Legal Entity Name        |Testing LEI |
@@ -203,12 +203,12 @@ Scenario: Validate the approval agreement Screen Elements
       | Acting As |
       | PB        |
     And User select the LEIs in Approval Agreement
-      | Prime Broker   |  OSTTRA               |
+      | Prime Broker   |  Testing LEI           |
     Then User validates the updated org name is coming for approval agreement
       |Testing LEI|
 
    @ResetData
-  Scenario: Validate the approval agreement Screen Elements
+  Scenario: Resetting back to Original name
     Given User is on Alternate Legal Entity names Screen
     Then Validate User is on Alternate Legal Entity names Screen
     Then User searches for the LEI in the search bar
@@ -219,11 +219,12 @@ Scenario: Validate the approval agreement Screen Elements
     Then User click on Add new button
     And User enters new Alternate name and Comments
       |New Alternate Name|Comments        |
-      |Ngarro            | Resetting Data |
+      |Axos Bank            | Resetting Data |
     Then Clicks on Submit Button
     Then User validates text is visible
       |Text                      |
       |Confirm new alternate name|
     Then User clicks on confirm button
-    And User validates the message
-      |New legal name has been updated|
+     Then User waits for 2 seconds
+     And User validates the message
+       |New legal name has been updated|

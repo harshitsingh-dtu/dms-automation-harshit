@@ -1,5 +1,6 @@
+@ApprovalGroupAndApprovalMatrix @Regression
 @approvalMatrixWorkflow @ApprovalMatrix
-@Regression
+
 Feature: Validation workflows for Approval matrix listing page
 
 
@@ -16,8 +17,8 @@ Feature: Validation workflows for Approval matrix listing page
     And when the user is on the first page then prev button should be disabled
     And when the user is on the last page then next button should be disabled
     And user searches for a approval matrix and validates the results
-      |approval matrix |LEI name  |org type filter|doc type filter|
-      |OSTTRA INDIA SERVICES PRIVATE LIMITED           |OSTTRA INDIA SERVICES PRIVATE LIMITED     |PB             |DN          |
+      |approval matrix                          |LEI name  |org type filter|doc type filter|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED    |OSTTRA INDIA SERVICES PRIVATE LIMITED     |PB             |DN          |
 
 #    Bug in the App this will be fixed, hence failure is expected
   @TC-1662
@@ -32,6 +33,7 @@ Feature: Validation workflows for Approval matrix listing page
     Then User will select the Org type on Approval Listing screen
       |Org Type|
       |PB  |
+    Then User waits for 3 seconds
     And User validates all the Approval Matrix for the Org type searched
 
 #Validation isn't working properly. This should have failed
@@ -47,6 +49,6 @@ Feature: Validation workflows for Approval matrix listing page
   Scenario: Validate org type dropdown data when doc type- DN
     Given User is on the create approval matrix screen
     Then user validates and fills the organization filter,LEI filter,org type filter,doc type filter on create approval matrix screen
-      | organisation name | LEI filter   | org type filter | doc type filter |
-      |CITIGROUP INC.      |OSTTRA INDIA SERVICES PRIVATE LIMITED        |PB         |DN         |
-    Then User validates the select org type dropdown values
+      | organisation name                       | LEI filter   | org type filter | doc type filter |
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED    |OSTTRA INDIA SERVICES PRIVATE LIMITED        |PB         |DN         |
+    Then User validates the select org type dropdown values for DN

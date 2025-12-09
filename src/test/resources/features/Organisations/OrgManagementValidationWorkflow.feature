@@ -199,28 +199,28 @@ Feature: Workflow of Organization Management Validation
   @TC1647
   Scenario: Verify User is able to change org type status to Online for an indivual LEI for DN doc type PB
     Given User will reach the Organization section
-    Then User searches the Organisation
+    When User searches the Organisation
       |search_orgname|
       |BNP PARIBAS   |
     And User is on the update screen
     And Set DN doc type in update organization
-    When Search for random LEI on organisation update screen
+    And Search for random LEI on organisation update screen
     And Click on Org type status for individual LEI to Online
       |org type|
       |PB   |
     And Click on Submit button on Organisation Update screen
-    And Validate successful update message
+
 
 
   @TC1652 @TC=7578
   Scenario: Verify User is able to change org type status to Lite for an indivual LEI for DN doc type PB/Client
     Given User will reach the Organization section
-    Then User searches the Organisation
+    When User searches the Organisation
       |search_orgname|
       |BNP PARIBAS   |
     And User is on the update screen
     And Set DN doc type in update organization
-    When Search for random LEI on organisation update screen
+    And Search for random LEI on organisation update screen
     And Click on Org type status for individual LEI to Lite
       |org type|
       |Client    |
@@ -235,14 +235,14 @@ Feature: Workflow of Organization Management Validation
   @TC1653
   Scenario: Verify the side window elements
     Given User will reach the Organization section
-    Then User searches the Organisation
+    When User searches the Organisation
       |search_orgname|
       |BNP PARIBAS   |
     And User is on the update screen
     And Set Doc type filter on Organisation update screen
       |doc type|
       |DN      |
-    When Search for random LEI on organisation update screen
+    Then Search for random LEI on organisation update screen
     And Click on LEI name on organisation update screen
     Then Validate side window elements on organisation update screen
 

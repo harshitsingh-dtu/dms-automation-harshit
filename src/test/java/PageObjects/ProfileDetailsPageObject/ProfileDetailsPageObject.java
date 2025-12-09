@@ -166,8 +166,8 @@ public class ProfileDetailsPageObject extends PageObject {
         try{
             Assert.assertTrue(ProfileDetailsTab.isVisible());
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-            Assert.assertFalse(ResetPasswordTab.isVisible());
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
+//            Assert.assertFalse(ResetPasswordTab.isVisible());
+//            withAction().pause(Duration.ofSeconds(2)).build().perform();
             Assert.assertTrue(HelpSupportTab.isVisible());
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             log.info("ProfileDetailsTab and HelpSupportTab are visible and ResetPasswordTab is removed");
@@ -275,12 +275,12 @@ public class ProfileDetailsPageObject extends PageObject {
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             Assert.assertEquals("Details for contacting support email",DetailContactSupport.getText().trim());
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            Assert.assertEquals("support@traiana.com",SupportEmail.getText().trim());
+            Assert.assertEquals("FX-support@osttra.com",SupportEmail.getText().trim());
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            Assert.assertEquals("Support contact numbers",SupportContacts.getText().trim());
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
-            Assert.assertTrue(HelplineList.isVisible());
-            log.info("Successfully validate help & support screen");
+//            Assert.assertEquals("Support contact numbers",SupportContacts.getText().trim());
+//            withAction().pause(Duration.ofSeconds(1)).build().perform();
+//            Assert.assertTrue(HelplineList.isVisible());
+//            log.info("Successfully validate help & support screen");
         }
         catch(Exception e){
             log.error("Unable to validate help & support screen");

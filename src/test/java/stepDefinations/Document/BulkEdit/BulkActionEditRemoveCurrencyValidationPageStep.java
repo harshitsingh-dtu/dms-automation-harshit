@@ -48,7 +48,7 @@ public class BulkActionEditRemoveCurrencyValidationPageStep extends PageObject
     @Then("User will clear Selecting As filter")
     public void user_will_clear_selectingAs() {
         bulkActionEditRemoveCurrencyPageObject.getClearActingAsFilter().waitUntilVisible();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         bulkActionEditRemoveCurrencyPageObject.getClearActingAsFilter().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
@@ -66,6 +66,11 @@ public class BulkActionEditRemoveCurrencyValidationPageStep extends PageObject
     }
     @Then("User clicks on NextButton")
     public void user_clicks_on_nextButton() {
+        bulkActionEditRemoveCurrencyPageObject.click_Nextbtn();
+    }
+
+    @Then("User clicks on NextButton Again")
+    public void user_clicks_on_nextButtonAgain() {
         bulkActionEditRemoveCurrencyPageObject.click_Nextbtn();
     }
 
@@ -141,6 +146,13 @@ public class BulkActionEditRemoveCurrencyValidationPageStep extends PageObject
     public void enterLimitValueOnEditLimitScreen(DataTable table)
     {
         Assert.assertTrue(bulkActionEditRemoveCurrencyPageObject.getBack_btn().isVisible());
+        bulkActionEditRemoveCurrencyPageObject.limitValueOnEditLimitScreen(table);
+    }
+
+    @Then("User enters limit value on Edit limit screen Again")
+    public void enterLimitValueOnEditLimitScreenAgain(DataTable table)
+    {
+//        Assert.assertTrue(bulkActionEditRemoveCurrencyPageObject.getBack_btn().isVisible());
         bulkActionEditRemoveCurrencyPageObject.limitValueOnEditLimitScreen(table);
     }
 

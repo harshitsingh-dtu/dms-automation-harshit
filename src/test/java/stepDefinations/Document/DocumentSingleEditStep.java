@@ -122,7 +122,7 @@ public class DocumentSingleEditStep extends PageObject {
 
     @Then("^user validates the document is created")
     public void documentexists()  {
-        Assert.assertTrue(documentPageObject.getDN_Document().isVisible());
+        Assert.assertTrue(documentPageObject.getDN_Document().isPresent());
     }
     @Then("^User refreshes the document screen$")
     public void refreshDocumentScreen()  {
@@ -131,8 +131,14 @@ public class DocumentSingleEditStep extends PageObject {
     }
     @Then("^User is able to see approval workflow tab$")
     public void Validate_Approval_Workflow()  {
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(15)).build().perform();
        Assert.assertTrue(documentPageObject.getApprovalWorkflowTab().isVisible());
+    }
+
+    @Then("^User is able to see approval workflow tab for DF$")
+    public void Validate_Approval_Workflow_DF()  {
+        withAction().pause(Duration.ofSeconds(15)).build().perform();
+        Assert.assertTrue(documentPageObject.getApprovalWorkflowTabDF().isVisible());
     }
 
     @Then("^Edit popup window should appear$")
@@ -411,9 +417,22 @@ public class DocumentSingleEditStep extends PageObject {
     }
     @Then("Click on + Add currencies")
     public void click_on_add_currencies() {
+//        withAction().pause(Duration.ofSeconds(5)).build().perform();
         Assert.assertTrue(documentSingleEditPageObject.getAdd_currency_button().isVisible());
         documentSingleEditPageObject.getAdd_currency_button().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
+
+    @Then("Click on DN Edit currencies")
+    public void click_on_DN_edit_currencies() {
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentSingleEditPageObject.getDN_add_currency_button());
+        Assert.assertTrue(documentSingleEditPageObject.getDN_add_currency_button().waitUntilVisible().isVisible());
+        withAction().moveToElement(documentSingleEditPageObject.getDN_add_currency_button()).click().build().perform();
+//        documentSingleEditPageObject.getDN_add_currency_button().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+    }
+
     @Then("Select currency group and click submit")
     public void select_currency_group_and_click_submit(DataTable table) {
         documentSingleEditPageObject.Add_currency_grp(table);

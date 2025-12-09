@@ -8,7 +8,9 @@ import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
+import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import java.time.Duration;
 import java.util.HashMap;
@@ -52,18 +54,8 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
     private WebElementFacade update_btn;
     @FindBy(xpath = "//div[text()='Update approval matrix']")
     private WebElementFacade Update_approval_matrix_header_text;
-    @FindBy(xpath = "//label[contains(text(),'Document action')]")
+    @FindBy(xpath = "//*[contains(text(),'Document actions')]")
     private WebElementFacade documentAction_filter_txt;
-    @FindBy(xpath = "//input[@placeholder='Select action']")
-    private WebElementFacade documentAction_filter;
-    @FindBy(xpath = "//label[contains(text(),'Approval groups')]")
-    private WebElementFacade approvalGroups_filter_txt;
-    @FindBy(xpath = "//input[@placeholder='Search and select action']")
-    private WebElementFacade approvalGroups_filter;
-    @FindBy(xpath = "//div[@class='group-select']//button[@title='Close']")
-    private WebElementFacade approvalGroups_tap;
-    @FindBy(xpath = "//button[normalize-space()='+Add']")
-    private WebElementFacade add_btn;
     @FindBy(xpath = "//button[normalize-space()='Cancel']")
     private WebElementFacade cancel_btn;
     @FindBy(xpath = "//button[normalize-space()='Submit']")
@@ -71,27 +63,25 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
     @FindBy(xpath = "(//button[normalize-space()='Submit'])[2]")
     private WebElementFacade Confirmation_submit_btn;
 
-    public void typeDocumentActionandapprovalgroup(DataTable table){
+    public void DocumentActionandapprovalgroup(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-            documentAction_filter_txt.isVisible();
-            act.moveToElement(documentAction_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("Document Action")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-            Assert.assertTrue(approvalGroups_filter_txt.isVisible());
-            act.moveToElement(approvalGroups_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("approval groups")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-            approvalGroups_tap.click();
-            add_btn.click();
 
-    }
-    public void typeDocumentAction(List<String> documentAction){
-        Assert.assertTrue(documentAction_filter_txt.isVisible());
-        act.moveToElement(documentAction_filter).click().pause(Duration.ofSeconds(3)).sendKeys(documentAction.get(1)).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        //navigating to Document Action
+        WebElement DocumentAction = getDriver().findElement(By.xpath("//*[text()='"+dataTable.get("Document Action")+"']"));
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",DocumentAction);
+        DocumentAction.click();
+//        withAction().pause(Duration.ofSeconds(2)).click().build().perform();
 
-    }
+        //Navigate to drop-down
+        WebElement DocumentAction_DropDown = getDriver().findElement(By.xpath("(//*[text()='"+dataTable.get("Document Action")+"']//..//input)["+dataTable.get("Approval Sequence")+"]"));
+        DocumentAction_DropDown.isDisplayed();
 
-    public void typeApprovalgroups(List<String> approvalGroups){
-        Assert.assertTrue(approvalGroups_filter_txt.isVisible());
-        act.moveToElement(approvalGroups_filter).click().pause(Duration.ofSeconds(3)).sendKeys(approvalGroups.get(1)).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        act.moveToElement(DocumentAction_DropDown).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("approval groups")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+//        Assert.assertTrue(getDriver().findElement(By.xpath("//*[@value='"+dataTable.get("approval groups")+"']")).isDisplayed());
     }
 
     public void removeApprovalgroup(){

@@ -34,7 +34,7 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
       |Limit scope updated successfully|
     Then User Final Preview & Submit the Document
     Then Users click on Commit button on the following functionality is not supported pop-up
-    Then User validates the message
+    Then User validates the Document approved message
       |Document is Approved|
     Then User waits for some time, refreshes the page and validates the status
 
@@ -160,7 +160,7 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
       |View Difference|
       | $ 99999       |
     Then User clicks on submit for approval button on version Compare screen
-    Then User validates the message
+    Then User validates the Document approved message
       |Document is Approved|
     Then User waits for some time, refreshes the page and validates the status
 
@@ -187,7 +187,7 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
     Then User clicks on Preview & Submit tab
     And User clicks on submit for approval button
     Then Users click on Commit button on the following functionality is not supported pop-up
-    Then User validates the message
+    Then User validates the Document approved message
       |Document is Approved|
     Then User clicks on compare button icon
     Then User validates text is visible
