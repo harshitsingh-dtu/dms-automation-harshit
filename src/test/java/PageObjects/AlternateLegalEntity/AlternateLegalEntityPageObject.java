@@ -79,7 +79,7 @@ public class AlternateLegalEntityPageObject extends PageObject {
     {
         Calendar cal= Calendar.getInstance();
         // Create a SimpleDateFormat object with the desired format
-        SimpleDateFormat dateFormat = new SimpleDateFormat("d MMMM yyyy");
+        SimpleDateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy");
         // Use the format() method to convert the Calendar date to a string
         String currentExpectedDate = dateFormat.format(cal.getTime());
         List<Map<String, String>> data = table.asMaps(String.class, String.class);

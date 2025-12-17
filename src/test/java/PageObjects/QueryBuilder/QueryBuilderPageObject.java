@@ -292,6 +292,45 @@ public class QueryBuilderPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         return result;
     }
+
+    public void verifyAdvanceFilterFieldsNew() {
+        auth_SelectTenor.waitUntilVisible().click();
+        auth_TenorValues.waitUntilVisible();
+        String actualTenorValues = auth_TenorValues.getText().replace("\r\n", "\n");
+        String expectedTenor = "Calendar Days\nBusiness Days\nMonths\nYears\nSpot-only\nUp-to-spot";
+        log.info("Actual Tenor Values: " + actualTenorValues);
+        Assert.assertEquals("Tenor values did not match!", expectedTenor, actualTenorValues);
+        auth_SelectTenor.click();
+        clearFilter.waitUntilVisible();
+        authCurrencies.waitUntilVisible();
+        currenciesTab.waitUntilVisible();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", calculationTypeLabel);
+        calculationTypeLabel.waitUntilVisible();
+        calculationType.click();
+        calculationTypeValuesSecond.waitUntilVisible();
+        String actualCalcValues = calculationTypeValuesSecond.getText().replace("\r\n", "\n");
+        log.info("Actual Calc Values: " + actualCalcValues);
+        Assert.assertTrue("Calculation Type values incorrect", actualCalcValues.equalsIgnoreCase("DSL\nNOP"));
+        calculationType.click();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", bullionTradesLabel);
+        bullionTradesLabel.waitUntilVisible();
+        bullionTrades.waitUntilPresent().click();
+        bullionTradesValues.waitUntilVisible();
+        String actualBullion = bullionTradesValues.getText().replace("\r\n", "\n");
+        Assert.assertTrue("Bullion values incorrect", actualBullion.equalsIgnoreCase("Include Metals\nExclude Metals\nOnly Metals"));
+        bullionTrades.click();
+        delta.click();
+        deltaValues.waitUntilVisible();
+        Assert.assertTrue("Delta values incorrect", deltaValues.getText().replace("\r\n", "\n").equalsIgnoreCase("No\nYes"));
+        delta.click();
+        excludeCLS.click();
+        excludeCLSValues.waitUntilVisible();
+        String actualCLS = excludeCLSValues.getText().replace("\r\n", "\n");
+        Assert.assertTrue("Exclude CLS values incorrect", actualCLS.equalsIgnoreCase("No\nYes"));
+        excludeCLS.click();
+    }
+
+
     public void AddAuthScopeValuesInAdvanceFilters(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable_map = data.get(0);
