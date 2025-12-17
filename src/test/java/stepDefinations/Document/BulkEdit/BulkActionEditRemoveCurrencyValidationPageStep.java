@@ -148,6 +148,11 @@ public class BulkActionEditRemoveCurrencyValidationPageStep extends PageObject
         Assert.assertTrue(bulkActionEditRemoveCurrencyPageObject.getBack_btn().isVisible());
         bulkActionEditRemoveCurrencyPageObject.limitValueOnEditLimitScreen(table);
     }
+    @Then("User edits the Product family value")
+    public void enterLimitProductFamily(DataTable table)
+    {
+        bulkActionEditRemoveCurrencyPageObject.limitProductFamily(table);
+    }
 
     @Then("User enters limit value on Edit limit screen Again")
     public void enterLimitValueOnEditLimitScreenAgain(DataTable table)

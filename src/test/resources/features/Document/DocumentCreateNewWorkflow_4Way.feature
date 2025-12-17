@@ -184,13 +184,13 @@ Scenario: User copies the above document.
       |PB-2 Legal Entity Name        |CITIC Capital China Partners III, L.P.      |
       |Client-2 Legal Entity Name    |CITIC Capital China Partners III, L.P.      |
     Then User clicks on edit icon
-    Then User waits for "5" seconds
+    Then User waits for 5 seconds
     And User clicks on Auth Scope Tab
     Then User clicks select All in Auth Scope Product Family
       | Asset Class | Product Family | Product       |
       | FX          | Select All     | Variance Swap |
     Then User validates all Product Families should be selected
-    Then User DeSelects all currencies and validate
+    Then User DeSelects all Products in AuthScope and validate
     Then User clicks select All in Auth Scope Product Family
       | Asset Class | Product Family | Product       |
       | FX          | Select All     | Variance Swap |
@@ -235,14 +235,14 @@ Scenario: User copies the above document.
       |PB-2 Legal Entity Name        |CITIC Capital China Partners III, L.P.      |
       |Client-2 Legal Entity Name    |CITIC Capital China Partners III, L.P.      |
     Then User clicks on edit icon
-    Then User waits for "5" seconds
+    Then User waits for 5 seconds
     And User clicks on Auth Scope Tab
     Then User deletes all the auth Lines
     Then User clicks select All in Auth Scope Product
       | Asset Class | Product Family        | Product       |
       | FX          | Select All            | Select All    |
     Then User validates all Products should be selected
-    Then User DeSelects all currencies and validate
+    Then User DeSelects all Products in AuthScope and validate
     Then User clicks select All in Auth Scope Product
       | Asset Class | Product Family        | Product       |
       | FX          | Select All            | Select All    |
@@ -293,13 +293,13 @@ Scenario: User copies the above document.
       |PB-2 Legal Entity Name        |CITIC Capital China Partners III, L.P.      |
       |Client-2 Legal Entity Name    |CITIC Capital China Partners III, L.P.      |
     Then User clicks on edit icon
-    Then User waits for "5" seconds
+    Then User waits for 5 seconds
     And User clicks on Auth Scope Tab
     Then User deletes all the auth Lines
     Then User clicks on Save As Draft button
     And User validates the message
       |Auth scope saved successfully|
-    And User validates No Auth Lines are there
+    And User validates No Lines are there
 
   @TC=6200 @TC=6240 @TC=6243
   Scenario: User searches 4way document via query for bullion trade and Delete the document

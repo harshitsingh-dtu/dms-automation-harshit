@@ -1,7 +1,9 @@
 package stepDefinations.Document;
 
+import PageObjects.DMS_PHASE2PageObject.DMS_1548_PageObject;
 import PageObjects.Documents.DocumentCreateNewPageObject;
 import PageObjects.Documents.DocumentPageObject;
+import PageObjects.ProductGroup.ProductGroupAddNewPageObject;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
@@ -17,8 +19,10 @@ import java.util.HashMap;
 import java.util.List;
 
 public class DocumentCreateNewPageStep extends PageObject {
+    ProductGroupAddNewPageObject productGroupAddNewPageObject;
     DocumentCreateNewPageObject documentCreateNewPageObject;
     DocumentPageObject documentPageObject;
+    DMS_1548_PageObject DMS_1548;
     @Given("User is on Document Page")
     public void user_is_on_document_page() {
         withAction().pause(Duration.ofSeconds(10)).build().perform();
@@ -45,7 +49,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User clicks on edit icon")
     public void user_click_on_edit_icon() {
-        withAction().pause(Duration.ofSeconds(10));
+//        withAction().pause(Duration.ofSeconds(10));
         documentCreateNewPageObject.clickEditDocument();
         withAction().pause(Duration.ofSeconds(10)).build().perform();
     }
@@ -520,7 +524,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_Non_Zero_Validation() {
         Assert.assertTrue(documentCreateNewPageObject.getNon_ZeroValidation().isDisplayed());
     }
-    @Then("User validates No Auth Lines are there")
+    @Then("User validates No Lines are there")
     public void no_authLines_exists() {
         Assert.assertTrue(documentCreateNewPageObject.getNo_Auth_lines().isDisplayed());
          }
@@ -641,6 +645,11 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_will_input_product_family(DataTable table) {
         documentCreateNewPageObject.clickSelectProductFamily(table);
     }
+    @Then("User edit the Product family")
+    public void user_will_edit_product_family(DataTable table) {
+        documentCreateNewPageObject.clickEditProductFamily(table);
+    }
+
     @Then("User will input Exclude CLS from calculation")
     public void user_will_input_exclude_cls_from_calculation(DataTable table) {
         documentCreateNewPageObject.clickSelectExcludeCLS(table);
@@ -662,7 +671,13 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User click on save icon for limit line for DF")
     public void click_On_Save_IconDF() {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentCreateNewPageObject.getSave_IconDF());
         documentCreateNewPageObject.getSave_IconDF().click();
+    }
+    @Then("User clicks on Delete icon for limit line")
+    public void click_On_Delete_Icon_LimitLineDF() {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentCreateNewPageObject.getLimitLine_Delete_Icon());
+        documentCreateNewPageObject.getLimitLine_Delete_Icon().click();
     }
     @And("User validates General Terms saved successfully is displayed")
     public void GeneralTermsNotification(){
@@ -1165,6 +1180,19 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.selectDates(table);
     }
 
+    @Then("User validates all Product Families should be selected for Limit Scope")
+    public void Validate_LimitScope_SelectAll() {
+        Assert.assertEquals("Cash+4",productGroupAddNewPageObject.validateSelectAllProductFamily());
+    }
+    @Then("User validates all selected Products are deSelected in LimitScope")
+    public void Validate_DeSelected_SelectAll() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(productGroupAddNewPageObject.getSelectProductFamily().isDisplayed());
+    }
+    @Then("User deletes the all the limit lines")
+    public void Delete_All_Limitlines() {
+        DMS_1548.Remove_all_product_lines();
+    }
 
 
 //    @And("User deletes the document if it already exists")

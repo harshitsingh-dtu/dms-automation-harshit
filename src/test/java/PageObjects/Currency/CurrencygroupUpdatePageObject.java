@@ -92,11 +92,25 @@ public class CurrencygroupUpdatePageObject extends PageObject {
         searchedCurrency.waitUntilVisible();
     }
 
+    public void search_for_the_currency_and_select_them(List<String> selectcurrencyList){
+        for (int begin=1;begin<selectcurrencyList.size();begin++){
+            searchSelectCurrency.waitUntilVisible();
+            searchSelectCurrency.clear();
+            searchSelectCurrency.type(selectcurrencyList.get(begin));
+            searchedCurrency.waitUntilEnabled();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            searchedCurrency.click();
+//            searchSelectCurrency.clear();
+//            searchSelectCurrency.type(selectcurrencyList.get(begin));
+//            searchedCurrency.click();
+        }
+    }
+
     public void updated_search_for_the_currency_and_select_them(List<String> updated_currencyList){
         for (int begin=1;begin<updated_currencyList.size();begin++){
             searchSelectCurrency.waitUntilVisible();
             searchSelectCurrency.clear();
-            searchSelectCurrency.type(selectcurrencyList.get(begin));
+            searchSelectCurrency.type(updated_currencyList.get(begin));
             searchedCurrency.waitUntilEnabled();
             withAction().pause(Duration.ofSeconds(5)).build().perform();
             searchedCurrency.click();

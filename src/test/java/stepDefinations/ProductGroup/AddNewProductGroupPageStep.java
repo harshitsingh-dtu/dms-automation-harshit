@@ -59,7 +59,7 @@ public class AddNewProductGroupPageStep extends PageObject {
         productGroupAddNewPageObject.clickSelectAllBullionProduct();
         productGroupAddNewPageObject.getDrop_down_Close().click();
     }
-    @Then("User DeSelects all currencies and validate")
+    @Then("User DeSelects all Products in AuthScope and validate")
     public void DeSelect_AuthScope_selectAllandValidate() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         productGroupAddNewPageObject.getProductFamilyValueDropDown().click();
