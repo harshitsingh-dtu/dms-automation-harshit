@@ -3,7 +3,7 @@
 
 Feature: Validate SelectAll functionality for authorisation scope in DF/DN/4Way (Uses MR @DraftDF)
 
-@TC_01 @TC_09 @TC_12
+@DMGS-6327 @TC_01 @TC_09 @TC_12
 Scenario: Verify select all is available in Product Family options for authorisation scope for a DF
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
@@ -16,7 +16,7 @@ Scenario: Verify select all is available in Product Family options for authorisa
       | Asset Class | Product Family | Product       |
       | FX          | Select All     | Variance Swap |
     Then User validates all Product Families should be selected
-    Then User DeSelects all currencies and validate
+    Then User DeSelects all Products in AuthScope and validate
     Then User clicks select All in Auth Scope Product Family
       | Asset Class | Product Family | Product       |
       | FX          | Select All     | Variance Swap |
@@ -25,7 +25,7 @@ Scenario: Verify select all is available in Product Family options for authorisa
       |currency list|
       |AED|
       |CLF|
-    And User will submit the changes
+    And User will click on submit
     And User clicks on Add Auth Line
     And User validates the Auth line is added
       | Asset Class | Product Family  | Product        |
@@ -45,7 +45,7 @@ Scenario: Verify select all is available in Product Family options for authorisa
       | FX          | Vanilla Options |                |
       | FX          | Exotic Options  |                |
 
-  @TC_02 @TC_08
+  @DMGS-6327 @TC_02 @TC_08
   Scenario: Validate all available Product options per product family in a single click for DF
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
@@ -59,7 +59,7 @@ Scenario: Verify select all is available in Product Family options for authorisa
       | Asset Class | Product Family        | Product       |
       | FX          | Select All            | Select All    |
     Then User validates all Products should be selected
-    Then User DeSelects all currencies and validate
+    Then User DeSelects all Products in AuthScope and validate
     Then User clicks select All in Auth Scope Product
       | Asset Class | Product Family        | Product       |
       | FX          | Select All            | Select All    |
@@ -72,7 +72,7 @@ Scenario: Verify select all is available in Product Family options for authorisa
       |currency list|
       |aoa|
       |kES|
-    And User will submit the changes
+    And User will click on submit
     And User clicks on Add Auth Line
     And User validates the Auth line is added
       | Asset Class | Product Family  | Product        |
@@ -95,7 +95,7 @@ Scenario: Verify select all is available in Product Family options for authorisa
       | FX          | Volatility      | Variance Swap  |
 
 
-  @TC_03 @TC_09 @TC_12
+  @DMGS-6327 @TC_03 @TC_09 @TC_12
   Scenario: Verify select all is available in Product Family options for authorisation scope for a EDN
     Given User is on the all document screen
     And User clicks on Column Selection button
@@ -111,7 +111,7 @@ Scenario: Verify select all is available in Product Family options for authorisa
       |Client-1 Legal Entity Name    |CITIGROUP INC.       |
       |Document Status               |Draft               |
     Then User clicks on edit icon
-    Then User waits for "5" seconds
+    Then User waits for 5 seconds
     And User clicks on Auth Scope Tab
     Then User clicks select All in Auth Scope for Bullion Product Family
       | Asset Class | Product Family | Product                 |
@@ -135,7 +135,7 @@ Scenario: Verify select all is available in Product Family options for authorisa
       | FX          | Bullion         | Bullion Vanilla Options  |
 
 
-  @TC_04 @TC_08
+  @DMGS-6327 @TC_04 @TC_08
   Scenario: Validate all available Product options in a single click for EDN
     Given User is on the all document screen
     And user will select Column Values on Document listing screen
@@ -145,7 +145,7 @@ Scenario: Verify select all is available in Product Family options for authorisa
       |Client-1 Legal Entity Name    |CITIGROUP INC.       |
       |Document Status               |Draft               |
     Then User clicks on edit icon
-    Then User waits for "5" seconds
+    Then User waits for 5 seconds
     And User clicks on Auth Scope Tab
     Then User deletes all the auth Lines
     Then User clicks select All in Auth Scope for Bullion Product
@@ -184,13 +184,13 @@ Scenario: Removing added lines from EDN
     |Client-1 Legal Entity Name    |CITIGROUP INC.       |
     |Document Status               |Draft               |
   Then User clicks on edit icon
-  Then User waits for "5" seconds
+  Then User waits for 5 seconds
   And User clicks on Auth Scope Tab
   Then User deletes all the auth Lines
   Then User clicks on Save As Draft button
   And User validates the message
     |Auth scope saved successfully|
-  And User validates No Auth Lines are there
+  And User validates No Lines are there
 
   @ResettingData
   Scenario: Removing added lines from DF
@@ -205,4 +205,4 @@ Scenario: Removing added lines from EDN
     Then User clicks on Save As Draft button
     And User validates the message
       |Auth scope saved successfully|
-    And User validates No Auth Lines are there
+    And User validates No Lines are there

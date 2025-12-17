@@ -83,6 +83,12 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
     //input[@placeholder='$ Limit value']
     @FindBy(xpath ="//input[@placeholder='$ Limit value']")
     private WebElementFacade EnterLimitValue;
+    @FindBy(xpath ="//tbody/tr/td[6]/div")
+    private WebElementFacade EditLimitProductFamily;
+    @FindBy(xpath = "//div[@role='presentation']//*[text()='Select All']")
+    private WebElementFacade selectAllProductFamilyCheckbox;
+    @FindBy(xpath = "//button[@title='Close']")
+    private WebElementFacade closeDropDown;
 
 
     public void clickOnBulkActionEditButton(){
@@ -273,6 +279,20 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
             {
                 withAction().moveToElement(EnterLimitValue).click().sendKeys(dataTable.get("Limit Value")).pause(Duration.ofSeconds(2)).build().perform();
             }
+
+    }
+    public void limitProductFamily(DataTable table)
+    {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for(Map<String,String> dataTable : data)
+        {
+            withAction().moveToElement(EditLimitProductFamily).click();
+            EditLimitProductFamily.clear();
+            selectAllProductFamilyCheckbox.click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            closeDropDown.click();
+
+        }
 
     }
 }

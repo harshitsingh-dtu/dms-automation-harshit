@@ -173,10 +173,18 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade delta_tab;
     @FindBy(xpath = "//div[text()='Product family']//following-sibling::div//child::input")
     private WebElementFacade productFamily_tab;
+    @FindBy(xpath = "//div[contains(text(),'Cash')]/../following-sibling::div//button[@aria-label='Clear']")
+    private WebElementFacade RemoveAllProductFamilyValues;
+    @FindBy(xpath = "//div[contains(text(),'Cash')]/../..")
+    private WebElementFacade EditProductFamilyValues;
+    @FindBy(xpath = "//*[@placeholder='Select Product Family']")
+    private WebElementFacade SelectProductFamily;
     @FindBy(xpath = "//div[text()='Exclude CLS from calculation']//following-sibling::div//child::input")
     private WebElementFacade excludeCLS_tab;
     @FindBy(xpath = "//button[text()=\"Add Limit\"]")
     private WebElementFacade addLimit_btn;
+    @FindBy(xpath = "//button[@title='Close']")
+    private WebElementFacade closeDropDown;
 
     @FindBy(xpath = "//button[text()=\"Preview & Submit\"]")
     private WebElementFacade previewAndSubmit_tab;
@@ -194,7 +202,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade add_EUR_XAU;
     @FindBy(xpath="//button[text()='Yes']")
     private WebElementFacade popup_Yes_btn;
-    @FindBy(xpath = "(//button[@aria-label='Copy'])")
+    @FindBy(xpath = "(//button[@aria-label='Copy'])[1]")
     private WebElementFacade copy_icon;//button[@aria-label='Copy'])[1]
     @FindBy(xpath = "//*[text()='Discard']")
     private WebElementFacade discard_btn;
@@ -297,6 +305,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade viewAsPDF_btn;
     @FindBy(xpath = "//img[@title='Delete']")
     private List<WebElementFacade> AuthScope_Delete_Icon;
+    @FindBy(xpath = "//img[@alt='delete-line']")
+    private WebElementFacade LimitLine_Delete_Icon;
     @FindBy(xpath = "//input[@placeholder='Select Template']")
     private WebElementFacade select_temp_input_box;
     @FindBy(xpath = "//*[text()='Document is terminated']")
@@ -351,6 +361,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade searchedCurrency;
     @FindBy(xpath ="//div[text()='Define it from above section.']")
     private WebElementFacade No_Auth_lines;
+
 
     @FindBy(xpath = "//div[text()='No Data']")
     private WebElementFacade currency_nodata;
@@ -683,8 +694,10 @@ public class DocumentCreateNewPageObject extends PageObject {
 
     public void clickEditDocument(){
         Assert.assertTrue(editDocument.isVisible());
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",editDocument);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         editDocument.waitUntilClickable().click();
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     public void search_document_using_version_id(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -1351,7 +1364,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
             calculationType_tab.waitUntilPresent().click();
-            withAction().moveToElement(calculationType_tab).sendKeys(dataTable.get("Calculation Type")).pause(Duration.ofSeconds(10)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(10)).build().perform();
+            withAction().moveToElement(calculationType_tab).sendKeys(dataTable.get("Calculation Type")).pause(Duration.ofSeconds(2)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.error("Unable to input Calculation Type-->"+e);
             Assert.fail();
@@ -1391,24 +1404,48 @@ public class DocumentCreateNewPageObject extends PageObject {
             Assert.fail();
         }
     }
-    public void clickSelectProductFamily(DataTable ProductFamily){
-        List<Map<String, String>> data = ProductFamily.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try{
-            productFamily_tab.click();
-            productFamily_tab.clear();
-            withAction().moveToElement(productFamily_tab).click().sendKeys(dataTable.get("Product Family")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-        }catch (Exception e){
-            log.error("Unable to input Product Family-->"+e);
-            Assert.fail();
+    public void clickSelectProductFamily(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        productFamily_tab.click();
+        productFamily_tab.clear();
+        for (Map<String, String> dataTable : data) {
+                    String LimitPF = "//div[@role='presentation']//*[text()='"+dataTable.get("Product Family")+"']";
+                    WebElement LimitPFValue = getDriver().findElement(By.xpath(LimitPF));
+
+                    getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",LimitPFValue);
+                    withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+                    LimitPFValue.click();
+                    withAction().pause(Duration.ofSeconds(2)).build().perform();
         }
+        closeDropDown.click();
     }
+
+    public void clickEditProductFamily(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        EditProductFamilyValues.click();
+        RemoveAllProductFamilyValues.click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        for (Map<String, String> dataTable : data) {
+            String LimitPF = "//div[@role='presentation']//*[text()='"+dataTable.get("Product Family")+"']";
+            WebElement LimitPFValue = getDriver().findElement(By.xpath(LimitPF));
+
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",LimitPFValue);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+            LimitPFValue.click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }
+        closeDropDown.click();
+    }
+
     public void clickSelectExcludeCLS(DataTable ExcludeCLS){
         List<Map<String, String>> data = ExcludeCLS.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",excludeCLS_tab);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             withAction().moveToElement(excludeCLS_tab).click().sendKeys(dataTable.get("Exclude CLS")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
