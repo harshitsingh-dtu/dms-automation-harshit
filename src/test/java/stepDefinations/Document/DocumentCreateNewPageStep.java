@@ -227,6 +227,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User clicks on Cancel button")
     public void user_clicks_on_cancel_button() {
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         documentCreateNewPageObject.clickCancelbtn();
     }
     @Then("User select participants in Approval workflow")
