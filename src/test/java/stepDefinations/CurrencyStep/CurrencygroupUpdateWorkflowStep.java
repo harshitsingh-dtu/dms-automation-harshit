@@ -41,6 +41,10 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
     public void user_will_search_for_the_currency_and_select_them(List<String> selectcurrencyList){
         currencygroupUpdatePageObject.updated_search_for_the_currency_and_select_them(selectcurrencyList);
     }
+    @Then("User will search for the Non Deliverable currency and select them")
+    public void user_will_search_for_the_Non_Deliverable_currency_and_select_them(List<String> selectcurrencyList) {
+        currencygroupUpdatePageObject.search_for_the_NonDeliverablecurrency_and_select_them(selectcurrencyList);
+    }
     @Then("User will search for the currency deselect and select them")
     public void user_will_search_for_the_currency_deselect_and_select_them(List<String> selectcurrencyList){
         currencygroupUpdatePageObject.search_for_the_currency_and_select_them(selectcurrencyList);

@@ -28,6 +28,8 @@ public class CurrencygroupUpdatePageObject extends PageObject {
 
     @FindBy(xpath ="//button[@class='card card-select ']//span")
     private WebElementFacade searchedCurrency;
+    @FindBy(xpath ="(//*[@class='card  pink-icon' or @class='card  '])[2]")
+    private WebElementFacade searchedNon_DeliverableCurrency;
     @FindBy(xpath ="//button[@class='card  ']")
     private WebElementFacade searchedCurrencyCurrencyPair;
     @FindBy(xpath ="//div[@class='card-content']//button")
@@ -89,6 +91,7 @@ public class CurrencygroupUpdatePageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         searchedCurrency.waitUntilVisible();
     }
+
     public void search_for_the_currency_and_select_them(List<String> selectcurrencyList){
         for (int begin=1;begin<selectcurrencyList.size();begin++){
             searchSelectCurrency.waitUntilVisible();
@@ -102,7 +105,22 @@ public class CurrencygroupUpdatePageObject extends PageObject {
 //            searchedCurrency.click();
         }
     }
+
     public void updated_search_for_the_currency_and_select_them(List<String> updated_currencyList){
+        for (int begin=1;begin<updated_currencyList.size();begin++){
+            searchSelectCurrency.waitUntilVisible();
+            searchSelectCurrency.clear();
+            searchSelectCurrency.type(updated_currencyList.get(begin));
+            searchedCurrency.waitUntilEnabled();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            searchedCurrency.click();
+//            searchSelectCurrency.clear();
+//            searchSelectCurrency.type(selectcurrencyList.get(begin));
+//            searchedCurrency.click();
+        }
+    }
+
+    public void search_for_the_NonDeliverablecurrency_and_select_them(List<String> updated_currencyList){
         for (int begin=1;begin<updated_currencyList.size();begin++){
             searchSelectCurrency.waitUntilVisible();
             searchSelectCurrency.clear();

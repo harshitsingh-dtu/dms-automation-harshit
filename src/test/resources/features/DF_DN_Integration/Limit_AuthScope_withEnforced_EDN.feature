@@ -4,7 +4,7 @@
 Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where EDN is in Draft or enforced state
 
 #    have bug DMGS-5978
-  @TC=7285
+  @DMGS-6336 @TC_11 @TC=7285
   Scenario: User edits a DocumentFramework and expands scope of Limit scope & Auth Scope
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
@@ -51,8 +51,8 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
       | Delta |
       | No    |
     * User will input Product family
-      | Product Family |
-      | Cash           |
+      |Product Family|
+      | Select All   |
     Then User clicks on Add Limit button
     And User clicks on Next button
     Then User Final Preview & Submit the Document
@@ -60,6 +60,10 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
     Then User validates Auth Scope tab should be disabled in Scope Change Preview tab
     Then User clicks on Limit Scope in Scope Change Preview Tab
     Then User validates Impacted Docs button is enabled for Limit Scope
+    And User validates the limit line
+      | Calculation Type|Netting Type  | Bullion trades| Delta |Product Family |
+      | DSL             |Greater L/S   | Exclude Metals|  Yes   | Cash, Vanilla Options, Volatility, Bullion, Exotic Options          |
+
 
 #    Failed Due to DMGS-6055
 Scenario: User validates adding new Limit & Auth lines should update Draft & Approved EDN silently

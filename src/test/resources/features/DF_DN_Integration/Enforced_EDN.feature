@@ -144,7 +144,7 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
       |EB 1                     |Osttra Group Ltd.                     |
       |Client 1                 |3G Fund, L.P.                         |
       |Document Status          |Draft                                 |
-      |Document Action          |Edit Limit Increase                   |
+      |Document Action          |Edit Limit                            |
     Then User clicks on edit icon
     Then User enters limit value on Edit limit screen
       |Limit Value|

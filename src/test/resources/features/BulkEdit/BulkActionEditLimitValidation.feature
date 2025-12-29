@@ -18,7 +18,7 @@ Feature: Workflow for Bulk Action Edit Limit validation
       |254900SLCV8KI86BHL86 (PB)|
     And User will select action type for edit
       | Action type |
-      | EDIT LIMIT|
+      | EDIT LIMIT  |
     Then User clicks on NextButton
     And Select document
       | Document ID |

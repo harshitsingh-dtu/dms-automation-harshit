@@ -20,6 +20,7 @@ import java.util.*;
 @Slf4j
 @Data
 public class ProductGroupAddNewPageObject extends PageObject {
+
     Actions act=new Actions(getDriver());
     @FindBy(xpath = "//*[@placeholder='Search by product name']")
     private WebElementFacade productGroupSearch_bar;
@@ -90,6 +91,34 @@ public class ProductGroupAddNewPageObject extends PageObject {
     private WebElementFacade NoOptions;
     @FindBy(xpath = "//*[text()='Yes']")
     private WebElementFacade YesButton;
+    @FindBy(xpath = "//button[@title='Close']")
+    private WebElementFacade closeDropDown;
+    @FindBy(xpath = "//div[@role='presentation']//*[text()='ALL']")
+    private WebElementFacade selectAllProductFamilyCheckbox;
+    @FindBy(xpath = "(//div[@role='presentation']//*[text()='BULLION'])[1]")
+    private WebElementFacade selectBullionProductFamilyCheckbox;
+    @FindBy(xpath = "//*[@class='auth-child']//div[3]")
+    private WebElementFacade ProductFamilyValueDropDown;
+    @FindBy(xpath = "(//*[@class='selected-values-container'])[1]")
+    private WebElementFacade selectAllProductFamilyValue;
+    @FindBy(xpath = "(//*[@class='selected-values-container'])[2]")
+    private WebElementFacade selectAllProductValue;
+    @FindBy(xpath = "(//div[@role='presentation']//*[text()='Cash'])[1]")
+    private WebElementFacade CashProduct;
+    @FindBy(xpath = "(//div[@role='presentation']//*[text()='Exotic Options'])[1]")
+    private WebElementFacade exoticOptionsProduct;
+    @FindBy(xpath = "(//div[@role='presentation']//*[text()='Vanilla Options'])[1]")
+    private WebElementFacade vanillaOptionsProduct;
+    @FindBy(xpath = "(//div[@role='presentation']//*[text()='Volatility'])[1]")
+    private WebElementFacade VolatilityProduct;
+    @FindBy(xpath = "(//div[@role='presentation']//*[text()='Bullion'])[1]")
+    private WebElementFacade BullionProduct;
+
+    @FindBy(xpath = "(//*[@class='selected-values-container'])[1]/..")
+    private WebElementFacade ProductFamilyValueDropDown_EDN;
+    @FindBy(xpath = "(//div[contains(@class, 'auth-child')]//div[2]//div)[1]")
+    private WebElementFacade ProductValueDropDown_EDN;
+
 
     public void clickProductGroupSearch_bar(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -114,179 +143,266 @@ public class ProductGroupAddNewPageObject extends PageObject {
             SelectAssetClass.waitUntilVisible().click();
             act.moveToElement(SelectAssetClass).click().sendKeys(dataTable.get("Asset Class")).pause(Duration.ofSeconds(2)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
-        } catch (Exception e) {
-            log.error("Unable to add Product Group-->" + e);
-            Assert.fail();
         }
+        catch (Exception e) {
+        log.error("Unable to add Product Group-->" + e);
+        Assert.fail();
     }
-    public void clickAddNewProductGroup_AddProductFamily(DataTable table) {
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try {
-            SelectProductFamily.waitUntilVisible().click();
-            act.moveToElement(SelectProductFamily).click().sendKeys(dataTable.get("Product Family")).pause(Duration.ofSeconds(2)).build().perform();
+}
+public void clickSelectAllProductFamily() {
+    try {
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", SelectProductFamily);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        SelectProductFamily.waitUntilClickable().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        selectAllProductFamilyCheckbox.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        closeDropDown.click();
+    } catch (Exception e) {
+        log.error("Unable to add selectAll-->" + e);
+        Assert.fail();
+    }
+}
+public void clickSelectBullionProductFamily() {
+    try {
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", SelectProductFamily);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        SelectProductFamily.waitUntilClickable().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        selectBullionProductFamilyCheckbox.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        closeDropDown.click();
+    } catch (Exception e) {
+        log.error("Unable to add selectAll-->" + e);
+        Assert.fail();
+    }
+}
+public void clickSelectAllBullionProduct() {
+    try {
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", SelectProduct);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        SelectProduct.waitUntilClickable().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+        //Selecting All bullion options
+        BullionProduct.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    } catch (Exception e) {
+        log.error("Unable to add selectAll-->" + e);
+        Assert.fail();
+    }
+}
+public void clickSelectAllNon_BullionProduct() {
+    try {
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", SelectProduct);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        SelectProduct.waitUntilClickable().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+        //Selecting All non-bullion options
+        CashProduct.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", exoticOptionsProduct);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        exoticOptionsProduct.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", vanillaOptionsProduct);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        vanillaOptionsProduct.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", VolatilityProduct);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        VolatilityProduct.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+    } catch (Exception e) {
+        log.error("Unable to add selectAll-->" + e);
+        Assert.fail();
+    }
+}
+public String validateSelectAllProductFamily() {
+    ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", selectAllProductFamilyValue);
+    withAction().pause(Duration.ofSeconds(2)).build().perform();
+    return selectAllProductFamilyValue.getText().replace("\n","");
+}
+public String validateSelectAllProduct() {
+    ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", selectAllProductValue);
+    withAction().pause(Duration.ofSeconds(2)).build().perform();
+    return selectAllProductValue.getText().replace("\n","");
+}
+public void clickAddNewProductGroup_AddProductFamily(DataTable table) {
+    List<Map<String, String>> data = table.asMaps(String.class, String.class);
+    try {
+        for (Map<String, String> row : data) {
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", SelectProductFamily);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            SelectProductFamily.waitUntilClickable().click();
+            act.moveToElement(SelectProductFamily).click().sendKeys(row.get("Product Family")).pause(Duration.ofSeconds(2)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
-        } catch (Exception e) {
-            log.error("Unable to add Product Group-->" + e);
-            Assert.fail();
         }
+    }catch (Exception e) {
+        log.error("Unable to add Product Group-->" + e);
+        Assert.fail();
     }
-    public void clickAddNewProductGroup_AddProduct(DataTable table) {
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        String ProductValues = dataTable_map.get("Product");
-        String[] splitValuesArray = ProductValues.split(",");
-        SelectProduct.waitUntilPresent().click();
-        for (String eachValue : splitValuesArray) {
-            WebElement eachValueElement = getDriver().findElement(By.xpath("//*[contains(text(),'"+eachValue+"')]"));
-            act.moveToElement(eachValueElement).click().pause(Duration.ofSeconds(5)).build().perform();
-        }
+}
+public void clickAddNewProductGroup_AddProduct(DataTable table) {
+    List<Map<String, String>> data = table.asMaps(String.class, String.class);
+    Map<String,String> dataTable_map= data.get(0);
+    String ProductValues = dataTable_map.get("Product");
+    String[] splitValuesArray = ProductValues.split(",");
+    SelectProduct.waitUntilPresent().click();
+    for (String eachValue : splitValuesArray) {
+        WebElement eachValueElement = getDriver().findElement(By.xpath("//*[contains(text(),'"+eachValue+"')]"));
+        act.moveToElement(eachValueElement).click().pause(Duration.ofSeconds(5)).build().perform();
     }
-    public void Validate_Product_disabled(DataTable table) {
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        String ProductValues = dataTable_map.get("Product");
-        String[] splitValuesArray = ProductValues.split(",");
-        for (String eachValue : splitValuesArray) {
-            act.moveToElement(SelectProduct).click().sendKeys(eachValue).pause(Duration.ofSeconds(2)).build().perform();
-            Assert.assertTrue(NoOptions.isDisplayed());
-        }
+}
+public void Validate_Product_disabled(DataTable table) {
+    List<Map<String, String>> data = table.asMaps(String.class, String.class);
+    Map<String,String> dataTable_map= data.get(0);
+    String ProductValues = dataTable_map.get("Product");
+    String[] splitValuesArray = ProductValues.split(",");
+    for (String eachValue : splitValuesArray) {
+        act.moveToElement(SelectProduct).click().sendKeys(eachValue).pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(NoOptions.isDisplayed());
     }
-    public void addProductLine_btn(){
-        Assert.assertTrue(AddProductLine_btn.isVisible());
-        AddProductLine_btn.waitUntilClickable().click();
-    }
-    public boolean validateBullionCurrencies(){
-        boolean result=false;
-        String[] arr = {"XAG","XAU","XPD","XPT"};
-        List<String> arrList = Arrays.asList(arr);
-        if(Bullion_Currencies.size()==4) {
-            for (WebElementFacade ele : Bullion_Currencies) {
-                result = arrList.contains(ele.getText());
-                if (result) {
-                } else {
-                    break;
-                }
+}
+public void addProductLine_btn(){
+    Assert.assertTrue(AddProductLine_btn.isVisible());
+    AddProductLine_btn.waitUntilClickable().click();
+}
+public boolean validateBullionCurrencies(){
+    boolean result=false;
+    String[] arr = {"XAG","XAU","XPD","XPT"};
+    List<String> arrList = Arrays.asList(arr);
+    if(Bullion_Currencies.size()==4) {
+        for (WebElementFacade ele : Bullion_Currencies) {
+            result = arrList.contains(ele.getText());
+            if (result) {
+            } else {
+                break;
             }
         }
-        return result;
     }
-    public boolean validateBullionCurrencies_Pair(){
-        boolean result=false;
-        String[] arr = {"EUR-XAU","XAG-AUD","XAG-CAD","XAG-CHF","XAG-EUR","XAG-GBP","XAG-HKD","XAG-JPY","XAG-USD","XAU-AUD","XAU-CAD","XAU-CHF","XAU-EUR","XAU-GBP","XAU-JPY","XAU-TRY","XAU-USD","XAU-VND","XPD-AUD","XPD-CAD","XPD-CHF","XPD-EUR","XPD-GBP","XPD-JPY","XPD-USD","XPT-AUD","XPT-CAD","XPT-CHF","XPT-EUR","XPT-GBP","XPT-JPY","XPT-USD"};
-        List<String> arrList = Arrays.asList(arr);
-        if(Bullion_Currencies.size()==32) {
-            for (WebElementFacade ele : Bullion_Currencies) {
-                result = arrList.contains(ele.getText());
-                if (result) {
-                } else {
-                    break;
-                }
+    return result;
+}
+public boolean validateBullionCurrencies_Pair(){
+    boolean result=false;
+    String[] arr = {"EUR-XAU","XAG-AUD","XAG-CAD","XAG-CHF","XAG-EUR","XAG-GBP","XAG-HKD","XAG-JPY","XAG-USD","XAU-AUD","XAU-CAD","XAU-CHF","XAU-EUR","XAU-GBP","XAU-JPY","XAU-TRY","XAU-USD","XAU-VND","XPD-AUD","XPD-CAD","XPD-CHF","XPD-EUR","XPD-GBP","XPD-JPY","XPD-USD","XPT-AUD","XPT-CAD","XPT-CHF","XPT-EUR","XPT-GBP","XPT-JPY","XPT-USD"};
+    List<String> arrList = Arrays.asList(arr);
+    if(Bullion_Currencies.size()==32) {
+        for (WebElementFacade ele : Bullion_Currencies) {
+            result = arrList.contains(ele.getText());
+            if (result) {
+            } else {
+                break;
             }
         }
-        return result;
     }
-    public void addCurrencyPair(DataTable table) {
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        act.moveToElement(Search_currency).click().sendKeys(dataTable.get("Currencies")).pause(Duration.ofSeconds(2)).build().perform();
-        Add_Currency.waitUntilVisible().click();
-    }
+    return result;
+}
+public void addCurrencyPair(DataTable table) {
+    List<Map<String, String>> data = table.asMaps(String.class, String.class);
+    Map<String,String> dataTable_map= data.get(0);
+    HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+    act.moveToElement(Search_currency).click().sendKeys(dataTable.get("Currencies")).pause(Duration.ofSeconds(2)).build().perform();
+    Add_Currency.waitUntilVisible().click();
+}
 
-    public void addCurrencyPairDF(DataTable table) {
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        act.moveToElement(Search_currency).click().sendKeys(dataTable.get("Currencies-pair")).pause(Duration.ofSeconds(5)).build().perform();
-        Add_CurrencyDF.waitUntilClickable().click();
-    }
+public void addCurrencyPairDF(DataTable table) {
+    List<Map<String, String>> data = table.asMaps(String.class, String.class);
+    Map<String,String> dataTable_map= data.get(0);
+    HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+    act.moveToElement(Search_currency).click().sendKeys(dataTable.get("Currencies-pair")).pause(Duration.ofSeconds(5)).build().perform();
+    Add_CurrencyDF.waitUntilClickable().click();
+}
 
 
-    public String windowPeriodTab(DataTable table) {
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        String result = "";
-        if(dataTable.get("Window").equalsIgnoreCase("Both"))
-        {
-            act.moveToElement(WindowPeriod_Yes).click().pause(Duration.ofSeconds(1)).build().perform();
-            act.moveToElement(WindowPeriod_No).click().pause(Duration.ofSeconds(1)).build().perform();
-            act.moveToElement(SaveAsDraft_button).click().pause(Duration.ofSeconds(2)).build().perform();
-            result = "Yes";
-        }
-        else if(dataTable.get("Window").equalsIgnoreCase("Yes"))
-        {
-            act.moveToElement(WindowPeriod_Yes).click().pause(Duration.ofSeconds(1)).build().perform();
-            act.moveToElement(SaveAsDraft_button).click().pause(Duration.ofSeconds(2)).build().perform();
-            result = "Yes";
-        }
-        else if(dataTable.get("Window").equalsIgnoreCase("No"))
-        {
-            act.moveToElement(WindowPeriod_No).click().pause(Duration.ofSeconds(1)).build().perform();
-            act.moveToElement(SaveAsDraft_button).click().pause(Duration.ofSeconds(2)).build().perform();
-            result = "No";
-        }
-        return result;
+public String windowPeriodTab(DataTable table) {
+    List<Map<String, String>> data = table.asMaps(String.class, String.class);
+    Map<String,String> dataTable_map= data.get(0);
+    HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+    String result = "";
+    if(dataTable.get("Window").equalsIgnoreCase("Both"))
+    {
+        act.moveToElement(WindowPeriod_Yes).click().pause(Duration.ofSeconds(1)).build().perform();
+        act.moveToElement(WindowPeriod_No).click().pause(Duration.ofSeconds(1)).build().perform();
+        act.moveToElement(SaveAsDraft_button).click().pause(Duration.ofSeconds(2)).build().perform();
+        result = "Yes";
     }
-    public void enableAllAuthLines() {
-        for(WebElementFacade enableButton : Enable_AuthButton)
-        {
-            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", enableButton);
+    else if(dataTable.get("Window").equalsIgnoreCase("Yes"))
+    {
+        act.moveToElement(WindowPeriod_Yes).click().pause(Duration.ofSeconds(1)).build().perform();
+        act.moveToElement(SaveAsDraft_button).click().pause(Duration.ofSeconds(2)).build().perform();
+        result = "Yes";
+    }
+    else if(dataTable.get("Window").equalsIgnoreCase("No"))
+    {
+        act.moveToElement(WindowPeriod_No).click().pause(Duration.ofSeconds(1)).build().perform();
+        act.moveToElement(SaveAsDraft_button).click().pause(Duration.ofSeconds(2)).build().perform();
+        result = "No";
+    }
+    return result;
+}
+public void enableAllAuthLines() {
+    for(WebElementFacade enableButton : Enable_AuthButton)
+    {
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", enableButton);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        enableButton.waitUntilClickable().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+}
+public void DeleteAll_AuthLines() {
+    for(WebElementFacade deleteButton : Delete_AuthLine)
+    {
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", deleteButton);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        deleteButton.waitUntilClickable().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+}
+public void DeleteAll_AuthLinesInRemoveProducts() {
+    for(WebElementFacade deleteButton : Delete_AuthLine)
+    {
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", deleteButton);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        deleteButton.waitUntilClickable().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        YesButton.click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+}
+public void DeleteAuthLine(DataTable table) {
+    List<Map<String, String>> data = table.asMaps(String.class, String.class);
+    try {
+        for (Map<String, String> row : data) {
+            WebElement ele = getDriver().findElement(By.xpath("//div[text()='" + row.get("Product") + "']/../../..//img[@title='Delete']"));
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", ele);
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-            enableButton.waitUntilClickable().click();
+            ele.click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            getDriver().findElement(By.xpath("//div[text()='" + row.get("Product") + "']")).isDisplayed();
+        }
+    } catch (org.openqa.selenium.NoSuchElementException e) {
+        Assert.assertTrue(true);
+    }
+}
+public void DeleteLimitLine(DataTable table) {
+    List<Map<String, String>> data = table.asMaps(String.class, String.class);
+    try {
+        for (Map<String, String> row : data) {
+            WebElement ele = getDriver().findElement(By.xpath("//td[text()='" + row.get("Calculation Type") + "']/following-sibling::td[text()='"+row.get("Netting Type")+"']/..//img[@title='Delete']"));
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", ele);
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-        }
-    }
-    public void DeleteAll_AuthLines() {
-        for(WebElementFacade deleteButton : Delete_AuthLine)
-        {
-            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", deleteButton);
+            ele.click();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            deleteButton.waitUntilClickable().click();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            getDriver().findElement(By.xpath("//td[text()='" + row.get("Calculation Type") + "']/following-sibling::td[text()='"+row.get("Netting Type")+"']")).isDisplayed();
         }
+    } catch (org.openqa.selenium.NoSuchElementException e) {
+        Assert.assertTrue(true);
     }
-    public void DeleteAll_AuthLinesInRemoveProducts() {
-        for(WebElementFacade deleteButton : Delete_AuthLine)
-        {
-            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", deleteButton);
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
-            deleteButton.waitUntilClickable().click();
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
-            YesButton.click();
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
-        }
-    }
-    public void DeleteAuthLine(DataTable table) {
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        try {
-            for (Map<String, String> row : data) {
-                WebElement ele = getDriver().findElement(By.xpath("//div[text()='" + row.get("Product") + "']/../../..//img[@title='Delete']"));
-                ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", ele);
-                withAction().pause(Duration.ofSeconds(2)).build().perform();
-                ele.click();
-                withAction().pause(Duration.ofSeconds(1)).build().perform();
-                getDriver().findElement(By.xpath("//div[text()='" + row.get("Product") + "']")).isDisplayed();
-            }
-        } catch (org.openqa.selenium.NoSuchElementException e) {
-            Assert.assertTrue(true);
-        }
-    }
-    public void DeleteLimitLine(DataTable table) {
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        try {
-            for (Map<String, String> row : data) {
-                WebElement ele = getDriver().findElement(By.xpath("//td[text()='" + row.get("Calculation Type") + "']/following-sibling::td[text()='"+row.get("Netting Type")+"']/..//img[@title='Delete']"));
-                ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", ele);
-                withAction().pause(Duration.ofSeconds(2)).build().perform();
-                ele.click();
-                withAction().pause(Duration.ofSeconds(1)).build().perform();
-                getDriver().findElement(By.xpath("//td[text()='" + row.get("Calculation Type") + "']/following-sibling::td[text()='"+row.get("Netting Type")+"']")).isDisplayed();
-            }
-        } catch (org.openqa.selenium.NoSuchElementException e) {
-            Assert.assertTrue(true);
-        }
     }
 }

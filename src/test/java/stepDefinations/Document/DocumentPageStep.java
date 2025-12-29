@@ -407,6 +407,7 @@ public class DocumentPageStep extends PageObject {
 
     @And("^User will click on the cancel button$")
     public void user_will_click_on_the_cancel_button(){
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentPageObject.getDocumentcancel_btn());
         documentPageObject.getDocumentcancel_btn().waitUntilClickable().click();
     }
     @Then("^User will give the confirmation to cancel the document$")

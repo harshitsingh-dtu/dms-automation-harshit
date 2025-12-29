@@ -257,7 +257,6 @@ public class DMS_1548_PageObject extends PageObject {
               Product_line_delete_button.click();
           }
       }
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
 
     public void Select_product_grp_belong_to_parent_org_and_click_update_btn() {

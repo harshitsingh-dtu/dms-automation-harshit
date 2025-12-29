@@ -1,5 +1,5 @@
 @DocumentCreation @Regression
-@document_type=4-way
+@document_type=4-way @US=DMGS-6327
 Feature: Workflow for Create New Document
 
 @TC=2482 @TC=2495 @TC=2498 @TC=1748 @TC=6248 @TC-6778
@@ -173,6 +173,133 @@ Scenario: User copies the above document.
     And User click on save icon for limit line for DF
     And User clicks on Save As Draft button
     And User validates limit scope updated successfully is displayed
+
+  @TC_05 @TC_09 @TC_12 @US=DMGS-6327
+  Scenario: Verify select all is available in Product Family options for authorisation scope for a 4way
+    Given User is on the all document screen
+    And user will select Column Values on Document listing screen
+      |Column Name                   |value                |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |Client-1 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |PB-2 Legal Entity Name        |CITIC Capital China Partners III, L.P.      |
+      |Client-2 Legal Entity Name    |CITIC Capital China Partners III, L.P.      |
+    Then User clicks on edit icon
+    Then User waits for 5 seconds
+    And User clicks on Auth Scope Tab
+    Then User clicks select All in Auth Scope Product Family
+      | Asset Class | Product Family | Product       |
+      | FX          | Select All     | Variance Swap |
+    Then User validates all Product Families should be selected
+    Then User DeSelects all Products in AuthScope and validate
+    Then User clicks select All in Auth Scope Product Family
+      | Asset Class | Product Family | Product       |
+      | FX          | Select All     | Variance Swap |
+    And Click on + Add currencies
+    And User will search for the currency and select them
+      |currency list|
+      |AED|
+      |CLF|
+    And User will submit the changes
+    * User will input Auth Tenor value
+      | Auth Value |
+      | 3          |
+    * User will select tenor in Auth Tenor
+      | Auth Tenor |
+      | Years      |
+    And User clicks on Add Auth Line
+    And User validates the Auth line is added
+      | Asset Class | Product Family  | Product        |
+      | FX          | Volatility      | Variance Swap  |
+      | FX          | Cash            |                |
+      | FX          | Vanilla Options |                |
+      | FX          | Exotic Options  |                |
+    Then User clicks on Next button
+    And User validates the message
+      |Auth scope saved successfully|
+    Then User clicks on Preview & Submit tab
+    And User clicks on Auth Scope Tab in Final Preview
+    And User validates the Auth line is added
+      | Asset Class | Product Family  | Product        |
+      | FX          | Volatility      | Variance Swap  |
+      | FX          | Cash            |                |
+      | FX          | Vanilla Options |                |
+      | FX          | Exotic Options  |                |
+
+  @TC_06 @TC_08 @US=DMGS-6327
+  Scenario: Verify select all is available in Product options for authorisation scope for a 4way
+    Given User is on the all document screen
+    And user will select Column Values on Document listing screen
+      |Column Name                   |value                |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |Client-1 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |PB-2 Legal Entity Name        |CITIC Capital China Partners III, L.P.      |
+      |Client-2 Legal Entity Name    |CITIC Capital China Partners III, L.P.      |
+    Then User clicks on edit icon
+    Then User waits for 5 seconds
+    And User clicks on Auth Scope Tab
+    Then User deletes all the auth Lines
+    Then User clicks select All in Auth Scope Product
+      | Asset Class | Product Family        | Product       |
+      | FX          | Select All            | Select All    |
+    Then User validates all Products should be selected
+    Then User DeSelects all Products in AuthScope and validate
+    Then User clicks select All in Auth Scope Product
+      | Asset Class | Product Family        | Product       |
+      | FX          | Select All            | Select All    |
+    And Click on + Add currencies
+    And User will search for the currency and select them
+      |currency list|
+      |AED|
+      |CLF|
+    And User will search for the Non Deliverable currency and select them
+      |currency list|
+      |aoa|
+      |kES|
+    And User will submit the changes
+    * User will input Auth Tenor value
+      | Auth Value |
+      | 3          |
+    * User will select tenor in Auth Tenor
+      | Auth Tenor |
+      | Years      |
+    And User clicks on Add Auth Line
+    And User validates the Auth line is added
+      | Asset Class | Product Family  | Product        |
+      | FX          | Cash            | Future         |
+      | FX          | Cash            | Forward        |
+      | FX          | Vanilla Options | Vanilla Option |
+      | FX          | Exotic Options  | Asian          |
+      | FX          | Volatility      | Variance Swap  |
+    Then User clicks on Next button
+    And User validates the message
+      |Auth scope saved successfully|
+    Then User clicks on Preview & Submit tab
+    And User clicks on Auth Scope Tab in Final Preview
+    And User validates the Auth line is added
+      | Asset Class | Product Family  | Product        |
+      | FX          | Cash            | Future         |
+      | FX          | Cash            | Forward        |
+      | FX          | Vanilla Options | Vanilla Option |
+      | FX          | Exotic Options  | Asian          |
+      | FX          | Volatility      | Variance Swap  |
+
+  @ResettingData
+  Scenario: Removing added lines from EDN
+    Given User is on the all document screen
+    And user will select Column Values on Document listing screen
+      |Column Name                   |value                                       |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED       |
+      |Client-1 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED       |
+      |PB-2 Legal Entity Name        |CITIC Capital China Partners III, L.P.      |
+      |Client-2 Legal Entity Name    |CITIC Capital China Partners III, L.P.      |
+    Then User clicks on edit icon
+    Then User waits for 5 seconds
+    And User clicks on Auth Scope Tab
+    Then User deletes all the auth Lines
+    Then User clicks on Save As Draft button
+    And User validates the message
+      |Auth scope saved successfully|
+    And User validates No Lines are there
 
   @TC=6200 @TC=6240 @TC=6243
   Scenario: User searches 4way document via query for bullion trade and Delete the document

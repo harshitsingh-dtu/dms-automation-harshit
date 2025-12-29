@@ -151,4 +151,4 @@ Feature: Validating Bullion Trades & Volatility Swap (Dataset is getting created
     And User clicks on Save As Draft button
     Then User validates the message
       |Auth scope saved successfully|
-    And User validates No Auth Lines are there
+    And User validates No Lines are there

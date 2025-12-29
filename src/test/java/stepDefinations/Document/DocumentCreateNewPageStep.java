@@ -1,7 +1,9 @@
 package stepDefinations.Document;
 
+import PageObjects.DMS_PHASE2PageObject.DMS_1548_PageObject;
 import PageObjects.Documents.DocumentCreateNewPageObject;
 import PageObjects.Documents.DocumentPageObject;
+import PageObjects.ProductGroup.ProductGroupAddNewPageObject;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
@@ -17,8 +19,10 @@ import java.util.HashMap;
 import java.util.List;
 
 public class DocumentCreateNewPageStep extends PageObject {
+    ProductGroupAddNewPageObject productGroupAddNewPageObject;
     DocumentCreateNewPageObject documentCreateNewPageObject;
     DocumentPageObject documentPageObject;
+    DMS_1548_PageObject DMS_1548;
     @Given("User is on Document Page")
     public void user_is_on_document_page() {
         withAction().pause(Duration.ofSeconds(10)).build().perform();
@@ -45,7 +49,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User clicks on edit icon")
     public void user_click_on_edit_icon() {
-        withAction().pause(Duration.ofSeconds(10));
+//        withAction().pause(Duration.ofSeconds(10));
         documentCreateNewPageObject.clickEditDocument();
         withAction().pause(Duration.ofSeconds(10)).build().perform();
     }
@@ -223,6 +227,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User clicks on Cancel button")
     public void user_clicks_on_cancel_button() {
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         documentCreateNewPageObject.clickCancelbtn();
     }
     @Then("User select participants in Approval workflow")
@@ -513,15 +518,16 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User clicks on Auth Scope Tab")
     public void user_click_on_Auth_Scope() {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         documentCreateNewPageObject.clickOnAuthScopeTab();
     }
     @Then("User validate Non-Zero Value notification is displayed")
     public void user_Non_Zero_Validation() {
         Assert.assertTrue(documentCreateNewPageObject.getNon_ZeroValidation().isDisplayed());
     }
-    @Then("User validates No Auth Lines are there")
+    @Then("User validates No Lines are there")
     public void no_authLines_exists() {
-        Assert.assertTrue(documentCreateNewPageObject.NoAuthlines());
+        Assert.assertTrue(documentCreateNewPageObject.getNo_Auth_lines().isDisplayed());
          }
 
     @Then("User deletes the lines created")
@@ -546,6 +552,8 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User clicks on Auth Scope Tab in Final Preview")
     public void user_click_on_Auth_Scope_inPReview() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getAuthScope_InPreview());
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(documentCreateNewPageObject.getAuthScope_InPreview().isVisible());
         documentCreateNewPageObject.getAuthScope_InPreview().click();
@@ -597,6 +605,8 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_Validates_LimitScopeInPreview() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(documentCreateNewPageObject.getLimitscope_tabInPreview().isVisible());
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentCreateNewPageObject.getLimitscope_tabInPreview());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         documentCreateNewPageObject.getLimitscope_tabInPreview().click();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
@@ -638,6 +648,11 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_will_input_product_family(DataTable table) {
         documentCreateNewPageObject.clickSelectProductFamily(table);
     }
+    @Then("User edit the Product family")
+    public void user_will_edit_product_family(DataTable table) {
+        documentCreateNewPageObject.clickEditProductFamily(table);
+    }
+
     @Then("User will input Exclude CLS from calculation")
     public void user_will_input_exclude_cls_from_calculation(DataTable table) {
         documentCreateNewPageObject.clickSelectExcludeCLS(table);
@@ -659,7 +674,13 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User click on save icon for limit line for DF")
     public void click_On_Save_IconDF() {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentCreateNewPageObject.getSave_IconDF());
         documentCreateNewPageObject.getSave_IconDF().click();
+    }
+    @Then("User clicks on Delete icon for limit line")
+    public void click_On_Delete_Icon_LimitLineDF() {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentCreateNewPageObject.getLimitLine_Delete_Icon());
+        documentCreateNewPageObject.getLimitLine_Delete_Icon().click();
     }
     @And("User validates General Terms saved successfully is displayed")
     public void GeneralTermsNotification(){
@@ -736,40 +757,33 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_clicks_on_Limit_Scope() {
         documentCreateNewPageObject.clickLimitScope();
     }
+    @Then("User deletes all the Limit Lines")
+    public void user_clicks_on_Limit_Lines() {
+        documentCreateNewPageObject.DeleteAll_AuthLines();
+    }
+
     @Then("User enable the Limit line and validate the same")
     public void user_enable_Limit_line() {
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getEnableLimitLine());
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
-        documentCreateNewPageObject.getEnableLimitLine().click();
+        documentCreateNewPageObject.EnableLimitLine();
 //        withAction().pause(Duration.ofSeconds(2)).build().perform();
 //        Assert.assertTrue(documentCreateNewPageObject.getLimitLineEnabled().isVisible());
     }
+
+    @Then("User checks the NDF Cleared Trades checkbox")
+    public void CheckNDFClearedCheckbox() {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getNDF_Checkbox_Enabled());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getNDF_Checkbox_Enabled().click();
+    }
     @Then("User disables the Limit line and validate the same")
     public void user_disables_Limit_line() {
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-        documentCreateNewPageObject.getEnableLimitLine().click();
-        try {
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            documentCreateNewPageObject.getLimitLineEnabled().isDisabled();
-        } catch (NoSuchElementException e) {
-            Assert.assertTrue(true);
-        }
+        documentCreateNewPageObject.DisableLimitLine();
     }
     @Then("User clicks on limit line edit icon and enters value")
     public void EditLimitLineAndEnterValue(String LimitValue) {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        Assert.assertTrue(documentCreateNewPageObject.getEditLimitLine().isVisible());
-        documentCreateNewPageObject.getEditLimitLine().click();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-        documentCreateNewPageObject.getInputLimitLineValue().click();
-        if(!documentCreateNewPageObject.getInputLimitLineValue().getAttribute("value").equalsIgnoreCase("$0"))
-        {
-            documentCreateNewPageObject.getInputLimitLineValue().clear();
-        }
-        documentCreateNewPageObject.getInputLimitLineValue().sendKeys(LimitValue);
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-        documentCreateNewPageObject.getSaveLimitLineValue().click();
+        documentCreateNewPageObject.EditLimitLine(LimitValue);
     }
 
     @Then("User validates the Copy icon and clicks on it")
@@ -821,6 +835,8 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User will click on Submit Button")
     public void submitButton() {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentCreateNewPageObject.getSubmit_btn());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         documentCreateNewPageObject.getSubmit_btn().waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
@@ -834,7 +850,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     {
         Assert.assertTrue(documentCreateNewPageObject.getPopup_Yes_btn().isVisible());
         documentCreateNewPageObject.getPopup_Yes_btn().click();
-        withAction().pause(Duration.ofSeconds(7)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     @And("Click on Yes button")
     public void clickOnYesButton()
@@ -1162,10 +1178,66 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.selectDates(table);
     }
 
-
-
+    @Then("User validates all Product Families should be selected for Limit Scope")
+    public void Validate_LimitScope_SelectAll() {
+        Assert.assertEquals("Cash+4",productGroupAddNewPageObject.validateSelectAllProductFamily());
+    }
+    @Then("User validates all selected Products are deSelected in LimitScope")
+    public void Validate_DeSelected_SelectAll() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(productGroupAddNewPageObject.getSelectProductFamily().isDisplayed());
+    }
+    @Then("User deletes the all the limit lines")
+    public void Delete_All_Limitlines() {
+        DMS_1548.Remove_all_product_lines();
+    }
 //    @And("User deletes the document if it already exists")
 //    public void userDeletesTheDocumentIfItAlreadyExists() {
 //        documentCreateNewPageObject.performDelete
 //    }
+
+    @Then("Verify NDF Cleared Trades checkbox is visible")
+    public void Validate_NDF_cleared_trade_isVisible() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getNDF_Checkbox_Visible());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getNDF_Checkbox_Visible().isDisplayed());
+    }
+    @Then("Verify NDF Cleared Trades checkbox is disabled")
+    public void Validate_NDF_cleared_trade_disabled() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getNDF_Checkbox_Disabled());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getNDF_Checkbox_Disabled().isDisplayed());
+    }
+    @Then("Verify NDF Cleared Trades checkbox is set to True in EDN Preview")
+    public void Validate_NDF_cleared_trade_True() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getNDF_Checkbox_True_Preview());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getNDF_Checkbox_True_Preview().isDisplayed());
+    }
+    @Then("Verify NDF Cleared Trades checkbox is set to False")
+    public void Validate_NDF_cleared_trade_False() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getNDF_Checkbox_False_Preview());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getNDF_Checkbox_False_Preview().isDisplayed());
+    }
+
+    @Then("Verify NDF Cleared Trades checkbox is set to true for View as PDF")
+    public void Validate_NDF_cleared_trade_True_PDF() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getNDF_Checkbox_True_ViewPDF());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getNDF_Checkbox_True_ViewPDF().isDisplayed());
+    }
+    @Then("Verify NDF Cleared Trades checkbox is set to False for View as PDF")
+    public void Validate_NDF_cleared_trade_False_PDF() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getNDF_Checkbox_False_ViewPDF());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getNDF_Checkbox_False_ViewPDF().isDisplayed());
+    }
+
 }

@@ -137,6 +137,8 @@ public class QueryBuilderStep extends PageObject {
     public void user_clicks_on_apply() {
         queryBuilderPageObject.getApply_btn().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
+        queryBuilderPageObject.getDocumentIDField().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
     @And("^User gets an error on the Add Edit screen$")
     public void user_gets_an_error_on_the_add_edit_screen(){
@@ -190,7 +192,7 @@ public class QueryBuilderStep extends PageObject {
     }
     @And("User validates the fields on the filter screen")
     public void validateAdvanceFilterScreen() {
-       queryBuilderPageObject.verifyAdvanceFilterFields();
+       queryBuilderPageObject.verifyAdvanceFilterFieldsNew();
     }
     @And("^User enters Auth Scope values in Advance filters$")
     public void user_enter_advanceFilter(DataTable table) {

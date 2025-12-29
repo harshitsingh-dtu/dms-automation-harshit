@@ -1,0 +1,208 @@
+@AuthScopeDraftDF @Regression
+@US=DMGS-6327
+
+Feature: Validate SelectAll functionality for authorisation scope in DF/DN/4Way (Uses MR @DraftDF)
+
+@DMGS-6327 @TC_01 @TC_09 @TC_12
+Scenario: Verify select all is available in Product Family options for authorisation scope for a DF
+    Given User is on Document Framework Page
+    And user will select Column Values on Document Framework screen
+      |Column Name   |value                                    |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED    |
+      |EB Name       |ABC ARBITRAGE                            |
+    And user clicks on Document Edit icon
+    And User clicks on Auth Scope Tab
+    Then User clicks select All in Auth Scope Product Family
+      | Asset Class | Product Family | Product       |
+      | FX          | Select All     | Variance Swap |
+    Then User validates all Product Families should be selected
+    Then User DeSelects all Products in AuthScope and validate
+    Then User clicks select All in Auth Scope Product Family
+      | Asset Class | Product Family | Product       |
+      | FX          | Select All     | Variance Swap |
+    And Click on + Add currencies
+    And User will search for the currency and select them
+      |currency list|
+      |AED|
+      |CLF|
+    And User will click on submit
+    And User clicks on Add Auth Line
+    And User validates the Auth line is added
+      | Asset Class | Product Family  | Product        |
+      | FX          | Volatility      | Variance Swap  |
+      | FX          | Cash            |                |
+      | FX          | Vanilla Options |                |
+      | FX          | Exotic Options  |                |
+    Then User clicks on Next button
+    And User validates the message
+      |Auth scope saved successfully|
+    Then User clicks on Preview & Submit tab
+    And User clicks on Auth Scope Tab in Final Preview
+    And User validates the Auth line is added
+      | Asset Class | Product Family  | Product        |
+      | FX          | Volatility      | Variance Swap  |
+      | FX          | Cash            |                |
+      | FX          | Vanilla Options |                |
+      | FX          | Exotic Options  |                |
+
+  @DMGS-6327 @TC_02 @TC_08
+  Scenario: Validate all available Product options per product family in a single click for DF
+    Given User is on Document Framework Page
+    And user will select Column Values on Document Framework screen
+      |Column Name   |value                                    |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED    |
+      |EB Name       |ABC ARBITRAGE                            |
+    And user clicks on Document Edit icon
+    And User clicks on Auth Scope Tab
+    Then User deletes all the auth Lines
+    Then User clicks select All in Auth Scope Product
+      | Asset Class | Product Family        | Product       |
+      | FX          | Select All            | Select All    |
+    Then User validates all Products should be selected
+    Then User DeSelects all Products in AuthScope and validate
+    Then User clicks select All in Auth Scope Product
+      | Asset Class | Product Family        | Product       |
+      | FX          | Select All            | Select All    |
+    And Click on + Add currencies
+    And User will search for the currency and select them
+      |currency list|
+      |AED|
+      |CLF|
+    And User will search for the Non Deliverable currency and select them
+      |currency list|
+      |aoa|
+      |kES|
+    And User will click on submit
+    And User clicks on Add Auth Line
+    And User validates the Auth line is added
+      | Asset Class | Product Family  | Product        |
+      | FX          | Cash            | Future         |
+      | FX          | Cash            | Forward        |
+      | FX          | Vanilla Options | Vanilla Option |
+      | FX          | Exotic Options  | Asian          |
+      | FX          | Volatility      | Variance Swap  |
+    Then User clicks on Next button
+    And User validates the message
+      |Auth scope saved successfully|
+    Then User clicks on Preview & Submit tab
+    And User clicks on Auth Scope Tab in Final Preview
+    And User validates the Auth line is added
+      | Asset Class | Product Family  | Product        |
+      | FX          | Cash            | Future         |
+      | FX          | Cash            | Forward        |
+      | FX          | Vanilla Options | Vanilla Option |
+      | FX          | Exotic Options  | Asian          |
+      | FX          | Volatility      | Variance Swap  |
+
+
+  @DMGS-6327 @TC_03 @TC_09 @TC_12
+  Scenario: Verify select all is available in Product Family options for authorisation scope for a EDN
+    Given User is on the all document screen
+    And User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name    |
+      | PB-1 Legal Entity Name  |
+      | Client-1 Legal Entity Name   |
+      | EB-1 Legal Entity Name     |
+    And user will select Column Values on Document listing screen
+      |Column Name                   |value                |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
+      |EB-1 Legal Entity Name        |CITIGROUP INC.       |
+      |Client-1 Legal Entity Name    |CITIGROUP INC.       |
+      |Document Status               |Draft               |
+    Then User clicks on edit icon
+    Then User waits for 5 seconds
+    And User clicks on Auth Scope Tab
+    Then User clicks select All in Auth Scope for Bullion Product Family
+      | Asset Class | Product Family | Product                 |
+      | FX          | Bullion        | Bullion Vanilla Options |
+    Then User DeSelects Bullion Product family and validate
+    Then User clicks select All in Auth Scope for Bullion Product Family
+      | Asset Class | Product Family | Product                 |
+      | FX          | Bullion        | Bullion Vanilla Options |
+    And User clicks on Add Auth Line
+    And User validates the Auth line is added
+      | Asset Class | Product Family  | Product                  |
+      | FX          | Bullion         | Bullion Vanilla Options  |
+    And User enables all Auth Lines
+    Then User clicks on Next button
+    And User validates the message
+      |Auth scope saved successfully|
+    Then User clicks on Preview & Submit tab
+    And User clicks on Auth Scope Tab in Final Preview
+    And User validates the Auth line is added
+      | Asset Class | Product Family  | Product                  |
+      | FX          | Bullion         | Bullion Vanilla Options  |
+
+
+  @DMGS-6327 @TC_04 @TC_08
+  Scenario: Validate all available Product options in a single click for EDN
+    Given User is on the all document screen
+    And user will select Column Values on Document listing screen
+      |Column Name                   |value                |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
+      |EB-1 Legal Entity Name        |CITIGROUP INC.       |
+      |Client-1 Legal Entity Name    |CITIGROUP INC.       |
+      |Document Status               |Draft               |
+    Then User clicks on edit icon
+    Then User waits for 5 seconds
+    And User clicks on Auth Scope Tab
+    Then User deletes all the auth Lines
+    Then User clicks select All in Auth Scope for Bullion Product
+      | Asset Class | Product Family | Product       |
+      | FX          | Bullion        | Select All    |
+    Then User validates all Bullion Product should be selected
+    Then User DeSelects Bullion Product family and validate
+    Then User clicks select All in Auth Scope for Bullion Product
+      | Asset Class | Product Family | Product       |
+      | FX          | Bullion        | Select All    |
+    And User clicks on Add Auth Line
+    And User validates the Auth line is added
+      | Asset Class | Product Family  | Product                  |
+      | FX          | Bullion         | Bullion Vanilla Options  |
+      | FX          | Bullion         | Bullion Exotic Options   |
+      | FX          | Bullion         | Bullion Spot or Forward  |
+    And User enables all Auth Lines
+    Then User clicks on Next button
+    And User validates the message
+      |Auth scope saved successfully|
+    Then User clicks on Preview & Submit tab
+    And User clicks on Auth Scope Tab in Final Preview
+    And User validates the Auth line is added
+      | Asset Class | Product Family  | Product                  |
+      | FX          | Bullion         | Bullion Vanilla Options  |
+      | FX          | Bullion         | Bullion Exotic Options   |
+      | FX          | Bullion         | Bullion Spot or Forward  |
+
+@ResettingData
+Scenario: Removing added lines from EDN
+  Given User is on the all document screen
+  And user will select Column Values on Document listing screen
+    |Column Name                   |value                |
+    |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
+    |EB-1 Legal Entity Name        |CITIGROUP INC.       |
+    |Client-1 Legal Entity Name    |CITIGROUP INC.       |
+    |Document Status               |Draft               |
+  Then User clicks on edit icon
+  Then User waits for 5 seconds
+  And User clicks on Auth Scope Tab
+  Then User deletes all the auth Lines
+  Then User clicks on Save As Draft button
+  And User validates the message
+    |Auth scope saved successfully|
+  And User validates No Lines are there
+
+  @ResettingData
+  Scenario: Removing added lines from DF
+    Given User is on Document Framework Page
+    And user will select Column Values on Document Framework screen
+      |Column Name   |value                                    |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED    |
+      |EB Name       |ABC ARBITRAGE                            |
+    And user clicks on Document Edit icon
+    And User clicks on Auth Scope Tab
+    Then User deletes all the auth Lines
+    Then User clicks on Save As Draft button
+    And User validates the message
+      |Auth scope saved successfully|
+    And User validates No Lines are there

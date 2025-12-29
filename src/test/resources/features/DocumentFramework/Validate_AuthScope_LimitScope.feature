@@ -41,7 +41,7 @@ Feature: Validate Auth Scope Tab and Limit Scope tabs Document Framework
   And User clicks on Save As Draft button
   And User clicks on copy icon for lines to be copied
   And User deletes the lines created
-  And User validates No Auth Lines are there
+  And User validates No Lines are there
   And User clicks on Reset Current Changes button
   And User clicks on Next button
   And User validates Limit Scope is visible
