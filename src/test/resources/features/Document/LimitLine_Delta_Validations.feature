@@ -131,6 +131,7 @@ Scenario: Verify that application throws validation when FX-Cash is select for L
     And user clicks on Document Edit icon
     And User waits for 5 seconds
     And User clicks on Limit Scope
+    And User deletes all the Limit Lines
     And User will input Calculation Type
       |Calculation Type|
       |DSL|
@@ -215,10 +216,9 @@ Scenario: Verify that application throws validation when FX-Cash is select for L
       |Exclude CLS|
       |Yes        |
     Then User clicks on Add Limit button
-    Then User clicks on Next button
     And User validates the message
       |Delta and product family selection is invalid|
-    Then User will input Product family
+    Then User edit the Product family
       |Product Family   |
       | Select All      |
   Then User clicks on Add Limit button
@@ -240,7 +240,7 @@ Scenario: Verify that application throws validation when FX-Cash is select for L
     |Limit scope updated successfully|
 
 @TC_06
-Scenario: Verify that application throws validation when FX-Cash is select for Limit line -copied Document preview screen for Limit Scope
+Scenario: Verify that application throws validation when FX-Cash is select for Limit line - 4way Copy
     Given User is on the all document screen
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
@@ -253,17 +253,18 @@ Scenario: Verify that application throws validation when FX-Cash is select for L
     Then User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
       | Prime Broker 1     | Clients 1                                | Prime Broker 2                        |Clients 2                              |
       | Ace child entity_2 | CITIC Capital China Partners III, L.P.   |OSTTRA INDIA SERVICES PRIVATE LIMITED |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
-    Then User clicks on Next button
+    Then Verify next button and click
     And User validates the message
       |Document copied successfully.|
     And User waits for 3 seconds
     And User clicks on Limit Scope
+    And User deletes all the Limit Lines
     And User will input Calculation Type
       |Calculation Type|
       |DSL|
     And User will input Limit Value
       |Limit Value|
-      |999999999999999|
+      |1          |
     And User will input Netting Type
       |Netting Type|
       |Greater L/S |
@@ -281,10 +282,9 @@ Scenario: Verify that application throws validation when FX-Cash is select for L
       |Exclude CLS|
       |Yes        |
     Then User clicks on Add Limit button
-    Then User clicks on Next button
     And User validates the message
       |Delta and product family selection is invalid|
-    Then User will input Product family
+    Then User edit the Product family
       |Product Family   |
       | Select All      |
     Then User clicks on Add Limit button

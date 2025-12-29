@@ -1,5 +1,5 @@
 @Regression @ApprovalAgreement
-@US=DMGS-3215 @US=DMGS-3217 @US=DMGS-3218 @US=DMGS-4955
+@US=DMGS-3215 @US=DMGS-3217 @US=DMGS-3218 @US=DMGS-4955 @US=DMGS-5665
 
 Feature: Validating Approval Agreements Screens and Functionality
 
@@ -221,3 +221,14 @@ Scenario: Validate the Audit event for each change
     Then User clicks on disable button
     Then Click on Yes button
     And User validates Agreement Disabled successfully notification
+
+#Complete this when US is ready
+#  @US=5665  @TC_01 @TC_02 @TC_03
+#  Scenario: Validate users can only see user emails in the ‘Last Updated By’ filter values from the Approval Agreements report for users belonging to their organisation whether it’s a PB or EB
+#    Given User is on Approval Agreement Screen
+#    Then Validate User is on Approval Agreement Screen
+#    Then User applies filter on Approval Agreement Screen
+#      |Column Name                |value                             |
+#      |Last Updated By            |hsbc.test1@testsso.osttra.com     |
+#      |Last Updated By            |surbhi.singh2@spglobal.com        |
+#    And Validate User should be a
