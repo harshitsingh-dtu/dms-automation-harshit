@@ -125,6 +125,9 @@ public class QueryBuilderPageObject extends PageObject {
     private WebElementFacade ApplyFilters;
     @FindBy(xpath = "//input[@value='Select Date']")
     private WebElementFacade DateFilter;
+    @FindBy(xpath = "(//input[@placeholder='Search'])[1]")
+    private WebElementFacade DocumentIDField;
+
 
     public void select_existing_query(DataTable table){
         try {
