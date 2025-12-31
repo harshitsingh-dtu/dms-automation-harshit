@@ -8,10 +8,10 @@ Feature: Validate Exclude NDF Clear Trades Checkbox for EDN
     Given User is on the all document screen
     And User clicks on Column Selection button
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
-      | Column Name    |
-      | PB-1 Legal Entity Name  |
+      | Column Name                  |
+      | PB-1 Legal Entity Name       |
       | Client-1 Legal Entity Name   |
-      | EB-1 Legal Entity Name     |
+      | EB-1 Legal Entity Name       |
     And user will select Column Values on Document listing screen
       |Column Name                   |value                                 |
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |

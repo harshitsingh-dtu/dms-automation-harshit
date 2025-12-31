@@ -366,3 +366,23 @@ Scenario: User copies the above document.
     And User click on delete button
     Then User validates the Document approved message
       |Document is deleted|
+
+
+#  Scenario: If doc presnt
+#    Given User is on Document Page
+#    Then User clicks on Column Selection button
+#    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+#      | Column Name                  |
+#      | PB-1 Legal Entity Name       |
+#      | PB-2 Legal Entity Name       |
+#      | Client-1 Legal Entity Name   |
+#      | Client-2 Legal Entity Name   |
+#    And user will select Column Values on Document listing screen
+#      |Column Name                   |value                               |
+#      |PB-1 Legal Entity Name        |Corona Avenue Member Sub, LLC       |
+#      |Client-1 Legal Entity Name    |Xenophon B.V.	                |
+#      |PB-2 Legal Entity Name        |AmstelVisie B.V.                       |
+#      |Client-2 Legal Entity Name    |Koudenburg B.V.            |
+#    Then Delete or Terminate all the relatable documents
+
+

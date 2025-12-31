@@ -27,9 +27,9 @@ public class CLOverridePageObject extends PageObject {
     Actions act = new Actions(getDriver());
     ConfigFileReader configFileReader = new ConfigFileReader();
 
-    @FindBy(xpath = "//div[text()='Credit link override']")
+    @FindBy(xpath = "//div[text()='CreditLink override']")
     private WebElementFacade CLOverrideTab;
-    @FindBy(xpath = "//div[text()='Organisations']")
+    @FindBy(xpath = "//header[text()='Organisations']")
     private WebElementFacade CLOverridePage;
     @FindBy(xpath = "(//div[@class='lei-list-header']//input)[1]")
     private WebElementFacade CLOverrideDocTypeDD;
@@ -82,28 +82,43 @@ public class CLOverridePageObject extends PageObject {
         if (Clear_textBox.isCurrentlyVisible()) {
             Clear_textBox.click();
         }
-            withAction().moveToElement(PB_Override_Box).click().sendKeys(text+getCurrentTimeStamp());
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().moveToElement(PB_Override_Box).click().sendKeys(text+" "+getCurrentTimeStamp()).build().perform();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
 
+    }
+    public void removeTextInPB() {
+        //generating a unique name
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",PB_Override_Box);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        if (Clear_textBox.isCurrentlyVisible()) {
+            Clear_textBox.click();
+        }
     }
 
     public boolean ValidateDataInHistoryTab(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable = data.get(0);
 
-        //EventChanges
-        String baseExpected = dataTable.get("Event Changes");
-        int lastQuoteIndex = baseExpected.lastIndexOf("'");
-        String expectedWithTimestamp = baseExpected.substring(0, lastQuoteIndex)
-                + " " + getCurrentTimeStamp() + "'";
+        if(dataTable.get("Event Changes").contains("PB Override ID was Added")) {
+            //EventChanges
+            String baseExpected = dataTable.get("Event Changes");
+            int lastQuoteIndex = baseExpected.lastIndexOf("'");
+            String expectedWithTimestamp = baseExpected.substring(0, lastQuoteIndex)
+                    + " " + getCurrentTimeStamp() + "'";
 
-        // Perform the checks
-        boolean isUpdatedByCorrect = CL_OverrideUpdatedByFirstRow.getText().equalsIgnoreCase(dataTable.get("Updated By"));
-        boolean isEventChangesCorrect = CL_OverrideEventChangesFirstRow.getText().equalsIgnoreCase(expectedWithTimestamp);
+            // Perform the checks
+            boolean isUpdatedByCorrect = CL_OverrideUpdatedByFirstRow.getText().equalsIgnoreCase(dataTable.get("Updated By"));
+            boolean isEventChangesCorrect = CL_OverrideEventChangesFirstRow.getText().equalsIgnoreCase(expectedWithTimestamp);
 
-        // Returns true only if BOTH conditions are met
-        return isUpdatedByCorrect && isEventChangesCorrect;
-
+            // Returns true only if BOTH conditions are met
+            return isUpdatedByCorrect && isEventChangesCorrect;
+        }
+        else {
+            // Perform the checks
+            boolean isUpdatedByCorrect = CL_OverrideUpdatedByFirstRow.getText().equalsIgnoreCase(dataTable.get("Updated By"));
+            boolean isEventChangesCorrect = CL_OverrideEventChangesFirstRow.getText().equalsIgnoreCase(dataTable.get("Event Changes"));
+            return isUpdatedByCorrect && isEventChangesCorrect;
+        }
     }
 
 }

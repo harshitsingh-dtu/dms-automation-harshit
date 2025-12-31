@@ -67,5 +67,9 @@ public class CLOverrideStep extends PageObject {
     public void user_Validate_Audit_HistoryData(DataTable table) {
         Assert.assertTrue(CLOverridePageObject.ValidateDataInHistoryTab(table));
     }
-
+    @Then("User removes the PB value")
+    public void user_remove_the_OverrideID() {
+        CLOverridePageObject.removeTextInPB();
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
+    }
 }
