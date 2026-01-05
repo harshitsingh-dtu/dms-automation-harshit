@@ -81,7 +81,7 @@ Feature: Validation for Query Builder
       |status|
       |Draft |
 
-  @TC-1914
+  @US=DMGS-7129 @TC-1914
   Scenario: Create Query block using Document Version ID field to filter all DN doc type documents
     Given User is on the all document screen
     And User will click on the Add Edit query button
@@ -97,6 +97,8 @@ Feature: Validation for Query Builder
     Then User validates the document version ID
       |Document Version ID|
       | DN-|
+    Then User clicks on the download button for Dashboard Download action
+    Then User validates the file is downloaded
 
   @TC-1564
   Scenario: Verify remove the query applied on the all document listing screen

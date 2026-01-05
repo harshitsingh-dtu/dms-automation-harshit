@@ -106,6 +106,8 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade documentdownload_btn;
     @FindBy(xpath = "//button[@aria-label='Delete']//img[@alt='Delete']")
     private WebElementFacade Documentdelete_btn;
+    @FindBy(xpath = "//div[@class='download-container']")
+    private WebElementFacade dashboardDownload_btn;
 
     @FindBy(xpath = "//h2//p")
     private WebElementFacade confirmation_pop_up_title;
@@ -265,6 +267,18 @@ public class DocumentPageObject extends PageObject {
                     // get the name of the current file
                     fileName = file.getName();
                     if (file.lastModified() > startTime && fileName.contains("4W-")) {
+                        // File Found
+                        System.out.println("file found " + fileName );
+                        fileDownloaded = true;
+                        break;
+                    }
+                    else if (file.lastModified() > startTime && fileName.contains("document-framework")) {
+                        // File Found
+                        System.out.println("file found " + fileName );
+                        fileDownloaded = true;
+                        break;
+                    }
+                    else if (file.lastModified() > startTime && fileName.contains("document-list")) {
                         // File Found
                         System.out.println("file found " + fileName );
                         fileDownloaded = true;
