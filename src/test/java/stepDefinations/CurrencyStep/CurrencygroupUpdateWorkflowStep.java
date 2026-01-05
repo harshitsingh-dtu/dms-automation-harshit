@@ -41,6 +41,10 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
     public void user_will_search_for_the_currency_and_select_them(List<String> selectcurrencyList){
         currencygroupUpdatePageObject.updated_search_for_the_currency_and_select_them(selectcurrencyList);
     }
+    @Then("User will search for the currency and select them for Advance Filter")
+    public void user_will_search_for_the_currency_and_select_them_for_advance_filter(List<String> selectcurrencyList){
+        currencygroupUpdatePageObject.updated_search_for_the_currency_and_select_them_For_Advance_Filter(selectcurrencyList);
+    }
     @Then("User will search for the Non Deliverable currency and select them")
     public void user_will_search_for_the_Non_Deliverable_currency_and_select_them(List<String> selectcurrencyList) {
         currencygroupUpdatePageObject.search_for_the_NonDeliverablecurrency_and_select_them(selectcurrencyList);
@@ -199,4 +203,13 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
         Assert.assertTrue(currencygroupUpdatePageObject.searchForCurrencyPair(currencyGroup));
 
     }
+    @And("User will validate whether the currency list values are deliverable")
+    public void user_will_validate_whether_the_currency_list_values_are_deliverable() {
+        currencygroupUpdatePageObject.validateCurrenciesAreDeliverable();
+    }
+    @And("User will validate whether the currency list values are deliverable For Auth Line")
+    public void user_will_validate_whether_the_currency_list_values_are_deliverable_for_auth_line() {
+        currencygroupUpdatePageObject.validateCurrenciesAreDeliverableForAuthLine();
+    }
+
 }

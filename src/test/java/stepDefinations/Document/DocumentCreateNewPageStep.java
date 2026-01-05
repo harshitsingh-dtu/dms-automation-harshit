@@ -230,6 +230,11 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         documentCreateNewPageObject.clickCancelbtn();
     }
+    @Then("User clicks on Cancel button for popup")
+    public void user_clicks_on_cancel_button_for_popup() {
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        documentCreateNewPageObject.clickCancelbtnForPopup();
+    }
     @Then("User select participants in Approval workflow")
     public void user_select_participants_in_approval_workflow() {
         documentCreateNewPageObject.clickSelectApprovalWorkflow();
@@ -1193,6 +1198,11 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User deletes the all the limit lines")
     public void Delete_All_Limitlines() {
         DMS_1548.Remove_all_product_lines();
+    }
+
+    @And("User validates the Authline has the currencies are deliverable")
+    public void user_validates_the_authline_has_the_currencies_are_deliverable(DataTable table) {
+        documentCreateNewPageObject.validateCurrenciesAreDeliverable(table);
     }
 
 

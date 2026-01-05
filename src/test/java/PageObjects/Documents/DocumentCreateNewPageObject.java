@@ -218,6 +218,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade lite_email_text;
     @FindBy(xpath = "//button[normalize-space()='Cancel']")
     private WebElementFacade cancel_btn;
+    @FindBy(xpath = "(//button[normalize-space()='Cancel'])[2]")
+    private WebElementFacade cancel_btn_popup;
     @FindBy(xpath = "//table[@class='doc-table']//tbody//tr//td[3]//span")
     private WebElementFacade status;
     @FindBy(xpath = "//div[@class='title ']")
@@ -1093,6 +1095,12 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void clickCancelbtn(){
         withAction().pause(Duration.ofSeconds(10)).build().perform();
         cancel_btn.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+    }
+
+    public void clickCancelbtnForPopup(){
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
+        cancel_btn_popup.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
     public void dragAndDrop(WebElement from, WebElement to) {
@@ -2046,4 +2054,31 @@ public class DocumentCreateNewPageObject extends PageObject {
         Assert.assertEquals(expectedDate,CurrentReturnTime_On_Local.getText().split(",")[0]);
 //        Assert.assertEquals(expectedDate,CurrentReturnTime_On_UTC.getText().split(",")[0]);
     }
+
+
+
+    public void validateCurrenciesAreDeliverable(DataTable table) {
+        List<String> currencies = table.asList();
+        for (String currency : currencies) {
+            if (!ExpandAuthLine.isEmpty()) {
+                ExpandAuthLine.get(0).click();
+            }
+            searchSelectCurrency.clear();
+            searchSelectCurrency.sendKeys(currency);
+            Assert.assertTrue(
+                    "Currency not found in Auth Scope: " + currency,
+                    searchedCurrency.isDisplayed()
+            );
+            Assert.assertTrue(
+                    "Currency " + currency + " is NOT marked as Deliverable",
+                    deliverable.isSelected()
+            );
+            Assert.assertFalse(
+                    "Currency " + currency + " is incorrectly marked as Non-Deliverable",
+                    Non_deliverable.isSelected()
+            );
+        }
+    }
+
+
 }

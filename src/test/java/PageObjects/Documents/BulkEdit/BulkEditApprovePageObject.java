@@ -46,6 +46,13 @@ public class BulkEditApprovePageObject extends PageObject {
             log.info("Unable to click Bulk Edit button" + e);
         }
     }
+    public void clickBulkEditButton(){
+        try{
+            bulk_action_edit_btn.click();
+        }catch (Exception e){
+            log.info("Unable to click Bulk Edit button" + e);
+        }
+    }
     public void clickBulkEditApproveAction (){
         try{
             bulkEditApprove_btn.click();

@@ -1,0 +1,113 @@
+@DashboardValidations @Regression @Sanity @US=DMGS-7309
+
+Feature: Validate the currency type of the currency JPY and USD is deliverable or non deliverable
+
+  @TC=02
+  Scenario: User is able to validate JPY and USD have a currency type as Deliverable
+    Given User will go to Document screen
+    Then User will click on Create new document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | DN            | PB        |
+    And User select the LEIs
+      | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB 1           | 1355 STORM PARKWAY LLC                |
+      | Client 1       | CITIGROUP INC.                        |
+    Then User clicks on Next button
+    Then User clicks on Auth Scope Tab
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+      | Asset Class | Product Family | Product |
+      | FX          | Cash           | Future  |
+    And User clicks on Add Auth Line
+    And User will validate whether the currency list values are deliverable For Auth Line
+    Then User clicks on Cancel button
+    And user will select Column Values on Document listing screen
+      | Column Name                | value                                 |
+      | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB-1 Legal Entity Name     | 1355 STORM PARKWAY LLC                |
+      | Client-1 Legal Entity Name | CITIGROUP INC.                        |
+    And User click on delete button
+    Then User validates the Document approved message
+      | Document is deleted |
+
+  @TC=07
+  Scenario: User is able to validate JPY and USD have a currency type as Deliverable for 4 way
+    Given User will go to Document screen
+    Then User will click on Create new document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | 4 Way         | PB        |
+    And User select the LEIs
+      | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | Client 1       | 1355 STORM PARKWAY LLC                |
+      | Prime Broker 2 | Vladisart Oy                          |
+      | Client 2       | CITIGROUP INC.                        |
+    Then User clicks on Next button
+    Then User clicks on Auth Scope Tab
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+      | Asset Class | Product Family | Product |
+      | FX          | Cash           | Future  |
+    And Click on + Add currencies
+    And User will search for the currency and select them
+      | currency list |
+      | JPY           |
+      | USD           |
+    And User will validate whether the currency list values are deliverable
+    And User clicks on Cancel button for popup
+    Then User clicks on Cancel button
+    Then User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name                |
+      | PB-1 Legal Entity Name     |
+      | Client-1 Legal Entity Name |
+      | PB-2 Legal Entity Name     |
+      | Client-2 Legal Entity Name |
+    And user will select Column Values on Document listing screen
+      | Column Name                | value                                 |
+      | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | Client-1 Legal Entity Name | 1355 STORM PARKWAY LLC                |
+      | PB-2 Legal Entity Name     | Vladisart Oy                          |
+      | Client-2 Legal Entity Name | CITIGROUP INC.                        |
+    And User click on delete button
+    Then User validates the Document approved message
+      | Document is deleted |
+
+
+  @TC=09
+  Scenario: Validate that User is able to verify the currency JPY and USD as deliverable through advance filter
+    Given User is on the all document screen
+    Then User will click on Apply More Filters
+    And User will search for the currency and select them for Advance Filter
+      | currency list |
+      | JPY           |
+      | USD           |
+    And User will validate whether the currency list values are deliverable
+    Then User clicks on Cancel button
+#  Bug-7580
+
+#  @TC=10
+#  Scenario: Validate that user is able to verify the currency JPY and USD as deliverable at bulk edit remove currency screen
+#    Given User is on Document Page
+#    Then User clicks on Bulk Action button
+#    Then User selects edit button
+#    Then User will select doc type for edit
+#      | Doc Type |
+#      | 4 way    |
+#    Then User will select acting as LEIs for edit
+#      | Acting as                 |
+#      | 254900SLCV8KI86BHL86 (PB) |
+#    And User will select action type for edit
+#      | Action type     |
+#      | Remove Currency |
+#    Then User will select acting as LEIs for edit
+#      | Acting as                 |
+#      | 254900SLCV8KI86BHL86 (PB) |
+#    Then User clicks on NextButton
+#    And Verify user is able to see Document ID, Document Version ID, Document Status
+#    And Select document to remove currency
+#    And Verify next button and click
+#    Then Verify user able to addCurrency
+#      | currency list |
+#      | JPY           |
+#      | USD           |
+#    Then User will validate whether the currency list values are deliverable

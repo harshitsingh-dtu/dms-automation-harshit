@@ -26,8 +26,10 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     @FindBy(xpath ="//div[@class='input-search']//input")
     private WebElementFacade searchSelectCurrency;
 
-    @FindBy(xpath ="//button[@class='card card-select ']//span")
+    @FindBy(xpath ="//button[@class='card  ']//span")
     private WebElementFacade searchedCurrency;
+    @FindBy(xpath ="//input[@placeholder='Search currencies']")
+    private WebElementFacade searchedCurrencyForAdvanceFilter;
     @FindBy(xpath ="(//*[@class='card  pink-icon' or @class='card  '])[2]")
     private WebElementFacade searchedNon_DeliverableCurrency;
     @FindBy(xpath ="//button[@class='card  ']")
@@ -66,10 +68,12 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     @FindBy(xpath = "//label[text()='Bullion']")
     private WebElementFacade BullionCheckbox;
 
-    @FindBy(xpath = "//div[text()='Deliverable']")
-    private List<WebElementFacade> DeliverableField;
     @FindBy(xpath = "//div[text()='Non Deliverable']")
     private List<WebElementFacade> NonDeliverableField;
+    @FindBy(xpath = "//div[text()='Deliverable']")
+    private List<WebElementFacade> DeliverableField;
+    @FindBy(xpath = "//div[text()='Deliverable:']")
+    private List<WebElementFacade> DeliverableFieldForAuthLine;
     @FindBy(xpath = "//div[text()='Deliverable and Non Deliverable']")
     private List<WebElementFacade> BothDeliverableAndNonDeliverableField;
 
@@ -112,6 +116,7 @@ public class CurrencygroupUpdatePageObject extends PageObject {
             searchSelectCurrency.clear();
             searchSelectCurrency.type(updated_currencyList.get(begin));
             searchedCurrency.waitUntilEnabled();
+            System.out.println(searchedCurrency.getText());
             withAction().pause(Duration.ofSeconds(5)).build().perform();
             searchedCurrency.click();
 //            searchSelectCurrency.clear();
@@ -119,6 +124,18 @@ public class CurrencygroupUpdatePageObject extends PageObject {
 //            searchedCurrency.click();
         }
     }
+    public void updated_search_for_the_currency_and_select_them_For_Advance_Filter(List<String> updated_currencyList){
+        for (int begin=1;begin<updated_currencyList.size();begin++){
+            searchedCurrencyForAdvanceFilter.waitUntilVisible();
+            searchedCurrencyForAdvanceFilter.clear();
+            searchedCurrencyForAdvanceFilter.type(updated_currencyList.get(begin));
+            searchedCurrency.waitUntilEnabled();
+            System.out.println(searchedCurrency.getText());
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            searchedCurrency.click();
+        }
+    }
+
 
     public void search_for_the_NonDeliverablecurrency_and_select_them(List<String> updated_currencyList){
         for (int begin=1;begin<updated_currencyList.size();begin++){
@@ -283,5 +300,21 @@ public class CurrencygroupUpdatePageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         return find(By.xpath("//input[@value='" + selectCurrencyGroup.get(0)+ "']")).isDisplayed();
 
+    }
+
+    public void validateCurrenciesAreDeliverable() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertFalse("No 'Deliverable' currency types found on screen!", DeliverableField.isEmpty());
+        for (WebElementFacade deliverableLabel : DeliverableField) {
+            Assert.assertTrue("Deliverable label is not visible", deliverableLabel.isVisible());
+            log.info("Validated currency type: " + deliverableLabel.getText());
+        }
+    }
+    public void validateCurrenciesAreDeliverableForAuthLine() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        for (WebElementFacade deliverableLabel : DeliverableFieldForAuthLine) {
+            Assert.assertTrue("Deliverable label is not visible", deliverableLabel.isVisible());
+            log.info("Validated currency type: " + deliverableLabel.getText());
+        }
     }
 }
