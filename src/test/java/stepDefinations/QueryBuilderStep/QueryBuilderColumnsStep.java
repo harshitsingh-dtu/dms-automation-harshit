@@ -11,6 +11,8 @@ import org.junit.Assert;
 import java.time.Duration;
 import java.util.List;
 
+
+
 public class QueryBuilderColumnsStep extends PageObject {
     QueryBuilderColumnsPageObject queryBuilderColumnsPageObject;
     @When("User clicks on Column Selection button")
@@ -18,6 +20,12 @@ public class QueryBuilderColumnsStep extends PageObject {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         queryBuilderColumnsPageObject.getColumnsSelection_btn().click();
     }
+
+    @Then("Delete or Terminate all the relatable documents")
+    public void deleteOrTerminateAllTheRelatableDocuments() {
+        queryBuilderColumnsPageObject.deleteTerminateDoc();
+    }
+
     @Then("User will search for column, selects it if not already selected and validates the same on Document listing screen")
     public void user_enter_the_required_column_to_be_selected(DataTable columns) {
         queryBuilderColumnsPageObject.selectSearchBar();
@@ -35,6 +43,7 @@ public class QueryBuilderColumnsStep extends PageObject {
     public void user_will_select_LEIsfor_the_filter_Again(DataTable columns){
 //        getJavascriptExecutorFacade().executeScript("window.scrollTo(0, window.scrollY);");
         queryBuilderColumnsPageObject.verifyAllColumns(columns);
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", queryBuilderColumnsPageObject.getDocumentTitle());
     }
 

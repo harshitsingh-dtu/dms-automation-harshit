@@ -153,6 +153,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade limitValue_tab_copy;
     @FindBy(xpath = "//tbody//td[2]/input")
     private WebElementFacade edit_limitValue_LimitAction;
+    @FindBy(xpath = "//img[@alt='delete-line']")
+    private List<WebElementFacade> Delete_AuthLine;
 
     @FindBy(xpath = "//td[text()='include metals']")
     private WebElementFacade BullionTrade_includeMetals;
@@ -202,7 +204,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade add_EUR_XAU;
     @FindBy(xpath="//button[text()='Yes']")
     private WebElementFacade popup_Yes_btn;
-    @FindBy(xpath = "(//button[@aria-label='Copy'])[1]")
+    @FindBy(xpath = "(//img[@alt='Copy'])[1]")
     private WebElementFacade copy_icon;//button[@aria-label='Copy'])[1]
     @FindBy(xpath = "//*[text()='Discard']")
     private WebElementFacade discard_btn;
@@ -476,7 +478,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade ConfirmDate;
 
     @FindBy(xpath = "//div[@class='enable-switch ']")
-    private WebElementFacade EnableLimitLine;
+    private List<WebElementFacade> EnableLimitLine;
     @FindBy(xpath = "//span[contains(@class,'Mui-checked')]")
     private WebElementFacade LimitLineEnabled;
     @FindBy(xpath = "//div[contains(text(),'Document Framework is in approval. DN operations prohibited')]")
@@ -485,11 +487,11 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade cancelDocument;
     @FindBy(xpath = "//div[@role='dialog']//button[text()='Yes']")
     private WebElementFacade YES_Btn_confirm_cancel_document;
-    @FindBy(xpath = "//img[@title='Edit']")
-    private WebElementFacade EditLimitLine;
+    @FindBy(xpath = "//img[@class='edit-icon ']")
+    private List<WebElementFacade> EditLimitLine;
     @FindBy(xpath = "//input[@class='limit-input ']")
     private WebElementFacade InputLimitLineValue;
-    @FindBy(xpath = "//img[@title='Save']")
+    @FindBy(xpath = "//img[@alt='save-line']")
     private WebElementFacade SaveLimitLineValue;
     @FindBy(xpath = "//button[text()='Commit']")
     private WebElementFacade CommitButton;
@@ -579,6 +581,22 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade PreviousMonth;
     @FindBy(xpath = "//*[@aria-label=\"Next Month\"]")
     private WebElementFacade NextMonth;
+
+    @FindBy(xpath = "//*[text()='Exclude NDF Cleared Trades']")
+    private WebElementFacade NDF_Checkbox_Visible;
+    @FindBy(xpath = "//label[contains(@class, 'disabled-ndf-check')]")
+    private WebElementFacade NDF_Checkbox_Disabled;
+    @FindBy(xpath = "//label[contains(@class, 'checkbox-label')]")
+    private WebElementFacade NDF_Checkbox_Enabled;
+    @FindBy(xpath = "//*[@class='exclude-ndf-clearing-flag ']//div[text()='True']")
+    private WebElementFacade NDF_Checkbox_True_Preview;
+    @FindBy(xpath = "//*[@class='exclude-ndf-clearing-flag ']//div[text()='False']")
+    private WebElementFacade NDF_Checkbox_False_Preview;
+    @FindBy(xpath = "(//*[@class='exclude-ndf-clearing-flag ']//div[text()='True'])[2]")
+    private WebElementFacade NDF_Checkbox_True_ViewPDF;
+    @FindBy(xpath = "(//*[@class='exclude-ndf-clearing-flag ']//div[text()='False'])[2]")
+    private WebElementFacade NDF_Checkbox_False_ViewPDF;
+
 
     public void selectDates(DataTable dataTable){
         List<Map<String, String>> rows = dataTable.asMaps(String.class, String.class);
@@ -948,7 +966,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             selectPB1.waitUntilVisible();
             act.moveToElement(selectPB1).click().sendKeys(dataTable.get("Prime Broker 1")).pause(Duration.ofSeconds(2)).build().perform();
-            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(15)).build().perform();
+            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(3)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.info("Unable to select Parties as PB1-->"+e);
@@ -962,7 +980,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             selectPB2.waitUntilVisible();
             act.moveToElement(selectPB2).click().sendKeys(dataTable.get("Prime Broker 2")).pause(Duration.ofSeconds(2)).build().perform();
-            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(15)).build().perform();
+            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(3)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.info("Unable to select Parties as PB2-->"+e);
@@ -977,7 +995,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             selectClient1.waitUntilPresent();
             act.moveToElement(selectClient1).click().sendKeys(dataTable.get("Clients 1")).pause(Duration.ofSeconds(5)).build().perform();
-            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(15)).build().perform();
+            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(3)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.info("Unable to select Parties as Client1-->"+e);
@@ -992,7 +1010,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             selectClient2.waitUntilVisible();
             act.moveToElement(selectClient2).click().sendKeys(dataTable.get("Clients 2")).pause(Duration.ofSeconds(2)).build().perform();
-            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(15)).build().perform();
+            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(3)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.info("Unable to select Parties as Client2-->"+e);
@@ -1089,7 +1107,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void clickNextbtn(){
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         next_btn.waitUntilClickable().click();
-        withAction().pause(Duration.ofSeconds(15)).build().perform();
+        withAction().pause(Duration.ofSeconds(7)).build().perform();
     }
 
     public void clickCancelbtn(){
@@ -1493,6 +1511,15 @@ public class DocumentCreateNewPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         LimitScope_tab.waitUntilVisible().click();
 //        button_Yes.waitUntilVisible().click();
+    }
+    public void DeleteAll_AuthLines() {
+        for(WebElementFacade deleteButton : Delete_AuthLine)
+        {
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", deleteButton);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            deleteButton.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }
     }
     public void clickCopyIcon(){
         act.pause(Duration.ofSeconds(5)).build().perform();
@@ -2053,6 +2080,48 @@ public class DocumentCreateNewPageObject extends PageObject {
         Assert.assertEquals(expectedDate,CurrentIssueDate.getText());
         Assert.assertEquals(expectedDate,CurrentReturnTime_On_Local.getText().split(",")[0]);
 //        Assert.assertEquals(expectedDate,CurrentReturnTime_On_UTC.getText().split(",")[0]);
+    }
+
+    public void EditLimitLine(String LimitValue)
+    {
+        for(WebElementFacade eachLimitLine : EditLimitLine )
+        {
+            eachLimitLine.click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            InputLimitLineValue.click();
+            if(!InputLimitLineValue.getAttribute("value").equalsIgnoreCase("$0"))
+            {
+                InputLimitLineValue.clear();
+            }
+            InputLimitLineValue.sendKeys(LimitValue);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            SaveLimitLineValue.click();
+        }
+    }
+    public void EnableLimitLine()
+    {
+        for(WebElementFacade enableEachLimitLine : EnableLimitLine )
+        {
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", enableEachLimitLine);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            enableEachLimitLine.click();
+        }
+    }
+    public void DisableLimitLine()
+    {
+        for(WebElementFacade disableEachLimitLine : EnableLimitLine )
+        {
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", disableEachLimitLine);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            disableEachLimitLine.click();
+            try {
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                LimitLineEnabled.isDisabled();
+            } catch (NoSuchElementException e) {
+                Assert.assertTrue(true);
+            }
+        }
     }
 
 

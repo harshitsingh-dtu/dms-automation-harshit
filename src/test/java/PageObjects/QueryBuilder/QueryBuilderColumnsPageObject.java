@@ -12,6 +12,7 @@ import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import java.time.Duration;
 import java.util.Arrays;
@@ -47,12 +48,33 @@ public class QueryBuilderColumnsPageObject extends PageObject {
     private WebElementFacade FundCount;
     @FindBy(xpath = "//button[@class ='funds-count ' and text()='No Funds']")
     private WebElementFacade NoFunds;
+    @FindBy(xpath = "//*[text()='Yes']")
+    private WebElementFacade YesButon;
+    @FindBy(xpath = "(//button[@aria-label='Delete'])[1]")
+    private WebElementFacade DeleteIconIndex;
+    @FindBy(xpath = "(//button[@aria-label='Terminate'])[1]")
+    private WebElementFacade TerminateIconIndex;
 
 
     public void selectSearchBar() {
         search_bar.waitUntilPresent().click();
     }
 
+
+    public void deleteTerminateDoc(){
+        List<WebElement> deleteIcon = getDriver().findElements(By.xpath("//button[@aria-label='Delete']"));
+        for(int i =0; i<deleteIcon.size(); i++){
+            DeleteIconIndex.click();
+            YesButon.click();
+        }
+
+        List<WebElement> terminateIcon = getDriver().findElements(By.xpath("//button[@aria-label='Terminate']"));
+        for(int i =0; i<deleteIcon.size(); i++){
+            TerminateIconIndex.click();
+
+        }
+    }
+////table[@class='doc-table']//tbody/tr
     public void columnText_search(DataTable columns) {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         List<Map<String, String>> data = columns.asMaps(String.class, String.class);
