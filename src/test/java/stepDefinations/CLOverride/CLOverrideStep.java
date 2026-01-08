@@ -33,43 +33,116 @@ public class CLOverrideStep extends PageObject {
         CLOverridePageObject.getCLOverrideTab().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
+
     @Given("User validates the CL override Page")
     public void user_is_on_the_organization_update_screen() {
         Assert.assertTrue(CLOverridePageObject.getCLOverridePage().isDisplayed());
     }
+
     @Given("User will select the Doc type for CL Overrride")
     public void user_selectDocType(DataTable table) {
         CLOverridePageObject.selectDocType(table);
     }
+
     @Then("User Enters the text PB Column")
     public void enterTextInPB(String text) {
         CLOverridePageObject.enterTextInPB(text);
     }
+
+    @Then("User Enter the text PB Column")
+    public void enterTextInPBInput() {
+        CLOverridePageObject.enterTextInPBInput("PB_OVERRIDE");
+    }
+
+    @Then("User Enters the text EB Column")
+    public void enterTextInEB() {
+        CLOverridePageObject.enterTextInEB("EB_OVERRIDE");
+    }
+
+    @Then("User Enters the text Client Column")
+    public void enterTextInClient() {
+        CLOverridePageObject.enterTextInClient("CLIENT_OVERRIDE");
+    }
+
     @Given("User clicks on Save button for PB Override")
     public void user_save_Changes_on_the_PB_Override() {
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",CLOverridePageObject.getPB_Override_SaveIcon());
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", CLOverridePageObject.getPB_Override_SaveIcon());
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         CLOverridePageObject.getPB_Override_SaveIcon().click();
     }
+
+    @Given("User clicks on Save button for Override Values")
+    public void user_save_Changes_on_the_all_Override() {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", CLOverridePageObject.getOverride_value_SaveIcon());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        CLOverridePageObject.getPB_Override_SaveIcon().click();
+    }
+
     @Then("User clicks on Audit button for CL Override")
     public void user_ClickOnAudiButton() {
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",CLOverridePageObject.getPB_Override_AuditIcon());
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", CLOverridePageObject.getPB_Override_AuditIcon());
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         CLOverridePageObject.getPB_Override_AuditIcon().click();
     }
+
     @Then("User Validates the CL Override Audit history Screen")
     public void user_Validate_CL_OverrideScreen() {
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",CLOverridePageObject.getCL_OverrideHistoryScreen());
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", CLOverridePageObject.getCL_OverrideHistoryScreen());
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(CLOverridePageObject.getCL_OverrideHistoryScreen().isDisplayed());
     }
+
     @Then("User Validates the data on Cl Override Audit history Screen")
     public void user_Validate_Audit_HistoryData(DataTable table) {
         Assert.assertTrue(CLOverridePageObject.ValidateDataInHistoryTab(table));
     }
+
     @Then("User removes the PB value")
     public void user_remove_the_OverrideID() {
         CLOverridePageObject.removeTextInPB();
         withAction().pause(Duration.ofSeconds(10)).build().perform();
+    }
+
+    @Then("User clicks on the Organisation Dropdown")
+    public void user_clicks_on_the_organisation_dropdown() {
+        OrgManagementPageObject.getOrganization_btn().waitUntilClickable().click();
+    }
+
+    @And("Verify CreditLink Override is present")
+    public void verify_credit_link_override_is_present() {
+        CLOverridePageObject.getCLOverrideTab().waitUntilVisible();
+        boolean isPresent = CLOverridePageObject.getCLOverrideTab().isCurrentlyVisible();
+        Assert.assertTrue("The CreditLink Override sub-menu item was not visible after clicking dropdown", isPresent);
+    }
+
+    @Then("User removes the value from PB, EB, Client if not empty")
+    public void user_remove_the_OverrideID_from_all_inputBoxes_if_not_empty() {
+        CLOverridePageObject.removeTextInPB();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        CLOverridePageObject.removeTextInEB();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        CLOverridePageObject.removeTextInClient();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+    }
+
+    @Then("User removes the value from PB, Client if not empty")
+    public void user_remove_the_OverrideID_from_inputBoxes_if_not_empty() {
+        CLOverridePageObject.removeTextInPB();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        CLOverridePageObject.removeTextInClient();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+    }
+
+    @And("User verifies whether Save message appears or not")
+    public void user_verifies_whether_save_message_appear_or_not(DataTable table) {
+        List<String> data = table.asList();
+        String expectedMessage = data.get(0);
+        boolean isMessagePresent = CLOverridePageObject.validateSavedMessage(expectedMessage);
+        Assert.assertFalse("Test Failed: The 'Save' message appeared when it shouldn't have!", isMessagePresent);
+    }
+
+    @Then("User puts the value of ID's till 100th position")
+    public void user_verifies_maximin_length_of_IDS () {
+        CLOverridePageObject.checkMaximumLength();
     }
 }

@@ -37,11 +37,19 @@ public class CLOverridePageObject extends PageObject {
     private WebElementFacade CLOverrideDocTypeDD_Clear;
     @FindBy(xpath = "(//div[@class='override-id-input']//input)[1]")
     private WebElementFacade PB_Override_Box;
+    @FindBy(xpath = "(//div[@class='override-id-input']//input)[2]")
+    private WebElementFacade EB_Override_Box;
+    @FindBy(xpath = "(//div[@class='override-id-input']//input)[3]")
+    private WebElementFacade Client_Override_Box;
+    @FindBy(xpath = "(//div[@class='override-id-input']//input)[2]")
+    private WebElementFacade Client_Override_Box2;
     @FindBy(xpath = "//tbody//button[@title='Clear']")
     private WebElementFacade Clear_textBox;
 
     @FindBy(xpath = "(//button[@aria-label='Edit'])[1]")
     private WebElementFacade PB_Override_SaveIcon;
+    @FindBy(xpath = "(//button[@aria-label='Edit'])[1]")
+    private WebElementFacade Override_value_SaveIcon;
     @FindBy(xpath = "(//button[@aria-label='History'])[1]")
     private WebElementFacade PB_Override_AuditIcon;
     @FindBy(xpath = "//*[text()='CL Override History']")
@@ -65,10 +73,22 @@ public class CLOverridePageObject extends PageObject {
         CLOverrideDocTypeDD_Clear.click();
 
         //Entering the DocType Value in Drop-Down
-        withAction().moveToElement(CLOverrideDocTypeDD).click().sendKeys(dataTable.get("Doc Type")).sendKeys(Keys.ARROW_DOWN).sendKeys(Keys.ENTER);
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-    }
+        withAction()
+                .moveToElement(CLOverrideDocTypeDD)
+                .click()
+                .sendKeys(dataTable.get("Doc Type"))
+                .build()
+                .perform();
 
+        withAction().pause(Duration.ofMillis(500)).build().perform();
+
+        WebElementFacade hoveredOption = find(
+                By.xpath("//*[normalize-space(text())='" + dataTable.get("Doc Type") + "']")
+        );
+
+        getJavascriptExecutorFacade().executeScript("arguments[0].click();", hoveredOption);
+
+    }
     public String getCurrentTimeStamp()
         {
             Calendar cal = Calendar.getInstance();
@@ -86,6 +106,46 @@ public class CLOverridePageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
 
     }
+    public void enterTextInPBInput(String text) {
+        getJavascriptExecutorFacade().executeScript(
+                "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",
+                PB_Override_Box
+        );
+        withAction()
+                .moveToElement(PB_Override_Box)
+                .click()
+                .sendKeys(text + " " + getCurrentTimeStamp())
+                .build()
+                .perform();
+
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+    public void enterTextInEB(String text) {
+        getJavascriptExecutorFacade().executeScript(
+                "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",
+                EB_Override_Box
+        );
+        withAction()
+                .moveToElement(EB_Override_Box)
+                .click()
+                .sendKeys(text + " " + getCurrentTimeStamp())
+                .build()
+                .perform();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+    public void enterTextInClient(String text) {
+        getJavascriptExecutorFacade().executeScript(
+                "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",
+                Client_Override_Box
+        );
+        withAction()
+                .moveToElement(Client_Override_Box)
+                .click()
+                .sendKeys(text + " " + getCurrentTimeStamp())
+                .build()
+                .perform();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
     public void removeTextInPB() {
         //generating a unique name
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",PB_Override_Box);
@@ -94,6 +154,23 @@ public class CLOverridePageObject extends PageObject {
             Clear_textBox.click();
         }
     }
+    public void removeTextInEB() {
+        //generating a unique name
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",EB_Override_Box);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        if (Clear_textBox.isCurrentlyVisible()) {
+            Clear_textBox.click();
+        }
+    }
+    public void removeTextInClient() {
+        //generating a unique name
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",Client_Override_Box);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        if (Clear_textBox.isCurrentlyVisible()) {
+            Clear_textBox.click();
+        }
+    }
+
 
     public boolean ValidateDataInHistoryTab(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -121,4 +198,24 @@ public class CLOverridePageObject extends PageObject {
         }
     }
 
+    public boolean validateSavedMessage(String errMessage) {
+        try {
+            return withTimeoutOf(Duration.ofSeconds(10))
+                    .find(By.xpath("//*[contains(text(),'" + errMessage + "')]"))
+                    .isVisible();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+    public void checkMaximumLength (){
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < 101; i++) {
+                sb.append("A");
+            }
+            String stringlength = sb.toString();
+        PB_Override_Box.clear();
+        PB_Override_Box.sendKeys(stringlength);
+        String actualValuePB = PB_Override_Box.getAttribute("value");
+        Assert.assertEquals("Field allowed > 100 characters!", 100, actualValuePB.length());
+    }
 }
