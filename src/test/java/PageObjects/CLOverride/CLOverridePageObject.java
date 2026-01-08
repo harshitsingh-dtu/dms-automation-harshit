@@ -58,6 +58,8 @@ public class CLOverridePageObject extends PageObject {
     private WebElementFacade CL_OverrideUpdatedByFirstRow;
     @FindBy(xpath = "//li[span[text()='PB Override ID']]")
     private WebElementFacade CL_OverrideEventChangesFirstRow;
+    @FindBy(xpath = "(//th//div[text()='LEI']")
+    private WebElementFacade Lei_Table_header;
 
 
     public void selectDocType(DataTable table) {

@@ -94,3 +94,8 @@ Feature: Validating Creditlink Override Functionality
       Then User clicks on update button
       And User clicks on Cancel button
       Then User validates the CL override Page
+
+      @TC=02
+      Scenario: To validate columns and buttons over the CL Override Screen
+        Given User is on the CL override screen
+        Then User validates column Lei, Legal Entity Name and Action columns are present
