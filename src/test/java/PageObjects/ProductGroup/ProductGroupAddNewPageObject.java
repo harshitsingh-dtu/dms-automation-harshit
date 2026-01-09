@@ -122,6 +122,7 @@ public class ProductGroupAddNewPageObject extends PageObject {
     @FindBy(xpath = "(//div[contains(@class, 'auth-child')]//div[2]//div)[1]")
     private WebElementFacade ProductValueDropDown_EDN;
 
+
     public void clickProductGroupSearch_bar(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);

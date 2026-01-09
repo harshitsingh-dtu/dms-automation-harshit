@@ -57,5 +57,8 @@ Feature: Validate document count on document framework listing screen
 #      Then Validate user reach to associated document listing screen for draft DF
 
 
-
-
+@US=DMGS-7138
+  Scenario: Verify that user can download data from the DF Dashboard to Excel format file.
+    Given User is on Document Framework Page
+    Then User clicks on the download button for Dashboard Download action
+    Then User validates the file is downloaded

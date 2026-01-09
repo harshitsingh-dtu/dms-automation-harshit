@@ -242,6 +242,30 @@ Scenario: TC-1 - User creates a DN DocumentFramework and approves it
         | Business Days      |
     And User clicks on Add Auth Line
     Then User clicks on Next button
+    Then User validates the message
+        |Limit scope updated successfully|
+    And User clicks on Limit Scope
+    And User will input Calculation Type
+        |Calculation Type|
+        |NOP|
+    And User will input Netting Type
+        |Netting Type        |
+        |Gross excluding USD |
+    Then User enter Bullion Trades in Limit Scope
+        |Include Metals|
+    Then User will input Delta
+        |Delta|
+        |Yes  |
+    Then User will input Product family
+        |Product Family   |
+        | Cash            |
+        | Vanilla Options |
+        | Volatility      |
+        | Bullion         |
+    Then User clicks on Add Limit button
+    Then User clicks on Save As Draft button
+    Then User validates the message
+        |Limit scope updated successfully|
     And User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
     And user will select Column Values on Document Framework screen

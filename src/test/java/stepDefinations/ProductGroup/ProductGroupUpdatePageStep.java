@@ -63,6 +63,8 @@ public class ProductGroupUpdatePageStep extends PageObject {
     }
     @And("User clicks on Delete icon")
     public void Delete_button() {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",productGroupUpdatePageObject.getDelete_icon());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         productGroupUpdatePageObject.deleteIcon();
     }
 

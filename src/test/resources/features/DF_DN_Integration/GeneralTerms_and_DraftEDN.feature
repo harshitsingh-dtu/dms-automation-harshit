@@ -1,4 +1,4 @@
-@DF_DNIntegration
+@DF_DNIntegration @Regression
 @US=DMGS-3312 @US=DMGS-3210 @US=DMGS-3211 @US=DMGS-3502 @US=DMGS-3313 @US=DMGS-2822 @US=DMGS-3326 @US=DMGS-3806
 
 Feature: Impact on Draft DN When DF is Draft/in-approval/Approved/Rejected/Expired state
