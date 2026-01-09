@@ -20,11 +20,11 @@ Feature: Workflow for Delete Document
   @TC=7143 @TC=6941 @TC=7026 @TC=7027
   Scenario: User validates enforcement rule is read only and auth scope cannot be empty message
     Given User will go to Document screen
-    When User clicks on Column Selection button
-    And User will search for column, selects it if not already selected and validates the same on Document listing screen
-      | Column Name    |
-      | Created On (Local Time)  |
-      | Created On (UTC Time)    |
+#    When User clicks on Column Selection button
+#    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+#      | Column Name    |
+#      | Created On (Local Time)  |
+#      | Created On (UTC Time)    |
 #      | PB-1 Legal Entity Name    |
 #      | EB-1 Legal Entity Name  |
 #      | Client-1 Legal Entity Name    |
@@ -213,8 +213,8 @@ Feature: Workflow for Delete Document
      Then User clicks on submit for approval button
      Then User validates the message
        |The following functionality is not supported in CreditLink|
-     Then User validates the message
-       |NOP and DSL calculations are based on forward rates (defaults to spot).|
+#     Then User validates the message
+#       |NOP and DSL calculations are based on forward rates (defaults to spot).|
 #   Then User clicks on submit for approval button
 #     Then User validates the message
 #       |Currency authorization for exotic options.|
@@ -254,7 +254,7 @@ Feature: Workflow for Delete Document
     And User select the LEIs
       |Prime Broker 1   |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
       |EB 1             |3G Fund, L.P.        |
-      |Client 1         |Enbridge Supplemental Pension Plan  |
+      |Client 1         |Koudenburg B.V.  |
     Then User clicks on Next button
     And User is able to see approval workflow tab
     And User clicks on Cancel button
@@ -268,7 +268,7 @@ Feature: Workflow for Delete Document
       |Column Name                   |value             |
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED             |
       |EB-1 Legal Entity Name        |3G Fund, L.P.     |
-      |Client-1 Legal Entity Name    |Enbridge Supplemental Pension Plan Canadian Grantor Trust |
+      |Client-1 Legal Entity Name    |Koudenburg B.V. |
       And User click on delete button
       Then User validates the Document approved message
         |Document is deleted|

@@ -596,6 +596,41 @@ public class DocumentFrameworkPageObject extends PageObject {
         }
     }
 
+    public void provideEnforcementruleforamenddoctype(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", forNewDocument_immediateRadio);
+            if (dataTable.get("For new document").equalsIgnoreCase(forNewDocument_immediateRadio.getText())) {
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
+                Assert.assertTrue(forNewDocument_immediateRadio.isVisible());
+                forNewDocument_immediateRadio.waitUntilClickable().click();
+            } else if (dataTable.get("For new document").equalsIgnoreCase(fornewdocument_ScheduleRadio.getText())) {
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
+                Assert.assertTrue(fornewdocument_ScheduleRadio.isVisible());
+                fornewdocument_ScheduleRadio.waitUntilClickable().click();
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
+                Assert.assertTrue(valuefor_fornewdocument_Schedule.isVisible());
+                valuefor_fornewdocument_Schedule.waitUntilClickable().click();
+                valuefor_fornewdocument_Schedule.clear();
+                if (dataTable.get("value").equalsIgnoreCase("random")) {
+                    withAction().moveToElement(valuefor_fornewdocument_Schedule).sendKeys(generateRandomInteger() + "").build().perform();
+                } else {
+                    withAction().moveToElement(valuefor_fornewdocument_Schedule).sendKeys(dataTable.get("value")).build().perform();
+                }
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
+                Assert.assertTrue(Durationfor_fornewdocument_Schedule.isVisible());
+                Durationfor_fornewdocument_Schedule.waitUntilClickable().click();
+//                   Durationfor_fornewdocument_Schedule.clear();
+                withAction().moveToElement(Durationfor_fornewdocument_Schedule).sendKeys(dataTable.get("Duration")).pause(Duration.ofSeconds(3)).sendKeys(Keys.DOWN, Keys.ENTER).build().perform();
+            }
+        } catch (Exception e) {
+            log.error("unable to provide Enforcement rule for new document" + e);
+            Assert.fail();
+        }
+    }
+
     public void provideEnforcementrulesforamendment(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable_map = data.get(0);

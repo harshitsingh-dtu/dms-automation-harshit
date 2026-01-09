@@ -43,8 +43,8 @@ Scenario: Validate General Terms date on associated DN
     And User clicks on General Terms Tab
     Then User validates the Date values for General Terms in Document
       | Date                      | Value         |
-      | Master Agreement ISDA     |2025-12-20     |
-      | Master Agreement Give-Up  |2025-12-31     |
+      | Master Agreement ISDA     |12/20/2025     |
+      | Master Agreement Give-Up  |12/31/2025     |
 
   @TC=7094 @TC=6741 @TC=6889 @TC=6850 @TC=6854 @TC=7120
   Scenario: User edits a DocumentFramework and makes in in-approval state
@@ -105,6 +105,9 @@ Scenario: Validate General Terms date on associated DN
       |Client-1 Legal Entity Name    |3G Fund, L.P.       |
       |Document Status               |Draft               |
     Then User clicks on edit icon
+    Then User will Drag participants and arrange them in approval sequence correspondence to their document action
+      |Participants      |Document_Action           |Approval_sequence|
+      |Prime Broker - 1  |Edit Approval Workflow    |1                |
     Then User validates the data in approval Workflow
       |Participants      |Document_Action           |Approval_sequence|
       |Prime Broker - 1  |Edit Approval Workflow    |1                |
@@ -115,8 +118,8 @@ Scenario: Validate General Terms date on associated DN
     And User clicks on General Terms Tab
     Then User validates the Date values for General Terms in Document
       | Date                      | Value         |
-      | Master Agreement ISDA     |2025-12-20     |
-      | Master Agreement Give-Up  |2025-12-31     |
+      | Master Agreement ISDA     |12/20/2025     |
+      | Master Agreement Give-Up  |12/31/2025     |
     Then User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
     And User validate the error message for DN operations prohibited

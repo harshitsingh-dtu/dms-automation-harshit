@@ -39,6 +39,9 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
       | Business Days   |
     And User clicks on Add Auth Line
     Then User clicks on Next button
+    Then User deletes the limit Lines in DF
+#      | Calculation Type|Netting Type | Bullion trades| Delta |Product Family |
+#      | NOP             |Greater L/S  | Exclude Metals|  NO   | Cash          |
     * User will input Calculation Type
       | Calculation Type |
       | NOP              |
@@ -56,6 +59,7 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
     Then User clicks on Add Limit button
     And User clicks on Next button
     Then User Final Preview & Submit the Document
+#    Then User clicks on ignore button for name change
     Then User validates Scope change Preview tab is visible
     Then User validates Auth Scope tab should be disabled in Scope Change Preview tab
     Then User clicks on Limit Scope in Scope Change Preview Tab

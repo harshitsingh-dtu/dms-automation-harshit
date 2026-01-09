@@ -218,6 +218,7 @@ public class QueryBuilderColumnsPageObject extends PageObject {
         }
     }
     public void ClientFund(){
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",FundCount);
         FundCount.waitUntilClickable();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         FundCount.click();
