@@ -292,13 +292,10 @@ public class ApiIntegrationPageObject extends PageObject {
     public Response generalTerms_DN(String docID,String docVersionID) throws IOException {
         try {
             String url = GENERIC_DOCUMENT+docID+"?versionId="+docVersionID+"&userId=undefined";
-            System.out.println("URL: " + url);
-            String token = generateAuthToken();
-            System.out.println("Generated Token: " + token);
             Request request = new Request.Builder()
                     .url(url)
                     .put(getAPIBody("src/test/java/resources/DN_GeneralTerms.json"))
-                    .addHeader("Authorization", "Bearer "+token)  // Add header
+                    .addHeader("Authorization", "Bearer "+generateAuthToken())  // Add header
                     .addHeader("Content-Type", "application/json")  // Add another header
 //                    .addHeader("Userroles", USER_ROLES)
 //                    .addHeader("Cookie", getCookies())

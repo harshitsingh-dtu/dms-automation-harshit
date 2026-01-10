@@ -30,25 +30,15 @@ Feature: Validating Bullion Trades & Volatility Swap (Dataset is getting created
   @TC=6258 @TC=6249 @TC=6250 @TC=6251 @TC=6258 @TC=6232 @TC=6772 @TC=6773
   Scenario: Validate preview/view as pdf of Bullion products & currency/currency pair for DN or 4 Ways doc type.
     Given User is on the all document screen
-    Then User clicks on Create New Document
-    Then User select document type,acting as
-      | Document Type | Acting As |
-      | DN            | PB        |
-    And User select the LEIs
-      |Prime Broker 1   |OSTTRA INDIA SERVICES PRIVATE LIMITED           |
-      |EB 1             |CITIGROUP INC.           |
-      |Client 1         |Turun Seudun Rengas ja Tarvike Oy           |
-    Then User clicks on Next button
-    And User is able to see approval workflow tab
-#    And user will select Column Values on Document listing screen
-#      |Column Name                   |value                |
-#      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
-#      |EB-1 Legal Entity Name        |CITIGROUP INC.       |
-#      |Client-1 Legal Entity Name    |CITIGROUP INC.       |
-#    Then User clicks on edit icon
-#    Then User validates the document version ID on Edit screen
-#      |Document Version ID|
-#      | DN-|
+    And user will select Column Values on Document listing screen
+      |Column Name                   |value                |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
+      |EB-1 Legal Entity Name        |CITIGROUP INC.       |
+      |Client-1 Legal Entity Name    |CITIGROUP INC.       |
+    Then User clicks on edit icon
+    Then User validates the document version ID on Edit screen
+      |Document Version ID|
+      | DN-|
     And User clicks on Auth Scope Tab
     Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family | Product |
@@ -90,7 +80,7 @@ Feature: Validating Bullion Trades & Volatility Swap (Dataset is getting created
       |Document Type          |=       |DN              |AND|
       |PB-1 Legal Entity Name |=       |OSTTRA INDIA SERVICES PRIVATE LIMITED           |AND|
       |EB-1 Legal Entity Name |=       |CITIGROUP INC.  |And|
-      |Client-1 Legal Entity Name |=       |Turun Seudun Rengas ja Tarvike Oy  |null|
+      |Client-1 Legal Entity Name |=       |CITIGROUP INC.  |null|
     Then User clicks on Apply
     Then User validates the DN document on listing screen
     Then User clicks on Preview of DF
