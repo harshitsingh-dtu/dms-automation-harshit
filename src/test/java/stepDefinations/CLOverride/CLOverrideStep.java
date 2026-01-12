@@ -145,8 +145,14 @@ public class CLOverrideStep extends PageObject {
     public void user_verifies_maximin_length_of_IDS () {
         CLOverridePageObject.checkMaximumLength();
     }
+
     @Then("User validates column Lei, Legal Entity Name and Action columns are present")
     public void verifyColumnsOnClOverrideScreen () {
-        CLOverridePageObject.getLei_Table_header().shouldBeVisible();
+        CLOverridePageObject.validateTableHeaders();
+    }
+
+    @And("User validates column Organisation Id and name, active users, total users")
+    public void verifyColumnsOnUpdateScreen () {
+        CLOverridePageObject.validateUpdateScreenColumnHeaders();
     }
 }

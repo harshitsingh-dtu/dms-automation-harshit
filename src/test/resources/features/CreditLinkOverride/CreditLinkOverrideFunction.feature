@@ -99,3 +99,9 @@ Feature: Validating Creditlink Override Functionality
       Scenario: To validate columns and buttons over the CL Override Screen
         Given User is on the CL override screen
         Then User validates column Lei, Legal Entity Name and Action columns are present
+        And User searches for the LEI in the search bar
+          | update screen search lei       |
+          | ABC ARBITRAGE ASSET MANAGEMENT |
+        Then User clicks on update button
+        And User validates column Organisation Id and name, active users, total users
+        Then User clicks on Cancel button

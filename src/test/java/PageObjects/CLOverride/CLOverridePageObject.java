@@ -58,8 +58,21 @@ public class CLOverridePageObject extends PageObject {
     private WebElementFacade CL_OverrideUpdatedByFirstRow;
     @FindBy(xpath = "//li[span[text()='PB Override ID']]")
     private WebElementFacade CL_OverrideEventChangesFirstRow;
-    @FindBy(xpath = "(//th//div[text()='LEI']")
+    @FindBy(xpath = "(//th//div[text()='LEI'])")
     private WebElementFacade Lei_Table_header;
+    @FindBy(xpath = "(//th//div[text()='Legal Entity Name'])")
+    private WebElementFacade LeiName_Table_header;
+    @FindBy(xpath = "(//th//div[text()='Action'])")
+    private WebElementFacade Action_Table_header;
+    @FindBy(xpath = "//div[@class='info-head' and text()='Organisation id']")
+    private WebElementFacade Org_id_header;
+    @FindBy(xpath = "//div[@class='info-head' and text()='Organisation name']")
+    private WebElementFacade Org_name_header;
+    @FindBy(xpath = "//div[@class='info-head' and text()='Active users']")
+    private WebElementFacade Active_user_header;
+    @FindBy(xpath = "//div[@class='info-head' and text()='Total users']")
+    private WebElementFacade Total_user_header;
+
 
 
     public void selectDocType(DataTable table) {
@@ -219,5 +232,16 @@ public class CLOverridePageObject extends PageObject {
         PB_Override_Box.sendKeys(stringlength);
         String actualValuePB = PB_Override_Box.getAttribute("value");
         Assert.assertEquals("Field allowed > 100 characters!", 100, actualValuePB.length());
+    }
+    public void validateTableHeaders() {
+        Lei_Table_header.shouldBeVisible();
+        LeiName_Table_header.shouldBeVisible();
+        Action_Table_header.shouldBeVisible();
+    }
+    public void validateUpdateScreenColumnHeaders() {
+        Org_id_header.shouldBeVisible();
+        Org_name_header.shouldBeVisible();
+        Active_user_header.shouldBeVisible();
+        Total_user_header.shouldBeVisible();
     }
 }
