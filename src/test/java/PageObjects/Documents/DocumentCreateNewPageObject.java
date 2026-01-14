@@ -505,8 +505,6 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade CommitButton;
     @FindBy(xpath = "//div[@class ='auth-tenure undefined']//div[2]")
     private List<WebElementFacade> TenorValues;
-    @FindBy(xpath = "(//table[@class='csm_standard_table undefined'])/tbody/tr/td[contains(text(), '$')]")
-    private List<WebElementFacade> limitValue;
     @FindBy(xpath = "//button[contains(text(),'Submit For Approval')]")
     private WebElementFacade SubmitForApprovalButton;
     @FindBy(xpath = "//button[contains(text(),'Submit for approval')]")
@@ -2231,38 +2229,6 @@ public class DocumentCreateNewPageObject extends PageObject {
             }
         }
     }
-
-    public boolean validateLimitValueData(DataTable table) {
-        boolean overallResult = true;
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        for (Map<String, String> rowData : data) {
-            if (rowData.containsKey("Limit value")) {
-                String expectedValue = rowData.get("Limit value").trim();
-                boolean isValueFound = false;
-                String dynamicXpath = "//table[@class='csm_standard_table undefined']/tbody/tr/td[contains(text(), '$') and contains(., '" + expectedValue + "')]";
-                int maxRetries = 10;
-                for (int i = 0; i < maxRetries; i++) {
-                    List<WebElementFacade> elements = findAll(By.xpath(dynamicXpath));
-                    if (!elements.isEmpty() && elements.get(0).isVisible()) {
-                        WebElementFacade targetElement = elements.get(0);
-                        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({behavior: 'auto', block: 'center', inline: 'center'});", targetElement);
-
-                        System.out.println("Found Limit Value: " + expectedValue);
-                        isValueFound = true;
-                        break;
-                    }
-                    System.out.println("Searching for '" + expectedValue + "'... Scrolling down (Attempt " + (i + 1) + "/" + maxRetries + ")");
-                    withAction().sendKeys(Keys.PAGE_DOWN).pause(Duration.ofSeconds(1)).build().perform();
-                }
-                if (!isValueFound) {
-                    System.out.println("FAILED: Could not find Limit Value '" + expectedValue + "' after " + maxRetries + " scrolls.");
-                    overallResult = false;
-                }
-            }
-        }
-        return overallResult;
-    }
-
 
     public void captureDocumentVersionID() {
         String versionText = createDocVersionID.getText().trim();
