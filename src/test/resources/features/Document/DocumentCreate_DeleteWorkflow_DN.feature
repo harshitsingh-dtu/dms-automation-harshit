@@ -94,6 +94,15 @@ Feature: Workflow for Delete Document
   @TC=7026 @TC=6827 @TC=6228 @TC=6830 @TC=2688 @TC=6815 @TC=6979 @TC=6766
   Scenario: Validate created on(Local time) and created on (UTC time) filters and toast message when Limit scope is empty
     Given User will go to Document screen
+    When User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name    |
+      | Created On (Local Time)  |
+      | Created On (UTC Time)    |
+      | PB-1 Legal Entity Name    |
+      | EB-1 Legal Entity Name  |
+      | Client-1 Legal Entity Name    |
+      | Document Status    |
     And user will select Column Values on Document listing screen
       |Column Name                   |value                            |
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                            |
@@ -213,15 +222,15 @@ Feature: Workflow for Delete Document
      Then User clicks on submit for approval button
      Then User validates the message
        |The following functionality is not supported in CreditLink|
-#     Then User validates the message
-#       |NOP and DSL calculations are based on forward rates (defaults to spot).|
-#   Then User clicks on submit for approval button
-#     Then User validates the message
-#       |Currency authorization for exotic options.|
-#     Then User validates the message
-#       |Bullion products are considered as regular FX products for credit calculations.|
-#   Then Users click on Commit button on the following functionality is not supported pop-up
-#     Then User clicks on Cancel button
+     Then User validates the message
+       |NOP and DSL calculations are based on forward rates (defaults to spot).|
+   Then User clicks on submit for approval button
+     Then User validates the message
+       |Currency authorization for exotic options.|
+     Then User validates the message
+       |Bullion products are considered as regular FX products for credit calculations.|
+   Then Users click on Commit button on the following functionality is not supported pop-up
+     Then User clicks on Cancel button
      And Users click on Commit button on the following functionality is not supported pop-up
      Then User validates the Document approved message
        |Document is Approved|
