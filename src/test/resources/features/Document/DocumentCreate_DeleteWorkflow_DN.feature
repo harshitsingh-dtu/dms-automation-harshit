@@ -115,10 +115,10 @@ Feature: Workflow for Delete Document
       | Asset Class | Product Family | Product |
       | FX          | Cash           | Spot |
     And User clicks on Add Auth Line
-#    Then User Validates Other lines should be greyed out
-#      | Asset Class | Product Family | Product |
-#      | FX          | Cash           | Spot    |
-#    Then User validate Add Auth Line is disabled
+    Then User Validates Other lines should be greyed out
+      | Asset Class | Product Family | Product |
+      | FX          | Cash           | Spot    |
+    Then User validate Add Auth Line is disabled
     Then User enables all Auth Lines
     Then User clicks on Auth Scope Tab
     Then User Add Asset Class, Product Family, Product to the Auth Scope

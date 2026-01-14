@@ -42,7 +42,7 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     private WebElementFacade organisation;
     @FindBy(xpath = "//input[@placeholder=\"Select Doc Type\"]")
     private WebElementFacade doctype;
-    @FindBy(xpath = "//button[text()=\"Approval workflow\"]")//button[text()='Approval Workflow']
+    @FindBy(xpath = "//button[text()=\"Approval workflow\"]")
     private WebElementFacade approvalWorkflow_btn;
 
     @FindBy(xpath = "//button[text()='Approval Workflow']")
@@ -247,14 +247,9 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         approvalWorkflow_btn4W.waitUntilPresent();
         act.dragAndDrop(PB1_participant, approvalSeq1);
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-//        next_btn.waitUntilVisible().click();
-//        withAction().pause(Duration.ofSeconds(2)).build().perform();
-//        approvalWorkflow_btn4W.waitUntilPresent();
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", RemoveCurrencyText);
         act.dragAndDrop(PB1_participant, approvalSeq1RemoveCurrency);
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-//        next_btn.waitUntilVisible().click();
-//        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 
     public void dragToApprovalSeq2() {

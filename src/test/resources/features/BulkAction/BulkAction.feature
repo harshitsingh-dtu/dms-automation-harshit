@@ -3,31 +3,6 @@
 Feature: Bulk Action Approved
 
 Scenario: User is able to approve the documents through Bulk Action
-#  Given User is on Document Page
-#Given User is on create new approval group screen
-#When User generates unique the group name,organization name,LEI's,org type
-#| group name | organisation name   | doc type | LEI's          | org type |
-#|Automation_BAAG_with_User_| OSTTRA INDIA SERVICES PRIVATE LIMITED       | 4 Way    | THE MOYRA BRUCE FAMILY TRUST | PB       |
-#Then clicks on next
-#And user is redirected to second screen for new approval screen
-#And User will search for the users to be added and add them
-#|user|
-#|hsbc.test1@testsso.osttra.com|
-#And  User will submit the changes after adding users to the approval group
-#Then user navigates to approval matrix screen
-#Given user is on approval matrix listing screen
-#When user searches for a approval matrix and validates the results
-#|approval matrix |LEI name  |org type filter|doc type filter|
-#|OSTTRA INDIA SERVICES PRIVATE LIMITED           |THE MOYRA BRUCE FAMILY TRUST |PB             |4 Way          |
-#Then user clicks on the update button
-#And user validates the update approval matrix screen
-Then user will select document action and update the approval groups in approval matrix
-| Document Action   | approval groups                | Approval Sequence |
-| New Document      | Automation_BAAG_with_User_| 1                 |
-| Remove Currency   | Automation_BAAG_with_User_| 1                 |
-#And user will submit
-#And user will click on Submit button of confirmation pop-up
-#And user validates the approval matrix screen
 Given User is on Document Page
 Then User clicks on Create New Document
 Then User select document type,acting as
@@ -49,7 +24,7 @@ Then User Add Asset Class, Product Family, Product to the Auth Scope
 | Asset Class | Product Family | Product |
 | FX          | Volatility | Volatility Swap |
 And User adds Currencies
-#    And User enables Tenor
+#And User enables Tenor
 * User will input Auth Tenor value
 | Auth Value |
 | 3          |
@@ -105,36 +80,9 @@ Then User validates the document version ID and compares both the ids
 And User validates the Batch status
   And User refreshes the browser on Batch Details Screen
 And User validates the Processed Batch status
-#And User validates Limit Value in Document Preview
-#| Limit value            |
-#| 14 |
-#And user searches for Document ID and validate the latest version
 
 
 Scenario: User is able to reject the documents through Bulk Action
-#Given User is on create new approval group screen
-#When User generates unique the group name,organization name,LEI's,org type
-#| group name | organisation name   | doc type | LEI's          | org type |
-#|Automation_BAAG_with_User_| OSTTRA INDIA SERVICES PRIVATE LIMITED       | 4 Way    | 121 WACKER, LLC | PB       |
-#Then clicks on next
-#And user is redirected to second screen for new approval screen
-#And User will search for the users to be added and add them
-#|user|
-#|hsbc.test1@testsso.osttra.com|
-#And  User will submit the changes after adding users to the approval group
-#And user navigates to approval matrix screen
-#When user searches for a approval matrix and validates the results
-#|approval matrix |LEI name  |org type filter|doc type filter|
-#|OSTTRA INDIA SERVICES PRIVATE LIMITED           |121 WACKER, LLC |PB             |4 Way          |
-#Then user clicks on the update button
-#And user validates the update approval matrix screen
-#Then user will select document action and update the approval groups in approval matrix
-#| Document Action   | approval groups                | Approval Sequence |
-#| New Document      | Automation_BAAG_with_User_| 1                 |
-#| Remove Currency   | Automation_BAAG_with_User_| 1                 |
-#And user will submit
-#And user will click on Submit button of confirmation pop-up
-#And user validates the approval matrix screen
 Given User is on Document Page
 Then User clicks on Create New Document
 Then User select document type,acting as
@@ -208,11 +156,10 @@ And User selects initiator by LEI and clicks on View Details Button
 | Approval Group |
 |121 WACKER, LLC|
 Then User validates the document version ID and compares both the ids
-#And User validates the Batch status
+And User validates the Batch status
 And User refreshes the browser on Batch Details Screen
 And User validates the Processed Batch status
 
-# will fail
 Scenario: User is able to edit the limit through Bulk Action
 Given User is on Document Page
 Then User clicks on Bulk Action button

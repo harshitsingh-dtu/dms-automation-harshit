@@ -112,13 +112,8 @@ public class DMS_2495PageObject extends PageObject {
 
     public void validateBatchStatus(){
         try {
-//            initiator_search.waitUntilClickable();
-//            initiator_search.click();
-//            Assert.assertTrue(getBulk_request_screenverify().isVisible());
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             Assert.assertTrue(batchStatus_Submitted.getText().trim().equalsIgnoreCase("Submitted"));
-//            Assert.assertTrue(batchStatus_Completed.getText().trim().equalsIgnoreCase("Completed"));
-//            act.pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.error("Not able to interact with search bar"+e);
             Assert.fail();
@@ -127,13 +122,8 @@ public class DMS_2495PageObject extends PageObject {
 
     public void validateProcessedBatchStatus(){
         try {
-//            initiator_search.waitUntilClickable();
-//            initiator_search.click();
-//            Assert.assertTrue(getBulk_request_screenverify().isVisible());
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             Assert.assertTrue(batchStatus_Processed.getText().trim().equalsIgnoreCase("Processed"));
-//            Assert.assertTrue(batchStatus_Completed.getText().trim().equalsIgnoreCase("Completed"));
-//            act.pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.error("Not able to interact with search bar"+e);
             Assert.fail();
