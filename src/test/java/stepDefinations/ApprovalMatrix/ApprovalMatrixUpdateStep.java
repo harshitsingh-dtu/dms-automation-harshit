@@ -65,6 +65,16 @@ public class ApprovalMatrixUpdateStep extends PageObject {
         approvalMatrixUpdatePageObject.DocumentActionandapprovalgroup(table);
     }
 
+    @Then("user will select document action and update the approval groups")
+    public void user_will_select_document_action_and_update_the_approval_groups(DataTable table){
+        approvalMatrixUpdatePageObject.DocumentActionandapprovalgroupUpdate(table);
+    }
+
+    @Then("user will select document action and update the approval groups in approval matrix")
+    public void user_will_select_document_action_and_update_the_approval_groups_in_approval_matrix(DataTable table){
+        approvalMatrixUpdatePageObject.DocumentActionandapprovalgroupUpdateAgain(table);
+    }
+
     @And("user reaches on the update screen of the approval matrix")
     public void user_reaches_on_the_update_screen_of_the_approval_matrix() {
         Assert.assertTrue(approvalMatrixUpdatePageObject.getUpdate_approval_matrix_header_text().isVisible());
