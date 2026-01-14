@@ -259,8 +259,6 @@ public class DocumentCreateNewPageObject extends PageObject {
     private List<WebElementFacade> DocumentsWithValueAsTrue;
     @FindBy(xpath = "//span[text()='False']")
     private List<WebElementFacade> DocumentsWithValueAsFalse;
-    @FindBy(xpath = "//div[@class='content-label']")
-    private WebElementFacade createDocVersionID;
     @FindBy(xpath = "//button[@class='version-link']")
     private WebElementFacade bulkApproveVersionId;
     @FindBy(xpath = "(//table[@class='csm_standard_table undefined'])/tbody/tr/td[contains(text(), '$')]")
@@ -417,8 +415,6 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade docVersionID;
     @FindBy(xpath = "//div[@class='content-label']")
     private WebElementFacade createDocVersionID;
-    @FindBy(xpath = "//button[@class='version-link']")
-    private WebElementFacade bulkApproveVersionId;
     @FindBy(xpath = "//div[@class='content-label']")//table[@class='doc-table']//button[@class='link'][1]//div[@class='content-label']
     private WebElementFacade docVersionID_Edit;//table[@class='doc-table']//button[@class='link'][1]
     @FindBy(xpath = "//td[contains(text(),'DN-')]")
@@ -2235,68 +2231,6 @@ public class DocumentCreateNewPageObject extends PageObject {
             }
         }
     }
-
-    public boolean validateDocumentData(DataTable table) {
-        boolean overallResult = true;
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        for (Map<String, String> rowData : data) {
-            String targetXpath = "";
-            String valueToLog = "";
-            if (rowData.containsKey("Limit value")) {
-                String val = rowData.get("Limit value").trim();
-                targetXpath = "//table[@class='csm_standard_table undefined']/tbody/tr/td[contains(text(), '$') and contains(., '" + val + "')]";
-                valueToLog = "Limit Value: " + val;
-
-            } else if (rowData.containsKey("Product")) {
-                String val = rowData.get("Product");
-                String[] splitValues = val.split(" ");
-                if (splitValues.length > 2) {
-                    targetXpath = "//*[contains(text(),'" + splitValues[2] + "')]";
-                    valueToLog = "Product: " + splitValues[2];
-                } else {
-                    System.out.println("⚠️ Skipping Product (format unexpected): " + val);
-                    overallResult = false;
-                    continue;
-                }
-
-            } else if (rowData.containsKey("Currencies")) {
-                String val = rowData.get("Currencies");
-                targetXpath = "//*[@class ='currencies' and contains(text(),'" + val + "')]";
-                valueToLog = "Currency: " + val;
-
-            } else if (rowData.containsKey("Tenor")) {
-                String val = rowData.get("Tenor");
-                targetXpath = "//*[contains(text(),'" + val + "')]";
-                valueToLog = "Tenor: " + val;
-            }
-            if (!targetXpath.isEmpty()) {
-                boolean isFound = false;
-                int maxRetries = 10;
-
-                for (int i = 0; i < maxRetries; i++) {
-                    List<WebElementFacade> elements = findAll(By.xpath(targetXpath));
-                    if (!elements.isEmpty() && elements.get(0).isVisible()) {
-                        WebElementFacade element = elements.get(0);
-                        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({behavior: 'auto', block: 'center', inline: 'center'});", element);
-                        withAction().pause(Duration.ofMillis(300)).build().perform();
-
-                        System.out.println("✅ Found " + valueToLog);
-                        isFound = true;
-                        break;
-                    }
-                    System.out.println("Searching for " + valueToLog + "... Scrolling down (Attempt " + (i + 1) + ")");
-                    withAction().sendKeys(Keys.PAGE_DOWN).pause(Duration.ofSeconds(1)).build().perform();
-                }
-                if (!isFound) {
-                    System.out.println("FAILED to find: " + valueToLog);
-                    overallResult = false;
-                }
-            }
-        }
-
-        return overallResult;
-    }
-
 
     public boolean validateLimitValueData(DataTable table) {
         boolean overallResult = true;
