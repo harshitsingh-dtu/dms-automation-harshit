@@ -51,17 +51,19 @@ public class CLOverrideStep extends PageObject {
 
     @Then("User Enter the text PB Column")
     public void enterTextInPBInput() {
-        CLOverridePageObject.enterTextInPBInput("PB_OVERRIDE");
+        CLOverridePageObject.enterTextInPBInput();
     }
-
     @Then("User Enters the text EB Column")
     public void enterTextInEB() {
-        CLOverridePageObject.enterTextInEB("EB_OVERRIDE");
+        CLOverridePageObject.enterTextInEB();
     }
-
     @Then("User Enters the text Client Column")
     public void enterTextInClient() {
-        CLOverridePageObject.enterTextInClient("CLIENT_OVERRIDE");
+        CLOverridePageObject.enterTextInClient();
+    }
+    @Then("User Enters the text Client Column for 4 Way")
+    public void enterTextInClientFor4Way() {
+        CLOverridePageObject.enterTextInClientFor4Way();
     }
 
     @Given("User clicks on Save button for PB Override")
@@ -129,7 +131,7 @@ public class CLOverrideStep extends PageObject {
     public void user_remove_the_OverrideID_from_inputBoxes_if_not_empty() {
         CLOverridePageObject.removeTextInPB();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
-        CLOverridePageObject.removeTextInClient();
+        CLOverridePageObject.removeTextInClientFor4way();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
 
@@ -154,5 +156,24 @@ public class CLOverrideStep extends PageObject {
     @And("User validates column Organisation Id and name, active users, total users")
     public void verifyColumnsOnUpdateScreen () {
         CLOverridePageObject.validateUpdateScreenColumnHeaders();
+    }
+    @Then("User clicks on cross button")
+    public void crossButtonOnAuditScreenForCLOverride () {
+        CLOverridePageObject.closeHistorySidebar();
+    }
+
+    @Then("User validates, it is Organisation information screen showing")
+    public void validatesOrganisationInformation () {
+        CLOverridePageObject.validateOrganisationInformationVisible();
+    }
+
+    @Then("User verifies the following roles are present on the profile screen")
+    public void user_verifies_roles(DataTable table) {
+        // Convert DataTable to a List of Strings
+        List<String> requiredRoles = table.asList(String.class);
+
+        // Assert that the verification method returns true
+        Assert.assertTrue("One or more required roles were not found on the profile screen!",
+                CLOverridePageObject.verifyRequiredRoles(requiredRoles));
     }
 }

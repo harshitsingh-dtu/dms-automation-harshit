@@ -630,6 +630,10 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_will_input_limit_value(DataTable table) {
         documentCreateNewPageObject.clickSelectLimitValue(table);
     }
+    @Then("User will input Limit Value on Edit Limit screen")
+    public void user_will_input_limit_value_on_edit_limit_screen(DataTable table) {
+        documentCreateNewPageObject.clickSelectLimitValueForEditLimit(table);
+    }
     @Then("User will edit Limit Value in Edit Limit Action")
     public void user_edit_limit_value(List<String> limitValue) {
         withAction().pause(Duration.ofSeconds(2)).build().perform();

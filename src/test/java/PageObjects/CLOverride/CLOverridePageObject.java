@@ -1,6 +1,9 @@
 package PageObjects.CLOverride;
 
 import Utilities.ConfigFileReader;
+
+import java.security.SecureRandom;
+
 import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;
 import lombok.Data;
@@ -72,8 +75,12 @@ public class CLOverridePageObject extends PageObject {
     private WebElementFacade Active_user_header;
     @FindBy(xpath = "//div[@class='info-head' and text()='Total users']")
     private WebElementFacade Total_user_header;
-
-
+    @FindBy(xpath = "//*[local-name()='svg' and @class='close-icon']")
+    private WebElementFacade closeHistory_btn;
+    @FindBy(xpath = "//div[@class='content-label' and text()='Organisation information']")
+    private WebElementFacade organisationInformation_label;
+    @FindBy(xpath = "//div[div[text()='Roles']]/h4")
+    private WebElementFacade rolesTextElement;
 
     public void selectDocType(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -104,24 +111,40 @@ public class CLOverridePageObject extends PageObject {
         getJavascriptExecutorFacade().executeScript("arguments[0].click();", hoveredOption);
 
     }
-    public String getCurrentTimeStamp()
-        {
-            Calendar cal = Calendar.getInstance();
-            SimpleDateFormat dateFormat = new SimpleDateFormat("d MMMM yyyy HH");
-            return dateFormat.format(cal.getTime());
-        }
+
+    public String getCurrentTimeStamp() {
+        Calendar cal = Calendar.getInstance();
+        SimpleDateFormat dateFormat = new SimpleDateFormat("d MMMM yyyy HH");
+        return dateFormat.format(cal.getTime());
+    }
+
     public void enterTextInPB(String text) {
         //generating a unique name
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",PB_Override_Box);
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", PB_Override_Box);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         if (Clear_textBox.isCurrentlyVisible()) {
             Clear_textBox.click();
         }
-        withAction().moveToElement(PB_Override_Box).click().sendKeys(text+" "+getCurrentTimeStamp()).build().perform();
+        withAction().moveToElement(PB_Override_Box).click().sendKeys(text + " " + getCurrentTimeStamp()).build().perform();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
 
     }
-    public void enterTextInPBInput(String text) {
+
+    public String getRandomText(int maxLength) {
+        String characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+        SecureRandom random = new SecureRandom();
+        StringBuilder sb = new StringBuilder();
+
+        int length = random.nextInt(maxLength) + 1;
+        for (int i = 0; i < length; i++) {
+            sb.append(characters.charAt(random.nextInt(characters.length())));
+        }
+        return sb.toString();
+    }
+
+    public void enterTextInPBInput() {
+        String randomText = getRandomText(10);
+
         getJavascriptExecutorFacade().executeScript(
                 "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",
                 PB_Override_Box
@@ -129,13 +152,16 @@ public class CLOverridePageObject extends PageObject {
         withAction()
                 .moveToElement(PB_Override_Box)
                 .click()
-                .sendKeys(text + " " + getCurrentTimeStamp())
+                .sendKeys(randomText)
                 .build()
                 .perform();
 
         withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
-    public void enterTextInEB(String text) {
+
+    public void enterTextInEB() {
+        String randomText = getRandomText(10);
+
         getJavascriptExecutorFacade().executeScript(
                 "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",
                 EB_Override_Box
@@ -143,12 +169,16 @@ public class CLOverridePageObject extends PageObject {
         withAction()
                 .moveToElement(EB_Override_Box)
                 .click()
-                .sendKeys(text + " " + getCurrentTimeStamp())
+                .sendKeys(randomText)
                 .build()
                 .perform();
+
         withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
-    public void enterTextInClient(String text) {
+
+    public void enterTextInClient() {
+        String randomText = getRandomText(10);
+
         getJavascriptExecutorFacade().executeScript(
                 "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",
                 Client_Override_Box
@@ -156,30 +186,54 @@ public class CLOverridePageObject extends PageObject {
         withAction()
                 .moveToElement(Client_Override_Box)
                 .click()
-                .sendKeys(text + " " + getCurrentTimeStamp())
+                .sendKeys(randomText)
                 .build()
                 .perform();
+
         withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
+    public void enterTextInClientFor4Way() {
+        String randomText = getRandomText(10);
+
+        getJavascriptExecutorFacade().executeScript(
+                "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",
+                Client_Override_Box2
+        );
+        withAction()
+                .moveToElement(Client_Override_Box2)
+                .click()
+                .sendKeys(randomText)
+                .build()
+                .perform();
+
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+
     public void removeTextInPB() {
-        //generating a unique name
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",PB_Override_Box);
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", PB_Override_Box);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         if (Clear_textBox.isCurrentlyVisible()) {
             Clear_textBox.click();
         }
     }
+
     public void removeTextInEB() {
-        //generating a unique name
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",EB_Override_Box);
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", EB_Override_Box);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         if (Clear_textBox.isCurrentlyVisible()) {
             Clear_textBox.click();
         }
     }
+
     public void removeTextInClient() {
-        //generating a unique name
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",Client_Override_Box);
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", Client_Override_Box);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        if (Clear_textBox.isCurrentlyVisible()) {
+            Clear_textBox.click();
+        }
+    }
+    public void removeTextInClientFor4way() {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", Client_Override_Box2);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         if (Clear_textBox.isCurrentlyVisible()) {
             Clear_textBox.click();
@@ -191,7 +245,7 @@ public class CLOverridePageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable = data.get(0);
 
-        if(dataTable.get("Event Changes").contains("PB Override ID was Added")) {
+        if (dataTable.get("Event Changes").contains("PB Override ID was Added")) {
             //EventChanges
             String baseExpected = dataTable.get("Event Changes");
             int lastQuoteIndex = baseExpected.lastIndexOf("'");
@@ -204,8 +258,7 @@ public class CLOverridePageObject extends PageObject {
 
             // Returns true only if BOTH conditions are met
             return isUpdatedByCorrect && isEventChangesCorrect;
-        }
-        else {
+        } else {
             // Perform the checks
             boolean isUpdatedByCorrect = CL_OverrideUpdatedByFirstRow.getText().equalsIgnoreCase(dataTable.get("Updated By"));
             boolean isEventChangesCorrect = CL_OverrideEventChangesFirstRow.getText().equalsIgnoreCase(dataTable.get("Event Changes"));
@@ -222,26 +275,53 @@ public class CLOverridePageObject extends PageObject {
             return false;
         }
     }
-    public void checkMaximumLength (){
-            StringBuilder sb = new StringBuilder();
-            for (int i = 0; i < 101; i++) {
-                sb.append("A");
-            }
-            String stringlength = sb.toString();
+
+    public void checkMaximumLength() {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < 101; i++) {
+            sb.append("A");
+        }
+        String stringlength = sb.toString();
         PB_Override_Box.clear();
         PB_Override_Box.sendKeys(stringlength);
         String actualValuePB = PB_Override_Box.getAttribute("value");
         Assert.assertEquals("Field allowed > 100 characters!", 100, actualValuePB.length());
     }
+
     public void validateTableHeaders() {
         Lei_Table_header.shouldBeVisible();
         LeiName_Table_header.shouldBeVisible();
         Action_Table_header.shouldBeVisible();
     }
+
     public void validateUpdateScreenColumnHeaders() {
         Org_id_header.shouldBeVisible();
         Org_name_header.shouldBeVisible();
         Active_user_header.shouldBeVisible();
         Total_user_header.shouldBeVisible();
+    }
+
+    public void closeHistorySidebar() {
+        closeHistory_btn.waitUntilClickable().click();
+    }
+
+    public void validateOrganisationInformationVisible() {
+        organisationInformation_label.shouldBeVisible();
+    }
+    public boolean verifyRequiredRoles(List<String> requiredRoles) {
+        try {
+            String actualRoles = rolesTextElement.waitUntilVisible().getText();
+            for (String role : requiredRoles) {
+                if (!actualRoles.contains(role)) {
+                    log.error("Role missing: " + role);
+                    return false;
+                }
+            }
+            log.info("All required roles verified: " + requiredRoles);
+            return true;
+        } catch (Exception e) {
+            log.error("Unable to verify roles: " + e.getMessage());
+            return false;
+        }
     }
 }
