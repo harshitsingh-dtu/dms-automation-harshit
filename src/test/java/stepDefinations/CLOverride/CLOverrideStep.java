@@ -48,6 +48,10 @@ public class CLOverrideStep extends PageObject {
     public void enterTextInPB(String text) {
         CLOverridePageObject.enterTextInPB(text);
     }
+    @Then("User Enters the text only for PB Column")
+    public void enterTextInPBOnly(String text) {
+        CLOverridePageObject.enterTextInPBOnly(text);
+    }
 
     @Then("User Enter the text PB Column")
     public void enterTextInPBInput() {
@@ -97,6 +101,10 @@ public class CLOverrideStep extends PageObject {
     @Then("User Validates the data on Cl Override Audit history Screen")
     public void user_Validate_Audit_HistoryData(DataTable table) {
         Assert.assertTrue(CLOverridePageObject.ValidateDataInHistoryTab(table));
+    }
+    @Then("User Validates the all data on Cl Override Audit history Screen")
+    public void user_Validate_all_Audit_HistoryData(DataTable table) {
+        Assert.assertTrue(CLOverridePageObject.validateAuditHistoryData(table));
     }
 
     @Then("User removes the PB value")

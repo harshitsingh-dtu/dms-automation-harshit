@@ -129,6 +129,15 @@ public class CLOverridePageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
 
     }
+    public void enterTextInPBOnly(String text) {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", PB_Override_Box);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        if (Clear_textBox.isCurrentlyVisible()) {
+            Clear_textBox.click();
+        }
+        withAction().moveToElement(PB_Override_Box).click().sendKeys(text).build().perform();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
 
     public String getRandomText(int maxLength) {
         String characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
@@ -264,6 +273,19 @@ public class CLOverridePageObject extends PageObject {
             boolean isEventChangesCorrect = CL_OverrideEventChangesFirstRow.getText().equalsIgnoreCase(dataTable.get("Event Changes"));
             return isUpdatedByCorrect && isEventChangesCorrect;
         }
+    }
+    public boolean validateAuditHistoryData(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable = data.get(0);
+        String actualUpdatedBy = CL_OverrideUpdatedByFirstRow.waitUntilVisible().getText().trim();
+        String actualEventChanges = CL_OverrideEventChangesFirstRow.getText().trim();
+        String expectedUpdatedBy = dataTable.get("Updated By").trim();
+        String expectedEventChanges = dataTable.get("Event Changes").trim();
+        System.out.println("Audit Validation - Actual User: " + actualUpdatedBy + " | Expected: " + expectedUpdatedBy);
+        System.out.println("Audit Validation - Actual Event: " + actualEventChanges + " | Expected: " + expectedEventChanges);
+        boolean isUpdatedByCorrect = actualUpdatedBy.equalsIgnoreCase(expectedUpdatedBy);
+        boolean isEventChangesCorrect = actualEventChanges.equalsIgnoreCase(expectedEventChanges);
+        return isUpdatedByCorrect && isEventChangesCorrect;
     }
 
     public boolean validateSavedMessage(String errMessage) {

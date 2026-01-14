@@ -106,6 +106,7 @@ Feature: Validating Creditlink Override Functionality
     And User validates column Organisation Id and name, active users, total users
     Then User clicks on Cancel button
 
+#    TC-09, TC-10, TC-11 are partially automated as we cannot verify them in ODC through automation scripts
   @TC=09
   Scenario: Verify that User can create a document after updating Override Id
     Given User is on the CL override screen

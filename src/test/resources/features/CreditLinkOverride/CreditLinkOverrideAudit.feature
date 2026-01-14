@@ -26,30 +26,6 @@ Feature: Validating Audit History of Screens and Functionality
       | Updated By                    | Event Changes                         |
       | hsbc.test1@testsso.osttra.com | PB Override ID was Added as 'Testing' |
 
-  Scenario: Validate User can see amend the Override ID to the CreditLink Overrides
-    Given User is on the CL override screen
-    Then User validates the CL override Page
-    And User searches for the LEI in the search bar
-      | update screen search lei   |
-      | JP MORGAN DIVERSIFIED RISK |
-    Then User clicks on update button
-    Then User will select the Doc type for CL Overrride
-      | Doc Type |
-      | DN       |
-    Then User clicks on edit icon
-    Then User removes the PB value
-    Then User Enters the text PB Column
-      | TESTING |
-    Then User clicks on Save button for PB Override
-    Then User will click on Submit Button
-    Then User validates the message
-      | Data saved successfully |
-    Then User clicks on Audit button for CL Override
-    And User Validates the CL Override Audit history Screen
-    And User Validates the data on Cl Override Audit history Screen
-      | Updated By                    | Event Changes              |
-      | hsbc.test1@testsso.osttra.com | PB Override ID updated from 'Testing' to 'TESTING' |
-
   Scenario: Validate User can see removing the Override ID to the CreditLink Overrrides
     Given User is on the CL override screen
     Then User validates the CL override Page
@@ -72,17 +48,68 @@ Feature: Validating Audit History of Screens and Functionality
       | Updated By                    | Event Changes              |
       | hsbc.test1@testsso.osttra.com | PB Override ID was Removed |
 
-    Scenario: Validate the cross button on auditing screen
-      Given User is on the CL override screen
-      Then User validates the CL override Page
-      And User searches for the LEI in the search bar
-        | update screen search lei   |
-        | JP MORGAN DIVERSIFIED RISK |
-      Then User clicks on update button
-      Then User will select the Doc type for CL Overrride
-        | Doc Type |
-        | DN       |
-      Then User clicks on Audit button for CL Override
-      Then User clicks on cross button
-      Then User validates, it is Organisation information screen showing
+  Scenario: Validate the cross button on auditing screen
+    Given User is on the CL override screen
+    Then User validates the CL override Page
+    And User searches for the LEI in the search bar
+      | update screen search lei   |
+      | JP MORGAN DIVERSIFIED RISK |
+    Then User clicks on update button
+    Then User will select the Doc type for CL Overrride
+      | Doc Type |
+      | DN       |
+    Then User clicks on Audit button for CL Override
+    Then User clicks on cross button
+    Then User validates, it is Organisation information screen showing
 
+  Scenario: Validate add, update and delete functionality from the cl override audit screen
+    Given User is on the CL override screen
+    Then User validates the CL override Page
+    And User searches for the LEI in the search bar
+      | update screen search lei |
+      | 07 GALOIS                |
+    Then User clicks on update button
+    Then User will select the Doc type for CL Overrride
+      | Doc Type |
+      | DN       |
+    Then User clicks on edit icon
+    Then User Enters the text only for PB Column
+      | Testing |
+    Then User clicks on Save button for PB Override
+    Then User will click on Submit Button
+    Then User validates the message
+      | Data saved successfully |
+    Then User clicks on Audit button for CL Override
+    And User Validates the CL Override Audit history Screen
+    And User Validates the all data on Cl Override Audit history Screen
+      | Updated By                    | Event Changes                         |
+      | hsbc.test1@testsso.osttra.com | PB Override ID was Added as 'Testing' |
+    Then User clicks on cross button
+    Then User will select the Doc type for CL Overrride
+      | Doc Type |
+      | DN       |
+    Then User clicks on edit icon
+    Then User removes the PB value
+    Then User Enters the text only for PB Column
+      | TESTING |
+    Then User clicks on Save button for PB Override
+    Then User will click on Submit Button
+    Then User validates the message
+      | Data saved successfully |
+    Then User clicks on Audit button for CL Override
+    And User Validates the CL Override Audit history Screen
+    And User Validates the all data on Cl Override Audit history Screen
+      | Updated By                    | Event Changes                                      |
+      | hsbc.test1@testsso.osttra.com | PB Override ID updated from 'Testing' to 'TESTING' |
+    Then User clicks on cross button
+    Then User clicks on edit icon
+    Then User removes the PB value
+    Then User clicks on Save button for PB Override
+    Then User will click on Submit Button
+    Then User validates the message
+      | Data saved successfully |
+    Then User clicks on Audit button for CL Override
+    And User Validates the CL Override Audit history Screen
+    And User Validates the data on Cl Override Audit history Screen
+      | Updated By                    | Event Changes              |
+      | hsbc.test1@testsso.osttra.com | PB Override ID was Removed |
