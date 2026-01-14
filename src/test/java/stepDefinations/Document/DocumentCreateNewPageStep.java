@@ -117,6 +117,14 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(8)).build().perform();
         Assert.assertTrue(documentCreateNewPageObject.getTextboxDocumentTerms().isVisible());
     }
+
+    @And("User validates Legal Term renamed to Document terms")
+    public void Validate_LegalTerm_Renamedto_DocumntTerm()
+    {
+        withAction().pause(Duration.ofSeconds(8)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getDocumentTermsDocTemplate().isVisible());
+    }
+
     @And("User will be able to See all the Information like all dropdowns and buttons")
     public void user_will_be_able_to_see_all_the_information_like_all_dropdowns_and_buttons() {
         Assert.assertTrue(documentCreateNewPageObject.getLimitLineHeader().isVisible());
@@ -879,6 +887,12 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void Verify_renaming_to_document_terms_comparison() {
         documentCreateNewPageObject.CheckDocumentTermsComparison();
     }
+
+    @Then("Verify renaming of Legal term to document terms on View as PDF")
+    public void Verify_renaming_to_document_terms_on_view_as_pdf() {
+        documentCreateNewPageObject.CheckDocumentTermsOnViewAsPdf();
+    }
+
     @When("User on Final Preview & Submit tab of Document")
     public void user_on_final_preview_submit_tab_of_document() {
         documentCreateNewPageObject.PreviewAndSubmit();

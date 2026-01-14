@@ -64,7 +64,7 @@ Scenario: Verify select all is available in Product Family options for authorisa
       | Asset Class | Product Family        | Product       |
       | FX          | Select All            | Select All    |
     And Click on + Add currencies
-    And User will search for the currency and select them
+    And User will search for the currency and select them for DF AuthScreen
       |currency list|
       |AED|
       |CLF|
@@ -72,7 +72,6 @@ Scenario: Verify select all is available in Product Family options for authorisa
       |currency list|
       |aoa|
       |kES|
-    And User will click on submit
     And User clicks on Add Auth Line
     And User validates the Auth line is added
       | Asset Class | Product Family  | Product        |
