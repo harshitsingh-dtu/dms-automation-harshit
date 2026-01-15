@@ -36,23 +36,6 @@ Feature: Workflow for Delete Document
       |Client-1 Legal Entity Name    |123-57 Sanford Avenue, LLC       |
       |Document Status               |Draft                            |
     And User checks if Document already exists
-#    When User clicks on Column Selection button
-#    And User will search for column, selects it if not already selected and validates the same on Document listing screen
-#      | Column Name    |
-#      | PB-1 Legal Entity Name    |
-#      | EB-1 Legal Entity Name  |
-#      | Client-1 Legal Entity Name    |
-#      | Document Status    |
-#    And user will select Column Values Again on Document listing screen
-#      |Column Name                   |value                            |
-#      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                            |
-#      |EB-1 Legal Entity Name        |3G Fund, L.P.                    |
-#      |Client-1 Legal Entity Name    |123-57 Sanford Avenue, LLC       |
-#      |Document Status               |Terminated                            |
-#    And User checks if Document already terminated
-#    And Click on Submit
-#    And User deletes the document if it already exists
-#      | Client 1 | 123-57 Sanford Avenue, LLC |
     Then User clicks on Create New Document
     Then User select document type,acting as
       | Document Type | Acting As |

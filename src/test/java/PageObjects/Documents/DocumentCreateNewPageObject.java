@@ -988,7 +988,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             selectPB2.waitUntilVisible();
             act.moveToElement(selectPB2).click().sendKeys(dataTable.get("Prime Broker 2")).pause(Duration.ofSeconds(2)).build().perform();
-            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(15)).build().perform();
+            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(3)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.info("Unable to select Parties as PB2-->"+e);
@@ -1003,7 +1003,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             selectClient1.waitUntilPresent();
             act.moveToElement(selectClient1).click().sendKeys(dataTable.get("Clients 1")).pause(Duration.ofSeconds(5)).build().perform();
-            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(15)).build().perform();
+            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(3)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.info("Unable to select Parties as Client1-->"+e);
@@ -1018,7 +1018,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             selectClient2.waitUntilVisible();
             act.moveToElement(selectClient2).click().sendKeys(dataTable.get("Clients 2")).pause(Duration.ofSeconds(2)).build().perform();
-            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(15)).build().perform();
+            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(3)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.info("Unable to select Parties as Client2-->"+e);
@@ -1115,7 +1115,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void clickNextbtn(){
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         next_btn.waitUntilClickable().click();
-        withAction().pause(Duration.ofSeconds(15)).build().perform();
+        withAction().pause(Duration.ofSeconds(7)).build().perform();
     }
 
     public void clickCancelbtn(){
@@ -1487,7 +1487,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
             calculationType_tab.waitUntilPresent().click();
-            withAction().moveToElement(calculationType_tab).sendKeys(dataTable.get("Calculation Type")).pause(Duration.ofSeconds(10)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(10)).build().perform();
+            withAction().moveToElement(calculationType_tab).sendKeys(dataTable.get("Calculation Type")).pause(Duration.ofSeconds(2)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.error("Unable to input Calculation Type-->"+e);
             Assert.fail();
@@ -2112,11 +2112,21 @@ public class DocumentCreateNewPageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         for (Map<String, String> dataTable : data) {
-            getDriver().findElement(By.xpath(
-                    "//*/text()[normalize-space(.)='" + dataTable.get("Asset Class") + " " +
-                            dataTable.get("Product Family ") + " " +
-                            dataTable.get("Product") + "']"
-            )).isDisplayed();
+            Object productValue = dataTable.get("Product");
+            if(productValue != null) {
+                getDriver().findElement(By.xpath(
+                        "(//*[normalize-space(.) = '" + dataTable.get("Asset Class") + " " +
+                                dataTable.get("Product Family") + " " +
+                                dataTable.get("Product") + "'])[1]"
+                )).isDisplayed();
+            }
+            else
+            {
+                getDriver().findElement(By.xpath(
+                        "(//*[normalize-space(.) = '" + dataTable.get("Asset Class") + " " +
+                                dataTable.get("Product Family") + "'])[1]"
+                )).isDisplayed();
+            }
         }
     }
     public void validateAuthLineDeleted(DataTable table){
