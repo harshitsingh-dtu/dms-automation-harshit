@@ -153,15 +153,11 @@ public class CurrencygroupUpdatePageObject extends PageObject {
             if (searchedNonDeliverableCurrencyDF.isVisible()){
                 withAction().pause(Duration.ofSeconds(5)).build().perform();
                 searchedNonDeliverableCurrencyDF.waitUntilVisible().click();
-//                submit_btn.click();
-//                withAction().pause(Duration.ofSeconds(5)).build().perform();
             }
             else {
                 Assert.assertTrue(currency_nodata.isVisible());
             }
-//            submit_btn.click();
         }
-//        submit_btn.click();
     }
 
     public void search_for_the_currency_pair_and_select_them(List<String> selectcurrencyList){

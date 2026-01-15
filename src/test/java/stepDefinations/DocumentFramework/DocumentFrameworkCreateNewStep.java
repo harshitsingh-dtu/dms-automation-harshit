@@ -181,7 +181,6 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     @And("User will select Enforcement rule for new document for amendment and for termination")
     public void User_will_select_Enforcement_rule_for_new_document_for_amendment_and_for_termination(DataTable table){
         DocumentFrameworkPageObject.provideEnforcementrulefornewdoctype(table);
-        DocumentFrameworkPageObject.provideEnforcementruleforamenddoctype(table);
     }
     @And("User validates Enforcement rule data")
     public void User_validates_Enforcement_Rule_data(DataTable table){

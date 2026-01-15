@@ -603,7 +603,6 @@ public class DocumentCreateNewPageObject extends PageObject {
         for (Map<String, String> columns : rows) {
             String calendarFieldName = columns.get("Calendar name");
             String dateToSelect = columns.get("date");
-            System.out.println("Attempting to select date '" + dateToSelect + "' for field '" + calendarFieldName + "'");
             selectDateForField(calendarFieldName, dateToSelect);
         }
     }
@@ -638,7 +637,6 @@ public class DocumentCreateNewPageObject extends PageObject {
             default:
                 log.info("Not such calendar existed"+fieldName);
         }
-        System.out.println("Action: Clicking calendar input for '" + fieldName + "'");
 
 
         while (true) {
@@ -656,7 +654,6 @@ public class DocumentCreateNewPageObject extends PageObject {
             int displayedYear = Integer.parseInt(displayedYearText);
 
             if (displayedYear == targetYear && displayedMonth == targetMonthValue) {
-                System.out.println("Success: Navigated to " + targetMonthValue + " " + targetYear);
                 getDriver().findElement(By.xpath("//[text()='"+targetDay+"']")).click();
                 break;
             }
@@ -664,16 +661,13 @@ public class DocumentCreateNewPageObject extends PageObject {
             // Determine whether to click next or previous
             if (displayedYear < targetYear || (displayedYear == targetYear && displayedMonth < targetMonthValue)) {
                 NextMonth.click();
-                System.out.println("Action: Clicking 'Next Month'.");
             } else {
                 PreviousMonth.click();
-                System.out.println("Action: Clicking 'Previous Month'.");
             }
         }
 
         // 4. Select the specific day.
         // String dayXPath = String.format("//td[not(contains(@class, 'disabled'))]/a[text()='%d']", targetDay);
-        System.out.println("Action: Clicking on day '" + targetDay + "'.\n");
     }
 
     public void selectRulesForDocument(){
@@ -893,7 +887,6 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             List<List<String>> leilist = table.asLists();
             for (List<String> columns : leilist) {
-                System.out.println("Column values "+columns.get(1)+columns.get(0));
                 if(columns.get(1).equalsIgnoreCase("Random"))
                 {
                     switch(columns.get(0)){
@@ -1918,7 +1911,6 @@ public class DocumentCreateNewPageObject extends PageObject {
         String expectedDate = String.valueOf(cal.get(Calendar.DATE));
         for (Map<String, String> dataTable : data) {
             WebElement element = getDriver().findElement(By.xpath("//*[text()='" + dataTable.get("Date") + "']/..//input"));
-            System.out.print(element.getDomAttribute("value"));
             ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
             withAction().pause(Duration.ofSeconds(5)).build().perform();
             if(dataTable.get("Value").equalsIgnoreCase("Current Date"))
