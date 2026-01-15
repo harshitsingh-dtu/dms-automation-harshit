@@ -1331,7 +1331,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(10)).build().perform();
         getJavascriptExecutorFacade().executeScript("window.scrollTo(0, 0);");
         AuthScope_tab.waitUntilVisible().click();
-        withAction().pause(Duration.ofSeconds(10)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
     public void clickOnExpandIcon(){
         ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");

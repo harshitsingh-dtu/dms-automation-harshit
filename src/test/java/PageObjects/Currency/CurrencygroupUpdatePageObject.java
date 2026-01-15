@@ -116,7 +116,6 @@ public class CurrencygroupUpdatePageObject extends PageObject {
             searchSelectCurrency.clear();
             searchSelectCurrency.type(updated_currencyList.get(begin));
             searchedCurrency.waitUntilEnabled();
-            System.out.println(searchedCurrency.getText());
             withAction().pause(Duration.ofSeconds(5)).build().perform();
             searchedCurrency.click();
 //            searchSelectCurrency.clear();
@@ -130,7 +129,6 @@ public class CurrencygroupUpdatePageObject extends PageObject {
             searchedCurrencyForAdvanceFilter.clear();
             searchedCurrencyForAdvanceFilter.type(updated_currencyList.get(begin));
             searchedCurrency.waitUntilEnabled();
-            System.out.println(searchedCurrency.getText());
             withAction().pause(Duration.ofSeconds(5)).build().perform();
             searchedCurrency.click();
         }
