@@ -713,6 +713,12 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.getSubmitForApprovalButton().click();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
+    @Then("User clicks on submit for approval button for Edit Limit")
+    public void submit_for_approval_for_edit_limit() {
+        documentCreateNewPageObject.getSubmitForApprovalButtonForEditLimit().waitUntilClickable();
+        documentCreateNewPageObject.getSubmitForApprovalButtonForEditLimit().click();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+    }
 
     @Then("User clicks on submit for approval button on version Compare screen")
     public void submit_for_approvalCompareScreen() {

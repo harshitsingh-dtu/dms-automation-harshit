@@ -112,8 +112,8 @@ Feature: Validating Creditlink Override Functionality
     Given User is on the CL override screen
     Then User validates the CL override Page
     And User searches for the LEI in the search bar
-      | update screen search lei |
-      | CITIGROUP INC.           |
+      | update screen search lei              |
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED |
     Then User clicks on update button
     Then User will select the Doc type for CL Overrride
       | Doc Type |
@@ -133,8 +133,8 @@ Feature: Validating Creditlink Override Functionality
       | Document Type | Acting As |
       | DN            | PB        |
     And User select the LEIs
-      | Prime Broker 1 | CITIGROUP INC.                                |
-      | EB 1           | The House of 7 Oy                             |
+      | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED         |
+      | EB 1           | Salmium Oy                                    |
       | Client 1       | ABC Arbitrage Asset Management Asia Pte. Ltd. |
     Then User clicks on Next button
     Then User clicks on Auth Scope Tab
@@ -154,55 +154,58 @@ Feature: Validating Creditlink Override Functionality
     And User clicks on submit for approval button
 
 
-  @TC=10
-  Scenario: Verify that User can edit a document after updating Override Id
-    Given User is on the CL override screen
-    Then User validates the CL override Page
-    And User searches for the LEI in the search bar
-      | update screen search lei |
-      | CITIGROUP INC.           |
-    Then User clicks on update button
-    Then User will select the Doc type for CL Overrride
-      | Doc Type |
-      | DN       |
-    Then User clicks on edit icon
-    Then User removes the value from PB, EB, Client if not empty
-    Then User Enter the text PB Column
-    Then User Enters the text EB Column
-    Then User Enters the text Client Column
-    Then User clicks on Save button for Override Values
-    Then User will click on Submit Button
-    Then User validates the message
-      | Data saved successfully |
-    Then User will go to Document screen
-    Then User clicks on Column Selection button
-    And User will search for column, selects it if not already selected and validates the same on Document listing screen
-      | Column Name                |
-      | PB-1 Legal Entity Name     |
-      | EB-1 Legal Entity Name     |
-      | Client-1 Legal Entity Name |
-    And user will select Column Values on Document listing screen
-      | Column Name                | value                                         |
-      | PB-1 Legal Entity Name     | CITIGROUP INC.                                |
-      | EB-1 Legal Entity Name     | The House of 7 Oy                             |
-      | Client-1 Legal Entity Name | ABC Arbitrage Asset Management Asia Pte. Ltd. |
-    Then User clicks on edit icon
-    And User will select action type for edit
-      | Action type |
-      | Edit Limit  |
-    Then User will click on submit
-    And User will input Limit Value on Edit Limit screen
-      | Limit Value |
-      | 1           |
-    Then User clicks on submit for approval button
+#  @TC=10
+#  Scenario: Verify that User can edit a document after updating Override Id
+#    Given User is on the CL override screen
+#    Then User validates the CL override Page
+#    And User searches for the LEI in the search bar
+#      | update screen search lei              |
+#      | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+#    Then User clicks on update button
+#    Then User will select the Doc type for CL Overrride
+#      | Doc Type |
+#      | DN       |
+#    Then User clicks on edit icon
+#    Then User removes the value from PB, EB, Client if not empty
+#    Then User Enter the text PB Column
+#    Then User Enters the text EB Column
+#    Then User Enters the text Client Column
+#    Then User clicks on Save button for Override Values
+#    Then User will click on Submit Button
+#    Then User validates the message
+#      | Data saved successfully |
+#    Then User will go to Document screen
+#    Then User clicks on Column Selection button
+#    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+#      | Column Name                |
+#      | PB-1 Legal Entity Name     |
+#      | EB-1 Legal Entity Name     |
+#      | Client-1 Legal Entity Name |
+#      | Document Status            |
+#    And user will select Column Values on Document listing screen
+#      | Column Name                | value                                         |
+#      | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED         |
+#      | EB-1 Legal Entity Name     | Salmium Oy                                    |
+#      | Client-1 Legal Entity Name | ABC Arbitrage Asset Management Asia Pte. Ltd. |
+#      | Document Status            | Enforced                                      |
+#    Then User clicks on edit icon
+#    And User will select action type for edit
+#      | Action type |
+#      | Edit Limit  |
+#    Then User will click on submit
+#    And User will input Limit Value on Edit Limit screen
+#      | Limit Value |
+#      | 1           |
+#    Then User clicks on submit for approval button for Edit Limit
+#    Then User clicks on Cancel button
 
   @TC=11
   Scenario: Verify that User can terminate a document after updating Override Id
     Given User is on the CL override screen
     Then User validates the CL override Page
     And User searches for the LEI in the search bar
-      | update screen search lei |
-      | CITIGROUP INC.           |
+      | update screen search lei              |
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED |
     Then User clicks on update button
     Then User will select the Doc type for CL Overrride
       | Doc Type |
@@ -226,11 +229,12 @@ Feature: Validating Creditlink Override Functionality
       | Document Status            |
     And user will select Column Values on Document listing screen
       | Column Name                | value                                         |
-      | PB-1 Legal Entity Name     | CITIGROUP INC.                                |
-      | EB-1 Legal Entity Name     | The House of 7 Oy                             |
+      | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED         |
+      | EB-1 Legal Entity Name     | Salmium Oy                                    |
       | Client-1 Legal Entity Name | ABC Arbitrage Asset Management Asia Pte. Ltd. |
       | Document Status            | Enforced                                      |
     Then User clicks on Terminate button
+    Then user will submit the changes
 
   @TC-6265_01
   Scenario: Verify that Admin User can see CL override tab

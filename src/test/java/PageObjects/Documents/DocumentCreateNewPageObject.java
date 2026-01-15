@@ -497,6 +497,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private List<WebElementFacade> TenorValues;
     @FindBy(xpath = "//button[contains(text(),'Submit For Approval')]")
     private WebElementFacade SubmitForApprovalButton;
+    @FindBy(xpath = "//button[text()='Submit for approval']")
+    private WebElementFacade SubmitForApprovalButtonForEditLimit;
     @FindBy(xpath = "//button[contains(text(),'Submit for approval')]")
     private WebElementFacade SubmitForApprovalButton_VersionCompareScreen;
     @FindBy(xpath = "//*[contains(text(),'Legal Name(s) Changed!')]")
