@@ -2,7 +2,7 @@
 
 Feature: Update of currency type of JPY and USD
 
-  @TC=03
+  @TC=03  @TC=06
   Scenario: User is able to validate JPY and USD have a currency type as Deliverable and able to make a currency group
     Given User is on the Currency screen
     When User go to create new group screen

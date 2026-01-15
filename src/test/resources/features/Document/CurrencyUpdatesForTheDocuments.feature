@@ -2,7 +2,7 @@
 
 Feature: Validate the currency type of the currency JPY and USD is deliverable or non deliverable
 
-  @TC=02
+  @TC=02 @TC=05
   Scenario: User is able to validate JPY and USD have a currency type as Deliverable
     Given User will go to Document screen
     Then User will click on Create new document
@@ -19,6 +19,8 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
       | Asset Class | Product Family | Product |
       | FX          | Cash           | Future  |
     And User clicks on Add Auth Line
+    And User enables all Auth Lines
+    And User clicks on Save As Draft button
     And User will validate whether the currency list values are deliverable For Auth Line
     Then User clicks on Cancel button
     And user will select Column Values on Document listing screen
@@ -26,11 +28,17 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
       | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
       | EB-1 Legal Entity Name     | 1355 STORM PARKWAY LLC                |
       | Client-1 Legal Entity Name | CITIGROUP INC.                        |
+    And User clicks on Preview of DN
+    And User validates Auth Scope Data in view as PDF for Deliverable currencies
+      | Deliverable |
+      | JPY         |
+      | USD         |
+    And User clicks on close button
     And User click on delete button
     Then User validates the Document approved message
       | Document is deleted |
 
-  @TC=07
+  @TC=07  @TC=08
   Scenario: User is able to validate JPY and USD have a currency type as Deliverable for 4 way
     Given User will go to Document screen
     Then User will click on Create new document
