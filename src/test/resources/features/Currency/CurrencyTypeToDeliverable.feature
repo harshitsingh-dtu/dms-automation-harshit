@@ -1,4 +1,4 @@
-@currencygroup @Regression @Sanity @US=DMGS-7309
+@currencygroup @Regression @US=DMGS-7309
 
 Feature: Update of currency type of JPY and USD
 

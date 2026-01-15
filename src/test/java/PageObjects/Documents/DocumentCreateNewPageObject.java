@@ -548,6 +548,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade DocumentIDsearchBox;
     @FindBy(xpath = "(//img[@alt='Compare'])[1]")
     private WebElementFacade CompareButton;
+    @FindBy(xpath = "//table[@class='doc-table']//tbody//tr[1]/td[2]/button")
+    private WebElementFacade Doc_on_listingScreen;
 
     //Dates
     //table[contains(@class, 'doc-table')]//thead//tr//th[text()='Last Updated On (Local Time)']
@@ -1329,7 +1331,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(10)).build().perform();
         getJavascriptExecutorFacade().executeScript("window.scrollTo(0, 0);");
         AuthScope_tab.waitUntilVisible().click();
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
     }
     public void clickOnExpandIcon(){
         ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
@@ -2148,6 +2150,38 @@ public class DocumentCreateNewPageObject extends PageObject {
             );
         }
     }
-
+    public boolean validateAuthScopeDataForDeliverableCurrencies(DataTable table) {
+        boolean overallResult = true;
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> row : data) {
+            String currencyValue = row.get("Deliverable");
+            if (currencyValue != null) {
+                currencyValue = currencyValue.trim();
+                try {
+                    WebElement deliverableContainer = getDriver().findElement(
+                            By.xpath("//span[@class='deliverable-header']/parent::*")
+                    );
+                    getJavascriptExecutorFacade().executeScript(
+                            "arguments[0].scrollIntoView({block:'center'});",
+                            deliverableContainer
+                    );
+                    String fullText = deliverableContainer.getText();
+                    if (!fullText.contains(currencyValue)) {
+                        System.out.println(
+                                "Validation failed. Expected currency not found: " + currencyValue +
+                                        " | Actual text: " + fullText
+                        );
+                        overallResult = false;
+                    }
+                } catch (NoSuchElementException e) {
+                    System.out.println(
+                            "Could not find Deliverable section for currency: " + currencyValue
+                    );
+                    overallResult = false;
+                }
+            }
+        }
+        return overallResult;
+    }
 
 }

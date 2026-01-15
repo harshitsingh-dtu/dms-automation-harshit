@@ -523,7 +523,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User clicks on Auth Scope Tab")
     public void user_click_on_Auth_Scope() {
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         documentCreateNewPageObject.clickOnAuthScopeTab();
     }
     @Then("User validate Non-Zero Value notification is displayed")
@@ -1250,6 +1250,19 @@ public class DocumentCreateNewPageStep extends PageObject {
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getNDF_Checkbox_False_ViewPDF());
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(documentCreateNewPageObject.getNDF_Checkbox_False_ViewPDF().isDisplayed());
+    }
+    @When("User validates Auth Scope Data in view as PDF for Deliverable currencies")
+    public void validateAuthScopeDataForDeliverableCurrencies (DataTable table) {
+        Assert.assertTrue(documentCreateNewPageObject.validateAuthScopeDataForDeliverableCurrencies(table));
+    }
+
+    @And("User clicks on Preview of Document")
+    public void click_on_Doc_preview(){
+        Assert.assertTrue(documentCreateNewPageObject.getDoc_on_listingScreen().isVisible());
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getDoc_on_listingScreen());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getDoc_on_listingScreen().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 
 }

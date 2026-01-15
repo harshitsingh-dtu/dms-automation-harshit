@@ -1,4 +1,4 @@
-@DashboardValidations @Regression @Sanity @US=DMGS-7309
+@DashboardValidations @Regression @US=DMGS-7309
 
 Feature: Validate the currency type of the currency JPY and USD is deliverable or non deliverable
 
@@ -23,12 +23,18 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
     And User clicks on Save As Draft button
     And User will validate whether the currency list values are deliverable For Auth Line
     Then User clicks on Cancel button
+    Then User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name                |
+      | PB-1 Legal Entity Name     |
+      | EB-1 Legal Entity Name     |
+      | Client-1 Legal Entity Name |
     And user will select Column Values on Document listing screen
       | Column Name                | value                                 |
       | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
       | EB-1 Legal Entity Name     | 1355 STORM PARKWAY LLC                |
       | Client-1 Legal Entity Name | CITIGROUP INC.                        |
-    And User clicks on Preview of DN
+    And User clicks on Preview of Document
     And User validates Auth Scope Data in view as PDF for Deliverable currencies
       | Deliverable |
       | JPY         |
@@ -61,7 +67,15 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
       | JPY           |
       | USD           |
     And User will validate whether the currency list values are deliverable
-    And User clicks on Cancel button for popup
+    And click on the submit button on pop up screen
+    * User will input Auth Tenor value
+      | Auth Value |
+      | 3          |
+    * User will select tenor in Auth Tenor
+      | Auth Tenor |
+      | Years      |
+    And User clicks on Add Auth Line
+    And User clicks on Save As Draft button
     Then User clicks on Cancel button
     Then User clicks on Column Selection button
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
@@ -76,6 +90,12 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
       | Client-1 Legal Entity Name | 1355 STORM PARKWAY LLC                |
       | PB-2 Legal Entity Name     | Vladisart Oy                          |
       | Client-2 Legal Entity Name | CITIGROUP INC.                        |
+    And User clicks on Preview of Document
+    And User validates Auth Scope Data in view as PDF for Deliverable currencies
+      | Deliverable |
+      | JPY         |
+      | USD         |
+    And User clicks on close button
     And User click on delete button
     Then User validates the Document approved message
       | Document is deleted |
