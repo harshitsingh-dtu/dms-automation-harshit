@@ -60,6 +60,12 @@ public class DocumentTemplateCreateStep extends PageObject {
     public void user_will_use_drag_and_drop() {
         documentTemplateCreatePageObject.selectApprovalWorkflow();
     }
+
+    @Then("^User will use drag and drop PB1 to approval Seq 1 in 4W Document$")
+    public void user_will_use_drag_and_dropRemoveCurrency() {
+        documentTemplateCreatePageObject.selectApprovalWorkflowRemoveCurrency();
+    }
+
     @Then("^User will use drag and drop PB1 to approval Seq 2 in Document and Click on next button$")
     public void user_will_use_drag_and_drop2() {
         documentTemplateCreatePageObject.dragToApprovalSeq2();

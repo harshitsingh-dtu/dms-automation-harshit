@@ -4,6 +4,7 @@ import PageObjects.DMS_PHASE2PageObject.DMS_1548_PageObject;
 import PageObjects.DMS_PHASE2PageObject.DMS_2198PageObject;
 import PageObjects.DMS_PHASE2PageObject.DMS_2337PageObject;
 import PageObjects.DMS_PHASE2PageObject.DMS_2495PageObject;
+import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
@@ -14,9 +15,12 @@ import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 
 import java.time.Duration;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Slf4j
 @Data
@@ -60,6 +64,37 @@ public class DMS_2495Step extends PageObject {
 
     }
 
+    @And("Verify user is on the bulk request screen now")
+    public void verifyUserIsOntheBulkRequestScreen()
+    {
+        withAction().pause(Duration.ofSeconds(7)).build().perform();
+        Assert.assertTrue(DMS_2495.getBulk_request_screenverify().isVisible());
+
+    }
+
+    @And("Verify user is on the Batch Details screen now")
+    public void verifyUserIsOntheBatchDetailsScreen()
+    {
+        withAction().pause(Duration.ofSeconds(8)).build().perform();
+        Assert.assertTrue(DMS_2495.getBatch_details_screen().isVisible());
+
+    }
+
+    @When("User selects initiator by LEI and clicks on View Details Button")
+    public void user_selects_initiator_by_lei(List<String> approvalGroup) {
+        DMS_2495.selectInitiatorBYLEI(approvalGroup);
+    }
+
+    @When("User validates the Batch status")
+    public void user_validates_the_batch_status() {
+        DMS_2495.validateBatchStatus();
+    }
+
+    @When("User validates the Processed Batch status")
+    public void user_validates_the_processed_batch_status() {
+        DMS_2495.validateProcessedBatchStatus();
+    }
+
     @And("select one usp template with impacted documents")
     public void selectOneUspTemplateWithImpactedDocuments()
     {
@@ -97,8 +132,15 @@ public class DMS_2495Step extends PageObject {
     @And("Verify user is on lite user alert screen")
     public void verifyUserIsOnLiteUserAlertScreen()
     {
-        withAction().pause(Duration.ofSeconds(4)).build().perform();
+//        withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertTrue( DMS_2495.getLite_user_alert_screen().isVisible());
+    }
+
+    @And("Verify user is on submitting bulk request alert screen")
+    public void verifyUserIsOnSubmittingBulkRequestAlertScreen()
+    {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        Assert.assertTrue( DMS_2495.getSubmitting_Bulk_request_Screen().isVisible());
     }
 
     @And("Click on Submit button on lite user alert screen")

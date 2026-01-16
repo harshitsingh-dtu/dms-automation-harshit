@@ -93,7 +93,6 @@ public class DMS_1528Step extends PageObject {
         Assert.assertTrue(dms1528PageObject.getCk_editor().isVisible());
     }
 
-
     @And("User will click on Submit button and redirect to Document template listing screen")
     public void user_will_click_on_submit_button_and_redirect_to_document_template_listing_screen() {
         dms1528PageObject.getSubmitbutton().click();

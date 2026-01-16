@@ -12,6 +12,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
@@ -83,6 +85,46 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
 
 //        Assert.assertTrue(getDriver().findElement(By.xpath("//*[@value='"+dataTable.get("approval groups")+"']")).isDisplayed());
     }
+
+    public void DocumentActionandapprovalgroupUpdate(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> rowData : data) {
+        HashMap<String, String> dataTable = Maps.newHashMap(rowData);
+        WebElement DocumentAction = getDriver().findElement(By.xpath("//*[text()='" + dataTable.get("Document Action") + "']"));
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentAction);
+        DocumentAction.click();
+        WebElement DocumentAction_DropDown = getDriver().findElement(By.xpath("(//*[text()='" + dataTable.get("Document Action") + "']//..//input)[" + dataTable.get("Approval Sequence") + "]"));
+        DocumentAction_DropDown.isDisplayed();
+        act.moveToElement(DocumentAction_DropDown).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("approval groups")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        System.out.println("Completed action for: " + dataTable.get("approval groups"));
+        }
+    }
+
+    public void DocumentActionandapprovalgroupUpdateAgain(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+
+        for (Map<String, String> rowData : data) {
+            HashMap<String, String> dataTable = Maps.newHashMap(rowData);
+            String actionLabel = dataTable.get("Document Action");
+            String inputXpath = "//table[@class='matrix-table']/tbody/tr/td[text()='" + actionLabel + "']/..//input";
+            WebElement inputField = getDriver().findElement(By.xpath(inputXpath));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", inputField);
+            inputField.click();
+            String popperXpath = "//div[@role='presentation' and contains(@class, 'MuiAutocomplete-popper')]";
+            waitFor(ExpectedConditions.visibilityOfElementLocated(By.xpath(popperXpath)));
+            List<WebElement> options = getDriver().findElements(By.xpath(popperXpath + "//li[@role='option']"));
+            if (!options.isEmpty()) {
+                WebElement lastOption = options.get(options.size() - 1);
+                lastOption.click();
+                System.out.println("Selected last option for: " + actionLabel);
+            } else {
+                System.out.println("No options found in the dropdown!");
+            }
+        }
+    }
+
+
 
     public void removeApprovalgroup(){
         try {

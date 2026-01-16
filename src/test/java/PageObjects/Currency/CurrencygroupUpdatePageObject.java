@@ -28,6 +28,8 @@ public class CurrencygroupUpdatePageObject extends PageObject {
 
     @FindBy(xpath ="//button[@class='card card-select ']//span")
     private WebElementFacade searchedCurrency;
+    @FindBy(xpath ="//button[contains(@class, 'card')]//span")
+    private WebElementFacade searchedCurrencyforDFAuthScope;
     @FindBy(xpath ="(//*[@class='card  pink-icon' or @class='card  '])[2]")
     private WebElementFacade searchedNon_DeliverableCurrency;
     @FindBy(xpath ="//button[@class='card  ']")
@@ -112,13 +114,25 @@ public class CurrencygroupUpdatePageObject extends PageObject {
             searchSelectCurrency.clear();
             searchSelectCurrency.type(updated_currencyList.get(begin));
             searchedCurrency.waitUntilEnabled();
-            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
             searchedCurrency.click();
 //            searchSelectCurrency.clear();
 //            searchSelectCurrency.type(selectcurrencyList.get(begin));
 //            searchedCurrency.click();
         }
     }
+
+    public void updated_search_for_the_currency_and_select_them_for_DF_AuthScope(List<String> updated_currencyList){
+        for (int begin=1;begin<updated_currencyList.size();begin++){
+            searchSelectCurrency.waitUntilVisible();
+            searchSelectCurrency.clear();
+            searchSelectCurrency.type(updated_currencyList.get(begin));
+            searchedCurrencyforDFAuthScope.waitUntilEnabled();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            searchedCurrencyforDFAuthScope.click();
+        }
+    }
+
 
     public void search_for_the_NonDeliverablecurrency_and_select_them(List<String> updated_currencyList){
         for (int begin=1;begin<updated_currencyList.size();begin++){
