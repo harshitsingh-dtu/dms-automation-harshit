@@ -48,6 +48,7 @@ Feature: Validating Audit History of Screens and Functionality
       | Updated By                    | Event Changes              |
       | hsbc.test1@testsso.osttra.com | PB Override ID was Removed |
 
+  @US=DMGS-6284 @TC=04
   Scenario: Validate the cross button on auditing screen
     Given User is on the CL override screen
     Then User validates the CL override Page
@@ -60,8 +61,9 @@ Feature: Validating Audit History of Screens and Functionality
       | DN       |
     Then User clicks on Audit button for CL Override
     Then User clicks on cross button
-    Then User validates, it is Organisation information screen showing
+    Then User validates the Organisation information screen is displayed
 
+    @TC=01 @TC=02 @TC=03
   Scenario: Validate add, update and delete functionality from the cl override audit screen
     Given User is on the CL override screen
     Then User validates the CL override Page

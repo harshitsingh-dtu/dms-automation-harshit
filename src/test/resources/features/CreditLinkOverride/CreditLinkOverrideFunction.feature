@@ -6,7 +6,7 @@ Feature: Validating Creditlink Override Functionality
   Scenario: Verify that Creditlink Override is inside Organisation Dropdown
     Then User clicks on Menu bar on Dashboard
     Then User clicks on the Organisation Dropdown
-    And Verify CreditLink Override is present
+    And Verify CreditLink Override text is present
 
   @TC=03 @TC=05
   Scenario: Verify that User can set and then save CreditLink Override Lei's for PB/EB/Client
@@ -62,10 +62,10 @@ Feature: Validating Creditlink Override Functionality
       | DN       |
     Then User clicks on edit icon
     Then User removes the value from PB, EB, Client if not empty
-    Then User puts the value of ID's till 100th position
+    Then User validates the length of Override ID is 100 characters
 
-  @TC=07
-  Scenario: Verify that User can save the information only by clicking submit button
+    @TC=07 @TC=08
+  Scenario: Verify that User can save the information only by clicking submit button and working of cancel button on the Organisation Information screen
     Given User is on the CL override screen
     Then User validates the CL override Page
     And User searches for the LEI in the search bar
@@ -83,15 +83,6 @@ Feature: Validating Creditlink Override Functionality
     Then User clicks on Save button for Override Values
     And User verifies whether Save message appears or not
       | Data saved successfully |
-
-  @TC=08
-  Scenario: Verify the cancel button
-    Given User is on the CL override screen
-    Then User validates the CL override Page
-    And User searches for the LEI in the search bar
-      | update screen search lei       |
-      | ABC ARBITRAGE ASSET MANAGEMENT |
-    Then User clicks on update button
     And User clicks on Cancel button
     Then User validates the CL override Page
 
@@ -245,4 +236,4 @@ Feature: Validating Creditlink Override Functionality
       | OSTTRA Onboarding |
     Then User clicks on Menu bar on Dashboard
     Then User clicks on the Organisation Dropdown
-    And Verify CreditLink Override is present
+    And Verify CreditLink Override text is present

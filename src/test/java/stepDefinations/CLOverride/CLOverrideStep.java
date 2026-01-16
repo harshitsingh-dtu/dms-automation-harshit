@@ -118,7 +118,7 @@ public class CLOverrideStep extends PageObject {
         OrgManagementPageObject.getOrganization_btn().waitUntilClickable().click();
     }
 
-    @And("Verify CreditLink Override is present")
+    @And("Verify CreditLink Override text is present")
     public void verify_credit_link_override_is_present() {
         CLOverridePageObject.getCLOverrideTab().waitUntilVisible();
         boolean isPresent = CLOverridePageObject.getCLOverrideTab().isCurrentlyVisible();
@@ -151,7 +151,7 @@ public class CLOverrideStep extends PageObject {
         Assert.assertFalse("Test Failed: The 'Save' message appeared when it shouldn't have!", isMessagePresent);
     }
 
-    @Then("User puts the value of ID's till 100th position")
+    @Then("User validates the length of Override ID is 100 characters")
     public void user_verifies_maximin_length_of_IDS () {
         CLOverridePageObject.checkMaximumLength();
     }
@@ -170,7 +170,7 @@ public class CLOverrideStep extends PageObject {
         CLOverridePageObject.closeHistorySidebar();
     }
 
-    @Then("User validates, it is Organisation information screen showing")
+    @Then("User validates the Organisation information screen is displayed")
     public void validatesOrganisationInformation () {
         CLOverridePageObject.validateOrganisationInformationVisible();
     }
