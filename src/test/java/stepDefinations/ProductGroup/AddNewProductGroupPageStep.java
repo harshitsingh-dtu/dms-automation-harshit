@@ -100,6 +100,11 @@ public class AddNewProductGroupPageStep extends PageObject {
         productGroupAddNewPageObject.DeleteLimitLine(table);
     }
 
+    @Then("User deletes the limit Lines in DF")
+    public void DeleteLimitLinesInDF() {
+        productGroupAddNewPageObject.DeleteLimitLineinDF();
+    }
+
     @Then("User Validates Other lines should be greyed out")
     public void auth_disabled_lines(DataTable table) {
         productGroupAddNewPageObject.clickAddNewProductGroup_AddAssetClass(table);

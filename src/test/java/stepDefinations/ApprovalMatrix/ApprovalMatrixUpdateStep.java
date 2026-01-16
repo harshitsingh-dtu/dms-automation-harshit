@@ -10,6 +10,7 @@ import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 
 import java.time.Duration;
 import java.util.List;
@@ -83,6 +84,7 @@ public class ApprovalMatrixUpdateStep extends PageObject {
 
     @And("user will submit")
     public void user_will_submit() {
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", approvalMatrixUpdatePageObject.getSubmit_btn());
         approvalMatrixUpdatePageObject.getSubmit_btn().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }

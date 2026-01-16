@@ -253,7 +253,7 @@ public class ApprovalgroupPageObject extends PageObject {
 
     public boolean checkDocTypeDropDownValues() {
         act.pause(Duration.ofSeconds(3)).build().perform();
-        return dropDownValues.getTextContent().equalsIgnoreCase("4 WayDN");
+        return dropDownValues.getTextContent().equalsIgnoreCase("DN4 Way");
     }
 
     public void selectDocType(List OrgType) {

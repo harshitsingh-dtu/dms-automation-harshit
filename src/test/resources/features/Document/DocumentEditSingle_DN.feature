@@ -26,7 +26,7 @@ Feature: Validating workflow for Single Edit Documents
       | DN|
     Then User validates allowed currency on edit screen
       |Allowed Currencies|
-      | BULLION, FX |
+      |FX, BULLION|
     Then User validates the PB,EB and Client on edit screen
       |PB                                    |EB            |Client        |
       |OSTTRA INDIA SERVICES PRIVATE LIMITED |CITIGROUP INC.|CITIGROUP INC.|

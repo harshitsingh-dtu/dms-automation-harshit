@@ -53,13 +53,13 @@ Scenario: User creates a 4way document and enforce it
     And User clicks on view as PDF button
     And Verify renaming of Legal term to document terms on View as PDF
     Then User Final Preview & Submit the Document
-#  And user will select Column Values on Document listing screen
-#    |Column Name                   |value                |
-#    |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
-#    |Client-1 Legal Entity Name    |CITIGROUP INC.       |
-#    |PB-2 Legal Entity Name        |CITIGROUP INC.       |
-#    |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
-##    Then User approves the document
+  And user will select Column Values on Document listing screen
+    |Column Name                   |value                |
+    |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
+    |Client-1 Legal Entity Name    |CITIGROUP INC.       |
+    |PB-2 Legal Entity Name        |CITIGROUP INC.       |
+    |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
+    Then User approves the document
     Then User waits for some time, refreshes the page and validates the status
 
 @TC=2515 @TC=2522 @TC=2525 @TC=2526 @TC=2527 @TC-1751 @TC-2519 @TC-2521 @TC=2518 @TC=2520 @TC=2523 @TC=2524 @TC-7700
@@ -221,9 +221,11 @@ Scenario: User copies the above document.
       | FX          | Cash            |                |
       | FX          | Vanilla Options |                |
       | FX          | Exotic Options  |                |
-    Then User clicks on Next button
+#    Then User clicks on Next button
+    Then User clicks on Next Button on Auth Scope
     And User validates the message
       |Auth scope saved successfully|
+    Then User waits for 5 seconds
     Then User clicks on Preview & Submit tab
     And User clicks on Auth Scope Tab in Final Preview
     And User validates the Auth line is added
@@ -259,7 +261,7 @@ Scenario: User copies the above document.
       |currency list|
       |AED|
       |CLF|
-    And User will search for the Non Deliverable currency and select them
+    And User will search for the Non Deliverable currency and select them on Auth Scope
       |currency list|
       |aoa|
       |kES|
@@ -278,7 +280,7 @@ Scenario: User copies the above document.
       | FX          | Vanilla Options | Vanilla Option |
       | FX          | Exotic Options  | Asian          |
       | FX          | Volatility      | Variance Swap  |
-    Then User clicks on Next button
+    Then User clicks on Next Button on Auth Scope
     And User validates the message
       |Auth scope saved successfully|
     Then User clicks on Preview & Submit tab
