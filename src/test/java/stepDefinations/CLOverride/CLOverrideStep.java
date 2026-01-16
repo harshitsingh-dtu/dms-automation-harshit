@@ -70,13 +70,6 @@ public class CLOverrideStep extends PageObject {
         CLOverridePageObject.enterTextInClientFor4Way();
     }
 
-    @Given("User clicks on Save button for PB Override")
-    public void user_save_Changes_on_the_PB_Override() {
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", CLOverridePageObject.getPB_Override_SaveIcon());
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
-        CLOverridePageObject.getPB_Override_SaveIcon().click();
-    }
-
     @Given("User clicks on Save button for Override Values")
     public void user_save_Changes_on_the_all_Override() {
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", CLOverridePageObject.getOverride_value_SaveIcon());

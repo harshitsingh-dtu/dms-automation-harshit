@@ -16,7 +16,7 @@ Feature: Validating Audit History of Screens and Functionality
     Then User clicks on edit icon
     Then User Enters the text PB Column
       | Testing |
-    Then User clicks on Save button for PB Override
+    Then User clicks on Save button for Override Values
     Then User will click on Submit Button
     Then User validates the message
       | Data saved successfully |
@@ -38,7 +38,7 @@ Feature: Validating Audit History of Screens and Functionality
       | DN       |
     Then User clicks on edit icon
     Then User removes the PB value
-    Then User clicks on Save button for PB Override
+    Then User clicks on Save button for Override Values
     Then User will click on Submit Button
     Then User validates the message
       | Data saved successfully |
@@ -63,7 +63,7 @@ Feature: Validating Audit History of Screens and Functionality
     Then User clicks on cross button
     Then User validates the Organisation information screen is displayed
 
-    @TC=01 @TC=02 @TC=03
+  @TC=01 @TC=02 @TC=03
   Scenario: Validate add, update and delete functionality from the cl override audit screen
     Given User is on the CL override screen
     Then User validates the CL override Page
@@ -77,7 +77,7 @@ Feature: Validating Audit History of Screens and Functionality
     Then User clicks on edit icon
     Then User Enters the text only for PB Column
       | Testing |
-    Then User clicks on Save button for PB Override
+    Then User clicks on Save button for Override Values
     Then User will click on Submit Button
     Then User validates the message
       | Data saved successfully |
@@ -94,7 +94,7 @@ Feature: Validating Audit History of Screens and Functionality
     Then User removes the PB value
     Then User Enters the text only for PB Column
       | TESTING |
-    Then User clicks on Save button for PB Override
+    Then User clicks on Save button for Override Values
     Then User will click on Submit Button
     Then User validates the message
       | Data saved successfully |
@@ -106,7 +106,7 @@ Feature: Validating Audit History of Screens and Functionality
     Then User clicks on cross button
     Then User clicks on edit icon
     Then User removes the PB value
-    Then User clicks on Save button for PB Override
+    Then User clicks on Save button for Override Values
     Then User will click on Submit Button
     Then User validates the message
       | Data saved successfully |
@@ -115,3 +115,14 @@ Feature: Validating Audit History of Screens and Functionality
     And User Validates the data on Cl Override Audit history Screen
       | Updated By                    | Event Changes              |
       | hsbc.test1@testsso.osttra.com | PB Override ID was Removed |
+
+  @TC-6265_01
+  Scenario: Verify that Admin User can see CL override tab
+    Given User clicks on the profile button
+    Then User verifies the following roles are present on the profile screen
+      | OSTTRA View All   |
+      | OSTTRA_PSUSER     |
+      | OSTTRA Onboarding |
+    Then User clicks on Menu bar on Dashboard
+    Then User clicks on the Organisation Dropdown
+    And Verify CreditLink Override text is present

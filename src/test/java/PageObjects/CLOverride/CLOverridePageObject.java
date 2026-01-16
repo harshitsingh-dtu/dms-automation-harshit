@@ -299,15 +299,14 @@ public class CLOverridePageObject extends PageObject {
     }
 
     public void checkMaximumLength() {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < 101; i++) {
-            sb.append("A");
+        String inputString = "MhuW8plBUsvETzHhhPIe7Cz4AqykdgLQWNr2w1eSRAhl7VUvcvxYLFZ1ntIVGZqpmVbh8YvQTY2C57BA69qfMikSLTfba5BKQ6jW8";
+        if (inputString.length() != 101) {
+            throw new RuntimeException("Test data error: inputString is not 101 characters.");
         }
-        String stringlength = sb.toString();
         PB_Override_Box.clear();
-        PB_Override_Box.sendKeys(stringlength);
+        PB_Override_Box.sendKeys(inputString);
         String actualValuePB = PB_Override_Box.getAttribute("value");
-        Assert.assertEquals("Field allowed > 100 characters!", 100, actualValuePB.length());
+        Assert.assertEquals("Field allowed more than 100 characters!", 100, actualValuePB.length());
     }
 
     public void validateTableHeaders() {
