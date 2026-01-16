@@ -33,7 +33,8 @@ public class BulkActionEditLimitValidationPageStep extends PageObject
     @Then("Verify submit for approval")
     public void verify_submit_for_approval() {
         Assert.assertTrue(bulkActionEditLimitPageObject.getSubmit_for_approval_btn().isVisible());
-        bulkActionEditLimitPageObject.Click_submit_for_approval_button();
+        bulkActionEditLimitPageObject.getSubmit_for_approval_btn().click();
+//        bulkActionEditLimitPageObject.Click_submit_for_approval_button();
     }
 
 }

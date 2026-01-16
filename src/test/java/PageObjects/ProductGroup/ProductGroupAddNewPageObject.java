@@ -141,6 +141,7 @@ public class ProductGroupAddNewPageObject extends PageObject {
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",SelectAssetClass);
             withAction().pause(Duration.ofSeconds(5)).build().perform();
             SelectAssetClass.waitUntilVisible().click();
+            SelectAssetClass.waitUntilVisible().clear();
             act.moveToElement(SelectAssetClass).click().sendKeys(dataTable.get("Asset Class")).pause(Duration.ofSeconds(2)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
         }
@@ -240,6 +241,7 @@ public void clickAddNewProductGroup_AddProductFamily(DataTable table) {
             ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", SelectProductFamily);
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             SelectProductFamily.waitUntilClickable().click();
+            SelectProductFamily.waitUntilClickable().clear();
             act.moveToElement(SelectProductFamily).click().sendKeys(row.get("Product Family")).pause(Duration.ofSeconds(2)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
         }
