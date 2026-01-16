@@ -144,6 +144,7 @@ public class ProductGroupAddNewPageObject extends PageObject {
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",SelectAssetClass);
             withAction().pause(Duration.ofSeconds(5)).build().perform();
             SelectAssetClass.waitUntilVisible().click();
+            SelectAssetClass.waitUntilVisible().clear();
             act.moveToElement(SelectAssetClass).click().sendKeys(dataTable.get("Asset Class")).pause(Duration.ofSeconds(2)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
         }

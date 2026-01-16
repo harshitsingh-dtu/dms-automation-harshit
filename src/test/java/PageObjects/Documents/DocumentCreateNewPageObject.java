@@ -5,6 +5,7 @@ import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
+import net.serenitybdd.core.Serenity;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
@@ -105,6 +106,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade Enforced_schedule2;
     @FindBy(xpath = "//p[@class='ck-placeholder']")
     private WebElementFacade textboxDocumentTerms;
+    @FindBy(xpath = "//button[text()='Document terms']")
+    private WebElementFacade DocumentTermsDocTemplate;
     @FindBy(xpath = "(//button[text()='Auth Scope'])[1]")
     private WebElementFacade AuthScope_tab;
     @FindBy(xpath = "(//button[text()='Auth Scope'])[2]")
@@ -238,6 +241,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade UspRiderTab;
     @FindBy(xpath = "(//*[text()=\"Document Terms\"])")
     private List<WebElementFacade> DocTermsList ;
+    @FindBy(xpath = "//div/li[text()='Document Terms']")
+    private List<WebElementFacade> DocumentTermsViewasPDF ;
     @FindBy(xpath = "//div[@class='doc-create-content']")
     private WebElementFacade newDocumentScreen;
     @FindBy ( xpath ="(//button[@class='MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium MuiAutocomplete-popupIndicator css-uge3vf'])[3]")
@@ -254,6 +259,10 @@ public class DocumentCreateNewPageObject extends PageObject {
     private List<WebElementFacade> DocumentsWithValueAsTrue;
     @FindBy(xpath = "//span[text()='False']")
     private List<WebElementFacade> DocumentsWithValueAsFalse;
+    @FindBy(xpath = "//button[@class='version-link']")
+    private WebElementFacade bulkApproveVersionId;
+    @FindBy(xpath = "(//table[@class='csm_standard_table undefined'])/tbody/tr/td[contains(text(), '$')]")
+    private List<WebElementFacade> limitValue;
 
     //General Terms
     @FindBy(xpath = "//label[text()=' Physically Settled Bullion']")
@@ -364,7 +373,6 @@ public class DocumentCreateNewPageObject extends PageObject {
     @FindBy(xpath ="//div[text()='Define it from above section.']")
     private WebElementFacade No_Auth_lines;
 
-
     @FindBy(xpath = "//div[text()='No Data']")
     private WebElementFacade currency_nodata;
     @FindBy(xpath = "//img[@title='Copy']")//img[@alt='copy-line']
@@ -407,6 +415,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade approveButton;
     @FindBy(xpath = "//table[@class='doc-table']//tr[1]//td[2]")
     private WebElementFacade docVersionID;
+    @FindBy(xpath = "//div[@class='content-label']")
+    private WebElementFacade createDocVersionID;
     @FindBy(xpath = "//div[@class='content-label']")//table[@class='doc-table']//button[@class='link'][1]//div[@class='content-label']
     private WebElementFacade docVersionID_Edit;//table[@class='doc-table']//button[@class='link'][1]
     @FindBy(xpath = "//td[contains(text(),'DN-')]")
@@ -1259,6 +1269,101 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
         return overallResult;
     }
+
+    public boolean validateDocumentData(DataTable table) {
+        boolean overallResult = true;
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> rowData : data) {
+            String targetXpath = "";
+            String valueToLog = "";
+            if (rowData.containsKey("Limit value")) {
+                String val = rowData.get("Limit value").trim();
+                targetXpath = "//table[@class='csm_standard_table undefined']/tbody/tr/td[contains(text(), '$') and contains(., '" + val + "')]";
+                valueToLog = "Limit Value: " + val;
+
+            } else if (rowData.containsKey("Product")) {
+                String val = rowData.get("Product");
+                String[] splitValues = val.split(" ");
+                if (splitValues.length > 2) {
+                    targetXpath = "//*[contains(text(),'" + splitValues[2] + "')]";
+                    valueToLog = "Product: " + splitValues[2];
+                } else {
+                    System.out.println("⚠️ Skipping Product (format unexpected): " + val);
+                    overallResult = false;
+                    continue;
+                }
+
+            } else if (rowData.containsKey("Currencies")) {
+                String val = rowData.get("Currencies");
+                targetXpath = "//*[@class ='currencies' and contains(text(),'" + val + "')]";
+                valueToLog = "Currency: " + val;
+
+            } else if (rowData.containsKey("Tenor")) {
+                String val = rowData.get("Tenor");
+                targetXpath = "//*[contains(text(),'" + val + "')]";
+                valueToLog = "Tenor: " + val;
+            }
+            if (!targetXpath.isEmpty()) {
+                boolean isFound = false;
+                int maxRetries = 10;
+
+                for (int i = 0; i < maxRetries; i++) {
+                    List<WebElementFacade> elements = findAll(By.xpath(targetXpath));
+                    if (!elements.isEmpty() && elements.get(0).isVisible()) {
+                        WebElementFacade element = elements.get(0);
+                        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({behavior: 'auto', block: 'center', inline: 'center'});", element);
+                        withAction().pause(Duration.ofMillis(300)).build().perform();
+
+                        System.out.println("✅ Found " + valueToLog);
+                        isFound = true;
+                        break;
+                    }
+                    System.out.println("Searching for " + valueToLog + "... Scrolling down (Attempt " + (i + 1) + ")");
+                    withAction().sendKeys(Keys.PAGE_DOWN).pause(Duration.ofSeconds(1)).build().perform();
+                }
+                if (!isFound) {
+                    System.out.println("FAILED to find: " + valueToLog);
+                    overallResult = false;
+                }
+            }
+        }
+
+        return overallResult;
+    }
+
+
+    public boolean validateLimitValueData(DataTable table) {
+        boolean overallResult = true;
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> rowData : data) {
+            if (rowData.containsKey("Limit value")) {
+                String expectedValue = rowData.get("Limit value").trim();
+                boolean isValueFound = false;
+                String dynamicXpath = "//table[@class='csm_standard_table undefined']/tbody/tr/td[contains(text(), '$') and contains(., '" + expectedValue + "')]";
+                int maxRetries = 10;
+                for (int i = 0; i < maxRetries; i++) {
+                    List<WebElementFacade> elements = findAll(By.xpath(dynamicXpath));
+                    if (!elements.isEmpty() && elements.get(0).isVisible()) {
+                        WebElementFacade targetElement = elements.get(0);
+                        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({behavior: 'auto', block: 'center', inline: 'center'});", targetElement);
+
+                        System.out.println("Found Limit Value: " + expectedValue);
+                        isValueFound = true;
+                        break;
+                    }
+                    System.out.println("Searching for '" + expectedValue + "'... Scrolling down (Attempt " + (i + 1) + "/" + maxRetries + ")");
+                    withAction().sendKeys(Keys.PAGE_DOWN).pause(Duration.ofSeconds(1)).build().perform();
+                }
+                if (!isValueFound) {
+                    System.out.println("FAILED: Could not find Limit Value '" + expectedValue + "' after " + maxRetries + " scrolls.");
+                    overallResult = false;
+                }
+            }
+        }
+        return overallResult;
+    }
+
+
     public void clickSelectCurrenciesGroup(DataTable CurrenciesGroup){
         List<Map<String, String>> data = CurrenciesGroup.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -1591,6 +1696,14 @@ public class DocumentCreateNewPageObject extends PageObject {
         act.pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(DocTermsList.get(0).isVisible());
     }
+
+    public void CheckDocumentTermsOnViewAsPdf(){
+        act.pause(Duration.ofSeconds(1)).build().perform();
+        ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView();", DocumentTermsViewasPDF.get(0));
+        act.pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(DocumentTermsViewasPDF.get(0).isVisible());
+    }
+
     public void PreviewAndSubmit() {
         previewAndSubmit_tab.waitUntilVisible().click();
     }
@@ -1820,7 +1933,18 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
 
     }
-
+    public boolean NoAuthlines(){
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        boolean authDisplay = false;
+        try {
+            allowedCurrencyBullion.isDisplayed();
+        }
+        catch (NoSuchElementException exception)
+        {
+            authDisplay = true;
+        }
+        return authDisplay;
+    }
     public int Validate_CommonNotes(){
         String randomString = RandomStringUtils.randomAlphanumeric(1002);
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", Common_Notes);
@@ -2116,4 +2240,20 @@ public class DocumentCreateNewPageObject extends PageObject {
             }
         }
     }
+
+    public void captureDocumentVersionID() {
+        String versionText = createDocVersionID.getText().trim();
+        Serenity.setSessionVariable("STORED_VERSION_ID").to(versionText);
+        System.out.println("Captured Version ID: " + versionText);
+    }
+
+    public void verifyBulkApproveVersionMatches() {
+        String previousVersionID = Serenity.sessionVariableCalled("STORED_VERSION_ID");
+        String currentVersionID = bulkApproveVersionId.getText().trim();
+        Assert.assertEquals("The Document Version IDs do not match!",
+                previousVersionID,
+                currentVersionID);
+    }
+
+
 }

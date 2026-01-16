@@ -12,7 +12,7 @@ Feature: Document template update workflows
     And User will reach the document template update screen
     Then User can see all the elements on the screen
 
-  @TC-1352 @TC-6762
+  @TC-1352 @TC-6762 @TC-2487
   Scenario: Validate Document template update functionality for 4 way
     Given User will go to Document template screen
     And User will search for the document template
@@ -27,6 +27,7 @@ Feature: Document template update workflows
       |For new document   |For amendment      |value |Duration |
       |Immediate          |Schedule           |1     |hour  |
     And User clicks on Next button
+    Then User validates Legal Term renamed to Document terms
     And user will be able to see no.of connected user and CK editor
     And User will click on the CK editor and type text into document content
       | Content     |

@@ -44,6 +44,9 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     private WebElementFacade doctype;
     @FindBy(xpath = "//button[text()=\"Approval workflow\"]")
     private WebElementFacade approvalWorkflow_btn;
+
+    @FindBy(xpath = "//button[text()='Approval Workflow']")
+    private WebElementFacade approvalWorkflow_btn4W;
     //@FindBy(xpath = "//*[text()='Prime Broker (PB) - 1']")
     // private WebElementFacade PB1_participant;
 
@@ -57,6 +60,11 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     private WebElementFacade Client2_participant;
     @FindBy(xpath = "(//div[text()='Drag and Drop here the participant'])[1]")
     private WebElementFacade approvalSeq1;
+    @FindBy(xpath = "(//table[@class='workflow-table']/tbody/tr/td[text()='Remove Currency']/following-sibling::td/div[@class='cell-container'])[1]")
+    private WebElementFacade approvalSeq1RemoveCurrency;
+    @FindBy(xpath = "//table[@class='workflow-table']/tbody/tr[td[text()='Remove Currency']]")
+    private WebElementFacade RemoveCurrencyText;
+
     @FindBy(xpath = "(//div[text()='Drag and Drop here the participant'])[2]")
     private WebElementFacade approvalSeq2;
     @FindBy(xpath = "(//div[text()='Drag and Drop here the participant'])[3]")
@@ -233,6 +241,15 @@ public class DocumentTemplateCreatePageObject extends PageObject {
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             next_btn.waitUntilVisible().click();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+
+    public void selectApprovalWorkflowRemoveCurrency() {
+        approvalWorkflow_btn4W.waitUntilPresent();
+        act.dragAndDrop(PB1_participant, approvalSeq1);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", RemoveCurrencyText);
+        act.dragAndDrop(PB1_participant, approvalSeq1RemoveCurrency);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 
     public void dragToApprovalSeq2() {
