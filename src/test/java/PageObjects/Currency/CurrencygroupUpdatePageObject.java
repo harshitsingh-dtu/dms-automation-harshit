@@ -18,6 +18,7 @@ import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Data
@@ -78,6 +79,13 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     private List<WebElementFacade> DeliverableFieldForAuthLine;
     @FindBy(xpath = "//div[text()='Deliverable and Non Deliverable']")
     private List<WebElementFacade> BothDeliverableAndNonDeliverableField;
+    @FindBy(xpath =
+            "//div[contains(@id,'panel-content')]" +
+                    "//div[contains(@class,'currency-card-wrapper')]//button//span"
+    )
+    private List<WebElementFacade> deliverableCurrencies;
+    @FindBy(xpath = "//div[contains(@id,'panel-header-Deliverable')]")
+    private WebElementFacade deliverableAccordion;
 
 
     public void checkifsearchcurrency(List<String > currency){
@@ -314,13 +322,17 @@ public class CurrencygroupUpdatePageObject extends PageObject {
 
     }
 
-    public void validateCurrenciesAreDeliverable() {
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-        Assert.assertFalse("No 'Deliverable' currency types found on screen!", DeliverableField.isEmpty());
-        for (WebElementFacade deliverableLabel : DeliverableField) {
-            Assert.assertTrue("Deliverable label is not visible", deliverableLabel.isVisible());
-            log.info("Validated currency type: " + deliverableLabel.getText());
-        }
+    public void validateCurrencyIsDeliverable(String expectedCurrency) {
+        Assert.assertTrue("Deliverable accordion is not visible", deliverableAccordion.isVisible());
+        List<String> actualCurrencies = deliverableCurrencies.stream()
+                .map(WebElementFacade::getText)
+                .map(String::trim)
+                .collect(Collectors.toList());
+        log.info("Deliverable currencies found: " + actualCurrencies);
+        Assert.assertTrue(
+                "Currency " + expectedCurrency + " is NOT under Deliverable section",
+                actualCurrencies.contains(expectedCurrency)
+        );
     }
     public void validateCurrenciesAreDeliverableForAuthLine() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();

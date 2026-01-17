@@ -1261,12 +1261,6 @@ public class DocumentCreateNewPageStep extends PageObject {
         DMS_1548.Remove_all_product_lines();
     }
 
-    @And("User validates the Authline has the currencies are deliverable")
-    public void user_validates_the_authline_has_the_currencies_are_deliverable(DataTable table) {
-        documentCreateNewPageObject.validateCurrenciesAreDeliverable(table);
-    }
-
-
 //    @And("User deletes the document if it already exists")
 //    public void userDeletesTheDocumentIfItAlreadyExists() {
 //        documentCreateNewPageObject.performDelete

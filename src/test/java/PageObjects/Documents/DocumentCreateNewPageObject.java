@@ -2264,32 +2264,6 @@ public class DocumentCreateNewPageObject extends PageObject {
                 currentVersionID);
     }
 
-
-
-
-
-    public void validateCurrenciesAreDeliverable(DataTable table) {
-        List<String> currencies = table.asList();
-        for (String currency : currencies) {
-            if (!ExpandAuthLine.isEmpty()) {
-                ExpandAuthLine.get(0).click();
-            }
-            searchSelectCurrency.clear();
-            searchSelectCurrency.sendKeys(currency);
-            Assert.assertTrue(
-                    "Currency not found in Auth Scope: " + currency,
-                    searchedCurrency.isDisplayed()
-            );
-            Assert.assertTrue(
-                    "Currency " + currency + " is NOT marked as Deliverable",
-                    deliverable.isSelected()
-            );
-            Assert.assertFalse(
-                    "Currency " + currency + " is incorrectly marked as Non-Deliverable",
-                    Non_deliverable.isSelected()
-            );
-        }
-    }
     public boolean validateAuthScopeDataForDeliverableCurrencies(DataTable table) {
         boolean overallResult = true;
         List<Map<String, String>> data = table.asMaps(String.class, String.class);

@@ -1,4 +1,4 @@
-@AuthscopeCurrencies @Regression @US=DMGS-7309
+@AuthScopeCurrenciesUpdate @Regression @US=DMGS-7309
 
 Feature: Validate the currency type of JPY and USD are deliverable or not
 
@@ -21,8 +21,13 @@ Feature: Validate the currency type of JPY and USD are deliverable or not
     And User will search for the currency and select them
       | currency list |
       | JPY           |
+    And User will validate whether the currency list values are deliverable
+      | JPY |
+    And User will search for the currency and select them
+      | currency list |
       | USD           |
     And User will validate whether the currency list values are deliverable
+      | USD |
     And click on the submit button on pop up screen
     Then User clicks on Add Auth Line
     Then User clicks on Save As Draft button
@@ -40,10 +45,3 @@ Feature: Validate the currency type of JPY and USD are deliverable or not
     And User click on delete button
     Then User validates the Document approved message
       | Document is deleted |
-
-
-
-
-
-
-

@@ -182,4 +182,9 @@ public class BulkActionEditRemoveCurrencyValidationPageStep extends PageObject
 //        // Write code here that turns the phrase above into concrete actions
 //        throw new io.cucumber.java.PendingException();
 //    }
+
+    @And("Select first document to remove currency")
+    public void select_first_document_to_remove_currency() {
+        bulkActionEditRemoveCurrencyPageObject.clickFirstDocCheckbox();
+    }
 }

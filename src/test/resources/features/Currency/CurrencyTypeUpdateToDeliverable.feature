@@ -1,4 +1,4 @@
-@currencygroup @Regression @US=DMGS-7309
+@CurrencyGroupUpdates @Regression @US=DMGS-7309
 
 Feature: Update of currency type of JPY and USD
 
@@ -15,8 +15,13 @@ Feature: Update of currency type of JPY and USD
     And User will search for the currency and select them
       | currency list |
       | JPY           |
+    And User will validate whether the currency list values are deliverable
+      | JPY |
+    And User will search for the currency and select them
+      | currency list |
       | USD           |
     And User will validate whether the currency list values are deliverable
+      | USD |
     Then User clicks on Cancel button
 
 

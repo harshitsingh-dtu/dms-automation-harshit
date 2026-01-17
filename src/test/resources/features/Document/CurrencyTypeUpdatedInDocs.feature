@@ -1,4 +1,4 @@
-@DashboardValidations @Regression @US=DMGS-7309
+@DashboardCurrencyValidations @Regression @US=DMGS-7309
 
 Feature: Validate the currency type of the currency JPY and USD is deliverable or non deliverable
 
@@ -65,8 +65,13 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
     And User will search for the currency and select them
       | currency list |
       | JPY           |
+    And User will validate whether the currency list values are deliverable
+      | JPY |
+    And User will search for the currency and select them
+      | currency list |
       | USD           |
     And User will validate whether the currency list values are deliverable
+      | USD |
     And click on the submit button on pop up screen
     * User will input Auth Tenor value
       | Auth Value |
@@ -108,34 +113,41 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
     And User will search for the currency and select them for Advance Filter
       | currency list |
       | JPY           |
+    And User will validate whether the currency list values are deliverable
+      | JPY |
+    And User will search for the currency and select them for Advance Filter
+      | currency list |
       | USD           |
     And User will validate whether the currency list values are deliverable
+      | USD |
     Then User clicks on Cancel button
-#  Bug-7580
 
-#  @TC=10
-#  Scenario: Validate that user is able to verify the currency JPY and USD as deliverable at bulk edit remove currency screen
-#    Given User is on Document Page
-#    Then User clicks on Bulk Action button
-#    Then User selects edit button
-#    Then User will select doc type for edit
-#      | Doc Type |
-#      | 4 way    |
-#    Then User will select acting as LEIs for edit
-#      | Acting as                 |
-#      | 254900SLCV8KI86BHL86 (PB) |
-#    And User will select action type for edit
-#      | Action type     |
-#      | Remove Currency |
-#    Then User will select acting as LEIs for edit
-#      | Acting as                 |
-#      | 254900SLCV8KI86BHL86 (PB) |
-#    Then User clicks on NextButton
-#    And Verify user is able to see Document ID, Document Version ID, Document Status
-#    And Select document to remove currency
-#    And Verify next button and click
-#    Then Verify user able to addCurrency
-#      | currency list |
-#      | JPY           |
-#      | USD           |
-#    Then User will validate whether the currency list values are deliverable
+  @TC=10
+  Scenario: Validate that user is able to verify the currency JPY and USD as deliverable at bulk edit remove currency screen
+    Given User is on Document Page
+    Then User clicks on Bulk Action button
+    Then User selects edit button
+    Then User will select doc type for edit
+      | Doc Type |
+      | 4 way    |
+    Then User will select acting as LEIs for edit
+      | Acting as                             |
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+    And User will select action type for edit
+      | Action type     |
+      | Remove Currency |
+    Then User clicks on NextButton
+    And Verify user is able to see Document ID, Document Version ID, Document Status
+    And Select first document to remove currency
+    And Verify next button and click
+    Then Verify user able to addCurrency
+      | currency list |
+      | JPY           |
+    And User will validate whether the currency list values are deliverable
+      | JPY           |
+    Then Verify user able to addCurrency
+      | currency list |
+      | USD           |
+    And User will validate whether the currency list values are deliverable
+      | USD |
+    And User clicks on Cancel button
