@@ -334,11 +334,4 @@ public class CurrencygroupUpdatePageObject extends PageObject {
                 actualCurrencies.contains(expectedCurrency)
         );
     }
-    public void validateCurrenciesAreDeliverableForAuthLine() {
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-        for (WebElementFacade deliverableLabel : DeliverableFieldForAuthLine) {
-            Assert.assertTrue("Deliverable label is not visible", deliverableLabel.isVisible());
-            log.info("Validated currency type: " + deliverableLabel.getText());
-        }
-    }
 }

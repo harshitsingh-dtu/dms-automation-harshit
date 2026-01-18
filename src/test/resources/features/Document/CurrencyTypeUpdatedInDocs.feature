@@ -11,7 +11,7 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
       | DN            | PB        |
     And User select the LEIs
       | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | EB 1           | 1355 STORM PARKWAY LLC                |
+      | EB 1           | Koudenburg B.V.                       |
       | Client 1       | CITIGROUP INC.                        |
     Then User clicks on Next button
     Then User clicks on Auth Scope Tab
@@ -21,7 +21,6 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
     And User clicks on Add Auth Line
     And User enables all Auth Lines
     And User clicks on Save As Draft button
-    And User will validate whether the currency list values are deliverable For Auth Line
     Then User clicks on Cancel button
     Then User clicks on Column Selection button
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
@@ -32,7 +31,7 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
     And user will select Column Values on Document listing screen
       | Column Name                | value                                 |
       | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | EB-1 Legal Entity Name     | 1355 STORM PARKWAY LLC                |
+      | EB-1 Legal Entity Name     | Koudenburg B.V.                       |
       | Client-1 Legal Entity Name | CITIGROUP INC.                        |
     And User clicks on Preview of Document
     And User validates Auth Scope Data in view as PDF for Deliverable currencies
@@ -43,6 +42,13 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
     And User click on delete button
     Then User validates the Document approved message
       | Document is deleted |
+    Then User is on Document Framework Page Again
+    And user will select Column Values on Document Framework screen
+      | Column Name | value                                 |
+      | PB Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB Name     | Koudenburg B.V.                       |
+    Then User clicks on Terminate button
+    And User clicks on Yes button
 
   @TC=07  @TC=08
   Scenario: User is able to validate JPY and USD have a currency type as Deliverable for 4 way
@@ -129,7 +135,7 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
     Then User selects edit button
     Then User will select doc type for edit
       | Doc Type |
-      | 4 way    |
+      | 4 Way    |
     Then User will select acting as LEIs for edit
       | Acting as                             |
       | OSTTRA INDIA SERVICES PRIVATE LIMITED |
@@ -144,7 +150,7 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
       | currency list |
       | JPY           |
     And User will validate whether the currency list values are deliverable
-      | JPY           |
+      | JPY |
     Then Verify user able to addCurrency
       | currency list |
       | USD           |

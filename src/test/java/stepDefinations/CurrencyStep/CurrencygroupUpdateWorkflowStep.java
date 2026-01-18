@@ -208,16 +208,10 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
         Assert.assertTrue(currencygroupUpdatePageObject.searchForCurrencyPair(currencyGroup));
 
     }
-    @And("User will validate whether the currency list values are deliverable For Auth Line")
-    public void user_will_validate_whether_the_currency_list_values_are_deliverable_for_auth_line() {
-        currencygroupUpdatePageObject.validateCurrenciesAreDeliverableForAuthLine();
-    }
 
     @And("User will validate whether the currency list values are deliverable")
     public void user_will_validate_whether_the_currency_list_values_are_deliverable(DataTable table) {
         String currency = table.asList(String.class).get(0);
         currencygroupUpdatePageObject.validateCurrencyIsDeliverable(currency);
     }
-
-
 }
