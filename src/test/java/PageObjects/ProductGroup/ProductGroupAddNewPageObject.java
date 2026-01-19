@@ -13,6 +13,8 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 import java.util.*;
@@ -64,7 +66,8 @@ public class ProductGroupAddNewPageObject extends PageObject {
 
     @FindBy(xpath = "//div[@class='enable-switch-container cursor-pointer']")
     private List<WebElementFacade> Enable_AuthButton;
-
+    @FindBy(xpath = "//img[@alt = 'delete-line']")
+    private List<WebElementFacade> Deleteicon_LimitLine;
     @FindBy(xpath = "//img[@title='Delete']")
     private List<WebElementFacade> Delete_AuthLine;
     @FindBy(xpath = "//div[@class='accordian-auth']")
@@ -141,6 +144,7 @@ public class ProductGroupAddNewPageObject extends PageObject {
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",SelectAssetClass);
             withAction().pause(Duration.ofSeconds(5)).build().perform();
             SelectAssetClass.waitUntilVisible().click();
+            SelectAssetClass.waitUntilVisible().clear();
             act.moveToElement(SelectAssetClass).click().sendKeys(dataTable.get("Asset Class")).pause(Duration.ofSeconds(2)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
         }
@@ -240,6 +244,7 @@ public void clickAddNewProductGroup_AddProductFamily(DataTable table) {
             ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", SelectProductFamily);
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             SelectProductFamily.waitUntilClickable().click();
+            SelectProductFamily.waitUntilClickable().clear();
             act.moveToElement(SelectProductFamily).click().sendKeys(row.get("Product Family")).pause(Duration.ofSeconds(2)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
         }
@@ -256,6 +261,7 @@ public void clickAddNewProductGroup_AddProduct(DataTable table) {
     SelectProduct.waitUntilPresent().click();
     for (String eachValue : splitValuesArray) {
         WebElement eachValueElement = getDriver().findElement(By.xpath("//*[contains(text(),'"+eachValue+"')]"));
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",eachValueElement);
         act.moveToElement(eachValueElement).click().pause(Duration.ofSeconds(5)).build().perform();
     }
 }
@@ -404,5 +410,22 @@ public void DeleteLimitLine(DataTable table) {
     } catch (org.openqa.selenium.NoSuchElementException e) {
         Assert.assertTrue(true);
     }
+    }
+
+    public void DeleteLimitLineinDF() {
+        By deleteButtons = By.xpath("//img[@alt = 'delete-line']");
+        while (getDriver().findElements(deleteButtons).size() > 0) {
+            try {
+                WebElement btn = getDriver().findElement(deleteButtons);
+                btn.click();
+                new WebDriverWait(getDriver(), Duration.ofSeconds(5))
+                        .until(ExpectedConditions.stalenessOf(btn));
+                System.out.println("Deleted a line...");
+            } catch (Exception e) {
+                break;
+            }
+        }
+        System.out.println("All previous lines cleared.");
+
     }
 }

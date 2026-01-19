@@ -260,7 +260,7 @@ public class ApiIntegrationPageObject extends PageObject {
 
             Request request = new Request.Builder()
                     .url(url)
-                    .post(getAPIArrayBody("src/test/java/resources/4way_LimitScope.json"))
+                    .post(getAPIBody("src/test/java/resources/4way_LimitScope.json"))
                     .addHeader("Authorization", "Bearer "+generateAuthToken())  // Add header
                     .addHeader("Content-Type", "application/json")  // Add another header
 //                    .addHeader("Userroles", USER_ROLES)
@@ -292,7 +292,6 @@ public class ApiIntegrationPageObject extends PageObject {
     public Response generalTerms_DN(String docID,String docVersionID) throws IOException {
         try {
             String url = GENERIC_DOCUMENT+docID+"?versionId="+docVersionID+"&userId=undefined";
-
             Request request = new Request.Builder()
                     .url(url)
                     .put(getAPIBody("src/test/java/resources/DN_GeneralTerms.json"))

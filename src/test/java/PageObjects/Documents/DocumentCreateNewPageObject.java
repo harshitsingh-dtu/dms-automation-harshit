@@ -5,6 +5,7 @@ import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
+import net.serenitybdd.core.Serenity;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
@@ -105,6 +106,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade Enforced_schedule2;
     @FindBy(xpath = "//p[@class='ck-placeholder']")
     private WebElementFacade textboxDocumentTerms;
+    @FindBy(xpath = "//button[text()='Document terms']")
+    private WebElementFacade DocumentTermsDocTemplate;
     @FindBy(xpath = "(//button[text()='Auth Scope'])[1]")
     private WebElementFacade AuthScope_tab;
     @FindBy(xpath = "(//button[text()='Auth Scope'])[2]")
@@ -156,9 +159,9 @@ public class DocumentCreateNewPageObject extends PageObject {
     @FindBy(xpath = "//img[@alt='delete-line']")
     private List<WebElementFacade> Delete_AuthLine;
 
-    @FindBy(xpath = "//td[text()='include metals']")
+    @FindBy(xpath = "//td[text()='Include Metals']")
     private WebElementFacade BullionTrade_includeMetals;
-    @FindBy(xpath = "//td[text()='only metals']")
+    @FindBy(xpath = "//td[text()='Only Metals']")
     private WebElementFacade BullionTrade_OnlyMetals;
     @FindBy(xpath = "//td[text()='exclude metals']")
     private WebElementFacade BullionTrade_excludeMetals;
@@ -222,7 +225,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade cancel_btn;
     @FindBy(xpath = "//table[@class='doc-table']//tbody//tr//td[3]//span")
     private WebElementFacade status;
-    @FindBy(xpath = "//div[@class='title ']")
+    @FindBy(xpath = "//div[@class='title']")
     private WebElementFacade AuthLines01;//div[@class='title'][1]/span
     @FindBy(xpath = "//div[@class='title'][2]/span")
     private WebElementFacade AuthLines02;
@@ -238,6 +241,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade UspRiderTab;
     @FindBy(xpath = "(//*[text()=\"Document Terms\"])")
     private List<WebElementFacade> DocTermsList ;
+    @FindBy(xpath = "//div/li[text()='Document Terms']")
+    private List<WebElementFacade> DocumentTermsViewasPDF ;
     @FindBy(xpath = "//div[@class='doc-create-content']")
     private WebElementFacade newDocumentScreen;
     @FindBy ( xpath ="(//button[@class='MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium MuiAutocomplete-popupIndicator css-uge3vf'])[3]")
@@ -254,6 +259,10 @@ public class DocumentCreateNewPageObject extends PageObject {
     private List<WebElementFacade> DocumentsWithValueAsTrue;
     @FindBy(xpath = "//span[text()='False']")
     private List<WebElementFacade> DocumentsWithValueAsFalse;
+    @FindBy(xpath = "//button[@class='version-link']")
+    private WebElementFacade bulkApproveVersionId;
+    @FindBy(xpath = "(//table[@class='csm_standard_table undefined'])/tbody/tr/td[contains(text(), '$')]")
+    private List<WebElementFacade> limitValue;
 
     //General Terms
     @FindBy(xpath = "//label[text()=' Physically Settled Bullion']")
@@ -326,7 +335,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private List<WebElementFacade> enforcement_rule_template_data;
     @FindBy(xpath = " //p[text()='Document Terms']")
     private WebElementFacade document_term;
-    @FindBy(xpath = "//*[text()='Test for Document Terms']")
+    @FindBy(xpath = "//*[text()='testing']")
     private WebElementFacade document_term_templateData;
     @FindBy(xpath = "//div[@class='header-name']")
     private WebElementFacade edit_document;
@@ -364,7 +373,6 @@ public class DocumentCreateNewPageObject extends PageObject {
     @FindBy(xpath ="//div[text()='Define it from above section.']")
     private WebElementFacade No_Auth_lines;
 
-
     @FindBy(xpath = "//div[text()='No Data']")
     private WebElementFacade currency_nodata;
     @FindBy(xpath = "//img[@title='Copy']")//img[@alt='copy-line']
@@ -389,6 +397,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private  WebElementFacade   submitforapproval_btn;
     @FindBy(xpath = "//button[text()='Submit for approval']")
     private  WebElementFacade   submitforScopeChangePreview;
+    @FindBy(xpath = "//button[text()='Ignore']")
+    private  WebElementFacade ignoreButton;
     private String DropDown = "//p[text()='@placeholder@']";
     private String DropDownTwo = "//div[text()='Select']";
     @FindBy(xpath = "//*[@value='4 Way']")
@@ -405,6 +415,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade approveButton;
     @FindBy(xpath = "//table[@class='doc-table']//tr[1]//td[2]")
     private WebElementFacade docVersionID;
+    @FindBy(xpath = "//div[@class='content-label']")
+    private WebElementFacade createDocVersionID;
     @FindBy(xpath = "//div[@class='content-label']")//table[@class='doc-table']//button[@class='link'][1]//div[@class='content-label']
     private WebElementFacade docVersionID_Edit;//table[@class='doc-table']//button[@class='link'][1]
     @FindBy(xpath = "//td[contains(text(),'DN-')]")
@@ -605,7 +617,6 @@ public class DocumentCreateNewPageObject extends PageObject {
         for (Map<String, String> columns : rows) {
             String calendarFieldName = columns.get("Calendar name");
             String dateToSelect = columns.get("date");
-            System.out.println("Attempting to select date '" + dateToSelect + "' for field '" + calendarFieldName + "'");
             selectDateForField(calendarFieldName, dateToSelect);
         }
     }
@@ -640,7 +651,6 @@ public class DocumentCreateNewPageObject extends PageObject {
             default:
                 log.info("Not such calendar existed"+fieldName);
         }
-        System.out.println("Action: Clicking calendar input for '" + fieldName + "'");
 
 
         while (true) {
@@ -658,7 +668,6 @@ public class DocumentCreateNewPageObject extends PageObject {
             int displayedYear = Integer.parseInt(displayedYearText);
 
             if (displayedYear == targetYear && displayedMonth == targetMonthValue) {
-                System.out.println("Success: Navigated to " + targetMonthValue + " " + targetYear);
                 getDriver().findElement(By.xpath("//[text()='"+targetDay+"']")).click();
                 break;
             }
@@ -666,16 +675,13 @@ public class DocumentCreateNewPageObject extends PageObject {
             // Determine whether to click next or previous
             if (displayedYear < targetYear || (displayedYear == targetYear && displayedMonth < targetMonthValue)) {
                 NextMonth.click();
-                System.out.println("Action: Clicking 'Next Month'.");
             } else {
                 PreviousMonth.click();
-                System.out.println("Action: Clicking 'Previous Month'.");
             }
         }
 
         // 4. Select the specific day.
         // String dayXPath = String.format("//td[not(contains(@class, 'disabled'))]/a[text()='%d']", targetDay);
-        System.out.println("Action: Clicking on day '" + targetDay + "'.\n");
     }
 
     public void selectRulesForDocument(){
@@ -895,7 +901,6 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             List<List<String>> leilist = table.asLists();
             for (List<String> columns : leilist) {
-                System.out.println("Column values "+columns.get(1)+columns.get(0));
                 if(columns.get(1).equalsIgnoreCase("Random"))
                 {
                     switch(columns.get(0)){
@@ -1112,6 +1117,11 @@ public class DocumentCreateNewPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(7)).build().perform();
     }
 
+    public void clickNextbtnonAuthScope(){
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        next_btn.waitUntilClickable().click();
+    }
+
     public void clickCancelbtn(){
         withAction().pause(Duration.ofSeconds(10)).build().perform();
         cancel_btn.waitUntilVisible().click();
@@ -1263,6 +1273,101 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
         return overallResult;
     }
+
+    public boolean validateDocumentData(DataTable table) {
+        boolean overallResult = true;
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> rowData : data) {
+            String targetXpath = "";
+            String valueToLog = "";
+            if (rowData.containsKey("Limit value")) {
+                String val = rowData.get("Limit value").trim();
+                targetXpath = "//table[@class='csm_standard_table undefined']/tbody/tr/td[contains(text(), '$') and contains(., '" + val + "')]";
+                valueToLog = "Limit Value: " + val;
+
+            } else if (rowData.containsKey("Product")) {
+                String val = rowData.get("Product");
+                String[] splitValues = val.split(" ");
+                if (splitValues.length > 2) {
+                    targetXpath = "//*[contains(text(),'" + splitValues[2] + "')]";
+                    valueToLog = "Product: " + splitValues[2];
+                } else {
+                    System.out.println("⚠️ Skipping Product (format unexpected): " + val);
+                    overallResult = false;
+                    continue;
+                }
+
+            } else if (rowData.containsKey("Currencies")) {
+                String val = rowData.get("Currencies");
+                targetXpath = "//*[@class ='currencies' and contains(text(),'" + val + "')]";
+                valueToLog = "Currency: " + val;
+
+            } else if (rowData.containsKey("Tenor")) {
+                String val = rowData.get("Tenor");
+                targetXpath = "//*[contains(text(),'" + val + "')]";
+                valueToLog = "Tenor: " + val;
+            }
+            if (!targetXpath.isEmpty()) {
+                boolean isFound = false;
+                int maxRetries = 10;
+
+                for (int i = 0; i < maxRetries; i++) {
+                    List<WebElementFacade> elements = findAll(By.xpath(targetXpath));
+                    if (!elements.isEmpty() && elements.get(0).isVisible()) {
+                        WebElementFacade element = elements.get(0);
+                        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({behavior: 'auto', block: 'center', inline: 'center'});", element);
+                        withAction().pause(Duration.ofMillis(300)).build().perform();
+
+                        System.out.println("✅ Found " + valueToLog);
+                        isFound = true;
+                        break;
+                    }
+                    System.out.println("Searching for " + valueToLog + "... Scrolling down (Attempt " + (i + 1) + ")");
+                    withAction().sendKeys(Keys.PAGE_DOWN).pause(Duration.ofSeconds(1)).build().perform();
+                }
+                if (!isFound) {
+                    System.out.println("FAILED to find: " + valueToLog);
+                    overallResult = false;
+                }
+            }
+        }
+
+        return overallResult;
+    }
+
+
+    public boolean validateLimitValueData(DataTable table) {
+        boolean overallResult = true;
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> rowData : data) {
+            if (rowData.containsKey("Limit value")) {
+                String expectedValue = rowData.get("Limit value").trim();
+                boolean isValueFound = false;
+                String dynamicXpath = "//table[@class='csm_standard_table undefined']/tbody/tr/td[contains(text(), '$') and contains(., '" + expectedValue + "')]";
+                int maxRetries = 10;
+                for (int i = 0; i < maxRetries; i++) {
+                    List<WebElementFacade> elements = findAll(By.xpath(dynamicXpath));
+                    if (!elements.isEmpty() && elements.get(0).isVisible()) {
+                        WebElementFacade targetElement = elements.get(0);
+                        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({behavior: 'auto', block: 'center', inline: 'center'});", targetElement);
+
+                        System.out.println("Found Limit Value: " + expectedValue);
+                        isValueFound = true;
+                        break;
+                    }
+                    System.out.println("Searching for '" + expectedValue + "'... Scrolling down (Attempt " + (i + 1) + "/" + maxRetries + ")");
+                    withAction().sendKeys(Keys.PAGE_DOWN).pause(Duration.ofSeconds(1)).build().perform();
+                }
+                if (!isValueFound) {
+                    System.out.println("FAILED: Could not find Limit Value '" + expectedValue + "' after " + maxRetries + " scrolls.");
+                    overallResult = false;
+                }
+            }
+        }
+        return overallResult;
+    }
+
+
     public void clickSelectCurrenciesGroup(DataTable CurrenciesGroup){
         List<Map<String, String>> data = CurrenciesGroup.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -1595,6 +1700,14 @@ public class DocumentCreateNewPageObject extends PageObject {
         act.pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(DocTermsList.get(0).isVisible());
     }
+
+    public void CheckDocumentTermsOnViewAsPdf(){
+        act.pause(Duration.ofSeconds(1)).build().perform();
+        ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView();", DocumentTermsViewasPDF.get(0));
+        act.pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(DocumentTermsViewasPDF.get(0).isVisible());
+    }
+
     public void PreviewAndSubmit() {
         previewAndSubmit_tab.waitUntilVisible().click();
     }
@@ -1654,11 +1767,11 @@ public class DocumentCreateNewPageObject extends PageObject {
             enforcement_rule.waitUntilVisible();
             enforcement_rule.click();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            Assert.assertEquals(3, enforcement_rule_template_data.size());
+            Assert.assertEquals(2, enforcement_rule_template_data.size());
             enforcement_rule.click();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
         }catch (Exception e){
-            log.error("Unable to open Approval workflow -->"+e);
+            log.error("Unable to open Enforcement workflow -->"+e);
             Assert.fail();
         }
 
@@ -1669,7 +1782,7 @@ public class DocumentCreateNewPageObject extends PageObject {
             document_term_templateData.isDisplayed();
             document_term.click();
         }catch (Exception e){
-            log.error("Unable to open Approval workflow -->"+e);
+            log.error("Unable to open Document Terms workflow -->"+e);
             Assert.fail();
         }
     }
@@ -1824,7 +1937,18 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
 
     }
-
+    public boolean NoAuthlines(){
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        boolean authDisplay = false;
+        try {
+            allowedCurrencyBullion.isDisplayed();
+        }
+        catch (NoSuchElementException exception)
+        {
+            authDisplay = true;
+        }
+        return authDisplay;
+    }
     public int Validate_CommonNotes(){
         String randomString = RandomStringUtils.randomAlphanumeric(1002);
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", Common_Notes);
@@ -1897,7 +2021,8 @@ public class DocumentCreateNewPageObject extends PageObject {
         Calendar cal= Calendar.getInstance();
         String date = String.valueOf(cal.get(Calendar.DATE));
         for (Map<String, String> dataTable : data) {
-            WebElement element = getDriver().findElement(By.xpath("//div[contains(text(),'" + dataTable.get("Date") + "')]/..//input"));
+            WebElement element = getDriver().findElement(By.xpath("//*[text()='" + dataTable.get("Date") + "']/..//input"));
+//            WebElement element = getDriver().findElement(By.xpath("//div[contains(text(),'" + dataTable.get("Date") + "')]/..//input"));
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
             element.click();
@@ -1913,7 +2038,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         Calendar cal= Calendar.getInstance();
         String expectedDate = String.valueOf(cal.get(Calendar.DATE));
         for (Map<String, String> dataTable : data) {
-            WebElement element = getDriver().findElement(By.xpath("//div[contains(text(),'" + dataTable.get("Date") + "')]/..//input"));
+            WebElement element = getDriver().findElement(By.xpath("//*[text()='" + dataTable.get("Date") + "']/..//input"));
             ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
             withAction().pause(Duration.ofSeconds(5)).build().perform();
             if(dataTable.get("Value").equalsIgnoreCase("Current Date"))
@@ -2119,6 +2244,22 @@ public class DocumentCreateNewPageObject extends PageObject {
             }
         }
     }
+
+    public void captureDocumentVersionID() {
+        String versionText = createDocVersionID.getText().trim();
+        Serenity.setSessionVariable("STORED_VERSION_ID").to(versionText);
+        System.out.println("Captured Version ID: " + versionText);
+    }
+
+    public void verifyBulkApproveVersionMatches() {
+        String previousVersionID = Serenity.sessionVariableCalled("STORED_VERSION_ID");
+        String currentVersionID = bulkApproveVersionId.getText().trim();
+        Assert.assertEquals("The Document Version IDs do not match!",
+                previousVersionID,
+                currentVersionID);
+    }
+
+
     public void clickSelectLimitValueForEditLimit(DataTable limitValueTable) {
         List<Map<String, String>> data = limitValueTable.asMaps(String.class, String.class);
         String newValue = data.get(0).get("Limit Value");

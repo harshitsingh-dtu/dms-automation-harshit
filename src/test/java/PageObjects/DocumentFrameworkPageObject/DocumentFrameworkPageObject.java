@@ -596,6 +596,8 @@ public class DocumentFrameworkPageObject extends PageObject {
         }
     }
 
+
+
     public void provideEnforcementrulesforamendment(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable_map = data.get(0);

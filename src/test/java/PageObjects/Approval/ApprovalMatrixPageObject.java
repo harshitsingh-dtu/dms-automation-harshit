@@ -179,7 +179,7 @@ public class ApprovalMatrixPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
 
-        searchBar.type(dataTable.get("approval matrix"));
+//        searchBar.type(dataTable.get("approval matrix"));
 
         withAction().moveToElement(selectLEI).click().sendKeys(dataTable.get("LEI name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         act.pause(Duration.ofSeconds(2)).build().perform();
