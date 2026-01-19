@@ -133,17 +133,6 @@ public class CurrencygroupUpdatePageObject extends PageObject {
 //            searchedCurrency.click();
         }
     }
-    public void updated_search_for_the_currency_and_select_them_For_Advance_Filter(List<String> updated_currencyList){
-        for (int begin=1;begin<updated_currencyList.size();begin++){
-            searchedCurrencyForAdvanceFilter.waitUntilVisible();
-            searchedCurrencyForAdvanceFilter.clear();
-            searchedCurrencyForAdvanceFilter.type(updated_currencyList.get(begin));
-            searchedCurrency.waitUntilEnabled();
-            withAction().pause(Duration.ofSeconds(5)).build().perform();
-            searchedCurrency.click();
-        }
-    }
-
 
     public void updated_search_for_the_currency_and_select_them_for_DF_AuthScope(List<String> updated_currencyList){
         for (int begin=1;begin<updated_currencyList.size();begin++){
