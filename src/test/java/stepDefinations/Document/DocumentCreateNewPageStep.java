@@ -253,6 +253,12 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.clickNextbtn();
 //        withAction().pause(Duration.ofSeconds(10)).build().perform();
     }
+
+    @Then("User clicks on Next Button on Auth Scope")
+    public void user_clicks_on_next_button_on_AuthScope() {
+        documentCreateNewPageObject.clickNextbtnonAuthScope();
+    }
+
     @Then("User clicks on Cancel button")
     public void user_clicks_on_cancel_button() {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
@@ -769,6 +775,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_scopeChange_Preview_document() {
         documentCreateNewPageObject.getSubmitforScopeChangePreview().waitUntilVisible();
         documentCreateNewPageObject.getSubmitforScopeChangePreview().click();
+        documentCreateNewPageObject.getIgnoreButton().click();
         withAction().pause(Duration.ofSeconds(4)).build().perform();
     }
     @Then("User refreshes the browser")

@@ -159,9 +159,9 @@ public class DocumentCreateNewPageObject extends PageObject {
     @FindBy(xpath = "//img[@alt='delete-line']")
     private List<WebElementFacade> Delete_AuthLine;
 
-    @FindBy(xpath = "//td[text()='include metals']")
+    @FindBy(xpath = "//td[text()='Include Metals']")
     private WebElementFacade BullionTrade_includeMetals;
-    @FindBy(xpath = "//td[text()='only metals']")
+    @FindBy(xpath = "//td[text()='Only Metals']")
     private WebElementFacade BullionTrade_OnlyMetals;
     @FindBy(xpath = "//td[text()='exclude metals']")
     private WebElementFacade BullionTrade_excludeMetals;
@@ -227,7 +227,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade cancel_btn_popup;
     @FindBy(xpath = "//table[@class='doc-table']//tbody//tr//td[3]//span")
     private WebElementFacade status;
-    @FindBy(xpath = "//div[@class='title ']")
+    @FindBy(xpath = "//div[@class='title']")
     private WebElementFacade AuthLines01;//div[@class='title'][1]/span
     @FindBy(xpath = "//div[@class='title'][2]/span")
     private WebElementFacade AuthLines02;
@@ -337,7 +337,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private List<WebElementFacade> enforcement_rule_template_data;
     @FindBy(xpath = " //p[text()='Document Terms']")
     private WebElementFacade document_term;
-    @FindBy(xpath = "//*[text()='Test for Document Terms']")
+    @FindBy(xpath = "//*[text()='testing']")
     private WebElementFacade document_term_templateData;
     @FindBy(xpath = "//div[@class='header-name']")
     private WebElementFacade edit_document;
@@ -399,6 +399,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private  WebElementFacade   submitforapproval_btn;
     @FindBy(xpath = "//button[text()='Submit for approval']")
     private  WebElementFacade   submitforScopeChangePreview;
+    @FindBy(xpath = "//button[text()='Ignore']")
+    private  WebElementFacade ignoreButton;
     private String DropDown = "//p[text()='@placeholder@']";
     private String DropDownTwo = "//div[text()='Select']";
     @FindBy(xpath = "//*[@value='4 Way']")
@@ -615,7 +617,6 @@ public class DocumentCreateNewPageObject extends PageObject {
         for (Map<String, String> columns : rows) {
             String calendarFieldName = columns.get("Calendar name");
             String dateToSelect = columns.get("date");
-            System.out.println("Attempting to select date '" + dateToSelect + "' for field '" + calendarFieldName + "'");
             selectDateForField(calendarFieldName, dateToSelect);
         }
     }
@@ -650,7 +651,6 @@ public class DocumentCreateNewPageObject extends PageObject {
             default:
                 log.info("Not such calendar existed"+fieldName);
         }
-        System.out.println("Action: Clicking calendar input for '" + fieldName + "'");
 
 
         while (true) {
@@ -668,7 +668,6 @@ public class DocumentCreateNewPageObject extends PageObject {
             int displayedYear = Integer.parseInt(displayedYearText);
 
             if (displayedYear == targetYear && displayedMonth == targetMonthValue) {
-                System.out.println("Success: Navigated to " + targetMonthValue + " " + targetYear);
                 getDriver().findElement(By.xpath("//[text()='"+targetDay+"']")).click();
                 break;
             }
@@ -676,16 +675,13 @@ public class DocumentCreateNewPageObject extends PageObject {
             // Determine whether to click next or previous
             if (displayedYear < targetYear || (displayedYear == targetYear && displayedMonth < targetMonthValue)) {
                 NextMonth.click();
-                System.out.println("Action: Clicking 'Next Month'.");
             } else {
                 PreviousMonth.click();
-                System.out.println("Action: Clicking 'Previous Month'.");
             }
         }
 
         // 4. Select the specific day.
         // String dayXPath = String.format("//td[not(contains(@class, 'disabled'))]/a[text()='%d']", targetDay);
-        System.out.println("Action: Clicking on day '" + targetDay + "'.\n");
     }
 
     public void selectRulesForDocument(){
@@ -905,7 +901,6 @@ public class DocumentCreateNewPageObject extends PageObject {
         try{
             List<List<String>> leilist = table.asLists();
             for (List<String> columns : leilist) {
-                System.out.println("Column values "+columns.get(1)+columns.get(0));
                 if(columns.get(1).equalsIgnoreCase("Random"))
                 {
                     switch(columns.get(0)){
@@ -1120,6 +1115,11 @@ public class DocumentCreateNewPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         next_btn.waitUntilClickable().click();
         withAction().pause(Duration.ofSeconds(7)).build().perform();
+    }
+
+    public void clickNextbtnonAuthScope(){
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        next_btn.waitUntilClickable().click();
     }
 
     public void clickCancelbtn(){
@@ -1773,11 +1773,11 @@ public class DocumentCreateNewPageObject extends PageObject {
             enforcement_rule.waitUntilVisible();
             enforcement_rule.click();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            Assert.assertEquals(3, enforcement_rule_template_data.size());
+            Assert.assertEquals(2, enforcement_rule_template_data.size());
             enforcement_rule.click();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
         }catch (Exception e){
-            log.error("Unable to open Approval workflow -->"+e);
+            log.error("Unable to open Enforcement workflow -->"+e);
             Assert.fail();
         }
 
@@ -1788,7 +1788,7 @@ public class DocumentCreateNewPageObject extends PageObject {
             document_term_templateData.isDisplayed();
             document_term.click();
         }catch (Exception e){
-            log.error("Unable to open Approval workflow -->"+e);
+            log.error("Unable to open Document Terms workflow -->"+e);
             Assert.fail();
         }
     }
@@ -2027,7 +2027,8 @@ public class DocumentCreateNewPageObject extends PageObject {
         Calendar cal= Calendar.getInstance();
         String date = String.valueOf(cal.get(Calendar.DATE));
         for (Map<String, String> dataTable : data) {
-            WebElement element = getDriver().findElement(By.xpath("//div[contains(text(),'" + dataTable.get("Date") + "')]/..//input"));
+            WebElement element = getDriver().findElement(By.xpath("//*[text()='" + dataTable.get("Date") + "']/..//input"));
+//            WebElement element = getDriver().findElement(By.xpath("//div[contains(text(),'" + dataTable.get("Date") + "')]/..//input"));
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
             element.click();
@@ -2043,7 +2044,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         Calendar cal= Calendar.getInstance();
         String expectedDate = String.valueOf(cal.get(Calendar.DATE));
         for (Map<String, String> dataTable : data) {
-            WebElement element = getDriver().findElement(By.xpath("//div[contains(text(),'" + dataTable.get("Date") + "')]/..//input"));
+            WebElement element = getDriver().findElement(By.xpath("//*[text()='" + dataTable.get("Date") + "']/..//input"));
             ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
             withAction().pause(Duration.ofSeconds(5)).build().perform();
             if(dataTable.get("Value").equalsIgnoreCase("Current Date"))

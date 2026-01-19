@@ -1,3 +1,4 @@
+{ "limitLines":
 [
     {
         "productFamily": [
@@ -5,16 +6,17 @@
             "9b1aae4d-9bb4-4430-a9c6-c5baaf03aa4e"
         ],
         "delta": true,
-        "nettingType": "LESSER_LS",
+        "nettingType": 4,
         "excludeCLS": true,
-        "calculationType": "DSL",
+        "calculationType": 1,
         "uuid": "2b3a0bd9-40f4-4005-86d2-56a280083427",
         "isEdit": false,
         "isUpdated": false,
         "isDeleted": false,
         "error": false,
         "isEnabled": true,
-        "bullionTrades": "INCLUDE_METALS",
+        "bullionTrades": 1,
         "limitValue": 999999999
     }
 ]
+}
