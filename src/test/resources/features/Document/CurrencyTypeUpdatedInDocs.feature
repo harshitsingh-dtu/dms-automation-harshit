@@ -24,16 +24,9 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
       | Asset Class | Product Family | Product |
       | FX          | Cash           | Future  |
     And Click on + Add currencies
-    And User will search for the currency and select them
-      | currency list |
-      | JPY           |
-    And User will validate whether the currency list values are deliverable
-      | JPY |
-    And User will search for the currency and select them
-      | currency list |
-      | USD           |
-    And User will validate whether the currency list values are deliverable
-      | USD |
+    And User selects and validates currencies are deliverable in pop-up
+      | JPY      |
+      | USD      |
     And click on the submit button on pop up screen
     And User enables Tenor
     * User will input Auth Tenor value
@@ -124,7 +117,7 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
     Then User clicks on Terminate button
     And User clicks on Yes button
     Then User validates the Document approved message
-      |Document is terminated|
+      | Document is terminated |
 
 
   @TC=07  @TC=08
@@ -145,16 +138,9 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
       | Asset Class | Product Family | Product |
       | FX          | Cash           | Future  |
     And Click on + Add currencies
-    And User will search for the currency and select them
-      | currency list |
-      | JPY           |
-    And User will validate whether the currency list values are deliverable
-      | JPY |
-    And User will search for the currency and select them
-      | currency list |
-      | USD           |
-    And User will validate whether the currency list values are deliverable
-      | USD |
+    And User selects and validates currencies are deliverable in pop-up
+      | JPY      |
+      | USD      |
     And click on the submit button on pop up screen
     * User will input Auth Tenor value
       | Auth Value |
@@ -193,16 +179,9 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
   Scenario: Validate that User is able to verify the currency JPY and USD as deliverable through advance filter
     Given User is on the all document screen
     Then User will click on Apply More Filters
-    And User will search for the currency and select them for Advance Filter
-      | currency list |
-      | JPY           |
-    And User will validate whether the currency list values are deliverable
-      | JPY |
-    And User will search for the currency and select them for Advance Filter
-      | currency list |
-      | USD           |
-    And User will validate whether the currency list values are deliverable
-      | USD |
+    And User selects and validates deliverable currencies via Advanced Filter
+      | JPY      |
+      | USD      |
     Then User clicks on Cancel button
 
   @TC=10
@@ -223,14 +202,7 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
     And Verify user is able to see Document ID, Document Version ID, Document Status
     And Select first document to remove currency
     And Verify next button and click
-    Then Verify user able to addCurrency
-      | currency list |
-      | JPY           |
-    And User will validate whether the currency list values are deliverable
-      | JPY |
-    Then Verify user able to addCurrency
-      | currency list |
-      | USD           |
-    And User will validate whether the currency list values are deliverable
-      | USD |
+    And User selects and validates currencies are deliverable in pop-up
+      | JPY      |
+      | USD      |
     And User clicks on Cancel button

@@ -322,16 +322,47 @@ public class CurrencygroupUpdatePageObject extends PageObject {
 
     }
 
-    public void validateCurrencyIsDeliverable(String expectedCurrency) {
-        Assert.assertTrue("Deliverable accordion is not visible", deliverableAccordion.isVisible());
-        List<String> actualCurrencies = deliverableCurrencies.stream()
-                .map(WebElementFacade::getText)
-                .map(String::trim)
-                .collect(Collectors.toList());
-        log.info("Deliverable currencies found: " + actualCurrencies);
-        Assert.assertTrue(
-                "Currency " + expectedCurrency + " is NOT under Deliverable section",
-                actualCurrencies.contains(expectedCurrency)
-        );
+    public void selectAndValidateDeliverableCurrencies(List<String> currencyList) {
+        for (String currency : currencyList) {
+            searchSelectCurrency.waitUntilVisible();
+            searchSelectCurrency.clear();
+            searchSelectCurrency.type(currency);
+            searchedCurrency.waitUntilEnabled();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            searchedCurrency.click();
+            Assert.assertTrue("Deliverable accordion is not visible", deliverableAccordion.isVisible());
+            List<String> actualCurrencies = deliverableCurrencies.stream()
+                    .map(WebElementFacade::getText)
+                    .map(String::trim)
+                    .collect(Collectors.toList());
+            log.info("Checking if " + currency + " is in: " + actualCurrencies);
+            Assert.assertTrue(
+                    "Currency " + currency + " was selected but is NOT found under Deliverable section",
+                    actualCurrencies.contains(currency)
+            );
+        }
+    }
+
+    public void selectAndValidateAdvanceFilterCurrencies(List<String> updated_currencyList) {
+        for (int begin = 1; begin < updated_currencyList.size(); begin++) {
+            String currentCurrency = updated_currencyList.get(begin);
+            searchedCurrencyForAdvanceFilter.waitUntilVisible();
+            searchedCurrencyForAdvanceFilter.clear();
+            searchedCurrencyForAdvanceFilter.type(currentCurrency);
+            searchedCurrency.waitUntilEnabled();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            searchedCurrency.click();
+            Assert.assertTrue("Deliverable accordion is not visible for: " + currentCurrency,
+                    deliverableAccordion.isVisible());
+            List<String> actualCurrencies = deliverableCurrencies.stream()
+                    .map(WebElementFacade::getText)
+                    .map(String::trim)
+                    .collect(Collectors.toList());
+            log.info("Deliverable section currently contains: " + actualCurrencies);
+            Assert.assertTrue(
+                    "Currency " + currentCurrency + " is NOT under Deliverable section after Advanced Filter selection",
+                    actualCurrencies.contains(currentCurrency)
+            );
+        }
     }
 }

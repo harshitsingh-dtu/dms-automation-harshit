@@ -209,9 +209,13 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
 
     }
 
-    @And("User will validate whether the currency list values are deliverable")
-    public void user_will_validate_whether_the_currency_list_values_are_deliverable(DataTable table) {
-        String currency = table.asList(String.class).get(0);
-        currencygroupUpdatePageObject.validateCurrencyIsDeliverable(currency);
+    @And("User selects and validates currencies are deliverable in pop-up")
+    public void user_selects_and_validates_currencies_are_deliverable(List<String> currencies) {
+        currencygroupUpdatePageObject.selectAndValidateDeliverableCurrencies(currencies);
+    }
+
+    @And("User selects and validates deliverable currencies via Advanced Filter")
+    public void user_selects_and_validates_deliverable_currencies_via_advanced_filter(List<String> currencies) {
+        currencygroupUpdatePageObject.selectAndValidateAdvanceFilterCurrencies(currencies);
     }
 }

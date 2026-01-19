@@ -12,16 +12,9 @@ Feature: Update of currency type of JPY and USD
     And User types the organization name
       | organisation name |
       | All Organisations |
-    And User will search for the currency and select them
-      | currency list |
-      | JPY           |
-    And User will validate whether the currency list values are deliverable
-      | JPY |
-    And User will search for the currency and select them
-      | currency list |
-      | USD           |
-    And User will validate whether the currency list values are deliverable
-      | USD |
+    And User selects and validates currencies are deliverable in pop-up
+      | JPY      |
+      | USD      |
     Then User clicks on Cancel button
 
 
