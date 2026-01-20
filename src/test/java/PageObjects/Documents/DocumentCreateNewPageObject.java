@@ -509,6 +509,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private List<WebElementFacade> TenorValues;
     @FindBy(xpath = "//button[contains(text(),'Submit For Approval')]")
     private WebElementFacade SubmitForApprovalButton;
+    @FindBy(xpath = "//button[text()='Submit for approval']")
+    private WebElementFacade SubmitForApprovalButtonForEditLimit;
     @FindBy(xpath = "//button[contains(text(),'Submit for approval')]")
     private WebElementFacade SubmitForApprovalButton_VersionCompareScreen;
     @FindBy(xpath = "//*[contains(text(),'Legal Name(s) Changed!')]")
@@ -606,6 +608,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade NDF_Checkbox_True_ViewPDF;
     @FindBy(xpath = "(//*[@class='exclude-ndf-clearing-flag ']//div[text()='False'])[2]")
     private WebElementFacade NDF_Checkbox_False_ViewPDF;
+    @FindBy(xpath = "//div[@class='edit-limit']//table//tbody//tr//td//input[@type='text']")
+    private WebElementFacade limitValue_input;
 
 
     public void selectDates(DataTable dataTable){
@@ -2256,4 +2260,17 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
 
+    public void clickSelectLimitValueForEditLimit(DataTable limitValueTable) {
+        List<Map<String, String>> data = limitValueTable.asMaps(String.class, String.class);
+        String newValue = data.get(0).get("Limit Value");
+        try {
+            limitValue_input.waitUntilClickable();
+            limitValue_input.clear();
+            limitValue_input.type(newValue);
+            log.info("Successfully updated Limit Value to: " + newValue);
+        } catch (Exception e) {
+            log.error("Unable to input Limit Value --> " + e.getMessage());
+            Assert.fail("Test failed due to exception in inputting Limit Value: " + e.getMessage());
+        }
+    }
 }

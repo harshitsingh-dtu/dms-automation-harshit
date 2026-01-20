@@ -29,7 +29,7 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     @FindBy(xpath ="//button[contains(@class, 'card')]//span")//New
     private WebElementFacade searchedCurrencyNew;
 
-    @FindBy(xpath ="//button[@class='card card-select ']//span")
+    @FindBy(xpath ="//button[@class='card  ']//span")
     private WebElementFacade searchedCurrency;
     @FindBy(xpath ="//button[contains(@class, 'card')]//span")
     private WebElementFacade searchedCurrencyforDFAuthScope;
