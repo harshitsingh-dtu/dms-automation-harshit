@@ -89,6 +89,8 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
     private WebElementFacade selectAllProductFamilyCheckbox;
     @FindBy(xpath = "//button[@title='Close']")
     private WebElementFacade closeDropDown;
+    @FindBy(xpath = "//td[@class='checkbox']//input[@type='checkbox']")
+    private WebElementFacade firstDocCheckbox;
 
 
     public void clickOnBulkActionEditButton(){
@@ -294,6 +296,10 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
 
         }
 
+    }
+
+    public void clickFirstDocCheckbox() {
+        firstDocCheckbox.waitUntilClickable().click();
     }
 }
 

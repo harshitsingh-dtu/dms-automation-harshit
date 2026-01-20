@@ -223,6 +223,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade lite_email_text;
     @FindBy(xpath = "//button[normalize-space()='Cancel']")
     private WebElementFacade cancel_btn;
+    @FindBy(xpath = "(//button[normalize-space()='Cancel'])[2]")
+    private WebElementFacade cancel_btn_popup;
     @FindBy(xpath = "//table[@class='doc-table']//tbody//tr//td[3]//span")
     private WebElementFacade status;
     @FindBy(xpath = "//div[@class='title']")
@@ -560,6 +562,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade DocumentIDsearchBox;
     @FindBy(xpath = "(//img[@alt='Compare'])[1]")
     private WebElementFacade CompareButton;
+    @FindBy(xpath = "//table[@class='doc-table']//tbody//tr[1]/td[2]/button")
+    private WebElementFacade Doc_on_listingScreen;
 
     //Dates
     //table[contains(@class, 'doc-table')]//thead//tr//th[text()='Last Updated On (Local Time)']
@@ -1125,6 +1129,12 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void clickCancelbtn(){
         withAction().pause(Duration.ofSeconds(10)).build().perform();
         cancel_btn.waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+    }
+
+    public void clickCancelbtnForPopup(){
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
+        cancel_btn_popup.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
     public void dragAndDrop(WebElement from, WebElement to) {
@@ -2259,6 +2269,39 @@ public class DocumentCreateNewPageObject extends PageObject {
                 currentVersionID);
     }
 
+    public boolean validateAuthScopeDataForDeliverableCurrencies(DataTable table) {
+        boolean overallResult = true;
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> row : data) {
+            String currencyValue = row.get("Deliverable");
+            if (currencyValue != null) {
+                currencyValue = currencyValue.trim();
+                try {
+                    WebElement deliverableContainer = getDriver().findElement(
+                            By.xpath("//span[@class='deliverable-header']/parent::*")
+                    );
+                    getJavascriptExecutorFacade().executeScript(
+                            "arguments[0].scrollIntoView({block:'center'});",
+                            deliverableContainer
+                    );
+                    String fullText = deliverableContainer.getText();
+                    if (!fullText.contains(currencyValue)) {
+                        System.out.println(
+                                "Validation failed. Expected currency not found: " + currencyValue +
+                                        " | Actual text: " + fullText
+                        );
+                        overallResult = false;
+                    }
+                } catch (NoSuchElementException e) {
+                    System.out.println(
+                            "Could not find Deliverable section for currency: " + currencyValue
+                    );
+                    overallResult = false;
+                }
+            }
+        }
+        return overallResult;
+    }
 
     public void clickSelectLimitValueForEditLimit(DataTable limitValueTable) {
         List<Map<String, String>> data = limitValueTable.asMaps(String.class, String.class);

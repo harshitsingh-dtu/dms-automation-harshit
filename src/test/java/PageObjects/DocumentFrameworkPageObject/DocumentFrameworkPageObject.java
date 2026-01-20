@@ -310,6 +310,8 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade ScopeChangeText2;
     @FindBy(xpath = "//button//img[@alt='Terminate']")
     private WebElementFacade documentterminate;
+    @FindBy(xpath = "//button[text()='Yes']")
+    private WebElementFacade yesButton;
 
 
     public void filterAndSelectColumnValues_DF(DataTable table) {

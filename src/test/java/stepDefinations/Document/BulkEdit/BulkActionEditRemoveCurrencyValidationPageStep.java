@@ -34,7 +34,7 @@ public class BulkActionEditRemoveCurrencyValidationPageStep extends PageObject
     }
     @And("User selects edit button")
     public void userSelectsEditButton() {
-        bulkEditApprovePageObject.clickBulkEditBtn();
+        bulkEditApprovePageObject.clickBulkEditButton();
     }
     @And("User clicks on editButton for BulkEdit")
     public void User_clicks_on_editButton()
@@ -182,4 +182,9 @@ public class BulkActionEditRemoveCurrencyValidationPageStep extends PageObject
 //        // Write code here that turns the phrase above into concrete actions
 //        throw new io.cucumber.java.PendingException();
 //    }
+
+    @And("Select first document to remove currency")
+    public void select_first_document_to_remove_currency() {
+        bulkActionEditRemoveCurrencyPageObject.clickFirstDocCheckbox();
+    }
 }

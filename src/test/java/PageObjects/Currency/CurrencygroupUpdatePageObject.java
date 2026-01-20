@@ -18,6 +18,7 @@ import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Data
@@ -33,6 +34,8 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     private WebElementFacade searchedCurrency;
     @FindBy(xpath ="//button[contains(@class, 'card')]//span")
     private WebElementFacade searchedCurrencyforDFAuthScope;
+    @FindBy(xpath ="//input[@placeholder='Search currencies']")
+    private WebElementFacade searchedCurrencyForAdvanceFilter;
     @FindBy(xpath ="(//*[@class='card  pink-icon' or @class='card  '])[2]")
     private WebElementFacade searchedNon_DeliverableCurrency;
     @FindBy(xpath ="//button[@class='card  ']")
@@ -72,12 +75,21 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     @FindBy(xpath = "//label[text()='Bullion']")
     private WebElementFacade BullionCheckbox;
 
-    @FindBy(xpath = "//div[text()='Deliverable']")
-    private List<WebElementFacade> DeliverableField;
     @FindBy(xpath = "//div[text()='Non Deliverable']")
     private List<WebElementFacade> NonDeliverableField;
+    @FindBy(xpath = "//div[text()='Deliverable']")
+    private List<WebElementFacade> DeliverableField;
+    @FindBy(xpath = "//div[text()='Deliverable:']")
+    private List<WebElementFacade> DeliverableFieldForAuthLine;
     @FindBy(xpath = "//div[text()='Deliverable and Non Deliverable']")
     private List<WebElementFacade> BothDeliverableAndNonDeliverableField;
+    @FindBy(xpath =
+            "//div[contains(@id,'panel-content')]" +
+                    "//div[contains(@class,'currency-card-wrapper')]//button//span"
+    )
+    private List<WebElementFacade> deliverableCurrencies;
+    @FindBy(xpath = "//div[contains(@id,'panel-header-Deliverable')]")
+    private WebElementFacade deliverableAccordion;
 
 
     public void checkifsearchcurrency(List<String > currency){
@@ -319,5 +331,49 @@ public class CurrencygroupUpdatePageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         return find(By.xpath("//input[@value='" + selectCurrencyGroup.get(0)+ "']")).isDisplayed();
 
+    }
+
+    public void selectAndValidateDeliverableCurrencies(List<String> currencyList) {
+        for (String currency : currencyList) {
+            searchSelectCurrency.waitUntilVisible();
+            searchSelectCurrency.clear();
+            searchSelectCurrency.type(currency);
+            searchedCurrency.waitUntilEnabled();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            searchedCurrency.click();
+            Assert.assertTrue("Deliverable accordion is not visible", deliverableAccordion.isVisible());
+            List<String> actualCurrencies = deliverableCurrencies.stream()
+                    .map(WebElementFacade::getText)
+                    .map(String::trim)
+                    .collect(Collectors.toList());
+            log.info("Checking if " + currency + " is in: " + actualCurrencies);
+            Assert.assertTrue(
+                    "Currency " + currency + " was selected but is NOT found under Deliverable section",
+                    actualCurrencies.contains(currency)
+            );
+        }
+    }
+
+    public void selectAndValidateAdvanceFilterCurrencies(List<String> updated_currencyList) {
+        for (int begin = 1; begin < updated_currencyList.size(); begin++) {
+            String currentCurrency = updated_currencyList.get(begin);
+            searchedCurrencyForAdvanceFilter.waitUntilVisible();
+            searchedCurrencyForAdvanceFilter.clear();
+            searchedCurrencyForAdvanceFilter.type(currentCurrency);
+            searchedCurrency.waitUntilEnabled();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            searchedCurrency.click();
+            Assert.assertTrue("Deliverable accordion is not visible for: " + currentCurrency,
+                    deliverableAccordion.isVisible());
+            List<String> actualCurrencies = deliverableCurrencies.stream()
+                    .map(WebElementFacade::getText)
+                    .map(String::trim)
+                    .collect(Collectors.toList());
+            log.info("Deliverable section currently contains: " + actualCurrencies);
+            Assert.assertTrue(
+                    "Currency " + currentCurrency + " is NOT under Deliverable section after Advanced Filter selection",
+                    actualCurrencies.contains(currentCurrency)
+            );
+        }
     }
 }

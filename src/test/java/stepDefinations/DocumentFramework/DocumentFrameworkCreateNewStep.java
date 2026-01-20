@@ -569,4 +569,10 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     public void userChecksIfDocumentAlreadyTerminated() {
         DocumentFrameworkPageObject.documentisterminated();
     }
+
+    @And("User clicks on Yes button")
+    public void yesButton_DF(){
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        DocumentFrameworkPageObject.getYesButton().click();
+    }
 }

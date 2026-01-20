@@ -210,4 +210,14 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
         Assert.assertTrue(currencygroupUpdatePageObject.searchForCurrencyPair(currencyGroup));
 
     }
+
+    @And("User selects and validates currencies are deliverable in pop-up")
+    public void user_selects_and_validates_currencies_are_deliverable(List<String> currencies) {
+        currencygroupUpdatePageObject.selectAndValidateDeliverableCurrencies(currencies);
+    }
+
+    @And("User selects and validates deliverable currencies via Advanced Filter")
+    public void user_selects_and_validates_deliverable_currencies_via_advanced_filter(List<String> currencies) {
+        currencygroupUpdatePageObject.selectAndValidateAdvanceFilterCurrencies(currencies);
+    }
 }
