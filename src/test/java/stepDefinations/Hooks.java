@@ -51,6 +51,15 @@ public class Hooks extends PageObject {
     @FindBy(xpath = "//input[@placeholder='Enter Email']")
     private WebElementFacade mail;
 
+    //non-fed pop up screen
+    @FindBy(xpath = "//h2[text()='Important Information']")
+    private WebElementFacade Important_Info_PopUp;
+    @FindBy(xpath = "//div[@class='t-checkbox']")
+    private WebElementFacade CheckBox_tick;
+    @FindBy(xpath = "//button[contains(text(),'I understand')]")
+    private WebElementFacade Accept_Button;
+
+
     static WebDriver driver;
     static boolean cookiesResult= false;
 
@@ -107,14 +116,22 @@ public class Hooks extends PageObject {
                 $(username).click();
                 $(username).sendKeys(configfileReader.getDataFromConfigFile("username"));
                 $(login).click();
-                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                withAction().pause(Duration.ofSeconds(5)).build().perform();
+                if($(Important_Info_PopUp).isCurrentlyVisible())
+                {
+                    withAction().pause(Duration.ofSeconds(2)).build().perform();
+                    $(CheckBox_tick).click();
+                    withAction().pause(Duration.ofSeconds(2)).build().perform();
+                    $(Accept_Button).click();
+                    withAction().pause(Duration.ofSeconds(2)).build().perform();
+                }
                 $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
                 $(submit).click();
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
-                $(CantUseAuthenticator).click();
-                withAction().pause(Duration.ofSeconds(1)).build().perform();
-                $(UseVerificationCode).click();
-                withAction().pause(Duration.ofSeconds(1)).build().perform();
+//                $(CantUseAuthenticator).click();
+//                withAction().pause(Duration.ofSeconds(1)).build().perform();
+//                $(UseVerificationCode).click();
+//                withAction().pause(Duration.ofSeconds(1)).build().perform();
                 $(TotpCode).sendKeys(getTOTPCode(configfileReader.getDataFromConfigFile("secretKey")));
                 $(submit).click();
 //                    cookies.saveCookies(getDriver());
