@@ -99,8 +99,141 @@ Feature: Validating 4way Amendment Scenarios
       | Column Name                | value                                 |
       | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
       | Client-1 Legal Entity Name | 1355 STORM PARKWAY LLC                |
-      | PB-2 Legal Entity Name     | Vladisart Oy                          |
+      | PB-2 Legal Entity Name     | Xenophon B.V.                         |
       | Client-2 Legal Entity Name | CITIGROUP INC.                        |
+    And User click on delete button
+    Then User validates the Document approved message
+      | Document is deleted |
+
+  @TC-6321
+  Scenario: Validate currency pair when specifying the authorization scope on 4 Way doc
+    Given User is on Document Page
+    Then User will click on Create new document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | 4 Way         | PB        |
+    And User select the LEIs
+      | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | Client 1       | 1355 STORM PARKWAY LLC                |
+      | Prime Broker 2 | Xenophon B.V.                         |
+      | Client 2       | CITIGROUP INC.                        |
+    Then User clicks on Next button
+    Then User clicks on Auth Scope Tab
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+      | Asset Class | Product Family | Product |
+      | FX          | Cash           | Future  |
+    And Click on + Add currencies
+    Then User clicks on multiple Currencies-Pair and enter currency pair in the filter
+      | Currencies-pair |
+      | dkk-eur         |
+      | EUR-ISK         |
+      | ARS-HUF         |
+      | GBP-CNY         |
+      | EUR-KRW         |
+      | EUR-BGN         |
+      | CNY-CAD         |
+      | CLP-SGD         |
+      | EUR-TWD         |
+      | CHF-HUF         |
+      | AUD-GBP         |
+      | CAD-BRL         |
+      | CLP-MXN         |
+      | EUR-TRY         |
+      | CHF-SEK         |
+      | CHF-JPY         |
+      | AUD-MYR         |
+      | EUR-RUB         |
+      | AUD-RUB         |
+      | EUR-KES         |
+      | COP-EUR         |
+    And click on the submit button on pop up screen
+    * User will input Auth Tenor value
+      | Auth Value |
+      | 3          |
+    * User will select tenor in Auth Tenor
+      | Auth Tenor |
+      | Years      |
+    And User clicks on Add Auth Line
+    And User clicks on Save As Draft button
+    Then User clicks on Cancel button
+    Then User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name                |
+      | PB-1 Legal Entity Name     |
+      | Client-1 Legal Entity Name |
+      | PB-2 Legal Entity Name     |
+      | Client-2 Legal Entity Name |
+    And user will select Column Values on Document listing screen
+      | Column Name                | value                                 |
+      | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | Client-1 Legal Entity Name | 1355 STORM PARKWAY LLC                |
+      | PB-2 Legal Entity Name     | Xenophon B.V.                         |
+      | Client-2 Legal Entity Name | CITIGROUP INC.                        |
+    And User click on delete button
+    Then User validates the Document approved message
+      | Document is deleted |
+
+  @TC=6250 @TC=6251 @TC=6252 @TC=6253
+  Scenario: Validate query builder for volatility Swap for 4 Way
+    Given User is on Document Page
+    Then User will click on Create new document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | 4 Way         | PB        |
+    And User select the LEIs
+      | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | Client 1       | 1355 STORM PARKWAY LLC                |
+      | Prime Broker 2 | Xenophon B.V.                         |
+      | Client 2       | CITIGROUP INC.                        |
+    Then User clicks on Next button
+    Then User clicks on Auth Scope Tab
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+      | Asset Class | Product Family | Product         |
+      | FX          | Volatility     | Volatility Swap |
+    And Click on + Add currencies
+    And User will search for the currency and select them
+      | currency list |
+      | AED           |
+    And click on the submit button on pop up screen
+    * User will input Auth Tenor value
+      | Auth Value |
+      | 3          |
+    * User will select tenor in Auth Tenor
+      | Auth Tenor |
+      | Years      |
+    Then User clicks on Add Auth Line
+    Then User clicks on Save As Draft button
+    And User clicks on Preview & Submit tab
+    And User clicks on Auth Scope Tab in Final Preview
+    And User validates Auth Scope Data in Document Preview
+      | Product                       | Currencies | Tenor   |
+      | FX Volatility Volatility Swap | AED        | 3 Years |
+    And User clicks on view as PDF button
+    And User validates Auth Scope Data in view as PDF
+      | Product                       | Currencies | Tenor   |
+      | FX Volatility Volatility Swap | AED        | 3 Years |
+    And User clicks on close button
+    And User clicks on Cancel button
+    And User will click on the Add Edit query button
+    And User will be redirected to Add Edit query screen
+    When User gives the unique query name on Add Edit screen
+      | query name    |
+      | Test_Automate |
+    And User clicks on Add query block
+    And User performs multiple Add query block
+      | field                      | operator | value                                 | condition |
+      | Product Family             | =        | Volatility                            | AND       |
+      | Document Type              | =        | 4 Way                                 | AND       |
+      | PB-1 Legal Entity Name     | =        | OSTTRA INDIA SERVICES PRIVATE LIMITED | AND       |
+      | Client-1 Legal Entity Name | =        | 1355 STORM PARKWAY LLC                | AND       |
+      | PB-2 Legal Entity Name     | =        | Xenophon B.V.                         | AND       |
+      | Client-2 Legal Entity Name | =        | CITIGROUP INC.                        | null      |
+    Then User clicks on Apply
+    And User clicks on Preview of Document
+    And User validates Auth Scope Data in view as PDF
+      | Product                       | Currencies | Tenor   |
+      | FX Volatility Volatility Swap | AED        | 3 Years |
+    And User clicks on close button
     And User click on delete button
     Then User validates the Document approved message
       | Document is deleted |
