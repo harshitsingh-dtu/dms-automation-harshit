@@ -155,6 +155,10 @@ public class OrgManagementPageObject extends PageObject {
     private WebElementFacade Alternate_ID_Value;//div[@class='edit-email'])//span
     @FindBy(xpath = "(//div[@class='edit-email'])[1]/*[name()='svg']")
     private WebElementFacade Alternate_ID_EdiIcon;
+    @FindBy(xpath = "//label[.//span[normalize-space()='Online']]//input[@type='checkbox'][1]")
+    private WebElementFacade Lei_Online;
+    @FindBy(xpath = "//th[normalize-space()='PB']")
+    private WebElementFacade PB_Header;
 
 
 
