@@ -4,6 +4,7 @@ import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
+import net.serenitybdd.core.annotations.findby.By;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
@@ -15,6 +16,8 @@ import org.openqa.selenium.support.ui.ExpectedCondition;
 
 import java.time.Duration;
 import java.util.List;
+
+import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
 @Slf4j
 @Data
@@ -155,8 +158,6 @@ public class OrgManagementPageObject extends PageObject {
     private WebElementFacade Alternate_ID_Value;//div[@class='edit-email'])//span
     @FindBy(xpath = "(//div[@class='edit-email'])[1]/*[name()='svg']")
     private WebElementFacade Alternate_ID_EdiIcon;
-    @FindBy(xpath = "//label[.//span[normalize-space()='Online']]//input[@type='checkbox'][1]")
-    private WebElementFacade Lei_Online;
     @FindBy(xpath = "//th[normalize-space()='PB']")
     private WebElementFacade PB_Header;
 
@@ -320,6 +321,19 @@ public class OrgManagementPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         return anyPageNum;
     }
+
+    public void validateLeiIsOnlineForPB(String leiName) {
+        WebElementFacade pbSwitch = find(By.xpath(
+                "//tr[td[normalize-space()='" + leiName + "']]" +
+                        "/td[4]//input[@type='checkbox']"
+        ));
+
+        pbSwitch.shouldBePresent();
+        assertThat(pbSwitch.isSelected())
+                .as("PB org type should be Online for LEI: " + leiName)
+                .isTrue();
+    }
+
 
 }
 

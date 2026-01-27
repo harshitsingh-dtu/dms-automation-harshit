@@ -3,23 +3,21 @@
 
 Feature: Approval group data validations through creation journey
 
-#  @TC=1719
-#  Scenario: Create an Approval group for Doc type 4 Way Validate the displayed data of the LEIs dropdown
-#    Given User is on create new approval group screen
-#    And User generates unique the group name,organization name,LEI's,org type
-#      | group name               | organisation name                     | doc type | LEI's                                 | org type |
-#      | Approval_Group_Test_0101 | OSTTRA INDIA SERVICES PRIVATE LIMITED | 4 Way    | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
-#    Then User navigates to the organisation screen
-#    And User searches for the LEI in the search bar
-#      | update screen search lei              |
-#      | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-#    And user clicks on the update button
-#    And Set Doc type filter on Organisation update screen
-#      | doc type |
-#      | 4 Way    |
-#    Then User validates that lei is online for org type "PB"
-
-
+  @TC=1719
+  Scenario: Create an Approval group for Doc type 4 Way Validate the displayed data of the LEIs dropdown
+    Given User is on create new approval group screen
+    And User generates unique the group name,organization name,LEI's,org type
+      | group name               | organisation name                     | doc type | LEI's                                 | org type |
+      | Approval_Group_Test_0101 | OSTTRA INDIA SERVICES PRIVATE LIMITED | 4 Way    | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
+    Then User navigates to the organisation screen
+    And User searches for the LEI in the search bar
+      | update screen search lei              |
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+    And user clicks on the update button
+    And Set Doc type filter on Organisation update screen
+      | doc type |
+      | 4 Way    |
+    Then User validates that lei is online for org type PB
 
   @TC=1720
   Scenario: Create an Approval group for Doc type 4 Way Validate the displayed data of the orgType dropdown
