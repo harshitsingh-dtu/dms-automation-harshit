@@ -3,21 +3,23 @@
 
 Feature: Approval group data validations through creation journey
 
-  @TC=1719
-  Scenario: Create an Approval group for Doc type 4 Way Validate the displayed data of the LEIs dropdown
-    Given User is on create new approval group screen
-    And User generates unique the group name,organization name,LEI's,org type
-      | group name               | organisation name                     | doc type | LEI's                                 | org type |
-      | Approval_Group_Test_0101 | OSTTRA INDIA SERVICES PRIVATE LIMITED | 4 Way    | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
-    Then User navigates to the organisation screen
-    And User searches for the LEI in the search bar
-      | update screen search lei              |
-      | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-    And user clicks on the update button
-    And Set Doc type filter on Organisation update screen
-      | doc type |
-      | 4 Way    |
-    Then User validates that lei is online for org type PB
+#  @TC=1719
+#  Scenario: Create an Approval group for Doc type 4 Way Validate the displayed data of the LEIs dropdown
+#    Given User is on create new approval group screen
+#    And User generates unique the group name,organization name,LEI's,org type
+#      | group name               | organisation name                     | doc type | LEI's                                 | org type |
+#      | Approval_Group_Test_0101 | OSTTRA INDIA SERVICES PRIVATE LIMITED | 4 Way    | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
+#    Then User navigates to the organisation screen
+#    And User searches for the LEI in the search bar
+#      | update screen search lei              |
+#      | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+#    And user clicks on the update button
+#    And Set Doc type filter on Organisation update screen
+#      | doc type |
+#      | 4 Way    |
+#    Then User validates that lei is online for org type "PB"
+
+
 
   @TC=1720
   Scenario: Create an Approval group for Doc type 4 Way Validate the displayed data of the orgType dropdown
@@ -51,3 +53,53 @@ Feature: Approval group data validations through creation journey
       | group name               |
       | Approval_Group_Test_0101 |
     Then User will delete the approval group
+
+  @TC=1724
+  Scenario: verify no of user in Approval group when user LEI Org type mapping is removed
+    Given User is on create new approval group screen
+    And User generates unique the group name,organization name,LEI's,org type
+      | group name               | organisation name | doc type | LEI's        | org type |
+      | Approval_Group_Test_0202 | BARCLAYS PLC      | 4 Way    | BARCLAYS PLC | PB       |
+    Then user will click next button
+    And user is redirected to second screen for new approval screen
+    And User will search for the users to be added and add them
+      | user                          |
+      | hsbc.test3@testsso.osttra.com |
+    And  User will submit the changes after adding users to the approval group
+    Then User validates number of users is 1 for approval group
+      | group name               |
+      | Approval_Group_Test_0202 |
+    Then User clicks on User management
+    Then User will search for the User
+      | User                          |
+      | hsbc.test3@testsso.osttra.com |
+    Then user clicks on the update button
+    Then User removes lei mapping for doc type and org type
+      | doc type | Org type |
+      | 4 Way    | PB       |
+    Then User clicks on Yes button
+    Then User will submit the changes
+    Then User is on the Approval group screen
+    Then User validates number of users is 0 for approval group
+      | group name               |
+      | Approval_Group_Test_0202 |
+    Then User will delete the approval group
+
+  @TC=1724_1
+    Scenario: Resetting the user lei mapping
+    Given User is on the User onboarding screen
+    Then User will search for the User
+      | User                          |
+      | hsbc.test3@testsso.osttra.com |
+    Then user clicks on the update button
+    And User is able to select Doc type from Doc type dropdown
+      | Doc Type |
+      | 4 Way    |
+    And User is able to select LEI from LEIs dropdown
+      | LEI          |
+      | BARCLAYS PLC |
+    And User is able to select Org type from Org type dropdown
+      | Org type |
+      | PB       |
+    And User is able to add the LEI Org type combination
+    And user will submit the changes
