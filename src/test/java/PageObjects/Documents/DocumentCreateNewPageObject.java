@@ -134,6 +134,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade authTenorValue4Werror;
     @FindBy(xpath = "(//div[@class='tenor-input']/span/div/input)[1]")
     private WebElementFacade EditTenorValue;
+    @FindBy(xpath = "//input[@class='accordion-input']")
+    private WebElementFacade EditTenorValueonDF;
     @FindBy(xpath = "//input[@placeholder='Select' and @type='text']")
     private WebElementFacade authSelectTenor;
     @FindBy(xpath = "//input[@placeholder='Select Tenor' and @type='text']")
@@ -597,13 +599,18 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade PreviousMonth;
     @FindBy(xpath = "//*[@aria-label=\"Next Month\"]")
     private WebElementFacade NextMonth;
-
+    @FindBy(xpath = "//*[@class='close-icon']")
+    private WebElementFacade Compare_Close_Button;
     @FindBy(xpath = "//*[text()='Exclude NDF Cleared Trades']")
     private WebElementFacade NDF_Checkbox_Visible;
     @FindBy(xpath = "//label[contains(@class, 'disabled-ndf-check')]")
     private WebElementFacade NDF_Checkbox_Disabled;
     @FindBy(xpath = "//label[contains(@class, 'checkbox-label')]")
-    private WebElementFacade NDF_Checkbox_Enabled;
+    private WebElementFacade NDF_Checkbox_Enabled;//div[text()='True']
+    @FindBy(xpath = "//div[text()='True']")
+    private WebElementFacade NDF_Checkbox_Enabled_Value;
+    @FindBy(xpath = "//div[text()='False']")
+    private WebElementFacade NDF_Checkbox_Disabled_Value;
     @FindBy(xpath = "//*[@class='exclude-ndf-clearing-flag ']//div[text()='True']")
     private WebElementFacade NDF_Checkbox_True_Preview;
     @FindBy(xpath = "//*[@class='exclude-ndf-clearing-flag ']//div[text()='False']")
@@ -2316,4 +2323,24 @@ public class DocumentCreateNewPageObject extends PageObject {
             Assert.fail("Test failed due to exception in inputting Limit Value: " + e.getMessage());
         }
     }
+
+    public void editFirstTenorValue(String value) {
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+        String tenorInputXpath = "//input[@class='accordion-input']";
+        try {
+            wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(tenorInputXpath)));
+            List<WebElement> allTenorInputs = getDriver().findElements(By.xpath(tenorInputXpath));
+            if (!allTenorInputs.isEmpty()) {
+                WebElement firstTenorInput = allTenorInputs.get(0);
+                withAction().moveToElement(firstTenorInput).click().pause(Duration.ofMillis(200)).sendKeys(Keys.chord(Keys.CONTROL, "a")).sendKeys(Keys.BACK_SPACE).sendKeys(value).pause(Duration.ofMillis(500)).build().perform();
+                log.info("Successfully updated the first Tenor value to: " + value);
+            } else {
+                Assert.fail("No Tenor input fields were found on the screen.");
+            }
+        } catch (Exception e) {
+            log.error("Failed to edit the first Tenor value: " + e.getMessage());
+            Assert.fail("Could not edit Auth Tenor value.");
+        }
+    }
+
 }

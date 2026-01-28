@@ -10,8 +10,10 @@ import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
-import org.openqa.selenium.Keys;
+import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 import java.util.HashMap;
@@ -344,4 +346,105 @@ public class OrgManagementUpdatePageObject extends PageObject {
 
         }
     }
+
+//    public void searchAndVerifyEnabledStatus(String orgName) {
+//        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+//        try {
+//            WebElement searchBox = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[@placeholder=\"Search by LEI's id or name\"]")));
+//            withAction().moveToElement(searchBox).click().sendKeys(Keys.chord(Keys.CONTROL, "a")).sendKeys(Keys.BACK_SPACE).sendKeys(orgName).pause(Duration.ofMillis(500)).sendKeys(Keys.ENTER).build().perform();
+//        } catch (Exception e) {
+//            Assert.fail("Failed to interact with the Search Box.");
+//        }
+//        try {
+//            String rowXpath = "//td[normalize-space()='" + orgName + "']/ancestor::tr";
+//            WebElement resultRow = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(rowXpath)));
+//            List<WebElement> enabledStatuses = resultRow.findElements(By.xpath(".//*[normalize-space()='Enabled']"));
+//            int enabledCount = enabledStatuses.size();
+//            if (enabledCount < 2) {
+//                String fullRowText = resultRow.getText();
+//                Assert.fail("Test Failed: Expected 2 'Enabled' statuses (PB & EB) for '" + orgName +
+//                        "', but found only " + enabledCount + ". Row content: " + fullRowText);
+//            }
+//        } catch (TimeoutException e) {
+//            Assert.fail("Test Failed: No row found for organization '" + orgName + "' after searching.");
+//        }
+//    }
+
+    public void searchAndVerifyEnabledStatus(String orgName) {
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+        int maxRetries = 3;
+        boolean searchSuccess = false;
+
+        try {
+            WebElement searchBox = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[@placeholder=\"Search by LEI's id or name\"]")));
+
+            for (int i = 0; i < maxRetries; i++) {
+                try {
+                    searchBox.click();
+
+                    if (i > 0) {
+                        ((JavascriptExecutor) getDriver()).executeScript("arguments[0].value = '';", searchBox);
+                    } else {
+                        searchBox.sendKeys(Keys.chord(Keys.CONTROL, "a"));
+                        searchBox.sendKeys(Keys.BACK_SPACE);
+                    }
+
+                    searchBox.sendKeys(orgName);
+                    Thread.sleep(1000);
+
+                } catch (Exception e) {
+                }
+
+                String currentVal = searchBox.getAttribute("value");
+                if (currentVal != null && currentVal.trim().equals(orgName.trim())) {
+                    searchBox.sendKeys(Keys.ENTER);
+                    searchSuccess = true;
+                    break;
+                }
+            }
+
+            if (!searchSuccess) {
+                Assert.fail("Failed to enter correct organization name '" + orgName + "' after " + maxRetries + " attempts.");
+            }
+
+        } catch (Exception e) {
+            Assert.fail("Failed to interact with the Search Box: " + e.getMessage());
+        }
+
+        int verifyAttempts = 0;
+        while (verifyAttempts < 3) {
+            try {
+                WebElement firstResultRow = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//tbody/tr[1]")));
+
+                if (!firstResultRow.getText().contains(orgName)) {
+                    Thread.sleep(1000);
+                    verifyAttempts++;
+                    continue;
+                }
+
+                List<WebElement> enabledStatuses = firstResultRow.findElements(By.xpath(".//*[normalize-space()='Enabled']"));
+                int enabledCount = enabledStatuses.size();
+
+                if (enabledCount < 2) {
+                    if (verifyAttempts == 0) {
+                        Thread.sleep(1000);
+                        verifyAttempts++;
+                        continue;
+                    }
+                    String fullRowText = firstResultRow.getText();
+                    Assert.fail("Test Failed: Expected 2 'Enabled' statuses (PB & EB) for '" + orgName +
+                            "', but found only " + enabledCount + ". Row content: " + fullRowText);
+                }
+                return;
+
+            } catch (StaleElementReferenceException e) {
+                verifyAttempts++;
+            } catch (Exception e) {
+                Assert.fail("An unexpected error occurred: " + e.getMessage());
+            }
+        }
+
+        Assert.fail("Test Failed: Could not verify status for '" + orgName + "' after multiple attempts.");
+    }
+
 }
