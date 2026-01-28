@@ -239,11 +239,11 @@ public class OrgManagementUpdateWorkflowStep extends PageObject {
         orgManagementPageObject.getWarningYes().waitUntilClickable().click();
     }
     @Then("User validates that lei is online for org type PB")
-    public void validate_lei_status() {
-        orgManagementPageObject.validateLeiIsOnlineForPB(
-                "OSTTRA INDIA SERVICES PRIVATE LIMITED"
-        );
+    public void validate_lei_status(DataTable dataTable) {
+        String leiName = dataTable.asMaps(String.class, String.class).get(0).get("lei name");
+        orgManagementPageObject.validateLeiIsOnlineForPB(leiName);
     }
+
 
 
     @And("User validates the Org type is as same as used to create the approval group with the same lei")

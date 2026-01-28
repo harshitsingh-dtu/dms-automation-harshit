@@ -7,8 +7,8 @@ Feature: Approval group data validations through creation journey
   Scenario: Create an Approval group for Doc type 4 Way Validate the displayed data of the LEIs dropdown
     Given User is on create new approval group screen
     And User generates unique the group name,organization name,LEI's,org type
-      | group name               | organisation name                     | doc type | LEI's                                 | org type |
-      | Approval_Group_Test_0101 | OSTTRA INDIA SERVICES PRIVATE LIMITED | 4 Way    | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
+      | group name                          | organisation name                     | doc type | LEI's                                 | org type |
+      | Automation_Approval_Group_Test_0101 | OSTTRA INDIA SERVICES PRIVATE LIMITED | 4 Way    | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
     Then User navigates to the organisation screen
     And User searches for the LEI in the search bar
       | update screen search lei              |
@@ -18,13 +18,16 @@ Feature: Approval group data validations through creation journey
       | doc type |
       | 4 Way    |
     Then User validates that lei is online for org type PB
+      | lei name                              |
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+
 
   @TC=1720
   Scenario: Create an Approval group for Doc type 4 Way Validate the displayed data of the orgType dropdown
     Given User is on create new approval group screen
     And User generates unique the group name,organization name,LEI's,org type
-      | group name               | organisation name                     | doc type | LEI's                                 | org type |
-      | Approval_Group_Test_0101 | OSTTRA INDIA SERVICES PRIVATE LIMITED | 4 Way    | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
+      | group name                          | organisation name                     | doc type | LEI's                                 | org type |
+      | Automation_Approval_Group_Test_0101 | OSTTRA INDIA SERVICES PRIVATE LIMITED | 4 Way    | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
     Then User navigates to the organisation screen
     And User searches for the LEI in the search bar
       | update screen search lei              |
@@ -39,8 +42,8 @@ Feature: Approval group data validations through creation journey
   Scenario: Create new Approval group for 4 Way, which Unable to add user if mapping to LEI Org type does not exist
     Given User is on create new approval group screen
     And User generates unique the group name,organization name,LEI's,org type
-      | group name               | organisation name | doc type | LEI's         | org type |
-      | Approval_Group_Test_0101 | 3G Fund, L.P.     | 4 Way    | 3G Fund, L.P. | PB       |
+      | group name                          | organisation name | doc type | LEI's         | org type |
+      | Automation_Approval_Group_Test_0101 | 3G Fund, L.P.     | 4 Way    | 3G Fund, L.P. | PB       |
     Then user will click next button
     And user is redirected to second screen for new approval screen
     And User will search for the users to be added and validate no record found
@@ -48,16 +51,16 @@ Feature: Approval group data validations through creation journey
       | hsbc.test1@testsso.osttra.com |
     Then User clicks on Cancel button
     Then User validates for the Approval group name
-      | group name               |
-      | Approval_Group_Test_0101 |
+      | group name                          |
+      | Automation_Approval_Group_Test_0101 |
     Then User will delete the approval group
 
   @TC=1724
   Scenario: verify no of user in Approval group when user LEI Org type mapping is removed
     Given User is on create new approval group screen
     And User generates unique the group name,organization name,LEI's,org type
-      | group name               | organisation name | doc type | LEI's        | org type |
-      | Approval_Group_Test_0202 | BARCLAYS PLC      | 4 Way    | BARCLAYS PLC | PB       |
+      | group name                          | organisation name | doc type | LEI's        | org type |
+      | Automation_Approval_Group_Test_0202 | BARCLAYS PLC      | 4 Way    | BARCLAYS PLC | PB       |
     Then user will click next button
     And user is redirected to second screen for new approval screen
     And User will search for the users to be added and add them
@@ -65,8 +68,8 @@ Feature: Approval group data validations through creation journey
       | hsbc.test3@testsso.osttra.com |
     And  User will submit the changes after adding users to the approval group
     Then User validates number of users is 1 for approval group
-      | group name               |
-      | Approval_Group_Test_0202 |
+      | group name                          |
+      | Automation_Approval_Group_Test_0202 |
     Then User clicks on User management
     Then User will search for the User
       | User                          |
@@ -79,12 +82,12 @@ Feature: Approval group data validations through creation journey
     Then User will submit the changes
     Then User is on the Approval group screen
     Then User validates number of users is 0 for approval group
-      | group name               |
-      | Approval_Group_Test_0202 |
+      | group name                          |
+      | Automation_Approval_Group_Test_0202 |
     Then User will delete the approval group
 
   @TC=1724_1
-    Scenario: Resetting the user lei mapping
+  Scenario: Resetting the user lei mapping
     Given User is on the User onboarding screen
     Then User will search for the User
       | User                          |
@@ -101,3 +104,5 @@ Feature: Approval group data validations through creation journey
       | PB       |
     And User is able to add the LEI Org type combination
     And user will submit the changes
+    Then User validates the Document approved message
+      | Updated Successfully |

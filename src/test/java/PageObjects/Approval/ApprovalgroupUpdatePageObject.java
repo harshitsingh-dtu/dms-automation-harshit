@@ -131,13 +131,7 @@ public class ApprovalgroupUpdatePageObject extends PageObject {
             withAction().pause(Duration.ofSeconds(3)).build().perform();
             for (Map<String, String> user : data) {
                 searchUser.clear();
-                withAction()
-                        .moveToElement(searchUser)
-                        .click()
-                        .sendKeys(user.get("user"))
-                        .pause(Duration.ofSeconds(4))
-                        .build()
-                        .perform();
+                withAction().moveToElement(searchUser).click().sendKeys(user.get("user")).pause(Duration.ofSeconds(4)).build().perform();
                 Assert.assertFalse(
                         "User was found and Add button is visible, but mapping should not exist",
                         useradd_btn.isPresent()
