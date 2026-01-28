@@ -9,8 +9,10 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
+import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.WebElement;
 
 import java.time.Duration;
 import java.util.List;
@@ -575,4 +577,60 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         DocumentFrameworkPageObject.getYesButton().click();
     }
-}
+
+    @Then("User selects the Touch direction")
+    public void user_Select_Touch_Direction_Up(List<String> str) {
+        DocumentFrameworkPageObject.Select_Touch_Direction_Up(str);
+    }
+
+    @Then("User Deselects the Touch direction")
+    public void DeSelect_Touch_Direction(List<String> str) {
+        DocumentFrameworkPageObject.Select_Touch_Direction_Up(str);
+    }
+        /*
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getTouchDirection_Up());
+            if (str.get(0).equalsIgnoreCase("Up"))
+            {
+                DocumentFrameworkPageObject.getTouchDirection_Up().isVisible();
+                DocumentFrameworkPageObject.getTouchDirection_Up().click();
+            } else if (str.get(0).equalsIgnoreCase("Down"))
+            {
+                DocumentFrameworkPageObject.getTouchDirection_Up().isVisible();
+                DocumentFrameworkPageObject.getTouchDirection_Up().click();
+            }
+        }
+*/
+    @Then("User selects the Contract type Put")
+        public void userSelectsTheContractTypePut(List<String> str) {
+        DocumentFrameworkPageObject.SelectsTheContractTypePut(str);
+    }
+
+    @Then("User selects the Contract type Call")
+        public void userSelectsTheContractTypeCall(List<String> str) {
+        DocumentFrameworkPageObject.userSelectsTheContractTypeCall(str);
+    }
+    @Then("User Deselects the Contract type")
+    public void userDeselectsTheContractTypePut(List<String> str) {
+        userSelectsTheContractTypePut(str);
+        /*getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getContractType_Put());
+        if (str.get(0).equalsIgnoreCase("Put"))
+        {
+            DocumentFrameworkPageObject.getContractType_Put().isVisible();
+            DocumentFrameworkPageObject.getContractType_Put().click();
+        } else if (str.get(0).equalsIgnoreCase("Call"))
+        {
+            DocumentFrameworkPageObject.getContractType_Put().isVisible();
+            DocumentFrameworkPageObject.getContractType_Put().click();
+        }
+    }*/
+
+    }
+
+    @Then("User selects the Touch direction Down")
+    public void userSelectsTheTouchDirectionDown(List<String> str) {
+        DocumentFrameworkPageObject.Select_Touch_Direction_Down(str);
+    }
+    }
+
+
+

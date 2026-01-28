@@ -523,7 +523,7 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User enables Tenor")
     public void user_will_enable_tenor() {
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentCreateNewPageObject.getEnableAuthTenorDF());
 //        withAction().moveToElement(documentCreateNewPageObject.getEnableAuthTenorDF()).click().build().perform();
         documentCreateNewPageObject.getEnableAuthTenorDF().waitUntilPresent().click();
@@ -634,7 +634,6 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         Assert.assertTrue(documentCreateNewPageObject.getAuthCurrencies().isVisible());
     }
-
     @Then("User validates Limit Scope is visible")
     public void user_Validates_LimitScope() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();

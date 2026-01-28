@@ -224,7 +224,8 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade Draft_DF_Notification;
     @FindBy(xpath = "//div[text()='Master Agreement ISDA']")
     private WebElementFacade MSDA_text;
-    @FindBy(xpath = "//div[text()='Master Agreement ISDA']/..//input[@class='date-range-picker']")//div[text()='Master Agreement ISDA']/..//input[@value='Select Date']
+    @FindBy(xpath = "//div[text()='Master Agreement ISDA']/..//input[@class='date-range-picker']")
+//div[text()='Master Agreement ISDA']/..//input[@value='Select Date']
     private WebElementFacade MSDA_date_input;
     @FindBy(xpath = "(//div[@class='react-datepicker__week'])[1]")
     private WebElementFacade date_selection;//div[@class='react-datepicker__week'])[1]/div[1]
@@ -312,6 +313,21 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade documentterminate;
     @FindBy(xpath = "//button[text()='Yes']")
     private WebElementFacade yesButton;
+
+    @FindBy(xpath = "//label[contains(.,'Up')]//input[@name='checkbox']")
+    private WebElementFacade TouchDirection_Up;
+
+    @FindBy(xpath = "//label[contains(text(), 'Down')]/input[@name='checkbox']")
+    private WebElementFacade TouchDirection_Down;
+
+    @FindBy(xpath = "//label[contains(., 'Put')]/input[@name='checkbox']")
+    private WebElementFacade ContractType_Put;
+
+    @FindBy(xpath = "//label[contains(., 'Call')]/input[@name='checkbox']")
+    private WebElementFacade ContractType_Call;
+
+    @FindBy(xpath = "//*[local-name()='svg' and @aria-label=\"The Touch Direction is not valid for the specified Contract Type. Please select the compatible Touch Direction of adjust the Contract Type.\"]")
+    private WebElementFacade TouchDirectionErrorIcon;
 
 
     public void filterAndSelectColumnValues_DF(DataTable table) {
@@ -534,7 +550,9 @@ public class DocumentFrameworkPageObject extends PageObject {
         WebElementFacade documentActionColumn = find(By.xpath("//*[contains(text(),'" + errMessage + "')]"));
         return documentActionColumn.isPresent();
     }
+
     private static final int TIMEOUT_SECONDS = 5;
+
     public boolean ValidateDocumentErrorMessage(String expectedMessage) {
 //        withAction().pause(Duration.ofSeconds(1)).build().perform();
 //        WebElementFacade documentActionColumn = find(By.xpath("//*[contains(text(),'" + errMessage + "')]"));
@@ -597,7 +615,6 @@ public class DocumentFrameworkPageObject extends PageObject {
             Assert.fail();
         }
     }
-
 
 
     public void provideEnforcementrulesforamendment(DataTable table) {
@@ -761,12 +778,12 @@ public class DocumentFrameworkPageObject extends PageObject {
 //    }
 
     public void documentisPresent() {
-        if(documentterminate.isVisible()){
+        if (documentterminate.isVisible()) {
             documentterminate.click();
             actingasTerminate.waitUntilVisible().click();
             actingasTerminate.sendKeys("OSTTRA INDIA SERVICES PRIVATE LIMITED");
 //            withAction().moveToElement(actingasTerminate).click().sendKeys(dataTable.get("Acting as")).pause(Duration.ofSeconds(2)).build().perform();
-            withAction().sendKeys(Keys.ARROW_DOWN,Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().sendKeys(Keys.ARROW_DOWN, Keys.ARROW_DOWN, Keys.RETURN).build().perform();
             Submit_btn_Terminate.click();
         } else if (getDeleteIcon().isVisible()) {
             getDeleteIcon().click();
@@ -784,9 +801,59 @@ public class DocumentFrameworkPageObject extends PageObject {
     }
 
     public void documentisdeleted() {
-            if (getDeleteIcon().isVisible()) {
-                getDeleteIcon().click();
-                YesButtonDelete.click();
-            }
+        if (getDeleteIcon().isVisible()) {
+            getDeleteIcon().click();
+            YesButtonDelete.click();
+        }
+    }
+
+    public void Select_Touch_Direction_Up(List<String> str) {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", getTouchDirection_Up());
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        if (str.get(0).equalsIgnoreCase("Up")) {
+            getTouchDirection_Up().isVisible();
+            getTouchDirection_Up().click();
+        } else if (str.get(0).equalsIgnoreCase("Down")) {
+            getTouchDirection_Down().isVisible();
+            getTouchDirection_Down().click();
+        }
+    }
+
+    public void SelectsTheContractTypePut(List<String> str) {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", getContractType_Put());
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+
+        if (str.get(0).equalsIgnoreCase("Put")) {
+            getContractType_Put().isVisible();
+            getContractType_Put().click();
+        } else if (str.get(0).equalsIgnoreCase("Call")) {
+            getContractType_Put().isVisible();
+            getContractType_Put().click();
+        }
+    }
+
+    public void userSelectsTheContractTypeCall(List<String> str) {
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", getContractType_Call());
+        if (str.get(0).equalsIgnoreCase("Put")) {
+            getContractType_Put().isVisible();
+            getContractType_Put().click();
+        } else if (str.get(0).equalsIgnoreCase("Call")) {
+            getContractType_Call().isVisible();
+            getContractType_Call().click();
+        }
+
+    }
+
+    public void Select_Touch_Direction_Down(List<String> str) {
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", getTouchDirection_Down());
+        if (str.get(0).equalsIgnoreCase("Up")) {
+            getTouchDirection_Up().isVisible();
+            getTouchDirection_Up().click();
+        } else if (str.get(0).equalsIgnoreCase("Down")) {
+            getTouchDirection_Down().isVisible();
+            getTouchDirection_Down().click();
+        }
     }
 }

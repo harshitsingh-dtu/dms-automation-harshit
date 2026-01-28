@@ -1,4 +1,4 @@
-@AuthScopeDraftDF @Regression
+ @AuthScopeDraftDF @Regression
 @US=DMGS-6327
 
 Feature: Validate SelectAll functionality for authorisation scope in DF/DN/4Way (Uses MR @DraftDF)
