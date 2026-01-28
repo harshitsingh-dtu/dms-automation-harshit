@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
+import net.serenitybdd.core.annotations.findby.By;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
@@ -287,19 +288,20 @@ public class OrgManagementUpdatePageObject extends PageObject {
     }
     public void select_doctype_and_checkresult_indoctype_filter(List<String> list){
         boolean skipFirst = true;
-
-            for(String item: list) {
-                if (skipFirst) {
-                    skipFirst = false;  // Unset the flag after skipping the first item
-                    continue;           // Continue to the next iteration
-                }
-                withAction().moveToElement(doctype_filter).click().pause(Duration.ofSeconds(1)).sendKeys(item).build().perform();
-                withAction().pause(Duration.ofSeconds(1)).build().perform();
-                Assert.assertTrue(dropDownList.isVisible());
-                doctype_filter.click();
-                withAction().pause(Duration.ofSeconds(1)).build().perform();
-                doctype_filter.clear();
+        for (String item : list) {
+            if (skipFirst) {
+                skipFirst = false;
+                continue;
             }
+            withAction().moveToElement(doctype_filter).click()
+                    .pause(Duration.ofSeconds(1))
+                    .sendKeys(item)
+                    .build().perform();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            Assert.assertTrue("Dropdown list did not appear for: " + item, dropDownList.isVisible());
+            String dynamicXpath = "//li[contains(.,'" + item + "')]";
+            getDriver().findElement(By.xpath(dynamicXpath)).click();
+        }
     }
     public void changetoggle_litetoonline(DataTable orgtype){
         List<Map<String, String>> data = orgtype.asMaps(String.class, String.class);

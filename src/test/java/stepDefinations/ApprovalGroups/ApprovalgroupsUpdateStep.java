@@ -63,4 +63,15 @@ public class ApprovalgroupsUpdateStep extends PageObject {
         Assert.assertEquals("Approval group created successfully",approvalgroupUpdatePageObject.getApprovalGroupNotification().getText());
 
     }
+    @Then("User will search for the users to be added and validate no record found")
+    public void user_will_search_and_validate_no_record_found(DataTable users) {
+        approvalgroupUpdatePageObject.searchUsersAndValidateNoRecordFound(users);
+    }
+
+    @Then("User will delete the approval group")
+    public void user_deletes_approval_group() {
+        approvalgroupUpdatePageObject.getDeleteIcon().click();
+        approvalgroupUpdatePageObject.getYesButton().click();
+    }
+
 }

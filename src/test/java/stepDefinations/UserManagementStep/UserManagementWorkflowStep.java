@@ -16,6 +16,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.Map;
 
 @Slf4j
 public class UserManagementWorkflowStep extends PageObject {
@@ -199,4 +200,13 @@ public class UserManagementWorkflowStep extends PageObject {
     public void user_will_search_in_find_and_add_user_and_click_on_add(List<String> users){
        Assert.assertTrue(userManagementPageObject.search_new_users_and_add(users));
     }
+
+    @Then("User removes lei mapping for doc type and org type")
+    public void user_removes_lei_mapping(DataTable dataTable) {
+        List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
+        String docType = data.get(0).get("doc type");
+        String orgType = data.get(0).get("Org type");
+        userManagementEditDetailsPageObject.removeLeiMapping(docType, orgType);
+    }
+
 }

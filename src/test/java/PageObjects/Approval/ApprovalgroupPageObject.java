@@ -261,4 +261,10 @@ public class ApprovalgroupPageObject extends PageObject {
         DocType_DropDown.sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
         act.pause(Duration.ofSeconds(3)).build().perform();
     }
+
+    public void navigateToApprovalgrpScreenValidation() {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        navigation_btn.waitUntilClickable().click();
+        approvalgroup_btn.waitUntilClickable().click();
+    }
 }

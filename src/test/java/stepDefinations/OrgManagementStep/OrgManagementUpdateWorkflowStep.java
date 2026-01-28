@@ -238,4 +238,17 @@ public class OrgManagementUpdateWorkflowStep extends PageObject {
     public void Select_yes_on_lite_org_warning() {
         orgManagementPageObject.getWarningYes().waitUntilClickable().click();
     }
+    @Then("User validates that lei is online for org type PB")
+    public void validate_lei_status(DataTable dataTable) {
+        String leiName = dataTable.asMaps(String.class, String.class).get(0).get("lei name");
+        orgManagementPageObject.validateLeiIsOnlineForPB(leiName);
+    }
+
+
+
+    @And("User validates the Org type is as same as used to create the approval group with the same lei")
+    public void check_the_orgType_used_in_approval_group_creation() {
+        String expectedOrgType = "PB";
+        orgManagementPageObject.getPB_Header().shouldContainText(expectedOrgType);
+    }
 }
