@@ -77,9 +77,24 @@ public class ApprovalgroupsCreateStep extends PageObject {
     public void clicks_on_next() {
         withAction().pause(Duration.ofSeconds(3)).moveToElement(approvalgroupCreatePageObject.getNext_btn()).click().build().perform();
     }
+
     @When("User updates the group name")
-    public void user_validates_approval_group(DataTable table){
+    public void user_validates_approval_group(DataTable table) {
         approvalgroupCreatePageObject.user_updatesApprovalGroupName(table);
+    }
+
+    @Then("User navigates to Approval group screen")
+    public void user_on_approval_group_screen() {
+        approvalgroupPageObject.navigateToApprovalgrpScreenValidation();
+    }
+    @Then("User validates number of users is {int} for approval group")
+    public void validate_number_of_users_for_group(int expectedCount, DataTable table) {
+
+        String groupName = table.asMaps(String.class, String.class)
+                .get(0)
+                .get("group name");
+
+        approvalgroupCreatePageObject.validateNoOfUsersForApprovalGroup(groupName, expectedCount);
     }
 
 }

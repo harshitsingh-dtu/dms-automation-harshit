@@ -11,6 +11,7 @@ import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 
+import org.awaitility.Awaitility;
 import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
@@ -48,6 +49,10 @@ public class ApprovalgroupUpdatePageObject extends PageObject {
 
     @FindBy(xpath = "//div[@class='Toastify__toast-body']//div[2]")
     private WebElementFacade approvalGroupNotification;
+    @FindBy(xpath = "//div[contains(@class, 'delete')]/*[local-name()='svg']")
+    private WebElementFacade deleteIcon;
+    @FindBy(xpath = "//button[normalize-space()='Yes']")
+    private WebElementFacade yesButton;
 
     public void checkifonupdatescreen(){
         try {
@@ -118,6 +123,30 @@ public class ApprovalgroupUpdatePageObject extends PageObject {
             Assert.fail();
         }
 
+    }
+
+    public void searchUsersAndValidateNoRecordFound(DataTable users) {
+        List<Map<String, String>> data = users.asMaps(String.class, String.class);
+        try {
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            for (Map<String, String> user : data) {
+                searchUser.clear();
+                withAction().moveToElement(searchUser).click().sendKeys(user.get("user")).pause(Duration.ofSeconds(4)).build().perform();
+                Assert.assertFalse(
+                        "User was found and Add button is visible, but mapping should not exist",
+                        useradd_btn.isPresent()
+                );
+                Assert.assertTrue(
+                        "'No Record Found' message is not displayed",
+                        norecordsfoundtxt.isVisible()
+                );
+                log.info("No Record Found displayed as expected for user: {}", user.get("user"));
+            }
+
+        } catch (Exception e) {
+            log.error("Validation failed for No Record Found scenario", e);
+            Assert.fail();
+        }
     }
 
 }

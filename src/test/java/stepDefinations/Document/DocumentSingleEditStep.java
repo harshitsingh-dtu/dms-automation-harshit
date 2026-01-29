@@ -11,6 +11,7 @@ import io.cucumber.java.en.When;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.interactions.Actions;
 
@@ -425,8 +426,9 @@ public class DocumentSingleEditStep extends PageObject {
 
     @Then("Click on DN Edit currencies")
     public void click_on_DN_edit_currencies() {
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentSingleEditPageObject.getDN_add_currency_button());
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentSingleEditPageObject.getDN_add_currency_button());
+//        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentSingleEditPageObject.getDN_add_currency_button());
         Assert.assertTrue(documentSingleEditPageObject.getDN_add_currency_button().waitUntilVisible().isVisible());
         withAction().moveToElement(documentSingleEditPageObject.getDN_add_currency_button()).click().build().perform();
 //        documentSingleEditPageObject.getDN_add_currency_button().click();

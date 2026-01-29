@@ -2,6 +2,7 @@
 
 Feature: Bulk Action Approved
 
+  @TC-1788
 Scenario: User is able to approve the documents through Bulk Action
 Given User is on Document Page
 Then User clicks on Create New Document

@@ -66,6 +66,11 @@ public class ApprovalMatrixUpdateStep extends PageObject {
         approvalMatrixUpdatePageObject.DocumentActionandapprovalgroup(table);
     }
 
+    @Then("user will select document action and approval groups on DF")
+    public void user_will_select_document_action_and_approval_groups_on_DF(DataTable table){
+        approvalMatrixUpdatePageObject.DocumentActionandapprovalgroupUpdate(table);
+    }
+
     @Then("user will select document action and update the approval groups")
     public void user_will_select_document_action_and_update_the_approval_groups(DataTable table){
         approvalMatrixUpdatePageObject.DocumentActionandapprovalgroupUpdate(table);

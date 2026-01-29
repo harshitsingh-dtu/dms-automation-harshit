@@ -6,9 +6,11 @@ import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
+import net.serenitybdd.core.annotations.findby.By;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
+import org.awaitility.Awaitility;
 import org.junit.Assert;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
@@ -158,5 +160,36 @@ public class ApprovalgroupCreatePageObject extends PageObject {
         UpdateGroupName_Field.sendKeys(dataTable.get("Approval Group Name"));
         withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
+
+    public void validateNoOfUsersForApprovalGroup(String baseGroupName, int expectedCount) {
+
+        String rowXpath =
+                "//table//tbody/tr[td[starts-with(normalize-space(),'" + baseGroupName + "')]]";
+        String usersCountXpath = rowXpath + "/td[6]";
+        Awaitility.await()
+                .atMost(Duration.ofSeconds(15))
+                .pollInterval(Duration.ofSeconds(1))
+                .untilAsserted(() -> {
+                    WebElementFacade row =
+                            find(By.xpath(rowXpath))
+                                    .waitUntilVisible();
+                    WebElementFacade usersCountCell =
+                            row.find(By.xpath("./td[6]"))
+                                    .waitUntilVisible();
+                    getJavascriptExecutorFacade().executeScript(
+                            "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",
+                            usersCountCell
+                    );
+                    String actualValue = usersCountCell.getText().trim();
+                    if (!String.valueOf(expectedCount).equals(actualValue)) {
+                        throw new AssertionError(
+                                "No. of users mismatch for Approval Group starting with [" +
+                                        baseGroupName + "]. Expected: " + expectedCount +
+                                        ", Actual: " + actualValue
+                        );
+                    }
+                });
+    }
+
 
 }

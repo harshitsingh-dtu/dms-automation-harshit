@@ -292,14 +292,12 @@ public class ApprovalgroupPageObject extends PageObject {
         String expectedAuditEvent = dataTable.get("Audit Event").trim();
         String expectedUpdatedBy = dataTable.get("Updated By").trim();
         String expectedEventChanges = dataTable.get("Event Changes").trim();
-        String expectedDate ;
-        if(dataTable.get("Date").trim().contains("Current"))
-        {
+        String expectedDate;
+        if (dataTable.get("Date").trim().contains("Current")) {
             Calendar cal = Calendar.getInstance();
             SimpleDateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy");
             expectedDate = dateFormat.format(cal.getTime());
-        }
-        else{
+        } else {
             expectedDate = dataTable.get("Date").trim();
         }
 
@@ -311,6 +309,13 @@ public class ApprovalgroupPageObject extends PageObject {
         boolean isUpdatedByCorrect = actualUpdatedBy.equalsIgnoreCase(expectedUpdatedBy);
         boolean isEventChangesCorrect = actualEventChanges.equalsIgnoreCase(expectedEventChanges);
 
-        return isGroupName&&isAuditEvent&&isActualDate&&isUpdatedByCorrect && isEventChangesCorrect;
+        return isGroupName && isAuditEvent && isActualDate && isUpdatedByCorrect && isEventChangesCorrect;
+    }
+
+    public void navigateToApprovalgrpScreenValidation() {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        navigation_btn.waitUntilClickable().click();
+        approvalgroup_btn.waitUntilClickable().click();
+
     }
 }
