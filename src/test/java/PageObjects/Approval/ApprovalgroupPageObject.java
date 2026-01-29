@@ -12,6 +12,8 @@ import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
+
+import java.text.SimpleDateFormat;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.util.*;
@@ -35,7 +37,7 @@ public class ApprovalgroupPageObject extends PageObject {
     @FindBy(xpath = "//button[normalize-space()='+ Create Approval Group']")
     private WebElementFacade createapproval_btn;
 
-    @FindBy(xpath = "//button[text()='Update']")
+    @FindBy(xpath = "(//button[text()='Update'])[1]")
     private WebElementFacade update_btn;
 
     @FindBy(xpath = "//input[@placeholder='Search by group name']")
@@ -108,6 +110,20 @@ public class ApprovalgroupPageObject extends PageObject {
 
     @FindBy(xpath = "//input[@placeholder='Select LEIs']")
     private WebElementFacade LEI_dropdown;
+    @FindBy(xpath = "//img[@class='audit-log-btn']//..")
+    private WebElementFacade AuditButton;
+    @FindBy(xpath = "//*[text()='Approval Group History']")
+    private WebElementFacade AG_HistoryScreen;
+    @FindBy(xpath = "(//div[@class='preview-container audit']//tbody//tr)[1]//td[2]")
+    private WebElementFacade AG_History_GroupName;
+    @FindBy(xpath = "(//div[@class='preview-container audit']//tbody//tr)[1]//td[3]")
+    private WebElementFacade AG_History_AuditEvent;
+    @FindBy(xpath = "(//div[@class='preview-container audit']//tbody//tr)[1]//td[4]")
+    private WebElementFacade AG_History_Date;
+    @FindBy(xpath = "(//div[@class='preview-container audit']//tbody//tr)[1]//td[5]")
+    private WebElementFacade AG_History_UpdatedBy;
+    @FindBy(xpath = "(//div[@class='preview-container audit']//tbody//tr)[1]//td[6]")
+    private WebElementFacade AG_History_EventChanges;
 
     public void navigateToApprovalgrpScreen() {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
@@ -260,5 +276,41 @@ public class ApprovalgroupPageObject extends PageObject {
         DocType_DropDown.type(OrgType.get(1).toString());
         DocType_DropDown.sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
         act.pause(Duration.ofSeconds(3)).build().perform();
+    }
+
+    public boolean validateAuditHistoryData(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable = data.get(0);
+
+        String actualGroupName = AG_History_GroupName.waitUntilVisible().getText().trim();
+        String actualAuditEvent = AG_History_AuditEvent.getText().trim();
+        String actualDate = AG_History_Date.getText().trim();
+        String actualUpdatedBy = AG_History_UpdatedBy.getText().trim();
+        String actualEventChanges = AG_History_EventChanges.getText().trim();
+
+        String expectedGroupName = dataTable.get("Group Name").trim();
+        String expectedAuditEvent = dataTable.get("Audit Event").trim();
+        String expectedUpdatedBy = dataTable.get("Updated By").trim();
+        String expectedEventChanges = dataTable.get("Event Changes").trim();
+        String expectedDate ;
+        if(dataTable.get("Date").trim().contains("Current"))
+        {
+            Calendar cal = Calendar.getInstance();
+            SimpleDateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy");
+            expectedDate = dateFormat.format(cal.getTime());
+        }
+        else{
+            expectedDate = dataTable.get("Date").trim();
+        }
+
+//        System.out.println("Audit Validation - Actual User: " + actualUpdatedBy + " | Expected: " + expectedUpdatedBy);
+//        System.out.println("Audit Validation - Actual Event: " + actualEventChanges + " | Expected: " + expectedEventChanges);
+        boolean isGroupName = actualGroupName.equalsIgnoreCase(expectedGroupName);
+        boolean isAuditEvent = actualAuditEvent.equalsIgnoreCase(expectedAuditEvent);
+        boolean isActualDate = actualDate.contains(expectedDate);
+        boolean isUpdatedByCorrect = actualUpdatedBy.equalsIgnoreCase(expectedUpdatedBy);
+        boolean isEventChangesCorrect = actualEventChanges.equalsIgnoreCase(expectedEventChanges);
+
+        return isGroupName&&isAuditEvent&&isActualDate&&isUpdatedByCorrect && isEventChangesCorrect;
     }
 }

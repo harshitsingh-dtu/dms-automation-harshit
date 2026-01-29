@@ -14,7 +14,7 @@ Feature: Workflow for Create New 4 way Draft Document
       |OSTTRA INDIA SERVICES PRIVATE LIMITED |OSTTRA INDIA SERVICES PRIVATE LIMITED |CITIGROUP INC.  |CITIGROUP INC. |
     Then User clicks on Next button
 
-  @US=DMGS-5909
+  @US=DMGS-5909 @US=DMGS-6758
   Scenario: User creates a 4way draft document by adding a Fund for client 2
     Given User is on Document Page
     When User clicks on Create New Document

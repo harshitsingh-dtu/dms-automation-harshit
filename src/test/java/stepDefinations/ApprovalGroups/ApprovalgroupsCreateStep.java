@@ -77,4 +77,9 @@ public class ApprovalgroupsCreateStep extends PageObject {
     public void clicks_on_next() {
         withAction().pause(Duration.ofSeconds(3)).moveToElement(approvalgroupCreatePageObject.getNext_btn()).click().build().perform();
     }
+    @When("User updates the group name")
+    public void user_validates_approval_group(DataTable table){
+        approvalgroupCreatePageObject.user_updatesApprovalGroupName(table);
+    }
+
 }

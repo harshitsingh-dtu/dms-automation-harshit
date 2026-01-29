@@ -1339,5 +1339,42 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.getDoc_on_listingScreen().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
+    @Then("User validates the disabled Tenor type for Spot only")
+    public void validateDisableTenorType() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getSpotOnlyDisabledTenor());
+        Assert.assertTrue(documentCreateNewPageObject.getSpotOnlyDisabledTenor().isDisplayed());
+    }
+    @Then("User validated the Tenor values for Auth line")
+    public void validateTenorType(DataTable table) {
+        Assert.assertTrue(documentCreateNewPageObject.validateTenorValue(table));
+    }
+    @Then("User validates the values in Tenor drop-down for Spot only")
+    public void validateDropDownValues() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getSpotValueDropDown());
+        documentCreateNewPageObject.getSpotValueDropDown().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getDropDownValues().getText().equalsIgnoreCase("Calendar Days\nBusiness Days"));
+
+    }
+
+    @Then("User enter Tenor Value")
+    public void enterTenorValues(String TenorValue) {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getTenorValueInput());
+        documentCreateNewPageObject.getTenorValueInput().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getTenorValueInput().sendKeys(TenorValue);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+    @Then("User enters the Tenor Type")
+    public void enterTenorType(String TenorDays) {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getTenorDays());
+        documentCreateNewPageObject.getTenorDays().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getTenorDays().sendKeys(TenorDays);
+        withAction().sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
 
 }

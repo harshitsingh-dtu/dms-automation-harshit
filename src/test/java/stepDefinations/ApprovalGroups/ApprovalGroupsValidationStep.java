@@ -123,6 +123,22 @@ public class ApprovalGroupsValidationStep extends PageObject {
     public void renaming_On_UpdatePage(){
         Assert.assertTrue(approvalgroupPageObject.getRename_UpdateScreen().waitUntilVisible().isDisplayed());
     }
-
+    @Then("User clicks on Audit button for Approval Group")
+    public void AuditButton_ApprovalGroup(){
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", approvalgroupPageObject.getAuditButton());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        approvalgroupPageObject.getAuditButton().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+    @Then("User Validates the Approval Group Audit history Screen")
+    public void user_Validate_AG_OverrideScreen() {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", approvalgroupPageObject.getAG_HistoryScreen());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(approvalgroupPageObject.getAG_HistoryScreen().isDisplayed());
+    }
+    @Then("User Validates the data on Approval Group Audit history Screen")
+    public void user_Validate_all_Audit_HistoryData(DataTable table) {
+        Assert.assertTrue(approvalgroupPageObject.validateAuditHistoryData(table));
+    }
 
 }

@@ -369,6 +369,8 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     @And("User clicks on close button")
     public void closeButton_DF(){
         withAction().pause(Duration.ofSeconds(1)).build().perform();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getCloseButton());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         DocumentFrameworkPageObject.getCloseButton().click();
     }
     @And("User validates Close button")

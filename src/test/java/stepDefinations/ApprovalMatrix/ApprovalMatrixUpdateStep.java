@@ -93,6 +93,11 @@ public class ApprovalMatrixUpdateStep extends PageObject {
         approvalMatrixUpdatePageObject.getConfirmation_submit_btn().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
-
+    @And("User validates for the updated Approval group name in Approval matrix")
+    public void user_validates_the_approval_GroupName(String ApprovalGroupName) {
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", approvalMatrixUpdatePageObject.getApprovalGroupName());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertEquals(ApprovalGroupName,approvalMatrixUpdatePageObject.getApprovalGroupName().getValue());
+    }
 
 }
