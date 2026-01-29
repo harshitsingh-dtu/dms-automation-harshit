@@ -2327,10 +2327,10 @@ public class DocumentCreateNewPageObject extends PageObject {
         try {
             log.info("Checking that " + leiValue + " is NOT in " + fieldName);
             act.moveToElement(targetContainer).click().build().perform();
-            waitFor(2).seconds();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             act.sendKeys(leiValue).build().perform();
             log.info("Typed " + leiValue + " into the active dropdown.");
-            Thread.sleep(7000);
+            withAction().pause(Duration.ofSeconds(7)).build().perform();
             String menuItemsXpath = "//*[contains(@class, 'menu') or contains(@class, 'results')]//*[text()='" + leiValue + "']";
             List<WebElement> matchingOptions = getDriver().findElements(By.xpath(menuItemsXpath));
             if (matchingOptions.isEmpty()) {
