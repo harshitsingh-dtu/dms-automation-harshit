@@ -13,9 +13,11 @@ import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 
 import java.io.File;
+import java.text.DecimalFormat;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.HashMap;
@@ -198,7 +200,8 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade ApprovalWorkflowTabDF;
     @FindBy(xpath="//label[@class='csm_checkbox']/input")
     private WebElementFacade ShowLatestVersion;
-
+    @FindBy(xpath="//td[text()='DSL']/following-sibling::td//span[contains(text(), '$')]")
+    private WebElementFacade Limit_value;
 
     public void checkTitle(){
         try {
@@ -517,7 +520,20 @@ public class DocumentPageObject extends PageObject {
     public boolean notificationDocumentRejected_dialogueBox(){
         return notification_message.getText().contains("Document Rejected Notification");
     }
-
+    public void ValidateLimitNumberFormatting() {
+        WebElementFacade limitValueSpan = find(By.xpath("//td[text()='DSL']/following-sibling::td//span[contains(text(), '$')]"));
+        String rawData = "999999999999999";
+        long value = Long.parseLong(rawData);
+        java.text.DecimalFormat formatter = new java.text.DecimalFormat("$ #,###");
+        String expected = formatter.format(value);
+        limitValueSpan.waitUntilVisible();
+        String actual = limitValueSpan.getText().trim();
+        if (actual.equals(expected)) {
+            System.out.println("Format Verification Passed: " + actual);
+        } else {
+            throw new AssertionError("Format Mismatch! Expected: [" + expected + "] but found: [" + actual + "]");
+        }
+    }}
 //    public void selectActingas(DataTable table){
 //        List<Map<String, String>> data = table.asMaps(String.class, String.class);
 //        Map<String,String> dataTable_map= data.get(0);
@@ -534,4 +550,3 @@ public class DocumentPageObject extends PageObject {
 //        }
 //    }
 
-}
