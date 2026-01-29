@@ -10,6 +10,8 @@ import org.junit.Assert;
 import org.openqa.selenium.JavascriptExecutor;
 
 import java.time.Duration;
+import java.util.List;
+import java.util.Map;
 
 public class AddNewProductGroupPageStep extends PageObject {
     ProductGroupAddNewPageObject productGroupAddNewPageObject;
@@ -217,5 +219,15 @@ public class AddNewProductGroupPageStep extends PageObject {
          else{
              Assert.assertTrue(productGroupAddNewPageObject.getWindowPeriod_Tab().isVisible());
          }
+    }
+    @Then("User clicks on multiple Currencies-Pair and enter currency pair in the filter")
+    public void user_enters_currency_pairs(DataTable table) {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        productGroupAddNewPageObject.getCurrency_pair_InFilterDF().click();
+        List<Map<String, String>> rows = table.asMaps(String.class, String.class);
+        for (Map<String, String> columns : rows) {
+            String pair = columns.get("Currencies-pair");
+            productGroupAddNewPageObject.addCurrencyPairInput(pair);
+        }
     }
 }
