@@ -35,6 +35,8 @@ public class BulkEditApprovePageObject extends PageObject {
     private WebElementFacade inApprovalPage_checkbox;
     @FindBy(xpath = "//button[text()=\"Approve\"]")
     private WebElementFacade approve_btn;
+    @FindBy(xpath = "//img[@alt=\"Approve\"]")
+    private WebElementFacade approve_btnDN;
     @FindBy(xpath = "//*[text()='Error to CreditLink']")
     private WebElementFacade bulkErrorCL_btn;
     @FindBy(xpath = "//div[contains(@class, 'select-acting-as') and contains(., 'Select')]")
@@ -117,6 +119,15 @@ public class BulkEditApprovePageObject extends PageObject {
     }
     public void clickApproveBtn(){
         try{
+            approve_btn.click();
+        }catch (Exception e){
+            log.info("Unable to click Approve Button" + e);
+        }
+    }
+
+    public void clickApproveBtnDN(){
+        try{
+            approve_btnDN.click();
             approve_btn.click();
         }catch (Exception e){
             log.info("Unable to click Approve Button" + e);

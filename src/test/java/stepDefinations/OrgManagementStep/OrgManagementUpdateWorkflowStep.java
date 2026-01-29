@@ -44,6 +44,11 @@ public class OrgManagementUpdateWorkflowStep extends PageObject {
         orgManagementPageObject.clickupdate_btn();
     }
 
+    @Then("User searches for organization {string} and verifies CL status is enabled")
+    public void verifyCLStatusForOrg(String orgName) {
+        orgManagementUpdatePageObject.searchAndVerifyEnabledStatus(orgName);
+    }
+
     @Then("User should be able to see all the details of the Organization")
     public void user_should_be_able_to_see_all_the_details_of_the_organization() {
         orgManagementUpdatePageObject.checkifuserinfocol();

@@ -47,7 +47,7 @@ public class ApprovalgroupsUpdateStep extends PageObject {
     @And("Validates User added successfully notification and lands on approval group page")
     public void user_validates_approval_group()  {
         approvalgroupUpdatePageObject.getApprovalGroupNotification().waitUntilVisible();
-        Assert.assertEquals("User added successfully",approvalgroupUpdatePageObject.getApprovalGroupNotification().getText());
+        Assert.assertEquals("1 user added successfully.",approvalgroupUpdatePageObject.getApprovalGroupNotification().getText());
         Assert.assertTrue(approvalgroupPageObject.getCreateapproval_btn().isDisplayed());
     }
 
