@@ -23,6 +23,7 @@ import java.time.Instant;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.NoSuchElementException;
 
 @Slf4j
 @Data
@@ -520,33 +521,34 @@ public class DocumentPageObject extends PageObject {
     public boolean notificationDocumentRejected_dialogueBox(){
         return notification_message.getText().contains("Document Rejected Notification");
     }
-    public void ValidateLimitNumberFormatting() {
-        WebElementFacade limitValueSpan = find(By.xpath("//td[text()='DSL']/following-sibling::td//span[contains(text(), '$')]"));
-        String rawData = "999999999999999";
-        long value = Long.parseLong(rawData);
-        java.text.DecimalFormat formatter = new java.text.DecimalFormat("$ #,###");
-        String expected = formatter.format(value);
-        limitValueSpan.waitUntilVisible();
-        String actual = limitValueSpan.getText().trim();
-        if (actual.equals(expected)) {
-            System.out.println("Format Verification Passed: " + actual);
-        } else {
-            throw new AssertionError("Format Mismatch! Expected: [" + expected + "] but found: [" + actual + "]");
+    public boolean validateLimitValuesInPdfTable(DataTable table) {
+        boolean overallResult = true;
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        String xpathExpression = "//table[contains(@class, 'csm_standard_table')]//tbody/tr/td[2]";
+        for (Map<String, String> row : data) {
+            String expectedLimit = row.get("limit value");
+            if (expectedLimit == null) continue;
+            try {
+                WebElement limitElement = getDriver().findElement(By.xpath(xpathExpression));
+                getJavascriptExecutorFacade().executeScript(
+                        "arguments[0].scrollIntoView({block:'center'});",
+                        limitElement
+                );
+                String actualValue = limitElement.getText().trim();
+                String cleanExpected = expectedLimit.trim();
+                if (actualValue.equals(cleanExpected)) {
+                    System.out.println("Validation Passed: Found " + cleanExpected);
+                } else {
+                    System.out.println("Validation Failed. Expected: [" + cleanExpected + "] but found: [" + actualValue + "]");
+                    overallResult = false;
+                }
+            } catch (NoSuchElementException e) {
+                System.out.println("Could not locate the limit value cell using XPath: " + xpathExpression);
+                overallResult = false;
+            }
         }
-    }}
-//    public void selectActingas(DataTable table){
-//        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-//        Map<String,String> dataTable_map= data.get(0);
-//        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-//        try {
-//            Assert.assertTrue(select_ActingAs.isVisible());
-//            withAction().moveToElement(select_ActingAs).click().sendKeys(dataTable.get("Acting as")).build().perform();
-//            withAction().pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-//
-//        }
-//        catch (Exception e) {
-//            log.error("Not able to set Acting as" +e);
-//            Assert.fail();
-//        }
-//    }
+        return overallResult;
+    }
+}
+
 

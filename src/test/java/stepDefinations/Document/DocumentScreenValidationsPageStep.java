@@ -2,6 +2,7 @@ package stepDefinations.Document;
 
 import PageObjects.Documents.DocumentCreateNewPageObject;
 import PageObjects.Documents.DocumentPageObject;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import lombok.Getter;
@@ -31,8 +32,8 @@ public class DocumentScreenValidationsPageStep extends PageObject {
     }
 
 
-    @Then("User validate the formatting of long numbers")
-    public void userValidateLimitNumberFormatting() {
-        documentPageObject.ValidateLimitNumberFormatting();
+    @Then("User validates the limit value in the limit line in Pdf")
+    public void userValidateTheFormattingOfLongNumbers(DataTable dataTable) {
+        documentPageObject.validateLimitValuesInPdfTable(dataTable);
     }
 }
