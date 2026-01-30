@@ -112,6 +112,12 @@ public class NotificationValidationPageStep extends PageObject {
     public void User_will_click_on_cance_icon_an_select_yes(){
         notificationPageObject.clickcancelicon();
     }
+
+    @Then("^User will click on terminate icon and select yes$")
+    public void User_will_click_on_terminate_icon_and_select_yes(){
+        notificationPageObject.clickterminateiconDF();
+    }
+
     @Then("^User will check the notification for document cancelled$")
     public void User_will_check_the_notification_for_document_cancelled(){
         notificationPageObject.checkNotification_canceldocument();

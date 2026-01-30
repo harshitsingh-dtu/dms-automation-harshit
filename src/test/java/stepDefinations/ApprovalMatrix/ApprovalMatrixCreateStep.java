@@ -27,6 +27,7 @@ public class ApprovalMatrixCreateStep extends PageObject {
 
     @Given("User is on the create approval matrix screen Alone")
     public void user_is_on_the_create_approval_matrix_screen_alone()  {
+        withAction().pause(Duration.ofSeconds(2));
         approvalMatrixPageObject.navigateToApprovalMatrixListingScreenAlone();
         approvalMatrixPageObject.checkifcreateApprovalMatrixbtn();
         Assert.assertTrue(approvalMatrixPageObject.getCreate_btn().isVisible());

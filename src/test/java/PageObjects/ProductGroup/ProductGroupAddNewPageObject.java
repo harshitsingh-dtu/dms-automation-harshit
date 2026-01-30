@@ -428,4 +428,21 @@ public void DeleteLimitLine(DataTable table) {
         System.out.println("All previous lines cleared.");
 
     }
+
+    public void addCurrencyPairInput(String pairValue) {
+        try {
+            Search_currency.clear();
+            act.moveToElement(Search_currency)
+                    .click()
+                    .sendKeys(pairValue)
+                    .pause(Duration.ofSeconds(3))
+                    .build()
+                    .perform();
+            Add_CurrencyDF.waitUntilClickable().click();
+            log.info("Successfully added pair: " + pairValue);
+        } catch (Exception e) {
+            log.error("Could not add currency pair: " + pairValue + " | " + e.getMessage());
+            Assert.fail("Failed to select currency pair from dropdown: " + pairValue);
+        }
+    }
 }

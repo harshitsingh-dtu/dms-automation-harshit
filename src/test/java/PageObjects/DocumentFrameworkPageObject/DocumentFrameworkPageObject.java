@@ -8,10 +8,7 @@ import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.WebElementFacade;
 import net.thucydides.core.pages.PageObject;
 import org.junit.Assert;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
@@ -193,6 +190,8 @@ public class DocumentFrameworkPageObject extends PageObject {
     @FindBy(xpath = "//div[text()='Copy Document Framework']")
     private WebElementFacade Copy_DF;
 
+    @FindBy(xpath = "//label[@for='Immediate2']")
+    private WebElementFacade forAmendment_immediateRadio;
     @FindBy(xpath = "//label[@for='Immediate1']")
     private WebElementFacade forNewDocument_immediateRadio;
     @FindBy(xpath = "//label[@for='Scheduled1']")
@@ -551,6 +550,18 @@ public class DocumentFrameworkPageObject extends PageObject {
         return documentActionColumn.isPresent();
     }
 
+    public void verifyScopeChangePreviewElements() {
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+        try {
+            String expectedText = "Scope is not narrowed in the document framework.";
+            WebElement messageElement = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//p[normalize-space()='" + expectedText + "']")));
+            Assert.assertTrue("The text '" + expectedText + "' is not displayed on screen.", messageElement.isDisplayed());
+        } catch (TimeoutException e) {
+            Assert.fail("Failed to find the text 'Scope is not narrowed...' on the Scope Change Preview screen.");
+        }
+    }
+
+
     private static final int TIMEOUT_SECONDS = 5;
 
     public boolean ValidateDocumentErrorMessage(String expectedMessage) {
@@ -613,6 +624,11 @@ public class DocumentFrameworkPageObject extends PageObject {
         } catch (Exception e) {
             log.error("unable to provide Enforcement rule for new document" + e);
             Assert.fail();
+        }
+        if (dataTable.get("For amendment").equalsIgnoreCase(forAmendment_immediateRadio.getText())) {
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            Assert.assertTrue(forAmendment_immediateRadio.isVisible());
+            forAmendment_immediateRadio.waitUntilClickable().click();
         }
     }
 
