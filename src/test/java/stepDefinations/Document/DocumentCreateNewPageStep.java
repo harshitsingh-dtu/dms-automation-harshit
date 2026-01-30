@@ -1410,6 +1410,11 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 
+    @Then("User validates the LEI {string} is NOT present in the dropdown for {string}")
+    public void validate_lei_not_present(String leiValue, String fieldName) {
+        documentCreateNewPageObject.validateValueNotPresentInDropdown(leiValue, fieldName);
+    }
+
     @When("User validates Auth Scope Data in view as PDF for Non-Deliverable currencies")
     public void validateAuthScopeDataForNonDeliverableCurrencies (DataTable table) {
         Assert.assertTrue(documentCreateNewPageObject.validateAuthScopeDataForNonDeliverableCurrencies(table));
