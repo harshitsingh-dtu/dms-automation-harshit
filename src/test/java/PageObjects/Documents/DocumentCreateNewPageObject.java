@@ -2342,5 +2342,38 @@ public class DocumentCreateNewPageObject extends PageObject {
             Assert.fail("Could not edit Auth Tenor value.");
         }
     }
+    public boolean validateAuthScopeDataForNonDeliverableCurrencies(DataTable table) {
+        boolean overallResult = true;
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> row : data) {
+            String currencyValue = row.get("Non-Deliverable");
+            if (currencyValue != null) {
+                currencyValue = currencyValue.trim();
+                try {
+                    WebElement nonDeliverableContainer = getDriver().findElement(
+                            By.xpath("//span[@class='non-deliverable-header']/parent::*")
+                    );
+                    getJavascriptExecutorFacade().executeScript(
+                            "arguments[0].scrollIntoView({block:'center'});",
+                            nonDeliverableContainer
+                    );
+                    String fullText = nonDeliverableContainer.getText();
+                    if (!fullText.contains(currencyValue)) {
+                        System.out.println(
+                                "Validation failed. Expected currency not found: " + currencyValue +
+                                        " | Actual text: " + fullText
+                        );
+                        overallResult = false;
+                    }
+                } catch (NoSuchElementException e) {
+                    System.out.println(
+                            "Could not find Non-Deliverable section for currency: " + currencyValue
+                    );
+                    overallResult = false;
+                }
+            }
+        }
+        return overallResult;
+    }
 
 }

@@ -1410,4 +1410,8 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 
+    @When("User validates Auth Scope Data in view as PDF for Non-Deliverable currencies")
+    public void validateAuthScopeDataForNonDeliverableCurrencies (DataTable table) {
+        Assert.assertTrue(documentCreateNewPageObject.validateAuthScopeDataForNonDeliverableCurrencies(table));
+    }
 }
