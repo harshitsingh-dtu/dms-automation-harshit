@@ -80,6 +80,8 @@ public class NotificationPageObject extends PageObject {
     private WebElementFacade createGroup_notification;
     @FindBy(xpath = "//button//img[@alt='Cancel']")
     private WebElementFacade documentcancel_btn;
+    @FindBy(xpath = "//button//img[@alt='Terminate']")
+    private WebElementFacade DFterminate_btn;
     @FindBy(xpath = "//div[@role='dialog']//button[text()='Yes']")
     private WebElementFacade YES_Btn_confirm_delete_document;
 
@@ -244,6 +246,23 @@ public class NotificationPageObject extends PageObject {
             Assert.fail();
         }
     }
+
+    public void clickterminateiconDF(){
+        try{
+            DFterminate_btn.waitUntilVisible();
+            DFterminate_btn.waitUntilClickable().click();
+            log.info("Clicked on cancel icon");
+            YES_Btn_confirm_delete_document.waitUntilVisible();
+            YES_Btn_confirm_delete_document.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            log.info("Clicked on Yes Button");
+        }
+        catch (Exception e){
+            log.error("Unable to click on cancel icon" +e);
+            Assert.fail();
+        }
+    }
+
 //    public void clickterminateicon(){
 //        try{
 //            documentterminate_btn.waitUntilVisible();

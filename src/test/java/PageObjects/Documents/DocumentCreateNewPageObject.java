@@ -134,6 +134,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade authTenorValue4Werror;
     @FindBy(xpath = "(//div[@class='tenor-input']/span/div/input)[1]")
     private WebElementFacade EditTenorValue;
+    @FindBy(xpath = "//input[@class='accordion-input']")
+    private WebElementFacade EditTenorValueonDF;
     @FindBy(xpath = "//input[@placeholder='Select' and @type='text']")
     private WebElementFacade authSelectTenor;
     @FindBy(xpath = "//input[@placeholder='Select Tenor' and @type='text']")
@@ -597,13 +599,18 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade PreviousMonth;
     @FindBy(xpath = "//*[@aria-label=\"Next Month\"]")
     private WebElementFacade NextMonth;
-
+    @FindBy(xpath = "//*[@class='close-icon']")
+    private WebElementFacade Compare_Close_Button;
     @FindBy(xpath = "//*[text()='Exclude NDF Cleared Trades']")
     private WebElementFacade NDF_Checkbox_Visible;
     @FindBy(xpath = "//label[contains(@class, 'disabled-ndf-check')]")
     private WebElementFacade NDF_Checkbox_Disabled;
     @FindBy(xpath = "//label[contains(@class, 'checkbox-label')]")
-    private WebElementFacade NDF_Checkbox_Enabled;
+    private WebElementFacade NDF_Checkbox_Enabled;//div[text()='True']
+    @FindBy(xpath = "//div[text()='True']")
+    private WebElementFacade NDF_Checkbox_Enabled_Value;
+    @FindBy(xpath = "//div[text()='False']")
+    private WebElementFacade NDF_Checkbox_Disabled_Value;
     @FindBy(xpath = "//*[@class='exclude-ndf-clearing-flag ']//div[text()='True']")
     private WebElementFacade NDF_Checkbox_True_Preview;
     @FindBy(xpath = "//*[@class='exclude-ndf-clearing-flag ']//div[text()='False']")
@@ -2314,6 +2321,56 @@ public class DocumentCreateNewPageObject extends PageObject {
         } catch (Exception e) {
             log.error("Unable to input Limit Value --> " + e.getMessage());
             Assert.fail("Test failed due to exception in inputting Limit Value: " + e.getMessage());
+        }
+    }
+
+    public void editFirstTenorValue(String value) {
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+        String tenorInputXpath = "//input[@class='accordion-input']";
+        try {
+            wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(tenorInputXpath)));
+            List<WebElement> allTenorInputs = getDriver().findElements(By.xpath(tenorInputXpath));
+            if (!allTenorInputs.isEmpty()) {
+                WebElement firstTenorInput = allTenorInputs.get(0);
+                withAction().moveToElement(firstTenorInput).click().pause(Duration.ofMillis(200)).sendKeys(Keys.chord(Keys.CONTROL, "a")).sendKeys(Keys.BACK_SPACE).sendKeys(value).pause(Duration.ofMillis(500)).build().perform();
+                log.info("Successfully updated the first Tenor value to: " + value);
+            } else {
+                Assert.fail("No Tenor input fields were found on the screen.");
+            }
+        } catch (Exception e) {
+            log.error("Failed to edit the first Tenor value: " + e.getMessage());
+            Assert.fail("Could not edit Auth Tenor value.");
+        }
+    }
+
+    public void validateValueNotPresentInDropdown(String leiValue, String fieldName) {
+        WebElement targetContainer;
+        switch (fieldName) {
+            case "Prime Broker 1": targetContainer = selectPB1; break;
+            case "Executive Broker 1": targetContainer = selectEB; break;
+            case "Client 1": targetContainer = selectClient1; break;
+            default: throw new IllegalArgumentException("Invalid field name: " + fieldName);
+        }
+        try {
+            log.info("Checking that " + leiValue + " is NOT in " + fieldName);
+            act.moveToElement(targetContainer).click().build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            act.sendKeys(leiValue).build().perform();
+            log.info("Typed " + leiValue + " into the active dropdown.");
+            withAction().pause(Duration.ofSeconds(7)).build().perform();
+            String menuItemsXpath = "//*[contains(@class, 'menu') or contains(@class, 'results')]//*[text()='" + leiValue + "']";
+            List<WebElement> matchingOptions = getDriver().findElements(By.xpath(menuItemsXpath));
+            if (matchingOptions.isEmpty()) {
+                log.info("Success: " + leiValue + " was NOT found in " + fieldName + " (Filtered correctly).");
+                act.sendKeys(Keys.ESCAPE).build().perform();
+            } else {
+                log.error("Failure: " + leiValue + " was FOUND in " + fieldName + ".");
+                Assert.fail("Data Source Error: Value found in dropdown when it should be hidden.");
+            }
+
+        } catch (Exception e) {
+            log.error("Error during dropdown validation: " + e.getMessage());
+            Assert.fail("Test failed due to: " + e.getMessage());
         }
     }
 }

@@ -234,6 +234,7 @@ public class UserManagementEditDetailsPageObject extends PageObject {
             Assert.fail();
         }
     }
+
     public void searchOrgType(DataTable orgtype) {
         List<Map<String, String>> data = orgtype.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -268,6 +269,7 @@ public class UserManagementEditDetailsPageObject extends PageObject {
             Assert.fail();
         }
     }
+
     public void setSearch_addedOrgType(DataTable orgtype) {
         List<Map<String, String>> data = orgtype.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -281,6 +283,7 @@ public class UserManagementEditDetailsPageObject extends PageObject {
             Assert.fail();
         }
     }
+
     public void select_DocType(DataTable orgtype) {
         List<Map<String, String>> data = orgtype.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -305,7 +308,8 @@ public class UserManagementEditDetailsPageObject extends PageObject {
             Assert.fail("Unable to click on submit button"+e);
         }
     }
-    public void userInformation(DataTable UserInfo){
+
+    public void userInformation(DataTable UserInfo) {
         List<Map<String, String>> data = UserInfo.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
@@ -322,7 +326,7 @@ public class UserManagementEditDetailsPageObject extends PageObject {
             Assert.assertEquals(mobileValue.getText(),dataTable.get("MobileNo "));
             Assert.assertEquals(organizationValue.getText(),dataTable.get("Org"));
 
-        }catch (AssertionError e){
+        } catch (AssertionError e) {
             log.info("some elements are not visible");
         }
     }
@@ -360,5 +364,27 @@ public class UserManagementEditDetailsPageObject extends PageObject {
         add_btn.waitUntilClickable();
         add_btn.click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+
+    public void removeLeiMapping(String docType, String orgType) {
+        String rowXpath =
+                "//div[contains(@class,'lei-orgtype-wrapper')]//tbody/tr" +
+                        "[td[contains(normalize-space(),'" + docType + "')]" +
+                        " and td[contains(normalize-space(),'" + orgType + "')]]";
+        System.out.println("Row XPath: " + rowXpath);
+        WebElementFacade matchingRow =
+                find(By.xpath(rowXpath))
+                        .waitUntilPresent();
+        getJavascriptExecutorFacade().executeScript(
+                "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",
+                matchingRow
+        );
+        WebElementFacade crossButton =
+                matchingRow.findBy(".//button[contains(@class,'cross-btn')]");
+        getJavascriptExecutorFacade().executeScript(
+                "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",
+                crossButton
+        );
+        crossButton.waitUntilClickable().click();
     }
 }
