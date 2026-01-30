@@ -90,6 +90,8 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     private List<WebElementFacade> deliverableCurrencies;
     @FindBy(xpath = "//div[contains(@id,'panel-header-Deliverable')]")
     private WebElementFacade deliverableAccordion;
+    @FindBy(xpath = "//div[contains(@id,'panel-header-Non-Deliverable')]")
+    private WebElementFacade nonDeliverableAccordion;
 
 
     public void checkifsearchcurrency(List<String > currency){
@@ -376,4 +378,47 @@ public class CurrencygroupUpdatePageObject extends PageObject {
             );
         }
     }
+
+    public void selectAndValidateCurrencies(List<String> currencyList) {
+
+        for (String currency : currencyList) {
+
+            searchSelectCurrency.waitUntilVisible();
+            searchSelectCurrency.clear();
+            searchSelectCurrency.type(currency);
+            currencyInDeliverable(currency).waitUntilVisible().click();
+            log.info("Selected {} under Deliverable", currency);
+            currencyInNonDeliverable(currency).waitUntilVisible().click();
+            log.info("Selected {} under Non Deliverable", currency);
+        }
+    }
+    private WebElementFacade currencyInDeliverable(String currency) {
+        return find(By.xpath(
+                "//div[contains(@id,'panel-header-Deliverable')]" +
+                        "/following-sibling::div" +
+                        "//button[.//text()[normalize-space()='" + currency + "']]"
+        ));
+    }
+
+    private WebElementFacade currencyInNonDeliverable(String currency) {
+        return find(By.xpath(
+                "//div[contains(@id,'panel-header-Non Deliverable')]" +
+                        "/following-sibling::div" +
+                        "//button[.//text()[normalize-space()='" + currency + "']]"
+        ));
+    }
+    public void selectAndValidateBothCurrenciesForAdvanceFilters(List<String> currencyList) {
+
+        for (String currency : currencyList) {
+
+            searchedCurrencyForAdvanceFilter.waitUntilVisible();
+            searchedCurrencyForAdvanceFilter.clear();
+            searchedCurrencyForAdvanceFilter.type(currency);
+            currencyInDeliverable(currency).waitUntilVisible().click();
+            log.info("Selected {} under Deliverable Group", currency);
+            currencyInNonDeliverable(currency).waitUntilVisible().click();
+            log.info("Selected {} under Non Deliverable Group", currency);
+        }
+    }
+
 }
