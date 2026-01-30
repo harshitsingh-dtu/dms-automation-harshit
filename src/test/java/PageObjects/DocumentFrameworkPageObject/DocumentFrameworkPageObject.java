@@ -325,9 +325,6 @@ public class DocumentFrameworkPageObject extends PageObject {
     @FindBy(xpath = "//label[contains(., 'Call')]/input[@name='checkbox']")
     private WebElementFacade ContractType_Call;
 
-    @FindBy(xpath = "//*[local-name()='svg' and @aria-label=\"The Touch Direction is not valid for the specified Contract Type. Please select the compatible Touch Direction of adjust the Contract Type.\"]")
-    private WebElementFacade TouchDirectionErrorIcon;
-
 
     public void filterAndSelectColumnValues_DF(DataTable table) {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
@@ -823,34 +820,29 @@ public class DocumentFrameworkPageObject extends PageObject {
         }
     }
 
-    public void handleTouchDirection(DataTable dataTable, boolean select) {
-        String value = dataTable.asList().get(1).trim();
-        WebElementFacade element =
-                value.equalsIgnoreCase("Up")
+    public void handleTouchDirection(DataTable dataTable) {
+        Map<String, String> data = dataTable.asMaps(String.class, String.class).get(0);
+        String direction = data.get("Touch Direction").trim();
+        WebElementFacade element = direction.equalsIgnoreCase("Up")
                         ? getTouchDirection_Up()
                         : getTouchDirection_Down();
-        syncAndClick(element, select);
+        handleClick(element);
     }
-    public void handleContractType(DataTable dataTable, boolean select) {
-        String value = dataTable.asList().get(1).trim();
 
-        WebElementFacade element =
-                value.equalsIgnoreCase("Put")
+    public void handleContractType(DataTable dataTable) {
+        Map<String, String> data = dataTable.asMaps(String.class, String.class).get(0);
+        String contractType = data.get("Contract Type").trim();
+        WebElementFacade element = contractType.equalsIgnoreCase("Put")
                         ? getContractType_Put()
                         : getContractType_Call();
-        syncAndClick(element, select);
-    }
-    private void syncAndClick(WebElementFacade element, boolean select) {
-        element.waitUntilPresent();
-        getJavascriptExecutorFacade()
-                .executeScript("arguments[0].scrollIntoView({block:'center'});", element);
-        element.waitUntilClickable();
-        if (select && !element.isSelected()) {
-            element.click();
-        } else if (!select && element.isSelected()) {
-            element.click();
-        }
+        handleClick(element);
     }
 
+    private void handleClick(WebElementFacade element) {
+        element.waitUntilPresent();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block:'center'});", element);
+        element.waitUntilClickable();
+        element.click();
+    }
 
 }
