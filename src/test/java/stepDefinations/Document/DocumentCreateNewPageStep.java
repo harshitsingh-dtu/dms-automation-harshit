@@ -1415,4 +1415,8 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.validateValueNotPresentInDropdown(leiValue, fieldName);
     }
 
+    @When("User validates Auth Scope Data in view as PDF for Non-Deliverable currencies")
+    public void validateAuthScopeDataForNonDeliverableCurrencies (DataTable table) {
+        Assert.assertTrue(documentCreateNewPageObject.validateAuthScopeDataForNonDeliverableCurrencies(table));
+    }
 }
