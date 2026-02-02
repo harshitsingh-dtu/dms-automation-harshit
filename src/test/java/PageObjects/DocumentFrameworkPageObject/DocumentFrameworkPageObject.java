@@ -313,22 +313,6 @@ public class DocumentFrameworkPageObject extends PageObject {
     @FindBy(xpath = "//button[text()='Yes']")
     private WebElementFacade yesButton;
 
-    @FindBy(xpath = "//label[contains(.,'Up')]//input[@name='checkbox']")
-    private WebElementFacade TouchDirection_Up;
-
-    @FindBy(xpath = "//label[contains(text(), 'Down')]/input[@name='checkbox']")
-    private WebElementFacade TouchDirection_Down;
-
-    @FindBy(xpath = "//label[contains(., 'Put')]/input[@name='checkbox']")
-    private WebElementFacade ContractType_Put;
-
-    @FindBy(xpath = "//label[contains(., 'Call')]/input[@name='checkbox']")
-    private WebElementFacade ContractType_Call;
-
-    @FindBy(xpath = "//*[local-name()='svg' and @aria-label=\"The Touch Direction is not valid for the specified Contract Type. Please select the compatible Touch Direction of adjust the Contract Type.\"]")
-    private WebElementFacade TouchDirectionErrorIcon;
-
-
     public void filterAndSelectColumnValues_DF(DataTable table) {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -821,56 +805,6 @@ public class DocumentFrameworkPageObject extends PageObject {
         if (getDeleteIcon().isVisible()) {
             getDeleteIcon().click();
             YesButtonDelete.click();
-        }
-    }
-
-    public void Select_Touch_Direction_Up(List<String> str) {
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", getTouchDirection_Up());
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
-        if (str.get(0).equalsIgnoreCase("Up")) {
-            getTouchDirection_Up().isVisible();
-            getTouchDirection_Up().click();
-        } else if (str.get(0).equalsIgnoreCase("Down")) {
-            getTouchDirection_Down().isVisible();
-            getTouchDirection_Down().click();
-        }
-    }
-
-    public void SelectsTheContractTypePut(List<String> str) {
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", getContractType_Put());
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
-
-        if (str.get(0).equalsIgnoreCase("Put")) {
-            getContractType_Put().isVisible();
-            getContractType_Put().click();
-        } else if (str.get(0).equalsIgnoreCase("Call")) {
-            getContractType_Put().isVisible();
-            getContractType_Put().click();
-        }
-    }
-
-    public void userSelectsTheContractTypeCall(List<String> str) {
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", getContractType_Call());
-        if (str.get(0).equalsIgnoreCase("Put")) {
-            getContractType_Put().isVisible();
-            getContractType_Put().click();
-        } else if (str.get(0).equalsIgnoreCase("Call")) {
-            getContractType_Call().isVisible();
-            getContractType_Call().click();
-        }
-
-    }
-
-    public void Select_Touch_Direction_Down(List<String> str) {
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", getTouchDirection_Down());
-        if (str.get(0).equalsIgnoreCase("Up")) {
-            getTouchDirection_Up().isVisible();
-            getTouchDirection_Up().click();
-        } else if (str.get(0).equalsIgnoreCase("Down")) {
-            getTouchDirection_Down().isVisible();
-            getTouchDirection_Down().click();
         }
     }
 }

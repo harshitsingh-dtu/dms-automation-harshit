@@ -35,19 +35,21 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getDocument_Framework_Page().isDisplayed());
     }
+
     @And("User validates DocType column is removed from DF Dashboard")
     public void Validate_Doc_Type_Column_Removal_DF_Dashboard() {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
-        try{
+        try {
             DocumentFrameworkPageObject.getDocType_OnDF_Dashboard().isDisplayed();
         } catch (NoSuchElementException e) {
             Assert.assertTrue(true);
         }
     }
+
     @And("User Validates DNM MA ID and Main ID are last columns on Dashboard")
     public void Validate_DNM_MA_ID_and_Main_ID_last_Columns() {
-       Assert.assertTrue(DocumentFrameworkPageObject.getDNM_MA_ID_DF_Dashboard().isDisplayed());
-       Assert.assertTrue(DocumentFrameworkPageObject.getDNM_MAIN_ID_DF_Dashboard().isDisplayed());
+        Assert.assertTrue(DocumentFrameworkPageObject.getDNM_MA_ID_DF_Dashboard().isDisplayed());
+        Assert.assertTrue(DocumentFrameworkPageObject.getDNM_MAIN_ID_DF_Dashboard().isDisplayed());
     }
 
     @Given("User is on Document Framework Page Again")
@@ -64,70 +66,75 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getDocument_Framework_Page().isDisplayed());
     }
+
     @And("Click on create New Document Framework button")
-    public void click_on_create_new_document_framework(){
+    public void click_on_create_new_document_framework() {
         DocumentFrameworkPageObject.getCreate_New_DF().click();
     }
+
     @And("Validate renaming on Document Framework create screen")
-    public void validate_on_document_framework_create_screen(){
+    public void validate_on_document_framework_create_screen() {
         DocumentFrameworkPageObject.getRenaming_on_DF_createScreen().click();
     }
+
     @And("User validates the Approval Workflow for DN in the preview on DF listing screen")
-    public void validate_ApprovalWorkflow_forDN_In_Listing(){
+    public void validate_ApprovalWorkflow_forDN_In_Listing() {
         DocumentFrameworkPageObject.getDF_on_listingScreen().click();
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView(true);", DocumentFrameworkPageObject.getApproval_Workflow_DN());
         Assert.assertTrue(DocumentFrameworkPageObject.getApproval_Workflow_DN().isVisible());
     }
 
     @And("User validates the DF on listing screen")
-    public void DF_listingScreen(){
+    public void DF_listingScreen() {
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_existsOn_listingScreen().isVisible());
     }
 
     @And("user will select Column Values on Document Framework screen")
-    public void user_will_select_LEIsfor_the_filter(DataTable table){
+    public void user_will_select_LEIsfor_the_filter(DataTable table) {
         DocumentFrameworkPageObject.filterAndSelectColumnValues_DF(table);
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getDF_ID());
     }
 
     @And("user will validates the document data coming on the top")
-    public void user_validate_document_on_top(DataTable table){
+    public void user_validate_document_on_top(DataTable table) {
         Assert.assertTrue(DocumentFrameworkPageObject.validateDocumentOnTop(table));
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getDF_ID());
     }
 
     @And("user will clear the filter for following column")
-    public void user_will_clear_filter(DataTable table){
+    public void user_will_clear_filter(DataTable table) {
         DocumentFrameworkPageObject.clearfilter(table);
     }
 
 
     @And("User navigates to Associated Doc Count Column")
-    public void associated_doc_count_filter(){
+    public void associated_doc_count_filter() {
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getDF_AssociatedDocCount());
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_AssociatedDocCount().isVisible());
     }
+
     @And("User click on Associated Doc Count")
-    public void click_on_Accociated_doc_count(){
+    public void click_on_Accociated_doc_count() {
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_AssociatedDocCountLink().isVisible());
         DocumentFrameworkPageObject.getDF_AssociatedDocCountLink().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
 
     @And("User click on Associated Doc Count for draft DF")
-    public void click_on_Accociated_doc_count_Draft_DF(){
+    public void click_on_Accociated_doc_count_Draft_DF() {
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_AssociatedDocCount_Value().isVisible());
 //        DocumentFrameworkPageObject.getDF_AssociatedDocCountLink().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
 
     @And("User validates Associated Doc Count pop-up")
-    public void validate_Accociated_doc_count_pop_Up(){
+    public void validate_Accociated_doc_count_pop_Up() {
         Assert.assertTrue(DocumentFrameworkPageObject.getAssociated_Doc_Count_pop_up().isVisible());
     }
+
     @And("Validate the Components on Associated Doc Count Screen")
-    public void validate_Accociated_doc_count_Screen_Components(){
+    public void validate_Accociated_doc_count_Screen_Components() {
         Assert.assertTrue(DocumentFrameworkPageObject.getDoc_Count_doc_id().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getDoc_Count_doc_Version_id().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getDoc_Count_doc_TypeId().isVisible());
@@ -137,8 +144,9 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         Assert.assertTrue(DocumentFrameworkPageObject.getAssociated_Doc_Search_with_DocID().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getAssociated_Doc_Search_with_DocVersionID().isVisible());
     }
+
     @And("User validates the Associated DNs tab")
-    public void validates_Associted_DN_button(){
+    public void validates_Associted_DN_button() {
         Assert.assertTrue(DocumentFrameworkPageObject.getAssociatedDNs_Button().isVisible());
     }
 
@@ -146,21 +154,24 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     public void user_refresh_and_Validate() {
         DocumentFrameworkPageObject.validateStatus();
     }
+
     @Then("^User will use drag and drop PB1 to approval Seq 1 in DF$")
     public void user_will_use_drag_and_drop_option_required_for_approval_sequence_and_click_next() {
         DocumentFrameworkPageObject.selectApprovalWorkflowPB1toSeq1();
     }
+
     @Then("^User will use drag and drop PB1 to approval Seq 2 in DF$")
     public void drag_PB1_to_seq2() {
         DocumentFrameworkPageObject.selectApprovalWorkflowPB1ToSeq2();
     }
 
     @And("User will Drag participants and arrange them in approval sequence correspondence to their document action")
-    public void User_will_Drag_participants_and_arrange_them_in_approval_sequence_correspondence_to_their_document_action(DataTable dataTable){
+    public void User_will_Drag_participants_and_arrange_them_in_approval_sequence_correspondence_to_their_document_action(DataTable dataTable) {
         DocumentFrameworkPageObject.drapanddropforapprovalworkflow(dataTable);
     }
+
     @And("User validates the message")
-    public void Validate_Error_Message(String errMessage){
+    public void Validate_Error_Message(String errMessage) {
 //        withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.ValidateErrorMessage(errMessage));
     }
@@ -177,30 +188,35 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
 //    }
 
     @And("User validates the Document approved message")
-    public void Validate_Document_Error_Message(String expectedMessage){
+    public void Validate_Document_Error_Message(String expectedMessage) {
         Assert.assertTrue(DocumentFrameworkPageObject.ValidateDocumentErrorMessage(expectedMessage));
     }
 
     @And("User validates the data in approval Workflow")
-    public void Validate_data_In_Approval_workflow(DataTable dataTable){
+    public void Validate_data_In_Approval_workflow(DataTable dataTable) {
         Assert.assertTrue(DocumentFrameworkPageObject.validateDataInApprovalworkflow(dataTable));
     }
+
     @And("User will select Enforcement rule for new document for amendment and for termination")
-    public void User_will_select_Enforcement_rule_for_new_document_for_amendment_and_for_termination(DataTable table){
+    public void User_will_select_Enforcement_rule_for_new_document_for_amendment_and_for_termination(DataTable table) {
         DocumentFrameworkPageObject.provideEnforcementrulefornewdoctype(table);
     }
+
     @And("User validates Enforcement rule data")
-    public void User_validates_Enforcement_Rule_data(DataTable table){
+    public void User_validates_Enforcement_Rule_data(DataTable table) {
         DocumentFrameworkPageObject.validateEnforcementRuleData(table);
     }
+
     @And("User validates Auth Scope Data")
-    public void User_validates_AuthScope_data(DataTable table){
+    public void User_validates_AuthScope_data(DataTable table) {
         DocumentFrameworkPageObject.validateEnforcementRuleData(table);
     }
+
     @Then("^User validates the rejection reason pop-up$")
     public void reject_window() {
         Assert.assertTrue(DocumentFrameworkPageObject.getRejectionHeader().waitUntilVisible().isVisible());
     }
+
     @Then("^User clicks on Reject button and validates the DF screen$")
     public void reject_button_click() {
         Assert.assertTrue(DocumentFrameworkPageObject.getRejectionHeader().waitUntilVisible().isVisible());
@@ -209,66 +225,75 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         Assert.assertFalse(DocumentFrameworkPageObject.getRejectionHeader().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getDocument_Framework_Page().isVisible());
     }
+
     @Then("^User enters the Rejection reason$")
     public void EnterRejectionReason(DataTable table) {
         DocumentFrameworkPageObject.enterRejectionReason(table);
     }
 
     @And("User will Select Acting As to Edit Enforced Document")
-    public void User_will_Select_Acting_As_to_Edit_Enforced_Document(DataTable table){
+    public void User_will_Select_Acting_As_to_Edit_Enforced_Document(DataTable table) {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getActingAs_Input_ONEDIT_POPUP().isVisible());
         DocumentFrameworkPageObject.actingAs_Edit_pop_Up(table);
     }
+
     @And("User will Select Action Type to Edit Enforced Document")
-    public void User_will_Select_ActionType_to_Edit_Enforced_Document(DataTable table){
+    public void User_will_Select_ActionType_to_Edit_Enforced_Document(DataTable table) {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getActingtype_Input_ONEDIT_POPUP().isVisible());
         DocumentFrameworkPageObject.actionType_Edit_pop_Up(table);
     }
 
     @And("Validate No Option should be displayed")
-    public void User_will_validate_NoOptionsDisplayed(DataTable table){
+    public void User_will_validate_NoOptionsDisplayed(DataTable table) {
         Assert.assertEquals(DocumentFrameworkPageObject.getActingtype_NoOptions().getText(), "No options");
         DocumentFrameworkPageObject.actionType_Edit_pop_Up(table);
     }
 
     @And("User validates the Rejection reason in the preview on DF listing screen")
-    public void validate_preview_in_DF_listing_screen(){
+    public void validate_preview_in_DF_listing_screen() {
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_on_listingScreen().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.validateRejectionReasonInDFPreview());
     }
+
     @And("User validates that NO Rejection reason is displayed in the preview")
-    public void No_Rejection_Reason_in_preview(){
+    public void No_Rejection_Reason_in_preview() {
         Assert.assertFalse(DocumentFrameworkPageObject.NoRejectionReasonInDFPreview());
     }
+
     @And("User clicks on Preview of DF")
-    public void click_on_DF_preview(){
+    public void click_on_DF_preview() {
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_on_listingScreen().isVisible());
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getDF_on_listingScreen());
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         DocumentFrameworkPageObject.getDF_on_listingScreen().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
+
     @And("Validate the LifeCycle status of DF")
-    public void LifeCycleStatus(DataTable table){
+    public void LifeCycleStatus(DataTable table) {
         Assert.assertTrue(DocumentFrameworkPageObject.LifeCycleStatus(table));
     }
+
     @And("validate the document type value as DN")
-    public void documentType_DN(){
+    public void documentType_DN() {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getDocument_type_DN().waitUntilVisible().isVisible());
     }
+
     @And("user selects the lifecycle status filter value for DF")
-    public void lifeCycleStatus_DF(DataTable table){
+    public void lifeCycleStatus_DF(DataTable table) {
         DocumentFrameworkPageObject.LifeCycleStatusFilter(table);
     }
+
     @And("User validates the DF version ID in the preview")
-    public void lifeCycleStatus_DF(){
+    public void lifeCycleStatus_DF() {
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_VersionID_Preview().waitUntilVisible().isVisible());
     }
+
     @And("User Validates the DocumentType, Allowed Currencies, PB & EB")
-    public void validate_header(){
+    public void validate_header() {
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_DocType_Preview().waitUntilVisible().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_AllowedCurrencies_Preview().waitUntilVisible().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_PB_Preview().waitUntilVisible().isVisible());
@@ -277,7 +302,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     }
 
     @And("User Validates the DocumentType, Allowed Currencies, PB & EB for DF")
-    public void validate_header_DF(){
+    public void validate_header_DF() {
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_DocType_Preview().waitUntilVisible().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_AllowedCurrencies_Preview().waitUntilVisible().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_PB_Preview().waitUntilVisible().isVisible());
@@ -286,17 +311,19 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     }
 
     @And("User Validates the approval Wokflow for DF and actions")
-    public void approval_Workflow_DF(){
+    public void approval_Workflow_DF() {
         Assert.assertTrue(DocumentFrameworkPageObject.getApprovalWF_for_DF_Preview().waitUntilVisible().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getNewDF_tab().waitUntilVisible().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getEditDF_tab().waitUntilVisible().isVisible());
     }
+
     @And("User validates the approval Wokflow for DN")
-    public void approval_Workflow_DN(){
+    public void approval_Workflow_DN() {
         Assert.assertTrue(DocumentFrameworkPageObject.getApprovalWF_for_DN_Preview().waitUntilVisible().isVisible());
     }
+
     @And("User validates the tabs of approval Wokflow for DN")
-    public void approval_Workflow_DN_tabs(){
+    public void approval_Workflow_DN_tabs() {
         Assert.assertTrue(DocumentFrameworkPageObject.getInitiator().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getPrimeBroker1().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getExecutingBroker1().isVisible());
@@ -305,55 +332,59 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     }
 
     @And("User validates the enforcement rule for DN")
-    public void enforcementRule_DF(){
+    public void enforcementRule_DF() {
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getEnforcementRule_for_DN_Preview());
         getJavascriptExecutorFacade().executeScript("window.scrollBy(-20,10)");
         Assert.assertTrue(DocumentFrameworkPageObject.getEnforcementRule_for_DN_Preview().waitUntilVisible().isVisible());
     }
+
     @And("User validates the general terms")
-    public void generalTerms_DF(){
+    public void generalTerms_DF() {
         Assert.assertTrue(DocumentFrameworkPageObject.getGeneralTerms_for_DN_Preview().waitUntilVisible().isVisible());
     }
+
     @And("User validates ISDA dates is visible and select random date")
-    public void generalTerms_ISDADate(){
+    public void generalTerms_ISDADate() {
         DocumentFrameworkPageObject.getMSDA_text().shouldBeVisible();
         DocumentFrameworkPageObject.getMSDA_date_input().click();
         DocumentFrameworkPageObject.getDate_selection().click();
     }
+
     @And("User validates MasterAgreement dates is visible and select random date")
-    public void generalTerms_MasterAgreement(){
+    public void generalTerms_MasterAgreement() {
         Assert.assertTrue(DocumentFrameworkPageObject.getMasterGiveUp_text().waitUntilVisible().isVisible());
         DocumentFrameworkPageObject.getMasterGiveUp_date_input().click();
         DocumentFrameworkPageObject.getDate_selection().click();
     }
 
     @And("User validates MasterAgreement dates is visible and select random date in DF")
-    public void generalTerms_MasterAgreementDF(){
+    public void generalTerms_MasterAgreementDF() {
         Assert.assertTrue(DocumentFrameworkPageObject.getMasterGiveUp_textDF().waitUntilVisible().isVisible());
         DocumentFrameworkPageObject.getMasterGiveUp_date_input().click();
         DocumentFrameworkPageObject.getDate_selection().click();
     }
 
     @And("User validates EMTA dates is visible and select random date")
-    public void generalTerms_EMTA(){
+    public void generalTerms_EMTA() {
         Assert.assertTrue(DocumentFrameworkPageObject.getEMTA_text().waitUntilVisible().isVisible());
         DocumentFrameworkPageObject.getEMTA_date_input().click();
         DocumentFrameworkPageObject.getDate_selection().click();
     }
 
     @And("User validates EMTA dates is visible and deselect random date")
-    public void generalTerms_EMTADeselect(){
+    public void generalTerms_EMTADeselect() {
         Assert.assertTrue(DocumentFrameworkPageObject.getDeselectIcon().waitUntilVisible().isVisible());
         DocumentFrameworkPageObject.getDeselectIcon().click();
 //        DocumentFrameworkPageObject.getDate_selection().click();
     }
 
     @And("User validates the Dates in preview screen")
-    public void generalTerms_dates(){
+    public void generalTerms_dates() {
         Assert.assertTrue(DocumentFrameworkPageObject.getEMTA_text().waitUntilVisible().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getMasterGiveUp_text().waitUntilVisible().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getMSDA_text().waitUntilVisible().isVisible());
     }
+
     @When("User validates the Dates in Preview in DF in view as PDF")
     public void BullionTradeInPDF_InDF() {
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getEMTA_text_inPDF());
@@ -361,113 +392,131 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         Assert.assertTrue(DocumentFrameworkPageObject.getMasterGiveUp_text_inPDF().isDisplayed());
         Assert.assertTrue(DocumentFrameworkPageObject.getISDA_text_inPDF().isDisplayed());
     }
+
     @And("User validates select date is visible")
-    public void selectDate_isVisible(){
+    public void selectDate_isVisible() {
         Assert.assertTrue(DocumentFrameworkPageObject.getSelectDatetext().isDisplayed());
     }
+
     @And("User validates the Auth Scope")
-    public void AuthScope_DF(){
+    public void AuthScope_DF() {
         Assert.assertTrue(DocumentFrameworkPageObject.getAuthScope_for_DN_Preview().waitUntilVisible().isVisible());
     }
+
     @And("User validates the limit scope")
-    public void LimitScope_DF(){
+    public void LimitScope_DF() {
         Assert.assertTrue(DocumentFrameworkPageObject.getLimitScope_for_DN_Preview().waitUntilVisible().isVisible());
     }
+
     @And("User clicks on close button")
-    public void closeButton_DF(){
+    public void closeButton_DF() {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         DocumentFrameworkPageObject.getCloseButton().click();
     }
+
     @And("User validates Close button")
-    public void Validate_closeButton_DF(){
+    public void Validate_closeButton_DF() {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getCloseButton().isVisible());
     }
 
     @And("User clicks on cross icon")
-    public void crossIcon_DF(){
+    public void crossIcon_DF() {
         DocumentFrameworkPageObject.getCrossIcon().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 
     @And("Validate user is on Document Framework Screen")
-    public void validateDFScreen(){
+    public void validateDFScreen() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getDocument_Framework_Page().isVisible());
     }
+
     @And("User validates the renaming to showing all DF on listing screen")
-    public void renaming_to_showing_all_DF(){
+    public void renaming_to_showing_all_DF() {
         Assert.assertTrue(DocumentFrameworkPageObject.getShowing_all_DF().waitUntilVisible().isVisible());
     }
+
     @And("Validate renaming of ID, VersionID, Status to DF respectively")
-    public void renaming_to_DF(){
+    public void renaming_to_DF() {
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_ID().waitUntilVisible().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_VersionID().waitUntilVisible().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getLifeCycle_Status().waitUntilVisible().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_Status().waitUntilVisible().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_AssociatedDocCount().waitUntilVisible().isVisible());
     }
+
     @And("Validate the abbreviation of DocumentFramework on Document Version & ID")
-    public void abbreviation_to_DF(){
+    public void abbreviation_to_DF() {
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_Abbreviation_ID().waitUntilVisible().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_Abbreviation_VersionID().waitUntilVisible().isVisible());
     }
+
     @And("Validate renaming of allowed currency to allowed currencies")
-    public void validateAllowedCurrencies(){
+    public void validateAllowedCurrencies() {
         Assert.assertTrue(DocumentFrameworkPageObject.getAllowedCurrencies().waitUntilVisible().isDisplayed());
     }
+
     @And("Validate renaming of ApprovalWorkflow and actions under it on Draft Screen")
-    public void renaming_of_ApprovalWorkflow_DraftScreen(){
+    public void renaming_of_ApprovalWorkflow_DraftScreen() {
         Assert.assertTrue(DocumentFrameworkPageObject.getApprovalWorkflowForDF_btn().isPresent());
         Assert.assertTrue(DocumentFrameworkPageObject.getNewDF_tab().waitUntilVisible().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getEditDF_tab().waitUntilVisible().isVisible());
     }
+
     @And("Validate renaming of ApprovalWorkflow and actions under it on Preview and submit Screen")
-    public void renaming_of_ApprovalWorkflow_PreviewAndSubmit_Screen(){
+    public void renaming_of_ApprovalWorkflow_PreviewAndSubmit_Screen() {
         Assert.assertTrue(DocumentFrameworkPageObject.getApprovalWorkflowForDF_Preview_Submit_Tab().waitUntilVisible().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getNewDF_tab().waitUntilVisible().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getEditDF_tab().waitUntilVisible().isVisible());
     }
+
     @And("Validate renaming of edit pop up for DF")
-    public void renaming_edit_PopUp(){
+    public void renaming_edit_PopUp() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getEditPopUp().waitUntilVisible().isVisible());
     }
+
     @And("Validate renaming at copy DF screen")
-    public void renaming_copy_DF_screen(){
+    public void renaming_copy_DF_screen() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getCopy_DF().waitUntilVisible().isVisible());
     }
+
     @And("User validates the DF abbreviation in notification")
-    public void abbreviation_in_notification(){
+    public void abbreviation_in_notification() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getApproved_DF_Notification().getText().contains("DF-"));
         Assert.assertTrue(DocumentFrameworkPageObject.getDraft_DF_Notification().getText().contains("DF-"));
     }
+
     @And("validate General Terms saved successfully message is displayed")
-    public void GeneralTermsNotification(){
+    public void GeneralTermsNotification() {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getToastMessage_alert().waitUntilPresent().getText().equalsIgnoreCase("General terms saved successfully"));
     }
+
     @And("User validates the Framework status")
-    public void Framework_status(List<String> DF_status){
+    public void Framework_status(List<String> DF_status) {
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getDF_Status());
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
-        Assert.assertEquals(DF_status.get(1),DocumentFrameworkPageObject.getDF_status_Value().getText());
+        Assert.assertEquals(DF_status.get(1), DocumentFrameworkPageObject.getDF_status_Value().getText());
     }
+
     @And("User validates the searching functionality")
-    public void validates_searching_Functionality(){
+    public void validates_searching_Functionality() {
         Assert.assertTrue(DocumentFrameworkPageObject.ValidateSearchFunctionality());
     }
+
     @And("Validate Associated Doc count value")
-    public void AssociatedDocCountValue(List<String> DF_status){
+    public void AssociatedDocCountValue(List<String> DF_status) {
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getDF_AssociatedDocCount());
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
-        Assert.assertEquals(DF_status.get(1),DocumentFrameworkPageObject.getDF_AssociatedDocCount_Value().getText());
+        Assert.assertEquals(DF_status.get(1), DocumentFrameworkPageObject.getDF_AssociatedDocCount_Value().getText());
     }
 
     @And("User click on delete button")
-    public void User_click_on_delete_button (){
+    public void User_click_on_delete_button() {
         DocumentFrameworkPageObject.getDeleteIcon().waitUntilClickable().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         DocumentFrameworkPageObject.getYesButton().click();
@@ -480,94 +529,107 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     }
 
     @And("User validates Scope change Preview tab is visible")
-    public void Scope_Change_Preview_Tab(){
+    public void Scope_Change_Preview_Tab() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getScopeChangePreview().isVisible());
     }
+
     @And("User validates for {string} value changed from {string} to {string}")
-    public void Scope_Change_Preview_Tab_Changes(String s1,String s2,String s3){
+    public void Scope_Change_Preview_Tab_Changes(String s1, String s2, String s3) {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
-        Assert.assertTrue(DocumentFrameworkPageObject.scopeChangeTextCompare(s1,s2,s3));
+        Assert.assertTrue(DocumentFrameworkPageObject.scopeChangeTextCompare(s1, s2, s3));
     }
+
     @And("User clicks on Limit Scope in Scope Change Preview Tab")
-    public void LimitScope_In_Change_Preview_Tab(){
+    public void LimitScope_In_Change_Preview_Tab() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getLimitScopeInScopeChange().isVisible());
         DocumentFrameworkPageObject.getLimitScopeInScopeChange().click();
     }
+
     @And("User validates Auth Scope tab should be disabled in Scope Change Preview tab")
-    public void AuthScopeDisabled_In_ScopeChangePreviewTab(){
+    public void AuthScopeDisabled_In_ScopeChangePreviewTab() {
         try {
             DocumentFrameworkPageObject.getAuthScopeDisabled().isVisible();
         } catch (NullPointerException e) {
             Assert.assertTrue(true);
         }
     }
+
     @And("User validates Impacted Docs button is disabled for Limit Scope")
-    public void DisabledImpactedDocs_In_LimitScope(){
+    public void DisabledImpactedDocs_In_LimitScope() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getImpactedDocs_LimitScope().isVisible());
     }
+
     @And("User validates Impacted Docs button is enabled for Limit Scope")
-    public void EnabledImpactedDocs_In_LimitScope(){
+    public void EnabledImpactedDocs_In_LimitScope() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getEnabledImpactedDocs_LimitScope().isClickable());
     }
+
     @And("User clicks on the Impacted Limit Scope Docs button")
-    public void ClickImpactedDocs_In_LimitScope(){
+    public void ClickImpactedDocs_In_LimitScope() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         DocumentFrameworkPageObject.getEnabledImpactedDocs_LimitScope().click();
     }
+
     @And("User clicks on the Impacted Auth Scope Docs button")
-    public void ClickImpactedDocs_In_AuthScope(){
+    public void ClickImpactedDocs_In_AuthScope() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         DocumentFrameworkPageObject.getEnabledImpactedDocs_AuthScope().click();
     }
+
     @And("User clicks on the Impacted Documents button")
-    public void ClickImpactedDocs(){
+    public void ClickImpactedDocs() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         DocumentFrameworkPageObject.getEnabledImpactedDocs_LimitScope().click();
     }
+
     @And("User validates the document is displayed")
-    public void validateDocument(DataTable table){
+    public void validateDocument(DataTable table) {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.validateDocumentDisplayed(table));
     }
 
     @And("User stores the Document Version IDs")
-    public void saves_DocVersion_ID(){
+    public void saves_DocVersion_ID() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         DocumentFrameworkPageObject.storeDocumentVersionID();
     }
 
     @And("User stores the Document Version IDs and status of EDN")
-    public void storeDocumentVersionIDAndStatus(){
+    public void storeDocumentVersionIDAndStatus() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         DocumentFrameworkPageObject.storeDocumentVersionIDAndStatus();
     }
 
     @And("user searches for Document ID and validate the latest version")
-    public void userSearches_DocID(){
+    public void userSearches_DocID() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         DocumentFrameworkPageObject.searchDocumentID();
     }
+
     @And("User clicks on confirm button")
-    public void click_Confirm(){
+    public void click_Confirm() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         DocumentFrameworkPageObject.getConfirm().click();
     }
+
     @And("User clicks on Expand button in Scope Change Preview Tab")
-    public void click_expandButtonInScopeChangePreview(){
+    public void click_expandButtonInScopeChangePreview() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         DocumentFrameworkPageObject.getExpandButton().click();
     }
+
     @And("User enabled Lines in impacted documents")
-    public void click_expandButton(){
+    public void click_expandButton() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         DocumentFrameworkPageObject.enableAuthLines();
     }
+
     @And("User will input Limit Value in impacted documents")
-    public void clickAndEnterLimitValue(List<String> limitValue){
+    public void clickAndEnterLimitValue(List<String> limitValue) {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         DocumentFrameworkPageObject.enterLimitValues(limitValue);
     }
@@ -578,64 +640,12 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     }
 
     @And("User clicks on Yes button")
-    public void yesButton_DF(){
+    public void yesButton_DF() {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         DocumentFrameworkPageObject.getYesButton().click();
     }
 
-    @Then("User selects the Touch direction")
-    public void user_Select_Touch_Direction_Up(List<String> str) {
-        DocumentFrameworkPageObject.Select_Touch_Direction_Up(str);
-    }
-
-    @Then("User Deselects the Touch direction")
-    public void DeSelect_Touch_Direction(List<String> str) {
-        DocumentFrameworkPageObject.Select_Touch_Direction_Up(str);
-    }
-        /*
-            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getTouchDirection_Up());
-            if (str.get(0).equalsIgnoreCase("Up"))
-            {
-                DocumentFrameworkPageObject.getTouchDirection_Up().isVisible();
-                DocumentFrameworkPageObject.getTouchDirection_Up().click();
-            } else if (str.get(0).equalsIgnoreCase("Down"))
-            {
-                DocumentFrameworkPageObject.getTouchDirection_Up().isVisible();
-                DocumentFrameworkPageObject.getTouchDirection_Up().click();
-            }
-        }
-*/
-    @Then("User selects the Contract type Put")
-        public void userSelectsTheContractTypePut(List<String> str) {
-        DocumentFrameworkPageObject.SelectsTheContractTypePut(str);
-    }
-
-    @Then("User selects the Contract type Call")
-        public void userSelectsTheContractTypeCall(List<String> str) {
-        DocumentFrameworkPageObject.userSelectsTheContractTypeCall(str);
-    }
-    @Then("User Deselects the Contract type")
-    public void userDeselectsTheContractTypePut(List<String> str) {
-        userSelectsTheContractTypePut(str);
-        /*getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getContractType_Put());
-        if (str.get(0).equalsIgnoreCase("Put"))
-        {
-            DocumentFrameworkPageObject.getContractType_Put().isVisible();
-            DocumentFrameworkPageObject.getContractType_Put().click();
-        } else if (str.get(0).equalsIgnoreCase("Call"))
-        {
-            DocumentFrameworkPageObject.getContractType_Put().isVisible();
-            DocumentFrameworkPageObject.getContractType_Put().click();
-        }
-    }*/
-
-    }
-
-    @Then("User selects the Touch direction Down")
-    public void userSelectsTheTouchDirectionDown(List<String> str) {
-        DocumentFrameworkPageObject.Select_Touch_Direction_Down(str);
-    }
-    }
+}
 
 
 

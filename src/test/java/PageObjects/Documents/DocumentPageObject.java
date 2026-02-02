@@ -201,8 +201,6 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade ApprovalWorkflowTabDF;
     @FindBy(xpath="//label[@class='csm_checkbox']/input")
     private WebElementFacade ShowLatestVersion;
-    @FindBy(xpath="//td[text()='DSL']/following-sibling::td//span[contains(text(), '$')]")
-    private WebElementFacade Limit_value;
 
     public void checkTitle(){
         try {
