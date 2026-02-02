@@ -377,7 +377,6 @@ Scenario: User copies the above document.
     Then User validates the Document approved message
       |Document is deleted|
 
-
 #  Scenario: If doc presnt
 #    Given User is on Document Page
 #    Then User clicks on Column Selection button
@@ -394,5 +393,3 @@ Scenario: User copies the above document.
 #      |PB-2 Legal Entity Name        |AmstelVisie B.V.                       |
 #      |Client-2 Legal Entity Name    |Koudenburg B.V.            |
 #    Then Delete or Terminate all the relatable documents
-
-

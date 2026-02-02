@@ -268,6 +268,16 @@ public class DocumentCreateNewPageObject extends PageObject {
     @FindBy(xpath = "(//table[@class='csm_standard_table undefined'])/tbody/tr/td[contains(text(), '$')]")
     private List<WebElementFacade> limitValue;
 
+    //Tenor
+    @FindBy(xpath = "//input[@disabled and @value='Spot-only']")
+    private WebElementFacade SpotOnlyDisabledTenor;
+    @FindBy(xpath = "//input[@class='spot-value']")
+    private WebElementFacade SpotValueDropDown;
+    @FindBy(xpath = "//div[@class='tenor-input']/span/input")
+    private WebElementFacade TenorValueInput;
+    @FindBy(xpath = "//div[@class='spot-value']//input[not(@disabled)]")
+    private WebElementFacade TenorDays;
+
     //General Terms
     @FindBy(xpath = "//label[text()=' Physically Settled Bullion']")
     private WebElementFacade PhysicallySettledBullion;
@@ -474,7 +484,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade LifecycleStatus_Column_Input;
     @FindBy(xpath = "//div[text()='Enter a non-zero value']")
     private WebElementFacade Non_ZeroValidation;
-    @FindBy(xpath = "//img[@title='Edit']")
+    @FindBy(xpath = "(//img[@title='Edit'])[1]")
     private WebElementFacade Edit_In_Auth_Line;
     @FindBy(xpath = "//div[@class=\'drag-box onDrag  read-only\']")
     private WebElementFacade Read_Only_Tiles;
@@ -1277,7 +1287,7 @@ public class DocumentCreateNewPageObject extends PageObject {
                     rowResult = productExists.isDisplayed();
                 } else if(dataTable.containsKey("Currencies")) {
                     String CurrenciesValues = dataTable_map.get("Currencies");
-                    WebElement currencyExists = getDriver().findElement(By.xpath("//*[@class ='currencies' and contains(text(),'" + CurrenciesValues+ "')]"));
+                    WebElement currencyExists = getDriver().findElement(By.xpath("//*[@class ='currencies']//text()[contains(., '" + CurrenciesValues+ "')]"));
                     rowResult = currencyExists.isDisplayed();
                 }
                 else if(dataTable.containsKey("Tenor")) {
@@ -2322,6 +2332,32 @@ public class DocumentCreateNewPageObject extends PageObject {
             log.error("Unable to input Limit Value --> " + e.getMessage());
             Assert.fail("Test failed due to exception in inputting Limit Value: " + e.getMessage());
         }
+    }
+
+    public boolean validateTenorValue(DataTable table) {
+        boolean tenorRow = false;
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        List<WebElement> rowData = getDriver().findElements(By.xpath("//div[@class='title']//span"));
+
+        for (Map<String, String> expectedRow : data) {
+            for (WebElement ActualRow : rowData) {
+                if (expectedRow.get("Family").equalsIgnoreCase(ActualRow.getText())) {
+                    List<WebElementFacade> Tenor = findAll(By.xpath(ActualRow + "/../..//input"));
+                    List<String> tenorValues = new ArrayList<>();
+                    for (WebElementFacade eachElement : Tenor) {
+                        tenorValues.add(eachElement.getValue());
+                    }
+                    if (tenorValues.contains(expectedRow.get("Tenor"))) {
+                        if (tenorValues.contains(expectedRow.get("Tenor Type"))) {
+                            tenorRow = true;
+                        }
+                        tenorRow = true;
+                    }
+                }
+            }
+
+        }
+        return tenorRow;
     }
 
     public void editFirstTenorValue(String value) {

@@ -78,7 +78,12 @@ public class ApprovalgroupsCreateStep extends PageObject {
         withAction().pause(Duration.ofSeconds(3)).moveToElement(approvalgroupCreatePageObject.getNext_btn()).click().build().perform();
     }
 
-    @Then("User is on the Approval group screen")
+    @When("User updates the group name")
+    public void user_validates_approval_group(DataTable table) {
+        approvalgroupCreatePageObject.user_updatesApprovalGroupName(table);
+    }
+
+    @Then("User navigates to Approval group screen")
     public void user_on_approval_group_screen() {
         approvalgroupPageObject.navigateToApprovalgrpScreenValidation();
     }

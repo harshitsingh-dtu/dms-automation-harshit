@@ -80,7 +80,7 @@ Feature: Approval group data validations through creation journey
       | 4 Way    | PB       |
     Then User clicks on Yes button
     Then User will submit the changes
-    Then User is on the Approval group screen
+    Then User navigates to Approval group screen
     Then User validates number of users is 0 for approval group
       | group name                          |
       | Automation_Approval_Group_Test_0202 |
