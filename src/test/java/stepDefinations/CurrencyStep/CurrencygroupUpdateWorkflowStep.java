@@ -220,4 +220,13 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
     public void user_selects_and_validates_deliverable_currencies_via_advanced_filter(List<String> currencies) {
         currencygroupUpdatePageObject.selectAndValidateAdvanceFilterCurrencies(currencies);
     }
+
+    @And("User selects and validates currencies are present in pop-up")
+    public void user_selects_and_validates_currencies_are_present(List<String> currencies) {
+        currencygroupUpdatePageObject.selectAndValidateCurrencies(currencies);
+    }
+    @And("User selects and validates both currencies via Advanced Filter")
+    public void user_selects_and_validates_both_currencies_via_advanced_filter(List<String> currencies) {
+        currencygroupUpdatePageObject.selectAndValidateBothCurrenciesForAdvanceFilters(currencies);
+    }
 }

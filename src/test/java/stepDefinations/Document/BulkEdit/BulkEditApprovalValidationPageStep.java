@@ -5,11 +5,16 @@ import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import net.serenitybdd.core.pages.PageObject;
+import org.junit.Assert;
+
+import java.time.Duration;
 
 public class BulkEditApprovalValidationPageStep extends PageObject {
     BulkEditApprovePageObject bulkEditApprovePageObject;
     @Then("User clicks on Bulk Action button")
     public void user_clicks_on_bulk_action_button() {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",bulkEditApprovePageObject.getBulkAction_btn());
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         bulkEditApprovePageObject.clickBulkEditBtn();
     }
     @And("User selects Approve from Bulk Action menu")
@@ -35,6 +40,17 @@ public class BulkEditApprovalValidationPageStep extends PageObject {
     @And("click on Approve button")
     public void click_on_approve_button() {
         bulkEditApprovePageObject.clickApproveBtn();
+    }
+
+    @And("click on Approve button on DN")
+    public void click_on_approve_button_on_DN() {
+        bulkEditApprovePageObject.clickApproveBtnDN();
+    }
+
+    @Then("User validates No Value should be coming for Acting As field in Bulk Action")
+    public void user_validates_Blank_Field_For_Acting_As() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(bulkEditApprovePageObject.getNoValue_For_Acting_AS().isDisplayed());
     }
 
 }

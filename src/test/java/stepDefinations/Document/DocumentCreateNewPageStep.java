@@ -13,10 +13,13 @@ import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
 import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class DocumentCreateNewPageStep extends PageObject {
     ProductGroupAddNewPageObject productGroupAddNewPageObject;
@@ -524,9 +527,9 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User enables Tenor")
     public void user_will_enable_tenor() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentCreateNewPageObject.getEnableAuthTenorDF());
+        ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getEnableAuthTenorDF());
 //        withAction().moveToElement(documentCreateNewPageObject.getEnableAuthTenorDF()).click().build().perform();
-        documentCreateNewPageObject.getEnableAuthTenorDF().waitUntilPresent().click();
+        documentCreateNewPageObject.getEnableAuthTenorDF().waitUntilVisible().click();
     }
 
     @Then("User clicks on disable button for tenor")
@@ -555,6 +558,13 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.getEditTenorValue().sendKeys(TenorValue);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
+
+    @Then("User will edit Auth Tenor value on DF")
+    public void editAuthTenorValue(DataTable dataTable) {
+        String tenorValue = dataTable.cell(0, 0);
+        documentCreateNewPageObject.editFirstTenorValue(tenorValue);
+    }
+
     @Then("User clicks on Auth Scope Tab")
     public void user_click_on_Auth_Scope() {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
@@ -746,6 +756,34 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.clickPreviewAndSubmit();
     }
 
+    @Then("User verifies the following deleted products are displayed in Removed Products section")
+    public void verifyDeletedProductsInRemovedSection(DataTable dataTable) {
+        List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
+
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+        try {
+            WebElement removedSectionHeader = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//*[normalize-space()='Products Removed']")));
+            ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", removedSectionHeader);
+            Thread.sleep(500);
+
+        } catch (Exception e) {
+            System.err.println("Could not find or scroll to 'Products Removed' section header: " + e);
+        }
+        for (Map<String, String> row : data) {
+            String productToVerify = row.get("Product Family");
+            String dynamicXpath = "//*[normalize-space()='Products Removed']/following::*[contains(normalize-space(), '" + productToVerify + "')]";
+
+            try {
+                WebElement removedItem = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(dynamicXpath)));
+                ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", removedItem);
+                Assert.assertTrue("Product '" + productToVerify + "' was not found in the Removed Products section.", removedItem.isDisplayed());
+
+            } catch (TimeoutException e) {
+                Assert.fail("Failed to find product '" + productToVerify + "' in the Removed Products section.");
+            }
+        }
+    }
+
     @Then("User clicks on submit for approval button")
     public void submit_for_approval() {
         documentCreateNewPageObject.getSubmitForApprovalButton().waitUntilClickable();
@@ -838,6 +876,30 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         documentCreateNewPageObject.getNDF_Checkbox_Enabled().click();
     }
+
+    @Then("User verifies NDF Cleared Trades as true on Compare Screen")
+    public void VerifyNDFClearedValue() {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        WebElement ndfElement = documentCreateNewPageObject.getNDF_Checkbox_Enabled_Value();
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", ndfElement);
+        Assert.assertTrue("NDF Cleared Trades value 'True' is not displayed.", ndfElement.isDisplayed());
+    }
+
+    @Then("User verifies NDF Cleared Trades as false on Compare Screen")
+    public void VerifyNDFClearedValueAsFalse() {
+        WebElement ndfElement = documentCreateNewPageObject.getNDF_Checkbox_Disabled_Value();
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", ndfElement);
+        Assert.assertTrue("NDF Cleared Trades value 'True' is not displayed.", ndfElement.isDisplayed());
+    }
+
+    @Then("User Unchecks the NDF Cleared Trades checkbox")
+    public void UncheckNDFClearedCheckbox() {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getNDF_Checkbox_Enabled());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getNDF_Checkbox_Enabled().click();
+    }
+
     @Then("User disables the Limit line and validate the same")
     public void user_disables_Limit_line() {
         documentCreateNewPageObject.DisableLimitLine();
@@ -1224,6 +1286,14 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.getCompareButton().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
+
+    @And("User closes the compare screen")
+    public void ClickOnCompareButtonCloseIcon(){
+        Assert.assertTrue(documentCreateNewPageObject.getCompare_Close_Button().isDisplayed());
+        documentCreateNewPageObject.getCompare_Close_Button().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+    }
+
     @And("Validate Compare button is not visible")
     public void NoCompareButtonIcon(){
         try {
@@ -1340,4 +1410,13 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 
+    @Then("User validates the LEI {string} is NOT present in the dropdown for {string}")
+    public void validate_lei_not_present(String leiValue, String fieldName) {
+        documentCreateNewPageObject.validateValueNotPresentInDropdown(leiValue, fieldName);
+    }
+
+    @When("User validates Auth Scope Data in view as PDF for Non-Deliverable currencies")
+    public void validateAuthScopeDataForNonDeliverableCurrencies (DataTable table) {
+        Assert.assertTrue(documentCreateNewPageObject.validateAuthScopeDataForNonDeliverableCurrencies(table));
+    }
 }
