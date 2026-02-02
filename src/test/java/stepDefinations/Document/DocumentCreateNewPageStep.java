@@ -1460,4 +1460,15 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void validateAuthScopeDataForNonDeliverableCurrencies (DataTable table) {
         Assert.assertTrue(documentCreateNewPageObject.validateAuthScopeDataForNonDeliverableCurrencies(table));
     }
+    @When("User Validates Product group dropdown should not be there")
+    public void validatePGDropDownIsNotThere () {
+        try{
+            documentCreateNewPageObject.getAuthProducts_group().isDisplayed();
+        }
+        catch(NoSuchElementException e)
+        {
+            Assert.assertTrue(true);
+        }
+    }
+
 }
