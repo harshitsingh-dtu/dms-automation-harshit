@@ -124,6 +124,15 @@ public class ApprovalgroupPageObject extends PageObject {
     private WebElementFacade AG_History_UpdatedBy;
     @FindBy(xpath = "(//div[@class='preview-container audit']//tbody//tr)[1]//td[6]")
     private WebElementFacade AG_History_EventChanges;
+    @FindBy(xpath = "//div[@class='preview-container audit']//tbody//tr")
+    private List<WebElementFacade> AG_History_RowCount;
+    @FindBy(xpath = "//*[local-name()='svg' and @class='toggle-icon']")
+    private WebElementFacade AG_TrackDropDown;
+    @FindBy(xpath = "//input[@placeholder='Select Deleted Status']")
+    private WebElementFacade DeletedStatusDropDown;
+
+
+    public static int rowCount;
 
     public void navigateToApprovalgrpScreen() {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
@@ -282,16 +291,6 @@ public class ApprovalgroupPageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable = data.get(0);
 
-        String actualGroupName = AG_History_GroupName.waitUntilVisible().getText().trim();
-        String actualAuditEvent = AG_History_AuditEvent.getText().trim();
-        String actualDate = AG_History_Date.getText().trim();
-        String actualUpdatedBy = AG_History_UpdatedBy.getText().trim();
-        String actualEventChanges = AG_History_EventChanges.getText().trim();
-
-        String expectedGroupName = dataTable.get("Group Name").trim();
-        String expectedAuditEvent = dataTable.get("Audit Event").trim();
-        String expectedUpdatedBy = dataTable.get("Updated By").trim();
-        String expectedEventChanges = dataTable.get("Event Changes").trim();
         String expectedDate;
         if (dataTable.get("Date").trim().contains("Current")) {
             Calendar cal = Calendar.getInstance();
@@ -303,11 +302,11 @@ public class ApprovalgroupPageObject extends PageObject {
 
 //        System.out.println("Audit Validation - Actual User: " + actualUpdatedBy + " | Expected: " + expectedUpdatedBy);
 //        System.out.println("Audit Validation - Actual Event: " + actualEventChanges + " | Expected: " + expectedEventChanges);
-        boolean isGroupName = actualGroupName.equalsIgnoreCase(expectedGroupName);
-        boolean isAuditEvent = actualAuditEvent.equalsIgnoreCase(expectedAuditEvent);
-        boolean isActualDate = actualDate.contains(expectedDate);
-        boolean isUpdatedByCorrect = actualUpdatedBy.equalsIgnoreCase(expectedUpdatedBy);
-        boolean isEventChangesCorrect = actualEventChanges.equalsIgnoreCase(expectedEventChanges);
+        boolean isGroupName = AG_History_GroupName.getText().trim().equalsIgnoreCase(dataTable.get("Group Name").trim());
+        boolean isAuditEvent = AG_History_AuditEvent.getText().trim().equalsIgnoreCase(dataTable.get("Audit Event").trim());
+        boolean isActualDate = AG_History_Date.getText().trim().contains(expectedDate);
+        boolean isUpdatedByCorrect = AG_History_UpdatedBy.getText().trim().equalsIgnoreCase(dataTable.get("Updated By").trim());
+        boolean isEventChangesCorrect = AG_History_EventChanges.getText().trim().equalsIgnoreCase(dataTable.get("Event Changes").trim());
 
         return isGroupName && isAuditEvent && isActualDate && isUpdatedByCorrect && isEventChangesCorrect;
     }
@@ -317,5 +316,27 @@ public class ApprovalgroupPageObject extends PageObject {
         navigation_btn.waitUntilClickable().click();
         approvalgroup_btn.waitUntilClickable().click();
 
+    }
+    public void CaptureNumberofRows() {
+        rowCount = AG_History_RowCount.size();
+    }
+    public boolean ValidateNumberofRows() {
+        return rowCount == AG_History_RowCount.size();
+    }
+    public boolean ValidateApprovalgrpNameInTrack(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable = data.get(0);
+        AG_TrackDropDown.click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        return getDriver().findElement(By.xpath("//div[text()='"+dataTable.get("Approval Group")+"']")).isDisplayed();
+
+    }
+    public void SelectDeletedStatus(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable = data.get(0);
+        DeletedStatusDropDown.click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        DeletedStatusDropDown.sendKeys(dataTable.get("Status"),Keys.ARROW_DOWN,Keys.ENTER);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 }

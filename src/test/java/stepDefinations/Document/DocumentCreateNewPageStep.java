@@ -964,6 +964,10 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.getSubmit_btn().waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
+    @Then("user validates Submit button is disabled")
+    public void Submit_button_should_be_disabled_on_USP_template_update_screen(){
+        Assert.assertTrue(documentCreateNewPageObject.getSubmit_btn().isDisabled());
+       }
     @Then("User clicks on Terminate button")
     public void terminateButton() {
         documentCreateNewPageObject.getTerminate_btn().waitUntilVisible().click();

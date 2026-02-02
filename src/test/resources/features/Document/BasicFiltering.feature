@@ -296,5 +296,5 @@ Feature: Workflow for Basic filtering of Document page
   @US=DMGS-7129
   Scenario: Verify that user can download data from the Dashboard to Excel format file.
     Given User is on Document Page
-    Then User clicks on the download button for Dashboard Download action
+    Then User clicks on the download button
     Then User validates the file is downloaded

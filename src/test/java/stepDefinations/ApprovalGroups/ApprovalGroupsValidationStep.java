@@ -138,7 +138,24 @@ public class ApprovalGroupsValidationStep extends PageObject {
     }
     @Then("User Validates the data on Approval Group Audit history Screen")
     public void user_Validate_all_Audit_HistoryData(DataTable table) {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertTrue(approvalgroupPageObject.validateAuditHistoryData(table));
+    }
+    @Then("User Validates the approval group name in Track")
+    public void user_Validate_approval_group_Name_In_Track(DataTable table) {
+        Assert.assertTrue(approvalgroupPageObject.ValidateApprovalgrpNameInTrack(table));
+    }
+    @Then("User captures the number of rows")
+    public void user_Captures_the_Audit_HistoryDataRows(DataTable table) {
+        approvalgroupPageObject.CaptureNumberofRows();
+    }
+    @Then("User validates the the number of rows")
+    public void user_validates_the_Audit_HistoryDataRows(DataTable table) {
+        Assert.assertTrue(approvalgroupPageObject.ValidateNumberofRows());
+    }
+    @Then("User selects the deleted status")
+    public void user_selects_deleted_status(DataTable table) {
+        approvalgroupPageObject.SelectDeletedStatus(table);
     }
 
 }

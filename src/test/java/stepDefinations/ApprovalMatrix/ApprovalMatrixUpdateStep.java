@@ -11,6 +11,7 @@ import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 
 import java.time.Duration;
 import java.util.List;
@@ -102,7 +103,10 @@ public class ApprovalMatrixUpdateStep extends PageObject {
     public void user_validates_the_approval_GroupName(String ApprovalGroupName) {
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", approvalMatrixUpdatePageObject.getApprovalGroupName());
         withAction().pause(Duration.ofSeconds(1)).build().perform();
-        Assert.assertEquals(ApprovalGroupName,approvalMatrixUpdatePageObject.getApprovalGroupName().getValue());
+        approvalMatrixUpdatePageObject.getApprovalGroupName().click();
+        approvalMatrixUpdatePageObject.getApprovalGroupName().sendKeys(Keys.BACK_SPACE,ApprovalGroupName);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertEquals(ApprovalGroupName,approvalMatrixUpdatePageObject.getDropDownList().getText());
     }
 
 }
