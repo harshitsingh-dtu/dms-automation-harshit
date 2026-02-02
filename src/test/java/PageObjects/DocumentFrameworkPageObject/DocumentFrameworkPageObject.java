@@ -558,7 +558,6 @@ public class DocumentFrameworkPageObject extends PageObject {
     }
 
 
-
     private static final int TIMEOUT_SECONDS = 5;
 
     public boolean ValidateDocumentErrorMessage(String expectedMessage) {
