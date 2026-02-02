@@ -134,6 +134,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade authTenorValue4Werror;
     @FindBy(xpath = "(//div[@class='tenor-input']/span/div/input)[1]")
     private WebElementFacade EditTenorValue;
+    @FindBy(xpath = "//input[@class='accordion-input']")
+    private WebElementFacade EditTenorValueonDF;
     @FindBy(xpath = "//input[@placeholder='Select' and @type='text']")
     private WebElementFacade authSelectTenor;
     @FindBy(xpath = "//input[@placeholder='Select Tenor' and @type='text']")
@@ -265,6 +267,16 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade bulkApproveVersionId;
     @FindBy(xpath = "(//table[@class='csm_standard_table undefined'])/tbody/tr/td[contains(text(), '$')]")
     private List<WebElementFacade> limitValue;
+
+    //Tenor
+    @FindBy(xpath = "//input[@disabled and @value='Spot-only']")
+    private WebElementFacade SpotOnlyDisabledTenor;
+    @FindBy(xpath = "//input[@class='spot-value']")
+    private WebElementFacade SpotValueDropDown;
+    @FindBy(xpath = "//div[@class='tenor-input']/span/input")
+    private WebElementFacade TenorValueInput;
+    @FindBy(xpath = "//div[@class='spot-value']//input[not(@disabled)]")
+    private WebElementFacade TenorDays;
 
     //General Terms
     @FindBy(xpath = "//label[text()=' Physically Settled Bullion']")
@@ -472,7 +484,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade LifecycleStatus_Column_Input;
     @FindBy(xpath = "//div[text()='Enter a non-zero value']")
     private WebElementFacade Non_ZeroValidation;
-    @FindBy(xpath = "//img[@title='Edit']")
+    @FindBy(xpath = "(//img[@title='Edit'])[1]")
     private WebElementFacade Edit_In_Auth_Line;
     @FindBy(xpath = "//div[@class=\'drag-box onDrag  read-only\']")
     private WebElementFacade Read_Only_Tiles;
@@ -597,13 +609,18 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade PreviousMonth;
     @FindBy(xpath = "//*[@aria-label=\"Next Month\"]")
     private WebElementFacade NextMonth;
-
+    @FindBy(xpath = "//*[@class='close-icon']")
+    private WebElementFacade Compare_Close_Button;
     @FindBy(xpath = "//*[text()='Exclude NDF Cleared Trades']")
     private WebElementFacade NDF_Checkbox_Visible;
     @FindBy(xpath = "//label[contains(@class, 'disabled-ndf-check')]")
     private WebElementFacade NDF_Checkbox_Disabled;
     @FindBy(xpath = "//label[contains(@class, 'checkbox-label')]")
-    private WebElementFacade NDF_Checkbox_Enabled;
+    private WebElementFacade NDF_Checkbox_Enabled;//div[text()='True']
+    @FindBy(xpath = "//div[text()='True']")
+    private WebElementFacade NDF_Checkbox_Enabled_Value;
+    @FindBy(xpath = "//div[text()='False']")
+    private WebElementFacade NDF_Checkbox_Disabled_Value;
     @FindBy(xpath = "//*[@class='exclude-ndf-clearing-flag ']//div[text()='True']")
     private WebElementFacade NDF_Checkbox_True_Preview;
     @FindBy(xpath = "//*[@class='exclude-ndf-clearing-flag ']//div[text()='False']")
@@ -1270,7 +1287,7 @@ public class DocumentCreateNewPageObject extends PageObject {
                     rowResult = productExists.isDisplayed();
                 } else if(dataTable.containsKey("Currencies")) {
                     String CurrenciesValues = dataTable_map.get("Currencies");
-                    WebElement currencyExists = getDriver().findElement(By.xpath("//*[@class ='currencies' and contains(text(),'" + CurrenciesValues+ "')]"));
+                    WebElement currencyExists = getDriver().findElement(By.xpath("//*[@class ='currencies']//text()[contains(., '" + CurrenciesValues+ "')]"));
                     rowResult = currencyExists.isDisplayed();
                 }
                 else if(dataTable.containsKey("Tenor")) {
@@ -2314,6 +2331,115 @@ public class DocumentCreateNewPageObject extends PageObject {
         } catch (Exception e) {
             log.error("Unable to input Limit Value --> " + e.getMessage());
             Assert.fail("Test failed due to exception in inputting Limit Value: " + e.getMessage());
+        }
+    }
+
+    public boolean validateTenorValue(DataTable table) {
+        boolean tenorRow = false;
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        List<WebElement> rowData = getDriver().findElements(By.xpath("//div[@class='title']//span"));
+
+        for (Map<String, String> expectedRow : data) {
+            for (WebElement ActualRow : rowData) {
+                if (expectedRow.get("Family").equalsIgnoreCase(ActualRow.getText())) {
+                    List<WebElementFacade> Tenor = findAll(By.xpath(ActualRow + "/../..//input"));
+                    List<String> tenorValues = new ArrayList<>();
+                    for (WebElementFacade eachElement : Tenor) {
+                        tenorValues.add(eachElement.getValue());
+                    }
+                    if (tenorValues.contains(expectedRow.get("Tenor"))) {
+                        if (tenorValues.contains(expectedRow.get("Tenor Type"))) {
+                            tenorRow = true;
+                        }
+                        tenorRow = true;
+                    }
+                }
+            }
+
+        }
+        return tenorRow;
+    }
+
+    public void editFirstTenorValue(String value) {
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+        String tenorInputXpath = "//input[@class='accordion-input']";
+        try {
+            wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(tenorInputXpath)));
+            List<WebElement> allTenorInputs = getDriver().findElements(By.xpath(tenorInputXpath));
+            if (!allTenorInputs.isEmpty()) {
+                WebElement firstTenorInput = allTenorInputs.get(0);
+                withAction().moveToElement(firstTenorInput).click().pause(Duration.ofMillis(200)).sendKeys(Keys.chord(Keys.CONTROL, "a")).sendKeys(Keys.BACK_SPACE).sendKeys(value).pause(Duration.ofMillis(500)).build().perform();
+                log.info("Successfully updated the first Tenor value to: " + value);
+            } else {
+                Assert.fail("No Tenor input fields were found on the screen.");
+            }
+        } catch (Exception e) {
+            log.error("Failed to edit the first Tenor value: " + e.getMessage());
+            Assert.fail("Could not edit Auth Tenor value.");
+        }
+    }
+    public boolean validateAuthScopeDataForNonDeliverableCurrencies(DataTable table) {
+        boolean overallResult = true;
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> row : data) {
+            String currencyValue = row.get("Non-Deliverable");
+            if (currencyValue != null) {
+                currencyValue = currencyValue.trim();
+                try {
+                    WebElement nonDeliverableContainer = getDriver().findElement(
+                            By.xpath("//span[@class='non-deliverable-header']/parent::*")
+                    );
+                    getJavascriptExecutorFacade().executeScript(
+                            "arguments[0].scrollIntoView({block:'center'});",
+                            nonDeliverableContainer
+                    );
+                    String fullText = nonDeliverableContainer.getText();
+                    if (!fullText.contains(currencyValue)) {
+                        System.out.println(
+                                "Validation failed. Expected currency not found: " + currencyValue +
+                                        " | Actual text: " + fullText
+                        );
+                        overallResult = false;
+                    }
+                } catch (NoSuchElementException e) {
+                    System.out.println(
+                            "Could not find Non-Deliverable section for currency: " + currencyValue
+                    );
+                    overallResult = false;
+                }
+            }
+        }
+        return overallResult;
+    }
+
+    public void validateValueNotPresentInDropdown(String leiValue, String fieldName) {
+        WebElement targetContainer;
+        switch (fieldName) {
+            case "Prime Broker 1": targetContainer = selectPB1; break;
+            case "Executive Broker 1": targetContainer = selectEB; break;
+            case "Client 1": targetContainer = selectClient1; break;
+            default: throw new IllegalArgumentException("Invalid field name: " + fieldName);
+        }
+        try {
+            log.info("Checking that " + leiValue + " is NOT in " + fieldName);
+            act.moveToElement(targetContainer).click().build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            act.sendKeys(leiValue).build().perform();
+            log.info("Typed " + leiValue + " into the active dropdown.");
+            withAction().pause(Duration.ofSeconds(7)).build().perform();
+            String menuItemsXpath = "//*[contains(@class, 'menu') or contains(@class, 'results')]//*[text()='" + leiValue + "']";
+            List<WebElement> matchingOptions = getDriver().findElements(By.xpath(menuItemsXpath));
+            if (matchingOptions.isEmpty()) {
+                log.info("Success: " + leiValue + " was NOT found in " + fieldName + " (Filtered correctly).");
+                act.sendKeys(Keys.ESCAPE).build().perform();
+            } else {
+                log.error("Failure: " + leiValue + " was FOUND in " + fieldName + ".");
+                Assert.fail("Data Source Error: Value found in dropdown when it should be hidden.");
+            }
+
+        } catch (Exception e) {
+            log.error("Error during dropdown validation: " + e.getMessage());
+            Assert.fail("Test failed due to: " + e.getMessage());
         }
     }
 }

@@ -223,11 +223,11 @@ Feature: Workflow for Delete Document
     Scenario: User Terminates the document
       Given User will go to Document screen
       And user will select Column Values on Document listing screen
-        |Column Name                   |value                            |
-        |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                            |
-        |EB-1 Legal Entity Name        |3G Fund, L.P.                    |
-        |Client-1 Legal Entity Name    |123-57 Sanford Avenue, LLC       |
-        |Document Status               |Enforced                         |
+        |Column Name                   |value                                 |
+        |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+        |EB-1 Legal Entity Name        |3G Fund, L.P.                         |
+        |Client-1 Legal Entity Name    |123-57 Sanford Avenue, LLC            |
+        |Document Status               |Enforced                              |
       And User will click on terminate icon
       And User will select acting as LEIs for edit
         | Acting as            |

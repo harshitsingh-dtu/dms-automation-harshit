@@ -42,6 +42,11 @@ public class BulkEditApprovalValidationPageStep extends PageObject {
         bulkEditApprovePageObject.clickApproveBtn();
     }
 
+    @And("click on Approve button on DN")
+    public void click_on_approve_button_on_DN() {
+        bulkEditApprovePageObject.clickApproveBtnDN();
+    }
+
     @Then("User validates No Value should be coming for Acting As field in Bulk Action")
     public void user_validates_Blank_Field_For_Acting_As() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();

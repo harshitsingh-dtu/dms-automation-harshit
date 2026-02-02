@@ -163,6 +163,11 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         Assert.assertTrue(DocumentFrameworkPageObject.ValidateErrorMessage(errMessage));
     }
 
+    @Then("User verifies scope change preview page details")
+    public void verifyScopeChangePreviewDetails() {
+        DocumentFrameworkPageObject.verifyScopeChangePreviewElements();
+    }
+
 //    @And("User validates the message for no approved DF")
 //    public void Validate_Error_Message_for_noapproved_DF(String errMessage){
 ////        withAction().pause(Duration.ofSeconds(3)).build().perform();
@@ -368,6 +373,8 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     }
     @And("User clicks on close button")
     public void closeButton_DF(){
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getCloseButton());
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         DocumentFrameworkPageObject.getCloseButton().click();
     }

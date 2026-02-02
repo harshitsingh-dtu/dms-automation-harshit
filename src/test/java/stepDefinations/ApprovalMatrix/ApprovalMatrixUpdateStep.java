@@ -11,6 +11,7 @@ import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 
 import java.time.Duration;
 import java.util.List;
@@ -66,6 +67,11 @@ public class ApprovalMatrixUpdateStep extends PageObject {
         approvalMatrixUpdatePageObject.DocumentActionandapprovalgroup(table);
     }
 
+    @Then("user will select document action and approval groups on DF")
+    public void user_will_select_document_action_and_approval_groups_on_DF(DataTable table){
+        approvalMatrixUpdatePageObject.DocumentActionandapprovalgroupUpdate(table);
+    }
+
     @Then("user will select document action and update the approval groups")
     public void user_will_select_document_action_and_update_the_approval_groups(DataTable table){
         approvalMatrixUpdatePageObject.DocumentActionandapprovalgroupUpdate(table);
@@ -93,6 +99,14 @@ public class ApprovalMatrixUpdateStep extends PageObject {
         approvalMatrixUpdatePageObject.getConfirmation_submit_btn().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
-
+    @And("User validates for the updated Approval group name in Approval matrix")
+    public void user_validates_the_approval_GroupName(String ApprovalGroupName) {
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", approvalMatrixUpdatePageObject.getApprovalGroupName());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        approvalMatrixUpdatePageObject.getApprovalGroupName().click();
+        approvalMatrixUpdatePageObject.getApprovalGroupName().sendKeys(Keys.BACK_SPACE,ApprovalGroupName);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertEquals(ApprovalGroupName,approvalMatrixUpdatePageObject.getDropDownList().getText());
+    }
 
 }

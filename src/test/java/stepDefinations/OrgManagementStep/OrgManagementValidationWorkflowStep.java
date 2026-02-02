@@ -27,15 +27,6 @@ public class OrgManagementValidationWorkflowStep extends PageObject {
         orgManagementPageObject.typeInPredictiveSearchBar(search_lei);
     }
 
-    @And("^The search should not be case sensitive$")
-    public void the_search_should_not_be_case_sensitive(List<String> search_lei) {
-        orgManagementPageObject.typeInPredictiveSearchBar(search_lei);
-    }
-
-    @And("^The Org name can be alphanumeric$")
-    public void the_org_name_can_be_alphanumeric(List<String> search_lei)  {
-        orgManagementPageObject.typeInPredictiveSearchBar(search_lei);
-    }
 
     @Then("User will be able to see predictive search bar and type for searching LEI id's")
     public void user_will_be_able_to_see_predictive_search_bar_for_searching_lei_ids(List<String> lei)  {
