@@ -223,8 +223,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade Draft_DF_Notification;
     @FindBy(xpath = "//div[text()='Master Agreement ISDA']")
     private WebElementFacade MSDA_text;
-    @FindBy(xpath = "//div[text()='Master Agreement ISDA']/..//input[@class='date-range-picker']")
-//div[text()='Master Agreement ISDA']/..//input[@value='Select Date']
+    @FindBy(xpath = "//div[text()='Master Agreement ISDA']/..//input[@class='date-range-picker']")//div[text()='Master Agreement ISDA']/..//input[@value='Select Date']
     private WebElementFacade MSDA_date_input;
     @FindBy(xpath = "(//div[@class='react-datepicker__week'])[1]")
     private WebElementFacade date_selection;//div[@class='react-datepicker__week'])[1]/div[1]
