@@ -646,6 +646,3 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     }
 
 }
-
-
-
