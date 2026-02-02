@@ -35,17 +35,15 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getDocument_Framework_Page().isDisplayed());
     }
-
     @And("User validates DocType column is removed from DF Dashboard")
     public void Validate_Doc_Type_Column_Removal_DF_Dashboard() {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
-        try {
+        try{
             DocumentFrameworkPageObject.getDocType_OnDF_Dashboard().isDisplayed();
         } catch (NoSuchElementException e) {
             Assert.assertTrue(true);
         }
     }
-
     @And("User Validates DNM MA ID and Main ID are last columns on Dashboard")
     public void Validate_DNM_MA_ID_and_Main_ID_last_Columns() {
         Assert.assertTrue(DocumentFrameworkPageObject.getDNM_MA_ID_DF_Dashboard().isDisplayed());
@@ -66,12 +64,10 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getDocument_Framework_Page().isDisplayed());
     }
-
     @And("Click on create New Document Framework button")
-    public void click_on_create_new_document_framework() {
+    public void click_on_create_new_document_framework(){
         DocumentFrameworkPageObject.getCreate_New_DF().click();
     }
-
     @And("Validate renaming on Document Framework create screen")
     public void validate_on_document_framework_create_screen() {
         DocumentFrameworkPageObject.getRenaming_on_DF_createScreen().click();
