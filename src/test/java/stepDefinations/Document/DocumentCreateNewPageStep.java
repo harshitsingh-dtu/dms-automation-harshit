@@ -964,6 +964,10 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.getSubmit_btn().waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
+    @Then("user validates Submit button is disabled")
+    public void Submit_button_should_be_disabled_on_USP_template_update_screen(){
+        Assert.assertTrue(documentCreateNewPageObject.getSubmit_btn().isDisabled());
+       }
     @Then("User clicks on Terminate button")
     public void terminateButton() {
         documentCreateNewPageObject.getTerminate_btn().waitUntilVisible().click();
@@ -1408,6 +1412,43 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         documentCreateNewPageObject.getDoc_on_listingScreen().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+    @Then("User validates the disabled Tenor type for Spot only")
+    public void validateDisableTenorType() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getSpotOnlyDisabledTenor());
+        Assert.assertTrue(documentCreateNewPageObject.getSpotOnlyDisabledTenor().isDisplayed());
+    }
+    @Then("User validated the Tenor values for Auth line")
+    public void validateTenorType(DataTable table) {
+        Assert.assertTrue(documentCreateNewPageObject.validateTenorValue(table));
+    }
+    @Then("User validates the values in Tenor drop-down for Spot only")
+    public void validateDropDownValues() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getSpotValueDropDown());
+        documentCreateNewPageObject.getSpotValueDropDown().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getDropDownValues().getText().equalsIgnoreCase("Calendar Days\nBusiness Days"));
+
+    }
+
+    @Then("User enter Tenor Value")
+    public void enterTenorValues(String TenorValue) {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getTenorValueInput());
+        documentCreateNewPageObject.getTenorValueInput().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getTenorValueInput().sendKeys(TenorValue);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+    @Then("User enters the Tenor Type")
+    public void enterTenorType(String TenorDays) {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getTenorDays());
+        documentCreateNewPageObject.getTenorDays().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getTenorDays().sendKeys(TenorDays);
+        withAction().sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
 
     @Then("User validates the LEI {string} is NOT present in the dropdown for {string}")

@@ -411,6 +411,8 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     @And("User clicks on close button")
     public void closeButton_DF() {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getCloseButton());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         DocumentFrameworkPageObject.getCloseButton().click();
     }
 
@@ -644,5 +646,30 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         DocumentFrameworkPageObject.getYesButton().click();
     }
+    @Then("User selects the Touch direction")
+    public void select_touch_direction(DataTable table) {
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        DocumentFrameworkPageObject.handleTouchDirection(table);
+    }
 
+    @Then("User Deselects the Touch direction")
+    public void deselect_touch_direction(DataTable table) {
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        DocumentFrameworkPageObject.handleTouchDirection(table);
+    }
+
+    @Then("User selects the Contract type Input")
+    public void select_contract_type(DataTable table) {
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        DocumentFrameworkPageObject.handleContractType(table);
+    }
+
+    @Then("User Deselects the Contract type")
+    public void deselect_contract_type(DataTable table) {
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        DocumentFrameworkPageObject.handleContractType(table);
+    }
 }
+
+
+

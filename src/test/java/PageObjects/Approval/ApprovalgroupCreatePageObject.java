@@ -50,6 +50,11 @@ public class ApprovalgroupCreatePageObject extends PageObject {
     @FindBy(xpath = "//div[text()='Group name already exists.']")
     private WebElementFacade alert_approval_group_exists;
 
+    @FindBy(xpath = "//div[text()='Group name']//following-sibling::input")
+    private WebElementFacade UpdateGroupName_Field;
+
+
+
     static StringBuilder randomStr;
     public void clickcreatenew_btn(){
         try {createnew_btn.waitUntilClickable();
@@ -142,6 +147,18 @@ public class ApprovalgroupCreatePageObject extends PageObject {
             log.error("Unable to move to the next screen -->"+e);
             Assert.fail();
         }
+    }
+    public void user_updatesApprovalGroupName(DataTable table){
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",UpdateGroupName_Field);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        UpdateGroupName_Field.click();
+        UpdateGroupName_Field.clear();
+        UpdateGroupName_Field.sendKeys(dataTable.get("Approval Group Name"));
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
 
     public void validateNoOfUsersForApprovalGroup(String baseGroupName, int expectedCount) {

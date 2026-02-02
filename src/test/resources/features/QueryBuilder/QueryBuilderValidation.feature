@@ -97,7 +97,7 @@ Feature: Validation for Query Builder
     Then User validates the document version ID
       |Document Version ID|
       | DN-|
-    Then User clicks on the download button for Dashboard Download action
+    Then User clicks on the download button
     Then User validates the file is downloaded
 
   @TC-1564

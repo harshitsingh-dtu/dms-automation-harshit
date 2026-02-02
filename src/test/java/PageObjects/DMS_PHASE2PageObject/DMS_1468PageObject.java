@@ -9,6 +9,7 @@ import net.serenitybdd.screenplay.actions.Switch;
 import net.thucydides.core.annotations.findby.By;
 import org.junit.Assert;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
 
 import java.time.Duration;
 import java.util.ArrayList;
@@ -89,11 +90,11 @@ private WebElementFacade FourWay_PB_Online_button;
     private WebElementFacade FourWay_PB;
     @FindBy(xpath = "//tbody//tr[1]//td[5]")
     private WebElementFacade FourWay_Client;
-    @FindBy(xpath = "//tbody//tr[1]//td[4]")
-    private WebElementFacade DN_PB;
     @FindBy(xpath = "//tbody//tr[1]//td[6]")
+    private WebElementFacade DN_PB;
+    @FindBy(xpath = "//tbody//tr[1]//td[8]")
     private WebElementFacade DN_Client;
-    @FindBy(xpath = "//tbody//tr[1]//td[5]")
+    @FindBy(xpath = "//tbody//tr[1]//td[7]")
     private WebElementFacade DN_EB;
     @FindBy(xpath = "//tbody//tr[1]//td[2]")
     private WebElementFacade LEI_name;
@@ -342,69 +343,186 @@ public void click_on_random_Organisation_Update_button(){
         int list_item=random.nextInt(LEIid_list_onUpdatescreen.size());
         withAction().moveToElement(search_LEI_onUpdatescreen).click().sendKeys(LEIid_list_onUpdatescreen.get(list_item).getText()).pause(Duration.ofSeconds(4)).build().perform();
     }
-public void LEI_changeStatusTo_Online(List<String> list){
+public void clickSubmit()
+{
+    withAction().moveToElement(getSubmit_button_organisationUpdate()).click().pause(Duration.ofSeconds(1)).build().perform();
+
+}
+public void validateSuccess()
+{
+    getSuccessmessage().waitUntilVisible().isVisible();
+}
+    public void bulk_LEI_changeStatusTo_Online(List<String> list) {
         try {
-//            if (doctype_filter.getText().equalsIgnoreCase("DN")){
-                if (doctype_filter.getText().equalsIgnoreCase("DN")){
-                if (list.get(1).trim().equalsIgnoreCase("PB") && DN_PB.getText().equalsIgnoreCase("Lite")){
-                    withAction().moveToElement(DN_PB).click().build().perform();
-                } else if (list.get(1).trim().equalsIgnoreCase("EB") && DN_EB.getText().equalsIgnoreCase("Lite")) {
-                    withAction().moveToElement(DN_EB).click().build().perform();
+            String docType = doctype_filter.getText();
+            String role = list.get(1).trim();
 
-                } else if (list.get(1).trim().equalsIgnoreCase("Client") && DN_Client.getText().equalsIgnoreCase("Lite")) {
-                    withAction().moveToElement(DN_Client).click().build().perform();
-
+            if (docType.equalsIgnoreCase("DN")) {
+                if (role.equalsIgnoreCase("PB")) {
+                    handleLiteToOnlineUpdate(DN_PB_Online_button);
+                } else if (role.equalsIgnoreCase("EB")) {
+                    handleLiteToOnlineUpdate(DN_EB_Online_button);
+                } else if (role.equalsIgnoreCase("Client")) {
+                    handleLiteToOnlineUpdate(DN_Client_Online_button);
                 }
-            }else {
-                if (list.get(1).trim().equalsIgnoreCase("PB") && FourWay_PB.getText().equalsIgnoreCase("Lite")){
-                    withAction().moveToElement(FourWay_PB).click().build().perform();
-                }  else if (list.get(1).trim().equalsIgnoreCase("Client") && FourWay_Client.getText().equalsIgnoreCase("Lite")) {
-                    withAction().moveToElement(FourWay_Client).click().build().perform();
-
+            } else {
+                // Correctly placed FourWay logic
+                if (role.equalsIgnoreCase("PB")) {
+                    handleLiteToOnlineUpdate(FourWay_PB_Online_button);
+                } else if (role.equalsIgnoreCase("Client")) {
+                    handleLiteToOnlineUpdate(FourWay_Client_Online_button);
                 }
             }
-        }catch (Exception e){
-            log.error(""+e);
+        } catch (Exception e) {
+            log.error("Error in LEI_changeStatusTo_Online: " + e.getMessage());
+            Assert.fail("Function failed: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Helper method to handle the specific click-and-confirm logic for Online status
+     */
+    private void handleLiteToOnlineUpdate(WebElement element) {
+
+            withAction().moveToElement(element).click().build().perform();
+
+            // Fixed: Ensure the confirmation button is actually clicked
+
+            clickSubmit();
+            validateSuccess();
+            log.info("Status updated from Lite to Online successfully.");
+
+    }
+    public void bulk_LEI_changeStatusTo_Lite(List<String> list) {
+
+        String docType = doctype_filter.getValue();
+        String role = list.get(1).trim();
+
+        if (docType.equalsIgnoreCase("DN")) {
+            if (role.equalsIgnoreCase("PB")) {
+                handleOnlinetoLiteUpdate(DN_PB_Lite_button);
+            } else if (role.equalsIgnoreCase("EB")) {
+                handleOnlinetoLiteUpdate(DN_EB_Lite_button);
+            } else if (role.equalsIgnoreCase("Client")) {
+                handleOnlinetoLiteUpdate(DN_Client_Lite_button);
+            }
+        } else {
+            // Correctly placed FourWay logic
+            if (role.equalsIgnoreCase("PB")) {
+                handleOnlinetoLiteUpdate(FourWay_PB_Lite_button);
+            } else if (role.equalsIgnoreCase("Client")) {
+                handleOnlinetoLiteUpdate(FourWay_Client_Lite_button);
+            }
+        }
+
+    }
+    public void LEI_changeStatusTo_Lite(List<String> list) {
+
+            String docType = doctype_filter.getValue();
+            String role = list.get(1).trim();
+
+            if (docType.equalsIgnoreCase("DN")) {
+                if (role.equalsIgnoreCase("PB")) {
+                    handleOnlinetoLiteUpdate(DN_PB);
+                } else if (role.equalsIgnoreCase("EB")) {
+                    handleOnlinetoLiteUpdate(DN_EB);
+                } else if (role.equalsIgnoreCase("Client")) {
+                    handleOnlinetoLiteUpdate(DN_Client);
+                }
+            } else {
+                // Correctly placed FourWay logic
+                if (role.equalsIgnoreCase("PB")) {
+                    handleOnlinetoLiteUpdate(FourWay_PB);
+                } else if (role.equalsIgnoreCase("Client")) {
+                    handleOnlinetoLiteUpdate(FourWay_Client);
+                }
+            }
+
+    }
+
+    /**
+     * Helper method to handle the specific click-and-confirm logic for Online status
+     */
+    private void handleOnlinetoLiteUpdate(WebElement element) {
+
+            withAction().moveToElement(element).click().build().perform();
+
+            // Fixed: Ensure the confirmation button is actually clicked
+        try {
+            confirmation_yes_btn.waitUntilClickable();
+            withAction().moveToElement(confirmation_yes_btn).click().build().perform();
+            log.info("Status Changed to Lite ");
+        } catch (Exception e) {
+                        log.info("Status Changed to Online ");
+        }
+        finally {
+            clickSubmit();
+            validateSuccess();
+        }
+
+
+
+    }
+
+
+    public void LEI_updateStatus(List<String> list, String currentStatus) {
+        try {
+            String docType = doctype_filter.getValue();
+            String role = list.get(1).trim();
+            WebElement targetElement = null;
+
+            // 1. Identify the correct element based on DocType and Role
+            if (docType.equalsIgnoreCase("DN")) {
+                if (role.equalsIgnoreCase("PB")) targetElement = DN_PB;
+                else if (role.equalsIgnoreCase("EB")) targetElement = DN_EB;
+                else if (role.equalsIgnoreCase("Client")) targetElement = DN_Client;
+            } else {
+                if (role.equalsIgnoreCase("PB")) targetElement = FourWay_PB;
+                else if (role.equalsIgnoreCase("Client")) targetElement = FourWay_Client;
+            }
+
+            // 2. Execute the update logic if an element was found
+            if (targetElement != null) {
+                executeStatusChange(targetElement, currentStatus);
+            } else {
+                log.warn("No matching element found for Role: " + role + " and DocType: " + docType);
+            }
+
+        } catch (Exception e) {
+            log.error("Failed to update status: " + e.getMessage());
             Assert.fail();
         }
-}
-    public void LEI_changeStatusTo_Lite(List<String> list){
-        try {
-            if (doctype_filter.getText().equalsIgnoreCase("DN")){
-                if (list.get(1).trim().equalsIgnoreCase("PB") && DN_PB.getText().equalsIgnoreCase("Online")){
-                    withAction().moveToElement(DN_PB).click().build().perform();
-                    confirmation_yes_btn.waitUntilClickable();
-                    withAction().moveToElement(confirmation_yes_btn).click().build().perform();
-                } else if (list.get(1).trim().equalsIgnoreCase("EB") && DN_EB.getText().equalsIgnoreCase("Online")) {
-                    withAction().moveToElement(DN_EB).click().build().perform();
+    }
 
-                    confirmation_yes_btn.waitUntilVisible();
-                    withAction().moveToElement(confirmation_yes_btn).click().build().perform();
+    /**
+     * Shared helper to handle the UI interaction
+     */
+    private void executeStatusChange(WebElement element, String targetText) {
+        if (element.getText().equalsIgnoreCase(targetText)) {
+            withAction().moveToElement(element).click().build().perform();
 
-                } else if (list.get(1).trim().equalsIgnoreCase("Client") && DN_Client.getText().equalsIgnoreCase("Online")) {
-                    withAction().moveToElement(DN_Client).click().build().perform();
+            confirmation_yes_btn.waitUntilClickable();
+            withAction().moveToElement(confirmation_yes_btn).click().build().perform();
 
-                    confirmation_yes_btn.waitUntilVisible();
-                    withAction().moveToElement(confirmation_yes_btn).click().build().perform();
+            log.info("Successfully clicked and confirmed status change from: " + targetText);
+        } else {
+            log.info("Element status is " + element.getText() + " (not " + targetText + "), skipping action.");
+        }
+    }
 
-                }
-            }else {
-                if (list.get(1).trim().equalsIgnoreCase("PB") && FourWay_PB.getText().equalsIgnoreCase("Online")){
-                    withAction().moveToElement(FourWay_PB).click().build().perform();
+    /**
+     * Helper method to reduce code duplication
+     */
+    private void handleStatusUpdate(WebElement element) {
+        if (element.getText().equalsIgnoreCase("Online")) {
+            withAction().moveToElement(element).click().build().perform();
 
-                    confirmation_yes_btn.waitUntilVisible();
-                    withAction().moveToElement(confirmation_yes_btn).click().build().perform();
-                }  else if (list.get(1).trim().equalsIgnoreCase("Client") && FourWay_Client.getText().equalsIgnoreCase("Online")) {
-                    withAction().moveToElement(FourWay_Client).click().build().perform();
-
-                    confirmation_yes_btn.waitUntilVisible();
-                    withAction().moveToElement(confirmation_yes_btn).click().build().perform();
-
-                }
-            }
-        }catch (Exception e){
-            log.error(""+e);
-            Assert.fail();
+            // Using clickable is generally safer than visible for buttons
+            confirmation_yes_btn.waitUntilClickable();
+            withAction().moveToElement(confirmation_yes_btn).click().build().perform();
+            log.info("Status updated successfully.");
+        } else {
+            log.info("Already Online so no action performed");
         }
     }
 public void bulk_update_sidewindow_toOnline(List<String> list){

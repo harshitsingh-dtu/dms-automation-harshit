@@ -312,6 +312,19 @@ public class DocumentFrameworkPageObject extends PageObject {
     @FindBy(xpath = "//button[text()='Yes']")
     private WebElementFacade yesButton;
 
+    @FindBy(xpath = "//label[contains(.,'Up')]//input[@name='checkbox']")
+    private WebElementFacade TouchDirection_Up;
+
+    @FindBy(xpath = "//label[contains(text(), 'Down')]/input[@name='checkbox']")
+    private WebElementFacade TouchDirection_Down;
+
+    @FindBy(xpath = "//label[contains(., 'Put')]/input[@name='checkbox']")
+    private WebElementFacade ContractType_Put;
+
+    @FindBy(xpath = "//label[contains(., 'Call')]/input[@name='checkbox']")
+    private WebElementFacade ContractType_Call;
+
+
     public void filterAndSelectColumnValues_DF(DataTable table) {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -806,4 +819,30 @@ public class DocumentFrameworkPageObject extends PageObject {
             YesButtonDelete.click();
         }
     }
+
+    public void handleTouchDirection(DataTable dataTable) {
+        Map<String, String> data = dataTable.asMaps(String.class, String.class).get(0);
+        String direction = data.get("Touch Direction").trim();
+        WebElementFacade element = direction.equalsIgnoreCase("Up")
+                        ? getTouchDirection_Up()
+                        : getTouchDirection_Down();
+        handleClick(element);
+    }
+
+    public void handleContractType(DataTable dataTable) {
+        Map<String, String> data = dataTable.asMaps(String.class, String.class).get(0);
+        String contractType = data.get("Contract Type").trim();
+        WebElementFacade element = contractType.equalsIgnoreCase("Put")
+                        ? getContractType_Put()
+                        : getContractType_Call();
+        handleClick(element);
+    }
+
+    private void handleClick(WebElementFacade element) {
+        element.waitUntilPresent();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block:'center'});", element);
+        element.waitUntilClickable();
+        element.click();
+    }
+
 }

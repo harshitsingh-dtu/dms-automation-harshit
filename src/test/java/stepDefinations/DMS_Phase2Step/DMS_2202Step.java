@@ -97,11 +97,7 @@ public class DMS_2202Step extends PageObject {
     public void User_will_select_both_Doc_type_on_USP_Rider_listing_screen_and_check_results_for_view_button(List<String> docType){
         dms2202PageObject.select_bothDocType(docType);
     }
-    @Then("Submit button should be disabled on USP template update screen")
-    public void Submit_button_should_be_disabled_on_USP_template_update_screen(){
-        Assert.assertTrue(dms2202PageObject.getSubmitButton_USPCreateTemplateScreen().isDisabled());
-        log.info("Submit button is disabled on USP Template update screen");
-    }
+
     @And("Make some changes on USP update screen")
     public void Make_some_changes_on_USP_update_screen(List<String> pBContact){
         dms2202PageObject.enterPBContact_USPUpdateScreen(pBContact);

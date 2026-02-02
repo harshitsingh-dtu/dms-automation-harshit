@@ -64,6 +64,10 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
     private WebElementFacade submit_btn;
     @FindBy(xpath = "(//button[normalize-space()='Submit'])[2]")
     private WebElementFacade Confirmation_submit_btn;
+    @FindBy(xpath = "(//tr[1]//input)[1]")
+    private WebElementFacade ApprovalGroupName;
+    @FindBy(xpath = "//div[@role='presentation']")
+    private WebElementFacade dropDownList;
 
     public void DocumentActionandapprovalgroup(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);

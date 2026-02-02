@@ -12,6 +12,8 @@ import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
+
+import java.text.SimpleDateFormat;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.util.*;
@@ -35,7 +37,7 @@ public class ApprovalgroupPageObject extends PageObject {
     @FindBy(xpath = "//button[normalize-space()='+ Create Approval Group']")
     private WebElementFacade createapproval_btn;
 
-    @FindBy(xpath = "//button[text()='Update']")
+    @FindBy(xpath = "(//button[text()='Update'])[1]")
     private WebElementFacade update_btn;
 
     @FindBy(xpath = "//input[@placeholder='Search by group name']")
@@ -108,6 +110,29 @@ public class ApprovalgroupPageObject extends PageObject {
 
     @FindBy(xpath = "//input[@placeholder='Select LEIs']")
     private WebElementFacade LEI_dropdown;
+    @FindBy(xpath = "//img[@class='audit-log-btn']//..")
+    private WebElementFacade AuditButton;
+    @FindBy(xpath = "//*[text()='Approval Group History']")
+    private WebElementFacade AG_HistoryScreen;
+    @FindBy(xpath = "(//div[@class='preview-container audit']//tbody//tr)[1]//td[2]")
+    private WebElementFacade AG_History_GroupName;
+    @FindBy(xpath = "(//div[@class='preview-container audit']//tbody//tr)[1]//td[3]")
+    private WebElementFacade AG_History_AuditEvent;
+    @FindBy(xpath = "(//div[@class='preview-container audit']//tbody//tr)[1]//td[4]")
+    private WebElementFacade AG_History_Date;
+    @FindBy(xpath = "(//div[@class='preview-container audit']//tbody//tr)[1]//td[5]")
+    private WebElementFacade AG_History_UpdatedBy;
+    @FindBy(xpath = "(//div[@class='preview-container audit']//tbody//tr)[1]//td[6]")
+    private WebElementFacade AG_History_EventChanges;
+    @FindBy(xpath = "//div[@class='preview-container audit']//tbody//tr")
+    private List<WebElementFacade> AG_History_RowCount;
+    @FindBy(xpath = "//*[local-name()='svg' and @class='toggle-icon']")
+    private WebElementFacade AG_TrackDropDown;
+    @FindBy(xpath = "//input[@placeholder='Select Deleted Status']")
+    private WebElementFacade DeletedStatusDropDown;
+
+
+    public static int rowCount;
 
     public void navigateToApprovalgrpScreen() {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
@@ -262,9 +287,56 @@ public class ApprovalgroupPageObject extends PageObject {
         act.pause(Duration.ofSeconds(3)).build().perform();
     }
 
+    public boolean validateAuditHistoryData(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable = data.get(0);
+
+        String expectedDate;
+        if (dataTable.get("Date").trim().contains("Current")) {
+            Calendar cal = Calendar.getInstance();
+            SimpleDateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy");
+            expectedDate = dateFormat.format(cal.getTime());
+        } else {
+            expectedDate = dataTable.get("Date").trim();
+        }
+
+//        System.out.println("Audit Validation - Actual User: " + actualUpdatedBy + " | Expected: " + expectedUpdatedBy);
+//        System.out.println("Audit Validation - Actual Event: " + actualEventChanges + " | Expected: " + expectedEventChanges);
+        boolean isGroupName = AG_History_GroupName.getText().trim().equalsIgnoreCase(dataTable.get("Group Name").trim());
+        boolean isAuditEvent = AG_History_AuditEvent.getText().trim().equalsIgnoreCase(dataTable.get("Audit Event").trim());
+        boolean isActualDate = AG_History_Date.getText().trim().contains(expectedDate);
+        boolean isUpdatedByCorrect = AG_History_UpdatedBy.getText().trim().equalsIgnoreCase(dataTable.get("Updated By").trim());
+        boolean isEventChangesCorrect = AG_History_EventChanges.getText().trim().equalsIgnoreCase(dataTable.get("Event Changes").trim());
+
+        return isGroupName && isAuditEvent && isActualDate && isUpdatedByCorrect && isEventChangesCorrect;
+    }
+
     public void navigateToApprovalgrpScreenValidation() {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         navigation_btn.waitUntilClickable().click();
         approvalgroup_btn.waitUntilClickable().click();
+
+    }
+    public void CaptureNumberofRows() {
+        rowCount = AG_History_RowCount.size();
+    }
+    public boolean ValidateNumberofRows() {
+        return rowCount == AG_History_RowCount.size();
+    }
+    public boolean ValidateApprovalgrpNameInTrack(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable = data.get(0);
+        AG_TrackDropDown.click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        return getDriver().findElement(By.xpath("//div[text()='"+dataTable.get("Approval Group")+"']")).isDisplayed();
+
+    }
+    public void SelectDeletedStatus(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable = data.get(0);
+        DeletedStatusDropDown.click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        DeletedStatusDropDown.sendKeys(dataTable.get("Status"),Keys.ARROW_DOWN,Keys.ENTER);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 }

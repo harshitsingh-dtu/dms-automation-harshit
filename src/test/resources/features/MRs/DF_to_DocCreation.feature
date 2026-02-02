@@ -111,6 +111,37 @@ Scenario: TC-2 - User creates another DN DocumentFramework and approves it
     And User clicks on Add Auth Line
     Then User Add Asset Class, Product Family, Product to the Auth Scope
         | Asset Class | Product Family | Product |
+        | FX          | Cash           | Spot    |
+    And Click on + Add currencies
+    And User will search for the currency and select them
+        |currency list|
+        |AED|
+        |AOA|
+    And User will submit the changes
+    And User enables Tenor
+    * User will select tenor in Auth Tenor
+        | Auth Tenor    |
+        | Spot-only     |
+    And User clicks on Add Auth Line
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+        | Asset Class | Product Family | Product |
+        | FX          | Cash           | Spot    |
+    And Click on + Add currencies
+    And User will search for the currency and select them
+        |currency list|
+        |CLF|
+        |CRC|
+    And User will submit the changes
+    And User enables Tenor
+    * User will select tenor in Auth Tenor
+        | Auth Tenor         |
+        | Calendar Days      |
+    * User will input Auth Tenor value
+        | Auth Value |
+        | 365        |
+    And User clicks on Add Auth Line
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+        | Asset Class | Product Family | Product |
         | FX          | Bullion        | Bullion Vanilla Options|
     And Click on + Add currencies
     And User will search for the currency and select them

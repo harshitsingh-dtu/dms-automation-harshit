@@ -52,3 +52,14 @@ Scenario: User creates an Empty Approval Group - Dataset for TC-2683
     And user will submit
     And user will click on submit button on Approval matrix Confirmation screen
     And user validates the approval matrix screen
+
+Scenario: User creates an Empty Approval Group - Dataset for @DMGS=7542
+  Given User is on create new approval group screen
+  And User is able to see filters of group name, organisation name, LEI, org type and next button
+    | group name              | organisation name                     |doc type  | LEI's   | org type |
+    | Automation_MR_AG_TBU    | OSTTRA INDIA SERVICES PRIVATE LIMITED | 4 Way    |OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
+  And user is redirected to second screen for new approval screen
+  And User clicks on Cancel button
+  And User validates for the Approval group name
+    |group name             |
+    |Automation_MR_AG_TBU   |

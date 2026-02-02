@@ -288,7 +288,7 @@ Feature: Workflow for DN/DF Amendment Documents
       | In-approval      |
     Then User will click on cancel icon and select yes
 
-        @TC-6600
+  @TC-6600
   Scenario: DF/DN Amendment with Approval Groups when Document Framework is Approved
     Given User is on create new approval group screen
     When User generates unique the group name,organization name,LEI's,org type

@@ -236,7 +236,11 @@ public class OrgManagementUpdateWorkflowStep extends PageObject {
 
     @Given("Set DN doc type in update organization")
     public void Set_DN_doc_type_in_update_organization() {
-        orgManagementPageObject.Selectdoctype();
+        orgManagementPageObject.Selectdoctype("DN");
+    }
+    @Given("Set 4 Way doc type in update organization")
+    public void Set_4Way_doc_type_in_update_organization() {
+        orgManagementPageObject.Selectdoctype("4 Way");
     }
 
     @Given("Select yes on lite org warning")
