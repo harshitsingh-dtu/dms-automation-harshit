@@ -87,7 +87,7 @@ dms_1468PageObject.search_for_lei_id_or_name_that_does_not_belong_to_doc_type_se
 
     @And("Click on Submit button on Organisation Update screen")
     public void clickOnSubmitButtonOnOrganisationUpdateScreen() {
-        withAction().moveToElement(dms_1468PageObject.getSubmit_button_organisationUpdate()).click().pause(Duration.ofSeconds(1)).build().perform();
+        dms_1468PageObject.clickSubmit();
     }
 
     @Then("for doc type Four Way Org type status column should be contain three further columns Which each will have tabs Online Neutral and Lite")
@@ -102,32 +102,20 @@ dms_1468PageObject.search_for_lei_id_or_name_that_does_not_belong_to_doc_type_se
 
     @When("Click on Org type Status for Bulk Update to Online")
     public void clickOnOrgTypeStatusForBulkUpdate(List<String>list) {
-        if (list.get(1).equalsIgnoreCase("PB")) {
-            dms_1468PageObject.Bulk_update_for_PB_toOnline();
-        } else if (list.get(1).equalsIgnoreCase("Client")) {
-            dms_1468PageObject.Bulk_update_for_Client_toOnline();
-        }
-        else {
-            dms_1468PageObject.Bulk_update_for_EB_toOnline();
-        }
+        dms_1468PageObject.bulk_LEI_changeStatusTo_Online(list);
 
     }
 
     @When("Click on Org type Status for Bulk Update to Lite")
     public void clickOnOrgTypeStatusForBulkUpdateToLite(List<String>list) {
-        if (list.get(1).equalsIgnoreCase("PB")) {
-            dms_1468PageObject.Bulk_update_for_PB_toLite();
-        } else if (list.get(1).equalsIgnoreCase("Client")) {
-            dms_1468PageObject.Bulk_update_for_Client_toLite();
-        }
-        else {
-            dms_1468PageObject.Bulk_update_for_EB_toLite();
-        }
+
+            dms_1468PageObject.bulk_LEI_changeStatusTo_Lite(list);
+
     }
 
     @When("Click on Org type status for individual LEI to Online")
     public void clickOnOrgTypeStatusForIndivualLEIToOnline(List<String> list) {
-        dms_1468PageObject.LEI_changeStatusTo_Online(list);
+        dms_1468PageObject.LEI_changeStatusTo_Lite(list);
     }
 
     @And("Search for random LEI on organisation update screen")
@@ -135,7 +123,7 @@ dms_1468PageObject.search_for_lei_id_or_name_that_does_not_belong_to_doc_type_se
         dms_1468PageObject.search_random_LEIid();
     }
 
-    @And("Click on Org type status for individual LEI to Lite")
+    @And("Change the Status for an Org")
     public void clickOnOrgTypeStatusForIndividualLEIToLite(List<String > list) {
         dms_1468PageObject.LEI_changeStatusTo_Lite(list);
     }
@@ -172,6 +160,6 @@ dms_1468PageObject.search_for_lei_id_or_name_that_does_not_belong_to_doc_type_se
 
     @And("Validate successful update message")
     public void Validate_successful_update_message() {
-        dms_1468PageObject.getSuccessmessage().waitUntilVisible().isVisible();
+        dms_1468PageObject.validateSuccess();
     }
 }

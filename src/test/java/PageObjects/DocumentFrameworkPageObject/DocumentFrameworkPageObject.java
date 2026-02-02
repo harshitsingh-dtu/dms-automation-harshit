@@ -312,6 +312,18 @@ public class DocumentFrameworkPageObject extends PageObject {
     @FindBy(xpath = "//button[text()='Yes']")
     private WebElementFacade yesButton;
 
+    @FindBy(xpath = "//label[contains(.,'Up')]//input[@name='checkbox']")
+    private WebElementFacade TouchDirection_Up;
+
+    @FindBy(xpath = "//label[contains(text(), 'Down')]/input[@name='checkbox']")
+    private WebElementFacade TouchDirection_Down;
+
+    @FindBy(xpath = "//label[contains(., 'Put')]/input[@name='checkbox']")
+    private WebElementFacade ContractType_Put;
+
+    @FindBy(xpath = "//label[contains(., 'Call')]/input[@name='checkbox']")
+    private WebElementFacade ContractType_Call;
+
 
     public void filterAndSelectColumnValues_DF(DataTable table) {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
@@ -547,6 +559,7 @@ public class DocumentFrameworkPageObject extends PageObject {
 
 
     private static final int TIMEOUT_SECONDS = 5;
+
     public boolean ValidateDocumentErrorMessage(String expectedMessage) {
 //        withAction().pause(Duration.ofSeconds(1)).build().perform();
 //        WebElementFacade documentActionColumn = find(By.xpath("//*[contains(text(),'" + errMessage + "')]"));
@@ -614,7 +627,6 @@ public class DocumentFrameworkPageObject extends PageObject {
             forAmendment_immediateRadio.waitUntilClickable().click();
         }
     }
-
 
 
     public void provideEnforcementrulesforamendment(DataTable table) {
@@ -778,12 +790,12 @@ public class DocumentFrameworkPageObject extends PageObject {
 //    }
 
     public void documentisPresent() {
-        if(documentterminate.isVisible()){
+        if (documentterminate.isVisible()) {
             documentterminate.click();
             actingasTerminate.waitUntilVisible().click();
             actingasTerminate.sendKeys("OSTTRA INDIA SERVICES PRIVATE LIMITED");
 //            withAction().moveToElement(actingasTerminate).click().sendKeys(dataTable.get("Acting as")).pause(Duration.ofSeconds(2)).build().perform();
-            withAction().sendKeys(Keys.ARROW_DOWN,Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().sendKeys(Keys.ARROW_DOWN, Keys.ARROW_DOWN, Keys.RETURN).build().perform();
             Submit_btn_Terminate.click();
         } else if (getDeleteIcon().isVisible()) {
             getDeleteIcon().click();
@@ -801,9 +813,35 @@ public class DocumentFrameworkPageObject extends PageObject {
     }
 
     public void documentisdeleted() {
-            if (getDeleteIcon().isVisible()) {
-                getDeleteIcon().click();
-                YesButtonDelete.click();
-            }
+        if (getDeleteIcon().isVisible()) {
+            getDeleteIcon().click();
+            YesButtonDelete.click();
+        }
     }
+
+    public void handleTouchDirection(DataTable dataTable) {
+        Map<String, String> data = dataTable.asMaps(String.class, String.class).get(0);
+        String direction = data.get("Touch Direction").trim();
+        WebElementFacade element = direction.equalsIgnoreCase("Up")
+                        ? getTouchDirection_Up()
+                        : getTouchDirection_Down();
+        handleClick(element);
+    }
+
+    public void handleContractType(DataTable dataTable) {
+        Map<String, String> data = dataTable.asMaps(String.class, String.class).get(0);
+        String contractType = data.get("Contract Type").trim();
+        WebElementFacade element = contractType.equalsIgnoreCase("Put")
+                        ? getContractType_Put()
+                        : getContractType_Call();
+        handleClick(element);
+    }
+
+    private void handleClick(WebElementFacade element) {
+        element.waitUntilPresent();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block:'center'});", element);
+        element.waitUntilClickable();
+        element.click();
+    }
+
 }

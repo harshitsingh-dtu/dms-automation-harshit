@@ -292,12 +292,12 @@ public class OrgManagementPageObject extends PageObject {
         }
     }
 
-    public void Selectdoctype() {
+    public void Selectdoctype(String docType) {
         try {
             doctype_filter.clear();
-            withAction().moveToElement(doctype_filter).click().pause(Duration.ofSeconds(1)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().moveToElement(doctype_filter).click().pause(Duration.ofSeconds(1)).sendKeys(docType).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         } catch (Exception e) {
-            log.error("Not able to select dn doc type" + e);
+            log.error("Not able to select dn doc type{}", String.valueOf(e));
             Assert.fail();
         }
     }
