@@ -644,7 +644,6 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         Assert.assertTrue(documentCreateNewPageObject.getAuthCurrencies().isVisible());
     }
-
     @Then("User validates Limit Scope is visible")
     public void user_Validates_LimitScope() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
