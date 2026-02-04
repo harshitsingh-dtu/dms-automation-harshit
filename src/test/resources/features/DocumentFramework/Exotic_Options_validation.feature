@@ -45,24 +45,27 @@ Feature: Exotic Options Touch Direction Validation
     Then User clicks on Save As Draft button
     Then User validates the message
       | There is a mismatch between the specified Touch Direction’s and Contract Type’s |
-    Then User selects the Contract type Input
-      | Contract Type |
-      | Put           |
-    Then User clicks on Save As Draft button
-    Then User validates the message
-      | There is a mismatch between the specified Touch Direction’s and Contract Type’s |
     Then User selects the Touch direction
       | Touch Direction |
       | Down            |
     Then User Deselects the Touch direction
       | Touch Direction |
       | Up              |
-    Then User Deselects the Contract type
-      | Contract Type |
-      | Put           |
     Then User clicks on Save As Draft button
     Then User validates the message
       | There is a mismatch between the specified Touch Direction’s and Contract Type’s |
+    Then User selects the Contract type Input
+      | Contract Type |
+      | Put           |
+    Then User Deselects the Touch direction
+      | Touch Direction |
+      | Down            |
+    Then User clicks on Save As Draft button
+    Then User validates the message
+      | There is a mismatch between the specified Touch Direction’s and Contract Type’s |
+    Then User Deselects the Contract type
+      | Contract Type |
+      | Put           |
     Then User selects the Contract type Input
       | Contract Type |
       | Call          |
@@ -75,6 +78,39 @@ Feature: Exotic Options Touch Direction Validation
     Then User selects the Touch direction
       | Touch Direction |
       | Up              |
+    Then User clicks on Save As Draft button
+    Then User validates the message
+      | There is a mismatch between the specified Touch Direction’s and Contract Type’s |
+    Then User Deselects the Touch direction
+      | Touch Direction |
+      | Up              |
+    Then User selects the Touch direction
+      | Touch Direction |
+      | Down            |
+    Then User clicks on Save As Draft button
+    Then User validates the message
+      | There is a mismatch between the specified Touch Direction’s and Contract Type’s |
+    Then User selects the Touch direction
+      | Touch Direction |
+      | Up              |
+    Then User Deselects the Contract type
+      | Contract Type |
+      | Put           |
+    Then User clicks on Save As Draft button
+    Then User validates the message
+      | There is a mismatch between the specified Touch Direction’s and Contract Type’s |
+    Then User selects the Contract type Input
+      | Contract Type |
+      | Put           |
+    Then User Deselects the Contract type
+      | Contract Type |
+      | Call          |
+    Then User clicks on Save As Draft button
+    Then User validates the message
+      | There is a mismatch between the specified Touch Direction’s and Contract Type’s |
+    Then User selects the Contract type Input
+      | Contract Type |
+      | Call          |
     Then User clicks on Save As Draft button
     And User validates the message
       | Auth scope saved successfully |
@@ -126,24 +162,27 @@ Feature: Exotic Options Touch Direction Validation
     Then User clicks on Save As Draft button
     Then User validates the message
       | There is a mismatch between the specified Touch Direction’s and Contract Type’s |
-    Then User selects the Contract type Input
-      | Contract Type |
-      | Put           |
-    Then User clicks on Save As Draft button
-    Then User validates the message
-      | There is a mismatch between the specified Touch Direction’s and Contract Type’s |
     Then User selects the Touch direction
       | Touch Direction |
       | Down            |
     Then User Deselects the Touch direction
       | Touch Direction |
       | Up              |
-    Then User Deselects the Contract type
-      | Contract Type |
-      | Put           |
     Then User clicks on Save As Draft button
     Then User validates the message
       | There is a mismatch between the specified Touch Direction’s and Contract Type’s |
+    Then User selects the Contract type Input
+      | Contract Type |
+      | Put           |
+    Then User Deselects the Touch direction
+      | Touch Direction |
+      | Down            |
+    Then User clicks on Save As Draft button
+    Then User validates the message
+      | There is a mismatch between the specified Touch Direction’s and Contract Type’s |
+    Then User Deselects the Contract type
+      | Contract Type |
+      | Put           |
     Then User selects the Contract type Input
       | Contract Type |
       | Call          |
@@ -157,15 +196,42 @@ Feature: Exotic Options Touch Direction Validation
       | Touch Direction |
       | Up              |
     Then User clicks on Save As Draft button
+    Then User validates the message
+      | There is a mismatch between the specified Touch Direction’s and Contract Type’s |
+    Then User Deselects the Touch direction
+      | Touch Direction |
+      | Up              |
+    Then User selects the Touch direction
+      | Touch Direction |
+      | Down            |
+    Then User clicks on Save As Draft button
+    Then User validates the message
+      | There is a mismatch between the specified Touch Direction’s and Contract Type’s |
+    Then User selects the Touch direction
+      | Touch Direction |
+      | Up              |
+    Then User Deselects the Contract type
+      | Contract Type |
+      | Put           |
+    Then User clicks on Save As Draft button
+    Then User validates the message
+      | There is a mismatch between the specified Touch Direction’s and Contract Type’s |
+    Then User selects the Contract type Input
+      | Contract Type |
+      | Put           |
+    Then User Deselects the Contract type
+      | Contract Type |
+      | Call          |
+    Then User clicks on Save As Draft button
+    Then User validates the message
+      | There is a mismatch between the specified Touch Direction’s and Contract Type’s |
+    Then User selects the Contract type Input
+      | Contract Type |
+      | Call          |
+    Then User clicks on Save As Draft button
     And User validates the message
       | Auth scope saved successfully |
     Then User clicks on Cancel button
-    Then User clicks on Column Selection button
-    And User will search for column, selects it if not already selected and validates the same on Document listing screen
-      | Column Name                |
-      | PB-1 Legal Entity Name     |
-      | EB-1 Legal Entity Name     |
-      | Client-1 Legal Entity Name |
     And user will select Column Values on Document listing screen
       | Column Name                | value                                 |
       | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
@@ -216,24 +282,27 @@ Feature: Exotic Options Touch Direction Validation
     Then User clicks on Save As Draft button
     Then User validates the message
       | There is a mismatch between the specified Touch Direction’s and Contract Type’s |
-    Then User selects the Contract type Input
-      | Contract Type |
-      | Put           |
-    Then User clicks on Save As Draft button
-    Then User validates the message
-      | There is a mismatch between the specified Touch Direction’s and Contract Type’s |
     Then User selects the Touch direction
       | Touch Direction |
       | Down            |
     Then User Deselects the Touch direction
       | Touch Direction |
       | Up              |
-    Then User Deselects the Contract type
-      | Contract Type |
-      | Put           |
     Then User clicks on Save As Draft button
     Then User validates the message
       | There is a mismatch between the specified Touch Direction’s and Contract Type’s |
+    Then User selects the Contract type Input
+      | Contract Type |
+      | Put           |
+    Then User Deselects the Touch direction
+      | Touch Direction |
+      | Down            |
+    Then User clicks on Save As Draft button
+    Then User validates the message
+      | There is a mismatch between the specified Touch Direction’s and Contract Type’s |
+    Then User Deselects the Contract type
+      | Contract Type |
+      | Put           |
     Then User selects the Contract type Input
       | Contract Type |
       | Call          |
@@ -246,6 +315,39 @@ Feature: Exotic Options Touch Direction Validation
     Then User selects the Touch direction
       | Touch Direction |
       | Up              |
+    Then User clicks on Save As Draft button
+    Then User validates the message
+      | There is a mismatch between the specified Touch Direction’s and Contract Type’s |
+    Then User Deselects the Touch direction
+      | Touch Direction |
+      | Up              |
+    Then User selects the Touch direction
+      | Touch Direction |
+      | Down            |
+    Then User clicks on Save As Draft button
+    Then User validates the message
+      | There is a mismatch between the specified Touch Direction’s and Contract Type’s |
+    Then User selects the Touch direction
+      | Touch Direction |
+      | Up              |
+    Then User Deselects the Contract type
+      | Contract Type |
+      | Put           |
+    Then User clicks on Save As Draft button
+    Then User validates the message
+      | There is a mismatch between the specified Touch Direction’s and Contract Type’s |
+    Then User selects the Contract type Input
+      | Contract Type |
+      | Put           |
+    Then User Deselects the Contract type
+      | Contract Type |
+      | Call          |
+    Then User clicks on Save As Draft button
+    Then User validates the message
+      | There is a mismatch between the specified Touch Direction’s and Contract Type’s |
+    Then User selects the Contract type Input
+      | Contract Type |
+      | Call          |
     Then User clicks on Save As Draft button
     And User validates the message
       | Auth scope saved successfully |
