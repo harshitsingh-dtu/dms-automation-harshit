@@ -158,4 +158,23 @@ public class ApprovalGroupsValidationStep extends PageObject {
         approvalgroupPageObject.SelectDeletedStatus(table);
     }
 
+    @Then("the {string} column should only contain {string} or {string} for the first 10 rows")
+    public void verifyDeletedColumnStatus(String columnName, String expectedVal1, String expectedVal2) {
+        boolean isDataValid = approvalgroupPageObject.validateColumnValues(8, 10, expectedVal1, expectedVal2);
+        Assert.assertTrue("Validation failed: " + columnName + " column has unexpected values.", isDataValid);
+    }
+    @Then("User validates the delete message on the popup")
+    public void validatedeleteMessage(){
+        approvalgroupPageObject.validatedeleteMessage();
+    }
+    @Then("User redirects to approval group screen with no action performed")
+    public void validatesApprovalGroupScreen(){
+        approvalgroupPageObject.getApprovalGroupHeading().isDisplayed();
+    }
+    @Then("User validate error message upon failed deletion of approval group")
+    public void validate_deleted_message() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        approvalgroupPageObject.getApprovalGroupDeletionWarning().isDisplayed();
+    }
+
 }

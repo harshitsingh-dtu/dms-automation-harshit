@@ -73,5 +73,16 @@ public class ApprovalgroupsUpdateStep extends PageObject {
         approvalgroupUpdatePageObject.getDeleteIcon().click();
         approvalgroupUpdatePageObject.getYesButton().click();
     }
-
+    @Then("User clicks on Delete button for approval group")
+    public void delete_approval_group() {
+        approvalgroupUpdatePageObject.getDeleteIcon().click();
+    }
+    @Then("User clicks on the No button on popup")
+    public void click_on_no_button() {
+        approvalgroupUpdatePageObject.getNoButton().click();
+    }
+    @Then("User will navigate to approval group listing screen")
+    public void navigate_to_approval_group_listing_screen(){
+        approvalgroupPageObject.navigateToApprovalGroupScreen();
+    }
 }
