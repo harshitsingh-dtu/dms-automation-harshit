@@ -25,12 +25,11 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments
       | approval matrix                       | LEI name                              | org type filter | doc type filter |
       | OSTTRA INDIA SERVICES PRIVATE LIMITED | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB              | DN              |
     Then user clicks on the update button
-    And User validates the document action dropdown
     Then user will select document action and approval groups
       | Document Action | approval groups                           | Approval Sequence |
       | New Document    | Automation_Approval_Group_Testing_AGT_001 | 1                 |
-    Then User click on submit button
-    Then click on the submit button on pop up screen
+    And user will submit
+    And user will click on Submit button of confirmation pop-up
     Then User is on Approval group screen
     When User searches for Approval group name in the search bar and validates
       | group name                                |
