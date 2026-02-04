@@ -176,5 +176,9 @@ public class ApprovalGroupsValidationStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         approvalgroupPageObject.getApprovalGroupDeletionWarning().isDisplayed();
     }
+    @When("User searches for Approval group name in the search bar")
+    public void user_searches_for_approval_group_name_in_the_search_bar(DataTable groupname){
+        approvalgroupPageObject.checkSearchBarAndEnterValue(groupname);
+    }
 
 }

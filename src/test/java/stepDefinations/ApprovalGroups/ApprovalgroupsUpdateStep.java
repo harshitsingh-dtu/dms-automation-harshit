@@ -9,6 +9,7 @@ import io.cucumber.java.en.Then;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
 
+import java.time.Duration;
 import java.util.List;
 
 public class ApprovalgroupsUpdateStep extends PageObject {
@@ -75,6 +76,7 @@ public class ApprovalgroupsUpdateStep extends PageObject {
     }
     @Then("User clicks on Delete button for approval group")
     public void delete_approval_group() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         approvalgroupUpdatePageObject.getDeleteIcon().click();
     }
     @Then("User clicks on the No button on popup")

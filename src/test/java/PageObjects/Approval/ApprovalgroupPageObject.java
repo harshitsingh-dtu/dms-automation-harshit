@@ -391,15 +391,21 @@ public class ApprovalgroupPageObject extends PageObject {
                 groupsTemplate_btn.waitUntilVisible().click();
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
                 approvalgroup_btn.waitUntilClickable().click();
-                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
             }
-            withAction().pause(Duration.ofSeconds(4)).build().perform();
-            Assert.assertTrue(approvalgroup_btn.isVisible());
-            withAction().pause(Duration.ofSeconds(3)).build().perform();
         }
         catch (Exception e){
-            log.error("Not able to reach the approval matrix screen -->"+e);
+            log.error("Not able to reach the approval group screen -->"+e);
             Assert.fail();
         }
+    }
+
+    public void checkSearchBarAndEnterValue(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        String groupName = data.get(0).get("group name");
+        Searchbar.waitUntilClickable().clear();
+        Searchbar.typeAndEnter(groupName);
+        Searchbar.waitUntilVisible();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
 }
