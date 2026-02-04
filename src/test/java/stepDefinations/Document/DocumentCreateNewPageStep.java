@@ -16,6 +16,7 @@ import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import javax.xml.crypto.Data;
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
@@ -486,6 +487,11 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_will_select_auth_product_group(DataTable table) {
         documentCreateNewPageObject.clickSelectAuthProductGroup(table);
     }
+    @Then("User will select all the visible Auth Product Groups")
+    public void user_will_multiple_auth_product_group(DataTable table) {
+        documentCreateNewPageObject.clickSelectMultipleAuthProductGroup(table);
+    }
+
     @Then("User will add Currencies")
     public void user_will_add_currencies(DataTable table) {
         documentCreateNewPageObject.clickSelectCurrenciesGroup(table);
@@ -1469,5 +1475,24 @@ public class DocumentCreateNewPageStep extends PageObject {
             Assert.assertTrue(true);
         }
     }
+    @When("User validates the below attribute is selected")
+    public void validate_attribute_isSelected(DataTable attribute) {
+       Assert.assertTrue(documentCreateNewPageObject.validateAttributeIsSelected(attribute));
+    }
+    @When("User gets the view details error")
+    public void validate_viewDetails() {
+        Assert.assertTrue(documentCreateNewPageObject.getViewDetailsError().isDisplayed());
+    }
+    @When("User validates the Product group selection limit")
+    public void validate_ProductGroup() {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getAuthProducts_group());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getAuthProducts_group().click();
+        documentCreateNewPageObject.getAuthProducts_group().sendKeys("automation");
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        Assert.assertEquals(10,documentCreateNewPageObject.getDropDownValues_inApprovalGroup().size());
+
+    }
+
 
 }

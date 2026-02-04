@@ -631,7 +631,10 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade NDF_Checkbox_False_ViewPDF;
     @FindBy(xpath = "//div[@class='edit-limit']//table//tbody//tr//td//input[@type='text']")
     private WebElementFacade limitValue_input;
-
+    @FindBy(xpath = "//div[@class='currencies']//*[local-name()='svg']//*[local-name()='path']")
+    private WebElementFacade ViewDetailsError;
+    @FindBy(xpath="//div[@role='presentation']/div/ul/*")
+    private List<WebElementFacade> dropDownValues_inApprovalGroup;
 
     public void selectDates(DataTable dataTable){
         List<Map<String, String>> rows = dataTable.asMaps(String.class, String.class);
@@ -1255,6 +1258,21 @@ public class DocumentCreateNewPageObject extends PageObject {
             log.error("Unable to click Auth Scope-->"+e);
             Assert.fail();
         }
+    }
+    public void clickSelectMultipleAuthProductGroup(DataTable AuthProductGroup){
+        List<Map<String, String>> data = AuthProductGroup.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",AuthProducts_group);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().moveToElement(AuthProducts_group).click().sendKeys(dataTable.get("Auth Product Group")).pause(Duration.ofSeconds(1)).build().perform();
+        for (int round = 1; round <= 2; round++) {
+            for (int i = 0; i < round; i++) {
+                withAction().sendKeys(Keys.ARROW_DOWN,Keys.ENTER).perform();
+            }
+        }
+
     }
 
     public void validateAuthScope(){
@@ -2441,5 +2459,18 @@ public class DocumentCreateNewPageObject extends PageObject {
             log.error("Error during dropdown validation: " + e.getMessage());
             Assert.fail("Test failed due to: " + e.getMessage());
         }
+    }
+    public boolean validateAttributeIsSelected(DataTable table) {
+        boolean tenorRow = false;
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> selectedAttribute : data) {
+
+            WebElement attribute = getDriver().findElement(By.xpath("//*[text()='"+selectedAttribute.get("Attributes")+"']//input"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",attribute);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+            tenorRow= attribute.isSelected();
+        }
+        return tenorRow;
     }
 }

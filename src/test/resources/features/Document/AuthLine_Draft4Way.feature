@@ -6,6 +6,13 @@ Feature: Validate the Draft 4Way Auth lines with FX cash Spot Tenor values
   @DMGS-6758 @TC-8392 @TC-8378 @TC-8382 @TC-8381
   Scenario: Verify that For 4Way, the 'Calendar Days' tenors for FX Spot products allows to change the number of days up to the inherited calendar days limit
     Given User is on the all document screen
+    Then User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name                |
+      | PB-1 Legal Entity Name     |
+      | EB-1 Legal Entity Name     |
+      | Client-1 Legal Entity Name |
+      | Document Status            |
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
@@ -115,17 +122,65 @@ Feature: Validate the Draft 4Way Auth lines with FX cash Spot Tenor values
       |FX Cash Spot     | AUD, CAD      | Up-to-spot            |
       |FX Cash Spot     | AED, CLF      | 100 Calendar Days     |
 
-    @ResettingData @DMGS-6758
-    Scenario: Resetting the data
+  @DMGS-7478 @TC=02 @TC=03 @TC=06 @TC=09
+  Scenario: Verify the Product group merging logic for Auth line - 4Way
     Given User is on the all document screen
+    Then User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name                |
+      | PB-1 Legal Entity Name     |
+      | EB-1 Legal Entity Name     |
+      | Client-1 Legal Entity Name |
+      | Document Status            |
     And user will select Column Values on Document listing screen
-    |Column Name                   |value                |
-    |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
-    |Client-1 Legal Entity Name    |CITIGROUP INC.       |
-    |PB-2 Legal Entity Name        |CITIGROUP INC.       |
-    |Client-2 Legal Entity Name    |3G Fund, L.P.        |
-    |Document Status               |Draft                |
-    Then User clicks on Delete icon
-    And Click on Yes button of popup
-    And User validates the message
-      |Document is deleted|
+      |Column Name                   |value                                  |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED    |
+      |Client-1 Legal Entity Name    |CITIGROUP INC.                           |
+      |PB-2 Legal Entity Name        |CITIGROUP INC.                           |
+      |Client-2 Legal Entity Name    |3G Fund, L.P.                            |
+      |Document Status               |Draft                                    |
+    Then User clicks on edit icon
+    And User clicks on Auth Scope Tab
+    Then User deletes all the auth Lines
+    And User clicks on Save As Draft button
+    Then User validates the message
+      |Auth scope saved successfully|
+    * User will select all the visible Auth Product Groups
+      | Auth Product Group     |
+      | Test_Automation_7478   |
+    And User adds Currencies
+    * User will input Auth Tenor value
+      | Auth Value |
+      | 3          |
+    * User will select tenor in Auth Tenor
+      | Auth Tenor |
+      | Years      |
+    And User clicks on Add Auth Line
+    Then User clicks on Expand Icon
+    Then User validates the below attribute is selected
+      |Attributes     |
+      |Deliverable    |
+      |Non Deliverable|
+      |Call           |
+      |Up             |
+
+  @DMGS-7478 @TC=02 @TC=03 @TC=06 @TC=09
+  Scenario: Verify the Product group's selection limit
+    Given User is on the all document screen
+    Then User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name                |
+      | PB-1 Legal Entity Name     |
+      | EB-1 Legal Entity Name     |
+      | Client-1 Legal Entity Name |
+      | Document Status            |
+    And user will select Column Values on Document listing screen
+      |Column Name                   |value                                  |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED    |
+      |Client-1 Legal Entity Name    |CITIGROUP INC.                           |
+      |PB-2 Legal Entity Name        |CITIGROUP INC.                           |
+      |Client-2 Legal Entity Name    |3G Fund, L.P.                            |
+      |Document Status               |Draft                                    |
+    Then User clicks on edit icon
+    And User clicks on Auth Scope Tab
+    Then User validates the Product group selection limit

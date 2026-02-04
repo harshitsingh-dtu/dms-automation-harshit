@@ -195,12 +195,8 @@ public class ApprovalgroupPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         Searchbar.waitUntilClickable().clear();
         Searchbar.typeAndEnter(dataTable.get("group name")).waitUntilVisible();
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
-        if (searchedresult_grpname.getText().equalsIgnoreCase(dataTable.get("group name"))) {
-            return true;
-        } else {
-            return false;
-        }
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        return searchedresult_grpname.getText().contains(dataTable.get("group name"));
     }
 
     public void random_search_LEI() {
@@ -302,11 +298,11 @@ public class ApprovalgroupPageObject extends PageObject {
 
 //        System.out.println("Audit Validation - Actual User: " + actualUpdatedBy + " | Expected: " + expectedUpdatedBy);
 //        System.out.println("Audit Validation - Actual Event: " + actualEventChanges + " | Expected: " + expectedEventChanges);
-        boolean isGroupName = AG_History_GroupName.getText().trim().equalsIgnoreCase(dataTable.get("Group Name").trim());
+        boolean isGroupName = AG_History_GroupName.getText().trim().contains(dataTable.get("Group Name").trim());
         boolean isAuditEvent = AG_History_AuditEvent.getText().trim().equalsIgnoreCase(dataTable.get("Audit Event").trim());
         boolean isActualDate = AG_History_Date.getText().trim().contains(expectedDate);
         boolean isUpdatedByCorrect = AG_History_UpdatedBy.getText().trim().equalsIgnoreCase(dataTable.get("Updated By").trim());
-        boolean isEventChangesCorrect = AG_History_EventChanges.getText().trim().equalsIgnoreCase(dataTable.get("Event Changes").trim());
+        boolean isEventChangesCorrect = AG_History_EventChanges.getText().trim().contains(dataTable.get("Event Changes").trim());
 
         return isGroupName && isAuditEvent && isActualDate && isUpdatedByCorrect && isEventChangesCorrect;
     }

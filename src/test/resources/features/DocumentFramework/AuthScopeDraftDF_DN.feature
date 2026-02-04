@@ -205,3 +205,25 @@ Scenario: Removing added lines from EDN
     And User validates the message
       |Auth scope saved successfully|
     And User validates No Lines are there
+
+  @DMGS-7478 @TC=01 @TC=07
+  Scenario: Verify the Product group merging logic for Auth line - DF
+    Given User is on Document Framework Page
+    And user will select Column Values on Document Framework screen
+      |Column Name   |value                                    |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED    |
+      |EB Name       |ABC ARBITRAGE                            |
+    And user clicks on Document Edit icon
+    And User clicks on Auth Scope Tab
+    * User will select all the visible Auth Product Groups
+      | Auth Product Group     |
+      | Test_Automation_7478   |
+    And User adds Currencies
+    And User clicks on Add Auth Line
+    Then User clicks on Expand Icon
+    Then User validates the below attribute is selected
+      |Attributes     |
+      |Deliverable    |
+      |Non Deliverable|
+      |Call           |
+      |Up             |

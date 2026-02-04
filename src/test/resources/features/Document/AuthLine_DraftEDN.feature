@@ -137,7 +137,7 @@ Feature: Validate the Draft EDN Auth lines with FX cash Spot Tenor values
     Then User clicks on Save As Draft button
     And User validates No Lines are there
 
-  @DMGS-7484 @TC=10
+  @DMGS-7484 @TC=10 @TC=04
   Scenario: Verify Product Group Selection is not available for EDN
     Given User is on the all document screen
     And User clicks on Column Selection button
