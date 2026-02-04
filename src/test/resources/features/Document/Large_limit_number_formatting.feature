@@ -1,4 +1,4 @@
-@Regression @ValidatingLimitValueFormat @US=7414
+@Regression @ValidatingLimitValueFormat @US=DMGS-7414
 
 
 Feature: Validating Limit number formatting
