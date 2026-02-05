@@ -178,6 +178,7 @@ public class ApprovalGroupsValidationStep extends PageObject {
     }
     @When("User searches for Approval group name in the search bar")
     public void user_searches_for_approval_group_name_in_the_search_bar(DataTable groupname){
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         approvalgroupPageObject.checkSearchBarAndEnterValue(groupname);
     }
 

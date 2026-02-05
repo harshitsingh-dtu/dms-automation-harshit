@@ -108,5 +108,9 @@ public class ApprovalMatrixUpdateStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertEquals(ApprovalGroupName,approvalMatrixUpdatePageObject.getDropDownList().getText());
     }
+    @Then("Add a deleted approval group in approval matrix to check whether it is still present")
+    public void user_will_select_document_action_and_for_deleted_approval_groups(DataTable table) {
+        approvalMatrixUpdatePageObject.DocumentActionAndDeletedApprovalgroup(table);
+    }
 
 }

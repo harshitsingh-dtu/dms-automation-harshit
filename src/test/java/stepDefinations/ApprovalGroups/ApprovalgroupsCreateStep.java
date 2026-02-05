@@ -96,5 +96,9 @@ public class ApprovalgroupsCreateStep extends PageObject {
 
         approvalgroupCreatePageObject.validateNoOfUsersForApprovalGroup(groupName, expectedCount);
     }
-
+    @When("User click on create new approval group button")
+    public void create_new_approval_group() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        approvalgroupCreatePageObject.getCreate_approval_grp().click();
+    }
 }
