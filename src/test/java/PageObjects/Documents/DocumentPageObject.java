@@ -13,14 +13,17 @@ import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 
 import java.io.File;
+import java.text.DecimalFormat;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.NoSuchElementException;
 
 @Slf4j
 @Data
@@ -198,7 +201,6 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade ApprovalWorkflowTabDF;
     @FindBy(xpath="//label[@class='csm_checkbox']/input")
     private WebElementFacade ShowLatestVersion;
-
 
     public void checkTitle(){
         try {
@@ -517,21 +519,34 @@ public class DocumentPageObject extends PageObject {
     public boolean notificationDocumentRejected_dialogueBox(){
         return notification_message.getText().contains("Document Rejected Notification");
     }
-
-//    public void selectActingas(DataTable table){
-//        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-//        Map<String,String> dataTable_map= data.get(0);
-//        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-//        try {
-//            Assert.assertTrue(select_ActingAs.isVisible());
-//            withAction().moveToElement(select_ActingAs).click().sendKeys(dataTable.get("Acting as")).build().perform();
-//            withAction().pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-//
-//        }
-//        catch (Exception e) {
-//            log.error("Not able to set Acting as" +e);
-//            Assert.fail();
-//        }
-//    }
-
+    public boolean validateLimitValuesInPdfTable(DataTable table) {
+        boolean overallResult = true;
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        String xpathExpression = "//table[contains(@class, 'csm_standard_table')]//tbody/tr/td[2]";
+        for (Map<String, String> row : data) {
+            String expectedLimit = row.get("limit value");
+            if (expectedLimit == null) continue;
+            try {
+                WebElement limitElement = getDriver().findElement(By.xpath(xpathExpression));
+                getJavascriptExecutorFacade().executeScript(
+                        "arguments[0].scrollIntoView({block:'center'});",
+                        limitElement
+                );
+                String actualValue = limitElement.getText().trim();
+                String cleanExpected = expectedLimit.trim();
+                if (actualValue.equals(cleanExpected)) {
+                    System.out.println("Validation Passed: Found " + cleanExpected);
+                } else {
+                    System.out.println("Validation Failed. Expected: [" + cleanExpected + "] but found: [" + actualValue + "]");
+                    overallResult = false;
+                }
+            } catch (NoSuchElementException e) {
+                System.out.println("Could not locate the limit value cell using XPath: " + xpathExpression);
+                overallResult = false;
+            }
+        }
+        return overallResult;
+    }
 }
+
+
