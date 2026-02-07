@@ -22,6 +22,16 @@ Feature: Validating Limit number formatting
     And User clicks on Save As Draft button
     Then User validates the message
       | Limit scope updated successfully |
+    Then User clicks on Preview & Submit tab
+    Then User clicks on Limit Scope Tab in Final Preview
+    Then User validates the limit value in the limit line in Pdf
+      | limit value           |
+      | $ 999,999,999,999,999 |
+    Then User clicks on view as PDF button
+    Then User validates the limit value in the limit line in Pdf
+      | limit value           |
+      | $ 999,999,999,999,999 |
+    And User clicks on close button
     Then User clicks on Cancel button
     Then User Click on Column Selection button
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
@@ -87,6 +97,16 @@ Feature: Validating Limit number formatting
     Then User clicks on Next button
     And User validates the message
       | Limit scope updated successfully |
+    Then User clicks on Preview & Submit tab
+    Then User clicks on Limit Scope Tab in Final Preview
+    Then User validates the limit value in the limit line in Pdf
+      | limit value           |
+      | $ 999,999,999,999,999 |
+    Then User clicks on view as PDF button
+    Then User validates the limit value in the limit line in Pdf
+      | limit value           |
+      | $ 999,999,999,999,999 |
+    And User clicks on close button
     Then User clicks on Cancel button
     And user will select Column Values on Document listing screen
       | Column Name                | value                                  |
@@ -104,3 +124,44 @@ Feature: Validating Limit number formatting
     And User deletes all the Limit Lines
     And User clicks on Save As Draft button
     And User clicks on Cancel button
+
+  @AdvanceFilterValidation
+  Scenario: Validate the formatting type for Advance Filter
+    Given User is on the all document screen
+    Then User will click on Apply More Filters
+    And User will input Limit Value
+      | Limit Value     |
+      | 999999999999999 |
+    Then User validate the limit value
+      | limit value          |
+      | $999,999,999,999,999 |
+    Then User clear the filter
+
+  @BulkEditActionForLimitValue
+  Scenario: Validate the limit value format in bulk edit
+    Given User is on the all document screen
+    Then User Click on Bulk Action Button
+    Then User selects edit button
+    Then User will select doc type for edit
+      | Doc Type |
+      | DN       |
+    Then User will select acting as LEIs for edit
+      | Acting as                             |
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+    And User will select action type for edit
+      | Action type |
+      | Edit Limit  |
+    Then User clicks on NextButton
+    And Select first document
+    Then User clicks on NextButton
+    Then User clicks on Expand row Icon
+    And User will input Limit Value in Bulk Edit
+      | Limit Value     |
+      | 999999999999999 |
+    Then User validate the limit value in Bulk Edit
+      | limit value          |
+      | $999,999,999,999,999 |
+    Then User clicks on Cancel button
+
+
+

@@ -1459,4 +1459,13 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void validateAuthScopeDataForNonDeliverableCurrencies (DataTable table) {
         Assert.assertTrue(documentCreateNewPageObject.validateAuthScopeDataForNonDeliverableCurrencies(table));
     }
+
+    @Then("User clicks on Expand row Icon")
+    public void clickOnExpandButton() {
+        documentCreateNewPageObject.getExpandButton().click();
+    }
+    @Then("User will input Limit Value in Bulk Edit")
+    public void user_will_input_limit_value_BulkEdit(DataTable table) {
+        documentCreateNewPageObject.clickSelectLimitValueInBulkEdit(table);
+    }
 }

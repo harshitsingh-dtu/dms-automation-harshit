@@ -36,4 +36,17 @@ public class DocumentScreenValidationsPageStep extends PageObject {
     public void userValidateTheFormattingOfLongNumbers(DataTable dataTable) {
         documentPageObject.validateLimitValuesInPdfTable(dataTable);
     }
+
+    @Then("^User validate the limit value$")
+    public void user_validate_the_limit_value(DataTable table) {
+        documentPageObject.validateLimitValue(table.cell(1, 0));
+    }
+    @Then("^User clear the filter")
+    public void user_clear_the_filter() {
+        documentPageObject.getClear_btn_AdFiler().click();
+    }
+    @Then("^User validate the limit value in Bulk Edit$")
+    public void user_validate_the_limit_value_In_bulkEdit(DataTable table) {
+        documentPageObject.validateLimitValueInBulkEdit(table.cell(1, 0));
+    }
 }
