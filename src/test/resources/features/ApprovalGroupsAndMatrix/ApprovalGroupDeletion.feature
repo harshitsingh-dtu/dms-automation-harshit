@@ -76,8 +76,8 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments
     Then user will click next button
     And user is redirected to second screen for new approval screen
     And User will search for the users to be added and add them
-      | user                       |
-      | sarthak.agrawal@osttra.com |
+      | user                          |
+      | hsbc.test1@testsso.osttra.com |
     And User will submit the changes after adding users to the approval group
     And User click on create new approval group button
     And User generates unique the group name,organization name,LEI's,org type
@@ -86,8 +86,8 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments
     Then user will click next button
     And user is redirected to second screen for new approval screen
     And User will search for the users to be added and add them
-      | user                       |
-      | sarthak.agrawal@osttra.com |
+      | user                          |
+      | hsbc.test1@testsso.osttra.com |
     And User will submit the changes after adding users to the approval group
     Then User is on approval matrix listing screen
     When user searches for a approval matrix and validates the results
@@ -238,23 +238,71 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments
     Then User clicks on Delete button for approval group
     Then Click on Yes button of popup
     Then User validate error message upon failed deletion of approval group
+    Then User is on document listing screen again
+    And user will select Column Values on Document listing screen
+      | Column Name                | value                                 |
+      | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB-1 Legal Entity Name     | Koudenburg B.V.                       |
+      | Client-1 Legal Entity Name | CITIGROUP INC.                        |
+      | Document Status            | In-approval                           |
+    And Clicks on Approve Button for approval Group
+    And Click on Approve button of popup
+    Then User will navigate to approval group listing screen
+    When User searches for Approval group name in the search bar
+      | group name                                 |
+      | Automation_Approval_Group_Testing_AGT1_003 |
+    Then User clicks on Delete button for approval group
+    Then Click on Yes button of popup
+    Then User validate error message upon failed deletion of approval group
+    Then User waits for 10 seconds
+    Then User is on document listing screen again
+    And user will select Column Values on Document listing screen
+      | Column Name                | value                                 |
+      | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB-1 Legal Entity Name     | Koudenburg B.V.                       |
+      | Client-1 Legal Entity Name | CITIGROUP INC.                        |
+      | Document Status            | Enforced                              |
+    Then User clicks on Terminate button
+    Then User will click submit button on the terminate confirmation pop up
+    Then User will navigate to approval group listing screen
+    When User searches for Approval group name in the search bar
+      | group name                                 |
+      | Automation_Approval_Group_Testing_AGT1_003 |
+    Then User clicks on Delete button for approval group
+    Then Click on Yes button of popup
+    Then User validate error message upon failed deletion of approval group
 
-  @UpdatingDocumentFramework
-  Scenario: Updating the DF for further operations
+  @ResettingTheData
+  Scenario: Resetting the data
     Given User is on Document Framework Page
-    And Click on create New Document Framework button
     And user will select Column Values on Document Framework screen
-      | Column Name | value                                 |
-      | PB Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | EB Name     | Koudenburg B.V.                       |
-    And user clicks on Document Edit icon
-    And Click on submit button of popup
-    Then User clicks on enforcement rules tab for DF
-    And User will select Enforcement rule for new document for amendment and for termination
-
-
-
-
-
-
-
+      | Column Name      | value                                 |
+      | PB Name          | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB Name          | Koudenburg B.V.                       |
+      | Lifecycle status | Approved                              |
+    Then User clicks on Terminate button
+    Then Click on Yes button of popup
+    Given User is on approval matrix listing screen
+    When user searches for a approval matrix and validates the results
+      | approval matrix                       | LEI name                              | org type filter | doc type filter |
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB              | DN              |
+    Then user clicks on the update button
+    Then User will search for the approval group to be removed from approval matrix and remove it
+      | Document Action | Approval Sequence |
+      | New Document    | 1                 |
+    Then User will search for the approval group to be removed from approval matrix and remove it
+      | Document Action | Approval Sequence |
+      | New Document    | 1                 |
+    And user will submit
+    And user will click on Submit button of confirmation pop-up
+    Then User will navigate to approval group listing screen
+    When User searches for Approval group name in the search bar
+      | group name                                 |
+      | Automation_Approval_Group_Testing_AGT1_003 |
+    Then User clicks on Delete button for approval group
+    Then User clicks on Yes button
+    When User searches for Approval group name in the search bar
+      | group name                                 |
+      | Automation_Approval_Group_Testing_AGT1_004 |
+    Then User clicks on Delete button for approval group
+    Then User clicks on Yes button
