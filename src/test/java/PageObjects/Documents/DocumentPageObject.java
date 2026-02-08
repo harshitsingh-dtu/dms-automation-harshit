@@ -560,7 +560,7 @@ public class DocumentPageObject extends PageObject {
     }
 
     public void validateLimitValueInBulkEdit(String expectedFormattedValue) {
-        String xpath = "//tr[td[text()='DSL']]//input[contains(@class, 'cds-input')]";
+        String xpath = "//table[contains(@class, 'csm_standard_table')]//tr/td[2]/input";
         String actualValue = $(By.xpath(xpath)).getAttribute("value");
         if (!actualValue.trim().equalsIgnoreCase(expectedFormattedValue.trim())) {
             throw new AssertionError("Limit Value Formatting Mismatch! " +
