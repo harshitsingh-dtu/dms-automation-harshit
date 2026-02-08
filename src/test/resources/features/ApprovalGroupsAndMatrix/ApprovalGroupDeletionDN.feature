@@ -1,15 +1,15 @@
-@ApprovalGroupAmendments @Regression @DMGS-7552
+@ApprovalGroupAmendmentsDN @Regression @DMGS-7552
 
-Feature: Workflow for Approval Groups and Approval Matrix Amendments
+Feature: Workflow for Approval Groups and Approval Matrix Amendments in DN
 
-#  @TC=01
+#  @TC=01 @TC=09 due to bug DMGS-7982
 #  Scenario: To observe the status column of the approval group
 #    Given User is on Approval group screen
 #    Then the "Deleted" column should only contain "True" or "False" for the first 10 rows
 
 
   @TC=03 @TC=04 @TC=05 @TC=06 @TC=07 @TC=10
-  Scenario: Validate deletion of an approval group if it is linked to an approval matrix
+  Scenario: Validate deletion of an approval group if it is linked to an approval matrix for DN
     Given User is on create new approval group screen
     And User generates unique the group name,organization name,LEI's,org type
       | group name                                 | organisation name                     | doc type | LEI's                                 | org type |
@@ -162,7 +162,7 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments
     Then User clicks on Preview & Submit tab
     Then User clicks on submit for approval button
 
-  @TC=11
+  @TC=11 @TC=12
   Scenario: Check approval group deletion over different DN doc status
     Given User will go to Document screen
     Then User will click on Create new document
@@ -220,7 +220,7 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments
     Then Click on Yes button of popup
     Then User validate error message upon failed deletion of approval group
 
-  @TC=13
+  @TC=13 @TC=14 @TC=15
   Scenario: Check approval group deletion over In-approval status for doc for second approver
     Given User will go to Document screen
     And user will select Column Values on Document listing screen
