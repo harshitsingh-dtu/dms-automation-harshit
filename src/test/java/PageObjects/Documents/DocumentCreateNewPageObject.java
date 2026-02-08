@@ -643,7 +643,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade popup_Commit_btn;
     @FindBy(xpath="//button[@aria-label='Approve']")
     private WebElementFacade ApproveBtn_approvalGrp;
-
+    @FindBy(xpath = "//button[text()=\"Approval Workflow\"]")
+    private WebElementFacade Approval_Workflow_tab_4Way;
 
 
     public void selectDates(DataTable dataTable){

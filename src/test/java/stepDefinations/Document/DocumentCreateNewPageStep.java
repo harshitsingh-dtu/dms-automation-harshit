@@ -1484,4 +1484,9 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.getApproveButton().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
+    @Then("User click on Approval Workflow in 4 Way")
+    public void click_approval_workflow_tab_in_4Way(){
+        withAction().pause(Duration.ofSeconds(7)).build().perform();
+        documentCreateNewPageObject.getApproval_Workflow_tab_4Way().click();
+    }
 }

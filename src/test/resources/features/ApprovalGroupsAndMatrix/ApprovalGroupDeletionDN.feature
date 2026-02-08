@@ -215,7 +215,7 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DN
     Then User validate error message upon failed deletion of approval group
     When User searches for Approval group name in the search bar
       | group name                                 |
-      | Automation_Approval_Group_Testing_AGT1_003 |
+      | Automation_Approval_Group_Testing_AGT1_004 |
     Then User clicks on Delete button for approval group
     Then Click on Yes button of popup
     Then User validate error message upon failed deletion of approval group
