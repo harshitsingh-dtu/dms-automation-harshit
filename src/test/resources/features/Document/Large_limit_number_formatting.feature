@@ -57,21 +57,16 @@ Feature: Validating Limit number formatting
   @documentType=4way
   Scenario:  Verify the limit number formatting for 4 way doc
     Given User is on the all document screen
-    Then User Click on Column Selection button
-    And User will search for column, selects it if not already selected and validates the same on Document listing screen
-      | Column Name                |
-      | PB-1 Legal Entity Name     |
-      | Client-1 Legal Entity Name |
-      | PB-2 Legal Entity Name     |
-      | Client-2 Legal Entity Name |
-    And user will select Column Values on Document listing screen
-      | Column Name                | value                                  |
-      | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED  |
-      | Client-1 Legal Entity Name | OSTTRA INDIA SERVICES PRIVATE LIMITED  |
-      | PB-2 Legal Entity Name     | CITIC Capital China Partners III, L.P. |
-      | Client-2 Legal Entity Name | CITIC Capital China Partners III, L.P. |
-    Then User clicks on edit icon
-    Then User waits for 5 seconds
+    Then User will click on Create new document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | 4 Way         | PB        |
+    And User select the LEIs
+      | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | Client 1       | 1355 STORM PARKWAY LLC                |
+      | Prime Broker 2 | Vladisart Oy                          |
+      | Client 2       | CITIGROUP INC.                        |
+    Then User clicks on Next button
     And User clicks on Limit Scope
     And User will input Calculation Type
       | Calculation Type |
@@ -108,22 +103,27 @@ Feature: Validating Limit number formatting
       | $ 999,999,999,999,999 |
     And User clicks on close button
     Then User clicks on Cancel button
+    Then User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name                |
+      | PB-1 Legal Entity Name     |
+      | Client-1 Legal Entity Name |
+      | PB-2 Legal Entity Name     |
+      | Client-2 Legal Entity Name |
     And user will select Column Values on Document listing screen
-      | Column Name                | value                                  |
-      | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED  |
-      | Client-1 Legal Entity Name | OSTTRA INDIA SERVICES PRIVATE LIMITED  |
-      | PB-2 Legal Entity Name     | CITIC Capital China Partners III, L.P. |
-      | Client-2 Legal Entity Name | CITIC Capital China Partners III, L.P. |
+      | Column Name                | value                                 |
+      | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | Client-1 Legal Entity Name | 1355 STORM PARKWAY LLC                |
+      | PB-2 Legal Entity Name     | Vladisart Oy                          |
+      | Client-2 Legal Entity Name | CITIGROUP INC.                        |
     And User clicks on Preview of Document
     Then User validates the limit value in the limit line in Pdf
       | limit value           |
       | $ 999,999,999,999,999 |
     And User clicks on close button
-    Then User clicks on edit icon
-    And User clicks on Limit Scope
-    And User deletes all the Limit Lines
-    And User clicks on Save As Draft button
-    And User clicks on Cancel button
+    And User click on delete button
+    Then User validates the Document approved message
+      | Document is deleted |
 
   @AdvanceFilterValidation
   Scenario: Validate the formatting type for Advance Filter
