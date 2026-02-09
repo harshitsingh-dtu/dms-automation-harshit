@@ -22,6 +22,16 @@ Feature: Validating Limit number formatting
     And User clicks on Save As Draft button
     Then User validates the message
       | Limit scope updated successfully |
+    Then User clicks on Preview & Submit tab
+    Then User clicks on Limit Scope Tab in Final Preview
+    Then User validates the limit value in the limit line in Pdf
+      | limit value           |
+      | $ 999,999,999,999,999 |
+    Then User clicks on view as PDF button
+    Then User validates the limit value in the limit line in Pdf
+      | limit value           |
+      | $ 999,999,999,999,999 |
+    And User clicks on close button
     Then User clicks on Cancel button
     Then User Click on Column Selection button
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
@@ -47,21 +57,16 @@ Feature: Validating Limit number formatting
   @documentType=4way
   Scenario:  Verify the limit number formatting for 4 way doc
     Given User is on the all document screen
-    Then User Click on Column Selection button
-    And User will search for column, selects it if not already selected and validates the same on Document listing screen
-      | Column Name                |
-      | PB-1 Legal Entity Name     |
-      | Client-1 Legal Entity Name |
-      | PB-2 Legal Entity Name     |
-      | Client-2 Legal Entity Name |
-    And user will select Column Values on Document listing screen
-      | Column Name                | value                                  |
-      | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED  |
-      | Client-1 Legal Entity Name | OSTTRA INDIA SERVICES PRIVATE LIMITED  |
-      | PB-2 Legal Entity Name     | CITIC Capital China Partners III, L.P. |
-      | Client-2 Legal Entity Name | CITIC Capital China Partners III, L.P. |
-    Then User clicks on edit icon
-    Then User waits for 5 seconds
+    Then User will click on Create new document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | 4 Way         | PB        |
+    And User select the LEIs
+      | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | Client 1       | 1355 STORM PARKWAY LLC                |
+      | Prime Broker 2 | Vladisart Oy                          |
+      | Client 2       | CITIGROUP INC.                        |
+    Then User clicks on Next button
     And User clicks on Limit Scope
     And User will input Calculation Type
       | Calculation Type |
@@ -87,20 +92,76 @@ Feature: Validating Limit number formatting
     Then User clicks on Next button
     And User validates the message
       | Limit scope updated successfully |
+    Then User clicks on Preview & Submit tab
+    Then User clicks on Limit Scope Tab in Final Preview
+    Then User validates the limit value in the limit line in Pdf
+      | limit value           |
+      | $ 999,999,999,999,999 |
+    Then User clicks on view as PDF button
+    Then User validates the limit value in the limit line in Pdf
+      | limit value           |
+      | $ 999,999,999,999,999 |
+    And User clicks on close button
     Then User clicks on Cancel button
+    Then User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name                |
+      | PB-1 Legal Entity Name     |
+      | Client-1 Legal Entity Name |
+      | PB-2 Legal Entity Name     |
+      | Client-2 Legal Entity Name |
     And user will select Column Values on Document listing screen
-      | Column Name                | value                                  |
-      | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED  |
-      | Client-1 Legal Entity Name | OSTTRA INDIA SERVICES PRIVATE LIMITED  |
-      | PB-2 Legal Entity Name     | CITIC Capital China Partners III, L.P. |
-      | Client-2 Legal Entity Name | CITIC Capital China Partners III, L.P. |
+      | Column Name                | value                                 |
+      | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | Client-1 Legal Entity Name | 1355 STORM PARKWAY LLC                |
+      | PB-2 Legal Entity Name     | Vladisart Oy                          |
+      | Client-2 Legal Entity Name | CITIGROUP INC.                        |
     And User clicks on Preview of Document
     Then User validates the limit value in the limit line in Pdf
       | limit value           |
       | $ 999,999,999,999,999 |
     And User clicks on close button
-    Then User clicks on edit icon
-    And User clicks on Limit Scope
-    And User deletes all the Limit Lines
-    And User clicks on Save As Draft button
-    And User clicks on Cancel button
+    And User click on delete button
+    Then User validates the Document approved message
+      | Document is deleted |
+
+  @AdvanceFilterValidation
+  Scenario: Validate the formatting type for Advance Filter
+    Given User is on the all document screen
+    Then User will click on Apply More Filters
+    And User will input Limit Value
+      | Limit Value     |
+      | 999999999999999 |
+    Then User validate the limit value
+      | limit value          |
+      | $999,999,999,999,999 |
+    Then User clear the filter
+
+  @BulkEditActionForLimitValue
+  Scenario: Validate the limit value format in bulk edit
+    Given User is on the all document screen
+    Then User Click on Bulk Action Button
+    Then User selects edit button
+    Then User will select doc type for edit
+      | Doc Type |
+      | DN       |
+    Then User will select acting as LEIs for edit
+      | Acting as                             |
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+    And User will select action type for edit
+      | Action type |
+      | Edit Limit  |
+    Then User clicks on NextButton
+    And Select first document
+    Then User clicks on NextButton
+    Then User clicks on Expand row Icon
+    And User will input Limit Value in Bulk Edit
+      | Limit Value     |
+      | 999999999999999 |
+    Then User validate the limit value in Bulk Edit
+      | limit value          |
+      | $999,999,999,999,999 |
+    Then User clicks on Cancel button
+
+
+

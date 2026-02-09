@@ -631,6 +631,10 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade NDF_Checkbox_False_ViewPDF;
     @FindBy(xpath = "//div[@class='edit-limit']//table//tbody//tr//td//input[@type='text']")
     private WebElementFacade limitValue_input;
+    @FindBy(xpath = "//div[contains(@class, 'MuiAccordionSummary-expandIconWrapper')]")
+    private WebElementFacade expandButton;
+    @FindBy(xpath = "//td/input[@class='cds-input']")
+    private WebElementFacade limit_Value_tab;
 
 
     public void selectDates(DataTable dataTable){
@@ -2440,6 +2444,18 @@ public class DocumentCreateNewPageObject extends PageObject {
         } catch (Exception e) {
             log.error("Error during dropdown validation: " + e.getMessage());
             Assert.fail("Test failed due to: " + e.getMessage());
+        }
+    }
+    public void clickSelectLimitValueInBulkEdit(DataTable LimitValue){
+        List<Map<String, String>> data = LimitValue.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            limit_Value_tab.waitUntilVisible().click();
+            typeInto(limit_Value_tab,dataTable.get("Limit Value"));
+        }catch (Exception e){
+            log.error("Unable to input Limit Value-->"+e);
+            Assert.fail();
         }
     }
 }

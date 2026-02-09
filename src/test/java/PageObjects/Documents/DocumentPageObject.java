@@ -201,6 +201,8 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade ApprovalWorkflowTabDF;
     @FindBy(xpath="//label[@class='csm_checkbox']/input")
     private WebElementFacade ShowLatestVersion;
+    @FindBy(xpath = "//h4[text()='Limit Scope']/following-sibling::div[contains(@class, 'btn-clear')]")
+    private WebElementFacade clear_btn_AdFiler;
 
     public void checkTitle(){
         try {
@@ -546,6 +548,25 @@ public class DocumentPageObject extends PageObject {
             }
         }
         return overallResult;
+    }
+
+    public void validateLimitValue(String expectedFormattedValue) {
+        String actualValue = find(By.id("limit-value-select")).getValue();
+        if (!actualValue.trim().equalsIgnoreCase(expectedFormattedValue.trim())) {
+            throw new AssertionError("Limit Value Formatting Mismatch! " +
+                    "\nExpected: " + expectedFormattedValue +
+                    "\nActual  : " + actualValue);
+        }
+    }
+
+    public void validateLimitValueInBulkEdit(String expectedFormattedValue) {
+        String xpath = "//table[contains(@class, 'csm_standard_table')]//tr/td[2]/input";
+        String actualValue = $(By.xpath(xpath)).getAttribute("value");
+        if (!actualValue.trim().equalsIgnoreCase(expectedFormattedValue.trim())) {
+            throw new AssertionError("Limit Value Formatting Mismatch! " +
+                    "\nExpected: " + expectedFormattedValue +
+                    "\nActual  : " + actualValue);
+        }
     }
 }
 
