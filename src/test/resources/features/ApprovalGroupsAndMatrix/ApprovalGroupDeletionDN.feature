@@ -67,7 +67,7 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DN
       | New Document    | Automation_Approval_Group_Testing_AGT1_001 | 1                 |
 
 
-  @CreatingApprovalGroup
+  @CreatingApprovalGroups
   Scenario: Creating approval group for further operations
     Given User is on create new approval group screen
     And User generates unique the group name,organization name,LEI's,org type
@@ -250,7 +250,7 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DN
     Then User will navigate to approval group listing screen
     When User searches for Approval group name in the search bar
       | group name                                 |
-      | Automation_Approval_Group_Testing_AGT1_003 |
+      | Automation_Approval_Group_Testing_AGT1_004 |
     Then User clicks on Delete button for approval group
     Then Click on Yes button of popup
     Then User validate error message upon failed deletion of approval group
@@ -272,24 +272,62 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DN
     Then Click on Yes button of popup
     Then User validate error message upon failed deletion of approval group
 
-  @ResettingTheData
-  Scenario: Resetting the data
-    Given User is on Document Framework Page
-    And user will select Column Values on Document Framework screen
-      | Column Name      | value                                 |
-      | PB Name          | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | EB Name          | Koudenburg B.V.                       |
-      | Lifecycle status | Approved                              |
-    Then User clicks on Terminate button
+  @DocumentRejectCase
+  Scenario: Check approval group deletion over "Reject" DN doc status
+    Given User will go to Document screen
+    Then User will click on Create new document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | DN            | PB        |
+    And User select the LEIs
+      | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB 1           | Koudenburg B.V.                       |
+      | Client 1       | CITIGROUP INC.                        |
+    Then User clicks on Next button
+    Then User clicks on Auth Scope Tab
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+      | Asset Class | Product Family | Product |
+      | FX          | Cash           | Future  |
+    And User clicks on Add Auth Line
+    And User enables all Auth Lines
+    And User clicks on Next button
+    Then User enable the Limit line and validate the same
+    Then User clicks on limit line edit icon and enters value
+      | 123456789 |
+    Then User clicks on Next button
+    Then User validates the message
+      | Limit scope updated successfully |
+    And User clicks on Preview & Submit tab
+    And User clicks on submit for approval button
+    And Click on Commit button of popup
+    Then User will click on reject icon
+    Then User click on Reject Button on popup
+    Then User will navigate to approval group listing screen
+    When User searches for Approval group name in the search bar
+      | group name                                 |
+      | Automation_Approval_Group_Testing_AGT1_003 |
+    Then User clicks on Delete button for approval group
     Then Click on Yes button of popup
-    Given User is on approval matrix listing screen
+    Then User validate error message upon failed deletion of approval group
+
+  @AdhocCasesInDNForApprovalGroupDeletion
+  Scenario: Approval Group deletion in Dn Draft/In-approval Status
+    Given User will go to Document screen
+    Then User will click on Create new document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | DN            | PB        |
+    And User select the LEIs
+      | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB 1           | Koudenburg B.V.                       |
+      | Client 1       | CITIGROUP INC.                        |
+    Then User clicks on Next button
+    Then User clicks on Cancel button
+    Then User is on approval matrix listing screen
     When user searches for a approval matrix and validates the results
       | approval matrix                       | LEI name                              | org type filter | doc type filter |
       | OSTTRA INDIA SERVICES PRIVATE LIMITED | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB              | DN              |
     Then user clicks on the update button
-    Then User will search for the approval group to be removed from approval matrix and remove it
-      | Document Action | Approval Sequence |
-      | New Document    | 1                 |
     Then User will search for the approval group to be removed from approval matrix and remove it
       | Document Action | Approval Sequence |
       | New Document    | 1                 |
@@ -301,8 +339,258 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DN
       | Automation_Approval_Group_Testing_AGT1_003 |
     Then User clicks on Delete button for approval group
     Then User clicks on Yes button
+    Then User waits for 5 seconds
+    Then User is on create new approval group screen
+    And User generates unique the group name,organization name,LEI's,org type
+      | group name                                 | organisation name                     | doc type | LEI's                                 | org type |
+      | Automation_Approval_Group_Testing_AGT1_005 | OSTTRA INDIA SERVICES PRIVATE LIMITED | DN       | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
+    Then user will click next button
+    And user is redirected to second screen for new approval screen
+    And User will search for the users to be added and add them
+      | user                          |
+      | hsbc.test1@testsso.osttra.com |
+    And User will submit the changes after adding users to the approval group
+    And User click on create new approval group button
+    Then User is on approval matrix listing screen
+    When user searches for a approval matrix and validates the results
+      | approval matrix                       | LEI name                              | org type filter | doc type filter |
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB              | DN              |
+    Then user clicks on the update button
+    Then user will select document action and approval groups
+      | Document Action | approval groups                            | Approval Sequence |
+      | New Document    | Automation_Approval_Group_Testing_AGT1_005 | 1                 |
+    And user will submit
+    And user will click on Submit button of confirmation pop-up
+    Then User is on document listing screen again
+    And user will select Column Values on Document listing screen
+      | Column Name                | value                                 |
+      | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB-1 Legal Entity Name     | Koudenburg B.V.                       |
+      | Client-1 Legal Entity Name | CITIGROUP INC.                        |
+      | Document Status            | Draft                                 |
+    Then User clicks on edit icon
+    Then User clicks on Auth Scope Tab
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+      | Asset Class | Product Family | Product |
+      | FX          | Cash           | Future  |
+    And User clicks on Add Auth Line
+    And User enables all Auth Lines
+    And User clicks on Next button
+    Then User enable the Limit line and validate the same
+    Then User clicks on limit line edit icon and enters value
+      | 123456789 |
+    Then User clicks on Next button
+    Then User validates the message
+      | Limit scope updated successfully |
+    And User clicks on Preview & Submit tab
+    And User clicks on submit for approval button
+    And Click on Commit button of popup
+    And Clicks on Approve Button for approval Group
+    And Click on Approve button of popup
+    Then User is on approval matrix listing screen
+    When user searches for a approval matrix and validates the results
+      | approval matrix                       | LEI name                              | org type filter | doc type filter |
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB              | DN              |
+    Then user clicks on the update button
+    Then User will search for the approval group to be removed from approval matrix and remove it
+      | Document Action | Approval Sequence |
+      | New Document    | 1                 |
+    And user will submit
+    And user will click on Submit button of confirmation pop-up
+    Then User will navigate to approval group listing screen
+    When User searches for Approval group name in the search bar
+      | group name                                 |
+      | Automation_Approval_Group_Testing_AGT1_005 |
+    Then User clicks on Delete button for approval group
+    Then User clicks on Yes button
+
+  Scenario: Approval Group deletion in Dn Approve Status
+    Given User will go to Document screen
+    And user will select Column Values on Document listing screen
+      | Column Name                | value                                 |
+      | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB-1 Legal Entity Name     | Koudenburg B.V.                       |
+      | Client-1 Legal Entity Name | CITIGROUP INC.                        |
+      | Document Status            | In-approval                           |
+    And Clicks on Approve Button for approval Group
+    And Click on Approve button of popup
+    Then User is on approval matrix listing screen
+    When user searches for a approval matrix and validates the results
+      | approval matrix                       | LEI name                              | org type filter | doc type filter |
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB              | DN              |
+    Then user clicks on the update button
+    Then User will search for the approval group to be removed from approval matrix and remove it
+      | Document Action | Approval Sequence |
+      | New Document    | 1                 |
+    And user will submit
+    And user will click on Submit button of confirmation pop-up
+    Then User will navigate to approval group listing screen
     When User searches for Approval group name in the search bar
       | group name                                 |
       | Automation_Approval_Group_Testing_AGT1_004 |
     Then User clicks on Delete button for approval group
     Then User clicks on Yes button
+
+  Scenario: Create Approval Group to perform steps for enforced/terminate docs
+    Given User will go to Document screen
+    And user will select Column Values on Document listing screen
+      | Column Name                | value                                 |
+      | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB-1 Legal Entity Name     | Koudenburg B.V.                       |
+      | Client-1 Legal Entity Name | CITIGROUP INC.                        |
+      | Document Status            | Enforced                              |
+  Then User clicks on Terminate button
+  Then User will click submit button on the terminate confirmation pop up
+  Then User is on create new approval group screen
+    And User generates unique the group name,organization name,LEI's,org type
+      | group name                                 | organisation name                     | doc type | LEI's                                 | org type |
+      | Automation_Approval_Group_Testing_AGT1_006 | OSTTRA INDIA SERVICES PRIVATE LIMITED | DN       | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
+    Then user will click next button
+    And user is redirected to second screen for new approval screen
+    And User will search for the users to be added and add them
+      | user                          |
+      | hsbc.test1@testsso.osttra.com |
+    And User will submit the changes after adding users to the approval group
+    And User click on create new approval group button
+    And User generates unique the group name,organization name,LEI's,org type
+      | group name                                 | organisation name                     | doc type | LEI's                                 | org type |
+      | Automation_Approval_Group_Testing_AGT1_007 | OSTTRA INDIA SERVICES PRIVATE LIMITED | DN       | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
+    Then user will click next button
+    And user is redirected to second screen for new approval screen
+    And User will search for the users to be added and add them
+      | user                          |
+      | hsbc.test1@testsso.osttra.com |
+    And User will submit the changes after adding users to the approval group
+    Then User is on approval matrix listing screen
+    When user searches for a approval matrix and validates the results
+      | approval matrix                       | LEI name                              | org type filter | doc type filter |
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB              | DN              |
+    Then user clicks on the update button
+    Then user will select document action and approval groups
+      | Document Action | approval groups                            | Approval Sequence |
+      | New Document    | Automation_Approval_Group_Testing_AGT1_006 | 1                 |
+    Then user will select document action and approval groups
+      | Document Action | approval groups                            | Approval Sequence |
+      | New Document    | Automation_Approval_Group_Testing_AGT1_007 | 2                 |
+    And user will submit
+    And user will click on Submit button of confirmation pop-up
+
+  Scenario: Approval Group deletion in Dn Enforced/Terminate Status
+    Given User will go to Document screen
+    Then User will click on Create new document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | DN            | PB        |
+    And User select the LEIs
+      | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB 1           | Koudenburg B.V.                       |
+      | Client 1       | CITIGROUP INC.                        |
+    Then User clicks on Next button
+    Then User clicks on Auth Scope Tab
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+      | Asset Class | Product Family | Product |
+      | FX          | Cash           | Future  |
+    And User clicks on Add Auth Line
+    And User enables all Auth Lines
+    And User clicks on Next button
+    Then User enable the Limit line and validate the same
+    Then User clicks on limit line edit icon and enters value
+      | 123456789 |
+    Then User clicks on Next button
+    Then User validates the message
+      | Limit scope updated successfully |
+    And User clicks on Preview & Submit tab
+    And User clicks on submit for approval button
+    And Click on Commit button of popup
+    And Clicks on Approve Button for approval Group
+    And Click on Approve button of popup
+    Then User validates the Document approved message
+      | Document approved successfully |
+    And Clicks on Approve Button for approval Group
+    And Click on Approve button of popup
+    Then User validates the Document approved message
+      | Document approved successfully |
+    Then User is on approval matrix listing screen
+    When user searches for a approval matrix and validates the results
+      | approval matrix                       | LEI name                              | org type filter | doc type filter |
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB              | DN              |
+    Then user clicks on the update button
+    Then User will search for the approval group to be removed from approval matrix and remove it
+      | Document Action | Approval Sequence |
+      | New Document    | 1                 |
+    And user will submit
+    And user will click on Submit button of confirmation pop-up
+    Then User will navigate to approval group listing screen
+    When User searches for Approval group name in the search bar
+      | group name                                 |
+      | Automation_Approval_Group_Testing_AGT1_006 |
+    Then User clicks on Delete button for approval group
+    Then User clicks on Yes button
+    Then User is on document listing screen again
+    And user will select Column Values on Document listing screen
+      | Column Name                | value                                 |
+      | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB-1 Legal Entity Name     | Koudenburg B.V.                       |
+      | Client-1 Legal Entity Name | CITIGROUP INC.                        |
+      | Document Status            | Enforced                              |
+    Then User clicks on Terminate button
+    Then User will click submit button on the terminate confirmation pop up
+    Then User is on approval matrix listing screen
+    When user searches for a approval matrix and validates the results
+      | approval matrix                       | LEI name                              | org type filter | doc type filter |
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB              | DN              |
+    Then user clicks on the update button
+    Then User will search for the approval group to be removed from approval matrix and remove it
+      | Document Action | Approval Sequence |
+      | New Document    | 1                 |
+    And user will submit
+    And user will click on Submit button of confirmation pop-up
+    Then User will navigate to approval group listing screen
+    When User searches for Approval group name in the search bar
+      | group name                                 |
+      | Automation_Approval_Group_Testing_AGT1_007 |
+    Then User clicks on Delete button for approval group
+    Then User clicks on Yes button
+
+
+
+
+
+
+
+
+
+#  @ResettingTheData
+#  Scenario: Resetting the data
+#    Given User is on Document Framework Page
+#    And user will select Column Values on Document Framework screen
+#      | Column Name      | value                                 |
+#      | PB Name          | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+#      | EB Name          | Koudenburg B.V.                       |
+#      | Lifecycle status | Approved                              |
+#    Then User clicks on Terminate button
+#    Then Click on Yes button of popup
+#    Given User is on approval matrix listing screen
+#    When user searches for a approval matrix and validates the results
+#      | approval matrix                       | LEI name                              | org type filter | doc type filter |
+#      | OSTTRA INDIA SERVICES PRIVATE LIMITED | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB              | DN              |
+#    Then user clicks on the update button
+#    Then User will search for the approval group to be removed from approval matrix and remove it
+#      | Document Action | Approval Sequence |
+#      | New Document    | 1                 |
+#    Then User will search for the approval group to be removed from approval matrix and remove it
+#      | Document Action | Approval Sequence |
+#      | New Document    | 1                 |
+#    And user will submit
+#    And user will click on Submit button of confirmation pop-up
+#    Then User will navigate to approval group listing screen
+#    When User searches for Approval group name in the search bar
+#      | group name                                 |
+#      | Automation_Approval_Group_Testing_AGT1_003 |
+#    Then User clicks on Delete button for approval group
+#    Then User clicks on Yes button
+#    When User searches for Approval group name in the search bar
+#      | group name                                 |
+#      | Automation_Approval_Group_Testing_AGT1_004 |
+#    Then User clicks on Delete button for approval group
+#    Then User clicks on Yes button
