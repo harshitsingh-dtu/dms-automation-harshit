@@ -46,8 +46,8 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     }
     @And("User Validates DNM MA ID and Main ID are last columns on Dashboard")
     public void Validate_DNM_MA_ID_and_Main_ID_last_Columns() {
-       Assert.assertTrue(DocumentFrameworkPageObject.getDNM_MA_ID_DF_Dashboard().isDisplayed());
-       Assert.assertTrue(DocumentFrameworkPageObject.getDNM_MAIN_ID_DF_Dashboard().isDisplayed());
+        Assert.assertTrue(DocumentFrameworkPageObject.getDNM_MA_ID_DF_Dashboard().isDisplayed());
+        Assert.assertTrue(DocumentFrameworkPageObject.getDNM_MAIN_ID_DF_Dashboard().isDisplayed());
     }
 
     @Given("User is on Document Framework Page Again")
