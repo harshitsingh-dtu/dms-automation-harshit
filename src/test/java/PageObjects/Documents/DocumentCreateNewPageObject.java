@@ -635,6 +635,20 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade expandButton;
     @FindBy(xpath = "//td/input[@class='cds-input']")
     private WebElementFacade limit_Value_tab;
+    @FindBy(xpath = "//button[text()=\"Approval Workflow for DN\"]")
+    private WebElementFacade Approval_Workflow_tab;
+    @FindBy(xpath = "//div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")
+    private WebElementFacade navigation_btn;
+    @FindBy(xpath = "//div[text()='All documents']")
+    private WebElementFacade All_documents;
+    @FindBy(xpath ="//div[normalize-space()='Document']")
+    private WebElementFacade DocumentDropDown_btn;
+    @FindBy(xpath="//button[text()='Commit']")
+    private WebElementFacade popup_Commit_btn;
+    @FindBy(xpath="//button[@aria-label='Approve']")
+    private WebElementFacade ApproveBtn_approvalGrp;
+    @FindBy(xpath = "//button[text()=\"Approval Workflow\"]")
+    private WebElementFacade Approval_Workflow_tab_4Way;
 
 
     public void selectDates(DataTable dataTable){
@@ -2455,6 +2469,27 @@ public class DocumentCreateNewPageObject extends PageObject {
             typeInto(limit_Value_tab,dataTable.get("Limit Value"));
         }catch (Exception e){
             log.error("Unable to input Limit Value-->"+e);
+            Assert.fail();
+        }
+    }
+    public void getOnDocumentScreen(){
+        try {
+            withAction().pause(Duration.ofSeconds(6)).build().perform();
+            navigation_btn.waitUntilClickable();
+            navigation_btn.click();
+            if(All_documents.isVisible()){
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                All_documents.waitUntilClickable().click();
+            }
+            else {
+                DocumentDropDown_btn.waitUntilVisible().click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                All_documents.waitUntilClickable().click();
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
+            }
+        }
+        catch (Exception e){
+            log.error("Not able to reach the approval group screen -->"+e);
             Assert.fail();
         }
     }

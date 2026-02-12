@@ -152,7 +152,30 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
         else{
             return false;
         }
-
-
     }
+    public void DocumentActionAndDeletedApprovalgroup(DataTable table) {
+        Map<String, String> dataTable = table.asMaps(String.class, String.class).get(0);
+        WebElement documentActionElement = getDriver().findElement(
+                By.xpath("//*[text()='" + dataTable.get("Document Action") + "']")
+        );
+        getJavascriptExecutorFacade()
+                .executeScript("arguments[0].scrollIntoView({ block: 'center' });", documentActionElement);
+        documentActionElement.click();
+        WebElement approvalDropdown = getDriver().findElement(
+                By.xpath("(//*[text()='" + dataTable.get("Document Action") + "']//..//input)["
+                        + dataTable.get("Approval Sequence") + "]")
+        );
+        approvalDropdown.click();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        List<WebElement> approvalGroupElements = getDriver().findElements(
+                By.xpath("//li[normalize-space()='" + dataTable.get("approval groups") + "']")
+        );
+        if (!approvalGroupElements.isEmpty()) {
+            throw new AssertionError(
+                    "Deleted approval group '" + dataTable.get("approval groups")
+                            + "' is STILL present in the approval matrix dropdown"
+            );
+        }
+    }
+
 }

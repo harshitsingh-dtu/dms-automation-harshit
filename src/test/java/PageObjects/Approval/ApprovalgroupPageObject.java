@@ -11,6 +11,7 @@ import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 
 import java.text.SimpleDateFormat;
@@ -130,6 +131,16 @@ public class ApprovalgroupPageObject extends PageObject {
     private WebElementFacade AG_TrackDropDown;
     @FindBy(xpath = "//input[@placeholder='Select Deleted Status']")
     private WebElementFacade DeletedStatusDropDown;
+    @FindBy(xpath = "//table[contains(@class, 'csm_standard_table')]//tbody/tr")
+    private List<WebElementFacade> tableRows;
+    @FindBy(xpath = "//div[@class='message']")
+    private WebElementFacade deleteConfirmationMessage;
+    @FindBy(xpath = "//div[@class='title' and text()='Approval groups']")
+    private WebElementFacade approvalGroupHeading;
+    @FindBy(xpath = "//div[contains(text(),'There are approval matrices in-flight using this Approval Group and it cannot be deleted currently.')]")
+    private WebElementFacade approvalGroupDeletionWarning;
+    @FindBy(xpath ="//div[normalize-space()='Groups & template']")
+    private WebElementFacade groupsTemplate_btn;
 
 
     public static int rowCount;
@@ -338,5 +349,63 @@ public class ApprovalgroupPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         DeletedStatusDropDown.sendKeys(dataTable.get("Status"),Keys.ARROW_DOWN,Keys.ENTER);
         withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+
+    public boolean validateColumnValues(int colIndex, int maxRows, String val1, String val2) {
+        String firstCellXpath = "//table[contains(@class, 'csm_standard_table')]//tbody/tr[1]/td[" + colIndex + "]";
+        waitForCondition().until(
+                driver -> !getDriver().findElement(By.xpath(firstCellXpath)).getText().trim().isEmpty()
+        );
+        int rowsToProcess = Math.min(tableRows.size(), maxRows);
+        for (int i = 1; i <= rowsToProcess; i++) {
+            String cellXpath = "//table[contains(@class, 'csm_standard_table')]//tbody/tr[" + i + "]/td[" + colIndex + "]";
+            String cellText = getDriver().findElement(By.xpath(cellXpath)).getText().trim();
+            System.out.println("Row " + i + " value: [" + cellText + "]");
+            if (!cellText.equalsIgnoreCase(val1) && !cellText.equalsIgnoreCase(val2)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public void validatedeleteMessage () {
+        String expectedText = "Please confirm you want to delete this Approval Group and update any usage of this group on the system?";
+        deleteConfirmationMessage.waitUntilVisible();
+        String actualText = deleteConfirmationMessage.getText().trim();
+        if (!actualText.equals(expectedText)) {
+            throw new AssertionError("Delete message mismatch! \nExpected: " + expectedText + "\nActual: " + actualText);
+        }
+        System.out.println("Delete message validated successfully.");
+    }
+
+    public void navigateToApprovalGroupScreen(){
+        try {
+            withAction().pause(Duration.ofSeconds(6)).build().perform();
+            navigation_btn.waitUntilClickable();
+            navigation_btn.click();
+            if(approvalgroup_btn.isVisible()){
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                approvalgroup_btn.waitUntilClickable().click();
+            }
+            else {
+                groupsTemplate_btn.waitUntilVisible().click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                approvalgroup_btn.waitUntilClickable().click();
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
+            }
+        }
+        catch (Exception e){
+            log.error("Not able to reach the approval group screen -->"+e);
+            Assert.fail();
+        }
+    }
+
+    public void checkSearchBarAndEnterValue(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        String groupName = data.get(0).get("group name");
+        Searchbar.waitUntilClickable().clear();
+        Searchbar.typeAndEnter(groupName);
+        Searchbar.waitUntilVisible();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
 }

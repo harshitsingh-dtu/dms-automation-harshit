@@ -484,4 +484,9 @@ public class DocumentPageStep extends PageObject {
             log.error("Unable to view Acting as");
         }
     }
+    @Then("User click on Reject Button on popup")
+    public void user_clicks_on_reject_button(){
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentPageObject.getConfirmation_pop_up_reject_btn().click();
+    }
 }
