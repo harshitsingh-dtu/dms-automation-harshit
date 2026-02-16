@@ -132,7 +132,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade authTenorValue4W;
     @FindBy(xpath = "//input[@class='tenor-input error' and @type = 'text']")
     private WebElementFacade authTenorValue4Werror;
-    @FindBy(xpath = "(//div[@class='tenor-input']/span/div/input)[1]")
+    @FindBy(xpath = "(//div[@class='tenor-block  ']//input)[1]")
     private WebElementFacade EditTenorValue;
     @FindBy(xpath = "//input[@class='accordion-input']")
     private WebElementFacade EditTenorValueonDF;
@@ -160,6 +160,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade edit_limitValue_LimitAction;
     @FindBy(xpath = "//img[@alt='delete-line']")
     private List<WebElementFacade> Delete_AuthLine;
+    @FindBy(xpath = "(//button[text()='USP Rider'])[1]")
+    private WebElementFacade USPRider_tab;
 
     @FindBy(xpath = "//td[text()='Include Metals']")
     private WebElementFacade BullionTrade_includeMetals;
@@ -180,10 +182,14 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade delta_tab;
     @FindBy(xpath = "//div[text()='Product family']//following-sibling::div//child::input")
     private WebElementFacade productFamily_tab;
-    @FindBy(xpath = "//div[contains(text(),'Cash')]/../following-sibling::div//button[@aria-label='Clear']")
+    @FindBy(xpath = "(//input[@placeholder='Select Product Family'])[2]")
+    private WebElementFacade SelectFamily_tab_inLimitLine;
+    @FindBy(xpath = "(//button[@aria-label='Clear'])[5]")
     private WebElementFacade RemoveAllProductFamilyValues;
-    @FindBy(xpath = "//div[contains(text(),'Cash')]/../..")
+    @FindBy(xpath = "(//tr/td[6]//div//div//div)[1]")
     private WebElementFacade EditProductFamilyValues;
+    @FindBy(xpath = "(//tr/td[5]//div//div//div)[1]")
+    private WebElementFacade EditProductFamilyValues_DF;
     @FindBy(xpath = "//*[@placeholder='Select Product Family']")
     private WebElementFacade SelectProductFamily;
     @FindBy(xpath = "//div[text()='Exclude CLS from calculation']//following-sibling::div//child::input")
@@ -287,6 +293,10 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade PhysicallySettledBullion_True;
     @FindBy(xpath = "//div[text()='Current Issue Date']//..//img")
     private WebElementFacade CurrentDate_picker;
+    @FindBy(xpath = "(//div[@class='date-range-input-container'])[5]/input")
+    private WebElementFacade CurrentDate_picker_InputField;
+    @FindBy(xpath = "(//div[@class='date-range-input-container'])[1]/input")
+    private WebElementFacade DF_ISDA_Date_Picker;
     @FindBy(xpath = "//div[@class='react-datepicker']//*[text()='24']")
     private WebElementFacade Date_value;
     @FindBy(xpath = "//div[@class='react-datepicker']//*[text()='26']")
@@ -635,6 +645,14 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade ViewDetailsError;
     @FindBy(xpath="//div[@role='presentation']/div/ul/*")
     private List<WebElementFacade> dropDownValues_inApprovalGroup;
+    @FindBy(xpath="//div[@class='usp-selection-div']/div")
+    private WebElementFacade USP_Rider_Checkbox;
+    @FindBy(xpath="//img[@class='calIcon']")
+    private WebElementFacade USP_Rider_Calendar_Icon;
+    @FindBy(xpath="(//div[@class='react-datepicker__week'])[1]/div[1]")
+    private WebElementFacade USP_Rider_Date_Selection;
+
+
 
     public void selectDates(DataTable dataTable){
         List<Map<String, String>> rows = dataTable.asMaps(String.class, String.class);
@@ -811,9 +829,9 @@ public class DocumentCreateNewPageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
             selectActingAs.waitUntilPresent();
-            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
             withAction().moveToElement(selectActingAs).click().sendKeys(Keys.BACK_SPACE).build().perform();
-            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
             typeInto(selectActingAs,dataTable.get("Acting As"));
             String ActAs = DropDown.replace("@placeholder@",dataTable.get("Acting As"));
             getDriver().findElement(By.xpath(ActAs)).click();
@@ -952,31 +970,31 @@ public class DocumentCreateNewPageObject extends PageObject {
                             selectPB1.waitUntilVisible();
                             act.moveToElement(selectPB1).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
                             act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(2)).build().perform();
-                            withAction().pause(Duration.ofSeconds(5)).build().perform();
+//                            withAction().pause(Duration.ofSeconds(1)).build().perform();
                             act.sendKeys(Keys.RETURN).build().perform();
                             break;
                         case "Prime Broker 2":
                             act.moveToElement(selectPB2).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
                             act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(2)).build().perform();
-                            withAction().pause(Duration.ofSeconds(5)).build().perform();
+//                            withAction().pause(Duration.ofSeconds(5)).build().perform();
                             act.sendKeys(Keys.RETURN).build().perform();
                             break;
                         case "Client 1":
                             act.moveToElement(selectClient1).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
                             act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(2)).build().perform();
-                            withAction().pause(Duration.ofSeconds(3)).build().perform();
+//                            withAction().pause(Duration.ofSeconds(3)).build().perform();
                             act.sendKeys(Keys.RETURN).build().perform();
                             break;
                         case "Client 2":
                             act.moveToElement(selectClient2).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
                             act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(2)).build().perform();
-                            withAction().pause(Duration.ofSeconds(5)).build().perform();
+//                            withAction().pause(Duration.ofSeconds(5)).build().perform();
                             act.sendKeys(Keys.RETURN).build().perform();
                             break;
                         case "EB 1":
                             act.moveToElement(selectEB).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
                             act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(2)).build().perform();
-                            withAction().pause(Duration.ofSeconds(5)).build().perform();
+//                            withAction().pause(Duration.ofSeconds(5)).build().perform();
                             act.sendKeys(Keys.RETURN).build().perform();
                             break;
                     }
@@ -1138,7 +1156,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void clickNextbtn(){
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         next_btn.waitUntilClickable().click();
-        withAction().pause(Duration.ofSeconds(7)).build().perform();
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
     }
 
     public void clickNextbtnonAuthScope(){
@@ -1196,11 +1214,9 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
     public void clickSelectEnforcementRules(){
         try{
-            withAction().pause(Duration.ofSeconds(10)).build().perform();
-//            Enforcement_btn.waitUntilPresent().click();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
             enforcenew.waitUntilClickable().click();
             enforceammendment.waitUntilClickable().click();
-//            enforcetermination.waitUntilClickable().click();
             ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
             next_btn.waitUntilVisible().click();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
@@ -1317,6 +1333,11 @@ public class DocumentCreateNewPageObject extends PageObject {
             }
         }
         return overallResult;
+    }
+    public boolean validateDocumentTermsDataInViewAsPDF(String Data){
+        WebElement DocumentTermsData= getDriver().findElement(By.xpath("//*[contains(text(),'" +Data+ "')]"));
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentTermsData);
+        return DocumentTermsData.isDisplayed();
     }
 
     public boolean validateDocumentData(DataTable table) {
@@ -1595,16 +1616,34 @@ public class DocumentCreateNewPageObject extends PageObject {
 
     public void clickEditProductFamily(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
+
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",EditProductFamilyValues);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         EditProductFamilyValues.click();
         RemoveAllProductFamilyValues.click();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         for (Map<String, String> dataTable : data) {
+            SelectFamily_tab_inLimitLine.click();
             String LimitPF = "//div[@role='presentation']//*[text()='"+dataTable.get("Product Family")+"']";
             WebElement LimitPFValue = getDriver().findElement(By.xpath(LimitPF));
-
-            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",LimitPFValue);
+            LimitPFValue.click();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }
+        closeDropDown.click();
+    }
 
+    public void clickEditProductFamily_DF(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",EditProductFamilyValues_DF);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        EditProductFamilyValues_DF.click();
+        RemoveAllProductFamilyValues.click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        for (Map<String, String> dataTable : data) {
+            SelectFamily_tab_inLimitLine.click();
+            String LimitPF = "//div[@role='presentation']//*[text()='"+dataTable.get("Product Family")+"']";
+            WebElement LimitPFValue = getDriver().findElement(By.xpath(LimitPF));
             LimitPFValue.click();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
         }
@@ -1648,6 +1687,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         act.pause(Duration.ofSeconds(3)).build().perform();
     }
     public void clickPreviewAndSubmitTab(){
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",previewAndSubmit_tab);
         previewAndSubmit_tab.waitUntilVisible();
         previewAndSubmit_tab.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
@@ -1656,7 +1696,11 @@ public class DocumentCreateNewPageObject extends PageObject {
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",LimitScope_tab);
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         LimitScope_tab.waitUntilVisible().click();
-//        button_Yes.waitUntilVisible().click();
+    }
+    public void clickUSPRider(){
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",USPRider_tab);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        USPRider_tab.waitUntilVisible().click();
     }
     public void DeleteAll_AuthLines() {
         for(WebElementFacade deleteButton : Delete_AuthLine)
@@ -2233,6 +2277,22 @@ public class DocumentCreateNewPageObject extends PageObject {
         withAction().moveToElement(currentDateInPicker).click().build().perform();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
+    public boolean VerifyCurrentDate()
+    {
+        LocalDate today = LocalDate.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy");
+        String formattedDate = today.format(formatter);
+        return CurrentDate_picker_InputField.getValue().equalsIgnoreCase(formattedDate);
+    }
+    public boolean DF_ISDA(DataTable table)
+    {
+        boolean status = false;
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> dataTable : data) {
+            status = DF_ISDA_Date_Picker.getValue().equalsIgnoreCase(dataTable.get("date"));
+        }
+        return status;
+    }
 
     public void validateDocumentData()
     {
@@ -2273,6 +2333,13 @@ public class DocumentCreateNewPageObject extends PageObject {
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             enableEachLimitLine.click();
         }
+    }
+    public void EnableFirstLimitLine()
+    {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", EnableLimitLine.get(0));
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        EnableLimitLine.get(0).click();
     }
     public void DisableLimitLine()
     {

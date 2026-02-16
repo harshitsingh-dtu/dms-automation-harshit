@@ -265,7 +265,6 @@ Feature: Workflow for Delete Document
       Then User validates the Document approved message
         |Document is deleted|
 
-
   Scenario: User creates a DN such that DF exists
     Given User is on Document Framework Page
     Then User creates a document framework through API

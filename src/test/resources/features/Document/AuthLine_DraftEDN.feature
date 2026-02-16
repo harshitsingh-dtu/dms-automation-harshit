@@ -3,7 +3,6 @@
 
 Feature: Validate the Draft EDN Auth lines with FX cash Spot Tenor values
 
-
   @DMGS-6758 @TC-8373 @TC-8374 @TC-8375 @TC-8376 @TC-8379
     Scenario: Verify that For DN, the 'Calendar Days' tenors for FX Spot products allows to change the number of days up to the inherited calendar days limit
     Given User is on the all document screen

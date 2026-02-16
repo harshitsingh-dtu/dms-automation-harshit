@@ -1,4 +1,5 @@
 @Regression
+@US=DMGS-3690
 
 Feature: Workflow for DN/DF Amendment Documents
 
@@ -529,7 +530,7 @@ Feature: Workflow for DN/DF Amendment Documents
       | EB Name     | Enbridge Pipelines (Ozark) L.L.C.     |
     Then User will click on terminate icon and select yes
 
-      @TC-8315 @TC-6755
+      @TC-8315 @TC-6755  @US=DMGS-3690 @TC_01
   Scenario: DF/DN Amendment with Approval Groups when Document is Enforced
     Given User is on Document Framework Page
     And Click on create New Document Framework button
@@ -813,7 +814,7 @@ Feature: Workflow for DN/DF Amendment Documents
       | EB Name     | Enbridge Pipelines (Ozark) L.L.C.     |
     Then User will click on terminate icon and select yes
 
-
+  @US=DMGS-3690 @TC_01
   Scenario: 4W Document with Approval Groups when Document is In-Approval
     Given User is on create new approval group screen
     When User generates unique the group name,organization name,LEI's,org type

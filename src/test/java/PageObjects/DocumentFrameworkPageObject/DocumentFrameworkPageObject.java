@@ -189,6 +189,8 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade EditPopUp;
     @FindBy(xpath = "//div[text()='Copy Document Framework']")
     private WebElementFacade Copy_DF;
+    @FindBy(xpath = "//div[@class='card']/*[name()='svg']")
+    private WebElementFacade Delete_ApprovalWorkflow;
 
     @FindBy(xpath = "//label[@for='Immediate2']")
     private WebElementFacade forAmendment_immediateRadio;
