@@ -52,6 +52,9 @@ public class ApprovalgroupCreatePageObject extends PageObject {
 
     @FindBy(xpath = "//div[text()='Group name']//following-sibling::input")
     private WebElementFacade UpdateGroupName_Field;
+    @FindBy(xpath = "//button[text()='+ Create Approval Group']")
+    private WebElementFacade Create_approval_grp;
+
 
 
 

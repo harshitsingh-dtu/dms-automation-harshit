@@ -46,8 +46,8 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     }
     @And("User Validates DNM MA ID and Main ID are last columns on Dashboard")
     public void Validate_DNM_MA_ID_and_Main_ID_last_Columns() {
-       Assert.assertTrue(DocumentFrameworkPageObject.getDNM_MA_ID_DF_Dashboard().isDisplayed());
-       Assert.assertTrue(DocumentFrameworkPageObject.getDNM_MAIN_ID_DF_Dashboard().isDisplayed());
+        Assert.assertTrue(DocumentFrameworkPageObject.getDNM_MA_ID_DF_Dashboard().isDisplayed());
+        Assert.assertTrue(DocumentFrameworkPageObject.getDNM_MAIN_ID_DF_Dashboard().isDisplayed());
     }
 
     @Given("User is on Document Framework Page Again")
@@ -153,6 +153,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
 
     @Then("^User will use drag and drop PB1 to approval Seq 1 in DF$")
     public void user_will_use_drag_and_drop_option_required_for_approval_sequence_and_click_next() {
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         DocumentFrameworkPageObject.selectApprovalWorkflowPB1toSeq1();
     }
 

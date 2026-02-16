@@ -200,7 +200,7 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
       | Remove Currency |
     Then User clicks on NextButton
     And Verify user is able to see Document ID, Document Version ID, Document Status
-    And Select first document to remove currency
+    And Select first document
     And Verify next button and click
     And User selects and validates currencies are deliverable in pop-up
       | JPY |

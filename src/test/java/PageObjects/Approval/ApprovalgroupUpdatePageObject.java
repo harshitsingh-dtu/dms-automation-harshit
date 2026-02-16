@@ -53,6 +53,8 @@ public class ApprovalgroupUpdatePageObject extends PageObject {
     private WebElementFacade deleteIcon;
     @FindBy(xpath = "//button[normalize-space()='Yes']")
     private WebElementFacade yesButton;
+    @FindBy(xpath = "//button[normalize-space()='No']")
+    private WebElementFacade noButton;
 
     public void checkifonupdatescreen(){
         try {

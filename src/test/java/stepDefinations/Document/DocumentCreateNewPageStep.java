@@ -16,7 +16,6 @@ import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import javax.xml.crypto.Data;
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
@@ -1520,6 +1519,45 @@ public class DocumentCreateNewPageStep extends PageObject {
     @When("User validates Auth Scope Data in view as PDF for Non-Deliverable currencies")
     public void validateAuthScopeDataForNonDeliverableCurrencies (DataTable table) {
         Assert.assertTrue(documentCreateNewPageObject.validateAuthScopeDataForNonDeliverableCurrencies(table));
+    }
+
+    @Then("User clicks on Expand row Icon")
+    public void clickOnExpandButton() {
+        documentCreateNewPageObject.getExpandButton().click();
+    }
+    @Then("User will input Limit Value in Bulk Edit")
+    public void user_will_input_limit_value_BulkEdit(DataTable table) {
+        documentCreateNewPageObject.clickSelectLimitValueInBulkEdit(table);
+    }
+    @Then("User click on Approval Workflow for DN tab")
+    public void click_approval_workflow_tab_in_docs(){
+        withAction().pause(Duration.ofSeconds(7)).build().perform();
+        documentCreateNewPageObject.getApproval_Workflow_tab().click();
+    }
+
+    @Then("User is on document listing screen again")
+    public void navigate_to_doc_screen() {
+        documentCreateNewPageObject.getOnDocumentScreen();
+    }
+    @And("Click on Commit button of popup")
+    public void clickOnCommitButtonOfPopup() {
+        documentCreateNewPageObject.getPopup_Commit_btn().click();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+    }
+    @And("Clicks on Approve Button for approval Group")
+    public void clickOnApproveButton() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getApproveBtn_approvalGrp().click();
+    }
+    @And("Click on Approve button of popup")
+    public void clickOnApproveButtonOfPopup() {
+        documentCreateNewPageObject.getApproveButton().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+    @Then("User click on Approval Workflow in 4 Way")
+    public void click_approval_workflow_tab_in_4Way(){
+        withAction().pause(Duration.ofSeconds(7)).build().perform();
+        documentCreateNewPageObject.getApproval_Workflow_tab_4Way().click();
     }
     @When("User Validates Product group dropdown should not be there")
     public void validatePGDropDownIsNotThere () {
