@@ -132,7 +132,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade authTenorValue4W;
     @FindBy(xpath = "//input[@class='tenor-input error' and @type = 'text']")
     private WebElementFacade authTenorValue4Werror;
-    @FindBy(xpath = "(//div[@class='tenor-input']/span/div/input)[1]")
+    @FindBy(xpath = "//input[@class='accordion-input']")
     private WebElementFacade EditTenorValue;
     @FindBy(xpath = "//input[@class='accordion-input']")
     private WebElementFacade EditTenorValueonDF;
@@ -649,6 +649,14 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade ApproveBtn_approvalGrp;
     @FindBy(xpath = "//button[text()=\"Approval Workflow\"]")
     private WebElementFacade Approval_Workflow_tab_4Way;
+    @FindBy(xpath = "//button[contains(., 'Tenor Configuration')]")
+    private WebElementFacade TenorConfig;
+    @FindBy(xpath = "//button[text()='Save Tenor']")
+    private WebElementFacade SaveTenor;
+    @FindBy(xpath = "(//button[normalize-space()='Cancel'])[2]")
+    private WebElementFacade cancelButton_tenorConfig;
+    @FindBy(xpath = "//button[text()='clear all']")
+    private WebElementFacade clear_all_button;
 
 
     public void selectDates(DataTable dataTable){
@@ -2491,6 +2499,60 @@ public class DocumentCreateNewPageObject extends PageObject {
         catch (Exception e){
             log.error("Not able to reach the approval group screen -->"+e);
             Assert.fail();
+        }
+    }
+    public void selectTenorForProduct(String product, DataTable dataTable) {
+        List<List<String>> data = dataTable.asLists(String.class);
+        String tenorValue = data.get(0).get(0);
+        String tenorType = data.get(0).get(1);
+        try {
+            String rowXpath = "//div[contains(@class,'tenor-row')]" +
+                    "[.//text()[contains(translate(.,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'"
+                    + product.toLowerCase() + "')]]";
+            WebElementFacade row = find(By.xpath(rowXpath));
+            row.waitUntilVisible();
+            WebElementFacade valueInput =
+                    row.then(By.xpath(".//input[@name='tenorValue']"));
+            valueInput.waitUntilVisible().clear();
+            valueInput.type(tenorValue);
+            WebElementFacade dropdown =
+                    row.then(By.xpath(".//input[@placeholder='select']"));
+            dropdown.waitUntilClickable().click();
+            dropdown.type(tenorType);
+            withAction().sendKeys(Keys.ARROW_DOWN, Keys.ENTER).build().perform();
+        } catch (Exception e) {
+            log.error("Unable to select tenor for product --> " + e);
+            Assert.fail();
+        }
+    }
+    public void validateTenorAndAuthValue(DataTable dataTable) {
+        List<List<String>> data = dataTable.asLists(String.class);
+        String expectedTenorValue = data.get(0).get(0).trim();
+        String expectedAuthValue  = data.get(0).get(1).trim();
+        try {
+            WebElementFacade tenorValue = find(
+                    By.xpath("//input[@class='accordion-input']"));
+            tenorValue.waitUntilVisible();
+            String actualTenorValue = tenorValue.getAttribute("value").trim();
+            Assert.assertEquals(
+                    "Tenor value mismatch",
+                    expectedTenorValue,
+                    actualTenorValue
+            );
+            WebElementFacade authValue = find(
+                    By.xpath("//input[@class='accordion-input']" +
+                            "/following::input[@role='combobox'][1]")
+            );
+            authValue.waitUntilVisible();
+            String actualAuthValue = authValue.getAttribute("value").trim();
+            Assert.assertEquals(
+                    "Auth value mismatch",
+                    expectedAuthValue,
+                    actualAuthValue
+            );
+        } catch (Exception e) {
+            log.error("Validation failed --> " + e.getMessage());
+            Assert.fail("Exception while validating tenor and auth value");
         }
     }
 }

@@ -1498,4 +1498,32 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(7)).build().perform();
         documentCreateNewPageObject.getApproval_Workflow_tab_4Way().click();
     }
+    @Then("User click on Tenor Configuration")
+    public void user_click_tenor_config_button() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getTenorConfig().click();
+    }
+    @Then("user select tenor value and auth tenor for {string} product")
+    public void user_select_tenor_value_and_auth_tenor_for_product(String product, DataTable table) {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.selectTenorForProduct(product, table);
+    }
+    @Then("User click on save tenor button")
+    public void user_click_save_tenor_button() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getSaveTenor().click();
+    }
+    @Then("User will validate the tenor value and auth value")
+    public void user_will_validate_tenor_and_auth(DataTable table) {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.validateTenorAndAuthValue(table);
+    }
+    @Then("User clicks on Cancel button of tenor config popup")
+    public void user_clicks_cancel_on_tenor_popup (){
+        documentCreateNewPageObject.getCancelButton_tenorConfig().click();
+    }
+    @Then("User clicks on clear all button")
+    public void user_clicks_clear_all_button() {
+        documentCreateNewPageObject.getClear_all_button().click();
+    }
 }

@@ -1,0 +1,123 @@
+@TenorConfigurationDF @Regression @US=DMGS-7424
+
+Feature: To validate the Tenor configuration in DF
+
+  @TC=01 @TC=02 @TC=03 @TC=04 @TC=05 @TC=07 @TC=08
+  Scenario: To Check overall Tenor
+    Given User is on Document Framework Page
+    And Click on create New Document Framework button
+    Then User select acting as
+      | Acting As |
+      | PB        |
+    And User select the LEIs
+      | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB 1           | Koudenburg B.V.                       |
+    Then User clicks on Next button
+    Then User clicks on Auth Scope Tab
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+      | Asset Class | Product Family | Product |
+      | FX          | Cash           | Future  |
+    And Click on + Add currencies
+    And User selects and validates currencies are deliverable in pop-up
+      | JPY |
+    And click on the submit button on pop up screen
+    And User enables Tenor
+    * User will input Auth Tenor value
+      | Auth Value |
+      | 3          |
+    * User will select tenor in Auth Tenor
+      | Auth Tenor |
+      | Years      |
+    Then User clicks on Add Auth Line
+    Then User click on Tenor Configuration
+    Then user select tenor value and auth tenor for "FX Tenor" product
+      | 10 | Business Days |
+    Then User click on save tenor button
+    Then User validates the message
+      | Tenor changes as specified will be applied to the Authorisation Scope in the document. Please confirm? |
+    Then User clicks on confirm button
+    Then User will validate the tenor value and auth value
+      | 10 | Business Days |
+    Then User click on Tenor Configuration
+    Then user select tenor value and auth tenor for "Future" product
+      | 6 | Months |
+    Then user select tenor value and auth tenor for "Forward" product
+      | 6 | Months |
+    Then user select tenor value and auth tenor for "Swap" product
+      | 6 | Months |
+    Then User click on save tenor button
+    Then User validates the message
+      | Tenor changes as specified will be applied to the Authorisation Scope in the document. Please confirm? |
+    Then User clicks on confirm button
+    Then User will validate the tenor value and auth value
+      | 6 | Months |
+    Then User click on Tenor Configuration
+    Then user select tenor value and auth tenor for "Future" product
+      | 6 | Months |
+    Then user select tenor value and auth tenor for "Forward" product
+      | 1 | Years |
+    Then user select tenor value and auth tenor for "Swap" product
+      | 1 | Years |
+    Then User click on save tenor button
+    Then User validates the message
+      | Tenor changes as specified will be applied to the Authorisation Scope in the document. Please confirm? |
+    Then User clicks on confirm button
+    Then User will validate the tenor value and auth value
+      | 6 | Months |
+    Then User click on Tenor Configuration
+    Then user select tenor value and auth tenor for "FX Tenor" product
+      | 5 | Business Days |
+    Then User click on save tenor button
+    Then User validates the message
+      | Tenor changes as specified will be applied to the Authorisation Scope in the document. Please confirm? |
+    Then User clicks on confirm button
+    Then User will validate the tenor value and auth value
+      | 5 | Business Days |
+    Then User will edit Auth Tenor value
+      | 20 |
+    Then User will validate the tenor value and auth value
+      | 20 | Business Days |
+    Then User clicks on Save As Draft button
+    Then User click on Tenor Configuration
+    Then user select tenor value and auth tenor for "Future" product
+      | 1 | Calendar Days |
+    Then user select tenor value and auth tenor for "Future" product
+      | 1 | Business Days |
+    Then user select tenor value and auth tenor for "Future" product
+      | 1 | Months |
+    Then user select tenor value and auth tenor for "Future" product
+      | 1 | Years |
+    Then User clicks on clear all button
+    Then User clicks on Cancel button of tenor config popup
+    Then User clicks on Cancel button
+
+  @TC=06 @TC=11
+  Scenario: To check auth lines for the spot products
+    Given User is on Document Framework Page
+    And user will select Column Values on Document Framework screen
+      | Column Name      | value                                 |
+      | PB Name          | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB Name          | Koudenburg B.V.                       |
+      | Lifecycle status | Draft                                 |
+    Then User clicks on edit icon
+    Then User clicks on Auth Scope Tab
+    Then User deletes all the auth Lines
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+      | Asset Class | Product Family | Product |
+      | FX          | Cash           | Spot    |
+    And Click on + Add currencies
+    And User selects and validates currencies are deliverable in pop-up
+      | JPY |
+    And click on the submit button on pop up screen
+    And User enables Tenor
+    * User will input Auth Tenor value
+      | Auth Value |
+      | Spot-only  |
+    Then User clicks on Add Auth Line
+    Then User click on Tenor Configuration
+    Then user select tenor value and auth tenor for "FX Tenor" product
+      | 5 | Years |
+    Then User click on save tenor button
+    Then User validates the message
+      | Tenor changes as specified will be applied to the Authorisation Scope in the document. Please confirm? |
+    Then User clicks on confirm button
