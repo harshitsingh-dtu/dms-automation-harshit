@@ -65,6 +65,8 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade DF_Abbreviation_VersionID;
     @FindBy(xpath = "//table[@class='doc-table']//tbody//tr//td[3]//span")
     private WebElementFacade Life_cycle_status;
+    @FindBy(xpath = "//div[@class='flex align-center justify-center pointer sidebar-icon']")
+    private WebElementFacade menu_btn;
 
     @FindBy(xpath = "//*[text()='Associated Doc Count']")
     private WebElementFacade DF_AssociatedDocCount;
@@ -842,6 +844,26 @@ public class DocumentFrameworkPageObject extends PageObject {
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block:'center'});", element);
         element.waitUntilClickable();
         element.click();
+    }
+    public void navigateToDocumentFrameWorkScreen(){
+        try {
+            withAction().pause(Duration.ofSeconds(8)).build().perform();
+            menu_btn.waitUntilClickable().click();
+            if(Document_Framework_tab.isVisible()){
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                Document_Framework_tab.waitUntilClickable().click();
+            }
+            else {
+                document_tab.waitUntilVisible().click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                Document_Framework_tab.waitUntilClickable().click();
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
+            }
+        }
+        catch (Exception e){
+            log.error("Not able to reach the approval group screen -->"+e);
+            Assert.fail();
+        }
     }
 
 }

@@ -787,7 +787,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void submit_for_approval() {
         documentCreateNewPageObject.getSubmitForApprovalButton().waitUntilClickable();
         documentCreateNewPageObject.getSubmitForApprovalButton().click();
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     @Then("User clicks on submit for approval button for Edit Limit")
     public void submit_for_approval_for_edit_limit() {
@@ -1481,7 +1481,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     @And("Click on Commit button of popup")
     public void clickOnCommitButtonOfPopup() {
         documentCreateNewPageObject.getPopup_Commit_btn().click();
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     @And("Clicks on Approve Button for approval Group")
     public void clickOnApproveButton() {
