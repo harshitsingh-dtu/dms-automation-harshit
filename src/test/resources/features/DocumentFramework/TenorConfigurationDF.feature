@@ -100,6 +100,12 @@ Feature: To validate the Tenor configuration in DF
       | EB Name          | Koudenburg B.V.                       |
       | Lifecycle status | Draft                                 |
     Then User clicks on edit icon
+    Then User clicks on enforcement rules tab for DF
+    And User validates the enforcement screen
+    And User will select Enforcement rule for new document for amendment and for termination
+      | For new document | For amendment |
+      | Immediate        | Immediate     |
+    And User clicks on Save As Draft button
     Then User clicks on Auth Scope Tab
     Then User deletes all the auth Lines
     Then User Add Asset Class, Product Family, Product to the Auth Scope
@@ -110,14 +116,64 @@ Feature: To validate the Tenor configuration in DF
       | JPY |
     And click on the submit button on pop up screen
     And User enables Tenor
-    * User will input Auth Tenor value
-      | Auth Value |
-      | Spot-only  |
+    * User will select tenor in Auth Tenor
+      | Auth Tenor |
+      | Up-to-spot |
     Then User clicks on Add Auth Line
     Then User click on Tenor Configuration
+    Then user select tenor value and auth tenor for "Spot" product
+      | 1 | Spot-only |
+    Then User clicks on clear all button
+    Then user select tenor value and auth tenor for "Spot" product
+      | 1 | Up-to-spot |
+    Then User clicks on clear all button
     Then user select tenor value and auth tenor for "FX Tenor" product
       | 5 | Years |
     Then User click on save tenor button
     Then User validates the message
       | Tenor changes as specified will be applied to the Authorisation Scope in the document. Please confirm? |
     Then User clicks on confirm button
+    Then User will validate the tenor value
+      | Up-to-spot |
+    Then User deletes all the auth Lines
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+      | Asset Class | Product Family | Product |
+      | FX          | Cash           | Future  |
+    And Click on + Add currencies
+    And User selects and validates currencies are deliverable in pop-up
+      | JPY |
+    And click on the submit button on pop up screen
+    And User enables Tenor
+    * User will input Auth Tenor value
+      | Auth Value |
+      | 3          |
+    * User will select tenor in Auth Tenor
+      | Auth Tenor |
+      | Years      |
+    Then User clicks on Add Auth Line
+    Then User clicks on Next button
+    Then User will input Calculation Type
+      | Calculation Type |
+      | DSL              |
+    * User will input Netting Type
+      | Netting Type        |
+      | Gross excluding USD |
+    And User enter Bullion Trades in Limit Scope
+      | Include Metals |
+    Then User will input Delta
+      | Delta |
+      | No    |
+    Then User will input Product family
+      | Product Family |
+      | Cash           |
+    * User will input Exclude CLS from calculation
+      | Exclude CLS |
+      | No          |
+    Then User clicks on Add Limit button
+    And User clicks on Save As Draft button
+    Then User clicks on Preview & Submit tab
+
+    @TC=09
+    Scenario: To Check the exceeding tenor limit validation in DN
+      Given User is on Document Page
+      Then

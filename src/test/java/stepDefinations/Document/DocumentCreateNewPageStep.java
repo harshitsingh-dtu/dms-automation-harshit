@@ -1524,6 +1524,13 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User clicks on clear all button")
     public void user_clicks_clear_all_button() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         documentCreateNewPageObject.getClear_all_button().click();
     }
+    @Then("User will validate the tenor value")
+    public void user_will_validate_the_tenor_value(DataTable table) {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.validateTenorValueOnly(table);
+    }
+
 }

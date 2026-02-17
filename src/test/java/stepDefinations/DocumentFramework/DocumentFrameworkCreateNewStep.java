@@ -28,7 +28,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
 
     @Given("User is on Document Framework Page")
     public void user_is_on_document_Framework_page() {
-        withAction().pause(Duration.ofSeconds(10)).build().perform();
+        withAction().pause(Duration.ofSeconds(7)).build().perform();
         DocumentPageObject.clickMenuButton();
         DocumentFrameworkPageObject.getDocument_tab().click();
         DocumentFrameworkPageObject.getDocument_Framework_tab().click();

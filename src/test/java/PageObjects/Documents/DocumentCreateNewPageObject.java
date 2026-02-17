@@ -2555,4 +2555,23 @@ public class DocumentCreateNewPageObject extends PageObject {
             Assert.fail("Exception while validating tenor and auth value");
         }
     }
+    public void validateTenorValueOnly(DataTable dataTable) {
+        List<List<String>> data = dataTable.asLists(String.class);
+        String expectedTenorValue = data.get(0).get(0);
+        try {
+            WebElementFacade tenorValue =
+                    find(By.xpath("(//div[contains(@class,'tenor-input')]//input[@type='text'])[1]"));
+
+            tenorValue.waitUntilVisible();
+
+            String actualTenorValue = tenorValue.getAttribute("value").trim();
+
+            Assert.assertEquals("Tenor value mismatch",
+                    expectedTenorValue,
+                    actualTenorValue);
+        } catch (Exception e) {
+            Assert.fail("Unable to validate Tenor value: " + e.getMessage());
+        }
+    }
+
 }
