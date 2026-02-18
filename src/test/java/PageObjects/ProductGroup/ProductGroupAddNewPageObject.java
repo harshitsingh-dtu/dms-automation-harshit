@@ -365,7 +365,6 @@ public void DeleteAll_AuthLines() {
     for(WebElementFacade deleteButton : Delete_AuthLine)
     {
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", deleteButton);
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
         deleteButton.waitUntilClickable().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
