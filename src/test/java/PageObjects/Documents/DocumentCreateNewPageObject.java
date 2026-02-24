@@ -649,6 +649,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade ApproveBtn_approvalGrp;
     @FindBy(xpath = "//button[text()=\"Approval Workflow\"]")
     private WebElementFacade Approval_Workflow_tab_4Way;
+    @FindBy(xpath = "//div[text()='Prime Broker - 1']/following-sibling::*[local-name()='svg']")
+    private WebElementFacade removeApprover;
 
 
     public void selectDates(DataTable dataTable){
@@ -2493,4 +2495,59 @@ public class DocumentCreateNewPageObject extends PageObject {
             Assert.fail();
         }
     }
+    public void enterManualPDFApprovalEmail(DataTable dataTable) {
+        String emailValue = dataTable.asList().get(0);
+        WebElementFacade emailField = manualPdfEmailField();
+        emailField.waitUntilVisible();
+        emailField.clear();
+        emailField.sendKeys(emailValue);
+        emailField.sendKeys(Keys.TAB);
+        System.out.println("Entered email: " + emailValue);
+    }
+
+
+
+    public void validateEmailId(DataTable dataTable) {
+        String expectedEmail = dataTable.asList().get(0);
+        String actualEmail = getDriver().findElement(By.xpath("//input[@placeholder='Enter Manual PDF approval email']"))
+                .getAttribute("value");
+        if (actualEmail.equals(expectedEmail)) {
+            System.out.println("Validation Successful: Expected " + expectedEmail + " and found " + actualEmail);
+        } else {
+            throw new AssertionError("Validation Failed! Expected: " + expectedEmail + " but found: " + actualEmail);
+        }
+    }
+
+    public void validateEmptyInputBox() {
+        String actualValue = getDriver().findElement(By.xpath("//input[@placeholder='Enter Manual PDF approval email']"))
+                .getAttribute("value");
+        if (actualValue == null || actualValue.isEmpty()) {
+            System.out.println("Validation Successful: The input box is empty.");
+        } else {
+            throw new AssertionError("Validation Failed! Expected empty box but found: " + actualValue);
+        }
+    }
+    public void removeEmailId() {
+        WebElementFacade emailField = manualPdfEmailField();
+        emailField.waitUntilVisible();
+        emailField.clear();
+        emailField.sendKeys(Keys.BACK_SPACE);
+        System.out.println("Email field cleared successfully.");
+    }
+
+
+    public void validateEmailOnPreview(DataTable dataTable) {
+        String expectedEmail = dataTable.asList().get(0);
+        String xpath = "//div[text()='Manual PDF Approval Email']/following-sibling::div[@class='gt-field2']";
+        String actualEmail = getDriver().findElement(By.xpath(xpath)).getText();
+        if (actualEmail.trim().equals(expectedEmail.trim())) {
+            System.out.println("Preview Validation Successful: " + actualEmail);
+        } else {
+            throw new AssertionError("Preview Validation Failed! Expected: " + expectedEmail + " but found: " + actualEmail);
+        }
+    }
+    private WebElementFacade manualPdfEmailField() {
+        return find(By.cssSelector("input[placeholder='Enter Manual PDF approval email']"));
+    }
+
 }

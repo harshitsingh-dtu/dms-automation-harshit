@@ -126,7 +126,7 @@ public class DMS_1523Step extends PageObject {
     public void User_will_click_on_submit() {
         Assert.assertTrue(dms1523PageObject.getSubmit_btn().isEnabled());
         dms1523PageObject.getSubmit_btn().click();
-        withAction().pause(Duration.ofSeconds(7)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
     @And("User should get the notification that group mapping already exist")
     public void User_should_get_the_notification_that_group_mapping_already_exist() {
