@@ -141,10 +141,7 @@ Feature: Validate the Draft 4Way Auth lines with FX cash Spot Tenor values
       |Document Status               |Draft                                    |
     Then User clicks on edit icon
     And User clicks on Auth Scope Tab
-    Then User deletes all the auth Lines
-    And User clicks on Save As Draft button
-    Then User validates the message
-      |Auth scope saved successfully|
+    Then User deletes all the auth Lines if available
     * User will select all the visible Auth Product Groups
       | Auth Product Group     |
       | Test_Automation_7478   |
@@ -156,13 +153,34 @@ Feature: Validate the Draft 4Way Auth lines with FX cash Spot Tenor values
       | Auth Tenor |
       | Years      |
     And User clicks on Add Auth Line
-    Then User clicks on Expand Icon
+    Then User waits for 2 seconds
+    Then User clicks on Expand Icon for "FX Vanilla Options Vanilla Option" for 4Way
     Then User validates the below attribute is selected
       |Attributes     |
       |Deliverable    |
       |Non Deliverable|
+    Then User validates the below attribute is NOT selected
+      |Attributes     |
       |Call           |
+      |Put            |
+    Then User clicks on Expand Icon for "FX Vanilla Options Vanilla Option" for 4Way
+    Then User clicks on Expand Icon for "FX Exotic Options Single Barrier Digital" for 4Way
+    Then User validates the below attribute is NOT selected
+      |Attributes     |
+      |Call           |
+      |Put            |
       |Up             |
+      |Down           |
+    Then User clicks on Expand Icon for "FX Exotic Options Single Barrier Digital" for 4Way
+    Then User clicks on Expand Icon for "FX Exotic Options One touch" for 4Way
+    Then User validates the below attribute is selected
+      |Attributes         |
+      |Up                 |
+      |Down               |
+      |Call               |
+      |No Barrier         |
+      |Knock-Out          |
+      |Reverse-Knock-Out  |
 
   @DMGS-7478 @TC=02 @TC=03 @TC=06 @TC=09
   Scenario: Verify the Product group's selection limit

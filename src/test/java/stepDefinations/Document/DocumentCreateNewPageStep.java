@@ -655,6 +655,27 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_click_Expand_Icon() {
         documentCreateNewPageObject.clickOnExpandIcon();
     }
+    @Then("User clicks on Expand Icon for \"([^\"]*)\"$")
+    public void user_click_Expand_Icon_ForAuthLines(String AuthLine) {
+        documentCreateNewPageObject.clickOnExpandIconForAuthLine(AuthLine);
+    }
+    @Then("User clicks on Expand Icon for \"([^\"]*)\" for 4Way$")
+    public void user_click_Expand_Icon_ForAuthLinesfor4way(String AuthLine) {
+        documentCreateNewPageObject.clickOnExpandIconForAuthLineFor4Way(AuthLine);
+    }
+    @Then("User selects the Touch direction for \"([^\"]*)\"$")
+    public void user_selectTouchDirection_ForAuthLines(String AuthLine , DataTable table) {
+        documentCreateNewPageObject.selectTouchdirection(AuthLine, table);
+    }
+    @Then("User selects the Contract type Input for \"([^\"]*)\"$")
+    public void user_selectContractType_ForAuthLines(String AuthLine , DataTable table) {
+        documentCreateNewPageObject.selectContractType(AuthLine, table);
+    }
+    @Then("User selects Barrier Type for \"([^\"]*)\"$")
+    public void select_Barrier_type(String AuthLine ,DataTable table) {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.select_barrierType(AuthLine, table);
+    }
     @Then("User clicks on one Expand Icon and validates it")
     public void user_click_one_Expand_Icon() {
         documentCreateNewPageObject.clickOnOneExpandIcon();
@@ -1572,6 +1593,10 @@ public class DocumentCreateNewPageStep extends PageObject {
     @When("User validates the below attribute is selected")
     public void validate_attribute_isSelected(DataTable attribute) {
        Assert.assertTrue(documentCreateNewPageObject.validateAttributeIsSelected(attribute));
+    }
+    @When("User validates the below attribute is NOT selected")
+    public void validate_attribute_isNOTSelected(DataTable attribute) {
+        Assert.assertFalse(documentCreateNewPageObject.validateAttributeIsNOTSelected(attribute));
     }
     @When("User gets the view details error")
     public void validate_viewDetails() {

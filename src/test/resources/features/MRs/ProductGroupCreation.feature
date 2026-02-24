@@ -32,12 +32,15 @@ Feature: Creating Product group for DMGS-7478
       | Product                    |
       | Single Barrier Digital    |
     Then Click on Add Product Line
-    Then Clicks on ExpandAll button
+    Then User clicks on Expand Icon for "FX Vanilla Options Vanilla Option"
     Then User selects the Settlement type
       |Non Deliverable|
-    Then User selects the Touch direction
+    Then User clicks on Expand Icon for "FX Vanilla Options Vanilla Option"
+    Then User clicks on Expand Icon for "FX Exotic Options Single Barrier Digital"
+    Then User selects the Touch direction for "FX Exotic Options Single Barrier Digital"
       | Touch Direction |
       | Up              |
+    Then User clicks on Expand Icon for "FX Exotic Options Single Barrier Digital"
     Then Select asset class in Auth Products
       | Asset Class |
       | FX          |
@@ -48,6 +51,27 @@ Feature: Creating Product group for DMGS-7478
       | Product                      |
       | Bullion Vanilla Options      |
     Then Click on Add Product Line
+    Then Select asset class in Auth Products
+      | Asset Class |
+      | FX          |
+    Then Select product family in Auth Products
+      | Product Family      |
+      | Exotic Options      |
+    And Select product in Auth Product
+      | Product         |
+      | One Touch       |
+    Then Click on Add Product Line
+    Then User clicks on Expand Icon for "FX Exotic Options One Touch"
+    Then User selects the Touch direction for "FX Exotic Options One Touch"
+      | Touch Direction |
+      | Up              |
+    Then User selects the Contract type Input for "FX Exotic Options One Touch"
+      | Contract Type |
+      | Call          |
+    Then User selects Barrier Type for "FX Exotic Options One Touch"
+      |Barrier Type|
+      |No Barrier  |
+      |Knock-Out   |
     And Click on Submit
     And verifies the Product Group created notification pop up
     And verifies the Product Group
@@ -81,12 +105,18 @@ Feature: Creating Product group for DMGS-7478
       | Product                    |
       | Single Barrier Digital    |
     Then Click on Add Product Line
-    Then Clicks on ExpandAll button
+    Then User clicks on Expand Icon for "FX Vanilla Options Vanilla Option"
     Then User selects the Settlement type
       |Deliverable      |
-    Then User selects the Contract type Input
+    Then User selects the Contract type Input for "FX Vanilla Options Vanilla Option"
       | Contract Type |
       | Call          |
+    Then User clicks on Expand Icon for "FX Vanilla Options Vanilla Option"
+    Then User clicks on Expand Icon for "FX Exotic Options Single Barrier Digital"
+    Then User selects the Contract type Input for "FX Exotic Options Single Barrier Digital"
+      | Contract Type |
+      | Call          |
+    Then User clicks on Expand Icon for "FX Exotic Options Single Barrier Digital"
     Then Select asset class in Auth Products
       | Asset Class |
       | FX          |
@@ -97,6 +127,26 @@ Feature: Creating Product group for DMGS-7478
       | Product     |
       | Future      |
     Then Click on Add Product Line
+    Then Select asset class in Auth Products
+      | Asset Class |
+      | FX          |
+    Then Select product family in Auth Products
+      | Product Family      |
+      | Exotic Options      |
+    And Select product in Auth Product
+      | Product         |
+      | One Touch       |
+    Then Click on Add Product Line
+    Then User clicks on Expand Icon for "FX Exotic Options One Touch"
+    Then User selects the Touch direction for "FX Exotic Options One Touch"
+      | Touch Direction |
+      | Down            |
+    Then User selects the Contract type Input for "FX Exotic Options One Touch"
+      | Contract Type |
+      | Call          |
+    Then User selects Barrier Type for "FX Exotic Options One Touch"
+      |Barrier Type       |
+      |Reverse-Knock-Out  |
     And Click on Submit
     And verifies the Product Group created notification pop up
     And verifies the Product Group

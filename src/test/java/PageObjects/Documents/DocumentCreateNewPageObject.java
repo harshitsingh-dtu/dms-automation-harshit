@@ -671,7 +671,6 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade USP_Rider_Date_Selection;
 
 
-
     public void selectDates(DataTable dataTable){
         List<Map<String, String>> rows = dataTable.asMaps(String.class, String.class);
         for (Map<String, String> columns : rows) {
@@ -1521,6 +1520,20 @@ public class DocumentCreateNewPageObject extends PageObject {
         act.pause(Duration.ofSeconds(1)).build().perform();
         ExpandAuthLine.get(0).click();
 //        ExpandAuthLine.get(1).click();
+    }
+    public void clickOnExpandIconForAuthLine(String AuthLine){
+        WebElement AuthLineExpandIcon = getDriver().findElement(By.xpath("//span[translate(normalize-space(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '"+AuthLine.toLowerCase()+"']//../../../following-sibling::div//*[local-name()='svg']"));
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",AuthLineExpandIcon);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        AuthLineExpandIcon.click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+    public void clickOnExpandIconForAuthLineFor4Way(String AuthLine){
+        WebElement AuthLineExpandIcon = getDriver().findElement(By.xpath("//span[translate(normalize-space(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '"+AuthLine.toLowerCase()+"']/ancestor::div[@class='accordion-summary']/parent::div/following-sibling::div//*[local-name()='svg']"));
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",AuthLineExpandIcon);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        AuthLineExpandIcon.click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
     public void clickOnOneExpandIcon(){
         ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
@@ -2558,6 +2571,19 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
         return tenorRow;
     }
+    public boolean validateAttributeIsNOTSelected(DataTable table) {
+        boolean tenorRow = true;
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> selectedAttribute : data) {
+
+            WebElement attribute = getDriver().findElement(By.xpath("//*[text()='"+selectedAttribute.get("Attributes")+"']//input"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",attribute);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+            tenorRow= attribute.isSelected();
+        }
+        return tenorRow;
+    }
     public void clickSelectLimitValueInBulkEdit(DataTable LimitValue){
         List<Map<String, String>> data = LimitValue.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -2589,6 +2615,46 @@ public class DocumentCreateNewPageObject extends PageObject {
         catch (Exception e){
             log.error("Not able to reach the approval group screen -->"+e);
             Assert.fail();
+        }
+    }
+    public void selectTouchdirection(String AuthLine, DataTable dataTable) {
+        Map<String, String> data = dataTable.asMaps(String.class, String.class).get(0);
+        String direction = data.get("Touch Direction").trim();
+        WebElement UpDirection = getDriver().findElement(By.xpath("//span[normalize-space()='"+AuthLine+"']//ancestor::div[@role='button']/following-sibling::div//label[contains(.,'Up')]//input[@name='checkbox']"));
+        WebElement DownDirection = getDriver().findElement(By.xpath("//span[normalize-space()='"+AuthLine+"']//ancestor::div[@role='button']/following-sibling::div//label[contains(text(), 'Down')]/input[@name='checkbox']"));
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",UpDirection);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        if (direction.equalsIgnoreCase("Up"))
+        {
+            UpDirection.click();
+        }
+        else {
+            DownDirection.click();
+        }
+    }
+    public void selectContractType(String AuthLine, DataTable dataTable) {
+        Map<String, String> data = dataTable.asMaps(String.class, String.class).get(0);
+        String direction = data.get("Contract Type").trim();
+        WebElement CallContract = getDriver().findElement(By.xpath("//span[normalize-space()='"+AuthLine+"']//ancestor::div[@role='button']/following-sibling::div//label[contains(.,'Call')]//input[@name='checkbox']"));
+        WebElement PutContract = getDriver().findElement(By.xpath("//span[normalize-space()='"+AuthLine+"']//ancestor::div[@role='button']/following-sibling::div//label[contains(text(), 'Put')]/input[@name='checkbox']"));
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",CallContract);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        if (direction.equalsIgnoreCase("Call"))
+        {
+            CallContract.click();
+        }
+        else {
+            PutContract.click();
+        }
+    }
+    public void select_barrierType(String AuthLine, DataTable dataTable) {
+        List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> dataTable_map : data) {
+            String BarrierType = dataTable_map.get("Barrier Type").trim();
+            WebElement element = getDriver().findElement(By.xpath("//span[normalize-space()='"+AuthLine+"']//ancestor::div[@role='button']/following-sibling::div//label[normalize-space()='"+BarrierType+"']//input[@name='checkbox']"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block:'center'});", element);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            element.click();
         }
     }
 }

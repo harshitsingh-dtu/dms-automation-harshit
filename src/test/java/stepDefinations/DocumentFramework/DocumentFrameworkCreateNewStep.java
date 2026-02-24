@@ -650,27 +650,28 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     }
     @Then("User selects the Touch direction")
     public void select_touch_direction(DataTable table) {
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         DocumentFrameworkPageObject.handleTouchDirection(table);
     }
 
     @Then("User Deselects the Touch direction")
     public void deselect_touch_direction(DataTable table) {
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         DocumentFrameworkPageObject.handleTouchDirection(table);
     }
 
     @Then("User selects the Contract type Input")
     public void select_contract_type(DataTable table) {
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         DocumentFrameworkPageObject.handleContractType(table);
     }
 
     @Then("User Deselects the Contract type")
     public void deselect_contract_type(DataTable table) {
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         DocumentFrameworkPageObject.handleContractType(table);
     }
+
     @Then("User clicks on Approval Workflow for DN")
     public void User_Click_On_Approval_Workflow_EDN() {
         withAction().pause(Duration.ofSeconds(4)).build().perform();
