@@ -987,31 +987,26 @@ public class DocumentCreateNewPageObject extends PageObject {
                             selectPB1.waitUntilVisible();
                             act.moveToElement(selectPB1).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
                             act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(2)).build().perform();
-//                            withAction().pause(Duration.ofSeconds(1)).build().perform();
                             act.sendKeys(Keys.RETURN).build().perform();
                             break;
                         case "Prime Broker 2":
                             act.moveToElement(selectPB2).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
                             act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(2)).build().perform();
-//                            withAction().pause(Duration.ofSeconds(5)).build().perform();
                             act.sendKeys(Keys.RETURN).build().perform();
                             break;
                         case "Client 1":
                             act.moveToElement(selectClient1).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
                             act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(2)).build().perform();
-//                            withAction().pause(Duration.ofSeconds(3)).build().perform();
                             act.sendKeys(Keys.RETURN).build().perform();
                             break;
                         case "Client 2":
                             act.moveToElement(selectClient2).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
                             act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(2)).build().perform();
-//                            withAction().pause(Duration.ofSeconds(5)).build().perform();
                             act.sendKeys(Keys.RETURN).build().perform();
                             break;
                         case "EB 1":
                             act.moveToElement(selectEB).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
                             act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(2)).build().perform();
-//                            withAction().pause(Duration.ofSeconds(5)).build().perform();
                             act.sendKeys(Keys.RETURN).build().perform();
                             break;
                     }
