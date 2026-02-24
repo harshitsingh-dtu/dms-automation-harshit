@@ -1,4 +1,4 @@
-@DFDNEmailIntegration @US=DMGS-7752 @Regression
+@DFDNEmailIntegration @US=DMGS-7752
 
 Feature: To validate email in General Terms tab of DF synced with Dn
 
