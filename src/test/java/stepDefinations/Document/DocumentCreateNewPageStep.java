@@ -854,7 +854,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void submit_for_approval() {
         documentCreateNewPageObject.getSubmitForApprovalButton().waitUntilClickable();
         documentCreateNewPageObject.getSubmitForApprovalButton().click();
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     @Then("User clicks on submit for approval button for Edit Limit")
     public void submit_for_approval_for_edit_limit() {
@@ -1563,7 +1563,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     @And("Click on Commit button of popup")
     public void clickOnCommitButtonOfPopup() {
         documentCreateNewPageObject.getPopup_Commit_btn().click();
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     @And("Clicks on Approve Button for approval Group")
     public void clickOnApproveButton() {
@@ -1628,4 +1628,40 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.getUSP_Rider_Date_Selection().click();
     }
 
+    @Then("User will input email Id")
+    public void user_will_input_email_id(DataTable dataTable) {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        documentCreateNewPageObject.enterManualPDFApprovalEmail(dataTable);
+    }
+    @Then("User validate the email id")
+    public void user_validate_the_email_id(DataTable dataTable) {
+        documentCreateNewPageObject.validateEmailId(dataTable);
+    }
+    @Then("User will validate empty input box")
+    public void user_will_validate_empty_input_box() {
+        documentCreateNewPageObject.validateEmptyInputBox();
+    }
+    @Then("User removes the email")
+    public void user_removes_the_email() {
+        documentCreateNewPageObject.removeEmailId();
+    }
+    @Then("User click on copy button")
+    public void click_copy_button() {
+        documentCreateNewPageObject.getCopy_icon().click();
+    }
+    @Then("User validates the email on preview")
+    public void user_validates_the_email_on_preview(DataTable dataTable) {
+        documentCreateNewPageObject.validateEmailOnPreview(dataTable);
+    }
+    @Then("User remove the approver")
+    public void remove_approver_from_workflow(){
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        documentCreateNewPageObject.getRemoveApprover().click();
+    }
+    @Then("User clicks on Submit button for Scope Change Preview")
+    public void user_scope_Change_Preview_document() {
+        documentCreateNewPageObject.getSubmitforScopeChangePreview().waitUntilVisible();
+        documentCreateNewPageObject.getSubmitforScopeChangePreview().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+    }
 }
