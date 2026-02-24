@@ -191,6 +191,8 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade EditPopUp;
     @FindBy(xpath = "//div[text()='Copy Document Framework']")
     private WebElementFacade Copy_DF;
+    @FindBy(xpath = "//div[@class='card']/*[name()='svg']")
+    private WebElementFacade Delete_ApprovalWorkflow;
 
     @FindBy(xpath = "//label[@for='Immediate2']")
     private WebElementFacade forAmendment_immediateRadio;
@@ -833,6 +835,8 @@ public class DocumentFrameworkPageObject extends PageObject {
     public void handleContractType(DataTable dataTable) {
         Map<String, String> data = dataTable.asMaps(String.class, String.class).get(0);
         String contractType = data.get("Contract Type").trim();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block:'center'});", ContractType_Put);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         WebElementFacade element = contractType.equalsIgnoreCase("Put")
                         ? getContractType_Put()
                         : getContractType_Call();

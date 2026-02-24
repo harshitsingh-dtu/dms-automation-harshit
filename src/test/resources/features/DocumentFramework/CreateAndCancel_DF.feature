@@ -1,10 +1,10 @@
 @DocumentFramework @Regression
-@CreateAndCancelDF @US=DMGS-3210
+@CreateAndCancelDF @US=DMGS-3210 @US=DMGS-3690
 
 Feature: Workflow for Create and Cancel Document FrameWork
 
-  @TC=6737 @TC=6738 @TC=6739
-  Scenario: Verify the screen of Approval workflow for DN
+  @TC=6737 @TC=6738 @TC=6739 @US=DMGS-3690 @TC_01
+  Scenario: Verify the screen of Approval workflow for DF
     Given User is on Document Framework Page
 #    And User select the LEIs
 #      | Prime Broker 1   |  3G Fund, L.P.                          |

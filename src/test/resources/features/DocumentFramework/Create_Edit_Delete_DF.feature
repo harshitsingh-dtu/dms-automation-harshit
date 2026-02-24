@@ -137,7 +137,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
       | PB        |
     And User select the LEIs
       |Prime Broker 1      |OSTTRA INDIA SERVICES PRIVATE LIMITED   |
-      |EB 1       |Enbridge Supplemental Pension Plan  |
+      |EB 1                |Enbridge Supplemental Pension Plan      |
     Then User clicks on Next button
     Then User clicks on Cancel button
     And user will select Column Values on Document Framework screen

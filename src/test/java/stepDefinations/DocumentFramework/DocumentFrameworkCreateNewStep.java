@@ -157,10 +157,15 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     public void User_will_Drag_participants_and_arrange_them_in_approval_sequence_correspondence_to_their_document_action(DataTable dataTable) {
         DocumentFrameworkPageObject.drapanddropforapprovalworkflow(dataTable);
     }
+    @And("User deletes the data from approval workflow")
+    public void User_Deletes_theData() {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",DocumentFrameworkPageObject.getDelete_ApprovalWorkflow());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        DocumentFrameworkPageObject.getDelete_ApprovalWorkflow().click();
+    }
 
     @And("User validates the message")
     public void Validate_Error_Message(String errMessage) {
-//        withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.ValidateErrorMessage(errMessage));
     }
 
@@ -636,26 +641,34 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     }
     @Then("User selects the Touch direction")
     public void select_touch_direction(DataTable table) {
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         DocumentFrameworkPageObject.handleTouchDirection(table);
     }
 
     @Then("User Deselects the Touch direction")
     public void deselect_touch_direction(DataTable table) {
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         DocumentFrameworkPageObject.handleTouchDirection(table);
     }
 
     @Then("User selects the Contract type Input")
     public void select_contract_type(DataTable table) {
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         DocumentFrameworkPageObject.handleContractType(table);
     }
 
     @Then("User Deselects the Contract type")
     public void deselect_contract_type(DataTable table) {
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         DocumentFrameworkPageObject.handleContractType(table);
+    }
+
+    @Then("User clicks on Approval Workflow for DN")
+    public void User_Click_On_Approval_Workflow_EDN() {
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",DocumentFrameworkPageObject.getApproval_Workflow_DN());
+        DocumentFrameworkPageObject.getApproval_Workflow_DN().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
 }
 

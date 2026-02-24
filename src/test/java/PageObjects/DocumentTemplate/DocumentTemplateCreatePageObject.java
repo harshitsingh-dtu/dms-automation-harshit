@@ -347,16 +347,16 @@ public class DocumentTemplateCreatePageObject extends PageObject {
 
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         //Scroll the page to bottom
-        getJavascriptExecutorFacade().executeScript("window.scrollBy(0,150)");
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",Ck_editor);
         Ck_editor.waitUntilClickable().click();
         Ck_editor.sendKeys("Hello");
         Ck_editor.sendKeys(Keys.CONTROL, "a", Keys.DELETE);
         Ck_editor.sendKeys(dataTable.get("Content"));
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
-    public boolean validateDocumentTerms() {
+    public boolean validateDocumentTerms(String DocumentTerms) {
             String inputText = documentTermText.getText();
-            if(inputText.contains("Do not edit this")){
+            if(inputText.contains(DocumentTerms)){
                 next_btn.waitUntilClickable().click();
                 return true;
             }

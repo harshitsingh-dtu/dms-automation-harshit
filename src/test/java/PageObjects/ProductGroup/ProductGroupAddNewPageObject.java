@@ -370,6 +370,17 @@ public void DeleteAll_AuthLines() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 }
+    public void DeleteAll_AuthLines_IfAvailable(){
+        Iterator<WebElementFacade> itr = Delete_AuthLine.iterator();
+        if(!Delete_AuthLine.isEmpty()){
+            while(itr.hasNext()){
+                WebElement instance = itr.next();
+                instance.click();
+            }
+        }else{
+            log.info("No document is available with the above values.");
+        }
+    }
 public void DeleteAll_AuthLinesInRemoveProducts() {
     for(WebElementFacade deleteButton : Delete_AuthLine)
     {

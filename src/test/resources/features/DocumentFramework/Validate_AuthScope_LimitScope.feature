@@ -11,8 +11,8 @@ Feature: Validate Auth Scope Tab and Limit Scope tabs Document Framework
       | Acting As |
       | PB        |
     And User select the LEIs
-      | Prime Broker 1   |  OSTTRA INDIA SERVICES PRIVATE LIMITED                |
-      | EB 1             |  1355 STORM PARKWAY LLC   |
+      | Prime Broker 1   |  OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB 1             |  1355 STORM PARKWAY LLC                |
     Then User clicks on Next button
     Then User clicks on Auth Scope Tab
   And User enables Tenor

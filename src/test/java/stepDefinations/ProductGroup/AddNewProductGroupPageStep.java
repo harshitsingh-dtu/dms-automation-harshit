@@ -198,6 +198,11 @@ public class AddNewProductGroupPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         productGroupAddNewPageObject.DeleteAll_AuthLines();
     }
+    @Then("User deletes all the auth Lines if available")
+    public void delete_AuthLines_IfAvailable() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        productGroupAddNewPageObject.DeleteAll_AuthLines_IfAvailable();
+    }
     @Then("User deletes all the auth Lines in Remove Products action")
     public void delete_AllAuthLines() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();

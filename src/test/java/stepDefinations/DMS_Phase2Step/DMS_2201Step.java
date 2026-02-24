@@ -19,10 +19,7 @@ public class DMS_2201Step extends PageObject {
 
     DMS_2201PageObject dms2201PageObject;
 
-    @And("User will also be able to see USP Rider tab on the create document screen")
-    public void User_will_also_be_able_to_see_USP_Rider_tab_on_the_create_document_screen(){
-        Assert.assertTrue(dms2201PageObject.getUSPRider_tab().isVisible());
-    }
+
     @And("User will click on create new on USP Rider tab if visible")
     public void User_will_click_on_create_new_on_USP_Rider_tab_if_visible(){
         dms2201PageObject.clickCreateNewUspButton_andCreateIfNotCreated();
@@ -71,10 +68,7 @@ public class DMS_2201Step extends PageObject {
     public void User_will_click_on_USP_Rider_tab_under_preview_and_submit_section(){
         dms2201PageObject.getUSPRiderTab_previewSubmit().click();
     }
-    @And("Validate information present on USP Rider under preview and submit section and USP Rider tab should match")
-    public void Validate_information_present_on_USP_Rider_under_preview_and_submit_section_and_USP_Rider_tab_should_match(){
-        dms2201PageObject.validateInfo_BothUSPRiderTab();
-    }
+
     @Then("Corresponding information of USP Rider should be visible on preview and submit screen")
     public void Corresponding_information_of_USP_Rider_should_be_visible_on_preview_and_submit_screen(){
         Assert.assertTrue(dms2201PageObject.getPrimeBrokerName_UspPreviewSubmit().isVisible());
@@ -88,11 +82,7 @@ public class DMS_2201Step extends PageObject {
     public void Click_on_view_as_PDF_button_on_preview_and_submit_screen(){
         dms2201PageObject.getViewAsPDFButton_PreviewSubmitScreen().click();
     }
-    @And("User will click on USP Rider tab on document screen")
-    public void User_will_click_on_USP_Rider_tab_on_document_screen(){
-        dms2201PageObject.getUSPRider_tab().click();
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
-    }
+
     @Then("Corresponding information of USP Rider should be visible on view as PDF screen")
     public void Corresponding_information_of_USP_Rider_should_be_visible_on_view_as_PDF_screen(){
         JavascriptExecutor js = (JavascriptExecutor) getDriver();

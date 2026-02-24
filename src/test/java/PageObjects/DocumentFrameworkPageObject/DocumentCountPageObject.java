@@ -92,8 +92,6 @@ public class DocumentCountPageObject extends PageObject {
     private WebElementFacade DF_Client_Preview;
     @FindBy(xpath = "//*[text()='Approval Workflow for Document Framework']")
     private WebElementFacade ApprovalWF_for_DF_Preview;
-    @FindBy(xpath = "//*[text()='Approval Workflow for DN']")
-    private WebElementFacade ApprovalWF_for_DN_Preview;
     @FindBy(xpath = "//*[text()='Enforcement Rules for DN']")
     private WebElementFacade EnforcementRule_for_DN_Preview;
     @FindBy(xpath = "//*[text()='General Terms']")
@@ -159,14 +157,6 @@ public class DocumentCountPageObject extends PageObject {
     private WebElementFacade lifecyclestatus;
     @FindBy(xpath = "//button[text()='Cancel']")
     private WebElementFacade cancelButton;
-
-
-
-
-
-
-
-
 
     public void userClicksOnDocCount() {
        Assert.assertTrue(doccounthyperlink.isEnabled());
