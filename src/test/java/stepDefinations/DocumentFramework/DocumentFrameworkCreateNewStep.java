@@ -28,12 +28,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
 
     @Given("User is on Document Framework Page")
     public void user_is_on_document_Framework_page() {
-        withAction().pause(Duration.ofSeconds(7)).build().perform();
-        DocumentPageObject.clickMenuButton();
-        DocumentFrameworkPageObject.getDocument_tab().click();
-        DocumentFrameworkPageObject.getDocument_Framework_tab().click();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-        Assert.assertTrue(DocumentFrameworkPageObject.getDocument_Framework_Page().isDisplayed());
+        DocumentFrameworkPageObject.navigateToDocumentFrameWorkScreen();
     }
     @And("User validates DocType column is removed from DF Dashboard")
     public void Validate_Doc_Type_Column_Removal_DF_Dashboard() {
