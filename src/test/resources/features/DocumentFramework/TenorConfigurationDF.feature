@@ -91,7 +91,7 @@ Feature: To validate the Tenor configuration in DF
     Then User clicks on Cancel button
     Then User clicks on Yes button
 
-  @AdditionalChecksInAuthLine
+  @AdditionalChecksInAuthLine @TC=02
   Scenario: To validate the auth lines with different products as well in DF
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
@@ -267,6 +267,8 @@ Feature: To validate the Tenor configuration in DF
       | 6 | Years |
     Then User click on save tenor button
     Then User clicks on confirm button
+    Then User will validate the tenor value and auth value
+      | 6 | Years |
     Then User clicks on Next button
     Then User will input Calculation Type
       | Calculation Type |
