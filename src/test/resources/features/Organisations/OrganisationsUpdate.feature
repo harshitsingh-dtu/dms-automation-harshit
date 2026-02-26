@@ -5,26 +5,26 @@ Feature: Organization Management Functionality
   @TC-1645
   Scenario: User is able to change online to lite
     Given User is on the organization update screen
-      |listing screen search lei|
-      |BNP PARIBAS|
+      | listing screen search lei |
+      | BNP PARIBAS               |
     When User searches for the LEI in the search bar
-      |update screen search lei|
-      |BNP PARIBAS|
+      | update screen search lei |
+      | BNP PARIBAS              |
     Then User is able to change the status of org type from online to lite
-      |Org type|
-      |PB|
+      | Org type |
+      | PB       |
 
   @TC-1652
   Scenario: User is able to change lite to online
     Given User is on the organization update screen
-      |listing screen search lei|
-      |BNP PARIBAS|
+      | listing screen search lei |
+      | BNP PARIBAS               |
     When User searches for the LEI in the search bar
-      |update screen search lei|
-      |BNP PARIBAS|
+      | update screen search lei |
+      | BNP PARIBAS              |
     Then User is able to change the status of org type from lite to online
-      |Org type|
-      |PB|
+      | Org type |
+      | PB       |
 
   @TC-1619 @TC-7573
   Scenario: User is able to see all the elements on the Organization Update screen
@@ -36,6 +36,12 @@ Feature: Organization Management Functionality
     And User should be able to see cancel button
     And User should be able to see submit button
 
+#  @TC-6670
+#  Scenario: To check whether the neutral button is clickable or not
+#    Given User will reach the Organization section
+#      | listing screen search lei |
+#      | 07 GALOIS                 |
+#    Then User validates the neutral button is clickable
 
 
 
