@@ -124,17 +124,15 @@ public class Hooks extends PageObject {
                     withAction().pause(Duration.ofSeconds(2)).build().perform();
                     $(Accept_Button).click();
                     withAction().pause(Duration.ofSeconds(2)).build().perform();
+                    $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
+                    $(submit).click();
                 }
-                $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
-                $(submit).click();
-                withAction().pause(Duration.ofSeconds(2)).build().perform();
-//                $(CantUseAuthenticator).click();
-//                withAction().pause(Duration.ofSeconds(1)).build().perform();
-//                $(UseVerificationCode).click();
-//                withAction().pause(Duration.ofSeconds(1)).build().perform();
-                $(TotpCode).sendKeys(getTOTPCode(configfileReader.getDataFromConfigFile("secretKey")));
-                $(submit).click();
-//                    cookies.saveCookies(getDriver());
+                else{
+                    $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
+                    $(submit).click();
+                    $(TotpCode).sendKeys(getTOTPCode(configfileReader.getDataFromConfigFile("secretKey")));
+                    $(submit).click();
+                }
                 withAction().pause(Duration.ofSeconds(8)).build().perform();
                 cookies.saveCookies(getDriver());
                 System.out.println("Code executed successfully.");

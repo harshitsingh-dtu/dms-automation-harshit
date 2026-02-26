@@ -69,6 +69,7 @@ Scenario: User copies an enforced document and validates the field values - Shou
     Then Verify renaming of Legal term to document terms
     Then User clicks on Next button
     Then User validates the Document terms data
+        |Do not edit this|
     Then User clicks on Auth Scope Tab
     Then User validates Auth Scope data
     Then User clicks on Next button

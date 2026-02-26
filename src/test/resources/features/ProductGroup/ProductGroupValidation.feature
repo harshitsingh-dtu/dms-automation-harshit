@@ -95,7 +95,7 @@ Feature: Workflow for Product Group Validation
     And User clicks on Delete icon
     And User validates warning message
 
-  @TC-2547,TC-2573
+  @TC-2547 @TC-2573 @DMGS-7478 @TC=08
   Scenario: User creates a new document and verifies Expand/Collapse All functionality for Auth scope
     Given User is on Document Page
     Then User clicks on Create New Document

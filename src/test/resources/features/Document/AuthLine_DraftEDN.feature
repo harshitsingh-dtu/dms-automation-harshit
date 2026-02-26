@@ -1,8 +1,7 @@
 @AuthLine_DraftEDN @Regression
-@US=DMGS-6758
+@US=DMGS-6758 @US=DMGS-7848
 
 Feature: Validate the Draft EDN Auth lines with FX cash Spot Tenor values
-
 
   @DMGS-6758 @TC-8373 @TC-8374 @TC-8375 @TC-8376 @TC-8379
     Scenario: Verify that For DN, the 'Calendar Days' tenors for FX Spot products allows to change the number of days up to the inherited calendar days limit
@@ -136,3 +135,22 @@ Feature: Validate the Draft EDN Auth lines with FX cash Spot Tenor values
     Then User deletes all the auth Lines
     Then User clicks on Save As Draft button
     And User validates No Lines are there
+
+  @DMGS-7484 @TC=10 @TC=04
+  Scenario: Verify Product Group Selection is not available for EDN
+    Given User is on the all document screen
+    And User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name    |
+      | PB-1 Legal Entity Name  |
+      | Client-1 Legal Entity Name   |
+      | EB-1 Legal Entity Name     |
+    And user will select Column Values on Document listing screen
+      |Column Name                   |value                                 |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB-1 Legal Entity Name        |3G Fund, L.P.                         |
+      |Client-1 Legal Entity Name    |3G Fund, L.P.                         |
+      |Document Status               |Draft                                 |
+    Then User clicks on edit icon
+    And User clicks on Auth Scope Tab
+    And User Validates Product group dropdown should not be there

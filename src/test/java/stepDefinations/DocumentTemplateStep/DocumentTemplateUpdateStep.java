@@ -67,7 +67,8 @@ public class DocumentTemplateUpdateStep extends PageObject {
     }
     @And("User clicks on Document terms tab")
     public void userwillreachtoDocumentTemplate() throws Throwable {
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentTemplateUpdatePageObject.getDocumentTerm_btn());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         documentTemplateUpdatePageObject.clickDocumentTerm_btn();
     }
 

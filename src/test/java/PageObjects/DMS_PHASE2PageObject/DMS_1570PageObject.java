@@ -1255,6 +1255,8 @@ public class DMS_1570PageObject extends PageObject {
 
     public void click_previewSubmit(){
         try{
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",previewAndSubmit_tab);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
             previewAndSubmit_tab.waitUntilVisible().click();
             withAction().pause(Duration.ofSeconds(3)).build().perform();
             Assert.assertTrue(uspRiderTab_previewAndSubmitScreen.isVisible());
