@@ -608,8 +608,12 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User clicks on Auth Scope Tab")
     public void user_click_on_Auth_Scope() {
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentCreateNewPageObject.getAuthScope_tab());
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        documentCreateNewPageObject.getAuthScope_tab().waitUntilVisible();
+        getJavascriptExecutorFacade().executeScript(
+                "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",
+                documentCreateNewPageObject.getAuthScope_tab()
+        );
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         documentCreateNewPageObject.clickOnAuthScopeTab();
     }
     @Then("User validate Non-Zero Value notification is displayed")

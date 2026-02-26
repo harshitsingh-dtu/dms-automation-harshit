@@ -2742,33 +2742,59 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
     }
     public void validateTenorAndAuthValue(DataTable dataTable) {
+
         List<List<String>> data = dataTable.asLists(String.class);
-        String expectedTenorValue = data.get(0).get(0).trim();
-        String expectedAuthValue  = data.get(0).get(1).trim();
+        String productName       = data.get(0).get(0).trim();
+        String expectedTenor     = data.get(0).get(1).trim();
+        String expectedAuthValue = data.get(0).get(2).trim();
+
         try {
-            WebElementFacade tenorValue = find(
-                    By.xpath("//input[@class='accordion-input']"));
-            tenorValue.waitUntilVisible();
-            String actualTenorValue = tenorValue.getAttribute("value").trim();
+            String[] words = productName.split("\\s+");
+            StringBuilder conditionBuilder = new StringBuilder();
+
+            for (int i = 0; i < words.length; i++) {
+                conditionBuilder.append("contains(.,'")
+                        .append(words[i])
+                        .append("')");
+                if (i < words.length - 1) {
+                    conditionBuilder.append(" and ");
+                }
+            }
+
+            String finalXpath =
+                    "//div[contains(@class,'accordion-summary')]" +
+                            "[.//span[" + conditionBuilder + "]]";
+
+            WebElementFacade accordion = find(By.xpath(finalXpath));
+
+            accordion.waitUntilClickable();
+            getJavascriptExecutorFacade()
+                    .executeScript("arguments[0].scrollIntoView({block: 'center'});", accordion);
+            accordion.click();
+
+            // Wait for expansion
+            WebElementFacade tenorInput =
+                    accordion.find(By.xpath(".//input[contains(@class,'accordion-input')]"));
+            tenorInput.waitUntilVisible();
+
             Assert.assertEquals(
-                    "Tenor value mismatch",
-                    expectedTenorValue,
-                    actualTenorValue
+                    "Tenor mismatch for " + productName,
+                    expectedTenor,
+                    tenorInput.getValue().trim()
             );
-            WebElementFacade authValue = find(
-                    By.xpath("//input[@class='accordion-input']" +
-                            "/following::input[@role='combobox'][1]")
-            );
-            authValue.waitUntilVisible();
-            String actualAuthValue = authValue.getAttribute("value").trim();
+
+            WebElementFacade authInput =
+                    accordion.find(By.xpath(".//input[@role='combobox']"));
+
             Assert.assertEquals(
-                    "Auth value mismatch",
+                    "Auth mismatch for " + productName,
                     expectedAuthValue,
-                    actualAuthValue
+                    authInput.getValue().trim()
             );
+
         } catch (Exception e) {
-            log.error("Validation failed --> " + e.getMessage());
-            Assert.fail("Exception while validating tenor and auth value");
+            Assert.fail("Validation failed for product: " + productName +
+                    " | Error: " + e.getMessage());
         }
     }
     public void validateTenorValueOnly(DataTable dataTable) {
