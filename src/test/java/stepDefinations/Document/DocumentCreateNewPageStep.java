@@ -1702,5 +1702,10 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         documentCreateNewPageObject.validateTenorValueOnly(table);
     }
+    @Then("User will validate the tenor value in DF")
+    public void user_will_validate_the_tenor_value_in_DF(DataTable table) {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.validateTenorValueOnlyInDF(table);
+    }
 
 }

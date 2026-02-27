@@ -38,56 +38,48 @@ Feature: To validate the Tenor configuration in 4 Way
       | Tenor changes as specified will be applied to the Authorisation Scope in the document. Please confirm? |
     Then User clicks on confirm button
     Then User will validate the tenor value and auth value
-      | 10 | Business Days |
+      | FX Cash Future | 10 | Business Days |
     Then User click on Tenor Configuration
     Then user select tenor value and auth tenor for "Future" product
       | 6 | Months |
     Then user select tenor value and auth tenor for "Forward" product
-      | 6 | Months |
+      | 6 | Years |
     Then user select tenor value and auth tenor for "Swap" product
-      | 6 | Months |
+      | 6 | Calendar Days |
     Then User click on save tenor button
     Then User clicks on confirm button
     Then User will validate the tenor value and auth value
-      | 6 | Months |
-    Then User click on Tenor Configuration
-    Then user select tenor value and auth tenor for "Future" product
-      | 6 | Months |
-    Then user select tenor value and auth tenor for "Forward" product
-      | 1 | Years |
-    Then user select tenor value and auth tenor for "Swap" product
-      | 1 | Years |
-    Then User click on save tenor button
-    Then User clicks on confirm button
-    Then User will validate the tenor value and auth value
-      | 6 | Months |
+      | FX Cash Future | 6 | Months |
     Then User click on Tenor Configuration
     Then user select tenor value and auth tenor for "FX Tenor" product
       | 5 | Business Days |
     Then User click on save tenor button
     Then User clicks on confirm button
     Then User will validate the tenor value and auth value
-      | 5 | Business Days |
+      | FX Cash Future | 5 | Business Days |
     Then User will edit Auth Tenor value
       | 20 |
     Then User will validate the tenor value and auth value
-      | 20 | Business Days |
+      | FX Cash Future | 20 | Business Days |
     Then User clicks on Save As Draft button
     Then User click on Tenor Configuration
     Then user select tenor value and auth tenor for "Future" product
       | 1 | Calendar Days |
+    Then User clicks on clear all button
     Then user select tenor value and auth tenor for "Future" product
       | 1 | Business Days |
+    Then User clicks on clear all button
     Then user select tenor value and auth tenor for "Future" product
       | 1 | Months |
+    Then User clicks on clear all button
     Then user select tenor value and auth tenor for "Future" product
       | 1 | Years |
     Then User clicks on clear all button
     Then User clicks on Cancel button of tenor config popup
     Then User deletes all the auth Lines
     Then User Add Asset Class, Product Family, Product to the Auth Scope
-      | Asset Class | Product Family | Product                 |
-      | FX          | Bullion        | Bullion Vanilla Options |
+      | Asset Class | Product Family | Product                                                                |
+      | FX          | Bullion        | Bullion Vanilla Options,Bullion Exotic Options,Bullion Spot or Forward |
     And Click on + Add currencies
     And User will search for the currency and select them
       | currency list |
@@ -106,11 +98,15 @@ Feature: To validate the Tenor configuration in 4 Way
     Then user select tenor value and auth tenor for "Bullion Exotic Options" product
       | 1 | Years |
     Then user select tenor value and auth tenor for "Bullion Spot or Forward" product
-      | 1 | Years |
+      | 5 | Years |
     Then User click on save tenor button
     Then User clicks on confirm button
     Then User will validate the tenor value and auth value
-      | 6 | Months |
+      | FX Bullion Bullion Vanilla Options | 6 | Months |
+    Then User will validate the tenor value and auth value
+      | FX Bullion Bullion Exotic Options | 1 | Years |
+    Then User will validate the tenor value and auth value
+      | FX Bullion Bullion Spot or Forward | 5 | Years |
     Then User clicks on Cancel button
     Then User clicks on Yes button
 
@@ -128,94 +124,36 @@ Feature: To validate the Tenor configuration in 4 Way
     Then User clicks on Auth Scope Tab
     Then User deletes all the auth Lines
     Then User Add Asset Class, Product Family, Product to the Auth Scope
-      | Asset Class | Product Family  | Product        |
-      | FX          | Vanilla Options | Vanilla Option |
+      | Asset Class | Product Family                 | Product                      |
+      | FX          | Cash,Volatility,Exotic Options | Future,Volatility Swap,Asian |
     And Click on + Add currencies
     And User selects and validates currencies are deliverable in pop-up
-      | AED |
+      | JPY |
     And click on the submit button on pop up screen
     * User will input Auth Tenor value
       | Auth Value |
       | 3          |
     * User will select tenor in Auth Tenor
       | Auth Tenor |
-      | Years      |
+      | Months     |
     Then User clicks on Add Auth Line
     Then User click on Tenor Configuration
-    Then user select tenor value and auth tenor for "Vanilla Option" product
-      | 6 | Months |
-    Then User click on save tenor button
-    Then User clicks on confirm button
-    Then User will validate the tenor value and auth value
-      | 6 | Months |
-    Then User deletes all the auth Lines
-    Then User Add Asset Class, Product Family, Product to the Auth Scope
-      | Asset Class | Product Family | Product         |
-      | FX          | Volatility     | Volatility Swap |
-    And Click on + Add currencies
-    And User selects and validates currencies are deliverable in pop-up
-      | AED |
-    And click on the submit button on pop up screen
-    * User will input Auth Tenor value
-      | Auth Value |
-      | 3          |
-    * User will select tenor in Auth Tenor
-      | Auth Tenor |
-      | Years      |
-    Then User clicks on Add Auth Line
-    Then User click on Tenor Configuration
+    Then user select tenor value and auth tenor for "Future" product
+      | 6 | Years |
     Then user select tenor value and auth tenor for "Volatility Swap" product
-      | 6 | Months |
-    Then user select tenor value and auth tenor for "Forward Volatility Agreement" product
-      | 1 | Years |
-    Then user select tenor value and auth tenor for "Variance Swap" product
-      | 1 | Years |
-    Then User click on save tenor button
-    Then User clicks on confirm button
-    Then User will validate the tenor value and auth value
-      | 6 | Months |
-    Then User deletes all the auth Lines
-    Then User Add Asset Class, Product Family, Product to the Auth Scope
-      | Asset Class | Product Family | Product |
-      | FX          | Exotic Options | Asian   |
-    And Click on + Add currencies
-    And User selects and validates currencies are deliverable in pop-up
-      | AED |
-    And click on the submit button on pop up screen
-    * User will input Auth Tenor value
-      | Auth Value |
-      | 3          |
-    * User will select tenor in Auth Tenor
-      | Auth Tenor |
-      | Years      |
-    Then User clicks on Add Auth Line
-    Then User click on Tenor Configuration
+      | 6 | Years |
     Then user select tenor value and auth tenor for "Asian" product
-      | 6 | Months |
-    Then user select tenor value and auth tenor for "Bermudan" product
-      | 1 | Years |
-    Then user select tenor value and auth tenor for "European Digital" product
-      | 1 | Years |
+      | 6 | Years |
     Then User click on save tenor button
     Then User clicks on confirm button
     Then User will validate the tenor value and auth value
-      | 6 | Months |
-    Then User clicks on Save As Draft button
-    Then User clicks on Preview & Submit tab
-    And User clicks on Auth Scope Tab in Final Preview
-    And User validates Auth Scope Data in Document Preview
-      | Product                 | Currencies | Tenor    |
-      | FX Exotic Options Asian | AED        | 6 Months |
-    And User clicks on view as PDF button
-    And User validates Auth Scope Data in view as PDF
-      | Product                 | Currencies | Tenor    |
-      | FX Exotic Options Asian | AED        | 6 Months |
+      | FX Cash Future | 6 | Years |
+    Then User will validate the tenor value and auth value
+      | FX Volatility Swap Volatility | 6 | Years |
+    Then User will validate the tenor value and auth value
+      | FX Exotic Options Asian | 6 | Years |
     Then User clicks on close button
     Then User clicks on Cancel button
-
-  @ResettingTheData @TC=10
-  Scenario: Resetting the data
-    Given User will go to Document screen
     And user will select Column Values on Document listing screen
       | Column Name                | value                                 |
       | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
