@@ -3,7 +3,7 @@
 
 Feature: Workflow for Creating New Product Group
 
-  @TC-2697 @TC-2698 @Sanity @TC-6662
+  @TC-2697 @TC-2698 @Sanity
   Scenario:User creates a product group with data, delete it and recreates the same
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on Create Product Group
