@@ -18,8 +18,9 @@ Feature: To validate the Tenor configuration in DF
       | Asset Class | Product Family | Product |
       | FX          | Cash           | Future  |
     And Click on + Add currencies
-    And User selects and validates currencies are deliverable in pop-up
-      | JPY |
+    And User will search for the currency and select them
+      |currency list|
+      |AED|
     And click on the submit button on pop up screen
     And User enables Tenor
     * User will input Auth Tenor value
@@ -85,7 +86,7 @@ Feature: To validate the Tenor configuration in DF
     Then User clicks on Cancel button
     Then User clicks on Yes button
 
-  @AdditionalChecksInAuthLine @TC=02
+  @TC=02
   Scenario: To validate the auth lines with different products as well in DF
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
@@ -99,8 +100,9 @@ Feature: To validate the Tenor configuration in DF
       | Asset Class | Product Family            | Product               |
       | FX          | Volatility,Exotic Options | Volatility Swap,Asian |
     And Click on + Add currencies
-    And User selects and validates currencies are deliverable in pop-up
-      | AED |
+    And User will search for the currency and select them
+      | currency list |
+      | AED           |
     And click on the submit button on pop up screen
     And User enables Tenor
     * User will input Auth Tenor value
@@ -161,22 +163,23 @@ Feature: To validate the Tenor configuration in DF
     And user will select Column Values on Document Framework screen
       | Column Name      | value                                 |
       | PB Name          | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | EB Name          | Hattavai Oy                           |
+      | EB Name          | Koudenburg B.V.                       |
       | Lifecycle status | Draft                                 |
     Then User clicks on edit icon
-#    Then User clicks on enforcement rules tab for DF
-#    And User validates the enforcement screen
-#    And User will select Enforcement rule for new document for amendment and for termination
-#      | For new document | For amendment |
-#      | Immediate        | Immediate     |
-#    And User clicks on Save As Draft button
+    Then User clicks on enforcement rules tab for DF
+    And User validates the enforcement screen
+    And User will select Enforcement rule for new document for amendment and for termination
+      | For new document | For amendment |
+      | Immediate        | Immediate     |
+    And User clicks on Save As Draft button
     Then User clicks on Auth Scope Tab
     Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family | Product |
       | FX          | Cash           | Spot    |
     And Click on + Add currencies
-    And User selects and validates currencies are deliverable in pop-up
-      | JPY |
+    And User will search for the currency and select them
+      | currency list |
+      | AED           |
     And click on the submit button on pop up screen
     And User enables Tenor
     * User will select tenor in Auth Tenor
@@ -196,12 +199,14 @@ Feature: To validate the Tenor configuration in DF
     Then User clicks on confirm button
     Then User will validate the tenor value in DF
       | FX Cash Spot | Up-to-spot |
+    Then User clicks on Save As Draft button
     Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family                 | Product                      |
       | FX          | Cash,Volatility,Exotic Options | Future,Volatility Swap,Asian |
     And Click on + Add currencies
-    And User selects and validates currencies are deliverable in pop-up
-      | JPY |
+    And User will search for the currency and select them
+      | currency list |
+      | AED           |
     And click on the submit button on pop up screen
     * User will input Auth Tenor value
       | Auth Value |
@@ -249,17 +254,17 @@ Feature: To validate the Tenor configuration in DF
     And User clicks on Auth Scope Tab in Final Preview
     And User validates Auth Scope Data in Document Preview
       | Product                       | Currencies | Tenor      |
-      | FX Cash Future                | JPY        | 6 Years    |
-      | FX Volatility Volatility Swap | JPY        | 6 Years    |
-      | FX Exotic Options Asian       | JPY        | 6 Years    |
-      | FX Cash Spot                  | JPY        | Up-to-spot |
+      | FX Cash Future                | AED        | 6 Years    |
+      | FX Volatility Volatility Swap | AED        | 6 Years    |
+      | FX Exotic Options Asian       | AED        | 6 Years    |
+      | FX Cash Spot                  | AED        | Up-to-spot |
     And User clicks on view as PDF button
     And User validates Auth Scope Data in view as PDF
       | Product                       | Currencies | Tenor      |
-      | FX Cash Future                | JPY        | 6 Years    |
-      | FX Volatility Volatility Swap | JPY        | 6 Years    |
-      | FX Exotic Options Asian       | JPY        | 6 Years    |
-      | FX Cash Spot                  | JPY        | Up-to-spot |
+      | FX Cash Future                | AED        | 6 Years    |
+      | FX Volatility Volatility Swap | AED        | 6 Years    |
+      | FX Exotic Options Asian       | AED        | 6 Years    |
+      | FX Cash Spot                  | AED        | Up-to-spot |
     Then User clicks on close button
     Then User clicks on submit for approval button
     Then User validates the message
@@ -318,17 +323,17 @@ Feature: To validate the Tenor configuration in DF
     And User clicks on Auth Scope Tab in Final Preview
     And User validates Auth Scope Data in Document Preview
       | Product                       | Currencies | Tenor            |
-      | FX Cash Future                | JPY        | 10 Calendar Days |
-      | FX Volatility Volatility Swap | JPY        | 11 Business Days |
-      | FX Exotic Options Asian       | JPY        | 15 Months        |
-      | FX Cash Spot                  | JPY        | Up-to-spot       |
+      | FX Cash Future                | AED        | 10 Calendar Days |
+      | FX Volatility Volatility Swap | AED        | 11 Business Days |
+      | FX Exotic Options Asian       | AED        | 15 Months        |
+      | FX Cash Spot                  | AED        | Up-to-spot       |
     And User clicks on view as PDF button
     And User validates Auth Scope Data in view as PDF
       | Product                       | Currencies | Tenor            |
-      | FX Cash Future                | JPY        | 10 Calendar Days |
-      | FX Volatility Volatility Swap | JPY        | 11 Business Days |
-      | FX Exotic Options Asian       | JPY        | 15 Months        |
-      | FX Cash Spot                  | JPY        | Up-to-spot       |
+      | FX Cash Future                | AED        | 10 Calendar Days |
+      | FX Volatility Volatility Swap | AED        | 11 Business Days |
+      | FX Exotic Options Asian       | AED        | 15 Months        |
+      | FX Cash Spot                  | AED        | Up-to-spot       |
     Then User clicks on close button
     Then User will click on cancel button
     And user will select Column Values on Document listing screen

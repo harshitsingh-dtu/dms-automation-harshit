@@ -2826,39 +2826,19 @@ public class DocumentCreateNewPageObject extends PageObject {
         String productName = data.get(0).get(0).trim();
         String expectedTenor = data.get(0).get(1).trim();
         try {
-            String tenorBlockXpath = "//div[contains(.,'" + productName + "')]" +
-                    "/ancestor::div[contains(@class,'MuiButtonBase-root')]" +
-                    "//div[contains(@class,'tenor-block')]";
+            String tenorBlockXpath = "//div[contains(.,'" + productName + "')]" + "/ancestor::div[contains(@class,'MuiButtonBase-root')]" + "//div[contains(@class,'tenor-block')]";
             WebElementFacade tenorContainer = find(By.xpath(tenorBlockXpath));
-
-            // Ensure the element is ready
             tenorContainer.waitUntilVisible();
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", tenorContainer);
-
             String actualTenor = "";
-
-            // Check if there's an input inside this block (for '6', '12', etc.)
             List<WebElement> inputs = tenorContainer.findElements(By.xpath(".//input"));
-
             if (!inputs.isEmpty()) {
-                // It's an input field, get the 'value' attribute
                 actualTenor = inputs.get(0).getAttribute("value").trim();
             } else {
-                // It's a dropdown/label, get the visible text
-                // We look for the text within the tenor-block or a MuiSelect child
                 actualTenor = tenorContainer.getText().trim();
-
-            /* Note: If .getText() returns extra labels like "Tenor",
-               you may need to refine it to:
-               actualTenor = tenorContainer.findElement(By.xpath(".//div[@role='button']")).getText().trim();
-            */
             }
-
-            // Clean up actualTenor in case it contains extra newlines or labels
             actualTenor = actualTenor.replace("Tenor", "").trim();
-
             Assert.assertEquals("Tenor mismatch for " + productName, expectedTenor, actualTenor);
-
         } catch (Exception e) {
             Assert.fail("Tenor validation failed for product: " + productName + " | Error: " + e.getMessage());
         }
@@ -2866,30 +2846,15 @@ public class DocumentCreateNewPageObject extends PageObject {
 
     public void validateTenorValueOnlyInDF(DataTable dataTable) {
         List<List<String>> data = dataTable.asLists(String.class);
-        String productName = data.get(0).get(0).trim();      // "FX Cash Spot"
-        String expectedTenorValue = data.get(0).get(1).trim(); // "Up-to-spot"
-
+        String productName = data.get(0).get(0).trim();
+        String expectedTenorValue = data.get(0).get(1).trim();
         try {
-            // Using the indexed XPath to specifically grab the 2nd input found in the product row
-            String tenorXpath = "(//div[contains(@class,'accordian-auth')][.//span[contains(.,'" + productName + "')]]" +
-                    "//div[contains(@class,'tenor-block')]//input)[2]";
-
+            String tenorXpath = "(//div[contains(@class,'accordian-auth')][.//span[contains(.,'" + productName + "')]]" + "//div[contains(@class,'tenor-block')]//input)[2]";
             WebElementFacade tenorInput = find(By.xpath(tenorXpath));
-
-            // Wait for the element to be interactable and scroll it into view
             tenorInput.waitUntilVisible();
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", tenorInput);
-
-            // Extract the value attribute
             String actualTenorValue = tenorInput.getAttribute("value").trim();
-
-            // Optional: Log the found value for easier debugging
-            // System.out.println("DEBUG: Found Tenor '" + actualTenorValue + "' for product '" + productName + "'");
-
-            Assert.assertEquals("Tenor value mismatch for product: " + productName,
-                    expectedTenorValue,
-                    actualTenorValue);
-
+            Assert.assertEquals("Tenor value mismatch for product: " + productName, expectedTenorValue, actualTenorValue);
         } catch (Exception e) {
             Assert.fail("Validation failed for product '" + productName + "'. Error: " + e.getMessage());
         }

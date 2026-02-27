@@ -248,8 +248,7 @@ public String validateSelectAllProduct() {
             WebElement eachValueElement = getDriver().findElement(By.xpath("//*[contains(text(),'" + trimmedValue + "')]"));
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", eachValueElement);
             act.moveToElement(eachValueElement).click().pause(Duration.ofSeconds(5)).build().perform();}
-        getDriver().findElement(By.tagName("body")).click();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+
     }
 
 public void clickAddNewProductGroup_AddProduct(DataTable table) {
