@@ -267,6 +267,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade bulkApproveVersionId;
     @FindBy(xpath = "(//table[@class='csm_standard_table undefined'])/tbody/tr/td[contains(text(), '$')]")
     private List<WebElementFacade> limitValue;
+    @FindBy(xpath = "//img[@data-testid=\"edit-icon\"]")
+    private WebElementFacade editIconForPG;
 
     //Tenor
     @FindBy(xpath = "//input[@disabled and @value='Spot-only']")
@@ -2491,6 +2493,19 @@ public class DocumentCreateNewPageObject extends PageObject {
         catch (Exception e){
             log.error("Not able to reach the approval group screen -->"+e);
             Assert.fail();
+        }
+    }
+
+    public void selectProductFromPopUp(DataTable dataTable) {
+        List<String> products = dataTable.asList();
+        for (String productName : products) {
+            String xpathExpression = String.format("//label[contains(., '%s')]/input[@type='checkbox']", productName);
+            WebElementFacade checkbox = $(xpathExpression);
+            checkbox.waitUntilVisible();
+            if (!checkbox.isSelected()) {
+                checkbox.click();
+                System.out.println("Selected product: " + productName);
+            }
         }
     }
 }

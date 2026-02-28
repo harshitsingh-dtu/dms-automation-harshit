@@ -1498,4 +1498,14 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(7)).build().perform();
         documentCreateNewPageObject.getApproval_Workflow_tab_4Way().click();
     }
+    @Then("User clicks on edit icon on product line")
+    public void user_click_on_edit_icon_for_product_line() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getEditIconForPG().click();
+    }
+    @Then("User select product from pop up")
+    public void user_select_product_for_product_line(DataTable dataTable) {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.selectProductFromPopUp(dataTable);
+    }
 }

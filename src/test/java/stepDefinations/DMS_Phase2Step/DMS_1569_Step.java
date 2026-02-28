@@ -575,5 +575,10 @@ public class DMS_1569_Step extends PageObject
         Assert.assertTrue(single_edit_document_doc_type_dn_pageObject.getDocument_edit_btn().isVisible());
     }
 
+    @Then("click on the submit button on product group popup")
+    public void sumit_on_prod_grp_popup() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        single_edit_document_doc_type_dn_pageObject.getSubmitProdButton().click();
+    }
 
 }

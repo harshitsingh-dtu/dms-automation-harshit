@@ -8,8 +8,8 @@ Feature: Workflow for Creating New Product Group
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on Create Product Group
     And User enters the Product group name
-      | Product Group Name         |
-      | Test_Automation_TBD        |
+      | Product Group Name  |
+      | Test_Automation_TBD |
     And Select the Organisation Name
       | Organisation Name |
       | All               |
@@ -27,14 +27,14 @@ Feature: Workflow for Creating New Product Group
     And verifies the Product Group created notification pop up
     And verifies the Product Group
     Then User clicks on search for the product group to update
-      | Product group             |
-      | Test_Automation_TBD       |
+      | Product group       |
+      | Test_Automation_TBD |
     Then User clicks on PG delete button
     And verifies the Product Group deleted notification pop up
     Then User clicks on Create Product Group
     And User enters the Product group name
-      | Product Group Name         |
-      | Test_Automation_TBD        |
+      | Product Group Name  |
+      | Test_Automation_TBD |
     And Select the Organisation Name
       | Organisation Name |
       | All               |
@@ -52,8 +52,8 @@ Feature: Workflow for Creating New Product Group
     And verifies the Product Group created notification pop up
     And verifies the Product Group
     Then User clicks on search for the product group to update
-      | Product group             |
-      | Test_Automation_TBD       |
+      | Product group       |
+      | Test_Automation_TBD |
     Then User clicks on PG delete button
     And verifies the Product Group deleted notification pop up
 
@@ -63,8 +63,8 @@ Feature: Workflow for Creating New Product Group
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on Create Product Group
     And User enters the Product group name
-      | Product Group Name         |
-      | Test_Automation_Empty_TBD  |
+      | Product Group Name        |
+      | Test_Automation_Empty_TBD |
     And Select the Organisation Name
       | Organisation Name |
       | All               |
@@ -96,7 +96,7 @@ Feature: Workflow for Creating New Product Group
     Then User clicks on PG delete button
     And verifies the Product Group deleted notification pop up
     And User clicks on search for the product group to update
-      | Product group       |
+      | Product group             |
       | Test_Automation_Empty_TBD |
     And User validates no record found
 
@@ -105,11 +105,11 @@ Feature: Workflow for Creating New Product Group
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on Create Product Group
     And User enters the Product group name
-      | Product Group Name         |
-      | Test_Automation_Empty_TBD        |
+      | Product Group Name        |
+      | Test_Automation_Empty_TBD |
     And Select the Organisation Name
       | Organisation Name |
-      | Osttra               |
+      | Osttra            |
     Then Select asset class in Auth Products
       | Asset Class |
       | FX          |
@@ -117,8 +117,8 @@ Feature: Workflow for Creating New Product Group
       | Product Family |
       | Bullion        |
     And Select product in Auth Product
-      | Product |
-      | Bullion Spot or Forward    |
+      | Product                 |
+      | Bullion Spot or Forward |
     Then Click on Add Product Line
     Then Select asset class in Auth Products
       | Asset Class |
@@ -127,24 +127,24 @@ Feature: Workflow for Creating New Product Group
       | Product Family |
       | Volatility     |
     And Select product in Auth Product
-      | Product |
-      | Volatility Swap    |
+      | Product         |
+      | Volatility Swap |
     Then Click on Add Product Line
     And Click on Submit
     And verifies the Product Group created notification pop up
     And verifies the Product Group
     Then User clicks on search for the product group to update
       | Product group             |
-      | Test_Automation_Empty_TBD       |
+      | Test_Automation_Empty_TBD |
     Then User clicks on PG delete button
     And verifies the Product Group deleted notification pop up
     Then User clicks on Create Product Group
     And User enters the Product group name
-      | Product Group Name         |
-      | Test_Automation_Empty_TBD        |
+      | Product Group Name        |
+      | Test_Automation_Empty_TBD |
     And Select the Organisation Name
       | Organisation Name |
-      | Osttra               |
+      | Osttra            |
     Then Select asset class in Auth Products
       | Asset Class |
       | FX          |
@@ -160,6 +160,42 @@ Feature: Workflow for Creating New Product Group
     And verifies the Product Group
     Then User clicks on search for the product group to update
       | Product group             |
-      | Test_Automation_Empty_TBD       |
+      | Test_Automation_Empty_TBD |
     Then User clicks on PG delete button
     And verifies the Product Group deleted notification pop up
+
+  @TC-6681
+  Scenario: To Validate duplicate product line in product group
+    Given User is on the Dashboard page and navigate to Product Group
+    When User clicks on Create Product Group
+    And User enters the Product group name
+      | Product Group Name   |
+      | Test_Automation_PG01 |
+    And Select the Organisation Name
+      | Organisation Name |
+      | All               |
+    Then Select asset class in Auth Products
+      | Asset Class |
+      | FX          |
+    Then Select product family in Auth Products
+      | Product Family |
+      | Cash           |
+    And Select product in Auth Product
+      | Product |
+      | Future  |
+    Then Click on Add Product Line
+    Then Select asset class in Auth Products
+      | Asset Class |
+      | FX          |
+    Then Select product family in Auth Products
+      | Product Family |
+      | Cash           |
+    Then Click on Add Product Line
+    Then User clicks on edit icon on product line
+    Then User select product from pop up
+      | Future |
+    Then click on the submit button on product group popup
+    Then User click on submit button
+    Then User validates the Document approved message
+      | Duplicate Product Line. |
+    Then User clicks on Cancel button

@@ -159,6 +159,9 @@ public class DMS_1569_PageObject extends PageObject
     private WebElementFacade Durationfor_foramendment_Schedule;
     @FindBy(xpath = "//div[contains(@class, 'rule-container')][3]//input[@placeholder='Duration']")
     private WebElementFacade Durationfor_fortermination_Schedule;
+    @FindBy(xpath = "//button[@data-testid=\"submit-btn\"]")
+    private WebElementFacade SubmitProdButton;
+
 //    =================================================
 
     @FindBy(xpath = "//input[@placeholder='Select Product Group']")
@@ -322,7 +325,7 @@ public class DMS_1569_PageObject extends PageObject
     public void click_on_the_submit_button_on_the_edit_pop_up_screen() {
 
             submit_edit_popup.waitUntilClickable().click();
-            withAction().pause(Duration.ofSeconds(10)).build().perform();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
         }
         public void ClickOnAuthScopeTab(){
             tab_authscope.click();
