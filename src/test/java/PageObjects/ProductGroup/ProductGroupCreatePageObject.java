@@ -5,6 +5,7 @@ import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
+import net.serenitybdd.core.annotations.findby.By;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
@@ -47,6 +48,12 @@ public class ProductGroupCreatePageObject extends PageObject {
     private WebElementFacade PG_dlt_popUp;
     @FindBy(xpath = "//div[contains(text(),'At least one product line is required. ')]")
     private WebElementFacade alert_popUp;
+    @FindBy(xpath="//div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    private WebElementFacade navigation_btn;
+    @FindBy(xpath ="//div[normalize-space()='Groups & template']")
+    private WebElementFacade groupstemplate_btn;
+    @FindBy(xpath ="//div[text()='Product Group']")//div[text()='Currencies Group']
+    private WebElementFacade ProductGrp_Btn;
 
     public void clickCreateProductGroup(){
         Assert.assertTrue( createProductGroup.isVisible());
@@ -153,6 +160,44 @@ public class ProductGroupCreatePageObject extends PageObject {
         }catch (Exception e){
             log.error("Unable to input product name-->"+e);
             Assert.fail();
+        }
+    }
+
+    public void navigateToProductGrpPage(){
+        try {
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            navigation_btn.waitUntilClickable().click();
+            if (ProductGrp_Btn.isVisible()) {
+                ProductGrp_Btn.waitUntilClickable().click();
+            }
+            else{
+                groupstemplate_btn.waitUntilClickable().click();
+                ProductGrp_Btn.click();
+            }
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
+        }
+        catch (Exception e){
+            log.error("Service not found in the navigation menu -->"+e);
+            Assert.fail();
+        }
+    }
+
+    public void validateProductGroupNameMaxLength() {
+        WebElementFacade groupNameInput = find(By.xpath("//input[@data-testid=\"product-group-name-input\"]"));
+        groupNameInput.waitUntilVisible();
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < 256; i++) {
+            sb.append("A");
+        }
+        String overLimitText = sb.toString();
+        groupNameInput.clear();
+        groupNameInput.sendKeys(overLimitText);
+        String actualValue = groupNameInput.getValue();
+        log.info("Actual length entered in field: " + actualValue.length());
+        if (actualValue.length() > 255) {
+            throw new AssertionError("Group Name field accepts more than 255 characters.");
+        } else {
+            log.info("Group Name field correctly restricts input to 255 characters.");
         }
     }
 }

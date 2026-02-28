@@ -203,6 +203,10 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade ShowLatestVersion;
     @FindBy(xpath = "//h4[text()='Limit Scope']/following-sibling::div[contains(@class, 'btn-clear')]")
     private WebElementFacade clear_btn_AdFiler;
+    @FindBy(xpath = "//*[text()='Groups & template']")
+    private WebElementFacade groupAndTemplate_tab;
+    @FindBy(xpath = "//*[text()='Document Template']")
+    private WebElementFacade document_template_tab;
 
     public void checkTitle(){
         try {
@@ -566,6 +570,43 @@ public class DocumentPageObject extends PageObject {
             throw new AssertionError("Limit Value Formatting Mismatch! " +
                     "\nExpected: " + expectedFormattedValue +
                     "\nActual  : " + actualValue);
+        }
+    }
+
+    public void navigateToDocumentTemplateScreen(){
+        try {
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            navigation_btn.waitUntilClickable().click();
+            if (document_template_tab.isVisible()) {
+                document_template_tab.waitUntilClickable().click();
+            }
+            else{
+                groupAndTemplate_tab.waitUntilClickable().click();
+                document_template_tab.click();
+            }
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
+        }
+        catch (Exception e){
+            log.error("Service not found in the navigation menu -->"+e);
+            Assert.fail();
+        }
+    }
+    public void validateDocTempNameMaxLength() {
+        WebElementFacade groupNameInput = find(net.serenitybdd.core.annotations.findby.By.xpath("//input[@placeholder=\"Enter template name\"]"));
+        groupNameInput.waitUntilVisible();
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < 256; i++) {
+            sb.append("A");
+        }
+        String overLimitText = sb.toString();
+        groupNameInput.clear();
+        groupNameInput.sendKeys(overLimitText);
+        String actualValue = groupNameInput.getValue();
+        log.info("Actual length entered in field: " + actualValue.length());
+        if (actualValue.length() > 255) {
+            throw new AssertionError("Group Name field accepts more than 255 characters.");
+        } else {
+            log.info("Group Name field correctly restricts input to 255 characters.");
         }
     }
 }

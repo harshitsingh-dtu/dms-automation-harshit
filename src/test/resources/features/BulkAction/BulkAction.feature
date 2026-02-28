@@ -236,3 +236,14 @@ And User validates Limit Value in Document Preview
     And User validates the Processed Batch status
     And User clicks on document version ID on Batch Details Dashboard
   And User validates Auth Scope Data in Document Preview of Bulk Action
+
+    @TC-6671
+    Scenario: To check listing screen of sync to CL through bulk action
+      Given User is on Document Page
+      Then User Click on Bulk Action Button
+      Then User click on Sync to CreditLink button
+      Then User will select acting as LEIs for edit
+        | Acting as      |
+        |OSTTRA INDIA SERVICES PRIVATE LIMITED|
+      Then User clicks on NextButton
+      Then User validates the data on listing screen

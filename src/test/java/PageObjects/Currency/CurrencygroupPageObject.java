@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
+import net.serenitybdd.core.annotations.findby.By;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
@@ -90,13 +91,16 @@ public class CurrencygroupPageObject extends PageObject {
 
     public  void navigateToCurrencyscreen(){
         try {
-            withAction().pause(Duration.ofSeconds(10)).build().perform();
-            navigation_btn.waitUntilClickable();
-            navigation_btn.click();
-            groupstemplate_btn.waitUntilClickable();
-            groupstemplate_btn.click();
-            currencygrp_btn.waitUntilClickable();
-            currencygrp_btn.click();
+            withAction().pause(Duration.ofSeconds(8)).build().perform();
+            navigation_btn.waitUntilClickable().click();
+            if(currencygrp_btn.isVisible()){
+                currencygrp_btn.waitUntilClickable().click();
+            }
+            else {
+                groupstemplate_btn.waitUntilClickable().click();
+                currencygrp_btn.waitUntilClickable().click();
+            }
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
         }catch (Exception e){
             log.error("Not able to navigate to the currency screen");
             Assert.fail();
@@ -122,7 +126,7 @@ public class CurrencygroupPageObject extends PageObject {
 
     public void checkifonCurrencygrpscreen(){
         try {
-            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             currencygrp_text.waitUntilVisible();
             Assert.assertEquals("Currencies groups",currencygrp_text.getText().trim());
         }catch (AssertionError e){
@@ -260,5 +264,24 @@ public class CurrencygroupPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         return !noRecordFound_txt.isVisible();
 
+    }
+
+    public void validateCurrencyGroupNameMaxLength() {
+        WebElementFacade groupNameInput = find(By.xpath("//input[@placeholder=\"Enter currencies group name\"]"));
+        groupNameInput.waitUntilVisible();
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < 51; i++) {
+            sb.append("A");
+        }
+        String overLimitText = sb.toString();
+        groupNameInput.clear();
+        groupNameInput.sendKeys(overLimitText);
+        String actualValue = groupNameInput.getValue();
+        log.info("Actual length entered in field: " + actualValue.length());
+        if (actualValue.length() > 50) {
+            throw new AssertionError("Group Name field accepts more than 50 characters.");
+        } else {
+            log.info("Group Name field correctly restricts input to 50 characters.");
+        }
     }
 }

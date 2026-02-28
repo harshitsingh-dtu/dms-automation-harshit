@@ -41,3 +41,26 @@ Feature: Workflow of Currency group elements Validation
     Then User validates the available Bullion for "CurrencyPair"
     Then User clicks on Currency group radio button
     And User validates the available Bullion for "Currency"
+
+  @TC-6673
+  Scenario: To Validate the maximum length in currency group, approval group, document template and product group
+    Given User is on Approval Group Screen
+    Then User click on create new approval group button
+    Then User validates approval group name length
+    Then User clicks on Cancel button
+    Then User will go to currency group listing screen
+    Then User go to create new group screen
+    Then User validates currency group name length
+    Then User clicks on Cancel button
+    Then User is on product Group Page
+    Then User clicks on Create Product Group
+    Then User validates product group name length
+    Then User clicks on Cancel button
+    Then User is on document Template screen
+    Then User will click on create new template button
+    Then User validates document template name length
+    Then User clicks on Cancel button
+
+
+
+

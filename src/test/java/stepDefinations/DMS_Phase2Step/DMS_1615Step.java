@@ -3,6 +3,7 @@ package stepDefinations.DMS_Phase2Step;
 import PageObjects.DMS_PHASE2PageObject.DMS_1615PageObject;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
+import io.cucumber.java.en.Then;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
 
@@ -89,7 +90,13 @@ public class DMS_1615Step extends PageObject{
     public void User_is_able_to_see_permission_error_message_when_select_DNdoctype_from_Doc_type_Dropdown(DataTable dataTable){
         dms1615_PageObject.CheckErrorMEssageforDNDoctype(dataTable);
     }
-
-
+    @Then("User click on Sync to CreditLink button")
+    public void User_clicks_CLSync_Button(){
+        dms1615_PageObject.getSyncToCLButton().click();
+    }
+    @Then("User validates the data on listing screen")
+    public void validate_data_on_listing_screen() {
+        dms1615_PageObject.validateDataOnListingScreen();
+    }
 
 }

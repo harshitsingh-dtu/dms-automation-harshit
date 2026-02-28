@@ -253,11 +253,13 @@ public class OrgManagementUpdateWorkflowStep extends PageObject {
         orgManagementPageObject.validateLeiIsOnlineForPB(leiName);
     }
 
-
-
     @And("User validates the Org type is as same as used to create the approval group with the same lei")
     public void check_the_orgType_used_in_approval_group_creation() {
         String expectedOrgType = "PB";
         orgManagementPageObject.getPB_Header().shouldContainText(expectedOrgType);
+    }
+    @Then("User validates the neutral button is clickable")
+    public void validates_neutral_button () {
+        orgManagementPageObject.validateNeutralButton();
     }
 }

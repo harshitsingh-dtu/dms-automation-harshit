@@ -193,6 +193,23 @@ public class ApprovalgroupCreatePageObject extends PageObject {
                     }
                 });
     }
-
+    public void validateGroupNameMaxLength() {
+        WebElementFacade groupNameInput = find(By.xpath("//input[@data-testid='group-name-input']"));
+        groupNameInput.waitUntilVisible();
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < 256; i++) {
+            sb.append("A");
+        }
+        String overLimitText = sb.toString();
+        groupNameInput.clear();
+        groupNameInput.sendKeys(overLimitText);
+        String actualValue = groupNameInput.getValue();
+        log.info("Actual length entered in field: " + actualValue.length());
+        if (actualValue.length() > 255) {
+            throw new AssertionError("Group Name field accepts more than 255 characters.");
+        } else {
+            log.info("Group Name field correctly restricts input to 255 characters.");
+        }
+    }
 
 }

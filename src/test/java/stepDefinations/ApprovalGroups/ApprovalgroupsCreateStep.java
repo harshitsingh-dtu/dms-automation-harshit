@@ -101,4 +101,8 @@ public class ApprovalgroupsCreateStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         approvalgroupCreatePageObject.getCreate_approval_grp().click();
     }
+    @And("User validates approval group name length")
+    public void validate_approval_group_name_length (){
+        approvalgroupCreatePageObject.validateGroupNameMaxLength();
+    }
 }

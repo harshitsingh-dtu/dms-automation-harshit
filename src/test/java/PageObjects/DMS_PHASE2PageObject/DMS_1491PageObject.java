@@ -20,7 +20,7 @@ import java.util.Map;
 
 public class DMS_1491PageObject extends PageObject {
 
-    @FindBy(xpath="//div[@class='flex space-between flex-gap']//img[@alt='menu-drag-icon']")
+    @FindBy(xpath="//div[@class='flex align-center justify-center pointer sidebar-icon']")
     private WebElementFacade navigation_btn;
 
     @FindBy(xpath ="//div[normalize-space()='Groups & template']")
