@@ -138,3 +138,23 @@ Feature: Validation for Query Builder
     Then User validates the EB-1 Data
       | EB-1 LEI             | EB-1 Legal Entity Name |
       | 6SHGI4ZSSLCXXQSBB395 | CITIGROUP INC.         |
+
+  @TC-6712
+  Scenario: To check the max and min value in query builder for limit value
+    Given User is on Document Page
+    And User will click on the Add Edit query button
+    And User clicks on Add query block
+    And User selects the field operator and value
+      | field       | operator | value |
+      | Limit Value | =        | 0     |
+    Then User validates text is visible
+      | Please enter numeric value. |
+    And User selects the field operator and value
+      | field       | operator | value |
+      | Limit Value | =        | 1     |
+    And User selects the field operator and value
+      | field       | operator | value           |
+      | Limit Value | =        | 999999999999999 |
+    Then User validates the max value limit value
+      | $999,999,999,999,999 |
+    Then User clicks on Cancel button

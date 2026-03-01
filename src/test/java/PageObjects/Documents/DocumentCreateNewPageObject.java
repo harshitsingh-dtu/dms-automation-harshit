@@ -1166,7 +1166,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
     public void clickCancelbtn(){
-        withAction().pause(Duration.ofSeconds(10)).build().perform();
+        withAction().pause(Duration.ofSeconds(8)).build().perform();
         cancel_btn.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
     }

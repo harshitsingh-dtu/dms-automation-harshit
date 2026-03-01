@@ -351,4 +351,14 @@ public class QueryBuilderPageObject extends PageObject {
         withAction().moveToElement(auth_Tenor).click().sendKeys(dataTable.get("Tenor Value")).pause(Duration.ofSeconds(2)).build().perform();
         withAction().moveToElement(auth_SelectTenor).click().sendKeys(dataTable.get("Tenor")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
     }
+
+    public void maxValueOfLimitValue(DataTable dataTable) {
+        String expectedFormattedValue = dataTable.asLists(String.class).get(0).get(0).trim();
+        WebElementFacade limitValueInput = find(By.xpath("//input[@placeholder='Enter value']"));
+        limitValueInput.waitUntilVisible();
+        String actualFormattedValue = limitValueInput.getValue().trim();
+        Assert.assertEquals("Formatted max value mismatch", expectedFormattedValue, actualFormattedValue);
+        String rawValue = actualFormattedValue.replace("$", "").replace(",", "");
+        Assert.assertEquals("Raw max value mismatch", "999999999999999", rawValue);
+    }
 }
