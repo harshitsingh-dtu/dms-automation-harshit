@@ -83,7 +83,7 @@ Feature: Validate the Draft 4Way Auth lines with FX cash Spot Tenor values
     |FX Cash Spot     | AED, AOA      | Spot-only             |
     |FX Cash Spot     | COP, CRC      | 364 Business Days     |
 
-    @TC-8389 @TC-8390 @TC-8391
+    @TC-8389 @TC-8390 @TC-8391 @TC=6705
     Scenario: Verify that For DN, Calendar Days/Business Days tenors for FX Spot in query filters
     Given User is on the all document screen
     And User will click on the Add Edit query button

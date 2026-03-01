@@ -609,6 +609,34 @@ public class DocumentPageObject extends PageObject {
             log.info("Group Name field correctly restricts input to 255 characters.");
         }
     }
+    public boolean validateCalculationTypeInPdfTable(DataTable table) {
+        boolean overallResult = true;
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        String xpathExpression = "//table[contains(@class, 'csm_standard_table')]//tbody/tr/td[1]";
+        for (Map<String, String> row : data) {
+            String expectedLimit = row.get("limit value");
+            if (expectedLimit == null) continue;
+            try {
+                WebElement limitElement = getDriver().findElement(By.xpath(xpathExpression));
+                getJavascriptExecutorFacade().executeScript(
+                        "arguments[0].scrollIntoView({block:'center'});",
+                        limitElement
+                );
+                String actualValue = limitElement.getText().trim();
+                String cleanExpected = expectedLimit.trim();
+                if (actualValue.equals(cleanExpected)) {
+                    System.out.println("Validation Passed: Found " + cleanExpected);
+                } else {
+                    System.out.println("Validation Failed. Expected: [" + cleanExpected + "] but found: [" + actualValue + "]");
+                    overallResult = false;
+                }
+            } catch (NoSuchElementException e) {
+                System.out.println("Could not locate the limit value cell using XPath: " + xpathExpression);
+                overallResult = false;
+            }
+        }
+        return overallResult;
+    }
 }
 
 

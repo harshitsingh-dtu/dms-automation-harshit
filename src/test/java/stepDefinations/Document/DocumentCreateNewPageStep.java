@@ -1508,4 +1508,8 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         documentCreateNewPageObject.selectProductFromPopUp(dataTable);
     }
+    @Then("User will input Calculation Type for advance filter")
+    public void user_will_input_calculation_type_adFilter(DataTable table) {
+        documentCreateNewPageObject.clickSelectCalculationTypeForAdvanceFilter(table);
+    }
 }

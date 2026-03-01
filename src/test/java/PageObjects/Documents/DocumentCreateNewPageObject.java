@@ -150,6 +150,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade LimitScope_tab;
     @FindBy(xpath = "(//button[text()='Limit Scope'])[2]")
     private WebElementFacade Limitscope_tabInPreview;
+    @FindBy(xpath = "//label[@for=\"calc-type-select\"]/following-sibling::div")
+    private WebElementFacade calculationType_adFilter;
     @FindBy(xpath = "//div[text()='Calculation Type']//following-sibling::div//child::input")
     private WebElementFacade calculationType_tab;
     @FindBy(xpath = "//*[@placeholder='$ Limit value']")
@@ -2506,6 +2508,18 @@ public class DocumentCreateNewPageObject extends PageObject {
                 checkbox.click();
                 System.out.println("Selected product: " + productName);
             }
+        }
+    }
+    public void clickSelectCalculationTypeForAdvanceFilter(DataTable CalculationType){
+        List<Map<String, String>> data = CalculationType.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            calculationType_adFilter.waitUntilPresent().click();
+            withAction().moveToElement(calculationType_adFilter).sendKeys(dataTable.get("Calculation Type")).pause(Duration.ofSeconds(2)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
+        }catch (Exception e){
+            log.error("Unable to input Calculation Type-->"+e);
+            Assert.fail();
         }
     }
 }
