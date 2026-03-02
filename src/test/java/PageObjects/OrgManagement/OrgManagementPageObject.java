@@ -350,11 +350,11 @@ public class OrgManagementPageObject extends PageObject {
         OnlineButtonForClient.waitUntilClickable().click();
         log.info("Clicked Online Button.");
         if (submitbtn.waitUntilPresent().isClickable()) {
-            log.info("Submit button is clickable after clicking Online. Clicking Neutral button.");
+            log.info("Submit button is clickable after clicking Online");
             NeutralButton.waitUntilClickable().click();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             if (!submitbtn.isClickable()) {
-                log.info("Submit button is NOT clickable after clicking Neutral. Clicking Cancel.");
+                log.info("Submit button is NOT clickable after clicking Neutral");
                 CancelButton.waitUntilClickable().click();
             } else {
                 log.error("Submit button is still clickable after clicking Neutral.");

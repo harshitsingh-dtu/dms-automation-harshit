@@ -1678,4 +1678,8 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_will_input_calculation_type_adFilter(DataTable table) {
         documentCreateNewPageObject.clickSelectCalculationTypeForAdvanceFilter(table);
     }
+    @Then("User validates Exclude CLS is enable or not")
+    public void user_validates_enable_element_excludeCLS(){
+        documentCreateNewPageObject.validateEnabledElementExcludeCLS();
+    }
 }

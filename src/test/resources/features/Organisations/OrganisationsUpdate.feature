@@ -36,7 +36,7 @@ Feature: Organization Management Functionality
     And User should be able to see cancel button
     And User should be able to see submit button
 
-  @TC-6670
+  @TC-6670 @TC-6703
   Scenario: To check whether the neutral button is clickable or not
     Given User is on the organization update screen
       | listing screen search lei |

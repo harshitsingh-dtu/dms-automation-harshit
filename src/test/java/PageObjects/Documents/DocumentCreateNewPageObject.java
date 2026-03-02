@@ -2738,4 +2738,13 @@ public class DocumentCreateNewPageObject extends PageObject {
             Assert.fail();
         }
     }
+    public void validateEnabledElementExcludeCLS() {
+        boolean isEnabled = excludeCLS_tab.isEnabled();
+        boolean hasDisabledAttr = excludeCLS_tab.getAttribute("disabled") != null;
+        if (isEnabled && !hasDisabledAttr) {
+            log.info("SUCCESS: 'Exclude CLS' is ENABLED (Calculation Type is likely DSL).");
+        } else {
+            log.info("INFO: 'Exclude CLS' is DISABLED (Calculation Type is not DSL).");
+        }
+    }
 }

@@ -93,5 +93,9 @@ public class QueryBuilderColumnsStep extends PageObject {
     public void validate_Limit_fields(DataTable table){
         queryBuilderColumnsPageObject.validateColumnSequence_withStatusAndCurrencies(table);
     }
+    @Then("User Verifies The Credit Link Sync Status")
+    public void validateCLSyncStatus () {
+        queryBuilderColumnsPageObject.creditLinkCLSyncStatusValidation();
+    }
 
 }
