@@ -221,7 +221,7 @@ public class DocumentPageObject extends PageObject {
         try {
             withAction().pause(Duration.ofSeconds(10)).build().perform();
             menu_btn.waitUntilPresent().click();
-            act.pause(Duration.ofSeconds(5)).build().perform();
+            act.pause(Duration.ofSeconds(1)).build().perform();
 
         }catch (Exception e) {
             log.error("Unable to click Menu button-->" + e);

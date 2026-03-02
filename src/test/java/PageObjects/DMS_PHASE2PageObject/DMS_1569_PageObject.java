@@ -325,11 +325,11 @@ public class DMS_1569_PageObject extends PageObject
     public void click_on_the_submit_button_on_the_edit_pop_up_screen() {
 
             submit_edit_popup.waitUntilClickable().click();
-            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
         }
         public void ClickOnAuthScopeTab(){
             tab_authscope.click();
-            withAction().pause(Duration.ofSeconds(10)).build().perform();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
         }
     public void ClickOnLimitScopeTab(){
         LimitScope_tab.click();

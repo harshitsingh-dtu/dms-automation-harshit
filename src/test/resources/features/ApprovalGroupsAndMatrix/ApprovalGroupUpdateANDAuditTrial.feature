@@ -43,7 +43,7 @@ Scenario: Verify the name update in Approval Matrix
     Then User validates for the updated Approval group name in Approval matrix
         |Automation_OT_ApprovalGroup_4way_Osttra_TBD  |
 
-@TC-05
+@TC-05 @TC-8348
 Scenario: Validate the basic input validations
     Given User is on create new approval group screen
     When User fills the group name,organization name,doc type,LEI's,org type
@@ -148,12 +148,15 @@ Scenario: Validate the Audit Trail for Approval Group Update
 @DMGS=7542 @TC-05 @TC-07
 Scenario: Validate the Audit Trail for Approval Group creation
     Given User is on create new approval group screen
-    When User fills the group name,organization name,doc type,LEI's,org type
+    When User generates unique the group name,organization name,LEI's,org type
         | group name                        | organisation name                         | doc type | LEI's      | org type |
         |Automation_AG_with_User_AuditTrial | OSTTRA INDIA SERVICES PRIVATE LIMITED     | 4 Way    | OSTTRA     | PB       |
     Then clicks on next
     And user is redirected to second screen for new approval screen
     Then User clicks on Cancel button
+    When User searches for Approval group name in the search bar and validates
+        |group name                         |
+        |Automation_AG_with_User_AuditTrial |
     Then User clicks on Audit button for Approval Group
     And User Validates the Approval Group Audit history Screen
     And User Validates the data on Approval Group Audit history Screen

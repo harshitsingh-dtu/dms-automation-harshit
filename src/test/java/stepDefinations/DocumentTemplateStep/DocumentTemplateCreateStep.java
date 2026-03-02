@@ -100,8 +100,8 @@ public class DocumentTemplateCreateStep extends PageObject {
         documentTemplateCreatePageObject.typetextintoCKEditordocumentcontent(table);
     }
     @And("^User validates the Document terms data$")
-    public void user_validates_Document_terms() {
-        Assert.assertTrue(documentTemplateCreatePageObject.validateDocumentTerms());
+    public void user_validates_Document_terms(String DocumentTerms) {
+        Assert.assertTrue(documentTemplateCreatePageObject.validateDocumentTerms(DocumentTerms));
     }
     @And("^Click submit for document template$")
     public void click_submit_for_document_template() {

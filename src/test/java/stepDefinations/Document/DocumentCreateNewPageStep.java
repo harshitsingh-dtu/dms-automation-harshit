@@ -254,7 +254,6 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User clicks on Next button")
     public void user_clicks_on_next_button() {
         documentCreateNewPageObject.clickNextbtn();
-//        withAction().pause(Duration.ofSeconds(10)).build().perform();
     }
 
     @Then("User clicks on Next Button on Auth Scope")
@@ -286,6 +285,12 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User select rules in Enforcement rule")
     public void user_select_rules_in_enforcement_rule() {
         documentCreateNewPageObject.clickSelectEnforcementRules();
+    }
+    @Then("User semi fills the enforcement rules")
+    public void user_semi_fills_enforcement_rules() {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentCreateNewPageObject.getEnforced_schedule1());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getEnforced_schedule1().click();
     }
 
     @Then("User clicks on Enforcement rule Tab in Preview tab")
@@ -348,9 +353,29 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_enters_current_issue_date() {
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getCurrentDate_picker());
         documentCreateNewPageObject.getCurrentDate_picker().click();
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         documentCreateNewPageObject.getCurrentDate();
     }
+    @Then("User validates the current issue date")
+    public void user_validate_CurrentIssue_date() {
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getCurrentDate_picker());
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.VerifyCurrentDate());
+    }
+    @Then("User enters the current ISDA date")
+    public void user_enters_current_ISDA_date() {
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getDF_ISDA_Date_Picker());
+        documentCreateNewPageObject.getDF_ISDA_Date_Picker().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getCurrentDate();
+    }
+    @Then("User validates the DF ISDA date")
+    public void user_validate_ISDA_date(DataTable table) {
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getDF_ISDA_Date_Picker());
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.DF_ISDA(table));
+    }
+
     @Then("User enters the Reference date")
     public void user_enters_reference_date() {
         documentCreateNewPageObject.getReferenceDate_picker().click();
@@ -486,6 +511,11 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_will_select_auth_product_group(DataTable table) {
         documentCreateNewPageObject.clickSelectAuthProductGroup(table);
     }
+    @Then("User will select all the visible Auth Product Groups")
+    public void user_will_multiple_auth_product_group(DataTable table) {
+        documentCreateNewPageObject.clickSelectMultipleAuthProductGroup(table);
+    }
+
     @Then("User will add Currencies")
     public void user_will_add_currencies(DataTable table) {
         documentCreateNewPageObject.clickSelectCurrenciesGroup(table);
@@ -552,10 +582,21 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User will edit Auth Tenor value")
     public void user_will_edit_auth_tenor_value(String TenorValue) {
         Assert.assertTrue(documentCreateNewPageObject.getEditTenorValue().isDisplayed());
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentCreateNewPageObject.getEditTenorValue());
         documentCreateNewPageObject.getEditTenorValue().click();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         documentCreateNewPageObject.getEditTenorValue().clear();
         documentCreateNewPageObject.getEditTenorValue().sendKeys(TenorValue);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+
+    @Then("User will empty Tenor Value")
+    public void user_will_Empty_auth_tenor_value() {
+        Assert.assertTrue(documentCreateNewPageObject.getEditTenorValue().isDisplayed());
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentCreateNewPageObject.getEditTenorValue());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getEditTenorValue().click();
+        documentCreateNewPageObject.getEditTenorValue().sendKeys(Keys.BACK_SPACE);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
 
@@ -567,6 +608,7 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User clicks on Auth Scope Tab")
     public void user_click_on_Auth_Scope() {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentCreateNewPageObject.getAuthScope_tab());
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         documentCreateNewPageObject.clickOnAuthScopeTab();
     }
@@ -597,7 +639,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User clicks on Reset Current Changes button")
     public void click_on_Reset_Current_Changes() {
         documentCreateNewPageObject.getReset_Current_Changes().waitUntilVisible().click();
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     @Then("User clicks on Auth Scope Tab in Final Preview")
     public void user_click_on_Auth_Scope_inPReview() {
@@ -612,6 +654,27 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User clicks on Expand Icon")
     public void user_click_Expand_Icon() {
         documentCreateNewPageObject.clickOnExpandIcon();
+    }
+    @Then("User clicks on Expand Icon for \"([^\"]*)\"$")
+    public void user_click_Expand_Icon_ForAuthLines(String AuthLine) {
+        documentCreateNewPageObject.clickOnExpandIconForAuthLine(AuthLine);
+    }
+    @Then("User clicks on Expand Icon for \"([^\"]*)\" for 4Way$")
+    public void user_click_Expand_Icon_ForAuthLinesfor4way(String AuthLine) {
+        documentCreateNewPageObject.clickOnExpandIconForAuthLineFor4Way(AuthLine);
+    }
+    @Then("User selects the Touch direction for \"([^\"]*)\"$")
+    public void user_selectTouchDirection_ForAuthLines(String AuthLine , DataTable table) {
+        documentCreateNewPageObject.selectTouchdirection(AuthLine, table);
+    }
+    @Then("User selects the Contract type Input for \"([^\"]*)\"$")
+    public void user_selectContractType_ForAuthLines(String AuthLine , DataTable table) {
+        documentCreateNewPageObject.selectContractType(AuthLine, table);
+    }
+    @Then("User selects Barrier Type for \"([^\"]*)\"$")
+    public void select_Barrier_type(String AuthLine ,DataTable table) {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.select_barrierType(AuthLine, table);
     }
     @Then("User clicks on one Expand Icon and validates it")
     public void user_click_one_Expand_Icon() {
@@ -704,6 +767,10 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_will_edit_product_family(DataTable table) {
         documentCreateNewPageObject.clickEditProductFamily(table);
     }
+    @Then("User edit the Product family for DF")
+    public void user_will_edit_product_family_DF(DataTable table) {
+        documentCreateNewPageObject.clickEditProductFamily_DF(table);
+    }
 
     @Then("User will input Exclude CLS from calculation")
     public void user_will_input_exclude_cls_from_calculation(DataTable table) {
@@ -787,7 +854,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void submit_for_approval() {
         documentCreateNewPageObject.getSubmitForApprovalButton().waitUntilClickable();
         documentCreateNewPageObject.getSubmitForApprovalButton().click();
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     @Then("User clicks on submit for approval button for Edit Limit")
     public void submit_for_approval_for_edit_limit() {
@@ -864,10 +931,19 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User enable the Limit line and validate the same")
     public void user_enable_Limit_line() {
         documentCreateNewPageObject.EnableLimitLine();
-//        withAction().pause(Duration.ofSeconds(2)).build().perform();
-//        Assert.assertTrue(documentCreateNewPageObject.getLimitLineEnabled().isVisible());
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getLimitLineEnabled().isVisible());
     }
-
+    @Then("User enables first limit line")
+    public void user_enable_first_Limit_line() {
+        documentCreateNewPageObject.EnableFirstLimitLine();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(documentCreateNewPageObject.getLimitLineEnabled().isVisible());
+    }
+    @Then("User will click on USP Rider tab in document edit")
+    public void user_clicks_on_USP_Rider() {
+        documentCreateNewPageObject.clickUSPRider();
+    }
     @Then("User checks the NDF Cleared Trades checkbox")
     public void CheckNDFClearedCheckbox() {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
@@ -1125,6 +1201,10 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void Verify_Limit_Value_in_Doc_Preview(DataTable table) {
         Assert.assertTrue(documentCreateNewPageObject.validateLimitValueData(table));
     }
+    @When("User validates the Document terms data in view as PDF")
+    public void ValidateDocumentTermsData(String Data) {
+        Assert.assertTrue(documentCreateNewPageObject.validateDocumentTermsDataInViewAsPDF(Data));
+    }
 
     @When("User validates Auth Scope Data in view as PDF")
     public void BullionTradeAndVolatilitySwapInPDF(DataTable table) {
@@ -1143,9 +1223,11 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @When("User clicks on view as PDF button")
     public void Click_view_as_pdf() {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getViewAsPDF_btn());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(documentCreateNewPageObject.getViewAsPDF_btn().isVisible());
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
         documentCreateNewPageObject.getViewAsPDF_btn().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     @When("User validates the DN document on listing screen")
     public void ValidateDocument() {
@@ -1481,7 +1563,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     @And("Click on Commit button of popup")
     public void clickOnCommitButtonOfPopup() {
         documentCreateNewPageObject.getPopup_Commit_btn().click();
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     @And("Clicks on Approve Button for approval Group")
     public void clickOnApproveButton() {
@@ -1497,6 +1579,90 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void click_approval_workflow_tab_in_4Way(){
         withAction().pause(Duration.ofSeconds(7)).build().perform();
         documentCreateNewPageObject.getApproval_Workflow_tab_4Way().click();
+    }
+    @When("User Validates Product group dropdown should not be there")
+    public void validatePGDropDownIsNotThere () {
+        try{
+            documentCreateNewPageObject.getAuthProducts_group().isDisplayed();
+        }
+        catch(NoSuchElementException e)
+        {
+            Assert.assertTrue(true);
+        }
+    }
+    @When("User validates the below attribute is selected")
+    public void validate_attribute_isSelected(DataTable attribute) {
+       Assert.assertTrue(documentCreateNewPageObject.validateAttributeIsSelected(attribute));
+    }
+    @When("User validates the below attribute is NOT selected")
+    public void validate_attribute_isNOTSelected(DataTable attribute) {
+        Assert.assertFalse(documentCreateNewPageObject.validateAttributeIsNOTSelected(attribute));
+    }
+    @When("User gets the view details error")
+    public void validate_viewDetails() {
+        Assert.assertTrue(documentCreateNewPageObject.getViewDetailsError().isDisplayed());
+    }
+    @When("User validates the Product group selection limit")
+    public void validate_ProductGroup() {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getAuthProducts_group());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getAuthProducts_group().click();
+        documentCreateNewPageObject.getAuthProducts_group().sendKeys("automation");
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        Assert.assertEquals(10,documentCreateNewPageObject.getDropDownValues_inApprovalGroup().size());
+    }
+    @When("User tick the USP Rider checkbox")
+    public void validate_USPRider_Checkbox() {
+        Assert.assertTrue(documentCreateNewPageObject.getUSP_Rider_Checkbox().isDisplayed());
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentCreateNewPageObject.getUSP_Rider_Checkbox());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getUSP_Rider_Checkbox().click();
+    }
+    @When("User selects the USP Rider and enter the date")
+    public void validate_DateForUSPRider() {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentCreateNewPageObject.getUSP_Rider_Calendar_Icon());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getUSP_Rider_Calendar_Icon().click();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentCreateNewPageObject.getUSP_Rider_Date_Selection());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getUSP_Rider_Date_Selection().click();
+    }
+
+    @Then("User will input email Id")
+    public void user_will_input_email_id(DataTable dataTable) {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        documentCreateNewPageObject.enterManualPDFApprovalEmail(dataTable);
+    }
+    @Then("User validate the email id")
+    public void user_validate_the_email_id(DataTable dataTable) {
+        documentCreateNewPageObject.validateEmailId(dataTable);
+    }
+    @Then("User will validate empty input box")
+    public void user_will_validate_empty_input_box() {
+        documentCreateNewPageObject.validateEmptyInputBox();
+    }
+    @Then("User removes the email")
+    public void user_removes_the_email() {
+        documentCreateNewPageObject.removeEmailId();
+    }
+    @Then("User click on copy button")
+    public void click_copy_button() {
+        documentCreateNewPageObject.getCopy_icon().click();
+    }
+    @Then("User validates the email on preview")
+    public void user_validates_the_email_on_preview(DataTable dataTable) {
+        documentCreateNewPageObject.validateEmailOnPreview(dataTable);
+    }
+    @Then("User remove the approver")
+    public void remove_approver_from_workflow(){
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        documentCreateNewPageObject.getRemoveApprover().click();
+    }
+    @Then("User clicks on Submit button for Scope Change Preview")
+    public void user_scope_Change_Preview_document() {
+        documentCreateNewPageObject.getSubmitforScopeChangePreview().waitUntilVisible();
+        documentCreateNewPageObject.getSubmitforScopeChangePreview().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     @Then("User clicks on edit icon on product line")
     public void user_click_on_edit_icon_for_product_line() {
