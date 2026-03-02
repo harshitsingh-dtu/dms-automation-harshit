@@ -1682,4 +1682,20 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_validates_enable_element_excludeCLS(){
         documentCreateNewPageObject.validateEnabledElementExcludeCLS();
     }
+    @Then("User enter on notification recipient email ID")
+    public void enter_notification_recipient_email(DataTable dataTable) {
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        documentCreateNewPageObject.enterLiteUserEmail(dataTable);
+    }
+    @Then("User enter a limit value")
+    public void enter_limit_values(DataTable dataTable){
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        documentCreateNewPageObject.userEnterLimitValue(dataTable);
+    }
+    @Then("User clicks on submit for approval button on edit screen")
+    public void submit_for_approval_editScreen() {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        documentCreateNewPageObject.getSubmitForApprovalButtonForEdit().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+    }
 }

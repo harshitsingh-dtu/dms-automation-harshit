@@ -179,7 +179,7 @@ Feature: Bulk Action Approved
     And Verify user is able to see Document ID, Document Version ID, Document Status
     And Select document
       | Document ID |
-      | 4W-         |
+      | 4W-401639-A |
     And Verify next button and click
     And Verify user able to change edit Limit value
       | New Value |

@@ -545,6 +545,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade LegalNameChangeScreen;
     @FindBy(xpath = "//*[contains(text(),'Ignore')]")
     private WebElementFacade IgnoreButton_Screen;
+    @FindBy(xpath = "//button[normalize-space()='Submit for approval']")
+    private WebElementFacade SubmitForApprovalButtonForEdit;
 
     //LimitLine Fields
     @FindBy(xpath = "//th[text()='Include Limit Line']")
@@ -675,6 +677,14 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade USP_Rider_Date_Selection;
     @FindBy(xpath = "//div[text()='Prime Broker - 1']/following-sibling::*[local-name()='svg']")
     private WebElementFacade removeApprover;
+    @FindBy(xpath = "//button[contains(., 'Notification recipient email ID')]")
+    private WebElementFacade notificationRecipientBtn;
+    @FindBy(xpath = "//input[@placeholder='Enter email id']")
+    private WebElementFacade emailInputField;
+    @FindBy(xpath = "//*[name()='svg' and contains(@class,'check')]")
+    private WebElementFacade saveTickBtn;
+    @FindBy(xpath = "//table[contains(@class,'csm_standard_table')]//tbody/tr/td[count(//table[contains(@class,'csm_standard_table')]//th[normalize-space()='Limit value']/preceding-sibling::th)+3]//input")
+    WebElementFacade limitValueField;
 
 
     public void selectDates(DataTable dataTable){
@@ -1172,7 +1182,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         allowedCurrencyFX.waitUntilVisible();
     }
     public void clickNextbtn(){
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(7)).build().perform();
         next_btn.waitUntilClickable().click();
         withAction().pause(Duration.ofSeconds(7)).build().perform();
     }
@@ -2740,11 +2750,50 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
     public void validateEnabledElementExcludeCLS() {
         boolean isEnabled = excludeCLS_tab.isEnabled();
-        boolean hasDisabledAttr = excludeCLS_tab.getAttribute("disabled") != null;
-        if (isEnabled && !hasDisabledAttr) {
-            log.info("SUCCESS: 'Exclude CLS' is ENABLED (Calculation Type is likely DSL).");
+        String disabledAttr = excludeCLS_tab.getAttribute("disabled");
+        if (isEnabled && disabledAttr == null) {
+            log.info("SUCCESS: 'Exclude CLS' is ENABLED.");
         } else {
-            log.info("INFO: 'Exclude CLS' is DISABLED (Calculation Type is not DSL).");
+            log.info("INFO: 'Exclude CLS' appears DISABLED. Attempting to type 'NO' to verify...");
+            try {
+                excludeCLS_tab.type("NO");
+                log.warn("WARNING: Element was marked disabled but accepted input!");
+            } catch (Exception e) {
+                log.info("CONFIRMED: 'Exclude CLS' is truly DISABLED. Input was rejected as expected.");
+            }
+        }
+    }
+
+    public void enterLiteUserEmail(DataTable dataTable) {
+        List<String> emailData = dataTable.asList();
+        String email = emailData.get(0);
+        try {
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center' });", notificationRecipientBtn);
+            notificationRecipientBtn.waitUntilClickable().click();
+            emailInputField.waitUntilVisible().clear();
+            emailInputField.type(email);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            saveTickBtn.waitUntilClickable().click();
+            log.info("Successfully entered and saved email: " + email);
+        } catch (Exception e) {
+            log.error("Failed to enter notification email: " + e.getMessage());
+            Assert.fail("Email entry workflow failed.");
+        }
+    }
+    public void userEnterLimitValue(DataTable dataTable) {
+        List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
+        String newLimitValue = data.get(0).get("Limit Value");
+        try {
+            limitValueField.waitUntilVisible();
+            limitValueField.click();
+            limitValueField.sendKeys(Keys.chord(Keys.CONTROL, "a"));
+            limitValueField.sendKeys(Keys.DELETE);
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            limitValueField.type(newLimitValue);
+            log.info("Updated Limit Value to: " + newLimitValue);
+        } catch (Exception e) {
+            log.error("Failed to update limit value: " + e.getMessage());
+            Assert.fail("Limit value update failed.");
         }
     }
 }

@@ -2,21 +2,16 @@
 
 Feature: To verify the bugs of qtest
 
-  Scenario: Validation of optional tenor
+  @TC-6700
+  Scenario: Making the Org Online and also creating data
     Given User is on the organization update screen
       | listing screen search lei |
       | Kapor Trust               |
-    When User searches for the LEI in the search bar
-      | update screen search lei |
-      | Kapor Trust              |
-    Then User is able to change the status of org type from online to lite
-      | Org type |
-      | PB       |
+    Then User makes the lei Online for PB
     Then User click on submit button
     Then User validates the message
       | Status Updated successfully |
-    Then User is on Approval Group Screen
-    Given User is on create new approval group screen
+    Then User is on create new approval group screen
     And User generates unique the group name,organization name,LEI's,org type
       | group name                                 | organisation name                     | doc type | LEI's                                 | org type |
       | Automation_Approval_Group_Testing_AGT1_001 | OSTTRA INDIA SERVICES PRIVATE LIMITED | DN       | OSTTRA INDIA SERVICES PRIVATE LIMITED | EB       |
@@ -37,8 +32,8 @@ Feature: To verify the bugs of qtest
     And user will submit
     And user will click on Submit button of confirmation pop-up
 
-  @TC-8410
-  Scenario: Making the DF
+  @TC-8410 @TC-6687 @TC-6690
+  Scenario: Validate optional tenor scenario and check exclude cls disabled with NOP
     Given User is on Document Framework Page
     And Click on create New Document Framework button
     Then User select acting as
@@ -91,9 +86,6 @@ Feature: To verify the bugs of qtest
       | Calculation Type |
       | NOP              |
     Then User validates Exclude CLS is enable or not
-    Then User will input Calculation Type
-      | Calculation Type |
-      | DSL              |
     * User will input Netting Type
       | Netting Type        |
       | Gross excluding USD |
@@ -105,24 +97,22 @@ Feature: To verify the bugs of qtest
     Then User will input Product family
       | Product Family |
       | Cash           |
-    * User will input Exclude CLS from calculation
-      | Exclude CLS |
-      | No          |
     Then User clicks on Add Limit button
     And User clicks on Save As Draft button
     Then User clicks on Preview & Submit tab
     Then User clicks on submit for approval button
 
-  Scenario: To make the DN
+  @TC-6672 @TC-6685 @TC-6695 @TC-6704 @TC-8347
+  Scenario: Validate the approval workflow of an Initiator and validating CL Sync
     Given User is on Document Page
     Then User will click on Create new document
     Then User select document type,acting as
       | Document Type | Acting As |
-      | DN            | PB        |
+      | DN            | EB        |
     And User select the LEIs
       | Prime Broker 1 | Kapor Trust                           |
       | EB 1           | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | Client 1       | CITIGROUP INC.                        |
+      | Client 1       | Koudenburg B.V.                       |
     Then User clicks on Next button
     Then User clicks on Document terms tab
     And User will click on the CK editor and type text into document content
@@ -151,13 +141,101 @@ Feature: To verify the bugs of qtest
       | Column Name                | value                                 |
       | PB-1 Legal Entity Name     | Kapor Trust                           |
       | EB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | Client-1 Legal Entity Name | CITIGROUP INC.                        |
+      | Client-1 Legal Entity Name | Koudenburg B.V.                       |
       | Document Status            | In-approval                           |
     And Clicks on Approve Button for approval Group
     And Click on Approve button of popup
+
+  @TC-6704 @TC-6674
+  Scenario: Validating the filter is working for the updated value
+    Given User is on Document Page
+    Then User will click on the Add Edit query button
+    And User clicks on Add query block
+    And User performs multiple Add query block
+      | field                      | operator | value                                 | condition |
+      | PB-1 Legal Entity Name     | =        | Kapor Trust                           | AND       |
+      | EB-1 Legal Entity Name     | =        | OSTTRA INDIA SERVICES PRIVATE LIMITED | AND       |
+      | Client-1 Legal Entity Name | =        | Koudenburg B.V.                       | AND       |
+      | Document Status            | =        | Enforced                              | null      |
+    Then User clicks on Apply
+    And User waits for 3 seconds
+    And User clicks on document version ID on Dashboard
+    And User validates Auth Scope Data in view as PDF
+      | Product        | Currencies | Tenor   |
+      | FX Cash Future | AED        | 3 Years |
+    Then User clicks on close button
     Then User Verifies The Credit Link Sync Status
+    Then User clicks on edit icon
+    And User will select acting as LEIs for edit
+      | Acting as                             |
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+    And User will select action type for edit
+      | Action type |
+      | Edit Limit  |
+    Then User click on submit button
+    Then User enter on notification recipient email ID
+      | hsbc.test1@testsso.osttra.com |
+    Then User validates the message
+      | Document Participant Data Updated |
+    Then User enter a limit value
+      | Limit Value |
+      | 999999999   |
+    Then User clicks on submit for approval button on edit screen
+    Then User will click on the Add Edit query button
+    And User clicks on Add query block
+    And User performs multiple Add query block
+      | field                      | operator | value                                 | condition |
+      | PB-1 Legal Entity Name     | =        | Kapor Trust                           | AND       |
+      | EB-1 Legal Entity Name     | =        | OSTTRA INDIA SERVICES PRIVATE LIMITED | AND       |
+      | Client-1 Legal Entity Name | =        | Koudenburg B.V.                       | AND       |
+      | Document Status            | =        | Enforced                              | null      |
+    Then User clicks on Apply
+    And User waits for 3 seconds
+    And User clicks on document version ID on Dashboard
+    Then User validates the limit value in the limit line in Pdf
+      | limit value   |
+      | $ 999,999,999 |
+    Then User clicks on close button
+    Then User clicks on Terminate button
+    Then User click on submit button
+    Then User validates the message
+      | Document is terminated |
 
-    Scenario: Filter check
-      Given User is on Document Page
-      Then User will click on the Add Edit query button
-
+  @ResettingData
+  Scenario: Reset the data
+    Then User is on approval matrix listing screen
+    When user searches for a approval matrix and validates the results
+      | approval matrix                       | LEI name                              | org type filter | doc type filter |
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED | OSTTRA INDIA SERVICES PRIVATE LIMITED | EB              | DN              |
+    Then user clicks on the update button
+    Then User will search for the approval group to be removed from approval matrix and remove it
+      | Document Action | Approval Sequence |
+      | New Document    | 1                 |
+    And user will submit
+    And user will click on Submit button of confirmation pop-up
+    Then User will navigate to approval group listing screen
+    When User searches for Approval group name in the search bar
+      | group name                                 |
+      | Automation_Approval_Group_Testing_AGT1_001 |
+    Then User clicks on Delete button for approval group
+    Then User clicks on Yes button
+    Then User validates the message
+      | Approval group deleted successfully. |
+    Then User is on Document Framework Page
+    And user will select Column Values on Document Framework screen
+      | Column Name      | value                                 |
+      | PB Name          | Kapor Trust                           |
+      | EB Name          | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | Lifecycle status | Approved                              |
+    Then User clicks on Terminate button
+    Then Click on Yes button of popup
+    Then User validates the message
+      | Document is terminated |
+    Then User is on the organization update screen
+      | listing screen search lei |
+      | Kapor Trust               |
+    Then User makes the lei Lite for PB
+    Then User clicks on Yes button
+    Then User click on submit button
+    Then User validates the message
+      | Status Updated successfully |

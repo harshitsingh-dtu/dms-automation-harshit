@@ -199,3 +199,48 @@ Feature: Workflow for Creating New Product Group
     Then User validates the Document approved message
       | Duplicate Product Line. |
     Then User clicks on Cancel button
+
+  @TC-6710
+  Scenario: To Validate updating a product group
+    Given User is on the Dashboard page and navigate to Product Group
+    When User clicks on Create Product Group
+    And User enters the Product group name
+      | Product Group Name   |
+      | Test_Automation_PG02 |
+    And Select the Organisation Name
+      | Organisation Name |
+      | 07 GALOIS         |
+    Then Select asset class in Auth Products
+      | Asset Class |
+      | FX          |
+    Then Select product family in Auth Products
+      | Product Family |
+      | Cash           |
+    And Select product in Auth Product
+      | Product |
+      | Future  |
+    Then Click on Add Product Line
+    Then Clicks on Submit Button
+    Then User clicks on search for the product group to update
+      | Product group        |
+      | Test_Automation_PG02 |
+    Then User Click on Update button
+    Then Select asset class in Auth Products
+      | Asset Class |
+      | FX          |
+    Then Select product family in Auth Products
+      | Product Family |
+      | Cash           |
+    And Select product in Auth Product
+      | Product |
+      | Spot    |
+    Then Click on Add Product Line
+    Then Clicks on Submit Button
+    Then User validates the message
+      | Product Group updated successfully |
+    Then User clicks on search for the product group to update
+      | Product group        |
+      | Test_Automation_PG02 |
+    Then User clicks on PG delete button
+    And verifies the Product Group deleted notification pop up
+
