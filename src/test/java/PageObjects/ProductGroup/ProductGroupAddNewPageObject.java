@@ -247,7 +247,7 @@ public String validateSelectAllProduct() {
             String trimmedValue = value.trim();
             WebElement eachValueElement = getDriver().findElement(By.xpath("//*[contains(text(),'" + trimmedValue + "')]"));
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", eachValueElement);
-            act.moveToElement(eachValueElement).click().pause(Duration.ofSeconds(5)).build().perform();}
+            act.moveToElement(eachValueElement).click().pause(Duration.ofSeconds(3)).build().perform();}
 
     }
 
