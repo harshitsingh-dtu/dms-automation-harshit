@@ -30,8 +30,8 @@ public class AddNewProductGroupPageStep extends PageObject {
     public void user_asset_Details(DataTable table) {
         productGroupAddNewPageObject.clickAddNewProductGroup_AddAssetClass(table);
         productGroupAddNewPageObject.clickAddNewProductGroup_AddProductFamily(table);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         productGroupAddNewPageObject.clickAddNewProductGroup_AddProduct(table);
-//        productGroupAddNewPageObject.getDrop_down_Close().click();
     }
     @Then("User clicks select All in Auth Scope Product Family")
     public void selectAllAuthScope_ProductFamily(DataTable table) {
