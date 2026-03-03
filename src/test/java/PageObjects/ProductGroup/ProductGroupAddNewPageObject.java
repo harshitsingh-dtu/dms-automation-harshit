@@ -237,22 +237,20 @@ public String validateSelectAllProduct() {
     withAction().pause(Duration.ofSeconds(2)).build().perform();
     return selectAllProductValue.getText().replace("\n","");
 }
-public void clickAddNewProductGroup_AddProductFamily(DataTable table) {
-    List<Map<String, String>> data = table.asMaps(String.class, String.class);
-    try {
-        for (Map<String, String> row : data) {
-            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", SelectProductFamily);
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            SelectProductFamily.waitUntilClickable().click();
-            SelectProductFamily.waitUntilClickable().clear();
-            act.moveToElement(SelectProductFamily).click().sendKeys(row.get("Product Family")).pause(Duration.ofSeconds(2)).build().perform();
-            act.sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
-        }
-    }catch (Exception e) {
-        log.error("Unable to add Product Group-->" + e);
-        Assert.fail();
+    public void clickAddNewProductGroup_AddProductFamily(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> map_dataTable = data.get(0);
+        String productFamilyValues = map_dataTable.get("Product Family");
+        String[] splitArray = productFamilyValues.split(",");
+        SelectProductFamily.waitUntilPresent().click();
+        for (String value : splitArray) {
+            String trimmedValue = value.trim();
+            WebElement eachValueElement = getDriver().findElement(By.xpath("//*[contains(text(),'" + trimmedValue + "')]"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", eachValueElement);
+            act.moveToElement(eachValueElement).click().pause(Duration.ofSeconds(3)).build().perform();}
+
     }
-}
+
 public void clickAddNewProductGroup_AddProduct(DataTable table) {
     List<Map<String, String>> data = table.asMaps(String.class, String.class);
     Map<String,String> dataTable_map= data.get(0);
@@ -365,7 +363,6 @@ public void DeleteAll_AuthLines() {
     for(WebElementFacade deleteButton : Delete_AuthLine)
     {
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", deleteButton);
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
         deleteButton.waitUntilClickable().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
