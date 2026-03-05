@@ -18,6 +18,7 @@ import java.text.SimpleDateFormat;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Data
@@ -403,5 +404,23 @@ public class ApprovalgroupPageObject extends PageObject {
         Searchbar.typeAndEnter(groupName);
         Searchbar.waitUntilVisible();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
+    }
+    public void validateStatusDropdownValues() {
+        try {
+            WebElementFacade statusDropdown = find(By.xpath("//div[@data-testid='deleted-select']"));
+            statusDropdown.waitUntilClickable().click();
+            List<WebElementFacade> options = findAll(By.xpath("//ul[contains(@class,'MuiAutocomplete-listbox')]//li"));
+            if (options.size() != 2) {
+                throw new AssertionError("Expected 2 dropdown values but found: " + options.size());
+            }
+            List<String> actualValues = options.stream().map(WebElementFacade::getText).map(String::trim).collect(Collectors.toList());
+            List<String> expectedValues = Arrays.asList("Active", "Inactive");
+            if (!actualValues.containsAll(expectedValues)) {
+                throw new AssertionError("Dropdown values mismatch. Actual: " + actualValues);
+            }
+            System.out.println("Status dropdown validation passed: " + actualValues);
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to validate status dropdown values", e);
+        }
     }
 }

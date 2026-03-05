@@ -243,7 +243,7 @@ Scenario: Validate that if No Update and then nothing is updated logs
     And User Validates the Approval Group Audit history Screen
     Then User validates the the number of rows
 
-@DMGS=7542 @TC-09 @TC-10 @TC-04
+@DMGS=7542 @TC-09 @TC-10 @TC-04 @DMGS-7552_09
 Scenario: Validate the Deletion of approval group & verify in audit trail
     Given User is on Approval group screen
     And User selects the deleted status

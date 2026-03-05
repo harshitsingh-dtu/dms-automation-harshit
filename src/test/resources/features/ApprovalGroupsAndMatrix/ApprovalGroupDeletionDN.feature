@@ -2,10 +2,11 @@
 
 Feature: Workflow for Approval Groups and Approval Matrix Amendments in DN
 
-#  @TC=01 @TC=09 due to bug DMGS-7982
-#  Scenario: To observe the status column of the approval group
-#    Given User is on Approval group screen
-#    Then the "Deleted" column should only contain "True" or "False" for the first 10 rows
+  @TC=01
+  Scenario: To observe the status column of the approval group
+    Given User is on Approval group screen
+    Then User validates the status dropdown values
+    Then the "Status" column should only contain "Active" or "Inactive" for the rows
 
   @TC=03 @TC=04 @TC=05 @TC=06 @TC=07 @TC=10
   Scenario: Validate deletion of an approval group if it is linked to an approval matrix for DN
