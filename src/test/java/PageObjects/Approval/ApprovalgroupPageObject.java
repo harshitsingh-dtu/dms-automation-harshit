@@ -348,21 +348,20 @@ public class ApprovalgroupPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 
-    public boolean validateColumnValues(int colIndex, int maxRows, String val1, String val2) {
-        String firstCellXpath = "//table[contains(@class, 'csm_standard_table')]//tbody/tr[1]/td[" + colIndex + "]";
-        waitForCondition().until(
-                driver -> !getDriver().findElement(By.xpath(firstCellXpath)).getText().trim().isEmpty()
-        );
-        int rowsToProcess = Math.min(tableRows.size(), maxRows);
-        for (int i = 1; i <= rowsToProcess; i++) {
-            String cellXpath = "//table[contains(@class, 'csm_standard_table')]//tbody/tr[" + i + "]/td[" + colIndex + "]";
-            String cellText = getDriver().findElement(By.xpath(cellXpath)).getText().trim();
-            System.out.println("Row " + i + " value: [" + cellText + "]");
-            if (!cellText.equalsIgnoreCase(val1) && !cellText.equalsIgnoreCase(val2)) {
+    public boolean validateColumnValues(String columnName, String val1, String val2) {
+        try {
+            int columnIndex = getDriver().findElements(By.xpath("//table[contains(@class,'csm_standard_table')]//thead//th")).stream().map(WebElement::getText).map(String::trim).collect(Collectors.toList()).indexOf(columnName) + 1;
+            if (columnIndex == 0) {
+                log.error("Column not found: {}", columnName);
                 return false;
             }
+            List<WebElement> columnCells = getDriver().findElements(By.xpath("//table[contains(@class,'csm_standard_table')]//tbody/tr/td[" + columnIndex + "]"));
+            return columnCells.stream().map(e -> e.getText().trim()).allMatch(v -> v.equalsIgnoreCase(val1) || v.equalsIgnoreCase(val2));
+        } catch (Exception e) {
+            log.error("Error while validating column: {}", columnName);
+            log.error("Exception Message: {}", e.getMessage());
+            return false;
         }
-        return true;
     }
 
     public void validatedeleteMessage () {

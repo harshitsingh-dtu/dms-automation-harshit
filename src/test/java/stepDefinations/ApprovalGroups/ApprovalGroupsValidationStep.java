@@ -161,7 +161,7 @@ public class ApprovalGroupsValidationStep extends PageObject {
     @Then("the {string} column should only contain {string} or {string} for the rows")
     public void verifyDeletedColumnStatus(String columnName, String expectedVal1, String expectedVal2) {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        boolean isDataValid = approvalgroupPageObject.validateColumnValues(8, 10, expectedVal1, expectedVal2);
+        boolean isDataValid = approvalgroupPageObject.validateColumnValues(columnName, expectedVal1, expectedVal2);
         Assert.assertTrue("Validation failed: " + columnName + " column has unexpected values.", isDataValid);
     }
     @Then("User validates the delete message on the popup")
