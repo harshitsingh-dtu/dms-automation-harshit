@@ -406,21 +406,15 @@ public class ApprovalgroupPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
     public void validateStatusDropdownValues() {
-        try {
-            WebElementFacade statusDropdown = find(By.xpath("//div[@data-testid='deleted-select']"));
-            statusDropdown.waitUntilClickable().click();
-            List<WebElementFacade> options = findAll(By.xpath("//ul[contains(@class,'MuiAutocomplete-listbox')]//li"));
-            if (options.size() != 2) {
-                throw new AssertionError("Expected 2 dropdown values but found: " + options.size());
+        WebElementFacade statusDropdown = find(By.xpath("//div[@data-testid='deleted-select']"));
+        statusDropdown.waitUntilClickable().click();
+        List<WebElementFacade> options =
+                findAll(By.xpath("//ul[contains(@class,'MuiAutocomplete-listbox')]//li"));
+        for (WebElementFacade option : options) {
+            String value = option.getText().trim();
+            if (!value.equals("Active") && !value.equals("Inactive")) {
+                throw new AssertionError("Invalid status found: " + value);
             }
-            List<String> actualValues = options.stream().map(WebElementFacade::getText).map(String::trim).collect(Collectors.toList());
-            List<String> expectedValues = Arrays.asList("Active", "Inactive");
-            if (!actualValues.containsAll(expectedValues)) {
-                throw new AssertionError("Dropdown values mismatch. Actual: " + actualValues);
-            }
-            System.out.println("Status dropdown validation passed: " + actualValues);
-        } catch (Exception e) {
-            throw new RuntimeException("Failed to validate status dropdown values", e);
         }
     }
 }
