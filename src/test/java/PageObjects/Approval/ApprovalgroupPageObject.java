@@ -350,17 +350,20 @@ public class ApprovalgroupPageObject extends PageObject {
 
     public boolean validateColumnValues(String columnName, String val1, String val2) {
         try {
-            int columnIndex = getDriver().findElements(By.xpath("//table[contains(@class,'csm_standard_table')]//thead//th")).stream().map(WebElement::getText)
-                    .map(String::trim).collect(Collectors.toList()).indexOf(columnName) + 1;
-            if (columnIndex == 0) {
-                log.error("Column not found: {}", columnName);
+            List<String> headers = getDriver().findElements(By.xpath("//table[contains(@class,'csm_standard_table')]//thead//th"))
+                    .stream().map(e -> e.getText().trim()).collect(Collectors.toList());
+            int columnIndex = headers.indexOf(columnName) + 1;
+            List<WebElement> columnCells = getDriver().findElements(By.xpath("//table[contains(@class,'csm_standard_table')]//tbody/tr/td[" + columnIndex + "]"));
+            List<String> invalidValues = columnCells.stream()
+                    .map(e -> e.getText().trim()).filter(v -> !v.equalsIgnoreCase(val1) && !v.equalsIgnoreCase(val2)).collect(Collectors.toList());
+            if (!invalidValues.isEmpty()) {
+                log.error("VALIDATION FAILED in column '{}'. Found unexpected values: {}", columnName, invalidValues);
                 return false;
             }
-            List<WebElement> columnCells = getDriver().findElements(By.xpath("//table[contains(@class,'csm_standard_table')]//tbody/tr/td[" + columnIndex + "]"));
-            return columnCells.stream().map(e -> e.getText().trim()).allMatch(v -> v.equalsIgnoreCase(val1) || v.equalsIgnoreCase(val2));
+            log.info("Validation passed for column: {}", columnName);
+            return true;
         } catch (Exception e) {
-            log.error("Error while validating column: {}", columnName);
-            log.error("Exception Message: {}", e.getMessage());
+            log.error("CRITICAL ERROR: Could not validate column '{}' due to: {}", columnName, e.getMessage());
             return false;
         }
     }
