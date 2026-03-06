@@ -108,4 +108,8 @@ public class CurrencygroupCreateStep extends PageObject {
         else if (type.equalsIgnoreCase("currency")){
             Assert.assertEquals(currencygroupCreateNewPageObject.getBullion_currency().size(), 4);}
     }
+    @Then("User validates currency group name length")
+    public void validates_currency_grp_name_length () {
+        currencygroupPageObject.validateCurrencyGroupNameMaxLength();
+    }
 }

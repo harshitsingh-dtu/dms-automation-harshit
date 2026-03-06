@@ -3,7 +3,7 @@
 
 Feature: Impact on Draft DN When DF is Draft/in-approval/Approved/Rejected/Expired state
 
-  @TC=6849 @TC=6853 @TC=7112
+  @TC=6849 @TC=6853 @TC=7112 @TC-6696
   Scenario: User edits a DocumentFramework and makes it in draft state
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen

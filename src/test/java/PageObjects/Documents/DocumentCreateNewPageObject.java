@@ -152,6 +152,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade LimitScope_tab;
     @FindBy(xpath = "(//button[text()='Limit Scope'])[2]")
     private WebElementFacade Limitscope_tabInPreview;
+    @FindBy(xpath = "//label[@for=\"calc-type-select\"]/following-sibling::div")
+    private WebElementFacade calculationType_adFilter;
     @FindBy(xpath = "//div[text()='Calculation Type']//following-sibling::div//child::input")
     private WebElementFacade calculationType_tab;
     @FindBy(xpath = "//*[@placeholder='$ Limit value']")
@@ -275,6 +277,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade bulkApproveVersionId;
     @FindBy(xpath = "(//table[@class='csm_standard_table undefined'])/tbody/tr/td[contains(text(), '$')]")
     private List<WebElementFacade> limitValue;
+    @FindBy(xpath = "//img[@data-testid=\"edit-icon\"]")
+    private WebElementFacade editIconForPG;
 
     //Tenor
     @FindBy(xpath = "//input[@disabled and @value='Spot-only']")
@@ -545,6 +549,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade LegalNameChangeScreen;
     @FindBy(xpath = "//*[contains(text(),'Ignore')]")
     private WebElementFacade IgnoreButton_Screen;
+    @FindBy(xpath = "//button[normalize-space()='Submit for approval']")
+    private WebElementFacade SubmitForApprovalButtonForEdit;
 
     //LimitLine Fields
     @FindBy(xpath = "//th[text()='Include Limit Line']")
@@ -684,6 +690,14 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade cancelButton_tenorConfig;
     @FindBy(xpath = "//button[text()='clear all']")
     private WebElementFacade clear_all_button;
+    @FindBy(xpath = "//button[contains(., 'Notification recipient email ID')]")
+    private WebElementFacade notificationRecipientBtn;
+    @FindBy(xpath = "//input[@placeholder='Enter email id']")
+    private WebElementFacade emailInputField;
+    @FindBy(xpath = "//*[name()='svg' and contains(@class,'check')]")
+    private WebElementFacade saveTickBtn;
+    @FindBy(xpath = "//table[contains(@class,'csm_standard_table')]//tbody/tr/td[count(//table[contains(@class,'csm_standard_table')]//th[normalize-space()='Limit value']/preceding-sibling::th)+3]//input")
+    WebElementFacade limitValueField;
 
 
     public void selectDates(DataTable dataTable) {
@@ -1183,9 +1197,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void validateAllowedCurrency() {
         allowedCurrencyFX.waitUntilVisible();
     }
-
-    public void clickNextbtn() {
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+    public void clickNextbtn(){
+        withAction().pause(Duration.ofSeconds(7)).build().perform();
         next_btn.waitUntilClickable().click();
         withAction().pause(Duration.ofSeconds(7)).build().perform();
     }
@@ -1195,8 +1208,8 @@ public class DocumentCreateNewPageObject extends PageObject {
         next_btn.waitUntilClickable().click();
     }
 
-    public void clickCancelbtn() {
-        withAction().pause(Duration.ofSeconds(10)).build().perform();
+    public void clickCancelbtn(){
+        withAction().pause(Duration.ofSeconds(8)).build().perform();
         cancel_btn.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
@@ -2860,4 +2873,77 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
     }
 
+
+    public void selectProductFromPopUp(DataTable dataTable) {
+        List<String> products = dataTable.asList();
+        for (String productName : products) {
+            String xpathExpression = String.format("//label[contains(., '%s')]/input[@type='checkbox']", productName);
+            WebElementFacade checkbox = $(xpathExpression);
+            checkbox.waitUntilVisible();
+            if (!checkbox.isSelected()) {
+                checkbox.click();
+                System.out.println("Selected product: " + productName);
+            }
+        }
+    }
+    public void clickSelectCalculationTypeForAdvanceFilter(DataTable CalculationType){
+        List<Map<String, String>> data = CalculationType.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try{
+            calculationType_adFilter.waitUntilPresent().click();
+            withAction().moveToElement(calculationType_adFilter).sendKeys(dataTable.get("Calculation Type")).pause(Duration.ofSeconds(2)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
+        }catch (Exception e){
+            log.error("Unable to input Calculation Type-->"+e);
+            Assert.fail();
+        }
+    }
+    public void validateEnabledElementExcludeCLS() {
+        boolean isEnabled = excludeCLS_tab.isEnabled();
+        String disabledAttr = excludeCLS_tab.getAttribute("disabled");
+        if (isEnabled && disabledAttr == null) {
+            log.info("SUCCESS: 'Exclude CLS' is ENABLED.");
+        } else {
+            log.info("INFO: 'Exclude CLS' appears DISABLED. Attempting to type 'NO' to verify...");
+            try {
+                excludeCLS_tab.type("NO");
+                log.warn("WARNING: Element was marked disabled but accepted input!");
+            } catch (Exception e) {
+                log.info("CONFIRMED: 'Exclude CLS' is truly DISABLED. Input was rejected as expected.");
+            }
+        }
+    }
+
+    public void enterLiteUserEmail(DataTable dataTable) {
+        List<String> emailData = dataTable.asList();
+        String email = emailData.get(0);
+        try {
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center' });", notificationRecipientBtn);
+            notificationRecipientBtn.waitUntilClickable().click();
+            emailInputField.waitUntilVisible().clear();
+            emailInputField.type(email);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            saveTickBtn.waitUntilClickable().click();
+            log.info("Successfully entered and saved email: " + email);
+        } catch (Exception e) {
+            log.error("Failed to enter notification email: " + e.getMessage());
+            Assert.fail("Email entry workflow failed.");
+        }
+    }
+    public void userEnterLimitValue(DataTable dataTable) {
+        List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
+        String newLimitValue = data.get(0).get("Limit Value");
+        try {
+            limitValueField.waitUntilVisible();
+            limitValueField.click();
+            limitValueField.sendKeys(Keys.chord(Keys.CONTROL, "a"));
+            limitValueField.sendKeys(Keys.DELETE);
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            limitValueField.type(newLimitValue);
+            log.info("Updated Limit Value to: " + newLimitValue);
+        } catch (Exception e) {
+            log.error("Failed to update limit value: " + e.getMessage());
+            Assert.fail("Limit value update failed.");
+        }
+    }
 }

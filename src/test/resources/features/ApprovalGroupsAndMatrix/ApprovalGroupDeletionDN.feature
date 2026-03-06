@@ -8,7 +8,7 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DN
     Then User validates the status dropdown values
     Then the "Status" column should only contain "Active" or "Inactive" for the rows
 
-  @TC=03 @TC=04 @TC=05 @TC=06 @TC=07 @TC=10
+  @TC=03 @TC=04 @TC=05 @TC=06 @TC=07 @TC=10 @TC-6682
   Scenario: Validate deletion of an approval group if it is linked to an approval matrix for DN
     Given User is on create new approval group screen
     And User generates unique the group name,organization name,LEI's,org type

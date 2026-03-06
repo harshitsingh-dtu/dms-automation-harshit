@@ -43,7 +43,7 @@ Scenario: Verify the name update in Approval Matrix
     Then User validates for the updated Approval group name in Approval matrix
         |Automation_OT_ApprovalGroup_4way_Osttra_TBD  |
 
-@TC-05
+@TC-05 @TC-8348
 Scenario: Validate the basic input validations
     Given User is on create new approval group screen
     When User fills the group name,organization name,doc type,LEI's,org type
