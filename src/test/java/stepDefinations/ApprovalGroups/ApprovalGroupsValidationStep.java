@@ -158,9 +158,10 @@ public class ApprovalGroupsValidationStep extends PageObject {
         approvalgroupPageObject.SelectDeletedStatus(table);
     }
 
-    @Then("the {string} column should only contain {string} or {string} for the first 10 rows")
+    @Then("the {string} column should only contain {string} or {string} for the rows")
     public void verifyDeletedColumnStatus(String columnName, String expectedVal1, String expectedVal2) {
-        boolean isDataValid = approvalgroupPageObject.validateColumnValues(8, 10, expectedVal1, expectedVal2);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        boolean isDataValid = approvalgroupPageObject.validateColumnValues(columnName, expectedVal1, expectedVal2);
         Assert.assertTrue("Validation failed: " + columnName + " column has unexpected values.", isDataValid);
     }
     @Then("User validates the delete message on the popup")
@@ -181,5 +182,9 @@ public class ApprovalGroupsValidationStep extends PageObject {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         approvalgroupPageObject.checkSearchBarAndEnterValue(groupname);
     }
-
+    @Then("User validates the status dropdown values")
+    public void user_validates_status_dropdown_values() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        approvalgroupPageObject.validateStatusDropdownValues();
+    }
 }
