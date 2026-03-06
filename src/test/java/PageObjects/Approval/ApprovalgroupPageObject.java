@@ -350,7 +350,8 @@ public class ApprovalgroupPageObject extends PageObject {
 
     public boolean validateColumnValues(String columnName, String val1, String val2) {
         try {
-            int columnIndex = getDriver().findElements(By.xpath("//table[contains(@class,'csm_standard_table')]//thead//th")).stream().map(WebElement::getText).map(String::trim).collect(Collectors.toList()).indexOf(columnName) + 1;
+            int columnIndex = getDriver().findElements(By.xpath("//table[contains(@class,'csm_standard_table')]//thead//th")).stream().map(WebElement::getText)
+                    .map(String::trim).collect(Collectors.toList()).indexOf(columnName) + 1;
             if (columnIndex == 0) {
                 log.error("Column not found: {}", columnName);
                 return false;
