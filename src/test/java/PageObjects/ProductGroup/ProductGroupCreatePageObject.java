@@ -9,6 +9,7 @@ import net.serenitybdd.core.annotations.findby.By;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
+import org.apache.commons.lang3.RandomStringUtils;
 import org.junit.Assert;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
@@ -185,19 +186,13 @@ public class ProductGroupCreatePageObject extends PageObject {
     public void validateProductGroupNameMaxLength() {
         WebElementFacade groupNameInput = find(By.xpath("//input[@data-testid=\"product-group-name-input\"]"));
         groupNameInput.waitUntilVisible();
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < 256; i++) {
-            sb.append("A");
-        }
-        String overLimitText = sb.toString();
         groupNameInput.clear();
-        groupNameInput.sendKeys(overLimitText);
-        String actualValue = groupNameInput.getValue();
-        log.info("Actual length entered in field: " + actualValue.length());
-        if (actualValue.length() > 255) {
-            throw new AssertionError("Group Name field accepts more than 255 characters.");
+        groupNameInput.sendKeys(RandomStringUtils.randomAlphabetic(256));
+        int actualLength = groupNameInput.getValue().length();
+        if (actualLength > 255) {
+            throw new AssertionError("Product group name field accepts more than 255 characters.");
         } else {
-            log.info("Group Name field correctly restricts input to 255 characters.");
+            log.info("Product group name field correctly restricts input to 255 characters.");
         }
     }
 }
