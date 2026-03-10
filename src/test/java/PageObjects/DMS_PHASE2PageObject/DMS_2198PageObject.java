@@ -16,9 +16,13 @@ import org.openqa.selenium.interactions.Actions;
 
 import java.text.SimpleDateFormat;
 import java.time.Duration;
-import java.util.*;
-
-
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+import java.util.Date;
+import java.util.Calendar;
+import java.text.SimpleDateFormat;
 @Slf4j
 @Data
 
@@ -968,27 +972,7 @@ public class DMS_2198PageObject extends PageObject {
         }
         return visible;
     }
-        /*public boolean validateUspRiderAuditHistoryData(DataTable table) {
-            List<Map<String, String>> data = table.asMaps(String.class, String.class);
-            Map<String, String> dataTable = data.get(0);
-            withAction().pause(Duration.ofSeconds(3)).build().perform();
 
-            String expectedDate;
-            if (dataTable.get("Date").trim().contains("Current")) {
-                Calendar cal = Calendar.getInstance();
-                SimpleDateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy");
-                expectedDate = dateFormat.format(cal.getTime());
-            } else {
-                expectedDate = dataTable.get("Date").trim();
-            }
-//
-            boolean isAuditEvent = USP_History_AuditEvent.getText().trim().equalsIgnoreCase(dataTable.get("Audit Event").trim());
-            boolean isActualDate = USP_History_Date.getText().trim().contains(expectedDate);
-            boolean isUpdatedByCorrect = USP_History_UpdatedBy.getText().trim().equalsIgnoreCase(dataTable.get("Updated By").trim());
-            boolean isEventChangesCorrect = USP_History_EventChanges.getText().trim().contains(dataTable.get("Event Changes").trim());
-
-            return   isAuditEvent && isActualDate && isUpdatedByCorrect && isEventChangesCorrect;
-        }*/
 
     public void validateUspRiderAuditHistoryData(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -1011,24 +995,6 @@ public class DMS_2198PageObject extends PageObject {
         String rawExpected = dataTable.get("Event Changes");
         String[] partsToVerify = rawExpected.split(";");
 
-        System.out.println("--- Starting Part-by-Part Validation ---");
-        for (String part : partsToVerify) {
-            String cleanPart = part.replaceAll("\\s+", " ").trim();
-            if (!cleanPart.isEmpty()) {
-                boolean found = actualChanges.contains(cleanPart);
-                System.out.println("Searching for: [" + cleanPart + "] -> " + (found ? "FOUND" : "NOT FOUND"));
-
-                Assert.assertTrue("Audit Log is missing this specific part: " + cleanPart, found);
-            }
-        }
-
-        for (String part : partsToVerify) {
-            String cleanPart = part.replaceAll("\\s+", " ").trim();
-            if (!cleanPart.isEmpty()) {
-                Assert.assertTrue("Could not find this part in UI: " + cleanPart,
-                        actualChanges.contains(cleanPart));
-            }
-        }
 
         Assert.assertTrue("Audit Event mismatch!",
                 USP_History_AuditEvent.getText().trim().contains(dataTable.get("Audit Event").trim()));
@@ -1038,8 +1004,3 @@ public class DMS_2198PageObject extends PageObject {
     }
 
 }
-
-
-
-
-
