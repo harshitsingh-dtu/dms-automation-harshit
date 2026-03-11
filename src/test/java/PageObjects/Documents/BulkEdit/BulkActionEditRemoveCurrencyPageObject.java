@@ -7,7 +7,9 @@ import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
+import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
 
 import java.time.Duration;
 import java.util.HashMap;
@@ -300,6 +302,19 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
 
     public void clickFirstDocCheckbox() {
         firstDocCheckbox.waitUntilClickable().click();
+    }
+    public void VerifySequence(DataTable table)
+    {
+        int i = 2;
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> dataTable_map : data) {
+            WebElement element = getDriver().findElement(By.xpath("//tr//th//span[text()='"+dataTable_map.get("Sequence")+"']"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+            Assert.assertTrue(getDriver().findElement(By.xpath("(//tr//th["+i+"]//span)[1]")).getText().equalsIgnoreCase(dataTable_map.get("Sequence")));
+            i++;
+        }
     }
 }
 

@@ -188,4 +188,10 @@ public class BulkActionEditRemoveCurrencyValidationPageStep extends PageObject
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         bulkActionEditRemoveCurrencyPageObject.clickFirstDocCheckbox();
     }
+    @And("User verify the sequence of Columns for Bulk Edit Screen")
+    public void User_Verify_Sequence(DataTable table){
+        bulkActionEditRemoveCurrencyPageObject.VerifySequence(table);
+    }
+
+
 }

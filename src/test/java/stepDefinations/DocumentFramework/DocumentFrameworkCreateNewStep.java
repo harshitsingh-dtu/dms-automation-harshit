@@ -670,6 +670,10 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         DocumentFrameworkPageObject.getApproval_Workflow_DN().click();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
+    @Then("User Drags the column to the Left")
+    public void User_Drag_the_Column_toTheLeft(DataTable table) {
+        DocumentFrameworkPageObject.DragAndDropColumnSelection_DF(table);
+    }
 }
 
 

@@ -16,11 +16,12 @@ public class MultiUserLogInStep extends PageObject {
 
     @And("User logs in as PB - Citigroup")
     public void MultiUserLogin() {
-        loginPageObject.clickLogout();
-        MultiUserLoginPageObject.AccountLogoutPopUp();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-        MultiUserLoginPageObject.AccountLoginAsDifferentUser();
+        MultiUserLoginPageObject.AccountReLoginPopUp();
+        MultiUserLoginPageObject.AccountLoginAsPB_OSTTRA();
     }
-
+    @And("User closes the browser")
+    public void close_the_browser() {
+        MultiUserLoginPageObject.closeTheBrowser();
+    }
 
 }

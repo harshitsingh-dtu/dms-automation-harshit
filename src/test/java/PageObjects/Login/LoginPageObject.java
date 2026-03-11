@@ -39,7 +39,7 @@ public class LoginPageObject extends PageObject {
     private WebElementFacade profile;
     @FindBy(xpath = "//div[@class='Toastify']//div[@role='alert']")
     private WebElementFacade usernotfound_alert;
-    @FindBy(xpath = "//div[@class='profile-icon']//*[text()='Logout']")
+    @FindBy(xpath = "//*[text()='Sign Out']")
     private WebElementFacade logout_btn;
     @FindBy(xpath = "//img[@src='/container/latest/a0b505d17aff9f21d1f9c62b50ce977d.svg']")
     private WebElementFacade Main_Page_Logo;
@@ -104,7 +104,7 @@ public class LoginPageObject extends PageObject {
         try {
             profile.click();
             logout_btn.waitUntilVisible().click();
-            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            withAction().pause(Duration.ofSeconds(8)).build().perform();
         }catch (Exception e){
             log.error("Not able to logout -->"+e);
             Assert.fail();

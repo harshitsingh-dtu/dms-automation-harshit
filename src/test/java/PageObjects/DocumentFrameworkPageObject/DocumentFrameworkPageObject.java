@@ -327,6 +327,9 @@ public class DocumentFrameworkPageObject extends PageObject {
 
     @FindBy(xpath = "//label[contains(., 'Call')]/input[@name='checkbox']")
     private WebElementFacade ContractType_Call;
+    @FindBy(xpath = "//tr//th[1]")
+    private WebElementFacade FirstPosition_Column;
+
 
 
     public void filterAndSelectColumnValues_DF(DataTable table) {
@@ -869,5 +872,16 @@ public class DocumentFrameworkPageObject extends PageObject {
             Assert.fail();
         }
     }
+    public void DragAndDropColumnSelection_DF(DataTable table)
+    {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> dataTable_map : data) {
+            WebElement source = getDriver().findElement(By.xpath("//th[text()='"+dataTable_map.get("Column Name")+"']"));
 
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", source);
+            act.dragAndDrop(source, FirstPosition_Column).build().perform();
+            act.pause(Duration.ofSeconds(2)).build().perform();
+        }
+    }
 }

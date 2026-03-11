@@ -7,6 +7,7 @@ import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 
 import java.time.Duration;
@@ -45,6 +46,8 @@ public class BulkEditApprovePageObject extends PageObject {
 
     public void clickBulkEditBtn(){
         try{
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", bulkAction_btn);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
             bulkAction_btn.click();
         }catch (Exception e){
             log.info("Unable to click Bulk Edit button" + e);

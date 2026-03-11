@@ -22,7 +22,10 @@ import java.util.Map;
 @Slf4j
 @Data
 public class QueryBuilderColumnsPageObject extends PageObject {
-    @FindBy(xpath = "//button[text()='Columns Selection']")
+    Actions act = new Actions(getDriver());
+
+
+    @FindBy(xpath = "//button[text()='Column Selection']")
     private WebElementFacade columnsSelection_btn;
     @FindBy(xpath = "//div[@class='search-add-container col-search']//input")
     private WebElementFacade search_bar;
@@ -54,12 +57,18 @@ public class QueryBuilderColumnsPageObject extends PageObject {
     private WebElementFacade DeleteIconIndex;
     @FindBy(xpath = "(//button[@aria-label='Terminate'])[1]")
     private WebElementFacade TerminateIconIndex;
-
+    @FindBy(xpath = "//div[@class='drag-handle']")
+    private List<WebElementFacade> DragHandleCount;
+    @FindBy(xpath = "(//div[@class='columns-content']//span)[1]")
+    private WebElementFacade FirstPosition_Column;
+    @FindBy(xpath = "(//div[@class='columns-content']//span)[3]")
+    private WebElementFacade ThirdPosition_Column;
+    @FindBy(xpath = "//button[text()='Apply']")
+    private WebElementFacade ApplyButton;
 
     public void selectSearchBar() {
         search_bar.waitUntilPresent().click();
     }
-
 
     public void deleteTerminateDoc(){
         List<WebElement> deleteIcon = getDriver().findElements(By.xpath("//button[@aria-label='Delete']"));
@@ -284,6 +293,45 @@ public class QueryBuilderColumnsPageObject extends PageObject {
             Assert.assertTrue(find(By.xpath("//th[text()='Document Type']/following-sibling::th[text()='" + dataTable_map.get("Column Name") + "']")).isVisible());
             Assert.assertTrue(find(By.xpath("//th[text()='Allowed Currencies']/following-sibling::th[text()='" + dataTable_map.get("Column Name") + "']")).isVisible());
             withAction().pause(Duration.ofSeconds(1)).build().perform();
+        }
+    }
+
+    public void DragAndDropColumnSelection(DataTable table)
+    {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> dataTable_map : data) {
+            WebElement source = getDriver().findElement(By.xpath("//div[@class='column-selection-wrapper']//span[text()='"+dataTable_map.get("Column Name")+"']/ancestor::div[1]/div"));
+
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", source);
+            act.dragAndDrop(source, FirstPosition_Column).build().perform();
+            act.pause(Duration.ofSeconds(2)).build().perform();
+        }
+    }
+    public void DragAndDropColumnSelection_3rdPosition(DataTable table)
+    {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> dataTable_map : data) {
+            WebElement source = getDriver().findElement(By.xpath("//div[@class='column-selection-wrapper']//span[text()='"+dataTable_map.get("Column Name")+"']/ancestor::div[1]/div"));
+
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", source);
+            act.clickAndHold(source).moveToElement(ThirdPosition_Column).moveByOffset(0, 10).pause(Duration.ofSeconds(1)).release().build().perform();
+            act.pause(Duration.ofSeconds(2)).build().perform();
+
+        }
+    }
+    public void VerifySequence(DataTable table)
+    {
+        int i = 1;
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> dataTable_map : data) {
+            WebElement element = getDriver().findElement(By.xpath("//tr//th//span[text()='"+dataTable_map.get("Sequence")+"']"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+            Assert.assertTrue(getDriver().findElement(By.xpath("(//tr//th["+i+"]//span)[1]")).getText().equalsIgnoreCase(dataTable_map.get("Sequence")));
+            i++;
         }
     }
 }
