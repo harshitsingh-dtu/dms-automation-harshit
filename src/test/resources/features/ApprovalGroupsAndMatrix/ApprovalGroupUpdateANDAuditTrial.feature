@@ -43,7 +43,7 @@ Scenario: Verify the name update in Approval Matrix
     Then User validates for the updated Approval group name in Approval matrix
         |Automation_OT_ApprovalGroup_4way_Osttra_TBD  |
 
-@TC-05
+@TC-05 @TC-8348
 Scenario: Validate the basic input validations
     Given User is on create new approval group screen
     When User fills the group name,organization name,doc type,LEI's,org type
@@ -243,7 +243,7 @@ Scenario: Validate that if No Update and then nothing is updated logs
     And User Validates the Approval Group Audit history Screen
     Then User validates the the number of rows
 
-@DMGS=7542 @TC-09 @TC-10 @TC-04
+@DMGS=7542 @TC-09 @TC-10 @TC-04 @DMGS-7552_09
 Scenario: Validate the Deletion of approval group & verify in audit trail
     Given User is on Approval group screen
     And User selects the deleted status

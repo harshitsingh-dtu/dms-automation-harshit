@@ -32,7 +32,7 @@ public class ProfilePageObject extends PageObject {
     private WebElementFacade lastname;
     @FindBy(xpath = "//*[@aria-label=\"Edit\"]")
     private WebElementFacade editicon;
-    @FindBy(xpath = "//button[contains(@class,\"MuiButtonBase-root\")]")
+    @FindBy(xpath = "//button[text()=\"Submit\"]")
     private WebElementFacade submitbutton;
     @FindBy(xpath = "//div[contains(text(),'User details have been updated.')]")
     private WebElementFacade notification_popup;

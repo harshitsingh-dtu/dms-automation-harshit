@@ -108,6 +108,22 @@ public class BulkActionEditLimitPageObject extends PageObject {
 
     }
 
+    public void change_limit_value_again(DataTable table)
+    {List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            Assert.assertTrue(limit_value_text_box.isVisible());
+            limit_value_text_box.clear();
+            withAction().moveToElement(limit_value_text_box).click().sendKeys(dataTable.get("New Value")).pause(Duration.ofSeconds(2)).build().perform();
+        }
+        catch (Exception e){
+            log.info("unable to change limit value" + e);
+            Assert.fail();
+        }
+
+    }
+
     public void Click_submit_for_approval_button(){
         submit_for_approval_btn.waitUntilVisible().click();
 

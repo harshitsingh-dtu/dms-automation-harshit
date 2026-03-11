@@ -10,6 +10,7 @@ import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
 
+import java.time.Duration;
 import java.util.List;
 
 public class OrgManagementUpdateWorkflowStep extends PageObject {
@@ -253,11 +254,26 @@ public class OrgManagementUpdateWorkflowStep extends PageObject {
         orgManagementPageObject.validateLeiIsOnlineForPB(leiName);
     }
 
-
-
     @And("User validates the Org type is as same as used to create the approval group with the same lei")
     public void check_the_orgType_used_in_approval_group_creation() {
         String expectedOrgType = "PB";
         orgManagementPageObject.getPB_Header().shouldContainText(expectedOrgType);
+    }
+    @Then("User validates the neutral button is clickable")
+    public void validates_neutral_button () {
+        orgManagementPageObject.validateNeutralButton();
+    }
+    @Then("User makes the lei Online for PB")
+    public void user_turns_Online (){
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        orgManagementUpdatePageObject.getPB_Online().click();
+    }
+    @Then("User makes the lei Lite for PB")
+    public void user_turns_Lite (){
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        orgManagementUpdatePageObject.getPB_Lite().click();
+//        withAction().pause(Duration.ofSeconds(1)).build().perform();
+//        orgManagementUpdatePageObject.getConfirmation_popup_yes().click();
+
     }
 }

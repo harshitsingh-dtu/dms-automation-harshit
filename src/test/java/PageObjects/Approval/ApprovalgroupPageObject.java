@@ -18,6 +18,7 @@ import java.text.SimpleDateFormat;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Data
@@ -347,21 +348,24 @@ public class ApprovalgroupPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 
-    public boolean validateColumnValues(int colIndex, int maxRows, String val1, String val2) {
-        String firstCellXpath = "//table[contains(@class, 'csm_standard_table')]//tbody/tr[1]/td[" + colIndex + "]";
-        waitForCondition().until(
-                driver -> !getDriver().findElement(By.xpath(firstCellXpath)).getText().trim().isEmpty()
-        );
-        int rowsToProcess = Math.min(tableRows.size(), maxRows);
-        for (int i = 1; i <= rowsToProcess; i++) {
-            String cellXpath = "//table[contains(@class, 'csm_standard_table')]//tbody/tr[" + i + "]/td[" + colIndex + "]";
-            String cellText = getDriver().findElement(By.xpath(cellXpath)).getText().trim();
-            System.out.println("Row " + i + " value: [" + cellText + "]");
-            if (!cellText.equalsIgnoreCase(val1) && !cellText.equalsIgnoreCase(val2)) {
+    public boolean validateColumnValues(String columnName, String val1, String val2) {
+        try {
+            List<String> headers = getDriver().findElements(By.xpath("//table[contains(@class,'csm_standard_table')]//thead//th"))
+                    .stream().map(e -> e.getText().trim()).collect(Collectors.toList());
+            int columnIndex = headers.indexOf(columnName) + 1;
+            List<WebElement> columnCells = getDriver().findElements(By.xpath("//table[contains(@class,'csm_standard_table')]//tbody/tr/td[" + columnIndex + "]"));
+            List<String> invalidValues = columnCells.stream()
+                    .map(e -> e.getText().trim()).filter(v -> !v.equalsIgnoreCase(val1) && !v.equalsIgnoreCase(val2)).collect(Collectors.toList());
+            if (!invalidValues.isEmpty()) {
+                log.error("VALIDATION FAILED in column '{}'. Found unexpected values: {}", columnName, invalidValues);
                 return false;
             }
+            log.info("Validation passed for column: {}", columnName);
+            return true;
+        } catch (Exception e) {
+            log.error("CRITICAL ERROR: Could not validate column '{}' due to: {}", columnName, e.getMessage());
+            return false;
         }
-        return true;
     }
 
     public void validatedeleteMessage () {
@@ -403,5 +407,17 @@ public class ApprovalgroupPageObject extends PageObject {
         Searchbar.typeAndEnter(groupName);
         Searchbar.waitUntilVisible();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
+    }
+    public void validateStatusDropdownValues() {
+        WebElementFacade statusDropdown = find(By.xpath("//div[@data-testid='deleted-select']"));
+        statusDropdown.waitUntilClickable().click();
+        List<WebElementFacade> options =
+                findAll(By.xpath("//ul[contains(@class,'MuiAutocomplete-listbox')]//li"));
+        for (WebElementFacade option : options) {
+            String value = option.getText().trim();
+            if (!value.equals("Active") && !value.equals("Inactive")) {
+                throw new AssertionError("Invalid status found: " + value);
+            }
+        }
     }
 }

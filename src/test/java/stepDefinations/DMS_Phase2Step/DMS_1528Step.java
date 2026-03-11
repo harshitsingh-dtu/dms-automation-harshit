@@ -101,4 +101,10 @@ public class DMS_1528Step extends PageObject {
         getJavascriptExecutorFacade().executeScript("window.scrollBy(0, -100)");
     }
 
+    @Then("User will click on create new template button")
+    public void click_on_docTemp_button () {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        dms1528PageObject.getCreate_New_Template_Btn().click();
+    }
+
 }

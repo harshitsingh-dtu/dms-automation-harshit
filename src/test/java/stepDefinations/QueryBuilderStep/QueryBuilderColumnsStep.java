@@ -120,6 +120,9 @@ public class QueryBuilderColumnsStep extends PageObject {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         queryBuilderColumnsPageObject.getApplyButton().click();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
+    @Then("User Verifies The Credit Link Sync Status")
+    public void validateCLSyncStatus () {
+        queryBuilderColumnsPageObject.creditLinkCLSyncStatusValidation();
     }
 
 }

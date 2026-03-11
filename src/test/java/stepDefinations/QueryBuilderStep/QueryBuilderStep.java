@@ -203,5 +203,10 @@ public class QueryBuilderStep extends PageObject {
         queryBuilderPageObject.getApplyFilters().click();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
+    @Then("User validates the max value limit value")
+    public void user_validates_the_max_value_limit_value(DataTable dataTable) {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        queryBuilderPageObject.maxValueOfLimitValue(dataTable);
+    }
 
 }

@@ -17,86 +17,87 @@ Feature: Validation for Query Builder
     And  User can see Apply button on the Add Edit screen
     And User clicks on Add query block
     And User selects the field operator and value
-      |field|operator|value|
-      |Document Type|= |DN|
+      | field         | operator | value |
+      | Document Type | =        | DN    |
     Then User clicks on Apply
     And User validates DN Documents are displayed
 
-  @TC-1565 @Sanity
+  @TC-1565 @Sanity @TC-6668
   Scenario: Verify add new query
     Given User is on the all document screen
     And User will click on the Add Edit query button
     And User will be redirected to Add Edit query screen
     When User gives the unique query name on Add Edit screen
-      |query name|
-      |Automation_Regression|
+      | query name            |
+      | Automation_Regression |
     And User clicks on Add query block
     And User selects the field operator and value
-      |field            |operator|value |
-      |Document Status  |=       |Draft |
+      | field           | operator | value |
+      | Document Status | =        | Draft |
     Then User clicks on save and apply
     Then User validates the document status
-    |status|
-    |Draft |
+      | status |
+      | Draft  |
 
   @TC-1563
   Scenario: Verify the functionality when existing query is applied
     Given User is on the all document screen
     When User will select a existing query from select query dropdown on document screen
-      |query block|
-      |Automation_Query|
+      | query block      |
+      | Automation_Query |
     Then User validates the document status
-      |status|
-      |Draft |
+      | status |
+      | Draft  |
 
   @TC-1568
   Scenario: Add query block to a existing query
     Given User is on the all document screen
     When User will select a existing query from select query dropdown on document screen
-      |query block|
-      |Automation_Query|
+      | query block      |
+      | Automation_Query |
     And User will click on the Add Edit query button
     And User performs multiple Add query block
-      |field|operator|value|condition|
-      |Document Status |=       |Draft |AND|
-      |Document Type|= |4 Way|null|
+      | field           | operator | value | condition |
+      | Document Status | =        | Draft | AND       |
+      | Document Type   | =        | 4 Way | null      |
     Then User clicks on save and apply
     Then User validates the document version ID
-    |Document Version ID|
-    | 4W-|
+      | Document Version ID |
+      | 4W-                 |
 
 
   @TC-1567
   Scenario: Verify User is able to remove a query block
     Given User is on the all document screen
     When User will select a existing query from select query dropdown on document screen
-      |query block|
-      |Automation_Query|
+      | query block      |
+      | Automation_Query |
     And User will click on the Add Edit query button
     And User will be able to remove a query block
-      |field|
-      |Document Type|
+      | field         |
+      | Document Type |
     Then User clicks on save and apply
     Then User validates the document status
-      |status|
-      |Draft |
+      | status |
+      | Draft  |
 
-  @US=DMGS-7129 @TC-1914
+  @US=DMGS-7129 @TC-1914 @TC-6666
   Scenario: Create Query block using Document Version ID field to filter all DN doc type documents
     Given User is on the all document screen
     And User will click on the Add Edit query button
     And User will be redirected to Add Edit query screen
     When User gives the unique query name on Add Edit screen
-      |query name|
-      |Automation_Regression|
+      | query name            |
+      | Automation_Regression |
     And User clicks on Add query block
     And User selects the field operator and value
-      |field                |operator  |value |
-      |Document Version ID  |LIKE      |DN    |
+      | field               | operator | value | condition |
+      | Document Version ID | LIKE     | DN    | AND       |
+      | Document Version ID | IS       | DN    | null      |
     Then User clicks on Apply
     Then User validates the document version ID
-      |Document Version ID|
-      | DN-|
+      | Document Version ID |
+      | DN-                 |
     Then User clicks on the download button
     Then User validates the file is downloaded
 
@@ -104,11 +105,11 @@ Feature: Validation for Query Builder
   Scenario: Verify remove the query applied on the all document listing screen
     Given User is on the all document screen
     When User will select a existing query from Add Edit screen
-      |query block|
-      |Automation_Query|
+      | query block      |
+      | Automation_Query |
     Then User validates the document status
-      |status|
-      |Draft |
+      | status |
+      | Draft  |
     Then User removes the query applied
     Then User validates query is removed
 
@@ -124,16 +125,36 @@ Feature: Validation for Query Builder
     Given User is on the all document screen
     When User clicks on Column Selection button
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
-      | Column Name    |
-      | EB-1 LEI       |
-      | EB-1 Legal Entity Name  |
+      | Column Name            |
+      | EB-1 LEI               |
+      | EB-1 Legal Entity Name |
     And User will click on the Add Edit query button
     And User will be redirected to Add Edit query screen
     And User clicks on Add query block
     And User selects the field operator and value
-      |field        |operator  |value |
-      |EB-1 LEI     |=         |6SHGI4ZSSLCXXQSBB395|
+      | field    | operator | value                |
+      | EB-1 LEI | =        | 6SHGI4ZSSLCXXQSBB395 |
     Then User clicks on Apply
     Then User validates the EB-1 Data
-    |EB-1 LEI            |EB-1 Legal Entity Name|
-    |6SHGI4ZSSLCXXQSBB395|CITIGROUP INC.|
+      | EB-1 LEI             | EB-1 Legal Entity Name |
+      | 6SHGI4ZSSLCXXQSBB395 | CITIGROUP INC.         |
+
+  @TC-6712
+  Scenario: To check the max and min value in query builder for limit value
+    Given User is on Document Page
+    And User will click on the Add Edit query button
+    And User clicks on Add query block
+    And User selects the field operator and value
+      | field       | operator | value |
+      | Limit Value | =        | 0     |
+    Then User validates text is visible
+      | Please enter numeric value. |
+    And User selects the field operator and value
+      | field       | operator | value |
+      | Limit Value | =        | 1     |
+    And User selects the field operator and value
+      | field       | operator | value           |
+      | Limit Value | =        | 999999999999999 |
+    Then User validates the max value limit value
+      | $999,999,999,999,999 |
+    Then User clicks on Cancel button

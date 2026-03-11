@@ -43,6 +43,8 @@ public class FundsPageObject extends PageObject {
     private WebElementFacade Validate_AddButton;
     @FindBy(xpath = "//div[text()='Funds updated successfully']")
     private WebElementFacade FundsSuccessMessage;
+    @FindBy(xpath = "//div[text()='Add']")
+    private WebElementFacade AddButton;
 
 
     public void addFunds(DataTable table){
@@ -89,6 +91,17 @@ public class FundsPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         withAction().moveToElement(SearchFundBar).click().sendKeys("Dummy_LEI").pause(Duration.ofSeconds(2)).build().perform();
         Validate_AddButton.waitUntilVisible();
+    }
+    public void addLongFundName(int length) {
+        String longFundName = new String(new char[length]).replace('\0', 'A');
+        SearchFundBar.click();
+        withAction().moveToElement(SearchFundBar).sendKeys(longFundName).pause(Duration.ofSeconds(2)).build().perform();
+        String actualValue = SearchFundBar.getAttribute("value");
+        if (actualValue.length() == length) {
+            System.out.println("Success: Input box holds " + length + " characters.");
+        } else {
+            throw new AssertionError("Expected " + length + " chars, but found " + actualValue.length());
+        }
     }
 
 

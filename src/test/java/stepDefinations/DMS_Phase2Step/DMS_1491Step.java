@@ -23,7 +23,7 @@ public class DMS_1491Step extends PageObject {
 
     @Given("User is on Approval Group Screen")
     public void User_is_on_Approval_Group_Screen() {
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         DMS1491ApprovalGroupDocTypeUIChangePageObject.navigateToApprovalGrpScreen();
     }
     @Then("Verify if user is on the approval group screen")

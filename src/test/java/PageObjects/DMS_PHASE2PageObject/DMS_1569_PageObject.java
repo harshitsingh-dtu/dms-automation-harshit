@@ -159,6 +159,9 @@ public class DMS_1569_PageObject extends PageObject
     private WebElementFacade Durationfor_foramendment_Schedule;
     @FindBy(xpath = "//div[contains(@class, 'rule-container')][3]//input[@placeholder='Duration']")
     private WebElementFacade Durationfor_fortermination_Schedule;
+    @FindBy(xpath = "//button[@data-testid=\"submit-btn\"]")
+    private WebElementFacade SubmitProdButton;
+
 //    =================================================
 
     @FindBy(xpath = "//input[@placeholder='Select Product Group']")

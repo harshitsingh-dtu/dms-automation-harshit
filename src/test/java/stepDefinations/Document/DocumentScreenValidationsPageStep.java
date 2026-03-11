@@ -49,4 +49,8 @@ public class DocumentScreenValidationsPageStep extends PageObject {
     public void user_validate_the_limit_value_In_bulkEdit(DataTable table) {
         documentPageObject.validateLimitValueInBulkEdit(table.cell(1, 0));
     }
+    @Then("User validates the calculation type in the limit line in Pdf")
+    public void userValidatesCalculationTypeInPDF(DataTable dataTable) {
+        documentPageObject.validateCalculationTypeInPdfTable(dataTable);
+    }
 }
