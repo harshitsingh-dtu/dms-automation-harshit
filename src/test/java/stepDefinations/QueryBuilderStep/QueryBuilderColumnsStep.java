@@ -7,6 +7,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
+import org.openqa.selenium.By;
 
 import java.time.Duration;
 import java.util.List;
@@ -17,7 +18,7 @@ public class QueryBuilderColumnsStep extends PageObject {
     QueryBuilderColumnsPageObject queryBuilderColumnsPageObject;
     @When("User clicks on Column Selection button")
     public void user_is_able_to_select_columns_selections() {
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         queryBuilderColumnsPageObject.getColumnsSelection_btn().click();
     }
 
@@ -93,6 +94,32 @@ public class QueryBuilderColumnsStep extends PageObject {
     public void validate_Limit_fields(DataTable table){
         queryBuilderColumnsPageObject.validateColumnSequence_withStatusAndCurrencies(table);
     }
+    @And("User verifies the Drag handle is visible for each column on Document Dashboard")
+    public void validate_Drag_HandleCount_DocumentDashboard(){
+        Assert.assertEquals(50,queryBuilderColumnsPageObject.getDragHandleCount().size());
+    }
+    @And("User verifies the Drag handle is visible for each column on DF Dashboard")
+    public void validate_Drag_HandleCount_DFDashboard(){
+        Assert.assertEquals(13,queryBuilderColumnsPageObject.getDragHandleCount().size());
+    }
+    @And("User Drags the column to the top")
+    public void User_Drag_HandleCount_Dashboard_first_position(DataTable table){
+        queryBuilderColumnsPageObject.DragAndDropColumnSelection(table);
+    }
+    @And("User Drags the column to 3rd position")
+    public void User_Drag_HandleCount_Dashboard_3rd_position(DataTable table){
+        queryBuilderColumnsPageObject.DragAndDropColumnSelection_3rdPosition(table);
+    }
+    @And("User verify the sequence of Columns")
+    public void User_Verify_Sequence(DataTable table){
+        queryBuilderColumnsPageObject.VerifySequence(table);
+    }
+    @And("User clicks on Apply button")
+    public void User_Verify_Sequence(){
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",queryBuilderColumnsPageObject.getApplyButton());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        queryBuilderColumnsPageObject.getApplyButton().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
     @Then("User Verifies The Credit Link Sync Status")
     public void validateCLSyncStatus () {
         queryBuilderColumnsPageObject.creditLinkCLSyncStatusValidation();
