@@ -16,6 +16,8 @@ import org.openqa.selenium.interactions.Actions;
 
 import java.text.SimpleDateFormat;
 import java.time.Duration;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -973,34 +975,35 @@ public class DMS_2198PageObject extends PageObject {
         return visible;
     }
 
-
     public void validateUspRiderAuditHistoryData(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable = data.get(0);
-
         USP_History_AuditEvent.waitUntilVisible();
-
-        String actualDateStr = USP_History_Date.getText().trim();
-        String today = new SimpleDateFormat("MM/dd/yyyy").format(new Date());
-        Calendar cal = Calendar.getInstance();
-        cal.add(Calendar.DATE, 1);
-        String tomorrow = new SimpleDateFormat("MM/dd/yyyy").format(cal.getTime());
-
-        Assert.assertTrue("Date Mismatch! UI: " + actualDateStr,
-                actualDateStr.contains(today) || actualDateStr.contains(tomorrow));
-
+        String today = LocalDate.now().format(DateTimeFormatter.ofPattern("MM/dd/yyyy"));
+        String tomorrow = LocalDate.now().plusDays(1).format(DateTimeFormatter.ofPattern("MM/dd/yyyy"));
+        String expectedDate;
+        if (dataTable.get("Date").contains("Current")) {
+            boolean dateMatch = USP_History_Date.getText().contains(today) ||
+                    USP_History_Date.getText().contains(tomorrow);
+            Assert.assertTrue("Date Mismatch!", dateMatch);
+        } else {
+            expectedDate = dataTable.get("Date").trim();
+            Assert.assertTrue("Date Mismatch!", USP_History_Date.getText().contains(expectedDate));
+        }
         String actualChanges = USP_History_EventChanges.getText()
                 .replace((char) 160, ' ')
                 .replaceAll("\\s+", " ").trim();
         String rawExpected = dataTable.get("Event Changes");
         String[] partsToVerify = rawExpected.split(";");
-
-
+        for (String part : partsToVerify) {
+            String expectedPart = part.trim();
+            Assert.assertTrue("UI text did not contain: [" + expectedPart + "]. Actual UI text: " + actualChanges,
+                    actualChanges.contains(expectedPart));
+        }
         Assert.assertTrue("Audit Event mismatch!",
                 USP_History_AuditEvent.getText().trim().contains(dataTable.get("Audit Event").trim()));
 
         Assert.assertTrue("Updated By mismatch!",
                 USP_History_UpdatedBy.getText().trim().equalsIgnoreCase(dataTable.get("Updated By").trim()));
     }
-
 }
