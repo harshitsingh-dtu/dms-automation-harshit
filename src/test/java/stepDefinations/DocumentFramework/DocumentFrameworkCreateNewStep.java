@@ -673,6 +673,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     @Then("User Drags the column to the Left")
     public void User_Drag_the_Column_toTheLeft(DataTable table) {
         DocumentFrameworkPageObject.DragAndDropColumnSelection_DF(table);
+}
     @Then("^User will use drag and drop Initiator to approval Seq 1 in DF$")
     public void user_will_use_drag_and_drop_option_required_for_approval_sequence_for_Initiator() {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
