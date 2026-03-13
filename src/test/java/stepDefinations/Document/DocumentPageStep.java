@@ -177,7 +177,7 @@ public class DocumentPageStep extends PageObject {
         Assert.assertTrue(documentPageObject.getDocumentdownload_btn().isVisible());
     }
 
-    @When("^User will click on Track button on the document screen$")
+    @When("^User will click on Track button$")
     public void user_will_click_on_track_button_on_the_document_screen() {
         documentPageObject.getDocumenttrack_btn().click();
     }
