@@ -328,12 +328,13 @@ public class QueryBuilderColumnsPageObject extends PageObject {
         int i = 1;
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> dataTable_map : data) {
-            WebElement element = getDriver().findElement(By.xpath("//tr//th//span[text()='"+dataTable_map.get("Sequence")+"']"));
+            WebElement element = getDriver().findElement(By.xpath("//tr//th//span[text()='" + dataTable_map.get("Sequence") + "']"));
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
             withAction().pause(Duration.ofSeconds(1)).build().perform();
 
-            Assert.assertTrue(getDriver().findElement(By.xpath("(//tr//th["+i+"]//span)[1]")).getText().equalsIgnoreCase(dataTable_map.get("Sequence")));
+            Assert.assertTrue(getDriver().findElement(By.xpath("(//tr//th[" + i + "]//span)[1]")).getText().equalsIgnoreCase(dataTable_map.get("Sequence")));
             i++;
+        }}
     public void creditLinkCLSyncStatusValidation() {
         try {
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", creditLinkStatus);
