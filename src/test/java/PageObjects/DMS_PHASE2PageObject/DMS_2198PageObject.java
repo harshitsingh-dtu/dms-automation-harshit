@@ -8,27 +8,29 @@ import net.serenitybdd.core.pages.PageObject;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.WebElementFacade;
-import org.apache.commons.lang3.RandomStringUtils;
 import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 
+import java.text.SimpleDateFormat;
 import java.time.Duration;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
-
-
-
+import java.util.Date;
+import java.util.Calendar;
+import java.text.SimpleDateFormat;
 @Slf4j
 @Data
 
 public class DMS_2198PageObject extends PageObject {
     DocumentPageObject documentPageObject;
-    Actions act=new Actions(getDriver());
+    Actions act = new Actions(getDriver());
     @FindBy(xpath = "//*[@placeholder='Select Orgtype']")
     private WebElementFacade selectActingAs;
 
@@ -257,7 +259,23 @@ public class DMS_2198PageObject extends PageObject {
     @FindBy(xpath = "//label[text()='Yes']/preceding-sibling::input[@value='true']")
     List<WebElementFacade> Yes_Selected;
 
+    @FindBy(xpath = "(//td[img[@class='audit-log-btn']])[1]")
+    private WebElementFacade Audit_Button;
 
+    @FindBy(xpath = "(//div[text()='USP Rider History']")
+    private WebElementFacade UspRiderScreen_Text;
+
+    @FindBy(xpath = "//div[contains(@class,'modal')]//tbody/tr[1]/td[3]")
+    private WebElementFacade USP_History_AuditEvent;
+
+    @FindBy(xpath = "//div[contains(@class,'modal')]//tbody/tr[1]/td[4]")
+    private WebElementFacade USP_History_Date;
+
+    @FindBy(xpath = "//div[contains(@class,'modal')]//tbody/tr[1]/td[5]")
+    private WebElementFacade USP_History_UpdatedBy;
+
+    @FindBy(xpath = "//div[contains(@class,'modal')]//tbody/tr[1]/td[6]")
+    private WebElementFacade USP_History_EventChanges;
 
     public void navigateToUSPRiderTemplateScreen() {
         try {
@@ -364,7 +382,7 @@ public class DMS_2198PageObject extends PageObject {
     }
 
     public void checkCharacterLengthOfPBContactField() {
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",enterPBContact);
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", enterPBContact);
         withAction().pause(Duration.ofSeconds(2)).build().perform();
 
         try {
@@ -442,15 +460,15 @@ public class DMS_2198PageObject extends PageObject {
 
     public void searchLei_PBDropdown(List<String> lei) {
         try {
-                withAction().moveToElement(selectUSPPB).click().sendKeys(lei.get(1)).pause(Duration.ofSeconds(3)).build().perform();
-                withAction().sendKeys(Keys.ARROW_DOWN, Keys.ENTER).pause(Duration.ofSeconds(1)).build().perform();
-                String SearchedResultText = searchedResult3.getText();
-                withAction().pause(Duration.ofSeconds(4)).build().perform();
-                if (SearchedResultText.contains(lei.get(1).trim())) {
-                    log.info("Correct LEI is selected");
-                } else {
-                    log.info("No options is visible");
-                }
+            withAction().moveToElement(selectUSPPB).click().sendKeys(lei.get(1)).pause(Duration.ofSeconds(3)).build().perform();
+            withAction().sendKeys(Keys.ARROW_DOWN, Keys.ENTER).pause(Duration.ofSeconds(1)).build().perform();
+            String SearchedResultText = searchedResult3.getText();
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
+            if (SearchedResultText.contains(lei.get(1).trim())) {
+                log.info("Correct LEI is selected");
+            } else {
+                log.info("No options is visible");
+            }
         } catch (Exception e) {
             log.error("Unable to validate search in PB dropdown" + e);
             Assert.fail();
@@ -459,14 +477,14 @@ public class DMS_2198PageObject extends PageObject {
 
     public void searchLei_clientDropdown(List<String> lei) {
         try {
-                withAction().moveToElement(selectClient).click().sendKeys(lei.get(1)).pause(Duration.ofSeconds(3)).build().perform();
-                withAction().sendKeys(Keys.ARROW_DOWN, Keys.ENTER).pause(Duration.ofSeconds(1)).build().perform();
-                String SearchedResultText = searchedResult.getText().trim();
-                if (SearchedResultText.contains(lei.get(1).trim())) {
-                    log.info("Correct LEI is selected");
-                } else {
-                    log.info("No options is visible");
-                }
+            withAction().moveToElement(selectClient).click().sendKeys(lei.get(1)).pause(Duration.ofSeconds(3)).build().perform();
+            withAction().sendKeys(Keys.ARROW_DOWN, Keys.ENTER).pause(Duration.ofSeconds(1)).build().perform();
+            String SearchedResultText = searchedResult.getText().trim();
+            if (SearchedResultText.contains(lei.get(1).trim())) {
+                log.info("Correct LEI is selected");
+            } else {
+                log.info("No options is visible");
+            }
         } catch (Exception e) {
             log.error("Unable to validate search in Client dropdown" + e);
             Assert.fail();
@@ -496,9 +514,9 @@ public class DMS_2198PageObject extends PageObject {
                 if (add_button.isVisible()) {
                     add_button.click();
                 } else if (SearchedResultText.contains(lei.get(begin))) {
-                   log.info("Searched LEI Name or ID is visible");
-                   searchedResult.click();
-               }  else {
+                    log.info("Searched LEI Name or ID is visible");
+                    searchedResult.click();
+                } else {
                     log.info("Searched LEI Name or ID is not visible");
                     Assert.fail();
                 }
@@ -521,8 +539,7 @@ public class DMS_2198PageObject extends PageObject {
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 if (add_button.isVisible()) {
                     add_button.click();
-                }
-                else if (SearchedResultText.contains(lei.get(begin))) {
+                } else if (SearchedResultText.contains(lei.get(begin))) {
                     log.info("Searched LEI Name or ID is visible");
                     searchedResult2.click();
                 } else {
@@ -651,6 +668,7 @@ public class DMS_2198PageObject extends PageObject {
     public void enterPBContact(List<String> contact) {
         try {
             for (int begin = 1; begin < contact.size(); begin++) {
+                enterPBContact.clear();
                 withAction().moveToElement(enterPBContact).click().sendKeys(Keys.END).keyDown(Keys.SHIFT).sendKeys(Keys.HOME).keyUp(Keys.SHIFT).sendKeys(Keys.DELETE).perform();
                 withAction().moveToElement(enterPBContact).click().sendKeys(contact.get(begin)).pause(Duration.ofSeconds(2)).build().perform();
             }
@@ -753,7 +771,7 @@ public class DMS_2198PageObject extends PageObject {
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             withAction().moveToElement(docType_dropdown).click().sendKeys(dataTable.get("Doc Type")).build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-            getDriver().findElement(By.xpath("//div[@role='presentation']//*[text()='" +dataTable.get("Doc Type")+ "']")).click();
+            getDriver().findElement(By.xpath("//div[@role='presentation']//*[text()='" + dataTable.get("Doc Type") + "']")).click();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
         } catch (Exception e) {
             log.error("Unable to select doc type" + e);
@@ -763,13 +781,13 @@ public class DMS_2198PageObject extends PageObject {
 
     public void selectPBDropdown(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
+        Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             withAction().moveToElement(selectUSPPB).click().sendKeys(dataTable.get("LEI")).pause(Duration.ofSeconds(4)).build().perform();
-            withAction().sendKeys(Keys.ARROW_DOWN,Keys.ENTER).build().perform();
-        }catch (Exception e){
-            log.info("unable to input Legal Terms-->"+e);
+            withAction().sendKeys(Keys.ARROW_DOWN, Keys.ENTER).build().perform();
+        } catch (Exception e) {
+            log.info("unable to input Legal Terms-->" + e);
             Assert.fail();
         }
     }
@@ -780,12 +798,13 @@ public class DMS_2198PageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             withAction().moveToElement(selectUSP_Client).click().sendKeys(dataTable.get("Client")).pause(Duration.ofSeconds(4)).build().perform();
-            withAction().sendKeys(Keys.ARROW_DOWN,Keys.ENTER).build().perform();
+            withAction().sendKeys(Keys.ARROW_DOWN, Keys.ENTER).build().perform();
         } catch (Exception e) {
             log.info("unable to input Legal Terms-->" + e);
             Assert.fail();
         }
     }
+
     public void select_CreateDocType(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable_map = data.get(0);
@@ -795,10 +814,9 @@ public class DMS_2198PageObject extends PageObject {
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             withAction().moveToElement(createDocType_dropdown).click().sendKeys(dataTable.get("Doc Type")).build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-            getDriver().findElement(By.xpath("//div[@role='presentation']//*[text()='" +dataTable.get("Doc Type")+ "']")).click();
+            getDriver().findElement(By.xpath("//div[@role='presentation']//*[text()='" + dataTable.get("Doc Type") + "']")).click();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-        }
-        catch (Exception e) {
+        } catch (Exception e) {
             log.error("Unable to select doc type" + e);
             Assert.fail();
         }
@@ -806,16 +824,16 @@ public class DMS_2198PageObject extends PageObject {
 
     public void selectLei_PBDropdown(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
+        Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             withAction().pause(Duration.ofSeconds(4)).build().perform();
             selectPrimeBroker.waitUntilVisible().click();
-            typeInto(selectPrimeBroker,dataTable.get("LEI"));
+            typeInto(selectPrimeBroker, dataTable.get("LEI"));
             withAction().pause(Duration.ofSeconds(4)).build().perform();
-            withAction().moveToElement(selectPrimeBroker).sendKeys(Keys.ARROW_DOWN) .sendKeys(Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
-        }catch (Exception e){
-            log.info("unable to select PB dropdown->"+e);
+            withAction().moveToElement(selectPrimeBroker).sendKeys(Keys.ARROW_DOWN).sendKeys(Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
+        } catch (Exception e) {
+            log.info("unable to select PB dropdown->" + e);
             Assert.fail();
         }
     }
@@ -845,8 +863,7 @@ public class DMS_2198PageObject extends PageObject {
             enterPBContact.waitUntilVisible().click();
             typeInto(enterPBContact, dataTable.get("Contact"));
 
-            }
-         catch (Exception e) {
+        } catch (Exception e) {
             log.error("Unable to enter PB Contact" + e);
             Assert.fail();
         }
@@ -857,61 +874,57 @@ public class DMS_2198PageObject extends PageObject {
         Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", searchAndAddFund);
+            ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", searchAndAddFund);
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             withAction().moveToElement(searchAndAddFund).click().sendKeys(dataTable.get("LEI")).build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             withAction().sendKeys(Keys.TAB).build().perform();
-        }
-        catch (Exception e) {
+        } catch (Exception e) {
             log.error("Unable to add fund" + e);
             Assert.fail();
         }
     }
 
-    public void filterAndSelectValues()
-    {
+    public void filterAndSelectValues() {
         try {
             DMS_2198PageObject dmsObject = new DMS_2198PageObject();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-                WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + "CITIGROUP INC" + "']//input"));
-                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", creditLinkStatus);
-                getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
-                filterOnListingScreen.click();
-                filterOnListingScreen.clear();
-                withAction().pause(Duration.ofSeconds(1)).sendKeys("CITIGROUP INC").pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
-                withAction().pause(Duration.ofSeconds(3)).build().perform();
-            }
-        catch (Exception e)
-        {
+            WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + "CITIGROUP INC" + "']//input"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", creditLinkStatus);
+            getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-100)");
+            filterOnListingScreen.click();
+            filterOnListingScreen.clear();
+            withAction().pause(Duration.ofSeconds(1)).sendKeys("CITIGROUP INC").pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+        } catch (Exception e) {
             log.error("failed to create document with usp participants " + e);
         }
     }
-    public void enterPBDropdown(DataTable table)
-    {
+
+    public void enterPBDropdown(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
+        Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             selectUSPPB.waitUntilClickable();
             Assert.assertTrue(selectUSPPB.isVisible());
-            withAction().moveToElement(selectUSPPB).click().sendKeys(dataTable.get("PB Name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.ENTER).build().perform();
+            withAction().moveToElement(selectUSPPB).click().sendKeys(dataTable.get("PB Name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.ENTER).build().perform();
         } catch (Exception e) {
             log.error("Unable to input PB Name-->" + e);
             Assert.fail();
         }
     }
-    public void enterClientDropdown(DataTable table)
-    {
+
+    public void enterClientDropdown(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
+        Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             selectUSP_Client.waitUntilClickable();
             Assert.assertTrue(selectUSP_Client.isVisible());
-            withAction().moveToElement(selectUSP_Client).click().sendKeys(dataTable.get("Client Name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.ENTER).build().perform();
+            withAction().moveToElement(selectUSP_Client).click().sendKeys(dataTable.get("Client Name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.ENTER).build().perform();
         } catch (Exception e) {
             log.error("Unable to input PB Name-->" + e);
             Assert.fail();
@@ -936,32 +949,61 @@ public class DMS_2198PageObject extends PageObject {
         return result;
     }
 
-    public boolean validatecontact(DataTable table){
+    public boolean validatecontact(DataTable table) {
         boolean visible = false;
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
+        Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
 
-        if(dataTable.get("PBContact").equalsIgnoreCase("Contact"))
-        {
-            visible= find(By.xpath("//input[@value='"+dataTable.get("Value")+"']")).isVisible();
+        if (dataTable.get("PBContact").equalsIgnoreCase("Contact")) {
+            visible = find(By.xpath("//input[@value='" + dataTable.get("Value") + "']")).isVisible();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
         }
         return visible;
     }
 
-    public boolean addedfund(DataTable table){
+    public boolean addedfund(DataTable table) {
         boolean visible = false;
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(1);
+        Map<String, String> dataTable_map = data.get(1);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
 
-        if(dataTable.get("PBContact").equalsIgnoreCase("Fund"))
-        {
-            visible= find(By.xpath("//div[contains(text(),'"+dataTable.get("Value")+"')]")).isVisible();
+        if (dataTable.get("PBContact").equalsIgnoreCase("Fund")) {
+            visible = find(By.xpath("//div[contains(text(),'" + dataTable.get("Value") + "')]")).isVisible();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
         }
         return visible;
+    }
+
+    public void validateUspRiderAuditHistoryData(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable = data.get(0);
+        USP_History_AuditEvent.waitUntilVisible();
+        String today = LocalDate.now().format(DateTimeFormatter.ofPattern("MM/dd/yyyy"));
+        String tomorrow = LocalDate.now().plusDays(1).format(DateTimeFormatter.ofPattern("MM/dd/yyyy"));
+        String expectedDate;
+        if (dataTable.get("Date").contains("Current")) {
+            boolean dateMatch = USP_History_Date.getText().contains(today) ||
+                    USP_History_Date.getText().contains(tomorrow);
+            Assert.assertTrue("Date Mismatch!", dateMatch);
+        } else {
+            expectedDate = dataTable.get("Date").trim();
+            Assert.assertTrue("Date Mismatch!", USP_History_Date.getText().contains(expectedDate));
+        }
+        String actualChanges = USP_History_EventChanges.getText()
+                .replace((char) 160, ' ')
+                .replaceAll("\\s+", " ").trim();
+        String rawExpected = dataTable.get("Event Changes");
+        String[] partsToVerify = rawExpected.split(";");
+        for (String part : partsToVerify) {
+            String expectedPart = part.trim();
+            Assert.assertTrue("UI text did not contain: [" + expectedPart + "]. Actual UI text: " + actualChanges,
+                    actualChanges.contains(expectedPart));
+        }
+        Assert.assertTrue("Audit Event mismatch!",
+                USP_History_AuditEvent.getText().trim().contains(dataTable.get("Audit Event").trim()));
+
+        Assert.assertTrue("Updated By mismatch!",
+                USP_History_UpdatedBy.getText().trim().equalsIgnoreCase(dataTable.get("Updated By").trim()));
     }
 }
-

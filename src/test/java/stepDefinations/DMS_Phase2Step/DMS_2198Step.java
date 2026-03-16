@@ -366,8 +366,9 @@ public class DMS_2198Step extends PageObject {
         dms2198PageObject.enterPBDropdown(dataTable);
         dms2198PageObject.enterClientDropdown(dataTable);
     }
-    @And ("User Click on Update button")
-    public void User_Click_on_Update_button(){
+
+    @And("User Click on Update button")
+    public void User_Click_on_Update_button() {
         dms2198PageObject.getUpdate_Button().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
@@ -377,9 +378,27 @@ public class DMS_2198Step extends PageObject {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(dms2198PageObject.getEdit_USP_Rider().isVisible());
         Assert.assertTrue(dms2198PageObject.USPRiderWordClause());
-        Assert.assertEquals(4,dms2198PageObject.getYes_Selected().size());
+        Assert.assertEquals(4, dms2198PageObject.getYes_Selected().size());
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(dms2198PageObject.validatecontact(table));
         Assert.assertTrue(dms2198PageObject.addedfund(table));
+    }
+
+    @And("user click on audit  icon")
+    public void userClickOnAuditIcon() {
+        dms2198PageObject.getAudit_Button().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+
+    @And("User Validates the USP Rider Audit history Screen")
+    public void userValidatesTheUSPRiderAuditHistoryScreen() {
+        dms2198PageObject.getUspRiderScreen_Text().isVisible();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+
+    @And("User Validates the data on USP Rider Audit history Screen")
+    public void userValidatesTheDataOnUSPRiderAuditHistoryScreen(DataTable table) {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        dms2198PageObject.validateUspRiderAuditHistoryData(table);
     }
 }
