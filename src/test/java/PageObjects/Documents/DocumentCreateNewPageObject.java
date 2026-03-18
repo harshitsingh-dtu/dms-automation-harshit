@@ -11,12 +11,9 @@ import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.junit.Assert;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -2944,6 +2941,44 @@ public class DocumentCreateNewPageObject extends PageObject {
         } catch (Exception e) {
             log.error("Failed to update limit value: " + e.getMessage());
             Assert.fail("Limit value update failed.");
+        }
+    }
+
+    public void compareDocumentVersions(DataTable table) {
+        try {
+            List<Map<String, String>> data = table.asMaps(String.class, String.class);
+            String expectedApproved = data.get(0).get("Approved version");
+            String expectedCurrent = data.get(0).get("Current version");
+            WebElementFacade approvedDoc =
+                    find(By.xpath("(//header[@class='vhead']//h2)[1]"));
+            WebElementFacade currentDoc =
+                    find(By.xpath("(//header[@class='vhead']//h2)[2]"));
+            String approvedText = approvedDoc.waitUntilVisible().getText().trim();
+            String currentText = currentDoc.waitUntilVisible().getText().trim();
+            if (approvedText.isEmpty() || currentText.isEmpty()) {
+                throw new AssertionError("Document version text is empty.");
+            }
+            if (approvedText.length() < 3 || currentText.length() < 3) {
+                throw new AssertionError("Document version format is invalid: "
+                        + approvedText + " , " + currentText);
+            }
+            String approvedSuffix = approvedText.substring(approvedText.length() - 3);
+            String currentSuffix = currentText.substring(currentText.length() - 3);
+            if (!approvedSuffix.equals(expectedApproved)) {
+                throw new AssertionError("Approved version mismatch. Expected: "
+                        + expectedApproved + " but found: " + approvedSuffix);
+            }
+            if (!currentSuffix.equals(expectedCurrent)) {
+                throw new AssertionError("Current version mismatch. Expected: "
+                        + expectedCurrent + " but found: " + currentSuffix);
+            }
+        } catch (NoSuchElementException e) {
+            throw new AssertionError("Version elements not found on UI.", e);
+        } catch (TimeoutException e) {
+            throw new AssertionError("Timeout while waiting for version elements.", e);
+        } catch (Exception e) {
+            throw new AssertionError("Error while validating document versions: "
+                    + e.getMessage(), e);
         }
     }
 }

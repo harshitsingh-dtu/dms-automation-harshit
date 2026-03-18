@@ -645,6 +645,26 @@ public class DocumentPageObject extends PageObject {
         }
         return overallResult;
     }
+
+    public void validateInitiatorDetails(DataTable table) {
+        List<String> expectedValues = table.asList();
+        String expectedLei = expectedValues.get(0);
+        WebElementFacade initiatorHeading =
+                find(By.xpath("//span[text()='Initiator']"));
+        initiatorHeading.waitUntilVisible();
+        String actualHeading = initiatorHeading.getText().trim();
+        if (!actualHeading.equalsIgnoreCase("Initiator")) {
+            throw new AssertionError("Initiator heading not displayed correctly.");
+        }
+        WebElementFacade initiatorLei =
+                find(By.xpath("//span[text()='Initiator']/following-sibling::p"));
+        String actualLei = initiatorLei.waitUntilVisible().getText().trim();
+        if (!actualLei.equalsIgnoreCase(expectedLei)) {
+            throw new AssertionError(
+                    "Initiator LEI mismatch. Expected: " + expectedLei + " but found: " + actualLei
+            );
+        }
+    }
 }
 
 

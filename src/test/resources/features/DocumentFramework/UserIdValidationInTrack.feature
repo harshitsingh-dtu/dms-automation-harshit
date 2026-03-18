@@ -5,8 +5,21 @@ Feature: To Validate the User Ids present in the track for DF
   Scenario: Creation of Approval Group
     Given User is on create new approval group screen
     And User generates unique the group name,organization name,LEI's,org type
-      | group name                                  | organisation name                     | doc type | LEI's                                 | org type |
-      | Automation_Approval_Group_Testing_AAGT1_001 | OSTTRA INDIA SERVICES PRIVATE LIMITED | DN       | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
+      | group name       | organisation name                     | doc type | LEI's                                 | org type |
+      | Automation_AG_01 | OSTTRA INDIA SERVICES PRIVATE LIMITED | DN       | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
+    Then user will click next button
+    And user is redirected to second screen for new approval screen
+    And User will search for the users to be added and add them
+      | user                          |
+      | hsbc.test1@testsso.osttra.com |
+    And User will search for the users to be added and add them
+      | user                       |
+      | sarthak.agrawal@osttra.com |
+    And  User will submit the changes after adding users to the approval group
+    Then User click on create new approval group button
+    And User generates unique the group name,organization name,LEI's,org type
+      | group name       | organisation name                     | doc type | LEI's                                 | org type |
+      | Automation_AG_02 | OSTTRA INDIA SERVICES PRIVATE LIMITED | DN       | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
     Then user will click next button
     And user is redirected to second screen for new approval screen
     And User will search for the users to be added and add them
@@ -19,8 +32,11 @@ Feature: To Validate the User Ids present in the track for DF
       | OSTTRA INDIA SERVICES PRIVATE LIMITED | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB              | DN              |
     Then user clicks on the update button
     Then user will select document action and approval groups
-      | Document Action | approval groups                             | Approval Sequence |
-      | New Document    | Automation_Approval_Group_Testing_AAGT1_001 | 1                 |
+      | Document Action | approval groups  | Approval Sequence |
+      | New Document    | Automation_AG_01 | 1                 |
+    Then user will select document action and approval groups
+      | Document Action | approval groups  | Approval Sequence |
+      | New Document    | Automation_AG_02 | 2                 |
     And user will submit
     And user will click on Submit button of confirmation pop-up
 
@@ -47,8 +63,15 @@ Feature: To Validate the User Ids present in the track for DF
       | No Approval workflow was defined for this document action |
     Then User clicks on close button
 
-
+  @TC=03
   Scenario: Validation of user names in Track for DF
+    Given User is on Document Framework Page
+    And user will select Column Values on Document Framework screen
+      | Column Name      | value                                 |
+      | PB Name          | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB Name          | Koudenburg B.V.                       |
+      | Lifecycle status | Draft                                 |
+    Then User clicks on edit icon
     Then User will use drag and drop PB1 to approval Seq 1 in DF
     Then User clicks on Next button
     Then User clicks on enforcement rules tab for DF
@@ -95,5 +118,155 @@ Feature: To Validate the User Ids present in the track for DF
     And User clicks on Save As Draft button
     Then User clicks on Preview & Submit tab
     Then User clicks on submit for approval button
+
+  @TC-01 @TC-03 @TC-04 @TC-06 @TC-09 @TC-12 @TC-15
+  Scenario: To validate the usernames and the approval groups for the document
+    Given User is on Document Framework Page
+    And user will select Column Values on Document Framework screen
+      | Column Name      | value                                 |
+      | PB Name          | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB Name          | Koudenburg B.V.                       |
+      | Lifecycle status | Approved                              |
+    And Clicks on Approve Button for approval Group
+    And User will select approval group for approval
+      | Approval Group   |
+      | Automation_AG_01 |
+    And Click on Approve button of popup
+    And Clicks on Approve Button for approval Group
+    And User will select approval group for approval
+      | Approval Group   |
+      | Automation_AG_02 |
+    And Click on Approve button of popup
     Then User will click on Track button
+    Then Validate the initiator lei in the track
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+    And User will select approval group for approval
+      | Approval Group   |
+      | Automation_AG_01 |
+    Then User verify approved tick mark for the 1st approval group
+    Then User validates the user id of the designated approval group
+      | GroupName        | UserID                        |
+      | Automation_AG_01 | hsbc.test1@testsso.osttra.com |
+    Then User verify approved tick mark for the 2nd approval group
+    Then User validates the user id of the designated approval group
+      | GroupName        | UserID                        |
+      | Automation_AG_02 | hsbc.test1@testsso.osttra.com |
+    Then User validates approved document status in track graph
+    Then User clicks on close button
+
+  Scenario: To check the compare functionality of the document
+    Given User is on Document Framework Page
+    And user will select Column Values on Document Framework screen
+      | Column Name      | value                                 |
+      | PB Name          | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB Name          | Koudenburg B.V.                       |
+      | Lifecycle status | Approved                              |
+    Then User clicks on edit icon
+    Then User remove the approver
+    Then User clicks on Save As Draft button
+    Then User clicks on Cancel button
+    And user will select Column Values on Document Framework screen
+      | Column Name      | value                                 |
+      | PB Name          | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB Name          | Koudenburg B.V.                       |
+      | Lifecycle status | Draft                                 |
+    Then User clicks on compare button icon
+    Then User will compare the version of the document
+      | Approved version | Current version |
+      | 001              | 002             |
+    Then User closes the compare screen
+    And user will select Column Values on Document Framework screen
+      | Column Name      | value                                 |
+      | PB Name          | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB Name          | Koudenburg B.V.                       |
+      | Lifecycle status | Approved                              |
+    Then User clicks on edit icon
+    Then User clicks on Auth Scope Tab
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+      | Asset Class | Product Family | Product         |
+      | FX          | Volatility     | Volatility Swap |
+    And Click on + Add currencies
+    And User selects and validates currencies are deliverable in pop-up
+      | JPY |
+    And click on the submit button on pop up screen
+    And User enables Tenor
+    * User will input Auth Tenor value
+      | Auth Value |
+      | 5          |
+    * User will select tenor in Auth Tenor
+      | Auth Tenor |
+      | Years      |
+    Then User clicks on Add Auth Line
+    Then User clicks on Preview & Submit tab
+    Then User clicks on submit for approval button
+    And user will select Column Values on Document Framework screen
+      | Column Name      | value                                 |
+      | PB Name          | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB Name          | Koudenburg B.V.                       |
+      | Lifecycle status | Draft                                 |
+    Then User clicks on compare button icon
+    Then User will compare the version of the document
+      | Approved version | Current version |
+      | 001              | 002             |
+    Then User closes the compare screen
+
+  Scenario: To check the compare functionality of the document DF
+    Given User is on Document Framework Page
+    And user will select Column Values on Document Framework screen
+      | Column Name      | value                                 |
+      | PB Name          | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB Name          | Koudenburg B.V.                       |
+      | Lifecycle status | Draft                                 |
+    Then User clicks on edit icon
+    Then User clicks on Auth Scope Tab
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+      | Asset Class | Product Family | Product       |
+      | FX          | Volatility     | Variance Swap |
+    And Click on + Add currencies
+    And User selects and validates currencies are deliverable in pop-up
+      | JPY |
+    And click on the submit button on pop up screen
+    And User enables Tenor
+    * User will input Auth Tenor value
+      | Auth Value |
+      | 5          |
+    * User will select tenor in Auth Tenor
+      | Auth Tenor |
+      | Years      |
+    Then User clicks on Add Auth Line
+    Then User clicks on Preview & Submit tab
+    Then User clicks on submit for approval button
+    And user will select Column Values on Document Framework screen
+      | Column Name      | value                                 |
+      | PB Name          | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB Name          | Koudenburg B.V.                       |
+      | Lifecycle status | Approved                              |
+    Then User clicks on edit icon
+    Then User click on submit button
+    Then User clicks on Cancel button
+    And user will select Column Values on Document Framework screen
+      | Column Name      | value                                 |
+      | PB Name          | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB Name          | Koudenburg B.V.                       |
+      | Lifecycle status | Draft                                 |
+    Then User clicks on compare button icon
+    Then User will compare the version of the document
+      | Approved version | Current version |
+      | 002              | 004             |
+    Then User closes the compare screen
+    And user will select Column Values on Document Framework screen
+      | Lifecycle status | Approved |
+    Then User click on delete button
+    Then User clicks on Terminate button
+    Then User validates the message
+      | Document is terminated |
+
+
+
+
+
+
+
+
+
 

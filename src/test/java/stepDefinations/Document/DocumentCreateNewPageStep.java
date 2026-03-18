@@ -1742,4 +1742,9 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.getSubmitForApprovalButtonForEdit().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
+    @Then("User will compare the version of the document")
+    public void userWillCompareTheVersionOfTheDocument(DataTable table) {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        documentCreateNewPageObject.compareDocumentVersions(table);
+    }
 }

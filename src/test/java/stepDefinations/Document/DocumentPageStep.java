@@ -489,4 +489,8 @@ public class DocumentPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         documentPageObject.getConfirmation_pop_up_reject_btn().click();
     }
+    @Then("Validate the initiator lei in the track")
+    public void validateInitiatorLeiInTrack(DataTable table) {
+        documentPageObject.validateInitiatorDetails(table);
+    }
 }

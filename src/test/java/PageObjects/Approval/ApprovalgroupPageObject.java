@@ -142,7 +142,12 @@ public class ApprovalgroupPageObject extends PageObject {
     private WebElementFacade approvalGroupDeletionWarning;
     @FindBy(xpath ="//div[normalize-space()='Groups & template']")
     private WebElementFacade groupsTemplate_btn;
-
+    @FindBy(xpath = "(//*[name()='svg' and contains(@class,'approved')])[1]")
+    private WebElementFacade First_Approved;
+    @FindBy(xpath = "(//*[name()='svg' and contains(@class,'approved')])[2]")
+    private WebElementFacade Second_Approved;
+    @FindBy(xpath = "//div[contains(@class, 'end-content approved')]/p")
+    private WebElementFacade ApprovedStatus;
 
     public static int rowCount;
 
@@ -418,6 +423,34 @@ public class ApprovalgroupPageObject extends PageObject {
             if (!value.equals("Active") && !value.equals("Inactive")) {
                 throw new AssertionError("Invalid status found: " + value);
             }
+        }
+    }
+
+    public void validateUserIdInGroups(DataTable dataTable) {
+        List<Map<String, String>> rows = dataTable.asMaps(String.class, String.class);
+        boolean allPassed = true;
+        for (Map<String, String> columns : rows) {
+            String expectedGroupName = columns.get("GroupName");
+            String expectedEmail = columns.get("UserID");
+            String xpathExpression = String.format("//div[contains(@class, 'user-item-wrapper')][.//div[contains(text(), '%s')]]//div[contains(@aria-label, '@')]",
+                    expectedGroupName);
+            try {
+                WebElement emailElement = getDriver().findElement(By.xpath(xpathExpression));
+                String actualEmailText = emailElement.getText();
+                String cleanedActualEmail = actualEmailText.replaceAll("[()\\s\\u00A0]", "");
+                if (cleanedActualEmail.equalsIgnoreCase(expectedEmail)) {
+                    log.info("PASS Group: {} | User: {}", expectedGroupName, cleanedActualEmail);
+                } else {
+                    log.error("FAIL Group: {} | Expected: {} | Found: {}", expectedGroupName, expectedEmail, cleanedActualEmail);
+                    allPassed = false;
+                }
+            } catch (NoSuchElementException e) {
+                System.err.println("[ERROR] Could not find UI elements for Group: " + expectedGroupName);
+                allPassed = false;
+            }
+        }
+        if (!allPassed) {
+            throw new AssertionError("One or more user ID validations failed");
         }
     }
 }
