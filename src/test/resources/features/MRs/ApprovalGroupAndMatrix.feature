@@ -39,6 +39,8 @@ Scenario: User creates an Empty Approval Group - Dataset for TC-2683
       | New Document       | Automation_MR_AG_with_User_     |
     And user will submit
     And user validates the approval matrix screen
+    And user will click on Apply All button
+    Then user validate that approval group has been selected for all the action type
 
   Scenario: User adds an approval Group to approval matrix - Dataset for DF
     Given user is on approval matrix listing screen
@@ -63,3 +65,88 @@ Scenario: User creates an Empty Approval Group - Dataset for @DMGS=7542
   And User validates for the Approval group name
     |group name             |
     |Automation_MR_AG_TBU   |
+@DMGS-8030 @TC-01 @TC-02 @TC-03
+  Scenario: Verify Apply All functionality for Approval Groups( DN )
+    Given user is on approval matrix listing screen
+    When user searches for a approval matrix and validates the results
+      |approval matrix                       |LEI name                              |org type filter|doc type filter|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |OSTTRA INDIA SERVICES PRIVATE LIMITED |PB             |DN             |
+    And user clicks on the update button
+    Then user will select document action and approval groups
+      | Document Action    | approval groups           || Approval Sequence |
+      | New Document       | approvalgroup_shwostra    || 1                 |
+    And user will click on Apply All button
+    Then user validate that approval group has been selected for all the action type
+      | Document Action          | Expected Approval Group   |
+      | New Document             |approvalgroup_shwostra|
+      | Edit Approval Workflow   |approvalgroup_shwostra|
+      | Edit Enforcement Rules   |approvalgroup_shwostra|
+      | Edit Document Terms      |approvalgroup_shwostra|
+      | Remove Currency          |approvalgroup_shwostra|
+      | Remove Products          |approvalgroup_shwostra|
+      | Terminate Document       |approvalgroup_shwostra|
+      | Apply USP Rider          |approvalgroup_shwostra|
+      | Edit Limit               |approvalgroup_shwostra|
+      | Edit Document            |approvalgroup_shwostra|
+  And user will submit
+  And user will click on submit button on Approval matrix Confirmation screen
+  When user searches for a approval matrix and validates the results
+    |approval matrix                       |LEI name                              |org type filter|doc type filter|
+    |OSTTRA INDIA SERVICES PRIVATE LIMITED |OSTTRA INDIA SERVICES PRIVATE LIMITED |PB             |DN             |
+  And user clicks on the update button
+  Then user clears the approval groups to reset data
+    | Document Action          | Expected Approval Group   |
+    | Edit Approval Workflow   |approvalgroup_shwostra|
+    | Edit Enforcement Rules   |approvalgroup_shwostra|
+    | Edit Document Terms      |approvalgroup_shwostra|
+    | Remove Currency          |approvalgroup_shwostra|
+    | Remove Products          |approvalgroup_shwostra|
+    | Terminate Document       |approvalgroup_shwostra|
+    | Apply USP Rider          |approvalgroup_shwostra|
+    | Edit Limit               |approvalgroup_shwostra|
+    | Edit Document            |approvalgroup_shwostra|
+  And user will submit
+  And user will click on submit button on Approval matrix Confirmation screen
+  And user validates the approval matrix screen
+  When user searches for a approval matrix and validates the results
+    |approval matrix                       |LEI name                              |org type filter|doc type filter|
+    |OSTTRA INDIA SERVICES PRIVATE LIMITED |OSTTRA INDIA SERVICES PRIVATE LIMITED |PB             |DN             |
+  And user clicks on the update button
+  And user click on Sequential checkbox
+  And User click on confirm button
+  Then user will select document action and approval groups
+    | Document Action    | approval groups           || Approval Sequence |
+    | New Document       | approvalgroup_shwostra    || 1                 |
+  And user will click on Apply All button
+  Then user validate that approval group has been selected for all the action type
+    | Document Action          | Expected Approval Group   |
+    | New Document             |approvalgroup_shwostra|
+    | Edit Approval Workflow   |approvalgroup_shwostra|
+    | Edit Enforcement Rules   |approvalgroup_shwostra|
+    | Edit Document Terms      |approvalgroup_shwostra|
+    | Remove Currency          |approvalgroup_shwostra|
+    | Remove Products          |approvalgroup_shwostra|
+    | Terminate Document       |approvalgroup_shwostra|
+    | Apply USP Rider          |approvalgroup_shwostra|
+    | Edit Limit               |approvalgroup_shwostra|
+    | Edit Document            |approvalgroup_shwostra|
+  And user will submit
+  And user will click on submit button on Approval matrix Confirmation screen
+  When user searches for a approval matrix and validates the results
+    |approval matrix                       |LEI name                              |org type filter|doc type filter|
+    |OSTTRA INDIA SERVICES PRIVATE LIMITED |OSTTRA INDIA SERVICES PRIVATE LIMITED |PB             |DN             |
+  And user clicks on the update button
+  Then user clears the approval groups to reset data
+    | Document Action          | Expected Approval Group   |
+    | Edit Approval Workflow   |approvalgroup_shwostra|
+    | Edit Enforcement Rules   |approvalgroup_shwostra|
+    | Edit Document Terms      |approvalgroup_shwostra|
+    | Remove Currency          |approvalgroup_shwostra|
+    | Remove Products          |approvalgroup_shwostra|
+    | Terminate Document       |approvalgroup_shwostra|
+    | Apply USP Rider          |approvalgroup_shwostra|
+    | Edit Limit               |approvalgroup_shwostra|
+    | Edit Document            |approvalgroup_shwostra|
+
+
+
