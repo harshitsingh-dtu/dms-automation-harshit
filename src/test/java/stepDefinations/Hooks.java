@@ -65,7 +65,7 @@ public class Hooks extends PageObject {
 
     private static boolean globalSetupDone = false;
 
-    @Before(order =1)
+    @Before(value = "not @PureApi", order =1)
     public static void globalSetup() {
         if (!globalSetupDone) {
             try{
@@ -85,7 +85,7 @@ public class Hooks extends PageObject {
         }
     }
 
-    @Before(order =2)
+    @Before(value = "not @PureApi", order =2)
     public void beforeHookBrowserLaunch() throws IOException {
         if(!cookiesResult)
         {
