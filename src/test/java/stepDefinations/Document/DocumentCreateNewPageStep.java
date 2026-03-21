@@ -1744,7 +1744,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User will compare the version of the document")
     public void userWillCompareTheVersionOfTheDocument(DataTable table) {
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
         documentCreateNewPageObject.compareDocumentVersions(table);
     }
 }

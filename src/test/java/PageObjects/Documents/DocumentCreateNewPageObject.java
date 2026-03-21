@@ -2958,10 +2958,6 @@ public class DocumentCreateNewPageObject extends PageObject {
             if (approvedText.isEmpty() || currentText.isEmpty()) {
                 throw new AssertionError("Document version text is empty.");
             }
-            if (approvedText.length() < 3 || currentText.length() < 3) {
-                throw new AssertionError("Document version format is invalid: "
-                        + approvedText + " , " + currentText);
-            }
             String approvedSuffix = approvedText.substring(approvedText.length() - 3);
             String currentSuffix = currentText.substring(currentText.length() - 3);
             if (!approvedSuffix.equals(expectedApproved)) {

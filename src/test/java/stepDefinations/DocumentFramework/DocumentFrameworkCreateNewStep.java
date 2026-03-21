@@ -78,6 +78,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
 
     @And("user will select Column Values on Document Framework screen")
     public void user_will_select_LEIsfor_the_filter(DataTable table) {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         DocumentFrameworkPageObject.filterAndSelectColumnValues_DF(table);
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getDF_ID());
     }

@@ -146,8 +146,14 @@ public class ApprovalgroupPageObject extends PageObject {
     private WebElementFacade First_Approved;
     @FindBy(xpath = "(//*[name()='svg' and contains(@class,'approved')])[2]")
     private WebElementFacade Second_Approved;
+    @FindBy(xpath = "(//*[name()='svg' and contains(@class,'rejected')])")
+    private WebElementFacade rejected_approvalGroup;
     @FindBy(xpath = "//div[contains(@class, 'end-content approved')]/p")
     private WebElementFacade ApprovedStatus;
+    @FindBy(xpath = "//div[contains(@class, 'end-content rejected')]/p")
+    private WebElementFacade RejectedStatus;
+    @FindBy(xpath = "//*[name()='svg' and contains(@class, 'toggle-icon')]")
+    private WebElementFacade expandButton_approvalGroups;
 
     public static int rowCount;
 
