@@ -266,6 +266,8 @@ public class DocumentFrameworkPageObject extends PageObject {
 
     @FindBy(xpath = "//button[text()='Yes']")
     private WebElementFacade YesButton;
+    @FindBy(xpath = "//button[text()='No']")
+    private WebElementFacade NoButton;
 
     @FindBy(xpath = "//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'scope change preview')]")
     private WebElementFacade ScopeChangePreview;

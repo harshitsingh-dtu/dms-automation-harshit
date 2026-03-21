@@ -1,4 +1,4 @@
-@Regression @US=DMGS-7712 @UserIdValidationInTrack
+@Regression @US=DMGS-7712 @UserIdValidationInTrackDF
 
 Feature: To Validate the User Ids present in the track for DF
 
@@ -124,7 +124,7 @@ Feature: To Validate the User Ids present in the track for DF
       | Column Name      | value                                 |
       | PB Name          | OSTTRA INDIA SERVICES PRIVATE LIMITED |
       | EB Name          | Koudenburg B.V.                       |
-      | Lifecycle status | Approved                              |
+      | Lifecycle status | In-approval                           |
     And Clicks on Approve Button for approval Group
     And User will select approval group for approval
       | Approval Group   |
