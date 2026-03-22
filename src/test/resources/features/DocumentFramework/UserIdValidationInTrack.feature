@@ -346,6 +346,7 @@ Feature: To Validate the User Ids present in the track for DF
       | GroupName        | UserID                        |
       | Automation_AG_02 | hsbc.test1@testsso.osttra.com |
     Then User validates rejected document status in track graph
+    Then User clicks on close button
 
   @ResettingTheData
   Scenario: Resetting the data
