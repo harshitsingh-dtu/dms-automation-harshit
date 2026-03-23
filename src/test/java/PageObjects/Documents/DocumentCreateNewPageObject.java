@@ -1218,8 +1218,6 @@ public class DocumentCreateNewPageObject extends PageObject {
         } catch (Exception e) {
             cancel_btn.click();
         }
-
-        // 3. Keep your trailing pause if the page needs time to transition
         withAction().pause(Duration.ofSeconds(5)).perform();
     }
 

@@ -684,11 +684,6 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         DocumentFrameworkPageObject.selectApprovalWorkflowInitiatortoSeq1();
     }
-    @Then("User removes the filter from lifecycle status")
-    public void user_removes_filter_from_lifecycleStatus() {
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-        DocumentFrameworkPageObject.getRemove_statusFilterInDF().click();
-    }
 }
 
 

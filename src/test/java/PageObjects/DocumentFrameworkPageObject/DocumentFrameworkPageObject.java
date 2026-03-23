@@ -68,8 +68,6 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade Life_cycle_status;
     @FindBy(xpath = "//div[@class='flex align-center justify-center pointer sidebar-icon']")
     private WebElementFacade menu_btn;
-    @FindBy(xpath = "//th[.//span[normalize-space()='Lifecycle status']]//button[@title='Clear']")
-    private WebElementFacade remove_statusFilterInDF;
 
     @FindBy(xpath = "//*[text()='Associated Doc Count']")
     private WebElementFacade DF_AssociatedDocCount;
@@ -409,7 +407,6 @@ public class DocumentFrameworkPageObject extends PageObject {
 
     public void selectApprovalWorkflowPB1toSeq1() {
 //        approvalWorkflowForDF_btn.waitUntilPresent();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", approvalSeq1);
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-20)");
         act.dragAndDrop(PB1_participant, approvalSeq1).build().perform();
