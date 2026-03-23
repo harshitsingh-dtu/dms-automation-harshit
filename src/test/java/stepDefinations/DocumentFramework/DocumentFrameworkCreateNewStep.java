@@ -78,7 +78,6 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
 
     @And("user will select Column Values on Document Framework screen")
     public void user_will_select_LEIsfor_the_filter(DataTable table) {
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
         DocumentFrameworkPageObject.filterAndSelectColumnValues_DF(table);
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getDF_ID());
     }
@@ -684,6 +683,11 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     public void user_will_use_drag_and_drop_option_required_for_approval_sequence_for_Initiator() {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         DocumentFrameworkPageObject.selectApprovalWorkflowInitiatortoSeq1();
+    }
+    @Then("User removes the filter from lifecycle status")
+    public void user_removes_filter_from_lifecycleStatus() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        DocumentFrameworkPageObject.getRemove_statusFilterInDF().click();
     }
 }
 

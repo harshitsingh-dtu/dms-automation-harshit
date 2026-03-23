@@ -1207,8 +1207,20 @@ public class DocumentCreateNewPageObject extends PageObject {
 
     public void clickCancelbtn(){
         withAction().pause(Duration.ofSeconds(8)).build().perform();
+        evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", cancel_btn);
         cancel_btn.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
+    }
+    public void clickCancelbtnForEditLimit(){
+        cancel_btn.waitUntilPresent();
+        try {
+            evaluateJavascript("arguments[0].click();", cancel_btn);
+        } catch (Exception e) {
+            cancel_btn.click();
+        }
+
+        // 3. Keep your trailing pause if the page needs time to transition
+        withAction().pause(Duration.ofSeconds(5)).perform();
     }
 
     public void clickCancelbtnForPopup() {
