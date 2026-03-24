@@ -2960,10 +2960,8 @@ public class DocumentCreateNewPageObject extends PageObject {
         String expectedApproved = data.get(0).get("Enforced version");
         String expectedCurrent = data.get(0).get("Current version");
         try {
-            WebElementFacade approvedDoc = find(By.xpath("(//header[@class='vhead']//h2)[1]"));
-            WebElementFacade currentDoc = find(By.xpath("(//header[@class='vhead']//h2)[2]"));
-            String approvedText = approvedDoc.waitUntilVisible().getText().trim();
-            String currentText = currentDoc.waitUntilVisible().getText().trim();
+            String approvedText = find(By.xpath("(//header[@class='vhead']//h2)[1]")).waitUntilVisible().getText().trim();
+            String currentText = find(By.xpath("(//header[@class='vhead']//h2)[2]")).waitUntilVisible().getText().trim();
             if (approvedText.isEmpty() || currentText.isEmpty()) {
                 throw new AssertionError("Document version text is empty.");
             }
