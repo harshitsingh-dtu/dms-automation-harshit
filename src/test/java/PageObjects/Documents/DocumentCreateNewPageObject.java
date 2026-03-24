@@ -695,6 +695,11 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade saveTickBtn;
     @FindBy(xpath = "//table[contains(@class,'csm_standard_table')]//tbody/tr/td[count(//table[contains(@class,'csm_standard_table')]//th[normalize-space()='Limit value']/preceding-sibling::th)+3]//input")
     WebElementFacade limitValueField;
+    @FindBy(xpath = "(//header[@class='vhead']//h2)[1]")
+    private WebElementFacade approvedVersionHeader;
+
+    @FindBy(xpath = "(//header[@class='vhead']//h2)[2]")
+    private WebElementFacade currentVersionHeader;
 
 
     public void selectDates(DataTable dataTable) {
@@ -2960,13 +2965,11 @@ public class DocumentCreateNewPageObject extends PageObject {
         String expectedApproved = data.get(0).get("Enforced version");
         String expectedCurrent = data.get(0).get("Current version");
         try {
-            String approvedText = find(By.xpath("(//header[@class='vhead']//h2)[1]")).waitUntilVisible().getText().trim();
-            String currentText = find(By.xpath("(//header[@class='vhead']//h2)[2]")).waitUntilVisible().getText().trim();
-            if (approvedText.isEmpty() || currentText.isEmpty()) {
+            if ((approvedVersionHeader.waitUntilVisible().getText().trim().isEmpty()) || (currentVersionHeader.waitUntilVisible().getText().trim().isEmpty())) {
                 throw new AssertionError("Document version text is empty.");
             }
-            String approvedSuffix = approvedText.substring(approvedText.length() - 3);
-            String currentSuffix = currentText.substring(currentText.length() - 3);
+            String approvedSuffix = approvedVersionHeader.waitUntilVisible().getText().trim().substring(approvedVersionHeader.waitUntilVisible().getText().trim().length() - 3);
+            String currentSuffix = currentVersionHeader.waitUntilVisible().getText().trim().substring(currentVersionHeader.waitUntilVisible().getText().trim().length() - 3);
             if (!approvedSuffix.equals(expectedApproved)) {
                 throw new AssertionError("Approved version mismatch. Expected: "
                         + expectedApproved + " but found: " + approvedSuffix);
@@ -2975,7 +2978,6 @@ public class DocumentCreateNewPageObject extends PageObject {
                 throw new AssertionError("Current version mismatch. Expected: "
                         + expectedCurrent + " but found: " + currentSuffix);
             }
-
         } catch (Exception e) {
             throw new RuntimeException("Unexpected error while validating document versions", e);
         }

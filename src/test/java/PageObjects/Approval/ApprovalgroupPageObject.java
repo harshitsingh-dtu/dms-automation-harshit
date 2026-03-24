@@ -444,8 +444,8 @@ public class ApprovalgroupPageObject extends PageObject {
             String expectedGroupName = columns.get("GroupName");
             String expectedEmail = columns.get("UserID");
             try {
-                WebElement emailElement = getDriver().findElement(By.xpath(String.format("//div[contains(@class, 'user-item-wrapper')][.//div[contains(text(), '%s')]]//div[contains(@aria-label, '@')]", expectedGroupName)));
-                String cleanedActualEmail = emailElement.getText().replaceAll("[()\\s\\u00A0]", "");
+                String cleanedActualEmail = getDriver().findElement(By.xpath(String.format("//div[contains(@class, 'user-item-wrapper')][.//div[contains(text(), '%s')]]//div[contains(@aria-label, '@')]", expectedGroupName)))
+                        .getText().replaceAll("[()\\s\\u00A0]", "");
                 if (cleanedActualEmail.equalsIgnoreCase(expectedEmail)) {
                     log.info("PASS Group: {} | User: {}", expectedGroupName, cleanedActualEmail);
                 } else {
@@ -453,7 +453,7 @@ public class ApprovalgroupPageObject extends PageObject {
                     allPassed = false;
                 }
             } catch (NoSuchElementException e) {
-                System.err.println("[ERROR] Could not find UI elements for Group: " + expectedGroupName);
+                log.error("[ERROR] Could not find UI elements for Group: {}", expectedGroupName);
                 allPassed = false;
             }
         }

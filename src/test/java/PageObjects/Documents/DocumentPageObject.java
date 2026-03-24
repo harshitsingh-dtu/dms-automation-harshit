@@ -208,6 +208,10 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade groupAndTemplate_tab;
     @FindBy(xpath = "//*[text()='Document Template']")
     private WebElementFacade document_template_tab;
+    @FindBy(xpath = "//span[normalize-space()='Initiator']")
+    private WebElementFacade initiatorHeading;
+    @FindBy(xpath = "//span[normalize-space()='Initiator']/following-sibling::p")
+    private WebElementFacade initiatorLei;
 
     public void checkTitle() {
         try {
@@ -647,17 +651,11 @@ public class DocumentPageObject extends PageObject {
     }
 
     public void validateInitiatorDetails(DataTable table) {
-        List<String> expectedValues = table.asList();
-        String expectedLei = expectedValues.get(0);
-        WebElementFacade initiatorHeading =
-                find(By.xpath("//span[text()='Initiator']"));
-        initiatorHeading.waitUntilVisible();
-        String actualHeading = initiatorHeading.getText().trim();
+        String expectedLei = table.asList().get(0);
+        String actualHeading = initiatorHeading.waitUntilVisible().getText().trim();
         if (!actualHeading.equalsIgnoreCase("Initiator")) {
             throw new AssertionError("Initiator heading not displayed correctly.");
         }
-        WebElementFacade initiatorLei =
-                find(By.xpath("//span[text()='Initiator']/following-sibling::p"));
         String actualLei = initiatorLei.waitUntilVisible().getText().trim();
         if (!actualLei.equalsIgnoreCase(expectedLei)) {
             throw new AssertionError(
