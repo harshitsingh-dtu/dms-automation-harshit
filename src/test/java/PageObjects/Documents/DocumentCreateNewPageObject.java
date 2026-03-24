@@ -2956,10 +2956,10 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
     public void compareDocumentVersions(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        String expectedApproved = data.get(0).get("Enforced version");
+        String expectedCurrent = data.get(0).get("Current version");
         try {
-            List<Map<String, String>> data = table.asMaps(String.class, String.class);
-            String expectedApproved = data.get(0).get("Enforced version");
-            String expectedCurrent = data.get(0).get("Current version");
             WebElementFacade approvedDoc = find(By.xpath("(//header[@class='vhead']//h2)[1]"));
             WebElementFacade currentDoc = find(By.xpath("(//header[@class='vhead']//h2)[2]"));
             String approvedText = approvedDoc.waitUntilVisible().getText().trim();
@@ -2977,9 +2977,9 @@ public class DocumentCreateNewPageObject extends PageObject {
                 throw new AssertionError("Current version mismatch. Expected: "
                         + expectedCurrent + " but found: " + currentSuffix);
             }
+
         } catch (Exception e) {
-            throw new AssertionError("Error while validating document versions: "
-                    + e.getMessage(), e);
+            throw new RuntimeException("Unexpected error while validating document versions", e);
         }
     }
 }
