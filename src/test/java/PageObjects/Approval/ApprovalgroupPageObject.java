@@ -443,12 +443,9 @@ public class ApprovalgroupPageObject extends PageObject {
         for (Map<String, String> columns : rows) {
             String expectedGroupName = columns.get("GroupName");
             String expectedEmail = columns.get("UserID");
-            String xpathExpression = String.format("//div[contains(@class, 'user-item-wrapper')][.//div[contains(text(), '%s')]]//div[contains(@aria-label, '@')]",
-                    expectedGroupName);
             try {
-                WebElement emailElement = getDriver().findElement(By.xpath(xpathExpression));
-                String actualEmailText = emailElement.getText();
-                String cleanedActualEmail = actualEmailText.replaceAll("[()\\s\\u00A0]", "");
+                WebElement emailElement = getDriver().findElement(By.xpath(String.format("//div[contains(@class, 'user-item-wrapper')][.//div[contains(text(), '%s')]]//div[contains(@aria-label, '@')]", expectedGroupName)));
+                String cleanedActualEmail = emailElement.getText().replaceAll("[()\\s\\u00A0]", "");
                 if (cleanedActualEmail.equalsIgnoreCase(expectedEmail)) {
                     log.info("PASS Group: {} | User: {}", expectedGroupName, cleanedActualEmail);
                 } else {
