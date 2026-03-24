@@ -170,7 +170,7 @@
 #      | Lifecycle status       | Draft                                 |
 #    Then User clicks on compare button icon
 #    Then User will compare the version of the document
-#      | Approved version | Current version |
+#      | Enforced version | Current version |
 #      | 001              | 002             |
 #    Then User closes the compare screen
 #    Then User refreshes the browser
@@ -209,7 +209,7 @@
 #      | Lifecycle status       | Draft                                 |
 #    Then User clicks on compare button icon
 #    Then User will compare the version of the document
-#      | Approved version | Current version |
+#      | Enforced version | Current version |
 #      | 001              | 002             |
 #    Then User closes the compare screen
 #
@@ -255,7 +255,7 @@
 #      | Lifecycle status       | Draft                                 |
 #    Then User clicks on compare button icon
 #    Then User will compare the version of the document
-#      | Approved version | Current version |
+#      | Enforced version | Current version |
 #      | 002              | 004             |
 #    Then User closes the compare screen
 #    Then User click on delete button

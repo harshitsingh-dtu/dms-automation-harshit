@@ -1194,7 +1194,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void validateAllowedCurrency() {
         allowedCurrencyFX.waitUntilVisible();
     }
-    public void clickNextbtn(){
+
+    public void clickNextbtn() {
         withAction().pause(Duration.ofSeconds(7)).build().perform();
         next_btn.waitUntilClickable().click();
         withAction().pause(Duration.ofSeconds(7)).build().perform();
@@ -1205,20 +1206,17 @@ public class DocumentCreateNewPageObject extends PageObject {
         next_btn.waitUntilClickable().click();
     }
 
-    public void clickCancelbtn(){
+    public void clickCancelbtn() {
         withAction().pause(Duration.ofSeconds(8)).build().perform();
         evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", cancel_btn);
         cancel_btn.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
-    public void clickCancelbtnForEditLimit(){
+
+    public void clickCancelbtnForEditLimit() {
         cancel_btn.waitUntilPresent();
-        try {
-            evaluateJavascript("arguments[0].click();", cancel_btn);
-        } catch (Exception e) {
-            cancel_btn.click();
-        }
-        withAction().pause(Duration.ofSeconds(5)).perform();
+        evaluateJavascript("arguments[0].click();", cancel_btn);
+        withAction().pause(Duration.ofSeconds(4)).perform();
     }
 
     public void clickCancelbtnForPopup() {
@@ -2893,18 +2891,20 @@ public class DocumentCreateNewPageObject extends PageObject {
             }
         }
     }
-    public void clickSelectCalculationTypeForAdvanceFilter(DataTable CalculationType){
+
+    public void clickSelectCalculationTypeForAdvanceFilter(DataTable CalculationType) {
         List<Map<String, String>> data = CalculationType.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
+        Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try{
+        try {
             calculationType_adFilter.waitUntilPresent().click();
-            withAction().moveToElement(calculationType_adFilter).sendKeys(dataTable.get("Calculation Type")).pause(Duration.ofSeconds(2)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
-        }catch (Exception e){
-            log.error("Unable to input Calculation Type-->"+e);
+            withAction().moveToElement(calculationType_adFilter).sendKeys(dataTable.get("Calculation Type")).pause(Duration.ofSeconds(2)).sendKeys(Keys.DOWN, Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
+        } catch (Exception e) {
+            log.error("Unable to input Calculation Type-->" + e);
             Assert.fail();
         }
     }
+
     public void validateEnabledElementExcludeCLS() {
         boolean isEnabled = excludeCLS_tab.isEnabled();
         String disabledAttr = excludeCLS_tab.getAttribute("disabled");
@@ -2937,6 +2937,7 @@ public class DocumentCreateNewPageObject extends PageObject {
             Assert.fail("Email entry workflow failed.");
         }
     }
+
     public void userEnterLimitValue(DataTable dataTable) {
         List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
         String newLimitValue = data.get(0).get("Limit Value");
@@ -2957,12 +2958,10 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void compareDocumentVersions(DataTable table) {
         try {
             List<Map<String, String>> data = table.asMaps(String.class, String.class);
-            String expectedApproved = data.get(0).get("Approved version");
+            String expectedApproved = data.get(0).get("Enforced version");
             String expectedCurrent = data.get(0).get("Current version");
-            WebElementFacade approvedDoc =
-                    find(By.xpath("(//header[@class='vhead']//h2)[1]"));
-            WebElementFacade currentDoc =
-                    find(By.xpath("(//header[@class='vhead']//h2)[2]"));
+            WebElementFacade approvedDoc = find(By.xpath("(//header[@class='vhead']//h2)[1]"));
+            WebElementFacade currentDoc = find(By.xpath("(//header[@class='vhead']//h2)[2]"));
             String approvedText = approvedDoc.waitUntilVisible().getText().trim();
             String currentText = currentDoc.waitUntilVisible().getText().trim();
             if (approvedText.isEmpty() || currentText.isEmpty()) {
@@ -2978,10 +2977,6 @@ public class DocumentCreateNewPageObject extends PageObject {
                 throw new AssertionError("Current version mismatch. Expected: "
                         + expectedCurrent + " but found: " + currentSuffix);
             }
-        } catch (NoSuchElementException e) {
-            throw new AssertionError("Version elements not found on UI.", e);
-        } catch (TimeoutException e) {
-            throw new AssertionError("Timeout while waiting for version elements.", e);
         } catch (Exception e) {
             throw new AssertionError("Error while validating document versions: "
                     + e.getMessage(), e);

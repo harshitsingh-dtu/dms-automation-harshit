@@ -265,8 +265,9 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_clicks_on_cancel_button() {
         documentCreateNewPageObject.clickCancelbtn();
     }
-    @Then("User clicks on Cancel button for edit limit screen")
+    @Then("User clicks on Cancel button for edit screen")
     public void user_clicks_on_cancel_button_for_edit_limit() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         documentCreateNewPageObject.clickCancelbtnForEditLimit();
     }
     @Then("User clicks on Cancel button for popup")

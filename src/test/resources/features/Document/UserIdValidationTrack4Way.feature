@@ -181,7 +181,7 @@
 #      | Action type |
 #      | Edit Limit  |
 #    Then User will click on submit
-#    Then User clicks on Cancel button for edit limit screen
+#    Then User clicks on Cancel button for edit screen
 #    And user will select Column Values on Document listing screen
 #      | Column Name                | value                                 |
 #      | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
@@ -191,7 +191,7 @@
 #      | Document Status            | Draft                                 |
 #    Then User clicks on compare button icon
 #    Then User will compare the version of the document
-#      | Approved version | Current version |
+#      | Enforced version | Current version |
 #      | 001              | 002             |
 #    Then User closes the compare screen
 #    Then User refreshes the document screen
@@ -222,7 +222,7 @@
 #      | Document Status            | Draft                                 |
 #    Then User clicks on compare button icon
 #    Then User will compare the version of the document
-#      | Approved version | Current version |
+#      | Enforced version | Current version |
 #      | 001              | 002             |
 #    Then User closes the compare screen
 #
@@ -257,7 +257,7 @@
 #      | Action type |
 #      | Edit Limit  |
 #    Then User will click on submit
-#    Then User clicks on Cancel button for edit limit screen
+#    Then User clicks on Cancel button for edit screen
 #    And user will select Column Values on Document listing screen
 #      | Column Name                | value                                 |
 #      | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
@@ -267,7 +267,7 @@
 #      | Document Status            | Draft                                 |
 #    Then User clicks on compare button icon
 #    Then User will compare the version of the document
-#      | Approved version | Current version |
+#      | Enforced version | Current version |
 #      | 002              | 004             |
 #    Then User closes the compare screen
 #    Then User click on delete button
