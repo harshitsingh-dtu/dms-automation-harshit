@@ -2709,4 +2709,11 @@ public class DocumentCreateNewPageObject extends PageObject {
         return find(By.cssSelector("input[placeholder='Enter Manual PDF approval email']"));
     }
 
+    public void sortInDescendingOrder(String ColumnName) {
+        WebElement element = getDriver().findElement(By.xpath("//div[text()='"+ColumnName+"']//*[local-name()='path']"));
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",element);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().doubleClick(element).build().perform();
+    }
+
 }

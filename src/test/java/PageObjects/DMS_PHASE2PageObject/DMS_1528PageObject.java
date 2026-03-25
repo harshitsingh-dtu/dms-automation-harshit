@@ -11,7 +11,9 @@ import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.openqa.selenium.*;
 
+import java.text.SimpleDateFormat;
 import java.time.Duration;
+import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -137,6 +139,27 @@ public class DMS_1528PageObject extends PageObject{
     private WebElementFacade Ck_editor;
     @FindBy(xpath = "//button[text()='Submit']")
     private WebElementFacade submitbutton;
+    @FindBy(xpath = "//*[text()='Document Template History']")
+    private WebElementFacade DocumentTemplate_HistoryScreen;
+    @FindBy(xpath = "//*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = 'edit']")
+    private WebElementFacade EditButton;
+    @FindBy(xpath = "//*[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = 'delete']")
+    private WebElementFacade DeleteButton;
+
+    @FindBy(xpath = "//div[@class='preview-container audit document-template-audit-container']//tbody//tr[1]//td[1]")
+    private WebElementFacade Template_Name_HistoryScreen;
+    @FindBy(xpath = "//div[@class='preview-container audit document-template-audit-container']//tbody//tr[1]//td[2]")
+    private WebElementFacade Template_OrgName_HistoryScreen;
+    @FindBy(xpath = "//div[@class='preview-container audit document-template-audit-container']//tbody//tr[1]//td[3]")
+    private WebElementFacade Template_AuditEvent_HistoryScreen;
+    @FindBy(xpath = "//div[@class='preview-container audit document-template-audit-container']//tbody//tr[1]//td[4]")
+    private WebElementFacade Template_Date_HistoryScreen;
+    @FindBy(xpath = "//div[@class='preview-container audit document-template-audit-container']//tbody//tr[1]//td[5]")
+    private WebElementFacade Template_UpdatedBy_HistoryScreen;
+    @FindBy(xpath = "//div[@class='preview-container audit document-template-audit-container']//tbody//tr[1]//td[6]//p")
+    private WebElementFacade Template_EventsChanges_HistoryScreen;
+    @FindBy(xpath = "//span[text()='View Added Content']//parent::div")
+    private WebElementFacade Template_EventsChanges_DropDown;
 
     public void Entertemplatename(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -235,6 +258,35 @@ public class DMS_1528PageObject extends PageObject{
             log.error("Unable to type content in CK Editor-->" + e);
             Assert.fail();
         }
+    }
+    public boolean validateAuditHistoryData(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable = data.get(0);
+
+        String expectedDate;
+        if (dataTable.get("Date").trim().contains("Current")) {
+            Calendar cal = Calendar.getInstance();
+            SimpleDateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy");
+            expectedDate = dateFormat.format(cal.getTime());
+        } else {
+            expectedDate = dataTable.get("Date").trim();
+        }
+
+        boolean isGroupName = Template_Name_HistoryScreen.getText().trim().contains(dataTable.get("Template Name").trim());
+        boolean isOrgName = Template_OrgName_HistoryScreen.getText().trim().contains(dataTable.get("Template Org").trim());
+        boolean isAuditEvent = Template_AuditEvent_HistoryScreen.getText().trim().equalsIgnoreCase(dataTable.get("Audit Event").trim());
+        boolean isActualDate = Template_Date_HistoryScreen.getText().trim().contains(expectedDate);
+        boolean isUpdatedByCorrect = Template_UpdatedBy_HistoryScreen.getText().trim().equalsIgnoreCase(dataTable.get("Updated By").trim());
+        boolean isEventChangesCorrect;
+        try {
+            isEventChangesCorrect = Template_EventsChanges_HistoryScreen.getText().trim().contains(dataTable.get("Event Changes").trim());
+        } catch (ElementNotInteractableException e) {
+            Template_EventsChanges_DropDown.click();
+            withAction().pause(Duration.ofSeconds(1));
+            isEventChangesCorrect = Template_EventsChanges_HistoryScreen.getText().trim().contains(dataTable.get("Event Changes").trim());
+        }
+        return isGroupName && isOrgName && isAuditEvent && isActualDate && isUpdatedByCorrect && isEventChangesCorrect;
+
     }
 
 }
