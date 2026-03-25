@@ -1,4 +1,4 @@
-@Regression @US=DMGS-3163
+@Regression @US=DMGS-3163 @US=DMGS-8156
 @documenttemplate @DocumentTemplateCreateWorkflow
 
 Feature: Document template create new template workflows
@@ -33,7 +33,21 @@ Feature: Document template create new template workflows
       | Test for Document Terms     |
     And User will click on Submit button and redirect to Document template listing screen
 
-@TC-6809, @TC-6810 @TC-6813 @TC-6805  @TC-6803 @TC-6764
+#Failing due to Bug DMGS-8392 & DMGS-8350
+@US=DMGS-8156 @TC_01 @TC_02 @TC_03
+Scenario: User click on Audit button for Doc type 4 way
+  Given User will go to Document template screen
+  And User will search for the document template
+    | Document Name    |
+    | Autotest_4Way    |
+  Then User sorts in "Created on" in descending order
+  Then User clicks on Audit button for Approval Group
+  And User Validates Document Template history Screen
+  And User Validates the data on Document Template history Screen
+    | Template Name | Template Org                          |Audit Event              | Date     | Updated By                    | Event Changes           |
+    | Autotest_4Way | OSTTRA INDIA SERVICES PRIVATE LIMITED |Create Document Template | Current  |hsbc.test1@testsso.osttra.com  | Test for Document Terms |
+
+  @TC-6809, @TC-6810 @TC-6813 @TC-6805  @TC-6803 @TC-6764
   Scenario: validate approval workflow & enforcement rule not present for Doc type DN while creation
     Given User will go to Document template screen
     And User will click on create new template button and get redirected to create new document template screen
@@ -48,6 +62,20 @@ Feature: Document template create new template workflows
       | Content           |
       | Test for Document Terms     |
     And User will click on Submit button and redirect to Document template listing screen
+
+  #Failing due to Bug DMGS-8392 & DMGS-8350
+  @US=DMGS-8156 @TC_01 @TC_02 @TC_03
+  Scenario: User click on Audit button for Doc type DN
+    Given User will go to Document template screen
+    And User will search for the document template
+      | Document Name    |
+      | Autotest_DN      |
+    Then User sorts in "Created on" in descending order
+    Then User clicks on Audit button for Approval Group
+    And User Validates Document Template history Screen
+    And User Validates the data on Document Template history Screen
+      | Template Name  | Template Org                          | Audit Event              | Date     | Updated By                    | Event Changes |
+      | Autotest_DN    | OSTTRA INDIA SERVICES PRIVATE LIMITED | Create Document Template | Current  |hsbc.test1@testsso.osttra.com  | Test for Document Terms |
 
   @TC-6806  @TC-6808
   Scenario: Validate document template while document creation for 4W and DN
@@ -92,3 +120,10 @@ Feature: Document template create new template workflows
       |Doc Type |
       |4 Way   |
       |DN      |
+
+  @US=DMGS-8156 @TC_08
+  Scenario:Validate that No edit/deletion is possible for the Audit entries
+    Given User will go to Document template screen
+    Then User clicks on Audit button for Approval Group
+    And User Validates Document Template history Screen
+    Then User verifies no Edit or delete icon is present

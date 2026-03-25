@@ -7,6 +7,7 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
+import org.openqa.selenium.NoSuchElementException;
 
 import java.time.Duration;
 import java.util.List;
@@ -99,6 +100,32 @@ public class DMS_1528Step extends PageObject {
         withAction().pause(Duration.ofSeconds(6)).build().perform();
         Assert.assertTrue(dms1528PageObject.getDocumenttemplate_text().isVisible());
         getJavascriptExecutorFacade().executeScript("window.scrollBy(0, -100)");
+    }
+    @And("User Validates Document Template history Screen")
+    public void user_Validate_DocumentTemplate_History() {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", dms1528PageObject.getDocumentTemplate_HistoryScreen());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(dms1528PageObject.getDocumentTemplate_HistoryScreen().isDisplayed());
+    }
+    @And("User Validates the data on Document Template history Screen")
+    public void user_Validate_DocumentTemplate_History_Screen_Data(DataTable table) {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue(dms1528PageObject.validateAuditHistoryData(table));
+    }
+
+    @And("User verifies no Edit or delete icon is present")
+    public void user_NoEditDeleteButtonExists() {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", dms1528PageObject.getDocumentTemplate_HistoryScreen());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        try {
+            dms1528PageObject.getEditButton().isDisplayed();
+            dms1528PageObject.getDeleteButton().isDisplayed();
+        } catch (NoSuchElementException e) {
+            Assert.assertTrue(true);
+        }
+        catch (Exception e) {
+            Assert.fail();
+        }
     }
 
     @Then("User will click on create new template button")

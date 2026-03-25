@@ -1672,6 +1672,12 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.getSubmitforScopeChangePreview().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
+    @Then("User sorts in \"([^\"]*)\" in descending order$")
+    public void user_sorts_in_descending_order(String ColumnName) {
+        documentCreateNewPageObject.sortInDescendingOrder(ColumnName);
+
+    }
+
     @Then("User click on Tenor Configuration")
     public void user_click_tenor_config_button() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();

@@ -321,8 +321,6 @@ public class ApprovalgroupPageObject extends PageObject {
             expectedDate = dataTable.get("Date").trim();
         }
 
-//        System.out.println("Audit Validation - Actual User: " + actualUpdatedBy + " | Expected: " + expectedUpdatedBy);
-//        System.out.println("Audit Validation - Actual Event: " + actualEventChanges + " | Expected: " + expectedEventChanges);
         boolean isGroupName = AG_History_GroupName.getText().trim().contains(dataTable.get("Group Name").trim());
         boolean isAuditEvent = AG_History_AuditEvent.getText().trim().equalsIgnoreCase(dataTable.get("Audit Event").trim());
         boolean isActualDate = AG_History_Date.getText().trim().contains(expectedDate);
