@@ -4,7 +4,7 @@ Feature: Create an approval groups for the feature files
 
   Scenario: Create approval groups for further uses for DN
     Given User is on create new approval group screen
-    And User generates unique the group name,organization name,LEI's,org type
+    And User fills the group name,organization name,doc type,LEI's,org type
       | group name       | organisation name                     | doc type | LEI's                                 | org type |
       | Automation_AG_03 | OSTTRA INDIA SERVICES PRIVATE LIMITED | DN       | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
     Then user will click next button
@@ -17,7 +17,7 @@ Feature: Create an approval groups for the feature files
       | automation.user1@yopmail.com |
     And  User will submit the changes after adding users to the approval group
     Then User click on create new approval group button
-    And User generates unique the group name,organization name,LEI's,org type
+    And User fills the group name,organization name,doc type,LEI's,org type
       | group name       | organisation name                     | doc type | LEI's                                 | org type |
       | Automation_AG_04 | OSTTRA INDIA SERVICES PRIVATE LIMITED | DN       | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
     Then user will click next button
@@ -29,7 +29,7 @@ Feature: Create an approval groups for the feature files
 
   Scenario: Create approval groups for further uses for 4 Way
     Given User is on create new approval group screen
-    And User generates unique the group name,organization name,LEI's,org type
+    And User fills the group name,organization name,doc type,LEI's,org type
       | group name       | organisation name                     | doc type | LEI's                                 | org type |
       | Automation_AG_03 | OSTTRA INDIA SERVICES PRIVATE LIMITED | 4 Way    | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
     Then user will click next button
@@ -42,7 +42,7 @@ Feature: Create an approval groups for the feature files
       | hsbc.test6@testsso.osttra.com |
     And  User will submit the changes after adding users to the approval group
     Then User click on create new approval group button
-    And User generates unique the group name,organization name,LEI's,org type
+    And User fills the group name,organization name,doc type,LEI's,org type
       | group name       | organisation name                     | doc type | LEI's                                 | org type |
       | Automation_AG_04 | OSTTRA INDIA SERVICES PRIVATE LIMITED | 4 Way    | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
     Then user will click next button
