@@ -2,7 +2,7 @@
 
 Feature: Create an approval groups for the feature files
 
-  Scenario: Create approval groups for further uses for DN
+  Scenario: Create approval groups for further uses for DN -dataset for US-DMGS=7703 and US-DMGS=7712
     Given User is on create new approval group screen
     And User fills the group name,organization name,doc type,LEI's,org type
       | group name       | organisation name                     | doc type | LEI's                                 | org type |
@@ -27,7 +27,7 @@ Feature: Create an approval groups for the feature files
       | hsbc.test1@testsso.osttra.com |
     And  User will submit the changes after adding users to the approval group
 
-  Scenario: Create approval groups for further uses for 4 Way
+  Scenario: Create approval groups for further uses for 4 Way -dataset for US-DMGS=7703
     Given User is on create new approval group screen
     And User fills the group name,organization name,doc type,LEI's,org type
       | group name       | organisation name                     | doc type | LEI's                                 | org type |
