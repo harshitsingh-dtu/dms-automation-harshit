@@ -639,6 +639,11 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         DocumentFrameworkPageObject.getYesButton().click();
     }
+    @And("User clicks on No button")
+    public void NoButton_DF() {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        DocumentFrameworkPageObject.getNoButton().click();
+    }
     @Then("User selects the Touch direction")
     public void select_touch_direction(DataTable table) {
         withAction().pause(Duration.ofSeconds(2)).build().perform();

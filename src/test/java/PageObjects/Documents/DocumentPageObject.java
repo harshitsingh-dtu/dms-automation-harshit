@@ -208,6 +208,10 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade groupAndTemplate_tab;
     @FindBy(xpath = "//*[text()='Document Template']")
     private WebElementFacade document_template_tab;
+    @FindBy(xpath = "//span[normalize-space()='Initiator']")
+    private WebElementFacade initiatorHeading;
+    @FindBy(xpath = "//span[normalize-space()='Initiator']/following-sibling::p")
+    private WebElementFacade initiatorLei;
 
     public void checkTitle() {
         try {
@@ -644,6 +648,20 @@ public class DocumentPageObject extends PageObject {
             }
         }
         return overallResult;
+    }
+
+    public void validateInitiatorDetails(DataTable table) {
+        String expectedLei = table.asList().get(0);
+        String actualHeading = initiatorHeading.waitUntilVisible().getText().trim();
+        if (!actualHeading.equalsIgnoreCase("Initiator")) {
+            throw new AssertionError("Initiator heading not displayed correctly.");
+        }
+        String actualLei = initiatorLei.waitUntilVisible().getText().trim();
+        if (!actualLei.equalsIgnoreCase(expectedLei)) {
+            throw new AssertionError(
+                    "Initiator LEI mismatch. Expected: " + expectedLei + " but found: " + actualLei
+            );
+        }
     }
 }
 

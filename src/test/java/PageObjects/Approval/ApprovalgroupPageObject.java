@@ -49,7 +49,7 @@ public class ApprovalgroupPageObject extends PageObject {
     @FindBy(xpath = "//div[@class='icon']/*[name()='svg']")
     private WebElementFacade SearchIcon;
 
-    @FindBy(xpath="//input[@placeholder='Select Legal entity name']")
+    @FindBy(xpath = "//input[@placeholder='Select Legal entity name']")
     private WebElementFacade Select_LEI_DropDown;
     @FindBy(xpath = "//div[@role='presentation']")
     private WebElementFacade dropDownList;
@@ -75,17 +75,17 @@ public class ApprovalgroupPageObject extends PageObject {
 
     @FindBy(xpath = "//th//div[text()='Org type']")
     private WebElementFacade OrgType_col;
-    @FindBy(xpath="//input[@placeholder='Select Org Type']")
+    @FindBy(xpath = "//input[@placeholder='Select Org Type']")
     private WebElementFacade OrgType_DropDown;
-    @FindBy(xpath="//div[@role='presentation']/child::*")
+    @FindBy(xpath = "//div[@role='presentation']/child::*")
     private WebElementFacade dropDownValues;
 
-    @FindBy(xpath="//input[@placeholder='Select Doc Type']")
+    @FindBy(xpath = "//input[@placeholder='Select Doc Type']")
     private WebElementFacade DocType_DropDown;
 
-    @FindBy(xpath="//div[@class='cross-icon ']")
+    @FindBy(xpath = "//div[@class='cross-icon ']")
     private WebElementFacade DeleteUserIcon;
-    @FindBy(xpath="//div[@class='no-record-found']")
+    @FindBy(xpath = "//div[@class='no-record-found']")
     private WebElementFacade NoRecordFound;
 
     @FindBy(xpath = "//tr/td[4]")
@@ -140,17 +140,29 @@ public class ApprovalgroupPageObject extends PageObject {
     private WebElementFacade approvalGroupHeading;
     @FindBy(xpath = "//div[contains(text(),'There are approval matrices in-flight using this Approval Group and it cannot be deleted currently.')]")
     private WebElementFacade approvalGroupDeletionWarning;
-    @FindBy(xpath ="//div[normalize-space()='Groups & template']")
+    @FindBy(xpath = "//div[normalize-space()='Groups & template']")
     private WebElementFacade groupsTemplate_btn;
-
-
+    @FindBy(xpath = "(//*[name()='svg' and contains(@class,'approved')])[1]")
+    private WebElementFacade First_Approved;
+    @FindBy(xpath = "(//*[name()='svg' and contains(@class,'approved')])[2]")
+    private WebElementFacade Second_Approved;
+    @FindBy(xpath = "(//*[name()='svg' and contains(@class,'rejected')])")
+    private WebElementFacade rejected_approvalGroup;
+    @FindBy(xpath = "//div[contains(@class, 'end-content approved')]/p")
+    private WebElementFacade ApprovedStatus;
+    @FindBy(xpath = "//div[contains(@class, 'end-content rejected')]/p")
+    private WebElementFacade RejectedStatus;
+    @FindBy(xpath = "(//*[name()='svg' and contains(@class, 'toggle-icon')])[1]")
+    private WebElementFacade expandButton_approvalGroups;
+    @FindBy(xpath = "(//*[name()='svg' and contains(@class, 'toggle-icon')])[2]")
+    private WebElementFacade expandButton_ebGroup;
     public static int rowCount;
 
     public void navigateToApprovalgrpScreen() {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
-            navigation_btn.waitUntilVisible().click();
-            groupstemplate_btn.waitUntilPresent().click();
-            approvalgroup_btn.waitUntilPresent().click();
+        navigation_btn.waitUntilVisible().click();
+        groupstemplate_btn.waitUntilPresent().click();
+        approvalgroup_btn.waitUntilPresent().click();
     }
 
     public void checkifonListingPage() {
@@ -203,7 +215,7 @@ public class ApprovalgroupPageObject extends PageObject {
 
     public Boolean checkSearchBar(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
+        Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         Searchbar.waitUntilClickable().clear();
         Searchbar.typeAndEnter(dataTable.get("group name")).waitUntilVisible();
@@ -232,11 +244,12 @@ public class ApprovalgroupPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(4)).sendKeys(Keys.ARROW_DOWN).sendKeys(Keys.RETURN).build().perform();
         act.pause(Duration.ofSeconds(3)).build().perform();
     }
+
     public Boolean check4wayOrgTypeDropDownValues() {
         act.pause(Duration.ofSeconds(3)).build().perform();
         DocType_DropDown.clear();
         DocType_DropDown.click();
-        DocType_DropDown.type("4 Way").sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
+        DocType_DropDown.type("4 Way").sendKeys(Keys.ARROW_DOWN, Keys.ENTER);
         act.pause(Duration.ofSeconds(1)).build().perform();
         OrgType_DropDown.click();
         return dropDownValues.getTextContent().equalsIgnoreCase("PBClient");
@@ -246,7 +259,7 @@ public class ApprovalgroupPageObject extends PageObject {
         act.pause(Duration.ofSeconds(3)).build().perform();
         DocType_DropDown.clear();
         DocType_DropDown.click();
-        DocType_DropDown.type("4 Way").sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
+        DocType_DropDown.type("4 Way").sendKeys(Keys.ARROW_DOWN, Keys.ENTER);
         act.pause(Duration.ofSeconds(1)).build().perform();
         OrgType_DropDown.click();
 //        DocType_DropDown.getText().equalsIgnoreCase("4 Way");
@@ -258,7 +271,7 @@ public class ApprovalgroupPageObject extends PageObject {
         DocType_DropDown.clear();
         DocType_DropDown.click();
         DocType_DropDown.sendKeys(Keys.DELETE);
-        DocType_DropDown.type("DN").sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
+        DocType_DropDown.type("DN").sendKeys(Keys.ARROW_DOWN, Keys.ENTER);
 
         act.pause(Duration.ofSeconds(1)).build().perform();
         OrgType_DropDown.click();
@@ -280,7 +293,7 @@ public class ApprovalgroupPageObject extends PageObject {
 
     public void selectOrgType(List OrgType) {
         OrgType_DropDown.type(OrgType.get(1).toString());
-        OrgType_DropDown.sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
+        OrgType_DropDown.sendKeys(Keys.ARROW_DOWN, Keys.ENTER);
         act.pause(Duration.ofSeconds(3)).build().perform();
     }
 
@@ -291,7 +304,7 @@ public class ApprovalgroupPageObject extends PageObject {
 
     public void selectDocType(List OrgType) {
         DocType_DropDown.type(OrgType.get(1).toString());
-        DocType_DropDown.sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
+        DocType_DropDown.sendKeys(Keys.ARROW_DOWN, Keys.ENTER);
         act.pause(Duration.ofSeconds(3)).build().perform();
     }
 
@@ -325,26 +338,30 @@ public class ApprovalgroupPageObject extends PageObject {
         approvalgroup_btn.waitUntilClickable().click();
 
     }
+
     public void CaptureNumberofRows() {
         rowCount = AG_History_RowCount.size();
     }
+
     public boolean ValidateNumberofRows() {
         return rowCount == AG_History_RowCount.size();
     }
+
     public boolean ValidateApprovalgrpNameInTrack(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable = data.get(0);
         AG_TrackDropDown.click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
-        return getDriver().findElement(By.xpath("//div[text()='"+dataTable.get("Approval Group")+"']")).isDisplayed();
+        return getDriver().findElement(By.xpath("//div[text()='" + dataTable.get("Approval Group") + "']")).isDisplayed();
 
     }
+
     public void SelectDeletedStatus(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable = data.get(0);
         DeletedStatusDropDown.click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        DeletedStatusDropDown.sendKeys(dataTable.get("Status"),Keys.ARROW_DOWN,Keys.ENTER);
+        DeletedStatusDropDown.sendKeys(dataTable.get("Status"), Keys.ARROW_DOWN, Keys.ENTER);
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 
@@ -368,7 +385,7 @@ public class ApprovalgroupPageObject extends PageObject {
         }
     }
 
-    public void validatedeleteMessage () {
+    public void validatedeleteMessage() {
         String expectedText = "Please confirm you want to delete this Approval Group and update any usage of this group on the system?";
         deleteConfirmationMessage.waitUntilVisible();
         String actualText = deleteConfirmationMessage.getText().trim();
@@ -378,24 +395,22 @@ public class ApprovalgroupPageObject extends PageObject {
         System.out.println("Delete message validated successfully.");
     }
 
-    public void navigateToApprovalGroupScreen(){
+    public void navigateToApprovalGroupScreen() {
         try {
             withAction().pause(Duration.ofSeconds(6)).build().perform();
             navigation_btn.waitUntilClickable();
             navigation_btn.click();
-            if(approvalgroup_btn.isVisible()){
+            if (approvalgroup_btn.isVisible()) {
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 approvalgroup_btn.waitUntilClickable().click();
-            }
-            else {
+            } else {
                 groupsTemplate_btn.waitUntilVisible().click();
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
                 approvalgroup_btn.waitUntilClickable().click();
                 withAction().pause(Duration.ofSeconds(3)).build().perform();
             }
-        }
-        catch (Exception e){
-            log.error("Not able to reach the approval group screen -->"+e);
+        } catch (Exception e) {
+            log.error("Not able to reach the approval group screen -->" + e);
             Assert.fail();
         }
     }
@@ -408,6 +423,7 @@ public class ApprovalgroupPageObject extends PageObject {
         Searchbar.waitUntilVisible();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
     }
+
     public void validateStatusDropdownValues() {
         WebElementFacade statusDropdown = find(By.xpath("//div[@data-testid='deleted-select']"));
         statusDropdown.waitUntilClickable().click();
@@ -418,6 +434,31 @@ public class ApprovalgroupPageObject extends PageObject {
             if (!value.equals("Active") && !value.equals("Inactive")) {
                 throw new AssertionError("Invalid status found: " + value);
             }
+        }
+    }
+
+    public void validateUserIdInGroups(DataTable dataTable) {
+        List<Map<String, String>> rows = dataTable.asMaps(String.class, String.class);
+        boolean allPassed = true;
+        for (Map<String, String> columns : rows) {
+            String expectedGroupName = columns.get("GroupName");
+            String expectedEmail = columns.get("UserID");
+            try {
+                String cleanedActualEmail = getDriver().findElement(By.xpath(String.format("//div[contains(@class, 'user-item-wrapper')][.//div[contains(text(), '%s')]]//div[contains(@aria-label, '@')]", expectedGroupName)))
+                        .getText().replaceAll("[()\\s\\u00A0]", "");
+                if (cleanedActualEmail.equalsIgnoreCase(expectedEmail)) {
+                    log.info("PASS Group: {} | User: {}", expectedGroupName, cleanedActualEmail);
+                } else {
+                    log.error("FAIL Group: {} | Expected: {} | Found: {}", expectedGroupName, expectedEmail, cleanedActualEmail);
+                    allPassed = false;
+                }
+            } catch (NoSuchElementException e) {
+                log.error("[ERROR] Could not find UI elements for Group: {}", expectedGroupName);
+                allPassed = false;
+            }
+        }
+        if (!allPassed) {
+            throw new AssertionError("One or more user ID validations failed");
         }
     }
 }

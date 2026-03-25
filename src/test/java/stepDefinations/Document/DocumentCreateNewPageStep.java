@@ -263,8 +263,12 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User clicks on Cancel button")
     public void user_clicks_on_cancel_button() {
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
         documentCreateNewPageObject.clickCancelbtn();
+    }
+    @Then("User clicks on Cancel button for edit screen")
+    public void user_clicks_on_cancel_button_for_edit_limit() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.clickCancelbtnForEditLimit();
     }
     @Then("User clicks on Cancel button for popup")
     public void user_clicks_on_cancel_button_for_popup() {
@@ -1741,5 +1745,10 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         documentCreateNewPageObject.getSubmitForApprovalButtonForEdit().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
+    }
+    @Then("User will compare the version of the document")
+    public void userWillCompareTheVersionOfTheDocument(DataTable table) {
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
+        documentCreateNewPageObject.compareDocumentVersions(table);
     }
 }

@@ -266,6 +266,8 @@ public class DocumentFrameworkPageObject extends PageObject {
 
     @FindBy(xpath = "//button[text()='Yes']")
     private WebElementFacade YesButton;
+    @FindBy(xpath = "//button[text()='No']")
+    private WebElementFacade NoButton;
 
     @FindBy(xpath = "//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'scope change preview')]")
     private WebElementFacade ScopeChangePreview;
@@ -341,7 +343,7 @@ public class DocumentFrameworkPageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> dataTable_map : data) {
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-            WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
+            WebElementFacade filterOnListingScreen = find(By.xpath("//th[.//span[normalize-space()='" + dataTable.get("Column Name") + "']]//input"));
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
             filterOnListingScreen.click();
             filterOnListingScreen.clear();
@@ -404,7 +406,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     }
 
     public void selectApprovalWorkflowPB1toSeq1() {
-        //approvalWorkflowForDF_btn.waitUntilPresent();
+//        approvalWorkflowForDF_btn.waitUntilPresent();
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", approvalSeq1);
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-20)");
         act.dragAndDrop(PB1_participant, approvalSeq1).build().perform();

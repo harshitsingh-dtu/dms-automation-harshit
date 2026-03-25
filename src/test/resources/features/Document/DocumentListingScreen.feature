@@ -43,6 +43,6 @@ Feature: Workflow for Basic filtering of Document page
       |filter|
       |In-approval |
     And User can see the track button on the document screen
-    And User will click on Track button on the document screen
+    And User will click on Track button
     And User will be redirected to the track screen
     Then User clicks on close button

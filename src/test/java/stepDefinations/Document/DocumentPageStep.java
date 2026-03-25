@@ -177,7 +177,7 @@ public class DocumentPageStep extends PageObject {
         Assert.assertTrue(documentPageObject.getDocumentdownload_btn().isVisible());
     }
 
-    @When("^User will click on Track button on the document screen$")
+    @When("^User will click on Track button$")
     public void user_will_click_on_track_button_on_the_document_screen() {
         documentPageObject.getDocumenttrack_btn().click();
     }
@@ -488,5 +488,9 @@ public class DocumentPageStep extends PageObject {
     public void user_clicks_on_reject_button(){
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         documentPageObject.getConfirmation_pop_up_reject_btn().click();
+    }
+    @Then("Validate the initiator lei in the track")
+    public void validateInitiatorLeiInTrack(DataTable table) {
+        documentPageObject.validateInitiatorDetails(table);
     }
 }

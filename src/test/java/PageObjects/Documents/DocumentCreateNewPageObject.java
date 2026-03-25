@@ -11,12 +11,9 @@ import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.junit.Assert;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -698,6 +695,11 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade saveTickBtn;
     @FindBy(xpath = "//table[contains(@class,'csm_standard_table')]//tbody/tr/td[count(//table[contains(@class,'csm_standard_table')]//th[normalize-space()='Limit value']/preceding-sibling::th)+3]//input")
     WebElementFacade limitValueField;
+    @FindBy(xpath = "(//header[@class='vhead']//h2)[1]")
+    private WebElementFacade approvedVersionHeader;
+
+    @FindBy(xpath = "(//header[@class='vhead']//h2)[2]")
+    private WebElementFacade currentVersionHeader;
 
 
     public void selectDates(DataTable dataTable) {
@@ -1197,7 +1199,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void validateAllowedCurrency() {
         allowedCurrencyFX.waitUntilVisible();
     }
-    public void clickNextbtn(){
+
+    public void clickNextbtn() {
         withAction().pause(Duration.ofSeconds(7)).build().perform();
         next_btn.waitUntilClickable().click();
         withAction().pause(Duration.ofSeconds(7)).build().perform();
@@ -1208,10 +1211,17 @@ public class DocumentCreateNewPageObject extends PageObject {
         next_btn.waitUntilClickable().click();
     }
 
-    public void clickCancelbtn(){
+    public void clickCancelbtn() {
         withAction().pause(Duration.ofSeconds(8)).build().perform();
+        evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", cancel_btn);
         cancel_btn.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
+    }
+
+    public void clickCancelbtnForEditLimit() {
+        cancel_btn.waitUntilPresent();
+        evaluateJavascript("arguments[0].click();", cancel_btn);
+        withAction().pause(Duration.ofSeconds(4)).perform();
     }
 
     public void clickCancelbtnForPopup() {
@@ -2886,18 +2896,20 @@ public class DocumentCreateNewPageObject extends PageObject {
             }
         }
     }
-    public void clickSelectCalculationTypeForAdvanceFilter(DataTable CalculationType){
+
+    public void clickSelectCalculationTypeForAdvanceFilter(DataTable CalculationType) {
         List<Map<String, String>> data = CalculationType.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
+        Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try{
+        try {
             calculationType_adFilter.waitUntilPresent().click();
-            withAction().moveToElement(calculationType_adFilter).sendKeys(dataTable.get("Calculation Type")).pause(Duration.ofSeconds(2)).sendKeys(Keys.DOWN,Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
-        }catch (Exception e){
-            log.error("Unable to input Calculation Type-->"+e);
+            withAction().moveToElement(calculationType_adFilter).sendKeys(dataTable.get("Calculation Type")).pause(Duration.ofSeconds(2)).sendKeys(Keys.DOWN, Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
+        } catch (Exception e) {
+            log.error("Unable to input Calculation Type-->" + e);
             Assert.fail();
         }
     }
+
     public void validateEnabledElementExcludeCLS() {
         boolean isEnabled = excludeCLS_tab.isEnabled();
         String disabledAttr = excludeCLS_tab.getAttribute("disabled");
@@ -2930,6 +2942,7 @@ public class DocumentCreateNewPageObject extends PageObject {
             Assert.fail("Email entry workflow failed.");
         }
     }
+
     public void userEnterLimitValue(DataTable dataTable) {
         List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
         String newLimitValue = data.get(0).get("Limit Value");
@@ -2944,6 +2957,29 @@ public class DocumentCreateNewPageObject extends PageObject {
         } catch (Exception e) {
             log.error("Failed to update limit value: " + e.getMessage());
             Assert.fail("Limit value update failed.");
+        }
+    }
+
+    public void compareDocumentVersions(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        String expectedApproved = data.get(0).get("Enforced version");
+        String expectedCurrent = data.get(0).get("Current version");
+        try {
+            if ((approvedVersionHeader.waitUntilVisible().getText().trim().isEmpty()) || (currentVersionHeader.waitUntilVisible().getText().trim().isEmpty())) {
+                throw new AssertionError("Document version text is empty.");
+            }
+            String approvedSuffix = approvedVersionHeader.waitUntilVisible().getText().trim().substring(approvedVersionHeader.waitUntilVisible().getText().trim().length() - 3);
+            String currentSuffix = currentVersionHeader.waitUntilVisible().getText().trim().substring(currentVersionHeader.waitUntilVisible().getText().trim().length() - 3);
+            if (!approvedSuffix.equals(expectedApproved)) {
+                throw new AssertionError("Approved version mismatch. Expected: "
+                        + expectedApproved + " but found: " + approvedSuffix);
+            }
+            if (!currentSuffix.equals(expectedCurrent)) {
+                throw new AssertionError("Current version mismatch. Expected: "
+                        + expectedCurrent + " but found: " + currentSuffix);
+            }
+        } catch (Exception e) {
+            throw new RuntimeException("Unexpected error while validating document versions", e);
         }
     }
 }
