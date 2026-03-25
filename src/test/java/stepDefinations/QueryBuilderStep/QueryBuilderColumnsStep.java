@@ -35,7 +35,6 @@ public class QueryBuilderColumnsStep extends PageObject {
     }
     @And("user will select Column Values on Document listing screen")
     public void user_will_select_LEIsfor_the_filter(DataTable columns){
-//        getJavascriptExecutorFacade().executeScript("window.scrollTo(0, window.scrollY);");
         queryBuilderColumnsPageObject.verifyColumn(columns);
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", queryBuilderColumnsPageObject.getDocumentTitle());
     }
@@ -120,6 +119,9 @@ public class QueryBuilderColumnsStep extends PageObject {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         queryBuilderColumnsPageObject.getApplyButton().click();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
-    }
 
 }
+    @Then("User Verifies The Credit Link Sync Status")
+    public void validateCLSyncStatus () {
+        queryBuilderColumnsPageObject.creditLinkCLSyncStatusValidation();
+    }}

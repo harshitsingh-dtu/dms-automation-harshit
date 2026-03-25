@@ -45,6 +45,12 @@ public class DMS_1615PageObject extends PageObject{
     // error Message The user does not have the necessary permission to perform this action.
     @FindBy(xpath = "//div[@class='Toastify__toast-body']")
     private WebElementFacade ErrorMessage;
+    @FindBy(xpath = "//li[contains(., \"Sync to CreditLink\")]")
+    private WebElementFacade SyncToCLButton;
+    @FindBy(xpath = "//div[@class=\"no-record-found\"]")
+    private WebElementFacade NoRecordFound;
+    @FindBy(xpath="//button[normalize-space()='Cancel']")
+    private WebElementFacade CancelButton;
 
 
     public void CheckErrorMEssagefor4wayDoctype(DataTable Doctype){
@@ -93,9 +99,19 @@ public class DMS_1615PageObject extends PageObject{
         }
     }
 
-
-
-
-
-
+    public void validateDataOnListingScreen() {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        try {
+            if (!NoRecordFound.isVisible()) {
+                log.info("Document data is loaded in listing screen");
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
+                CancelButton.click();
+            } else {
+                log.info("Document data is not loaded in listing screen");
+            }
+        } catch (Exception e) {
+            log.error("Unable to load data " + e);
+            Assert.fail();
+        }
+    }
 }

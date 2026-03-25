@@ -85,4 +85,12 @@ public class Funds extends PageObject {
         Assert.assertTrue(Funds.getFundsSuccessMessage().isVisible());
     }
 
+    @And("User adds a fund with 100 characters to validate input capacity")
+    public void fund_length_check () {
+        Funds.addLongFundName(100);
+    }
+    @And("User clicks on Add Button")
+    public void clicks_Add_button() {
+        Funds.getValidate_AddButton().click();
+    }
 }

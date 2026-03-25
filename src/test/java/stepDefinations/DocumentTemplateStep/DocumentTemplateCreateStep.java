@@ -119,4 +119,16 @@ public class DocumentTemplateCreateStep extends PageObject {
         Assert.assertTrue(documentTemplateCreatePageObject.getSubmitbutton().isVisible());
         Assert.assertTrue(documentTemplateCreatePageObject.getCancelButton().isVisible());
     }
+
+    @Then("User is on document Template screen")
+    public void user_is_on_document_template_screen(){
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        documentPageObject.navigateToDocumentTemplateScreen();
+    }
+
+    @Then("User validates document template name length")
+    public void user_validate_template_length() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentPageObject.validateDocTempNameMaxLength();
+    }
 }

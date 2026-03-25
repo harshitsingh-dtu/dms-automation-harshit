@@ -263,8 +263,12 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User clicks on Cancel button")
     public void user_clicks_on_cancel_button() {
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
         documentCreateNewPageObject.clickCancelbtn();
+    }
+    @Then("User clicks on Cancel button for edit screen")
+    public void user_clicks_on_cancel_button_for_edit_limit() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.clickCancelbtnForEditLimit();
     }
     @Then("User clicks on Cancel button for popup")
     public void user_clicks_on_cancel_button_for_popup() {
@@ -608,8 +612,12 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User clicks on Auth Scope Tab")
     public void user_click_on_Auth_Scope() {
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentCreateNewPageObject.getAuthScope_tab());
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        documentCreateNewPageObject.getAuthScope_tab().waitUntilVisible();
+        getJavascriptExecutorFacade().executeScript(
+                "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",
+                documentCreateNewPageObject.getAuthScope_tab()
+        );
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         documentCreateNewPageObject.clickOnAuthScopeTab();
     }
     @Then("User validate Non-Zero Value notification is displayed")
@@ -1670,4 +1678,83 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     }
 
+    @Then("User click on Tenor Configuration")
+    public void user_click_tenor_config_button() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getTenorConfig().click();
+    }
+    @Then("user select tenor value and auth tenor for {string} product")
+    public void user_select_tenor_value_and_auth_tenor_for_product(String product, DataTable table) {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.selectTenorForProduct(product, table);
+    }
+    @Then("User click on save tenor button")
+    public void user_click_save_tenor_button() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getSaveTenor().click();
+    }
+    @Then("User will validate the tenor value and auth value")
+    public void user_will_validate_tenor_and_auth(DataTable table) {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.validateTenorAndAuthValue(table);
+    }
+    @Then("User clicks on Cancel button of tenor config popup")
+    public void user_clicks_cancel_on_tenor_popup (){
+        documentCreateNewPageObject.getCancelButton_tenorConfig().click();
+    }
+    @Then("User clicks on clear all button")
+    public void user_clicks_clear_all_button() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getClear_all_button().click();
+    }
+    @Then("User will validate the tenor value")
+    public void user_will_validate_the_tenor_value(DataTable table) {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.validateTenorValueOnly(table);
+    }
+    @Then("User will validate the tenor value in DF")
+    public void user_will_validate_the_tenor_value_in_DF(DataTable table) {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.validateTenorValueOnlyInDF(table);
+    }
+
+    @Then("User clicks on edit icon on product line")
+    public void user_click_on_edit_icon_for_product_line() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getEditIconForPG().click();
+    }
+    @Then("User select product from pop up")
+    public void user_select_product_for_product_line(DataTable dataTable) {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.selectProductFromPopUp(dataTable);
+    }
+    @Then("User will input Calculation Type for advance filter")
+    public void user_will_input_calculation_type_adFilter(DataTable table) {
+        documentCreateNewPageObject.clickSelectCalculationTypeForAdvanceFilter(table);
+    }
+    @Then("User validates Exclude CLS is enable or not")
+    public void user_validates_enable_element_excludeCLS(){
+        documentCreateNewPageObject.validateEnabledElementExcludeCLS();
+    }
+    @Then("User enter on notification recipient email ID")
+    public void enter_notification_recipient_email(DataTable dataTable) {
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        documentCreateNewPageObject.enterLiteUserEmail(dataTable);
+    }
+    @Then("User enter a limit value")
+    public void enter_limit_values(DataTable dataTable){
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        documentCreateNewPageObject.userEnterLimitValue(dataTable);
+    }
+    @Then("User clicks on submit for approval button on edit screen")
+    public void submit_for_approval_editScreen() {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        documentCreateNewPageObject.getSubmitForApprovalButtonForEdit().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+    }
+    @Then("User will compare the version of the document")
+    public void userWillCompareTheVersionOfTheDocument(DataTable table) {
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
+        documentCreateNewPageObject.compareDocumentVersions(table);
+    }
 }

@@ -639,6 +639,11 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         DocumentFrameworkPageObject.getYesButton().click();
     }
+    @And("User clicks on No button")
+    public void NoButton_DF() {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        DocumentFrameworkPageObject.getNoButton().click();
+    }
     @Then("User selects the Touch direction")
     public void select_touch_direction(DataTable table) {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
@@ -673,6 +678,11 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     @Then("User Drags the column to the Left")
     public void User_Drag_the_Column_toTheLeft(DataTable table) {
         DocumentFrameworkPageObject.DragAndDropColumnSelection_DF(table);
+}
+    @Then("^User will use drag and drop Initiator to approval Seq 1 in DF$")
+    public void user_will_use_drag_and_drop_option_required_for_approval_sequence_for_Initiator() {
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        DocumentFrameworkPageObject.selectApprovalWorkflowInitiatortoSeq1();
     }
 }
 

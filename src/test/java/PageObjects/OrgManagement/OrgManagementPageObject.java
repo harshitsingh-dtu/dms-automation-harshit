@@ -29,7 +29,7 @@ public class OrgManagementPageObject extends PageObject {
 //    }
     Actions act = new Actions(getDriver());
     String predictiveSearchBarText = "JPMORGAN CHASE & CO.";
-    String RandomCharacters ="aB3!c@D$e%F^g&H*i(J)k-L+m=N[o]{P|q;R:s'Tu<V,w>X.?y0z1A2b4C5d6E7f8G9h!I@j#K$l%M^n&O*p(Q)r-S+t=U[v]{W|x;Y:z'0A1B2C3D4E5F6G7H8I9J0K1L2M3N4O5P6Q7R8S9T0U1V2W3X4Y5Z6a7b8c9d0e1f2g3h4i5j6k7l8m8n9o0p1q2r3s4t5u6v7w8x9y0z1A2B3C4D5E6F6G7H8I9J0K1L2M3N4O5P6Q7R8S9T0U1V2W3X4Y5Z6a7b8c9d0e1f2g3h4i5j6k7l8m9n0o1p2q3r4s5t6u7v8w9x0y1z2A3B4C5D6E7F8G9H0I1J2K3L3M4N5O6P7Q8R0S1T2U3V4W5X6Y7Z8a9b0c1d2e3f4g5h6i7j8k9l0m1n2o3p4q5r6s7t8u9v0w1x2y3z4A5B6C7D8E9F0G1H2I3J4K5L6M7N8O9P0Q1R2S3T4U5V6W7X8Y9Z0a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y3z4!@#$%^&*()_+-=[]{}|;':,.<>?qwertyuiop";
+    String RandomCharacters = "aB3!c@D$e%F^g&H*i(J)k-L+m=N[o]{P|q;R:s'Tu<V,w>X.?y0z1A2b4C5d6E7f8G9h!I@j#K$l%M^n&O*p(Q)r-S+t=U[v]{W|x;Y:z'0A1B2C3D4E5F6G7H8I9J0K1L2M3N4O5P6Q7R8S9T0U1V2W3X4Y5Z6a7b8c9d0e1f2g3h4i5j6k7l8m8n9o0p1q2r3s4t5u6v7w8x9y0z1A2B3C4D5E6F6G7H8I9J0K1L2M3N4O5P6Q7R8S9T0U1V2W3X4Y5Z6a7b8c9d0e1f2g3h4i5j6k7l8m9n0o1p2q3r4s5t6u7v8w9x0y1z2A3B4C5D6E7F8G9H0I1J2K3L3M4N5O6P7Q8R0S1T2U3V4W5X6Y7Z8a9b0c1d2e3f4g5h6i7j8k9l0m1n2o3p4q5r6s7t8u9v0w1x2y3z4A5B6C7D8E9F0G1H2I3J4K5L6M7N8O9P0Q1R2S3T4U5V6W7X8Y9Z0a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y3z4!@#$%^&*()_+-=[]{}|;':,.<>?qwertyuiop";
 
 
     @FindBy(xpath = "//div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")
@@ -131,6 +131,10 @@ public class OrgManagementPageObject extends PageObject {
 
     @FindBy(xpath = "//input[@placeholder='Select Doc Type']")
     private WebElementFacade doctype_filter;
+    @FindBy(xpath="//button[normalize-space()='Submit']")
+    private WebElementFacade submitbtn;
+    @FindBy(xpath="//button[normalize-space()='Cancel']")
+    private WebElementFacade CancelButton;
 
     @FindBy(xpath = "/html/body/div[4]/div[3]/div/div[2]/button[2]")
     private WebElementFacade warningYes;
@@ -138,15 +142,18 @@ public class OrgManagementPageObject extends PageObject {
     private WebElementFacade DNPushNotifications_OrgScreen;
     @FindBy(xpath = "div[class='enable-switch ']")//input[@type='checkbox'])[1]
     private WebElementFacade DNPushNotifications_button;
-    @FindBy(xpath = "(//*[contains(text(),'+ Alternate ID')])[1]")//*[contains(text(),'Alternate Executing Broker ID')]/following-sibling::input
+    @FindBy(xpath = "(//*[contains(text(),'+ Alternate ID')])[1]")
+//*[contains(text(),'Alternate Executing Broker ID')]/following-sibling::input
     private WebElementFacade AlternateEB_ID;//*[contains(text(),'Alternate Executing Broker ID')])[1]
-    @FindBy(xpath = "//*[contains(text(),'Alternate Client ID')]")//*[contains(text(),'Alternate Client ID')]/following-sibling::input
+    @FindBy(xpath = "//*[contains(text(),'Alternate Client ID')]")
+//*[contains(text(),'Alternate Client ID')]/following-sibling::input
     private WebElementFacade AlternateClient_ID;
     @FindBy(xpath = "//*[contains(text(),'Alternate Client ID')]/following-sibling::input")
     private WebElementFacade AlternateClient_IDInputValue;
     @FindBy(xpath = "//*[contains(text(),'Alternate Executing Broker ID')]/following-sibling::input")
     private WebElementFacade AlternateEB_IDInputValue;
-    @FindBy(xpath = "(//*[contains(text(),'Alternate Executing Broker ID')])[1]")//*[contains(text(),'Alternate Executing Broker ID')]/following-sibling::input
+    @FindBy(xpath = "(//*[contains(text(),'Alternate Executing Broker ID')])[1]")
+//*[contains(text(),'Alternate Executing Broker ID')]/following-sibling::input
     private WebElementFacade AlternateEB_IDNew;
     @FindBy(xpath = "(//button[text()='+ Alternate ID'])[1]")
     private WebElementFacade Alternate_ID;
@@ -160,7 +167,10 @@ public class OrgManagementPageObject extends PageObject {
     private WebElementFacade Alternate_ID_EdiIcon;
     @FindBy(xpath = "//th[normalize-space()='PB']")
     private WebElementFacade PB_Header;
-
+    @FindBy(xpath = "(//button[text()='Online'])[3]")
+    private WebElementFacade OnlineButtonForClient;
+    @FindBy(xpath = "(//button[text()='Neutral'])[3]")
+    private WebElementFacade NeutralButton;
 
 
     public void navigateToOrganizationScreen() {
@@ -295,12 +305,13 @@ public class OrgManagementPageObject extends PageObject {
     public void Selectdoctype(String docType) {
         try {
             doctype_filter.clear();
-            withAction().moveToElement(doctype_filter).click().pause(Duration.ofSeconds(1)).sendKeys(docType).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().moveToElement(doctype_filter).click().pause(Duration.ofSeconds(1)).sendKeys(docType).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
         } catch (Exception e) {
             log.error("Not able to select dn doc type{}", String.valueOf(e));
             Assert.fail();
         }
     }
+
     public void selectYesWarning() {
         try {
             withAction().moveToElement(warningYes).click().build().perform();
@@ -309,15 +320,16 @@ public class OrgManagementPageObject extends PageObject {
             Assert.fail();
         }
     }
+
     public String firstPageCount() {
-        String first= current_record_page_value.getText();
+        String first = current_record_page_value.getText();
         next_page_button.click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         return first;
     }
 
     public String anyPageCount() {
-        String anyPageNum= current_record_page_value.getText();
+        String anyPageNum = current_record_page_value.getText();
 //        next_page_button.click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         return anyPageNum;
@@ -333,8 +345,26 @@ public class OrgManagementPageObject extends PageObject {
                 .isTrue();
     }
 
-
-
+    public void validateNeutralButton() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        OnlineButtonForClient.waitUntilClickable().click();
+        log.info("Clicked Online Button.");
+        if (submitbtn.waitUntilPresent().isClickable()) {
+            log.info("Submit button is clickable after clicking Online");
+            NeutralButton.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            if (!submitbtn.isClickable()) {
+                log.info("Submit button is NOT clickable after clicking Neutral");
+                CancelButton.waitUntilClickable().click();
+            } else {
+                log.error("Submit button is still clickable after clicking Neutral.");
+                throw new AssertionError("Submit button should not be clickable after clicking Neutral.");
+            }
+        } else {
+            log.error("Submit button was not clickable after clicking Online.");
+            throw new AssertionError("Submit button should be clickable after clicking Online.");
+        }
+    }
 }
 
 

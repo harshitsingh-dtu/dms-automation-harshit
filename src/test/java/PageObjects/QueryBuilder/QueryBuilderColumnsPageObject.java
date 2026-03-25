@@ -37,6 +37,8 @@ public class QueryBuilderColumnsPageObject extends PageObject {
     private WebElementFacade cancel_search;
     @FindBy(xpath = "//th[text()='CreditLink Sync Status']")
     private WebElementFacade creditLinkStatus;
+    @FindBy(xpath = "//span[text()='sent']")
+    private WebElementFacade creditLinkSentStatus;
     @FindBy(xpath = "//tbody//tr[1]//td[4]")
     private WebElementFacade filterResults;
     @FindBy(xpath = "//button[@title='Close']")
@@ -154,7 +156,7 @@ public class QueryBuilderColumnsPageObject extends PageObject {
         List<Map<String, String>> data = columns.asMaps(String.class, String.class);
         for (Map<String, String> dataTable_map : data) {
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-            WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
+            WebElementFacade filterOnListingScreen = find(By.xpath("//th[.//span[normalize-space()='" + dataTable.get("Column Name") + "']]//input"));
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             filterOnListingScreen.click();
@@ -326,12 +328,31 @@ public class QueryBuilderColumnsPageObject extends PageObject {
         int i = 1;
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> dataTable_map : data) {
-            WebElement element = getDriver().findElement(By.xpath("//tr//th//span[text()='"+dataTable_map.get("Sequence")+"']"));
+            WebElement element = getDriver().findElement(By.xpath("//tr//th//span[text()='" + dataTable_map.get("Sequence") + "']"));
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
             withAction().pause(Duration.ofSeconds(1)).build().perform();
 
-            Assert.assertTrue(getDriver().findElement(By.xpath("(//tr//th["+i+"]//span)[1]")).getText().equalsIgnoreCase(dataTable_map.get("Sequence")));
+            Assert.assertTrue(getDriver().findElement(By.xpath("(//tr//th[" + i + "]//span)[1]")).getText().equalsIgnoreCase(dataTable_map.get("Sequence")));
             i++;
+        }}
+    public void creditLinkCLSyncStatusValidation() {
+        try {
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", creditLinkStatus);
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            if (creditLinkStatus.isVisible()) {
+                if (creditLinkSentStatus.isVisible()) {
+                    log.info("Validation Successful: CreditLink Sync Status is 'sent'.");
+                } else {
+                    log.error("Validation Failed: 'sent' status NOT found.");
+                    throw new AssertionError("Expected 'sent' status was not found in the CreditLink Sync Status column.");
+                }
+            } else {
+                log.error("CreditLink Status container is not visible even after scrolling.");
+                throw new AssertionError("CreditLink Status container is missing from the UI.");
+            }
+        } catch (Exception e) {
+            log.error("Error during CreditLink status validation: " + e.getMessage());
+            throw e;
         }
     }
 }

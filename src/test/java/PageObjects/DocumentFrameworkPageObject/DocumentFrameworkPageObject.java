@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
 import PageObjects.Documents.DocumentPageObject;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -117,6 +118,8 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade EditDF_tab;
     @FindBy(xpath = "//div[@class='dragBox']//div[contains(text(),'Prime Broker - 1')]")
     private WebElementFacade PB1_participant;
+    @FindBy(xpath = "//div[@class='dragBox']//div[contains(text(),'Initiator')]")
+    private WebElementFacade Initiator;
     @FindBy(xpath = "(//div[text()='Drag and Drop here the participant'])[1]")
     private WebElementFacade approvalSeq1;
     @FindBy(xpath = "//td[text()='Edit Document Framework']/..//td[2]/div[1]/div")
@@ -162,7 +165,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     @FindBy(xpath = "//*[text()='Approval Workflow for DN']")
     private WebElementFacade ApprovalWF_for_DN_Preview;
     @FindBy(xpath = "//*[text()='Initiator']")
-    private WebElementFacade Initiator;
+    private WebElementFacade InitiatorAG;
     @FindBy(xpath = "(//*[text()='Prime Broker - 1'])[2]")
     private WebElementFacade PrimeBroker1;
     @FindBy(xpath = "(//*[text()='Executing Broker - 1'])[2]")
@@ -227,7 +230,8 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade Draft_DF_Notification;
     @FindBy(xpath = "//div[text()='Master Agreement ISDA']")
     private WebElementFacade MSDA_text;
-    @FindBy(xpath = "//div[text()='Master Agreement ISDA']/..//input[@class='date-range-picker']")//div[text()='Master Agreement ISDA']/..//input[@value='Select Date']
+    @FindBy(xpath = "//div[text()='Master Agreement ISDA']/..//input[@class='date-range-picker']")
+//div[text()='Master Agreement ISDA']/..//input[@value='Select Date']
     private WebElementFacade MSDA_date_input;
     @FindBy(xpath = "(//div[@class='react-datepicker__week'])[1]")
     private WebElementFacade date_selection;//div[@class='react-datepicker__week'])[1]/div[1]
@@ -262,6 +266,8 @@ public class DocumentFrameworkPageObject extends PageObject {
 
     @FindBy(xpath = "//button[text()='Yes']")
     private WebElementFacade YesButton;
+    @FindBy(xpath = "//button[text()='No']")
+    private WebElementFacade NoButton;
 
     @FindBy(xpath = "//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'scope change preview')]")
     private WebElementFacade ScopeChangePreview;
@@ -337,7 +343,7 @@ public class DocumentFrameworkPageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> dataTable_map : data) {
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-            WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
+            WebElementFacade filterOnListingScreen = find(By.xpath("//th[.//span[normalize-space()='" + dataTable.get("Column Name") + "']]//input"));
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
             filterOnListingScreen.click();
             filterOnListingScreen.clear();
@@ -400,7 +406,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     }
 
     public void selectApprovalWorkflowPB1toSeq1() {
-        //approvalWorkflowForDF_btn.waitUntilPresent();
+//        approvalWorkflowForDF_btn.waitUntilPresent();
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", approvalSeq1);
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-20)");
         act.dragAndDrop(PB1_participant, approvalSeq1).build().perform();
@@ -830,8 +836,8 @@ public class DocumentFrameworkPageObject extends PageObject {
         Map<String, String> data = dataTable.asMaps(String.class, String.class).get(0);
         String direction = data.get("Touch Direction").trim();
         WebElementFacade element = direction.equalsIgnoreCase("Up")
-                        ? getTouchDirection_Up()
-                        : getTouchDirection_Down();
+                ? getTouchDirection_Up()
+                : getTouchDirection_Down();
         handleClick(element);
     }
 
@@ -841,8 +847,8 @@ public class DocumentFrameworkPageObject extends PageObject {
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block:'center'});", ContractType_Put);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         WebElementFacade element = contractType.equalsIgnoreCase("Put")
-                        ? getContractType_Put()
-                        : getContractType_Call();
+                ? getContractType_Put()
+                : getContractType_Call();
         handleClick(element);
     }
 
@@ -852,33 +858,38 @@ public class DocumentFrameworkPageObject extends PageObject {
         element.waitUntilClickable();
         element.click();
     }
-    public void navigateToDocumentFrameWorkScreen(){
+
+    public void navigateToDocumentFrameWorkScreen() {
         try {
             withAction().pause(Duration.ofSeconds(8)).build().perform();
             menu_btn.waitUntilClickable().click();
-            if(Document_Framework_tab.isVisible()){
+            if (Document_Framework_tab.isVisible()) {
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 Document_Framework_tab.waitUntilClickable().click();
-            }
-            else {
+            } else {
                 document_tab.waitUntilVisible().click();
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
                 Document_Framework_tab.waitUntilClickable().click();
                 withAction().pause(Duration.ofSeconds(3)).build().perform();
             }
-        }
-        catch (Exception e){
-            log.error("Not able to reach the approval group screen -->"+e);
+        } catch (Exception e) {
+            log.error("Not able to reach the approval group screen -->" + e);
             Assert.fail();
         }
     }
-    public void DragAndDropColumnSelection_DF(DataTable table)
+    public void selectApprovalWorkflowInitiatortoSeq1() {
+        //approvalWorkflowForDF_btn.waitUntilPresent();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", InitiatorAG);
+        getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-20)");
+        act.dragAndDrop(InitiatorAG, approvalSeq1).build().perform();
+        act.pause(Duration.ofSeconds(5)).build().perform();
+    }
+  public void DragAndDropColumnSelection_DF(DataTable table)
     {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> dataTable_map : data) {
             WebElement source = getDriver().findElement(By.xpath("//th[text()='"+dataTable_map.get("Column Name")+"']"));
-
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", source);
             act.dragAndDrop(source, FirstPosition_Column).build().perform();
             act.pause(Duration.ofSeconds(2)).build().perform();

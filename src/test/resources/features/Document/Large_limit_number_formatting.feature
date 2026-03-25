@@ -125,17 +125,25 @@ Feature: Validating Limit number formatting
     Then User validates the Document approved message
       | Document is deleted |
 
-  @AdvanceFilterValidation
+  @AdvanceFilterValidation @TC-6697
   Scenario: Validate the formatting type for Advance Filter
     Given User is on the all document screen
     Then User will click on Apply More Filters
+    And User will input Calculation Type for advance filter
+      | Calculation Type |
+      | DSL              |
     And User will input Limit Value
       | Limit Value     |
       | 999999999999999 |
     Then User validate the limit value
       | limit value          |
       | $999,999,999,999,999 |
-    Then User clear the filter
+    Then Click on Apply Filters
+    And User clicks on Preview of Document
+    Then User validates the calculation type in the limit line in Pdf
+      | Calculation type |
+      | DSL              |
+    And User clicks on close button
 
   @BulkEditActionForLimitValue
   Scenario: Validate the limit value format in bulk edit

@@ -299,6 +299,14 @@ public class ContractApiPageObject extends PageObject {
                 JsonNode finalNode = subPath.isEmpty() ? element : element.at(convertPathToJsonPointer(subPath));
                 validateNodeType(finalNode, dataType, key);
             }
+        } else if (key.startsWith("*.")) {
+            String subPath = key.substring(2);
+            Iterator<JsonNode> elements = rootNode.elements();
+            while (elements.hasNext()) {
+                JsonNode element = elements.next();
+                JsonNode finalNode = element.at(convertPathToJsonPointer(subPath));
+                validateNodeType(finalNode, dataType, key);
+            }
         } else {
             // Handle a single, direct path
             JsonNode finalNode = rootNode.at(convertPathToJsonPointer(key));

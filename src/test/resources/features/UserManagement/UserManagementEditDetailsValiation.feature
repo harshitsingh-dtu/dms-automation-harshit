@@ -18,6 +18,7 @@ Feature: Validation of User Management Edit Details Screen Elements
     And User will reach on the Edit Details screen
     Then User can see role mapping,LEI,Org type actions
 
+    @TC-6701
   Scenario: Verify View button of User management service
     Given User is on the User onboarding screen
     When User will search for the User

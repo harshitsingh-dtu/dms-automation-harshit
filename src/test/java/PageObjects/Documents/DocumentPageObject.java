@@ -9,6 +9,7 @@ import net.serenitybdd.core.Serenity;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.WebElementFacade;
 import net.thucydides.core.pages.PageObject;
+import org.apache.commons.lang3.RandomStringUtils;
 import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
@@ -28,10 +29,10 @@ import java.util.NoSuchElementException;
 @Slf4j
 @Data
 public class DocumentPageObject extends PageObject {
-    Actions act=new Actions(getDriver());
+    Actions act = new Actions(getDriver());
     @FindBy(xpath = "//div[text()='Documents']")
     public WebElementFacade title_text;
-//    @FindBy(xpath = "(//*[@class=\"pointer\"])[1]")
+    //    @FindBy(xpath = "(//*[@class=\"pointer\"])[1]")
     @FindBy(xpath = "//div[@class='flex align-center justify-center pointer sidebar-icon']")
     private WebElementFacade menu_btn;
     @FindBy(xpath = "//div[normalize-space()='Document']")
@@ -61,7 +62,7 @@ public class DocumentPageObject extends PageObject {
 
     @FindBy(xpath = "//tr/th[text()='Document ID']//input")
     private WebElementFacade search_documentID;
-    @FindBy (xpath = "//tr/th[text()='Document Version ID']//input")
+    @FindBy(xpath = "//tr/th[text()='Document Version ID']//input")
     private WebElementFacade search_versionID;
     //  @FindBy(xpath = "//input[@placeholder='Status']")
 //  private WebElementFacade filter_status;
@@ -95,7 +96,7 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade documentedit_btn;
     @FindBy(xpath = "//td//button[text()='Track']")
     private WebElementFacade documenttrack_btn;
-    @FindBy(xpath ="//button//img[@alt='Approve']")
+    @FindBy(xpath = "//button//img[@alt='Approve']")
     private WebElementFacade documentapprove_btn;
     @FindBy(xpath = "//button//img[@alt='Reject']")
     private WebElementFacade documentreject_btn;
@@ -190,69 +191,80 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade aboutpagesupport;
     @FindBy(xpath = "(//div[@class='list'])[1]")
     private WebElementFacade notification_message;
-    @FindBy(xpath="//div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")
+    @FindBy(xpath = "//div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")
     private WebElementFacade navigation_btn;
 
-    @FindBy(xpath="//div//button[text()='Submit']")
+    @FindBy(xpath = "//div//button[text()='Submit']")
     private WebElementFacade submit_button;
-    @FindBy(xpath="//button[text()='Approval Workflow']")//button[text()='Approval Workflow for Document Framework']
+    @FindBy(xpath = "//button[text()='Approval Workflow']")//button[text()='Approval Workflow for Document Framework']
     private WebElementFacade ApprovalWorkflowTab;
-    @FindBy(xpath="//button[text()='Approval Workflow for Document Framework']")
+    @FindBy(xpath = "//button[text()='Approval Workflow for Document Framework']")
     private WebElementFacade ApprovalWorkflowTabDF;
-    @FindBy(xpath="//label[@class='csm_checkbox']/input")
+    @FindBy(xpath = "//label[@class='csm_checkbox']/input")
     private WebElementFacade ShowLatestVersion;
     @FindBy(xpath = "//h4[text()='Limit Scope']/following-sibling::div[contains(@class, 'btn-clear')]")
     private WebElementFacade clear_btn_AdFiler;
+    @FindBy(xpath = "//*[text()='Groups & template']")
+    private WebElementFacade groupAndTemplate_tab;
+    @FindBy(xpath = "//*[text()='Document Template']")
+    private WebElementFacade document_template_tab;
+    @FindBy(xpath = "//span[normalize-space()='Initiator']")
+    private WebElementFacade initiatorHeading;
+    @FindBy(xpath = "//span[normalize-space()='Initiator']/following-sibling::p")
+    private WebElementFacade initiatorLei;
 
-    public void checkTitle(){
+    public void checkTitle() {
         try {
             withAction().pause(Duration.ofSeconds(7)).build().perform();
             title_text.waitUntilVisible();
-        }catch (Exception e) {
+        } catch (Exception e) {
             log.error("Unable to check title-->" + e);
             Assert.fail();
         }
     }
-    public void clickMenuButton(){
+
+    public void clickMenuButton() {
         try {
             withAction().pause(Duration.ofSeconds(10)).build().perform();
             menu_btn.waitUntilPresent().click();
             act.pause(Duration.ofSeconds(1)).build().perform();
 
-        }catch (Exception e) {
+        } catch (Exception e) {
             log.error("Unable to click Menu button-->" + e);
             Assert.fail();
         }
     }
-    public void clickDocumentTab(){
-        try{
+
+    public void clickDocumentTab() {
+        try {
             document_tab.waitUntilPresent().click();
             allDocument_tab.waitUntilClickable().click();
-        }catch (Exception e){
-            log.error("Unable to click document tab-->"+e);
+        } catch (Exception e) {
+            log.error("Unable to click document tab-->" + e);
             Assert.fail();
         }
     }
 
-    public void clickDocumentTabAgain(){
-        try{
+    public void clickDocumentTabAgain() {
+        try {
 //            document_tab.waitUntilPresent().click();
             allDocument_tab.waitUntilClickable().click();
-        }catch (Exception e){
-            log.error("Unable to click document tab-->"+e);
+        } catch (Exception e) {
+            log.error("Unable to click document tab-->" + e);
             Assert.fail();
         }
     }
 
-    public void clickDocumentDownloadButton(){
-        try{
+    public void clickDocumentDownloadButton() {
+        try {
             documentdownload_btn.waitUntilVisible().click();
-        }catch (Exception e){
-            log.error("Unable to click document tab-->"+e);
+        } catch (Exception e) {
+            log.error("Unable to click document tab-->" + e);
             Assert.fail();
         }
     }
-    public void validateDocumentDownload(){
+
+    public void validateDocumentDownload() {
         try {
             long startTime = Instant.now().toEpochMilli();
             act.pause(Duration.ofSeconds(8)).build().perform();
@@ -272,19 +284,17 @@ public class DocumentPageObject extends PageObject {
                     fileName = file.getName();
                     if (file.lastModified() > startTime && fileName.contains("4W-")) {
                         // File Found
-                        System.out.println("file found " + fileName );
+                        System.out.println("file found " + fileName);
                         fileDownloaded = true;
                         break;
-                    }
-                    else if (file.lastModified() > startTime && fileName.contains("document-framework")) {
+                    } else if (file.lastModified() > startTime && fileName.contains("document-framework")) {
                         // File Found
-                        System.out.println("file found " + fileName );
+                        System.out.println("file found " + fileName);
                         fileDownloaded = true;
                         break;
-                    }
-                    else if (file.lastModified() > startTime && fileName.contains("document-list")) {
+                    } else if (file.lastModified() > startTime && fileName.contains("document-list")) {
                         // File Found
-                        System.out.println("file found " + fileName );
+                        System.out.println("file found " + fileName);
                         fileDownloaded = true;
                         break;
                     }
@@ -292,19 +302,19 @@ public class DocumentPageObject extends PageObject {
                 if (fileDownloaded)
                     System.out.println("file is downloaded successfully");
             }
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             System.out.println("File download failed " + e);
         }
     }
-    public void verifyDocumentText(){
+
+    public void verifyDocumentText() {
         Serenity.reportThat("Document page is visible and verified with Document Text",
                 () -> Assert.assertTrue(document_text.isVisible()));
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         log.info("User is navigated to document page");
     }
-    public void checkifBasicfilters(){
+
+    public void checkifBasicfilters() {
         try {
             Assert.assertTrue(search_documentID.isVisible());
             Assert.assertTrue(search_versionID.isVisible());
@@ -313,22 +323,24 @@ public class DocumentPageObject extends PageObject {
             Assert.assertTrue(filter_documentinitiator.isVisible());
             Assert.assertTrue(filter_document_status.isVisible());
             Assert.assertTrue(filter_documentactions.isVisible());
-        }catch (AssertionError e){
-            log.error("Filters are missing"+e);
+        } catch (AssertionError e) {
+            log.error("Filters are missing" + e);
             Assert.fail();
         }
 
     }
-    public void checkifquerybuilder(){
+
+    public void checkifquerybuilder() {
         try {
             Assert.assertTrue(querybuilder_container.isVisible());
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-        }catch (AssertionError e){
-            log.error("Query builder has some elements missing"+e);
+        } catch (AssertionError e) {
+            log.error("Query builder has some elements missing" + e);
             Assert.fail();
         }
     }
-    public void checkifallcolumns(){
+
+    public void checkifallcolumns() {
         try {
             Assert.assertTrue(document_id_col.isVisible());
             Assert.assertTrue(version_id_col.isVisible());
@@ -336,60 +348,65 @@ public class DocumentPageObject extends PageObject {
             Assert.assertTrue(track_col.isVisible());
             Assert.assertTrue(action_col.isVisible());
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-        }catch (AssertionError e){
+        } catch (AssertionError e) {
             log.error("Unable to verify all the elements");
             Assert.fail();
         }
     }
-    public void check_if_filterStatus_and_type(DataTable table){
+
+    public void check_if_filterStatus_and_type(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
+        Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             withAction().pause(Duration.ofSeconds(3)).build().perform();
-            withAction().moveToElement(filter_document_status).click().pause(Duration.ofSeconds(2)).sendKeys(dataTable.get("filter"),Keys.ARROW_DOWN,Keys.ENTER).build().perform();
+            withAction().moveToElement(filter_document_status).click().pause(Duration.ofSeconds(2)).sendKeys(dataTable.get("filter"), Keys.ARROW_DOWN, Keys.ENTER).build().perform();
             withAction().pause(Duration.ofSeconds(5)).build().perform();
-        }catch (Exception e){
-            log.error("Unable to set the status filter"+e);
+        } catch (Exception e) {
+            log.error("Unable to set the status filter" + e);
             Assert.fail();
         }
     }
-    public void check_confirmation_to_delete(){
+
+    public void check_confirmation_to_delete() {
         try {
             msg_confirm_delete_document.isVisible();
             NO_Btn_confirm_delete_document.isVisible();
             YES_Btn_confirm_delete_document.isVisible();
-        }catch (Exception e){
+        } catch (Exception e) {
             log.error("Unable to delete the document");
             Assert.fail();
         }
     }
-    public void search_document(DataTable table){
+
+    public void search_document(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
+        Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             withAction().moveToElement(search_documentID).click().sendKeys(dataTable.get("document ID")).pause(Duration.ofSeconds(10)).build().perform();
-        }catch (Exception e){
-            log.error("Unable to search the document ID"+e);
+        } catch (Exception e) {
+            log.error("Unable to search the document ID" + e);
             Assert.fail();
         }
     }
-    public void search_document_using_versionid(DataTable table){
+
+    public void search_document_using_versionid(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
+        Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             withAction().moveToElement(search_versionID).click().sendKeys(dataTable.get("document version ID")).build().perform();
             withAction().pause(Duration.ofSeconds(4)).build().perform();
-        }catch (Exception e){
-            log.error("Unable to search the document ID"+e);
+        } catch (Exception e) {
+            log.error("Unable to search the document ID" + e);
             Assert.fail();
         }
     }
-    public void confirmation_popup_actingas(DataTable table){
+
+    public void confirmation_popup_actingas(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
+        Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             withAction().pause(Duration.ofSeconds(4)).build().perform();
@@ -397,21 +414,21 @@ public class DocumentPageObject extends PageObject {
             withAction().pause(Duration.ofSeconds(4)).build().perform();
 //            withAction().moveToElement(confirmation_pop_up_actingas).doubleClick().sendKeys(Keys.BACK_SPACE).build().perform();
 //            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            withAction().moveToElement(confirmation_pop_up_actingas).click().sendKeys(dataTable.get("acting as"),Keys.ARROW_DOWN,Keys.ENTER).pause(Duration.ofSeconds(3)).build().perform();
+            withAction().moveToElement(confirmation_pop_up_actingas).click().sendKeys(dataTable.get("acting as"), Keys.ARROW_DOWN, Keys.ENTER).pause(Duration.ofSeconds(3)).build().perform();
 //            withAction().pause(Duration.ofSeconds(1)).build().perform();
 //            if (submit_button.isVisible()) {
 //                submit_button.click();
 //            }
             withAction().pause(Duration.ofSeconds(3)).build().perform();
-        }catch (Exception e){
+        } catch (Exception e) {
             log.error("Unable to select acting as");
             Assert.fail();
         }
     }
 
-    public void confirmation_popup_Approval_Group(DataTable table){
+    public void confirmation_popup_Approval_Group(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
+        Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             withAction().pause(Duration.ofSeconds(1)).build().perform();
@@ -419,49 +436,51 @@ public class DocumentPageObject extends PageObject {
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             withAction().moveToElement(confirmation_pop_up_approvalgroup).doubleClick().sendKeys(Keys.BACK_SPACE).build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-            withAction().moveToElement(confirmation_pop_up_approvalgroup).click().sendKeys(dataTable.get("Approval group")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().moveToElement(confirmation_pop_up_approvalgroup).click().sendKeys(dataTable.get("Approval group")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             confirmation_pop_up_approve_btn.click();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             log.info("Clicked on approve button");
-        }catch (Exception e){
+        } catch (Exception e) {
             log.error("Unable to select Approval Group");
             Assert.fail();
         }
     }
 
-    public void confirmation_popup_actiontype(DataTable table){
+    public void confirmation_popup_actiontype(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
+        Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             confirmation_pop_up_actiontype.clear();
-            withAction().moveToElement(confirmation_pop_up_actiontype).click().sendKeys(dataTable.get("action type")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-        }catch (Exception e){
+            withAction().moveToElement(confirmation_pop_up_actiontype).click().sendKeys(dataTable.get("action type")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+        } catch (Exception e) {
             log.error("Unable to select action type");
             Assert.fail();
         }
     }
 
-    public void validate_track_screen(){
+    public void validate_track_screen() {
         try {
-            if (track_screen_notfound_alert.isVisible()){
+            if (track_screen_notfound_alert.isVisible()) {
                 Assert.assertTrue(track_screen_norecordfound.isVisible());
             } else if (track_screen_norecordfound.isVisible()) {
                 Assert.assertTrue(trackRecordfound.isVisible());
-           }
+            }
             Assert.assertTrue(track_screen_close_btn.isVisible());
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             log.info("Validated the track screen successfully");
-        }catch (Exception e){
-            log.error("Unable to validate the track screen" +e);
+        } catch (Exception e) {
+            log.error("Unable to validate the track screen" + e);
             Assert.fail();
         }
     }
-    public void openaboutosttra(){
+
+    public void openaboutosttra() {
         help.waitUntilVisible().click();
         aboutosttra.waitUntilVisible().click();
     }
+
     public void click_help() {
         help.waitUntilVisible().click();
     }
@@ -486,9 +505,9 @@ public class DocumentPageObject extends PageObject {
 //        }
 //    }
 
-    public void selectapprovalgroup_reject(DataTable table){
+    public void selectapprovalgroup_reject(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
+        Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             withAction().pause(Duration.ofSeconds(2)).build().perform();
@@ -497,30 +516,32 @@ public class DocumentPageObject extends PageObject {
             withAction().moveToElement(confirmation_pop_up_approvalgroup).doubleClick().sendKeys(Keys.BACK_SPACE).build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             withAction().moveToElement(confirmation_pop_up_approvalgroup).click().sendKeys(dataTable.get("Approval group")).build().perform();
-            withAction().pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             confirmation_pop_up_reject_btn.click();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             log.info("Clicked on reject button");
-        }
-        catch (Exception e) {
-            log.error("Not able to set the approval group" +e);
+        } catch (Exception e) {
+            log.error("Not able to set the approval group" + e);
             Assert.fail();
         }
     }
-    public void clickNotification_bell(){
-            notification_icon.waitUntilVisible();
-            notification_icon.click();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+    public void clickNotification_bell() {
+        notification_icon.waitUntilVisible();
+        notification_icon.click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
-    public boolean notificationDocumentTerminated_dialogueBox(){
+
+    public boolean notificationDocumentTerminated_dialogueBox() {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         return notification_message.getText().contains("Document Terminated Notification");
-        }
+    }
 
-    public boolean notificationDocumentRejected_dialogueBox(){
+    public boolean notificationDocumentRejected_dialogueBox() {
         return notification_message.getText().contains("Document Rejected Notification");
     }
+
     public boolean validateLimitValuesInPdfTable(DataTable table) {
         boolean overallResult = true;
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -566,6 +587,80 @@ public class DocumentPageObject extends PageObject {
             throw new AssertionError("Limit Value Formatting Mismatch! " +
                     "\nExpected: " + expectedFormattedValue +
                     "\nActual  : " + actualValue);
+        }
+    }
+
+    public void navigateToDocumentTemplateScreen() {
+        try {
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            navigation_btn.waitUntilClickable().click();
+            if (document_template_tab.isVisible()) {
+                document_template_tab.waitUntilClickable().click();
+            } else {
+                groupAndTemplate_tab.waitUntilClickable().click();
+                document_template_tab.click();
+            }
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
+        } catch (Exception e) {
+            log.error("Service not found in the navigation menu -->" + e);
+            Assert.fail();
+        }
+    }
+
+    public void validateDocTempNameMaxLength() {
+
+        WebElementFacade input = find(By.xpath("//input[@placeholder='Enter template name']"));
+        input.waitUntilVisible();
+        input.clear();
+        input.sendKeys(RandomStringUtils.randomAlphabetic(256));
+        int actualLength = input.getValue().length();
+        if (actualLength > 255) {
+            throw new AssertionError("Template Name field accepts more than 255 characters.");
+        } else {
+            log.info("Template Name field correctly restricts input to 255 characters.");
+        }
+    }
+
+    public boolean validateCalculationTypeInPdfTable(DataTable table) {
+        boolean overallResult = true;
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        String xpathExpression = "//table[contains(@class, 'csm_standard_table')]//tbody/tr/td[1]";
+        for (Map<String, String> row : data) {
+            String expectedLimit = row.get("limit value");
+            if (expectedLimit == null) continue;
+            try {
+                WebElement limitElement = getDriver().findElement(By.xpath(xpathExpression));
+                getJavascriptExecutorFacade().executeScript(
+                        "arguments[0].scrollIntoView({block:'center'});",
+                        limitElement
+                );
+                String actualValue = limitElement.getText().trim();
+                String cleanExpected = expectedLimit.trim();
+                if (actualValue.equals(cleanExpected)) {
+                    System.out.println("Validation Passed: Found " + cleanExpected);
+                } else {
+                    System.out.println("Validation Failed. Expected: [" + cleanExpected + "] but found: [" + actualValue + "]");
+                    overallResult = false;
+                }
+            } catch (NoSuchElementException e) {
+                System.out.println("Could not locate the limit value cell using XPath: " + xpathExpression);
+                overallResult = false;
+            }
+        }
+        return overallResult;
+    }
+
+    public void validateInitiatorDetails(DataTable table) {
+        String expectedLei = table.asList().get(0);
+        String actualHeading = initiatorHeading.waitUntilVisible().getText().trim();
+        if (!actualHeading.equalsIgnoreCase("Initiator")) {
+            throw new AssertionError("Initiator heading not displayed correctly.");
+        }
+        String actualLei = initiatorLei.waitUntilVisible().getText().trim();
+        if (!actualLei.equalsIgnoreCase(expectedLei)) {
+            throw new AssertionError(
+                    "Initiator LEI mismatch. Expected: " + expectedLei + " but found: " + actualLei
+            );
         }
     }
 }

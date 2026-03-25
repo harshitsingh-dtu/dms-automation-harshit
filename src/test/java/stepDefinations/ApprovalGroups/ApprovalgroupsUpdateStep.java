@@ -87,4 +87,33 @@ public class ApprovalgroupsUpdateStep extends PageObject {
     public void navigate_to_approval_group_listing_screen(){
         approvalgroupPageObject.navigateToApprovalGroupScreen();
     }
+    @Then("User verify approved tick mark for the 1st approval group")
+    public void user_validated_approvedTick_for_firstApproval_group() {
+        approvalgroupPageObject.getFirst_Approved().isVisible();
+    }
+    @Then("User verify approved tick mark for the 2nd approval group")
+    public void user_validated_approvedTick_for_secondApproval_group() {
+        approvalgroupPageObject.getSecond_Approved().isVisible();
+    }
+    @Then("User verify rejected tick mark for the approval group")
+    public void user_validated_rejectedTick_for_Approval_group() {
+        approvalgroupPageObject.getRejected_approvalGroup().isVisible();
+    }
+    @Then("User validates the user id of the designated approval group")
+    public void user_validates_userId_of_designated_ApprovalGroup(DataTable dataTable) {
+        approvalgroupPageObject.validateUserIdInGroups(dataTable);
+    }
+    @Then("User validates approved document status in track graph")
+    public void user_validates_docStatus_in_track() {
+        approvalgroupPageObject.getApprovedStatus().isVisible();
+    }
+    @Then("User validates rejected document status in track graph")
+    public void user_validates_rejected_docStatus_in_track() {
+        approvalgroupPageObject.getRejectedStatus().isVisible();
+    }
+
+    @Then("User clicks on Expand Icon for approval groups")
+    public void user_click_on_expand_button_for_approvalGroups () {
+        approvalgroupPageObject.getExpandButton_approvalGroups().click();
+    }
 }

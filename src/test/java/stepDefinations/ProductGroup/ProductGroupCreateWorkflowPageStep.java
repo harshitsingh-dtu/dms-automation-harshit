@@ -86,4 +86,12 @@ public class ProductGroupCreateWorkflowPageStep extends PageObject {
         productGroupCreatePageObject.ProductLinesExpanded();
     }
 
+    @Then("User is on product Group Page")
+    public void navigate_to_product_grp (){
+        productGroupCreatePageObject.navigateToProductGrpPage();
+    }
+    @And("User validates product group name length")
+    public void validate_product_group_name_length (){
+        productGroupCreatePageObject.validateProductGroupNameMaxLength();
+    }
 }

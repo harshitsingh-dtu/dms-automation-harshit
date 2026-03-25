@@ -1,3 +1,4 @@
+@PureApi
 Feature: Contract API's
 
   @CRDS_ContractTest

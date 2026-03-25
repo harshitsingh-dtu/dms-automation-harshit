@@ -36,5 +36,9 @@ public class BulkActionEditLimitValidationPageStep extends PageObject
         bulkActionEditLimitPageObject.getSubmit_for_approval_btn().click();
 //        bulkActionEditLimitPageObject.Click_submit_for_approval_button();
     }
+    @Then("Verify user able to change edit Limit value again")
+    public void verify_user_able_to_change_edit_limit_value_again(DataTable table) {
+        bulkActionEditLimitPageObject.change_limit_value_again(table);
+    }
 
 }

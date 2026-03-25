@@ -10,6 +10,7 @@ import net.serenitybdd.core.annotations.findby.By;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
+import org.apache.commons.lang3.RandomStringUtils;
 import org.awaitility.Awaitility;
 import org.junit.Assert;
 import org.openqa.selenium.Keys;
@@ -193,6 +194,17 @@ public class ApprovalgroupCreatePageObject extends PageObject {
                     }
                 });
     }
-
+    public void validateGroupNameMaxLength() {
+        WebElementFacade groupNameInput = find(By.xpath("//input[@data-testid='group-name-input']"));
+        groupNameInput.waitUntilVisible();
+        groupNameInput.clear();
+        groupNameInput.sendKeys(RandomStringUtils.randomAlphabetic(256));
+        int actualLength = groupNameInput.getValue().length();
+        if (actualLength > 255) {
+            throw new AssertionError("Approval group name field accepts more than 255 characters.");
+        } else {
+            log.info("Approval group name field correctly restricts input to 255 characters.");
+        }
+    }
 
 }
