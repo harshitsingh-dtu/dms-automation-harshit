@@ -6,7 +6,7 @@ Feature: Create an approval groups for the feature files
     Given User is on create new approval group screen
     And User fills the group name,organization name,doc type,LEI's,org type
       | group name       | organisation name                     | doc type | LEI's                                 | org type |
-      | Automation_AG_03 | OSTTRA INDIA SERVICES PRIVATE LIMITED | DN       | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
+      | Automation_AG_01 | OSTTRA INDIA SERVICES PRIVATE LIMITED | DN       | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
     Then user will click next button
     And user is redirected to second screen for new approval screen
     And User will search for the users to be added and add them
@@ -19,7 +19,7 @@ Feature: Create an approval groups for the feature files
     Then User click on create new approval group button
     And User fills the group name,organization name,doc type,LEI's,org type
       | group name       | organisation name                     | doc type | LEI's                                 | org type |
-      | Automation_AG_04 | OSTTRA INDIA SERVICES PRIVATE LIMITED | DN       | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
+      | Automation_AG_02 | OSTTRA INDIA SERVICES PRIVATE LIMITED | DN       | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
     Then user will click next button
     And user is redirected to second screen for new approval screen
     And User will search for the users to be added and add them
