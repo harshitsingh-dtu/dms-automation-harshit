@@ -147,16 +147,18 @@ public class DMS_1528PageObject extends PageObject{
     private WebElementFacade DeleteButton;
 
     @FindBy(xpath = "//div[@class='preview-container audit document-template-audit-container']//tbody//tr[1]//td[1]")
-    private WebElementFacade Template_Name_HistoryScreen;
+    private WebElementFacade Template_AuditID;
     @FindBy(xpath = "//div[@class='preview-container audit document-template-audit-container']//tbody//tr[1]//td[2]")
-    private WebElementFacade Template_OrgName_HistoryScreen;
+    private WebElementFacade Template_Name_HistoryScreen;
     @FindBy(xpath = "//div[@class='preview-container audit document-template-audit-container']//tbody//tr[1]//td[3]")
-    private WebElementFacade Template_AuditEvent_HistoryScreen;
+    private WebElementFacade Template_OrgName_HistoryScreen;
     @FindBy(xpath = "//div[@class='preview-container audit document-template-audit-container']//tbody//tr[1]//td[4]")
-    private WebElementFacade Template_Date_HistoryScreen;
+    private WebElementFacade Template_AuditEvent_HistoryScreen;
     @FindBy(xpath = "//div[@class='preview-container audit document-template-audit-container']//tbody//tr[1]//td[5]")
+    private WebElementFacade Template_Date_HistoryScreen;
+    @FindBy(xpath = "//div[@class='preview-container audit document-template-audit-container']//tbody//tr[1]//td[6]")
     private WebElementFacade Template_UpdatedBy_HistoryScreen;
-    @FindBy(xpath = "//div[@class='preview-container audit document-template-audit-container']//tbody//tr[1]//td[6]//p")
+    @FindBy(xpath = "//div[@class='preview-container audit document-template-audit-container']//tbody//tr[1]//td[7]//p")
     private WebElementFacade Template_EventsChanges_HistoryScreen;
     @FindBy(xpath = "//span[text()='View Added Content']//parent::div")
     private WebElementFacade Template_EventsChanges_DropDown;
@@ -259,6 +261,18 @@ public class DMS_1528PageObject extends PageObject{
             Assert.fail();
         }
     }
+    public void clickNext_btn_JS(){
+        Next_Button.waitUntilVisible();
+        // Fixed: ElementClickInterceptedError - Using JS click to bypass interception by 'Need help?' bubble
+        getJavascriptExecutorFacade().executeScript("arguments[0].click();", Next_Button);
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+    }
+    public void clickSubmit_btn_JS(){
+        submitbutton.waitUntilVisible();
+        // Fixed: ElementClickInterceptedError - Using JS click to bypass interception by 'Need help?' bubble
+        getJavascriptExecutorFacade().executeScript("arguments[0].click();", submitbutton);
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+    }
     public boolean validateAuditHistoryData(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable = data.get(0);
@@ -272,6 +286,7 @@ public class DMS_1528PageObject extends PageObject{
             expectedDate = dataTable.get("Date").trim();
         }
 
+        boolean isAuditID = Template_AuditID.getText().trim().contains(dataTable.get("Template Audit ID").trim());
         boolean isGroupName = Template_Name_HistoryScreen.getText().trim().contains(dataTable.get("Template Name").trim());
         boolean isOrgName = Template_OrgName_HistoryScreen.getText().trim().contains(dataTable.get("Template Org").trim());
         boolean isAuditEvent = Template_AuditEvent_HistoryScreen.getText().trim().equalsIgnoreCase(dataTable.get("Audit Event").trim());
@@ -285,7 +300,7 @@ public class DMS_1528PageObject extends PageObject{
             withAction().pause(Duration.ofSeconds(1));
             isEventChangesCorrect = Template_EventsChanges_HistoryScreen.getText().trim().contains(dataTable.get("Event Changes").trim());
         }
-        return isGroupName && isOrgName && isAuditEvent && isActualDate && isUpdatedByCorrect && isEventChangesCorrect;
+        return isAuditID && isGroupName && isOrgName && isAuditEvent && isActualDate && isUpdatedByCorrect && isEventChangesCorrect;
 
     }
 

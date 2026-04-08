@@ -13,7 +13,7 @@ import org.openqa.selenium.WebDriver;
                 "pretty",
                 "rerun:target/rerun.txt"
         },
-        tags = "@Sanity",
+        tags = "@Fixed",
         glue = "stepDefinations")
 public class UserManagementRunner extends PageObject {
 }
