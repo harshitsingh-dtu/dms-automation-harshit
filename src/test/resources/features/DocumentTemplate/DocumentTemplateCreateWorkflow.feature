@@ -44,8 +44,8 @@ Scenario: User click on Audit button for Doc type 4 way
   Then User clicks on Audit button for Approval Group
   And User Validates Document Template history Screen
   And User Validates the data on Document Template history Screen
-    |Template Audit ID| Template Name | Template Org                          |Audit Event              | Date     | Updated By              | Event Changes           |
-    |4                | Autotest_4Way | OSTTRA INDIA SERVICES PRIVATE LIMITED |Update Document Template | Current  |surbhi.singh2@osttra.com | Test for Document Terms |
+    |Template Audit ID| Template Name | Template Org                          |Audit Event              | Date     | Updated By                   | Event Changes           |
+    |4                | Autotest_4Way | OSTTRA INDIA SERVICES PRIVATE LIMITED |Update Document Template | Current  |hsbc.test1@testsso.osttra.com | Test for Document Terms |
 
   @TC-6809, @TC-6810 @TC-6813 @TC-6805  @TC-6803 @TC-6764
   Scenario: validate approval workflow & enforcement rule not present for Doc type DN while creation
@@ -75,8 +75,8 @@ Scenario: User click on Audit button for Doc type 4 way
     Then User clicks on Audit button for Approval Group
     And User Validates Document Template history Screen
     And User Validates the data on Document Template history Screen
-      |Template Audit ID| Template Name  | Template Org                          | Audit Event              | Date     | Updated By               | Event Changes |
-      |2                | Autotest_DN    | OSTTRA INDIA SERVICES PRIVATE LIMITED | Update Document Template | Current  |surbhi.singh2@osttra.com  | Test for Document Terms |
+      |Template Audit ID| Template Name  | Template Org                          | Audit Event              | Date     | Updated By                    | Event Changes |
+      |2                | Autotest_DN    | OSTTRA INDIA SERVICES PRIVATE LIMITED | Update Document Template | Current  |hsbc.test1@testsso.osttra.com  | Test for Document Terms |
 
   @TC-6806  @TC-6808
   Scenario: Validate document template while document creation for 4W and DN
