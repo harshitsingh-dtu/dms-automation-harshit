@@ -1,4 +1,4 @@
-@Regression
+@Regression @Fixed
 @documenttemplate @DocumentTemplateUpdate @US=DMGS-8156
 
 Feature: Document template update workflows
