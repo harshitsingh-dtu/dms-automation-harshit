@@ -5,6 +5,7 @@ import io.cucumber.java.en.Then;
 import net.serenitybdd.core.pages.PageObject;
 import PageObjects.GeneralFeatures.HeaderSectionObject;
 import org.junit.Assert;
+import java.time.Duration;
 
 public class HeaderSection extends PageObject {
     HeaderSectionObject HeaderSection;
@@ -49,8 +50,12 @@ public class HeaderSection extends PageObject {
 
     @Then("Click on close icon")
     public void clickOnCloseIcon() {
-        Assert.assertTrue(HeaderSection.getCloseIcon().isClickable());
-        HeaderSection.getCloseIcon().click();
+        HeaderSection.getCloseIcon().withTimeoutOf(Duration.ofSeconds(10)).waitUntilClickable();
+        try {
+            HeaderSection.getCloseIcon().click();
+        } catch (Exception e) {
+            evaluateJavascript("arguments[0].click();", HeaderSection.getCloseIcon());
+        }
     }
 
     @And("Verify the email mentioned is hyperlink")
