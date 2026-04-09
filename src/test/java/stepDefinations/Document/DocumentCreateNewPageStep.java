@@ -1205,6 +1205,11 @@ public class DocumentCreateNewPageStep extends PageObject {
         Assert.assertTrue(documentCreateNewPageObject.validateDocumentData(table));
     }
 
+    @When("User validates Auth Scope Data is not in Document Preview of Bulk Action")
+    public void Verify_Auth_Scope_is_not_in_Doc_Preview(DataTable table) {
+        Assert.assertFalse(documentCreateNewPageObject.validateDocumentData(table));
+    }
+
     @When("User validates Limit Value in Document Preview")
     public void Verify_Limit_Value_in_Doc_Preview(DataTable table) {
         Assert.assertTrue(documentCreateNewPageObject.validateLimitValueData(table));

@@ -23,8 +23,8 @@ public class BulkActionEditLimitValidationPageStep extends PageObject
         bulkActionEditLimitPageObject.Verify_document_version_id(table);
     }
     @Then("Select document")
-    public void select_document(DataTable table) {
-        bulkActionEditLimitPageObject.Select_doc(table);
+    public void select_document() {
+        bulkActionEditLimitPageObject.Select_first_doc();
     }
     @Then("Verify user able to change edit Limit value")
     public void verify_user_able_to_change_edit_limit_value(DataTable table) {

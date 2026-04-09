@@ -178,12 +178,10 @@ Feature: Bulk Action Approved
     Then User clicks on NextButton
     And Verify user is able to see Document ID, Document Version ID, Document Status
     And Select document
-      | Document ID |
-      | 4W-401639-A |
     And Verify next button and click
     And Verify user able to change edit Limit value
-      | New Value |
-      | 0         |
+      | New Value      |
+      | 0 |
     And Verify submit for approval
     Then User validates the Document approved message
       | Please fill all the limit values. |
@@ -196,7 +194,6 @@ Feature: Bulk Action Approved
       | Approval Group                        |
       | OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User validates the Batch status
-    And User waits for 20 seconds
     And User refreshes the browser on Batch Details Screen for status to be processed
     And User validates the Processed Batch status
     And User clicks on document version ID on Batch Details Dashboard
@@ -221,8 +218,6 @@ Feature: Bulk Action Approved
     Then User clicks on NextButton
     And Verify user is able to see Document ID, Document Version ID, Document Status
     And Select document
-      | Document ID |
-      | 4W-401639-A |
     And Verify next button and click
     And Verify select product family
       | product family |
@@ -237,11 +232,12 @@ Feature: Bulk Action Approved
       | Approval Group                        |
       | OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User validates the Batch status
-    And User waits for 20 seconds
     And User refreshes the browser on Batch Details Screen for status to be processed
     And User validates the Processed Batch status
     And User clicks on document version ID on Batch Details Dashboard
-    And User validates Auth Scope Data in Document Preview of Bulk Action
+    And User validates Auth Scope Data is not in Document Preview of Bulk Action
+      | Product |
+      | Future  |
 
   @TC-6671
   Scenario: To check listing screen of sync to CL through bulk action
