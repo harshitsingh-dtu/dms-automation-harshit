@@ -94,20 +94,18 @@ public class CurrencygroupPageObject extends PageObject {
 
     public void navigateToCurrencyscreen() {
         try {
-            withAction().pause(Duration.ofSeconds(8)).build().perform();
-            navigation_btn.waitUntilClickable().click();
+            navigation_btn.withTimeoutOf(Duration.ofSeconds(15)).waitUntilClickable().click();
+            groupstemplate_btn.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible();
             if (currencygrp_btn.isVisible()) {
                 currencygrp_btn.waitUntilClickable().click();
             } else {
                 groupstemplate_btn.waitUntilClickable().click();
-                currencygrp_btn.waitUntilClickable().click();
+                currencygrp_btn.withTimeoutOf(Duration.ofSeconds(10)).waitUntilClickable().click();
             }
-            withAction().pause(Duration.ofSeconds(3)).build().perform();
         } catch (Exception e) {
-            log.error("Not able to navigate to the currency screen");
-            Assert.fail();
+            log.error("Failed to navigate to Currency screen: " + e.getMessage());
+            Assert.fail("Navigation to Currency screen failed: " + e.getMessage());
         }
-
     }
 
     public void navigateToCurrencyscreenAgain() {

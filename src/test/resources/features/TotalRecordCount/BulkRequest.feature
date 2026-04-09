@@ -1,4 +1,4 @@
-@Regression @BulkEdit
+@Regression @BulkEdit @Fixed
 @TotalRecordCount
 Feature: Validation of Total Record count on BulkEdit
 

@@ -1,6 +1,7 @@
-@Regression @GroupsAndTemplate
+@Regression @GroupsAndTemplate @Fixed
 @TotalRecordCount
 Feature: Total Record count should be visible on Groups & Template
+
 
   @TC-2475 @TC-2476 @TC-2477 @TC-2479
   Scenario: Validate text label updated to display 'Total record count:' & search for currency group
@@ -15,6 +16,7 @@ Feature: Total Record count should be visible on Groups & Template
       |Automation_OT_currencyGroup|
     And Verify the Total Record Count
       |1|
+
 
   @TC-2475 @TC-2476 @TC-2477 @TC-2479
   Scenario: Validate text label updated to display 'Total record count:' & search for currency group pair
