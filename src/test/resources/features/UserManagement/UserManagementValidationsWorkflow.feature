@@ -1,4 +1,4 @@
-@Regression @UserManagement
+@Regression @UserManagement @Fixed
 @UserManagementValidationsWorkflow @US=DMGS-4553 @US=DMGS-3920 @US=DMGS-4347
 Feature: User Management validation workflows for listing screen
 
@@ -183,4 +183,4 @@ Feature: User Management validation workflows for listing screen
     Then User clicks on update button
     Then User validates all the information on User Access Page
       |FirstName | LastName    |Email ID                |MobileNo     |Org                                   |
-      |surbhi123 | singh123     |surbhi.singh2@osttra.com|1 6289292928 |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |Surbhi    | Singh       |surbhi.singh2@osttra.com|1 6289292928 |OSTTRA INDIA SERVICES PRIVATE LIMITED|
