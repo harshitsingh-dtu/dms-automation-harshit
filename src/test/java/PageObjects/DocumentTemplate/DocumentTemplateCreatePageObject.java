@@ -305,8 +305,9 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
 
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        Ck_editor.waitUntilPresent();
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",Ck_editor);
+        Ck_editor.withTimeoutOf(Duration.ofSeconds(7)).waitUntilVisible().waitUntilClickable();
         Ck_editor.waitUntilClickable().click();
         Ck_editor.sendKeys("Hello");
         Ck_editor.sendKeys(Keys.CONTROL, "a", Keys.DELETE);

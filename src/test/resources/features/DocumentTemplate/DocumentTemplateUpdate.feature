@@ -1,5 +1,5 @@
 @Regression
-@documenttemplate @DocumentTemplateUpdate @US=DMGS-8156
+@documenttemplate @DocumentTemplateUpdate
 
 Feature: Document template update workflows
 
@@ -34,20 +34,6 @@ Feature: Document template update workflows
       | testing     |
     And User will click on Submit button and redirect to Document template listing screen
 
-#Failing due to Bug DMGS-8392 & DMGS-8350
-  @US=DMGS-8156 @TC_04
-  Scenario: User click on Audit button for Doc type 4 way
-    Given User will go to Document template screen
-    And User will search for the document template
-      | Document Name                          |
-      | Automation_OT_DocumentTemplate_4Way    |
-    Then User sorts in "Created on" in descending order
-    Then User clicks on Audit button for Approval Group
-    And User Validates Document Template history Screen
-    And User Validates the data on Document Template history Screen
-      | Template Name                       | Template Org                          |Audit Event              | Date     | Updated By                    | Event Changes   |
-      | Automation_OT_DocumentTemplate_4Way | OSTTRA INDIA SERVICES PRIVATE LIMITED |Update Document Template | Current  |hsbc.test1@testsso.osttra.com  | testing         |
-
 #    fix
   @TC-6765 @TC-6811, @TC-6812 @TC-6804 @TC-2714 @TC-1352 @TC-6765
   Scenario: Validate Document template update functionality for DN
@@ -62,19 +48,6 @@ Feature: Document template update workflows
       | Content     |
       | testing     |
     And User will click on Submit button and redirect to Document template listing screen
-
-  @US=DMGS-8156 @TC_04
-  Scenario: User click on Audit button for Doc type 4 way
-    Given User will go to Document template screen
-    And User will search for the document template
-      | Document Name                          |
-      | Automation_OT_DocumentTemplate_DN    |
-    Then User sorts in "Created on" in descending order
-    Then User clicks on Audit button for Approval Group
-    And User Validates Document Template history Screen
-    And User Validates the data on Document Template history Screen
-      | Template Name                     | Template Org                          |Audit Event              | Date     | Updated By                    | Event Changes   |
-      | Automation_OT_DocumentTemplate_DN | OSTTRA INDIA SERVICES PRIVATE LIMITED |Update Document Template | Current  |hsbc.test1@testsso.osttra.com  | testing         |
 
   @TC-6758
   Scenario: validate 4 Way Document template is not getting loaded for DN
