@@ -20,8 +20,7 @@ import java.util.Map;
 
 @Slf4j
 @Data
-public class DMS_1528PageObject extends PageObject{
-
+public class DMS_1528PageObject extends PageObject {
 
 
     //Document template screen
@@ -92,7 +91,6 @@ public class DMS_1528PageObject extends PageObject{
     private WebElementFacade Client2_button;
 
 
-
     @FindBy(xpath = "//table[@class='workflow-table']")
     private WebElementFacade approvalworkflow_table;
     @FindBy(xpath = "//div[@role='alert']//div[2]")
@@ -111,7 +109,7 @@ public class DMS_1528PageObject extends PageObject{
     private WebElementFacade fornewdocument_immediateRadio;
     @FindBy(xpath = "//label[@for='Immediate2']")
     private WebElementFacade foramendment_immediateRadio;
-    @FindBy(xpath ="//label[@for='Immediate3']")
+    @FindBy(xpath = "//label[@for='Immediate3']")
     private WebElementFacade fortermination_immediateRadio;
     @FindBy(xpath = "//label[@for='Scheduled1']")
     private WebElementFacade fornewdocument_ScheduleRadio;
@@ -160,60 +158,62 @@ public class DMS_1528PageObject extends PageObject{
     private WebElementFacade Template_UpdatedBy_HistoryScreen;
     @FindBy(xpath = "//div[@class='preview-container audit document-template-audit-container']//tbody//tr[1]//td[7]//p")
     private WebElementFacade Template_EventsChanges_HistoryScreen;
-    @FindBy(xpath = "//span[text()='View Added Content']//parent::div")
+    @FindBy(xpath = "(//span[contains(text(), 'View Content')]//parent::div)[1]")
     private WebElementFacade Template_EventsChanges_DropDown;
 
     public void Entertemplatename(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
+        Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             withAction().pause(Duration.ofSeconds(3)).build().perform();
             EnterTemplateName.waitUntilClickable();
             Assert.assertTrue(EnterTemplateName.isVisible());
-            withAction().moveToElement(EnterTemplateName).click().sendKeys(dataTable.get("Template Name")+RandomStringUtils.randomAlphabetic(5)).pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(EnterTemplateName).click().sendKeys(dataTable.get("Template Name") + RandomStringUtils.randomAlphabetic(5)).pause(Duration.ofSeconds(2)).build().perform();
         } catch (Exception e) {
             log.error("Unable to input into Template Name-->" + e);
             Assert.fail();
         }
     }
+
     public void SelectOrganisationName(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
+        Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             OrganisationDropdown.waitUntilVisible();
             Assert.assertTrue(OrganisationDropdown.isVisible());
             withAction().moveToElement(OrganisationDropdown).click().sendKeys(dataTable.get("Organisation Name")).pause(Duration.ofSeconds(2)).build().perform();
-            withAction().sendKeys(Keys.BACK_SPACE).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().sendKeys(Keys.BACK_SPACE).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
         } catch (Exception e) {
             log.error("Unable to input Organisation Name-->" + e);
             Assert.fail();
         }
     }
+
     public void SelectDocType(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
+        Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             doctypeDropdown.waitUntilVisible();
             Assert.assertTrue(doctypeDropdown.isVisible());
             withAction().moveToElement(doctypeDropdown).click().sendKeys(dataTable.get("Doc Type")).pause(Duration.ofSeconds(2)).build().perform();
-            withAction().sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
         } catch (Exception e) {
             log.error("Unable to input Doc Type-->" + e);
             Assert.fail();
         }
     }
-    public void filtereddoctype(List<String> doctypelist){
+
+    public void filtereddoctype(List<String> doctypelist) {
 
         try {
-            for (int begin=1;begin<doctypelist.size();begin++)
-            {
+            for (int begin = 1; begin < doctypelist.size(); begin++) {
                 doctypeDropdown.waitUntilClickable().click();
                 doctypeDropdown.type(doctypelist.get(begin));
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
-                Assert.assertEquals(doctypelist.get(begin),filtereddoctype.getText());
+                Assert.assertEquals(doctypelist.get(begin), filtereddoctype.getText());
                 doctypeDropdown.clear();
             }
         } catch (Exception e) {
@@ -223,85 +223,113 @@ public class DMS_1528PageObject extends PageObject{
     }
 
 
-    public void casesensitivityforDoctype(List<String> Doctype){
-        try{
-            for (int begin=1;begin<Doctype.size();begin++){
+    public void casesensitivityforDoctype(List<String> Doctype) {
+        try {
+            for (int begin = 1; begin < Doctype.size(); begin++) {
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 doctypeDropdown.type(Doctype.get(begin));
-                if (fourWaydoctypefromdropdown.isVisible()){
+                if (fourWaydoctypefromdropdown.isVisible()) {
                     Assert.assertTrue(fourWaydoctypefromdropdown.isVisible());
-                    log.info("Doctype 4 Way is found for input " +Doctype.get(begin));
-                } else if(DNdoctypefromdropdown.isVisible()){
+                    log.info("Doctype 4 Way is found for input " + Doctype.get(begin));
+                } else if (DNdoctypefromdropdown.isVisible()) {
                     Assert.assertTrue(DNdoctypefromdropdown.isVisible());
-                    log.info("Doctype DN is found for input " +Doctype.get(begin));
-                }
-                else {
+                    log.info("Doctype DN is found for input " + Doctype.get(begin));
+                } else {
                     Assert.assertTrue(nooptionfordoctype.isVisible());
-                    log.info("please enter valid Doctype there is no option for Doctype" +Doctype.get(begin));
+                    log.info("please enter valid Doctype there is no option for Doctype" + Doctype.get(begin));
                 }
                 doctypeDropdown.clear();
             }
-        }catch (Exception e){
-            log.error("There is something wrong for finding document " +e);
+        } catch (Exception e) {
+            log.error("There is something wrong for finding document " + e);
             Assert.fail();
         }
     }
 
 
-
-    public void typetextintoCKEditordocumentcontent(DataTable table){
+    public void typetextintoCKEditordocumentcontent(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
+        Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try{
+        try {
             withAction().pause(Duration.ofSeconds(5));
             withAction().moveToElement(Ck_editor).click().sendKeys(dataTable.get("Document content")).pause(Duration.ofSeconds(2)).build().perform();
-        }catch (Exception e){
+        } catch (Exception e) {
             log.error("Unable to type content in CK Editor-->" + e);
             Assert.fail();
         }
     }
-    public void clickNext_btn_JS(){
+
+    public void clickNext_btn_JS() {
         Next_Button.waitUntilVisible();
         // Fixed: ElementClickInterceptedError - Using JS click to bypass interception by 'Need help?' bubble
         getJavascriptExecutorFacade().executeScript("arguments[0].click();", Next_Button);
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
-    public void clickSubmit_btn_JS(){
+
+    public void clickSubmit_btn_JS() {
         submitbutton.waitUntilVisible();
         // Fixed: ElementClickInterceptedError - Using JS click to bypass interception by 'Need help?' bubble
         getJavascriptExecutorFacade().executeScript("arguments[0].click();", submitbutton);
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
+
     public boolean validateAuditHistoryData(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable = data.get(0);
 
-        String expectedDate;
-        if (dataTable.get("Date").trim().contains("Current")) {
-            Calendar cal = Calendar.getInstance();
-            SimpleDateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy");
-            expectedDate = dateFormat.format(cal.getTime());
-        } else {
-            expectedDate = dataTable.get("Date").trim();
+        // Initialize all flags to true. They will only be evaluated to false if a provided key doesn't match.
+        boolean isAuditID = true;
+        boolean isGroupName = true;
+        boolean isOrgName = true;
+        boolean isAuditEvent = true;
+        boolean isActualDate = true;
+        boolean isUpdatedByCorrect = true;
+        boolean isEventChangesCorrect = true;
+
+        if (dataTable.containsKey("Template Audit ID") && dataTable.get("Template Audit ID") != null) {
+            isAuditID = Template_AuditID.getText().trim().contains(dataTable.get("Template Audit ID").trim());
         }
 
-        boolean isAuditID = Template_AuditID.getText().trim().contains(dataTable.get("Template Audit ID").trim());
-        boolean isGroupName = Template_Name_HistoryScreen.getText().trim().contains(dataTable.get("Template Name").trim());
-        boolean isOrgName = Template_OrgName_HistoryScreen.getText().trim().contains(dataTable.get("Template Org").trim());
-        boolean isAuditEvent = Template_AuditEvent_HistoryScreen.getText().trim().equalsIgnoreCase(dataTable.get("Audit Event").trim());
-        boolean isActualDate = Template_Date_HistoryScreen.getText().trim().contains(expectedDate);
-        boolean isUpdatedByCorrect = Template_UpdatedBy_HistoryScreen.getText().trim().equalsIgnoreCase(dataTable.get("Updated By").trim());
-        boolean isEventChangesCorrect;
-        try {
-            isEventChangesCorrect = Template_EventsChanges_HistoryScreen.getText().trim().contains(dataTable.get("Event Changes").trim());
-        } catch (ElementNotInteractableException e) {
-            Template_EventsChanges_DropDown.click();
-            withAction().pause(Duration.ofSeconds(1));
-            isEventChangesCorrect = Template_EventsChanges_HistoryScreen.getText().trim().contains(dataTable.get("Event Changes").trim());
+        if (dataTable.containsKey("Template Name") && dataTable.get("Template Name") != null) {
+            isGroupName = Template_Name_HistoryScreen.getText().trim().contains(dataTable.get("Template Name").trim());
         }
+
+        if (dataTable.containsKey("Template Org") && dataTable.get("Template Org") != null) {
+            isOrgName = Template_OrgName_HistoryScreen.getText().trim().contains(dataTable.get("Template Org").trim());
+        }
+
+        if (dataTable.containsKey("Audit Event") && dataTable.get("Audit Event") != null) {
+            isAuditEvent = Template_AuditEvent_HistoryScreen.getText().trim().equalsIgnoreCase(dataTable.get("Audit Event").trim());
+        }
+
+        if (dataTable.containsKey("Date") && dataTable.get("Date") != null) {
+            String expectedDate;
+            if (dataTable.get("Date").trim().contains("Current")) {
+                Calendar cal = Calendar.getInstance();
+                SimpleDateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy");
+                expectedDate = dateFormat.format(cal.getTime());
+            } else {
+                expectedDate = dataTable.get("Date").trim();
+            }
+            isActualDate = Template_Date_HistoryScreen.getText().trim().contains(expectedDate);
+        }
+
+        if (dataTable.containsKey("Updated By") && dataTable.get("Updated By") != null) {
+            isUpdatedByCorrect = Template_UpdatedBy_HistoryScreen.getText().trim().equalsIgnoreCase(dataTable.get("Updated By").trim());
+        }
+
+        if (dataTable.containsKey("Event Changes") && dataTable.get("Event Changes") != null) {
+            try {
+                isEventChangesCorrect = Template_EventsChanges_HistoryScreen.getText().trim().contains(dataTable.get("Event Changes").trim());
+            } catch (ElementNotInteractableException e) {
+                Template_EventsChanges_DropDown.click();
+                withAction().pause(Duration.ofSeconds(1));
+                isEventChangesCorrect = Template_EventsChanges_HistoryScreen.getText().trim().contains(dataTable.get("Event Changes").trim());
+            }
+        }
+
+        // Returns true only if all PROVIDED fields match their respective UI elements
         return isAuditID && isGroupName && isOrgName && isAuditEvent && isActualDate && isUpdatedByCorrect && isEventChangesCorrect;
-
     }
-
 }

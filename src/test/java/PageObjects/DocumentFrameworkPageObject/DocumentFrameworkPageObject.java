@@ -927,4 +927,30 @@ public class DocumentFrameworkPageObject extends PageObject {
             act.pause(Duration.ofSeconds(2)).build().perform();
         }
     }
+    public void deleteAllApprovalWorkflowData() {
+        int itemsToDelete = findAll(By.xpath("//div[@class='card']/*[name()='svg']")).size();
+
+        for (int i = 0; i < itemsToDelete; i++) {
+            try {
+                // 3. RE-FETCH the list inside the loop to avoid StaleElementReferenceException
+                List<WebElementFacade> currentIcons = findAll(By.xpath("//div[@class='card']/*[name()='svg']"));
+
+                if (currentIcons.isEmpty()) {
+                    break; // Safety check in case the UI cleared them faster than expected
+                }
+
+                WebElementFacade deleteIcon = currentIcons.get(0); // Always click the first one
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", deleteIcon);
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+
+                deleteIcon.waitUntilClickable().click();
+                // Pause to let the DOM update after deletion
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+            } catch (Exception e) {
+                log.error("Failed to delete participant at index " + i + " : " + e.getMessage());
+                break;
+            }
+        }
+    }
 }

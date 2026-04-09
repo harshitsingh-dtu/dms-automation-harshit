@@ -159,9 +159,8 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     }
     @And("User deletes the data from approval workflow")
     public void User_Deletes_theData() {
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",DocumentFrameworkPageObject.getDelete_ApprovalWorkflow());
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
-        DocumentFrameworkPageObject.getDelete_ApprovalWorkflow().click();
+        // Calls the loop method to delete ALL participants from the workflow
+        DocumentFrameworkPageObject.deleteAllApprovalWorkflowData();
     }
 
     @And("User validates the message")
