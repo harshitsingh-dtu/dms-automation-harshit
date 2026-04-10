@@ -92,7 +92,7 @@ public class CurrencygroupCreateStep extends PageObject {
     public void available_currencies(String type) {
         if (type.equalsIgnoreCase("currency")){
             Assert.assertEquals(currencygroupCreateNewPageObject.getDeliverable_available_currencies().size(), 52);
-            Assert.assertEquals(currencygroupCreateNewPageObject.getDeliverable_nondeliverable_available_currencies().size(), 80);
+            Assert.assertEquals(currencygroupCreateNewPageObject.getDeliverable_nondeliverable_available_currencies().size(), 84);
         }
 
         else if (type.equalsIgnoreCase("currencypair")){

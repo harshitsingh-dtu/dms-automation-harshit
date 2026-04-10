@@ -63,11 +63,13 @@ public class AlternateLegalEntityPageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for(Map<String,String> DataTable : data)
         {
+           newAlternateName.waitUntilPresent().waitUntilVisible();
            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",newAlternateName);
            withAction().pause(Duration.ofSeconds(2)).build().perform();
            withAction().moveToElement(newAlternateName).click().sendKeys(DataTable.get("New Alternate Name")).build().perform();
            withAction().pause(Duration.ofSeconds(1)).build().perform();
 
+           enterComment.waitUntilPresent().waitUntilVisible();
            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",enterComment);
            withAction().pause(Duration.ofSeconds(2)).build().perform();
            withAction().moveToElement(enterComment).click().pause(Duration.ofSeconds(2)).build().perform();

@@ -60,8 +60,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade selectClient2;
     @FindBy(xpath = "//*[text()='Select Executing Broker - 1']")
     private WebElementFacade selectEB;
-    @FindBy(xpath = "//button[text()='Next']")
-    private WebElementFacade next_btn;
+    @FindBy(xpath = "//button[contains(., 'Next')]")
+    private WebElementFacade next_btn;//button[text()='Next']
     @FindBy(xpath = "//button[text()='Approval Workflow']")
     private WebElementFacade approvalWorkflow_btn;
     @FindBy(xpath = "//button[text()=\"Save as Draft\"]")
@@ -1201,9 +1201,9 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
     public void clickNextbtn() {
-        withAction().pause(Duration.ofSeconds(7)).build().perform();
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
         next_btn.waitUntilClickable().click();
-        withAction().pause(Duration.ofSeconds(7)).build().perform();
+        withAction().pause(Duration.ofSeconds(15)).build().perform();
     }
 
     public void clickNextbtnonAuthScope() {
@@ -1456,6 +1456,36 @@ public class DocumentCreateNewPageObject extends PageObject {
             }
         }
 
+        return overallResult;
+    }
+
+    public boolean validateDataIsNotInDocumentPreview(DataTable table) {
+        boolean overallResult = true;
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> rowData : data) {
+            String targetXpath = "";
+            String valueToLog = "";
+            if (rowData.containsKey("Product")) {
+                String val = rowData.get("Product");
+                targetXpath = "//*[contains(text(),'" + val + "')]";
+                valueToLog = "Product: " + val;
+            }
+            if (!targetXpath.isEmpty()) {
+                boolean isFound = false;
+                try {
+                    withTimeoutOf(Duration.ofSeconds(5)).find(By.xpath(targetXpath));
+                    isFound = true;
+                } catch (NoSuchElementException e) {
+                    isFound = false;
+                }
+                if (isFound) {
+                    System.out.println("FAILED to NOT find: " + valueToLog);
+                    overallResult = false;
+                } else {
+                    System.out.println("✅ Did NOT find " + valueToLog);
+                }
+            }
+        }
         return overallResult;
     }
 
