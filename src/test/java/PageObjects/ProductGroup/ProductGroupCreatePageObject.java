@@ -22,6 +22,7 @@ import java.util.Map;
 @Slf4j
 @Data
 public class ProductGroupCreatePageObject extends PageObject {
+    public static String lastGeneratedProductName;
     Actions act=new Actions(getDriver());
     @FindBy(xpath = "//button[text()='+ Create Product Group']")
     private WebElementFacade createProductGroup;
@@ -67,7 +68,8 @@ public class ProductGroupCreatePageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             productGroupName.waitUntilVisible();
-            act.moveToElement(productGroupName).click().sendKeys(dataTable.get("Product Group Name")+random).pause(Duration.ofSeconds(2)).build().perform();
+            lastGeneratedProductName = dataTable.get("Product Group Name")+random;
+            act.moveToElement(productGroupName).click().sendKeys(lastGeneratedProductName).pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.error("Unable to input product name-->"+e);
             Assert.fail();
@@ -157,7 +159,8 @@ public class ProductGroupCreatePageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             productGroupName.waitUntilVisible();
-            act.moveToElement(productGroupName).click().sendKeys(dataTable.get("Product Group Name")).pause(Duration.ofSeconds(2)).build().perform();
+            lastGeneratedProductName = dataTable.get("Product Group Name")+random;
+            act.moveToElement(productGroupName).click().sendKeys(lastGeneratedProductName).pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.error("Unable to input product name-->"+e);
             Assert.fail();

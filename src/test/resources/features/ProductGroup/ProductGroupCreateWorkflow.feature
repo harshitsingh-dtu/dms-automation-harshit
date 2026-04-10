@@ -1,4 +1,4 @@
-@productgroup @ProductGroupCreateWorkflow
+@productgroup @ProductGroupCreateWorkflow @Fixed23
 @Regression
 
 Feature: Workflow for Creating New Product Group
@@ -86,19 +86,6 @@ Feature: Workflow for Creating New Product Group
 #    And Click on Submit
 #    And verifies the Product Group created notification pop up
 #    And verifies the Product Group
-
-  @TC-2701 @ignore @notapplicable
-  Scenario:User selects an existing empty product group, delete it and validates the same
-    Given User is on the Dashboard page and navigate to Product Group
-    Then User clicks on search for the product group to update
-      | Product group             |
-      | Test_Automation_Empty_TBD |
-    Then User clicks on PG delete button
-    And verifies the Product Group deleted notification pop up
-    And User clicks on search for the product group to update
-      | Product group             |
-      | Test_Automation_Empty_TBD |
-    And User validates no record found
 
   @TC-2702 @TC-2712 @TC=6255 @TC=6261
   Scenario:User creates a empty product group with data, delete it and recreates the same
