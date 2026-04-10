@@ -113,4 +113,31 @@ public class ApprovalMatrixUpdateStep extends PageObject {
         approvalMatrixUpdatePageObject.DocumentActionAndDeletedApprovalgroup(table);
     }
 
+    @And("user will click on Apply All button")
+    public void userWillClickOnApplyAllButton() {
+        approvalMatrixUpdatePageObject.getApply_all_button().click();
+
+    }
+
+    @Then("user validate that approval group has been selected for all the action type")
+    public void userValidateThatApprovalGroupHasBeenSelectedForAllTheActionType(DataTable table) {
+        approvalMatrixUpdatePageObject.Apply_All_Approval_group(table);
+    }
+
+    @Then("user clears the approval groups to reset data")
+    public void userClearsTheApprovalGroupsToResetData(DataTable table) {
+        approvalMatrixUpdatePageObject.clearApprovalGroups(table);
+    }
+
+    @And("user click on Sequential checkbox")
+    public void userClickOnSequentialCheckbox() {
+        approvalMatrixUpdatePageObject.getSequential_radioBox().waitUntilPresent();
+        approvalMatrixUpdatePageObject.getSequential_radioBox().click();
+    }
+
+    @And("User click on confirm button")
+    public void userClickOnConfirmButton() {
+        Assert.assertTrue(approvalMatrixUpdatePageObject.getConfirm_button().waitUntilVisible().isVisible());
+        approvalMatrixUpdatePageObject.getConfirm_button().click();
+    }
 }
