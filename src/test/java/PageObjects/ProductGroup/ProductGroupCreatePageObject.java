@@ -46,6 +46,8 @@ public class ProductGroupCreatePageObject extends PageObject {
     private WebElementFacade FXCashFuture;
     @FindBy(xpath = "//div[contains(text(),'Settlement Type')]")
     private WebElementFacade FXCashSpot;
+    @FindBy(xpath = "//span[normalize-space()='FX Exotic Options European Digital']")
+    private WebElementFacade EuropeanDigital;
     @FindBy(xpath = "//div[contains(text(),'Product Group deleted successfully!')]")
     private WebElementFacade PG_dlt_popUp;
     @FindBy(xpath = "//div[contains(text(),'At least one product line is required. ')]")
@@ -149,7 +151,7 @@ public class ProductGroupCreatePageObject extends PageObject {
     }
     public void ProductLinesExpanded(){
 //        Assert.assertTrue( FXCashFuture.isVisible());
-        Assert.assertTrue( FXCashSpot.isVisible());
+        Assert.assertTrue( EuropeanDigital.isVisible());
     }
 
     public void productGroup(DataTable productgroupname){
