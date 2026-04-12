@@ -32,7 +32,7 @@ public class OrgManagementPageObject extends PageObject {
     String RandomCharacters = "aB3!c@D$e%F^g&H*i(J)k-L+m=N[o]{P|q;R:s'Tu<V,w>X.?y0z1A2b4C5d6E7f8G9h!I@j#K$l%M^n&O*p(Q)r-S+t=U[v]{W|x;Y:z'0A1B2C3D4E5F6G7H8I9J0K1L2M3N4O5P6Q7R8S9T0U1V2W3X4Y5Z6a7b8c9d0e1f2g3h4i5j6k7l8m8n9o0p1q2r3s4t5u6v7w8x9y0z1A2B3C4D5E6F6G7H8I9J0K1L2M3N4O5P6Q7R8S9T0U1V2W3X4Y5Z6a7b8c9d0e1f2g3h4i5j6k7l8m9n0o1p2q3r4s5t6u7v8w9x0y1z2A3B4C5D6E7F8G9H0I1J2K3L3M4N5O6P7Q8R0S1T2U3V4W5X6Y7Z8a9b0c1d2e3f4g5h6i7j8k9l0m1n2o3p4q5r6s7t8u9v0w1x2y3z4A5B6C7D8E9F0G1H2I3J4K5L6M7N8O9P0Q1R2S3T4U5V6W7X8Y9Z0a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y3z4!@#$%^&*()_+-=[]{}|;':,.<>?qwertyuiop";
 
 
-    @FindBy(xpath = "//div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")
+    @FindBy(xpath = "//div[contains(@class,'sidebar-icon')]")
 //Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade navigation_btn;
 
@@ -45,14 +45,14 @@ public class OrgManagementPageObject extends PageObject {
     @FindBy(xpath = "(//tbody)[2]")
     private WebElementFacade side_window_BodyType;
 
-    @FindBy(xpath = "//div[normalize-space()='Organisations']")
+    @FindBy(xpath = "//div[@data-testid='menu-category-name' and normalize-space()='Organisations']")
 //Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade organization_btn;
 
-    @FindBy(xpath = "//div[normalize-space()='Organisations management']")
+    @FindBy(xpath = "//*[@data-testid='submenu-link-Organisations management']")
     private WebElementFacade organizationManagement_btn;
 
-    @FindBy(xpath = "//div[@class='content-header']")
+    @FindBy(xpath = "//header[contains(@class,'t-head')]")
 //Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade organization_text;
 
@@ -61,7 +61,7 @@ public class OrgManagementPageObject extends PageObject {
 //Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade update_btn;
 
-    @FindBy(xpath = "//input[@placeholder]")
+    @FindBy(xpath = "//input[@placeholder='Search by LEI or name']")
 //Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade searchbar_listingPage;
 
@@ -140,7 +140,7 @@ public class OrgManagementPageObject extends PageObject {
     private WebElementFacade warningYes;
     @FindBy(xpath = "//*[contains(text(),'DN Push Notification')]")
     private WebElementFacade DNPushNotifications_OrgScreen;
-    @FindBy(xpath = "div[class='enable-switch ']")//input[@type='checkbox'])[1]
+    @FindBy(xpath = "//div[contains(@class,'enable-switch')]//label")
     private WebElementFacade DNPushNotifications_button;
     @FindBy(xpath = "(//*[contains(text(),'+ Alternate ID')])[1]")
 //*[contains(text(),'Alternate Executing Broker ID')]/following-sibling::input
@@ -174,34 +174,38 @@ public class OrgManagementPageObject extends PageObject {
 
 
     public void navigateToOrganizationScreen() {
-        withAction().pause(Duration.ofSeconds(10)).build().perform();
-            navigation_btn.isPresent();
-            navigation_btn.click();
-            organization_btn.waitUntilClickable();
-            organization_btn.click();
-            organizationManagement_btn.waitUntilClickable();
-            organizationManagement_btn.click();
+        if (organization_text.isPresent() && organization_text.getText().trim().equalsIgnoreCase("Organisations")) {
+            log.info("Already on Organisations screen");
+            return;
+        }
+        try {
+            if (!organization_btn.isVisible()) {
+                navigation_btn.waitUntilClickable().click();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+            }
+        } catch (Exception e) {
+            log.info("Navigation button might not be needed or already open: " + e.getMessage());
+        }
+        organization_btn.waitUntilClickable().click();
+        organizationManagement_btn.waitUntilClickable().click();
     }
 
     public void typeInPredictiveSearchBar(List<String> lei) {
         try {
-            for (int begin = 1; begin < lei.size(); begin++) {
-                Assert.assertTrue(searchbar_listingPage.isVisible());
+            for (int begin = 0; begin < lei.size(); begin++) {
+                String searchTerm = lei.get(begin).trim();
+                if (searchTerm.isEmpty() || searchTerm.equalsIgnoreCase("search_orgname") || searchTerm.equalsIgnoreCase("search lei")) continue;
+                
+                searchbar_listingPage.waitUntilVisible();
                 searchbar_listingPage.clear();
-                searchbar_listingPage.typeAndEnter(lei.get(begin));
+                searchbar_listingPage.typeAndEnter(searchTerm);
                 act.pause(Duration.ofSeconds(3)).build().perform();
                 if (norecordfound_txt.isVisible()) {
-                    log.info("No entry found corresponding to the searched entity");
+                    log.info("No entry found corresponding to the searched entity: " + searchTerm);
                 } else {
-                    searchedLEIID.containsText(lei.get(begin));
+                    Assert.assertTrue(searchedLEIID.isVisible());
                 }
             }
-//            Assert.assertTrue(searchbar_listingPage.isVisible());
-//            searchbar_listingPage.typeAndEnter(lei.get(1));
-//            act.pause(Duration.ofSeconds(3)).build().perform();
-//            if (norecordfound_txt.isVisible()){
-//                log.info("No entry found corresponding to the searched entity");
-//            }
         } catch (Exception e) {
             log.error("Not able to interact with predictive search bar" + e);
             Assert.fail();
@@ -304,10 +308,24 @@ public class OrgManagementPageObject extends PageObject {
 
     public void Selectdoctype(String docType) {
         try {
-            doctype_filter.clear();
-            withAction().moveToElement(doctype_filter).click().pause(Duration.ofSeconds(1)).sendKeys(docType).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            WebElementFacade filter = doctype_filter.isPresent() ? doctype_filter : find(By.xpath("//div[@data-testid='doc-type-select']//input"));
+            filter.waitUntilVisible().clear();
+            withAction().moveToElement(filter).click()
+                .pause(Duration.ofSeconds(1))
+                .sendKeys(docType)
+                .build().perform();
+            act.pause(Duration.ofSeconds(1)).build().perform();
+            
+            String dynamicXpath = "//li[contains(normalize-space(),'" + docType + "')]";
+            WebElementFacade option = find(By.xpath(dynamicXpath));
+            if (option.isPresent()) {
+                evaluateJavascript("arguments[0].click();", option);
+            } else {
+                filter.sendKeys(Keys.ARROW_DOWN, Keys.ENTER);
+            }
+            act.pause(Duration.ofSeconds(2)).build().perform();
         } catch (Exception e) {
-            log.error("Not able to select dn doc type{}", String.valueOf(e));
+            log.error("Not able to select doc type: " + docType + " - " + e);
             Assert.fail();
         }
     }

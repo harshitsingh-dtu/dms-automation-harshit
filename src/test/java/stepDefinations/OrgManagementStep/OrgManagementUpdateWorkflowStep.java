@@ -235,13 +235,13 @@ public class OrgManagementUpdateWorkflowStep extends PageObject {
         throw new io.cucumber.java.PendingException();
     }
 
-    @Given("Set DN doc type in update organization")
+    @And("Set DN doc type in update organization")
     public void Set_DN_doc_type_in_update_organization() {
-        orgManagementPageObject.Selectdoctype("DN");
+        orgManagementUpdatePageObject.Selectdoctype("DN");
     }
-    @Given("Set 4 Way doc type in update organization")
+    @And("Set 4 Way doc type in update organization")
     public void Set_4Way_doc_type_in_update_organization() {
-        orgManagementPageObject.Selectdoctype("4 Way");
+        orgManagementUpdatePageObject.Selectdoctype("4 Way");
     }
 
     @Given("Select yes on lite org warning")
