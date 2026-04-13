@@ -9,7 +9,7 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DF
       | group name                                 | organisation name                     | doc type | LEI's                                 | org type |
       | Automation_Approval_Group_Testing_AGT1_008 | OSTTRA INDIA SERVICES PRIVATE LIMITED | DN       | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
     Then user will click next button
-    And user is redirected to second screen for new approval screen
+    And user is redirected to update approval group screen
     And User will search for the users to be added and add them
       | user                          |
       | hsbc.test1@testsso.osttra.com |
@@ -19,7 +19,7 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DF
       | group name                                 | organisation name                     | doc type | LEI's                                 | org type |
       | Automation_Approval_Group_Testing_AGT1_009 | OSTTRA INDIA SERVICES PRIVATE LIMITED | DN       | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
     Then user will click next button
-    And user is redirected to second screen for new approval screen
+    And user is redirected to update approval group screen
     And User will search for the users to be added and add them
       | user                          |
       | hsbc.test1@testsso.osttra.com |
@@ -35,7 +35,7 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DF
     Then user will select document action and approval groups
       | Document Action | approval groups                            | Approval Sequence |
       | New Document    | Automation_Approval_Group_Testing_AGT1_009 | 2                 |
-    And user will submit
+    And User will click on Submit Button
     And user will click on Submit button of confirmation pop-up
 
   @CreateADF
@@ -210,7 +210,7 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DF
     Then User will search for the approval group to be removed from approval matrix and remove it
       | Document Action | Approval Sequence |
       | New Document    | 1                 |
-    And user will submit
+    And User will click on Submit Button
     And user will click on Submit button of confirmation pop-up
     Then User is on Document Framework Page
     And Click on create New Document Framework button

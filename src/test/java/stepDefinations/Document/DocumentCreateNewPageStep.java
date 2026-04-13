@@ -1042,10 +1042,10 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User will click on Submit Button")
     public void submitButton() {
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentCreateNewPageObject.getSubmit_btn());
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
-        documentCreateNewPageObject.getSubmit_btn().waitUntilVisible().click();
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        documentCreateNewPageObject.getSubmit_btn().waitUntilClickable();
+        evaluateJavascript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getSubmit_btn());
+        evaluateJavascript("arguments[0].click();", documentCreateNewPageObject.getSubmit_btn());
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     @Then("user validates Submit button is disabled")
     public void Submit_button_should_be_disabled_on_USP_template_update_screen(){

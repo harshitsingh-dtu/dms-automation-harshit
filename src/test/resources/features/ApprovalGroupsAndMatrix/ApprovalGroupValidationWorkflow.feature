@@ -1,5 +1,5 @@
-@ApprovalGroupAndApprovalMatrix @Regression
-@ApprovalGroup @approvalGroupValidation
+@ApprovalGroupValidationWorkflow @Regression
+@ApprovalGroup @Fixed
 Feature: Workflow for Approval Groups Validation
 
   @TC-1387
@@ -28,6 +28,7 @@ Feature: Workflow for Approval Groups Validation
       |group name|
       |Automation_OT_ApprovalGroup_DN_Osttra|
 
+  #failing due to bug
   @TC-1895
   Scenario:Validate Org type filter on Approval Group Listing screen
     Given User is on Approval group screen

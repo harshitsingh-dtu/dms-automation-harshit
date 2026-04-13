@@ -181,7 +181,7 @@ Feature: To validate email in General Terms tab of DF synced with Dn
       | group name                                 | organisation name                     | doc type | LEI's                                 | org type |
       | Automation_Approval_Group_Testing_AGT1_020 | OSTTRA INDIA SERVICES PRIVATE LIMITED | DN       | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
     Then user will click next button
-    And user is redirected to second screen for new approval screen
+    And user is redirected to update approval group screen
     And User will search for the users to be added and add them
       | user                          |
       | hsbc.test1@testsso.osttra.com |
@@ -194,7 +194,7 @@ Feature: To validate email in General Terms tab of DF synced with Dn
     Then user will select document action and approval groups
       | Document Action | approval groups                            | Approval Sequence |
       | New Document    | Automation_Approval_Group_Testing_AGT1_020 | 1                 |
-    And user will submit
+    And User will click on Submit Button
     And user will click on Submit button of confirmation pop-up
 
   @TC=07
@@ -268,7 +268,7 @@ Feature: To validate email in General Terms tab of DF synced with Dn
     Then User will search for the approval group to be removed from approval matrix and remove it
       | Document Action | Approval Sequence |
       | New Document    | 1                 |
-    And user will submit
+    And User will click on Submit Button
     And user will click on Submit button of confirmation pop-up
     Then User will navigate to approval group listing screen
     When User searches for Approval group name in the search bar

@@ -59,7 +59,7 @@ public class ApprovalgroupsCreateStep extends PageObject {
         }
     }
 
-    @Then("user is redirected to second screen for new approval screen")
+    @Then("user is redirected to update approval group screen")
     public void user_is_redirected_to_second_screen_for_new_approval_screen()  {
         if (approvalgroupCreatePageObject.getAlert_approval_group_exists().isVisible()){
             log.info("Approval group already present");

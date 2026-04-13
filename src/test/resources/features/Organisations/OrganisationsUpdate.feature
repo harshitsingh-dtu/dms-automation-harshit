@@ -1,5 +1,5 @@
 @OrganisationsUpdate @Organisation
-@Regression
+@Regression @QtestBugs
 Feature: Organization Management Functionality
 
   @TC-1645
@@ -14,7 +14,7 @@ Feature: Organization Management Functionality
       | Org type |
       | PB       |
 
-  @TC-1652
+  @TC-1652 @TC-6700
   Scenario: User is able to change lite to online
     Given User is on the organization update screen
       | listing screen search lei |

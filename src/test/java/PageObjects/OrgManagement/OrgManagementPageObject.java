@@ -174,13 +174,9 @@ public class OrgManagementPageObject extends PageObject {
 
 
     public void navigateToOrganizationScreen() {
-        withAction().pause(Duration.ofSeconds(10)).build().perform();
-            navigation_btn.isPresent();
-            navigation_btn.click();
-            organization_btn.waitUntilClickable();
-            organization_btn.click();
-            organizationManagement_btn.waitUntilClickable();
-            organizationManagement_btn.click();
+        navigation_btn.withTimeoutOf(Duration.ofSeconds(20)).waitUntilVisible().click();
+        organization_btn.withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible().click();
+        organizationManagement_btn.withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible().click();
     }
 
     public void typeInPredictiveSearchBar(List<String> lei) {

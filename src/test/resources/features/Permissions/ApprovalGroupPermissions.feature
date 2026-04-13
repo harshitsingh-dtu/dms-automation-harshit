@@ -30,7 +30,7 @@ then User will only be able to create Approval groups of it's own lei
     | aproval_group_permission_ | CITIGROUP INC.      | 4 Way    | CITIGROUP INC. | client       |
   Then User organisation name is same as selected organisation name
   And clicks on next
-  And user is redirected to second screen for new approval screen
+  And user is redirected to update approval group screen
 
   Scenario: verify CREATE_ALL permission. If CREATE_ALL permission is granted,
   then User will be able to create Approval groups for all LEIs
