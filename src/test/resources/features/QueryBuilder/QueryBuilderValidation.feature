@@ -1,4 +1,4 @@
-@QueryBuilder @QueryBuilderValidation
+@QueryBuilder @QueryBuilderValidation @Fixed
 @Regression
 
 Feature: Validation for Query Builder
