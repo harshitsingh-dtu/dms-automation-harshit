@@ -1,4 +1,4 @@
-@OrganisationsUpdate @Organisation
+@OrganisationsUpdate @Organisation @Fixed
 @Regression
 Feature: Organization Management Functionality
 

@@ -1,4 +1,4 @@
-@productgroup @ProductGroupCreateWorkflow @Fixed23
+@productgroup @ProductGroupCreateWorkflow @Fixed
 @Regression
 
 Feature: Workflow for Creating New Product Group

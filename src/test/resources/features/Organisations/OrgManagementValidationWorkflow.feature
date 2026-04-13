@@ -1,4 +1,4 @@
-@Organisation @OrgManagementValidationWorkflow
+@Organisation @OrgManagementValidationWorkflow @Fixed
 @Regression @US=4338 @US=4347 @US=DMGS-4570 @US=DMGS-3548 @US=DMGS-5350 @US=DMGS-4338
 
 Feature: Workflow of Organization Management Validation
