@@ -26,7 +26,6 @@ Scenario: User is able to validate the Column Selection in Query Builder
       |EB-1 Legal Entity Name |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
     Then User validates no record found
 
-
 @TC-1940
   Scenario: Validate the data for doc type DN with both org type EB filters from the column selection
     Given User is on Document Page

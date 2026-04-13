@@ -88,12 +88,6 @@ public class ApprovalMatrixUpdateStep extends PageObject {
 
     }
 
-    @And("user will submit")
-    public void user_will_submit() {
-        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", approvalMatrixUpdatePageObject.getSubmit_btn());
-        approvalMatrixUpdatePageObject.getSubmit_btn().click();
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
-    }
     @And("user will click on Submit button of confirmation pop-up")
     public void confirmation_Submit_popUp() {
         approvalMatrixUpdatePageObject.getConfirmation_submit_btn().click();
@@ -139,5 +133,11 @@ public class ApprovalMatrixUpdateStep extends PageObject {
     public void userClickOnConfirmButton() {
         Assert.assertTrue(approvalMatrixUpdatePageObject.getConfirm_button().waitUntilVisible().isVisible());
         approvalMatrixUpdatePageObject.getConfirm_button().click();
+    }
+    @And("^User validates Submit button is disabled$")
+    public void user_validates_submit_button_is_disabled() {
+        approvalMatrixUpdatePageObject.getSubmit_btn().waitUntilVisible();
+        Assert.assertFalse("The Submit button is expected to be disabled, but it was enabled.",
+                approvalMatrixUpdatePageObject.getSubmit_btn().isEnabled());
     }
 }

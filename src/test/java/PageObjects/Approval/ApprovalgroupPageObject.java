@@ -247,8 +247,9 @@ public class ApprovalgroupPageObject extends PageObject {
 
     public Boolean check4wayOrgTypeDropDownValues() {
         act.pause(Duration.ofSeconds(3)).build().perform();
-        DocType_DropDown.clear();
         DocType_DropDown.click();
+        DocType_DropDown.sendKeys(Keys.DELETE);
+        act.pause(Duration.ofSeconds(1)).build().perform();
         DocType_DropDown.type("4 Way").sendKeys(Keys.ARROW_DOWN, Keys.ENTER);
         act.pause(Duration.ofSeconds(1)).build().perform();
         OrgType_DropDown.click();
@@ -268,7 +269,6 @@ public class ApprovalgroupPageObject extends PageObject {
 
     public Boolean checkDNOrgTypeDropDownValues() {
         act.pause(Duration.ofSeconds(3)).build().perform();
-        DocType_DropDown.clear();
         DocType_DropDown.click();
         DocType_DropDown.sendKeys(Keys.DELETE);
         DocType_DropDown.type("DN").sendKeys(Keys.ARROW_DOWN, Keys.ENTER);

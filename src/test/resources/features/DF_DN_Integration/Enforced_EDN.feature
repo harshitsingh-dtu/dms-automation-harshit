@@ -196,6 +196,26 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
       |View Difference|
       | $ 99999999    |
 
+  @TC-6704 @TC-6674
+  Scenario: Validating the filter is working for the updated value
+    Given User is on Document Page
+    Then User will click on the Add Edit query button
+    And User clicks on Add query block
+    And User performs multiple Add query block
+      | field                      | operator | value                                 | condition |
+      | PB-1 Legal Entity Name     | =        | OSTTRA INDIA SERVICES PRIVATE LIMITED | AND       |
+      | EB-1 Legal Entity Name     | =        | Osttra Group Ltd.                     | AND       |
+      | Client-1 Legal Entity Name | =        | 3G Fund, L.P.                         | AND       |
+      | Document Status            | =        | Enforced                              | null      |
+    Then User clicks on Apply
+    And User waits for 3 seconds
+    And User clicks on document version ID on Dashboard
+    Then User validates the limit value in the limit line in Pdf
+      | limit value   |
+      | $ 999,999,999 |
+    Then User clicks on close button
+
+
   @TC=7280
   Scenario:Validate that compare button is Not available for Enforced,Cancelled & Terminated button
     Given User will go to Document screen
