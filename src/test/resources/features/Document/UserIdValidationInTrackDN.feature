@@ -14,7 +14,7 @@ Feature: To Validate the User Ids present in the track for DN
     Then user will select document action and approval groups
       | Document Action | approval groups  | Approval Sequence |
       | New Document    | Automation_AG_02 | 2                 |
-    And user will submit
+    And User will click on Submit Button
     And user will click on Submit button of confirmation pop-up
 
   Scenario: Creating a DF for further use
@@ -342,5 +342,5 @@ Feature: To Validate the User Ids present in the track for DN
     Then User will search for the approval group to be removed from approval matrix and remove it
       | Document Action | Approval Sequence |
       | New Document    | 1                 |
-    And user will submit
+    And User will click on Submit Button
     And user will click on Submit button of confirmation pop-up

@@ -144,12 +144,7 @@ public class DMS_1523Step extends PageObject {
         dms1523PageObject.checkIfOrgTypeFilter_and_type(table);
         dms1523PageObject.checkIfDocTypeFilter_and_type(table);
     }
-    @And("Click on Update button")
-    public void Click_on_Update_button(){
-        dms1523PageObject.getUpdate_btn().waitUntilVisible();
-        dms1523PageObject.getUpdate_btn().click();
-        withAction().pause(Duration.ofSeconds(4)).build().perform();
-    }
+
     @Then("User will search for the Approval Group to be removed from Approval Matrix and remove it")
     public void User_will_search_for_the_Approval_Group_to_be_removed_from_Approval_Matrix_and_remove_it(DataTable table) {
         dms1523PageObject.remove_approval_group(table);

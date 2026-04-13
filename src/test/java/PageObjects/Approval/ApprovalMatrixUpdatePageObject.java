@@ -19,15 +19,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static PageObjects.Approval.ApprovalgroupCreatePageObject.randomStr;
-
 
 @Slf4j
 @Data
 public class ApprovalMatrixUpdatePageObject extends PageObject {
     ApprovalMatrixCreatePageObject approvalMatrixCreatePageObject;
     ApprovalMatrixPageObject approvalMatrixPageObject;
-    Actions act=new Actions(getDriver());
+    Actions act = new Actions(getDriver());
 
     @FindBy(xpath = "//div[text()='Organisation name']")
     private WebElementFacade organisation_name;
@@ -68,40 +66,72 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
     private WebElementFacade ApprovalGroupName;
     @FindBy(xpath = "//div[@role='presentation']")
     private WebElementFacade dropDownList;
+    @FindBy(xpath = "//button[text()='Apply All']")
+    private WebElementFacade Apply_all_button;
+    @FindBy(xpath = "//label[.//span[contains(text(),'Sequential')]]")
+    private WebElementFacade Sequential_radioBox;
+    @FindBy(xpath = "//button[normalize-space()='Confirm']")
+    private WebElementFacade Confirm_button;
 
-    public void DocumentActionandapprovalgroup(DataTable table){
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+    private final String ACTION_ROW_DROPDOWN = "//td[normalize-space()='New Document']/following-sibling::td//input";
+    private final String Clear_approval_group = "//td[normalize-space()='Edit Approval Workflow']/following-sibling::td//button[@title='Clear']";
 
-        //navigating to Document Action
-        WebElement DocumentAction = getDriver().findElement(By.xpath("//*[text()='"+dataTable.get("Document Action")+"']"));
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",DocumentAction);
-        DocumentAction.click();
-//        withAction().pause(Duration.ofSeconds(2)).click().build().perform();
 
-        //Navigate to drop-down
-        WebElement DocumentAction_DropDown = getDriver().findElement(By.xpath("(//*[text()='"+dataTable.get("Document Action")+"']//..//input)["+dataTable.get("Approval Sequence")+"]"));
-        DocumentAction_DropDown.isDisplayed();
+    public void DocumentActionandapprovalgroup(DataTable table) {
+        Map<String, String> data = table.asMaps(String.class, String.class).get(0);
+        String action = data.get("Document Action");
+        int targetSequence = Integer.parseInt(data.get("Approval Sequence"));
+        String group = data.get("approval groups");
 
-        act.moveToElement(DocumentAction_DropDown).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("approval groups")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        String rowInputsXpath = "//td[normalize-space()='" + action + "']/parent::tr//input";
+        List<WebElementFacade> existingInputs = findAll(By.xpath(rowInputsXpath));
 
-//        Assert.assertTrue(getDriver().findElement(By.xpath("//*[@value='"+dataTable.get("approval groups")+"']")).isDisplayed());
+        if (existingInputs.size() < targetSequence) {
+            String addButtonXpath = "//td[normalize-space()='" + action + "']/parent::tr//button[contains(@aria-label, 'Add') or contains(@title, 'Add') or .//*[local-name()='svg' and @data-testid='AddIcon']]";
+            WebElementFacade addButton = find(By.xpath(addButtonXpath));
+
+            int clicksNeeded = targetSequence - existingInputs.size();
+            for (int i = 0; i < clicksNeeded; i++) {
+                evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", addButton);
+                addButton.waitUntilClickable().click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+            }
+        }
+
+        WebElementFacade inputField = find(By.xpath("(//td[normalize-space()='" + action + "']/parent::tr//input)[" + targetSequence + "]"));
+        evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", inputField);
+
+        withAction().moveToElement(inputField).pause(Duration.ofMillis(500)).perform();
+        String clearBtnXpath = "(//td[normalize-space()='" + action + "']/parent::tr//button[@title='Clear'])[" + targetSequence + "]";
+        List<WebElementFacade> clearButtons = findAll(By.xpath(clearBtnXpath));
+
+        if (!clearButtons.isEmpty() && clearButtons.get(0).isCurrentlyVisible()) {
+            evaluateJavascript("arguments[0].click();", clearButtons.get(0));
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+        } else {
+            inputField.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+        }
+
+        withAction().click(inputField)
+                .pause(Duration.ofMillis(500))
+                .sendKeys(group)
+                .pause(Duration.ofSeconds(2))
+                .sendKeys(Keys.ARROW_DOWN, Keys.RETURN)
+                .build().perform();
     }
 
     public void DocumentActionandapprovalgroupUpdate(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> rowData : data) {
-        HashMap<String, String> dataTable = Maps.newHashMap(rowData);
-        WebElement DocumentAction = getDriver().findElement(By.xpath("//*[text()='" + dataTable.get("Document Action") + "']"));
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentAction);
-        DocumentAction.click();
-        WebElement DocumentAction_DropDown = getDriver().findElement(By.xpath("(//*[text()='" + dataTable.get("Document Action") + "']//..//input)[" + dataTable.get("Approval Sequence") + "]"));
-        DocumentAction_DropDown.isDisplayed();
-        act.moveToElement(DocumentAction_DropDown).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("approval groups")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-        System.out.println("Completed action for: " + dataTable.get("approval groups"));
+            HashMap<String, String> dataTable = Maps.newHashMap(rowData);
+            WebElement DocumentAction = getDriver().findElement(By.xpath("//*[text()='" + dataTable.get("Document Action") + "']"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentAction);
+            DocumentAction.click();
+            WebElement DocumentAction_DropDown = getDriver().findElement(By.xpath("(//*[text()='" + dataTable.get("Document Action") + "']//..//input)[" + dataTable.get("Approval Sequence") + "]"));
+            DocumentAction_DropDown.isDisplayed();
+            act.moveToElement(DocumentAction_DropDown).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("approval groups")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            System.out.println("Completed action for: " + dataTable.get("approval groups"));
         }
     }
 
@@ -129,30 +159,29 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
     }
 
 
-
-    public void removeApprovalgroup(){
+    public void removeApprovalgroup() {
         try {
             //   //tr//td[1][text()='Edit Enforcement Rules']//following-sibling::td//div//span[text()='test_auto14:27:00.615839700']
-        }catch (Exception e){
+        } catch (Exception e) {
 
         }
     }
-    public boolean validateApprovalMatrixInfo(DataTable table){
+
+    public boolean validateApprovalMatrixInfo(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
+        Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
 
-        if(orgNameValue.getText().equalsIgnoreCase(dataTable.get("Organisation name")))
-        {
+        if (orgNameValue.getText().equalsIgnoreCase(dataTable.get("Organisation name"))) {
             doctype_value.getText().equalsIgnoreCase(dataTable.get("Doc type"));
             LEI_Value.getText().equalsIgnoreCase(dataTable.get("Legal entity name"));
             orgtype_value.getText().equalsIgnoreCase(dataTable.get("Org type"));
             return true;
-        }
-        else{
+        } else {
             return false;
         }
     }
+
     public void DocumentActionAndDeletedApprovalgroup(DataTable table) {
         Map<String, String> dataTable = table.asMaps(String.class, String.class).get(0);
         WebElement documentActionElement = getDriver().findElement(
@@ -175,6 +204,48 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
                     "Deleted approval group '" + dataTable.get("approval groups")
                             + "' is STILL present in the approval matrix dropdown"
             );
+        }
+    }
+
+    public void Apply_All_Approval_group(DataTable dataTable) {
+        List<Map<String, String>> rows = dataTable.asMaps(String.class, String.class);
+
+        for (Map<String, String> row : rows) {
+            String actionName = row.get("Document Action");
+            String expectedGroup = row.get("Expected Approval Group");
+            String action_type_dynamicXpath = String.format(ACTION_ROW_DROPDOWN, actionName);
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            WebElementFacade inputElement = find(By.xpath(action_type_dynamicXpath));
+            String actualGroup = inputElement.getAttribute("value").trim();
+            Assert.assertEquals("Mismatch found for " + actionName, expectedGroup, actualGroup);
+        }
+    }
+
+    public void clearApprovalGroups(DataTable table) {
+        List<Map<String, String>> rows = table.asMaps(String.class, String.class);
+
+        for (Map<String, String> row : rows) {
+            String actionName = row.get("Document Action");
+
+            String inputXpath = String.format("//td[normalize-space()='%s']/following-sibling::td[1]//input", actionName);
+            String clearBtnXpath = String.format("//td[normalize-space()='%s']/following-sibling::td[1]//button[@title='Clear']", actionName);
+
+            WebElementFacade inputField = find(By.xpath(inputXpath));
+
+            withAction().moveToElement(inputField).build().perform();
+            waitABit(200);
+
+            WebElementFacade clearButton = find(By.xpath(clearBtnXpath));
+
+            if (clearButton.isPresent()) {
+                evaluateJavascript("arguments[0].click();", clearButton);
+                inputField.sendKeys(Keys.ESCAPE);
+                inputField.sendKeys(Keys.TAB);
+
+                log.info("Successfully cleared Sequence 1 for: " + actionName);
+            } else {
+                log.info("Field already empty or 'X' not found for: " + actionName);
+            }
         }
     }
 

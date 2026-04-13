@@ -1,5 +1,5 @@
-@ApprovalGroupAndApprovalMatrix @Regression
-@approvalMatrixWorkflow @ApprovalMatrix
+@ApprovalMatrixWorkflow @Regression
+@ApprovalMatrix @Fixed
 
 Feature: Validation workflows for Approval matrix listing page
 
@@ -20,7 +20,6 @@ Feature: Validation workflows for Approval matrix listing page
       |approval matrix                          |LEI name  |org type filter|doc type filter|
       |OSTTRA INDIA SERVICES PRIVATE LIMITED    |OSTTRA INDIA SERVICES PRIVATE LIMITED     |PB             |DN          |
 
-#    Bug in the App this will be fixed, hence failure is expected
   @TC-1662
   Scenario: Verify Filtered item list for Doc type dropdown
     Given User is on the create approval matrix screen
@@ -36,7 +35,6 @@ Feature: Validation workflows for Approval matrix listing page
     Then User waits for 3 seconds
     And User validates all the Approval Matrix for the Org type searched
 
-#Validation isn't working properly. This should have failed
   @TC-1664
   Scenario: Validate org type dropdown data when doc type- 4 way
     Given user is on approval matrix listing screen
@@ -45,6 +43,7 @@ Feature: Validation workflows for Approval matrix listing page
       |OSTTRA INDIA SERVICES PRIVATE LIMITED           |OSTTRA INDIA SERVICES PRIVATE LIMITED     |PB             |4 Way          |
     Then User validates the select org type dropdown values
 
+# Failing due to bug
   @TC-1665
   Scenario: Validate org type dropdown data when doc type- DN
     Given User is on the create approval matrix screen

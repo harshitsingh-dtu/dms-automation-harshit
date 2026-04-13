@@ -90,6 +90,22 @@ public class BulkActionEditLimitPageObject extends PageObject {
         }
     }
 
+    public void Select_first_doc()
+    {
+        try {
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            check_box_for_doc.waitUntilVisible();
+            Assert.assertFalse( check_box_for_doc.isSelected());
+            check_box_for_doc.click();
+            Assert.assertTrue( check_box_for_doc.isSelected());
+
+        }
+        catch (Exception e){
+            log.info("unable to select Document by ID" + e);
+            Assert.fail();
+        }
+    }
+
     public void change_limit_value(DataTable table)
     {List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -129,4 +145,3 @@ public class BulkActionEditLimitPageObject extends PageObject {
 
     }
 }
-

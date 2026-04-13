@@ -116,7 +116,8 @@ public class ApprovalMatrixCreatePageObject extends PageObject {
     }
     public void click_next_btn(){
         next_btn.waitUntilClickable();
-        next_btn.click();
+        evaluateJavascript("arguments[0].click();", next_btn);
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     public void remove_approval_group(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);

@@ -1,4 +1,4 @@
-@Regression @CreditLinkOverrideAudit
+@Regression @CreditLinkOverrideAudit @Fixed
 @US=DMGS-7364 @US=DMGS-6284
 
 Feature: Validating Audit History of Screens and Functionality

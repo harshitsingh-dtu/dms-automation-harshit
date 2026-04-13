@@ -39,7 +39,7 @@ public class QueryBuilderPageObject extends PageObject {
     private WebElementFacade Blank_selectquery_dropdown;
     @FindBy(xpath = "//div[@class='report-action']//button[@title='Clear']")
     private WebElementFacade clear_selectquery_dropdown;
-    @FindBy(xpath = "//span[contains(text(),'enforced')]")
+    @FindBy(xpath = "//span[contains(translate(text(), 'ENFORCED', 'enforced'), 'enforced')]")
     private WebElementFacade enforced_document;
     @FindBy(xpath = "//div[@class='query-builder-wrapper']//input[@placeholder='Enter query name']")
     private WebElementFacade queryname;

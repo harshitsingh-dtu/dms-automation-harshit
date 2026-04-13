@@ -605,39 +605,71 @@ public class DocumentFrameworkPageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+
         try {
+            // 1. FOR NEW DOCUMENT LOGIC
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", forNewDocument_immediateRadio);
-            if (dataTable.get("For new document").equalsIgnoreCase(forNewDocument_immediateRadio.getText())) {
+
+            if (dataTable.containsKey("For new document") && dataTable.get("For new document").equalsIgnoreCase(forNewDocument_immediateRadio.getText())) {
                 withAction().pause(Duration.ofSeconds(3)).build().perform();
                 Assert.assertTrue(forNewDocument_immediateRadio.isVisible());
                 forNewDocument_immediateRadio.waitUntilClickable().click();
-            } else if (dataTable.get("For new document").equalsIgnoreCase(fornewdocument_ScheduleRadio.getText())) {
+
+            } else if (dataTable.containsKey("For new document") && dataTable.get("For new document").equalsIgnoreCase(fornewdocument_ScheduleRadio.getText())) {
                 withAction().pause(Duration.ofSeconds(3)).build().perform();
                 Assert.assertTrue(fornewdocument_ScheduleRadio.isVisible());
                 fornewdocument_ScheduleRadio.waitUntilClickable().click();
+
                 withAction().pause(Duration.ofSeconds(3)).build().perform();
                 Assert.assertTrue(valuefor_fornewdocument_Schedule.isVisible());
                 valuefor_fornewdocument_Schedule.waitUntilClickable().click();
                 valuefor_fornewdocument_Schedule.clear();
+
                 if (dataTable.get("value").equalsIgnoreCase("random")) {
                     withAction().moveToElement(valuefor_fornewdocument_Schedule).sendKeys(generateRandomInteger() + "").build().perform();
                 } else {
                     withAction().moveToElement(valuefor_fornewdocument_Schedule).sendKeys(dataTable.get("value")).build().perform();
                 }
+
                 withAction().pause(Duration.ofSeconds(3)).build().perform();
                 Assert.assertTrue(Durationfor_fornewdocument_Schedule.isVisible());
                 Durationfor_fornewdocument_Schedule.waitUntilClickable().click();
-//                   Durationfor_fornewdocument_Schedule.clear();
                 withAction().moveToElement(Durationfor_fornewdocument_Schedule).sendKeys(dataTable.get("Duration")).pause(Duration.ofSeconds(3)).sendKeys(Keys.DOWN, Keys.ENTER).build().perform();
             }
+            // 2. FOR AMENDMENT LOGIC
+            if (dataTable.containsKey("For amendment")) {
+                if (dataTable.get("For amendment").equalsIgnoreCase(foramendment_immediateRadio.getText())) {
+
+                    withAction().pause(Duration.ofSeconds(3)).build().perform();
+                    Assert.assertTrue(foramendment_immediateRadio.isVisible());
+                    foramendment_immediateRadio.waitUntilClickable().click();
+
+                } else if (dataTable.get("For amendment").equalsIgnoreCase(foramendment_ScheduleRadio.getText())) {
+
+                    withAction().pause(Duration.ofSeconds(1)).build().perform();
+                    ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", foramendment_ScheduleRadio);
+                    withAction().pause(Duration.ofSeconds(2)).build().perform();
+                    Assert.assertTrue(foramendment_ScheduleRadio.isVisible());
+                    foramendment_ScheduleRadio.waitUntilClickable().click();
+
+                    withAction().pause(Duration.ofSeconds(3)).build().perform();
+                    ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", valuefor_foramendment_Schedule);
+                    Assert.assertTrue(valuefor_foramendment_Schedule.isVisible());
+                    valuefor_foramendment_Schedule.clear();
+                    valuefor_foramendment_Schedule.waitUntilClickable().click();
+                    withAction().moveToElement(valuefor_foramendment_Schedule).sendKeys(dataTable.get("value")).pause(Duration.ofSeconds(3)).build().perform();
+
+                    withAction().pause(Duration.ofSeconds(3)).build().perform();
+                    Assert.assertTrue(Durationfor_foramendment_Schedule.isVisible());
+                    Durationfor_foramendment_Schedule.clear();
+                    Durationfor_foramendment_Schedule.waitUntilClickable().click();
+                    withAction().moveToElement(Durationfor_foramendment_Schedule).sendKeys(dataTable.get("Duration")).pause(Duration.ofSeconds(3)).sendKeys(Keys.DOWN, Keys.ENTER).build().perform();
+                }
+            }
+
         } catch (Exception e) {
-            log.error("unable to provide Enforcement rule for new document" + e);
+            log.error("Unable to provide Enforcement rule. Exception: " + e);
             Assert.fail();
-        }
-        if (dataTable.get("For amendment").equalsIgnoreCase(forAmendment_immediateRadio.getText())) {
-            withAction().pause(Duration.ofSeconds(3)).build().perform();
-            Assert.assertTrue(forAmendment_immediateRadio.isVisible());
-            forAmendment_immediateRadio.waitUntilClickable().click();
         }
     }
 
@@ -893,6 +925,32 @@ public class DocumentFrameworkPageObject extends PageObject {
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", source);
             act.dragAndDrop(source, FirstPosition_Column).build().perform();
             act.pause(Duration.ofSeconds(2)).build().perform();
+        }
+    }
+    public void deleteAllApprovalWorkflowData() {
+        int itemsToDelete = findAll(By.xpath("//div[@class='card']/*[name()='svg']")).size();
+
+        for (int i = 0; i < itemsToDelete; i++) {
+            try {
+                // 3. RE-FETCH the list inside the loop to avoid StaleElementReferenceException
+                List<WebElementFacade> currentIcons = findAll(By.xpath("//div[@class='card']/*[name()='svg']"));
+
+                if (currentIcons.isEmpty()) {
+                    break; // Safety check in case the UI cleared them faster than expected
+                }
+
+                WebElementFacade deleteIcon = currentIcons.get(0); // Always click the first one
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", deleteIcon);
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+
+                deleteIcon.waitUntilClickable().click();
+                // Pause to let the DOM update after deletion
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+            } catch (Exception e) {
+                log.error("Failed to delete participant at index " + i + " : " + e.getMessage());
+                break;
+            }
         }
     }
 }

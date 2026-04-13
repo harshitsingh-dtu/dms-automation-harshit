@@ -1,5 +1,5 @@
-@ApprovalGroupDataValidation @Regression
-
+@ApprovalGroupDataValidations @Regression
+@ApprovalGroup
 
 Feature: Approval group data validations through creation journey
 
@@ -45,7 +45,7 @@ Feature: Approval group data validations through creation journey
       | group name                          | organisation name | doc type | LEI's         | org type |
       | Automation_Approval_Group_Test_0101 | 3G Fund, L.P.     | 4 Way    | 3G Fund, L.P. | PB       |
     Then user will click next button
-    And user is redirected to second screen for new approval screen
+    And user is redirected to update approval group screen
     And User will search for the users to be added and validate no record found
       | user                          |
       | hsbc.test1@testsso.osttra.com |
@@ -62,7 +62,7 @@ Feature: Approval group data validations through creation journey
       | group name                          | organisation name | doc type | LEI's        | org type |
       | Automation_Approval_Group_Test_0202 | BARCLAYS PLC      | 4 Way    | BARCLAYS PLC | PB       |
     Then user will click next button
-    And user is redirected to second screen for new approval screen
+    And user is redirected to update approval group screen
     And User will search for the users to be added and add them
       | user                          |
       | hsbc.test3@testsso.osttra.com |

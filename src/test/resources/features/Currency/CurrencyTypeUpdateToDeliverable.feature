@@ -1,4 +1,5 @@
 @CurrencyGroupUpdates @Regression @US=DMGS-7309 @US=7808
+@Fixed
 
 Feature: Update of currency type of JPY and USD
 

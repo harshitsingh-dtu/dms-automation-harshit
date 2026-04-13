@@ -11,6 +11,7 @@ import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import java.time.Duration;
 import java.util.HashMap;
@@ -122,10 +123,10 @@ public class DMS_2495PageObject extends PageObject {
 
     public void validateProcessedBatchStatus(){
         try {
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withTimeoutOf(Duration.ofSeconds(60)).waitFor(ExpectedConditions.textToBePresentInElement(batchStatus_Processed, "Processed"));
             Assert.assertTrue(batchStatus_Processed.getText().trim().equalsIgnoreCase("Processed"));
         }catch (Exception e){
-            log.error("Not able to interact with search bar"+e);
+            log.error("Batch status did not become 'Processed' within the timeout period."+e);
             Assert.fail();
         }
     }
