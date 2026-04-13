@@ -34,13 +34,10 @@ public class ProductGroupCreateWorkflowPageStep extends PageObject {
     public void user_clicks_on_create_product_group() {
         productGroupCreatePageObject.clickCreateProductGroup();
     }
-    @And("^Enters the new Product group name$")
-    public void enters_the_new_product_group_name(DataTable table) {
-        productGroupCreatePageObject.productGroupName(table);
-    }
-    @And("^User enters the Product group name$")
-    public void enters_the_product_group_name(DataTable table) {
-        productGroupCreatePageObject.getProductGroupName().waitUntilVisible().sendKeys(table.asList().get(1));
+    @When("Enters the new Product group name")
+    @And("User enters the Product group name")
+    public void enters_the_product_group_name (DataTable table) {
+        productGroupCreatePageObject.productGroup(table);
     }
     @And("^Select the Organisation Name$")
     public void select_the_organisation(DataTable table) {

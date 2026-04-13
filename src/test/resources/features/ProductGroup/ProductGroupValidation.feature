@@ -106,8 +106,9 @@ Feature: Workflow for Product Group Validation
       | Prime Broker 1 | Clients 1                  | Prime Broker 2                  | Clients 2                  |
       | OSTTRA INDIA SERVICES PRIVATE LIMITED         | Acuitas Group Holdings LLC | CHECKOUT PAYMENTS GROUP LIMITED | BROADSTONE SUMMERHILL, LLC |
     Then User clicks on Next button
-#    Then User clicks on Next button
+    Then User clicks on Next button
     Then User select rules in Enforcement rule
+    Then User clicks on Next button
     Then User clicks on Auth Scope Tab
 ##    Then User add Auth line in Auth Scope
     Then User is on the Dashboard page and navigate to Product Group
@@ -198,6 +199,7 @@ Feature: Workflow for Product Group Validation
       |No        |
      Then User clicks on Add Limit button
     Then User clicks on NextButton Again
+    Then User clicks on NextButton Again
 #    Then Verify no click elements
 #    Then User clicks on "No"
 #    Then User adds LimitScope via API for Document or Document Framework
@@ -230,15 +232,16 @@ Feature: Workflow for Product Group Validation
 #      | OSTTRA         | Acuitas Group Holdings LLC | CHECKOUT PAYMENTS GROUP LIMITED | BROADSTONE SUMMERHILL, LLC |
 #    Then User clicks on Next button
 #    Then User clicks on Next button
-    And User clicks on edit icon
-    Then User select rules in Enforcement rule
+    Then User clicks on edit icon
+    And User will select action type for edit
+      | Action type   |
+      | EDIT DOCUMENT |
+    And User will click on submit
     Then User clicks on Auth Scope Tab
-#    Then User add Auth line in Auth Scope
     * User will select Auth Product Group
       | Auth Product Group |
       | Test_Automation_PG |
     And User adds Currencies
-#    And User enables Tenor
     * User will input Auth Tenor value
       | Auth Value |
       | 3          |
@@ -252,22 +255,25 @@ Feature: Workflow for Product Group Validation
 
   @TC-2575, @2577
   Scenario: Validates the expand All functionality when some attributes are already expanded of Draft Document (Run TC-2574 of DocumentCreation before this)
-    Given User is on Document Page
-    Then User set the filter for which edit button should be visible
-      | filter |
-      | draft  |
+    Given user will select Column Values on Document listing screen
+      |Column Name                   |value                |
+      |Document Status               |Draft                |
     Then User clicks on edit icon
     Then User clicks on Auth Scope Tab
-  Then User will select Auth Product Group
-  | Auth Product Group |
-  | Test_Automation_PG |
-    And User adds Currencies
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+      | Asset Class | Product Family | Product |
+      | FX          | Exotic Options | European Digital    |
+    And Click on + Add currencies
+    And User will search for the currency and select them
+      |currency list|
+      |AED|
+    And User will submit the changes
     * User will input Auth Tenor value
       | Auth Value |
       | 3          |
     * User will select tenor in Auth Tenor
-      | Auth Tenor |
-      | Years      |
+      | Auth Tenor         |
+      | Calendar Days      |
     And User clicks on Add Auth Line
     Then User clicks on one Expand Icon and validates it
     Then Clicks on ExpandAll button
@@ -280,10 +286,9 @@ Feature: Workflow for Product Group Validation
 
   @TC-2577
   Scenario: Validates the expand All functionality when some attributes are already expanded of Enforced Document
-    Given User is on Document Page
-    Then User set the filter for which edit button should be visible
-      | filter   |
-      | Enforced |
+    Given user will select Column Values on Document listing screen
+      |Column Name                   |value                |
+      |Document Status               |Enforced                |
     Then User clicks on edit icon
     And User will select acting as LEIs for edit
       | Acting as            |
@@ -293,6 +298,21 @@ Feature: Workflow for Product Group Validation
       | Edit Document |
     And click on the submit button on the edit pop up screen
     Then User clicks on Auth Scope Tab
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+      | Asset Class | Product Family | Product |
+      | FX          | Exotic Options | European Digital    |
+    And Click on + Add currencies
+    And User will search for the currency and select them
+      |currency list|
+      |AED|
+    And User will submit the changes
+    * User will input Auth Tenor value
+      | Auth Value |
+      | 3          |
+    * User will select tenor in Auth Tenor
+      | Auth Tenor         |
+      | Calendar Days      |
+    And User clicks on Add Auth Line
     Then User clicks on one Expand Icon and validates it
     Then Clicks on ExpandAll button
     And User validates product lines are expanded

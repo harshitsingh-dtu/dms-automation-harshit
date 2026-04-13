@@ -1,5 +1,5 @@
-@OrganisationsUpdate @Organisation
-@Regression @QtestBugs
+@OrganisationsUpdate @Organisation @Fixed
+@Regression
 Feature: Organization Management Functionality
 
   @TC-1645

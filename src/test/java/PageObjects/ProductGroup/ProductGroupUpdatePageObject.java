@@ -144,6 +144,7 @@ public class ProductGroupUpdatePageObject extends PageObject {
         warningText.isVisible();
     }
     public void collapseAll_btn(){
+        act.pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue( CollapseAll_btn.isVisible());
     }
     public void no_collapseAll_btn(){

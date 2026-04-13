@@ -84,7 +84,7 @@ public class DocumentPageObject extends PageObject {
 
     @FindBy(xpath = "//tr/th[text()='Document Version ID']")
     private WebElementFacade version_id_col;
-    @FindBy(xpath = "//tr/th[text()='Document Status']")
+    @FindBy(xpath = "//th//span[contains(text(), 'Document Status')]")
     private WebElementFacade documentstatus_col;
 
     @FindBy(xpath = "//tr/th[text()='Track']")

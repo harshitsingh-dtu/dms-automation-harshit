@@ -105,11 +105,9 @@ public class OrgManagementValidationWorkflowStep extends PageObject {
     }
     @Then("^User click toggle button for DN Push Notification$")
     public void user_enables_DNPushNotification() {
-       // Assert.assertTrue(orgManagementPageObject.getEnableDNPushNotifications_button().isVisible());
-        withTimeoutOf(10, java.util.concurrent.TimeUnit.SECONDS);// Wait up to 10 seconds
-        WebElement enablebutton = getDriver().findElement(By.xpath("(//input[@type='checkbox'])[1]"));
-                orgManagementPageObject.clickOn(enablebutton);
-
+        WebElementFacade toggle = orgManagementPageObject.getDNPushNotifications_button();
+        toggle.waitUntilClickable().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     @Then("^User validates the Alternate Executing Broker ID field is visible$")
     public void user_validates_AlternateExecutingBrokerID() {

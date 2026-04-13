@@ -145,13 +145,13 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
         try{
             Action_type.waitUntilVisible();
             withAction().moveToElement(Action_type).click().sendKeys(dataTable.get("Action type")).pause(Duration.ofSeconds(2)).build().perform();
-            withAction().sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().sendKeys(Keys.ARROW_DOWN,Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.info("Unable to select Approval Group Action" + e);
         }
     }
     public void click_Nextbtn(){
-//        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         next_btn.waitUntilClickable().click();
     }
 

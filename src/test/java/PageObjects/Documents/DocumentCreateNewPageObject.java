@@ -141,8 +141,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade authSelectTenor4W;
     @FindBy(xpath = "//button[text()=\"Add Auth Line\"]")
     private WebElementFacade addAuthLine;
-    @FindBy(xpath = "//*[@data-testid='ArrowForwardIosSharpIcon']")
-    private List<WebElementFacade> ExpandAuthLine;
+    @FindBy(xpath = "//*[local-name()='svg' and @data-testid='ArrowForwardIosSharpIcon']")
+    private WebElementFacade ExpandAuthLine;
     @FindBy(xpath = "//div[contains(text(),'No attributes available')]")
     private WebElementFacade FXCashFuture;
     @FindBy(xpath = "(//button[text()='Limit Scope'])[1]")
@@ -1591,9 +1591,8 @@ public class DocumentCreateNewPageObject extends PageObject {
 
     public void clickOnExpandIcon() {
         ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
-        act.pause(Duration.ofSeconds(1)).build().perform();
-        ExpandAuthLine.get(0).click();
-//        ExpandAuthLine.get(1).click();
+        act.pause(Duration.ofSeconds(2)).build().perform();
+        ExpandAuthLine.click();
     }
 
     public void clickOnExpandIconForAuthLine(String AuthLine) {
@@ -1615,7 +1614,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void clickOnOneExpandIcon() {
         ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
         act.pause(Duration.ofSeconds(1)).build().perform();
-        ExpandAuthLine.get(0).click();
+        ExpandAuthLine.click();
         act.pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(FXCashFuture.isVisible());
     }
