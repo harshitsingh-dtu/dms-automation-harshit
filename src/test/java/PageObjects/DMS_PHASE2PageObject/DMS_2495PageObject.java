@@ -23,11 +23,11 @@ import java.util.Random;
 
 public class DMS_2495PageObject extends PageObject {
 
-    @FindBy(xpath="//div[@class='alert-msg']")
+    @FindBy(xpath="//div[@role='dialog']")
     private WebElementFacade popup_body;
-    @FindBy(xpath="//button[text()='No']")
+    @FindBy(xpath="//div[@role='dialog']//button[text()='No']")
     private WebElementFacade popup_No_btn;
-    @FindBy(xpath="//button[text()='Yes']")
+    @FindBy(xpath="//div[@role='dialog']//button[text()='Yes']")
     private WebElementFacade popup_Yes_btn;
     @FindBy(xpath="//div[text()='Lite users alert']//following::button[text()='Submit']")
     private WebElementFacade submit_btn_on_lite_user_alert_screen;

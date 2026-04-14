@@ -43,10 +43,10 @@ public class DMS_2198PageObject extends PageObject {
     private WebElementFacade document_tab;
     @FindBy(xpath = "//*[text()='All documents']")
     private WebElementFacade allDocument_tab;
-    @FindBy(xpath = "//div[@class='flex align-center justify-center pointer sidebar-icon']")
+    @FindBy(xpath = "//div[contains(@class,'sidebar-icon')]")
     private WebElementFacade menu_btn;
 
-    @FindBy(xpath = "//div[@class='flex align-center justify-center pointer sidebar-icon']")
+    @FindBy(xpath = "//div[contains(@class,'sidebar-icon')]")
     private WebElementFacade navigation_btn;
 
     @FindBy(xpath = "//div[text()='Groups & template']")
@@ -262,7 +262,7 @@ public class DMS_2198PageObject extends PageObject {
     @FindBy(xpath = "(//td[img[@class='audit-log-btn']])[1]")
     private WebElementFacade Audit_Button;
 
-    @FindBy(xpath = "(//div[text()='USP Rider History']")
+    @FindBy(xpath = "//div[text()='USP Rider History']")
     private WebElementFacade UspRiderScreen_Text;
 
     @FindBy(xpath = "//div[contains(@class,'modal')]//tbody/tr[1]/td[3]")
