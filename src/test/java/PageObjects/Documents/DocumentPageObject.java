@@ -33,12 +33,12 @@ public class DocumentPageObject extends PageObject {
     @FindBy(xpath = "//div[text()='Documents']")
     public WebElementFacade title_text;
     //    @FindBy(xpath = "(//*[@class=\"pointer\"])[1]")
-    @FindBy(xpath = "//div[@class='flex align-center justify-center pointer sidebar-icon']")
+    @FindBy(xpath = "//div[contains(@class,'sidebar-icon')]")
     private WebElementFacade menu_btn;
-    @FindBy(xpath = "//div[normalize-space()='Document']")
+    @FindBy(xpath = "//div[@data-testid='menu-category-name' and normalize-space()='Document']")
     private WebElementFacade document_tab;
 
-    @FindBy(xpath = "//*[text()='All documents']")
+    @FindBy(xpath = "//*[@data-testid='submenu-link-All documents']")
     private WebElementFacade allDocument_tab;
     @FindBy(xpath = "//div[@class='title']")
     private WebElementFacade document_text;
@@ -225,10 +225,12 @@ public class DocumentPageObject extends PageObject {
 
     public void clickMenuButton() {
         try {
-            withAction().pause(Duration.ofSeconds(10)).build().perform();
-            menu_btn.waitUntilPresent().click();
-            act.pause(Duration.ofSeconds(1)).build().perform();
-
+            if (document_tab.isVisible()) {
+                log.info("Sidebar already open");
+                return;
+            }
+            menu_btn.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
         } catch (Exception e) {
             log.error("Unable to click Menu button-->" + e);
             Assert.fail();
@@ -237,7 +239,17 @@ public class DocumentPageObject extends PageObject {
 
     public void clickDocumentTab() {
         try {
-            document_tab.waitUntilPresent().click();
+            clickMenuButton();
+            
+            // Check if Document category is already expanded (indicated by arrow-up)
+            if (!findAll(By.xpath("//div[contains(.,'Document')]/following-sibling::*[local-name()='svg' and @data-testid='arrow-up']")).isEmpty() || 
+                allDocument_tab.isVisible()) {
+                log.info("Document category already expanded");
+            } else {
+                document_tab.waitUntilClickable().click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+            }
+            
             allDocument_tab.waitUntilClickable().click();
         } catch (Exception e) {
             log.error("Unable to click document tab-->" + e);

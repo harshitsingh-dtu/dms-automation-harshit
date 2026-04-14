@@ -1,4 +1,4 @@
-@Regression
+@Regression @Fixed
 @USP_rider
 Feature: Validation of USP rider creation
 
