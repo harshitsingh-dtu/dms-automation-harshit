@@ -171,11 +171,6 @@ public class LegacyOrganisationsStep extends PageObject {
             }
         }
     }
-    @And("user will click next button")
-    public void clickNextButton() {
-        withAction().pause(Duration.ofSeconds(4)).build().perform();
-        legacyOrganisationsPageObject.getNext_btn().waitUntilVisible().click();
-    }
     @And("User will click on submit button after viewing user details")
     public void clickSubmitButton() {
         withAction().pause(Duration.ofSeconds(4)).build().perform();

@@ -380,7 +380,6 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     }
 
     public void selectAndValidateCurrencies(List<String> currencyList) {
-
         for (String currency : currencyList) {
 
             searchSelectCurrency.waitUntilVisible();

@@ -130,7 +130,7 @@ public class ApprovalgroupPageObject extends PageObject {
     private List<WebElementFacade> AG_History_RowCount;
     @FindBy(xpath = "//*[local-name()='svg' and @class='toggle-icon']")
     private WebElementFacade AG_TrackDropDown;
-    @FindBy(xpath = "//input[@placeholder='Select Deleted Status']")
+    @FindBy(xpath = "//input[translate(@placeholder, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = 'select status']")
     private WebElementFacade DeletedStatusDropDown;
     @FindBy(xpath = "//table[contains(@class, 'csm_standard_table')]//tbody/tr")
     private List<WebElementFacade> tableRows;

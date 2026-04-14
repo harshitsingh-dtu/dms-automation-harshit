@@ -101,51 +101,72 @@ public class Hooks extends PageObject {
         }
 
     }
-
-    public void login()
-    {
-        int retryCount = 2; // Set the maximum number of retries
+    public void login() {
+        int retryCount = 3;
         int attempts = 0;
         boolean success = false;
+
         while (attempts < retryCount && !success) {
             attempts++;
-            withAction().pause(Duration.ofSeconds(5)).build().perform();
-            System.out.println("Attempt: " + attempts);
+            log.info("Login Attempt: " + attempts);
+
             try {
-                username.waitUntilVisible().waitUntilClickable();
-                $(username).click();
-                $(username).sendKeys(configfileReader.getDataFromConfigFile("username"));
-                $(login).click();
+                // 1. Wait dynamically for username, clear it (crucial for retries), and type
+                username.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible().waitUntilClickable();
+                username.clear();
+                username.sendKeys(configfileReader.getDataFromConfigFile("username"));
+                login.waitUntilClickable().click();
+
+                // 2. Smartly handle the popup if it appears (Waits up to 5 seconds for it)
+                boolean popupHandled = false;
+                try {
+                    Important_Info_PopUp.withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible();
+                    log.info("Important Info Pop-up detected. Handling...");
+                    CheckBox_tick.waitUntilClickable().click();
+                    Accept_Button.waitUntilClickable().click();
+                    popupHandled = true;
+                } catch (Exception e) {
+                    log.info("Important Info Pop-up did not appear. Proceeding to password...");
+                }
+
+                // 3. Explicitly wait for the password field to be ready before typing!
+                pass.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible().waitUntilClickable();
+                pass.clear();
+                pass.sendKeys(configfileReader.getDataFromConfigFile("password"));
+                submit.waitUntilClickable().click();
+
+                // 4. Handle TOTP based on the original logic (if popup didn't appear)
+                if (!popupHandled) {
+                    TotpCode.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible().waitUntilClickable();
+                    TotpCode.clear();
+                    TotpCode.sendKeys(getTOTPCode(configfileReader.getDataFromConfigFile("secretKey")));
+                    submit.waitUntilClickable().click();
+                }
+
+                // 5. Brief pause to allow the dashboard/home page to fully render before saving cookies
                 withAction().pause(Duration.ofSeconds(5)).build().perform();
-                if($(Important_Info_PopUp).isCurrentlyVisible())
-                {
-                    withAction().pause(Duration.ofSeconds(2)).build().perform();
-                    $(CheckBox_tick).click();
-                    withAction().pause(Duration.ofSeconds(2)).build().perform();
-                    $(Accept_Button).click();
-                    withAction().pause(Duration.ofSeconds(2)).build().perform();
-                    $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
-                    $(submit).click();
-                }
-                else{
-                    $(pass).sendKeys(configfileReader.getDataFromConfigFile("password"));
-                    $(submit).click();
-                    $(TotpCode).sendKeys(getTOTPCode(configfileReader.getDataFromConfigFile("secretKey")));
-                    $(submit).click();
-                }
-                withAction().pause(Duration.ofSeconds(8)).build().perform();
                 cookies.saveCookies(getDriver());
-                System.out.println("Code executed successfully.");
+
+                log.info("Login executed successfully.");
                 cookiesResult = true;
-                break;
-            } catch (NullPointerException e) {
-                System.out.println("NullPointerException caught. Retrying..." + e);
-                withAction().pause(Duration.ofSeconds(2)).build().perform();
-            } catch (Exception otherException) {
-                System.out.println("An unexpected error occurred: " + otherException.getMessage());
+                success = true; // Break the loop safely
+
+            } catch (Exception e) {
+                log.warn("Login failed on attempt " + attempts + " due to: " + e.getMessage());
+
+                // 6. Reset the page state so the next attempt starts fresh
+                if (attempts < retryCount) {
+                    log.info("Refreshing the page to retry...");
+                    getDriver().navigate().refresh();
+                    withAction().pause(Duration.ofSeconds(3)).build().perform();
+                }
             }
         }
 
+        // Fail the test entirely if all retries are exhausted
+        if (!success) {
+            org.junit.Assert.fail("Failed to login securely after " + retryCount + " attempts.");
+        }
     }
 
     private String getTOTPCode(String secretKey) {

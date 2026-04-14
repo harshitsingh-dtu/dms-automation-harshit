@@ -1,15 +1,11 @@
 @ApprovalGroupDataValidations @Regression
-@ApprovalGroup
+@ApprovalGroup @Fixed
 
 Feature: Approval group data validations through creation journey
 
-  @TC=1719
+  @TC=1719  @TC=1720
   Scenario: Create an Approval group for Doc type 4 Way Validate the displayed data of the LEIs dropdown
-    Given User is on create new approval group screen
-    And User generates unique the group name,organization name,LEI's,org type
-      | group name                          | organisation name                     | doc type | LEI's                                 | org type |
-      | Automation_Approval_Group_Test_0101 | OSTTRA INDIA SERVICES PRIVATE LIMITED | 4 Way    | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
-    Then User navigates to the organisation screen
+    Given User will reach the Organization section
     And User searches for the LEI in the search bar
       | update screen search lei              |
       | OSTTRA INDIA SERVICES PRIVATE LIMITED |
@@ -20,22 +16,6 @@ Feature: Approval group data validations through creation journey
     Then User validates that lei is online for org type PB
       | lei name                              |
       | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-
-
-  @TC=1720
-  Scenario: Create an Approval group for Doc type 4 Way Validate the displayed data of the orgType dropdown
-    Given User is on create new approval group screen
-    And User generates unique the group name,organization name,LEI's,org type
-      | group name                          | organisation name                     | doc type | LEI's                                 | org type |
-      | Automation_Approval_Group_Test_0101 | OSTTRA INDIA SERVICES PRIVATE LIMITED | 4 Way    | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
-    Then User navigates to the organisation screen
-    And User searches for the LEI in the search bar
-      | update screen search lei              |
-      | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-    And user clicks on the update button
-    And Set Doc type filter on Organisation update screen
-      | doc type |
-      | 4 Way    |
     And User validates the Org type is as same as used to create the approval group with the same lei
 
   @TC=1721
@@ -44,7 +24,7 @@ Feature: Approval group data validations through creation journey
     And User generates unique the group name,organization name,LEI's,org type
       | group name                          | organisation name | doc type | LEI's         | org type |
       | Automation_Approval_Group_Test_0101 | 3G Fund, L.P.     | 4 Way    | 3G Fund, L.P. | PB       |
-    Then user will click next button
+    Then User clicks on Next button
     And user is redirected to update approval group screen
     And User will search for the users to be added and validate no record found
       | user                          |
@@ -53,7 +33,16 @@ Feature: Approval group data validations through creation journey
     Then User validates for the Approval group name
       | group name                          |
       | Automation_Approval_Group_Test_0101 |
-    Then User will delete the approval group
+    And User selects the status
+      |Status  |
+      |Active  |
+    Then User searches for Approval group name in the search bar and validates
+      |group name                          |
+      |Automation_Approval_Group_Test_0101 |
+    Then User clicks on Delete button for approval group
+    Then Click on Yes button of popup
+    Then User validates the message
+      |Approval group deleted successfully.|
 
   @TC=1724
   Scenario: verify no of user in Approval group when user LEI Org type mapping is removed
@@ -61,7 +50,7 @@ Feature: Approval group data validations through creation journey
     And User generates unique the group name,organization name,LEI's,org type
       | group name                          | organisation name | doc type | LEI's        | org type |
       | Automation_Approval_Group_Test_0202 | BARCLAYS PLC      | 4 Way    | BARCLAYS PLC | PB       |
-    Then user will click next button
+    Then User clicks on Next button
     And user is redirected to update approval group screen
     And User will search for the users to be added and add them
       | user                          |
@@ -81,10 +70,19 @@ Feature: Approval group data validations through creation journey
     Then User clicks on Yes button
     Then User will submit the changes
     Then User navigates to Approval group screen
-    Then User validates number of users is 0 for approval group
+    And User selects the status
+      |Status  |
+      |Active  |
+    Then User searches for Approval group name in the search bar and validates
+      |group name                          |
+      |Automation_Approval_Group_Test_0202 |
+    And User validates number of users is 0 for approval group
       | group name                          |
       | Automation_Approval_Group_Test_0202 |
-    Then User will delete the approval group
+    Then User clicks on Delete button for approval group
+    Then Click on Yes button of popup
+    Then User validates the message
+      |Approval group deleted successfully.|
 
   @TC=1724_1
   Scenario: Resetting the user lei mapping

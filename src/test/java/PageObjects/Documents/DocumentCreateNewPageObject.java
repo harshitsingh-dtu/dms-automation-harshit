@@ -1201,9 +1201,11 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
     public void clickNextbtn() {
+        next_btn.withTimeoutOf(Duration.ofSeconds(15)).waitUntilClickable();
+        evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", next_btn);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        getJavascriptExecutorFacade().executeScript("arguments[0].click();", next_btn);
         withAction().pause(Duration.ofSeconds(10)).build().perform();
-        next_btn.waitUntilClickable().click();
-        withAction().pause(Duration.ofSeconds(15)).build().perform();
     }
 
     public void clickNextbtnonAuthScope() {

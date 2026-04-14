@@ -1,5 +1,5 @@
 @ApprovalGroupAndApprovalMatrix @Regression
-@ApprovalMatrix  @ApprovalGroup @Fixed
+@ApprovalMatrix @Fixed
 
 Feature: Empty Approval group and approval matrix validations
 
