@@ -153,8 +153,8 @@ public class ApprovalGroupsValidationStep extends PageObject {
     public void user_validates_the_Audit_HistoryDataRows(DataTable table) {
         Assert.assertTrue(approvalgroupPageObject.ValidateNumberofRows());
     }
-    @Then("User selects the deleted status")
-    public void user_selects_deleted_status(DataTable table) {
+    @Then("User selects the status")
+    public void user_selects_the_status(DataTable table) {
         approvalgroupPageObject.SelectDeletedStatus(table);
     }
 

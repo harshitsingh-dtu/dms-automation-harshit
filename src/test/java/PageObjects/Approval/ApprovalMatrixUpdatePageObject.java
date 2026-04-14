@@ -72,6 +72,10 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
     private WebElementFacade Sequential_radioBox;
     @FindBy(xpath = "//button[normalize-space()='Confirm']")
     private WebElementFacade Confirm_button;
+    @FindBy(xpath = "//button[normalize-space()='+ Add Parallel Column']")
+    private WebElementFacade AddNewColumnButton;
+
+
 
     private final String ACTION_ROW_DROPDOWN = "//td[normalize-space()='New Document']/following-sibling::td//input";
     private final String Clear_approval_group = "//td[normalize-space()='Edit Approval Workflow']/following-sibling::td//button[@title='Clear']";
@@ -87,13 +91,10 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
         List<WebElementFacade> existingInputs = findAll(By.xpath(rowInputsXpath));
 
         if (existingInputs.size() < targetSequence) {
-            String addButtonXpath = "//td[normalize-space()='" + action + "']/parent::tr//button[contains(@aria-label, 'Add') or contains(@title, 'Add') or .//*[local-name()='svg' and @data-testid='AddIcon']]";
-            WebElementFacade addButton = find(By.xpath(addButtonXpath));
-
             int clicksNeeded = targetSequence - existingInputs.size();
             for (int i = 0; i < clicksNeeded; i++) {
-                evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", addButton);
-                addButton.waitUntilClickable().click();
+                evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", AddNewColumnButton);
+                AddNewColumnButton.waitUntilClickable().click();
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
             }
         }

@@ -8,7 +8,7 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DF
     And User generates unique the group name,organization name,LEI's,org type
       | group name                                 | organisation name                     | doc type | LEI's                                 | org type |
       | Automation_Approval_Group_Testing_AGT1_008 | OSTTRA INDIA SERVICES PRIVATE LIMITED | DN       | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
-    Then user will click next button
+    Then User clicks on Next button
     And user is redirected to update approval group screen
     And User will search for the users to be added and add them
       | user                          |
@@ -18,7 +18,7 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DF
     And User generates unique the group name,organization name,LEI's,org type
       | group name                                 | organisation name                     | doc type | LEI's                                 | org type |
       | Automation_Approval_Group_Testing_AGT1_009 | OSTTRA INDIA SERVICES PRIVATE LIMITED | DN       | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
-    Then user will click next button
+    Then User clicks on Next button
     And user is redirected to update approval group screen
     And User will search for the users to be added and add them
       | user                          |

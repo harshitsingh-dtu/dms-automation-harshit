@@ -111,8 +111,8 @@ public class ApprovalMatrixPageObject extends PageObject {
         try {
             navigation_btn.withTimeoutOf(Duration.ofSeconds(20)).waitUntilVisible().click();
             groupstemplate_btn.withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible().click();
-            approvalMatrix_btn.withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible().click();
-            approvalMatrix_txt.withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible();
+            approvalMatrix_btn.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible().click();
+            approvalMatrix_txt.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible();
         } catch (Exception e) {
             log.error("Not able to reach the approval matrix screen --> " + e.getMessage());
             Assert.fail("Failed to navigate to Approval Matrix Listing screen: " + e.getMessage());

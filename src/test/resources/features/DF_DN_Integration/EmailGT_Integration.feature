@@ -180,7 +180,7 @@ Feature: To validate email in General Terms tab of DF synced with Dn
     And User generates unique the group name,organization name,LEI's,org type
       | group name                                 | organisation name                     | doc type | LEI's                                 | org type |
       | Automation_Approval_Group_Testing_AGT1_020 | OSTTRA INDIA SERVICES PRIVATE LIMITED | DN       | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
-    Then user will click next button
+    Then User clicks on Next button
     And user is redirected to update approval group screen
     And User will search for the users to be added and add them
       | user                          |

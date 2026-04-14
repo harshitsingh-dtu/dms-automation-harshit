@@ -7,7 +7,7 @@ Feature: Create an approval groups for the feature files
     And User fills the group name,organization name,doc type,LEI's,org type
       | group name       | organisation name                     | doc type | LEI's                                 | org type |
       | Automation_AG_01 | OSTTRA INDIA SERVICES PRIVATE LIMITED | DN       | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
-    Then user will click next button
+    Then User clicks on Next button
     And user is redirected to update approval group screen
     And User will search for the users to be added and add them
       | user                          |
@@ -20,7 +20,7 @@ Feature: Create an approval groups for the feature files
     And User fills the group name,organization name,doc type,LEI's,org type
       | group name       | organisation name                     | doc type | LEI's                                 | org type |
       | Automation_AG_02 | OSTTRA INDIA SERVICES PRIVATE LIMITED | DN       | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
-    Then user will click next button
+    Then User clicks on Next button
     And user is redirected to update approval group screen
     And User will search for the users to be added and add them
       | user                          |
@@ -32,7 +32,7 @@ Feature: Create an approval groups for the feature files
     And User fills the group name,organization name,doc type,LEI's,org type
       | group name       | organisation name                     | doc type | LEI's                                 | org type |
       | Automation_AG_03 | OSTTRA INDIA SERVICES PRIVATE LIMITED | 4 Way    | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
-    Then user will click next button
+    Then User clicks on Next button
     And user is redirected to update approval group screen
     And User will search for the users to be added and add them
       | user                          |
@@ -45,7 +45,7 @@ Feature: Create an approval groups for the feature files
     And User fills the group name,organization name,doc type,LEI's,org type
       | group name       | organisation name                     | doc type | LEI's                                 | org type |
       | Automation_AG_04 | OSTTRA INDIA SERVICES PRIVATE LIMITED | 4 Way    | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
-    Then user will click next button
+    Then User clicks on Next button
     And user is redirected to update approval group screen
     And User will search for the users to be added and add them
       | user                          |
