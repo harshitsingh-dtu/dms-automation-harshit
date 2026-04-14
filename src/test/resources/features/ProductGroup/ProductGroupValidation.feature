@@ -1,4 +1,4 @@
-@productgroup @ProductGroupValidation
+@productgroup @ProductGroupValidation @Fixed
 @Regression
 Feature: Workflow for Product Group Validation
 
