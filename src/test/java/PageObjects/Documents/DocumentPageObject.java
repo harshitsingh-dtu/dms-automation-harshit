@@ -109,7 +109,7 @@ public class DocumentPageObject extends PageObject {
     @FindBy(xpath = "//button//img[@alt='Download']")
     private WebElementFacade documentdownload_btn;
     @FindBy(xpath = "//button[@aria-label='Delete']//img[@alt='Delete']")
-    private WebElementFacade Documentdelete_btn;
+    private List<WebElementFacade> Documentdelete_btn;
     @FindBy(xpath = "//div[@class='download-container']")
     private WebElementFacade dashboardDownload_btn;
 

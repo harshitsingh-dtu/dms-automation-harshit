@@ -120,13 +120,32 @@ public class ApprovalMatrixCreatePageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     public void remove_approval_group(DataTable table){
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-            withAction().pause(Duration.ofSeconds(5)).build().perform();
-            String document_action=dataTable.get("Document Action");
-            String sequence=dataTable.get("Approval Sequence");
-            withAction().moveToElement(find(By.xpath("(//td[text()='"+document_action+"']//parent::tr//button[@title='Clear'])["+sequence+"]"))).click().pause(Duration.ofSeconds(4)).build().perform();
+        Map<String, String> data = table.asMaps(String.class, String.class).get(0);
+        String documentAction = data.get("Document Action");
+        String sequence = data.get("Approval Sequence");
+        String inputFieldXpath = String.format("(//td[normalize-space()='%s']/parent::tr//input)[%s]", documentAction, sequence);
+        String clearBtnXpath = String.format("(//td[normalize-space()='%s']/parent::tr//button[@title='Clear'])[%s]", documentAction, sequence);
 
+        WebElementFacade inputField = find(By.xpath(inputFieldXpath));
+        try {
+            inputField.withTimeoutOf(Duration.ofSeconds(10)).waitUntilPresent();
+            evaluateJavascript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", inputField);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            withAction().moveToElement(inputField).pause(Duration.ofMillis(500)).build().perform();
+
+            WebElementFacade clearButton = find(By.xpath(clearBtnXpath));
+
+            if (clearButton.isCurrentlyVisible()) {
+                evaluateJavascript("arguments[0].click();", clearButton.getElement());
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+                log.info("Successfully cleared approval group for action: '{}' at sequence: {}", documentAction, sequence);
+            } else {
+                log.warn("Clear button not visible for action: '{}'. Attempting to clear input field directly.", documentAction);
+                inputField.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+            }
+        } catch (Exception e) {
+            log.error("Failed to remove approval group for action: '{}'. Error: {}", documentAction, e.getMessage());
+            Assert.fail("Could not remove the approval group value from the matrix.");
+        }
     }
 }

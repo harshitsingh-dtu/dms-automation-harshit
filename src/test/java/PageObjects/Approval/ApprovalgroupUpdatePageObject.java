@@ -118,13 +118,15 @@ public class ApprovalgroupUpdatePageObject extends PageObject {
 
     public void submitchanges()  {
         try {
-            if (submit_btn.isClickable()){
-            withAction().moveToElement(submit_btn).click().pause(Duration.ofSeconds(5)).build().perform();}
-        }catch (Exception e){
-            log.error("Unable to submit the changes-->"+e);
-            Assert.fail();
+            submit_btn.withTimeoutOf(Duration.ofSeconds(15)).waitUntilClickable();
+            evaluateJavascript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", submit_btn);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            evaluateJavascript("arguments[0].click();", submit_btn.getElement());
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+        } catch (Exception e) {
+            log.error("Unable to submit the changes-->" + e.getMessage());
+            Assert.fail("Failed to click submit button: " + e.getMessage());
         }
-
     }
 
     public void searchUsersAndValidateNoRecordFound(DataTable users) {

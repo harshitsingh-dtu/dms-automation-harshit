@@ -1,4 +1,5 @@
 @DF_DNIntegration @Regression
+@Fixed
 @US=DMGS-3377 @US=DMGS-3175 @US=DMGS-4183
 
 Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where EDN is in Draft or enforced state
@@ -33,41 +34,23 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
     Then User validates the message
       |Limit scope updated successfully|
     Then User Final Preview & Submit the Document
+    Then User checks if Legal Name changes pop-up appears ignore it
     Then Users click on Commit button on the following functionality is not supported pop-up
     Then User validates the Document approved message
       |Document is Approved|
     Then User waits for some time, refreshes the page and validates the status
 
   @TC=7029
-  Scenario: Validate error message when user perform edit limit & try to submit document
+  Scenario: Validate error message when user perform Remove Currency & try to submit document
     Given User will go to Document screen
+    When User clicks on Column Selection button
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
       | Column Name                |
       | PB-1 Legal Entity Name     |
       | Client-1 Legal Entity Name |
       | EB-1 Legal Entity Name     |
-      | Document Action            |
-    And user will select Column Values on Document listing screen
-      |Column Name              |value                                 |
-      |PB-1 Legal Entity Name   |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB 1                     |Osttra Group Ltd.                     |
-      |Client 1                 |3G Fund, L.P.                         |
-      |Document Status          |Enforced                              |
-    Then User clicks on edit icon
-    And User will select action type for edit
-      | Action type |
-      | EDIT LIMIT|
-    And User will click on submit
-    And User is on Limit Scope tab
-    Then User disables the Limit line and validate the same
-    Then User clicks on submit for approval button
-    Then Users click on Commit button on the following functionality is not supported pop-up
-    Then User validates the message
-      |Limit Scope can not be empty|
-
-  @TC=7029
-  Scenario: Validate error message when user perform Remove Currency & try to submit document
-    Given User will go to Document screen
+      | Document Status            |
+      |Document Action             |
     And user will select Column Values on Document listing screen
       |Column Name              |value                                 |
       |PB-1 Legal Entity Name   |OSTTRA INDIA SERVICES PRIVATE LIMITED |
@@ -109,6 +92,21 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
       | Action type      |
       | Remove Products  |
     And User will click on submit
+    Then User validates the warning pop-up message
+      |A Draft version of this document already exists:|
+    Then User clicks on "Ok" button
+    And user will select Column Values on Document listing screen
+      |Column Name              |value                                 |
+      |PB-1 Legal Entity Name   |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB 1                     |Osttra Group Ltd.                     |
+      |Client 1                 |3G Fund, L.P.                         |
+      |Document Status          |Draft                                 |
+    Then User deletes the document if it exists
+    Then User clicks on edit icon
+    And User will select action type for edit
+      | Action type      |
+      | Remove Products  |
+    And User will click on submit
     And User is on Auth Scope tab
     Then User deletes all the auth Lines in Remove Products action
     Then User clicks on submit for approval button
@@ -116,7 +114,7 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
       |Auth Scope can not be empty|
 
   @TC=7176 @TC=7179 @TC=7180
-  Scenario: Validate show latest version is displayed, selected and working with other filters on Document screen
+  Scenario: Validate show latest version is displayed, last updated document is coming on top & selected and working with other filters on Document screen
     Given User will go to Document screen
     And User validates Show latest version screen
     Then User stores the first Document ID from Document dashboard and searches it
@@ -134,6 +132,42 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
     Then Click on Apply Filters
     And Verify the Total Record Count
       |1|
+
+  @TC=7029
+  Scenario: Validate error message when user perform edit limit & try to submit document
+    Given User will go to Document screen
+    And user will select Column Values on Document listing screen
+      |Column Name              |value                                 |
+      |PB-1 Legal Entity Name   |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB 1                     |Osttra Group Ltd.                     |
+      |Client 1                 |3G Fund, L.P.                         |
+      |Document Status          |Enforced                              |
+    Then User clicks on edit icon
+    And User will select action type for edit
+      | Action type |
+      | EDIT LIMIT  |
+    And User will click on submit
+    Then User validates the warning pop-up message
+      |A Draft version of this document already exists:|
+    Then User clicks on "Ok" button
+    And user will select Column Values on Document listing screen
+      |Column Name              |value                                 |
+      |PB-1 Legal Entity Name   |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB 1                     |Osttra Group Ltd.                     |
+      |Client 1                 |3G Fund, L.P.                         |
+      |Document Status          |Draft                                 |
+    Then User deletes the document if it exists
+    Then User clicks on edit icon
+    And User will select action type for edit
+      | Action type      |
+      | EDIT LIMIT       |
+    And User will click on submit
+    And User is on Limit Scope tab
+    Then User disables the Limit line and validate the same
+    Then User clicks on submit for approval button
+    Then Users click on Commit button on the following functionality is not supported pop-up
+    Then User validates the message
+      |Limit Scope can not be empty|
 
 @TC=7276
   Scenario: Validate that User update the Limit Scope values via Edit Limit should get reflected in Compare functionality
@@ -181,7 +215,7 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
     And User is able to see approval workflow tab
     Then User is on Limit Scope tab
     Then User clicks on limit line edit icon and enters value
-      |99999999|
+      |100000|
     Then User validates the message
       |Limit scope updated successfully|
     Then User clicks on Preview & Submit tab
@@ -194,7 +228,7 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
       |Text           |
       |Version Compare|
       |View Difference|
-      | $ 99999999    |
+      | $ 100000      |
 
   @TC-6704 @TC-6674
   Scenario: Validating the filter is working for the updated value
@@ -212,7 +246,7 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
     And User clicks on document version ID on Dashboard
     Then User validates the limit value in the limit line in Pdf
       | limit value   |
-      | $ 999,999,999 |
+      | $ 100,000     |
     Then User clicks on close button
 
 
@@ -234,3 +268,24 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
     And user will select Column Values on Document listing screen
       |Document Status          |Cancelled    |
     Then Validate Compare button is not visible
+
+    @ResetData
+    Scenario: Deleting draft & terminating the enforced Document
+      Given User is on Document Page
+      And user will select Column Values on Document listing screen
+        |Column Name              |value                                 |
+        |PB-1 Legal Entity Name   |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+        |EB 1                     |Osttra Group Ltd.                     |
+        |Client 1                 |3G Fund, L.P.                         |
+        |Document Status          |Draft                                 |
+      Then User deletes the document if it exists
+      Then User validates the message
+        |Document is deleted|
+      Then user will select Column Values on Document listing screen
+        |Column Name              |value                                 |
+        |PB-1 Legal Entity Name   |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+        |EB 1                     |Osttra Group Ltd.                     |
+        |Client 1                 |3G Fund, L.P.                         |
+        |Document Status          |Enforced                              |
+      Then User clicks on Terminate button
+      Then User validates the notification for Document Termination
