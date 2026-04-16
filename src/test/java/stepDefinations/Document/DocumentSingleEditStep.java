@@ -13,6 +13,7 @@ import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
@@ -95,7 +96,10 @@ public class DocumentSingleEditStep extends PageObject {
     public void user_is_able_to_verify_the_current_status_of_the_document() {
         if(documentPageObject.getDN_Document().isVisible())
         {
-            documentPageObject.getDocumentdelete_btn().click();
+            for (WebElement btn : documentPageObject.getDocumentdelete_btn()) {
+                btn.click();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+            }
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             documentPageObject.getYES_Btn_confirm_delete_document().waitUntilVisible().click();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
@@ -110,7 +114,10 @@ public class DocumentSingleEditStep extends PageObject {
     public void user_is_able_to_verify_the_current_status_of_the_4Way_document() {
         if(documentPageObject.getWay_Document().isVisible())
         {
-            documentPageObject.getDocumentdelete_btn().click();
+            for (WebElement btn : documentPageObject.getDocumentdelete_btn()) {
+                btn.click();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+            }
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             documentPageObject.getYES_Btn_confirm_delete_document().waitUntilVisible().click();
             withAction().pause(Duration.ofSeconds(2)).build().perform();

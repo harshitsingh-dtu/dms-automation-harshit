@@ -6,6 +6,7 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
+import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
 import org.openqa.selenium.By;
 
@@ -18,8 +19,11 @@ public class QueryBuilderColumnsStep extends PageObject {
     QueryBuilderColumnsPageObject queryBuilderColumnsPageObject;
     @When("User clicks on Column Selection button")
     public void user_is_able_to_select_columns_selections() {
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
-        queryBuilderColumnsPageObject.getColumnsSelection_btn().click();
+        WebElementFacade columnsBtn = queryBuilderColumnsPageObject.getColumnsSelection_btn();
+        columnsBtn.withTimeoutOf(Duration.ofSeconds(7)).waitUntilClickable();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", columnsBtn);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        getJavascriptExecutorFacade().executeScript("arguments[0].click();", columnsBtn);
     }
 
     @Then("Delete or Terminate all the relatable documents")

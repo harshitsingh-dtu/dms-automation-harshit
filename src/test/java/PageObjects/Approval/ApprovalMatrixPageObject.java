@@ -46,7 +46,7 @@ public class ApprovalMatrixPageObject extends PageObject {
     @FindBy(xpath = "//input[@placeholder='Select Doc Type']")
     private WebElementFacade selectDocType;
 
-    @FindBy(xpath = "//div[@class='title']")
+    @FindBy(xpath = "//*[contains(translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'approval matrix')]")
     private WebElementFacade approvalMatrix_txt;
 
     @FindBy(xpath = "//th[1]")

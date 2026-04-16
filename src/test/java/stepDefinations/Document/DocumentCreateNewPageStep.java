@@ -1762,4 +1762,16 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(4)).build().perform();
         documentCreateNewPageObject.compareDocumentVersions(table);
     }
+    @Then("User checks if Legal Name changes pop-up appears ignore it")
+    public void ignoreLegalNameChangesPop_up() {
+        documentCreateNewPageObject.ignoreLegalNameChangePopupIfPresent();
+    }
+    @Then("User validates the warning pop-up message")
+    public void user_validates_the_warning_pop_up_message(DataTable dataTable) {
+        Assert.assertTrue(documentCreateNewPageObject.validateWarningPopupMessage(dataTable));
+    }
+    @Then("User clicks on {string} button")
+    public void user_clicks_on_dynamic_button(String buttonName) {
+        documentCreateNewPageObject.clickOnDynamicButton(buttonName);
+    }
 }
