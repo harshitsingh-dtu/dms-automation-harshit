@@ -94,7 +94,8 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
             int clicksNeeded = targetSequence - existingInputs.size();
             for (int i = 0; i < clicksNeeded; i++) {
                 evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", AddNewColumnButton);
-                AddNewColumnButton.waitUntilClickable().click();
+                AddNewColumnButton.waitUntilVisible();
+                evaluateJavascript("arguments[0].click();", AddNewColumnButton);
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
             }
         }
@@ -127,10 +128,12 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
             HashMap<String, String> dataTable = Maps.newHashMap(rowData);
             WebElement DocumentAction = getDriver().findElement(By.xpath("//*[text()='" + dataTable.get("Document Action") + "']"));
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentAction);
-            DocumentAction.click();
+            evaluateJavascript("arguments[0].click();", DocumentAction);
             WebElement DocumentAction_DropDown = getDriver().findElement(By.xpath("(//*[text()='" + dataTable.get("Document Action") + "']//..//input)[" + dataTable.get("Approval Sequence") + "]"));
             DocumentAction_DropDown.isDisplayed();
-            act.moveToElement(DocumentAction_DropDown).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("approval groups")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentAction_DropDown);
+            evaluateJavascript("arguments[0].click();", DocumentAction_DropDown);
+            act.pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("approval groups")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             System.out.println("Completed action for: " + dataTable.get("approval groups"));
         }
@@ -145,13 +148,13 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
             String inputXpath = "//table[@class='matrix-table']/tbody/tr/td[text()='" + actionLabel + "']/..//input";
             WebElement inputField = getDriver().findElement(By.xpath(inputXpath));
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", inputField);
-            inputField.click();
+            evaluateJavascript("arguments[0].click();", inputField);
             String popperXpath = "//div[@role='presentation' and contains(@class, 'MuiAutocomplete-popper')]";
             waitFor(ExpectedConditions.visibilityOfElementLocated(By.xpath(popperXpath)));
             List<WebElement> options = getDriver().findElements(By.xpath(popperXpath + "//li[@role='option']"));
             if (!options.isEmpty()) {
                 WebElement lastOption = options.get(options.size() - 1);
-                lastOption.click();
+                evaluateJavascript("arguments[0].click();", lastOption);
                 System.out.println("Selected last option for: " + actionLabel);
             } else {
                 System.out.println("No options found in the dropdown!");
@@ -190,12 +193,12 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
         );
         getJavascriptExecutorFacade()
                 .executeScript("arguments[0].scrollIntoView({ block: 'center' });", documentActionElement);
-        documentActionElement.click();
+        evaluateJavascript("arguments[0].click();", documentActionElement);
         WebElement approvalDropdown = getDriver().findElement(
                 By.xpath("(//*[text()='" + dataTable.get("Document Action") + "']//..//input)["
                         + dataTable.get("Approval Sequence") + "]")
         );
-        approvalDropdown.click();
+        evaluateJavascript("arguments[0].click();", approvalDropdown);
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         List<WebElement> approvalGroupElements = getDriver().findElements(
                 By.xpath("//li[normalize-space()='" + dataTable.get("approval groups") + "']")

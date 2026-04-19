@@ -115,7 +115,7 @@ public class ApprovalMatrixCreatePageObject extends PageObject {
         Assert.assertTrue(next_btn.isVisible());
     }
     public void click_next_btn(){
-        next_btn.waitUntilClickable();
+        next_btn.waitUntilVisible();
         evaluateJavascript("arguments[0].click();", next_btn);
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }

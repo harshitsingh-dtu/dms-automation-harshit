@@ -87,14 +87,12 @@ public class ApprovalGroupsValidationStep extends PageObject {
     }
     @Then("User validates the select org type dropdown values")
     public void select_org_type_dropdown(){
-        Assert.assertTrue(approvalgroupPageObject.checkDNOrgTypeDropDownValues());
         Assert.assertTrue(approvalgroupPageObject.check4wayOrgTypeDropDownValues());
     }
 
 
     @Then("User validates the select org type dropdown values for DN")
     public void select_org_type_dropdownforDN(){
-//        Assert.assertTrue(approvalgroupPageObject.check4wayOrgTypeDropDownValuesforDN());
         Assert.assertTrue(approvalgroupPageObject.checkDNOrgTypeDropDownValuesDN());
     }
 

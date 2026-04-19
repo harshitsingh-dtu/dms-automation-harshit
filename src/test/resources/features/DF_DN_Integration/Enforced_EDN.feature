@@ -1,5 +1,5 @@
 @DF_DNIntegration @Regression
-@Fixed
+@Enforced_EDN @Fixed
 @US=DMGS-3377 @US=DMGS-3175 @US=DMGS-4183
 
 Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where EDN is in Draft or enforced state
@@ -50,13 +50,13 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
       | Client-1 Legal Entity Name |
       | EB-1 Legal Entity Name     |
       | Document Status            |
-      |Document Action             |
+      | Document Action            |
     And user will select Column Values on Document listing screen
-      |Column Name              |value                                 |
-      |PB-1 Legal Entity Name   |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB 1                     |Osttra Group Ltd.                     |
-      |Client 1                 |3G Fund, L.P.                         |
-      |Document Status          |Enforced                              |
+      |Column Name                    |value                                 |
+      |PB-1 Legal Entity Name         |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB-1 Legal Entity Name         |Osttra Group Ltd.                     |
+      |Client-1 Legal Entity Name     |3G Fund, L.P.                         |
+      |Document Status                |Enforced                              |
     Then User clicks on edit icon
     And User will select action type for edit
       | Action type      |
@@ -82,11 +82,11 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
   Scenario: Validate error message when user perform Remove Products & try to submit document
     Given User will go to Document screen
     And user will select Column Values on Document listing screen
-      |Column Name              |value                                 |
-      |PB-1 Legal Entity Name   |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB 1                     |Osttra Group Ltd.                     |
-      |Client 1                 |3G Fund, L.P.                         |
-      |Document Status          |Enforced                              |
+      |Column Name                  |value                                 |
+      |PB-1 Legal Entity Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB-1 Legal Entity Name       |Osttra Group Ltd.                     |
+      |Client-1 Legal Entity Name   |3G Fund, L.P.                         |
+      |Document Status              |Enforced                              |
     Then User clicks on edit icon
     And User will select action type for edit
       | Action type      |
@@ -96,11 +96,11 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
       |A Draft version of this document already exists:|
     Then User clicks on "Ok" button
     And user will select Column Values on Document listing screen
-      |Column Name              |value                                 |
-      |PB-1 Legal Entity Name   |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB 1                     |Osttra Group Ltd.                     |
-      |Client 1                 |3G Fund, L.P.                         |
-      |Document Status          |Draft                                 |
+      |Column Name                  |value                                 |
+      |PB-1 Legal Entity Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB-1 Legal Entity Name       |Osttra Group Ltd.                     |
+      |Client-1 Legal Entity Name   |3G Fund, L.P.                         |
+      |Document Status              |Draft                                 |
     Then User deletes the document if it exists
     Then User clicks on edit icon
     And User will select action type for edit
@@ -137,11 +137,11 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
   Scenario: Validate error message when user perform edit limit & try to submit document
     Given User will go to Document screen
     And user will select Column Values on Document listing screen
-      |Column Name              |value                                 |
-      |PB-1 Legal Entity Name   |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB 1                     |Osttra Group Ltd.                     |
-      |Client 1                 |3G Fund, L.P.                         |
-      |Document Status          |Enforced                              |
+      |Column Name                  |value                                 |
+      |PB-1 Legal Entity Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB-1 Legal Entity Name       |Osttra Group Ltd.                     |
+      |Client-1 Legal Entity Name   |3G Fund, L.P.                         |
+      |Document Status              |Enforced                              |
     Then User clicks on edit icon
     And User will select action type for edit
       | Action type |
@@ -151,11 +151,11 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
       |A Draft version of this document already exists:|
     Then User clicks on "Ok" button
     And user will select Column Values on Document listing screen
-      |Column Name              |value                                 |
-      |PB-1 Legal Entity Name   |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB 1                     |Osttra Group Ltd.                     |
-      |Client 1                 |3G Fund, L.P.                         |
-      |Document Status          |Draft                                 |
+      |Column Name                  |value                                 |
+      |PB-1 Legal Entity Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB-1 Legal Entity Name       |Osttra Group Ltd.                     |
+      |Client-1 Legal Entity Name   |3G Fund, L.P.                         |
+      |Document Status              |Draft                                 |
     Then User deletes the document if it exists
     Then User clicks on edit icon
     And User will select action type for edit
@@ -173,12 +173,11 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
   Scenario: Validate that User update the Limit Scope values via Edit Limit should get reflected in Compare functionality
     Given User will go to Document screen
     And user will select Column Values on Document listing screen
-      |Column Name              |value                                 |
-      |PB-1 Legal Entity Name   |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB 1                     |Osttra Group Ltd.                     |
-      |Client 1                 |3G Fund, L.P.                         |
-      |Document Status          |Draft                                 |
-      |Document Action          |Edit Limit                            |
+      |Column Name                  |value                                 |
+      |PB-1 Legal Entity Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB-1 Legal Entity Name       |Osttra Group Ltd.                     |
+      |Client-1 Legal Entity Name   |3G Fund, L.P.                         |
+      |Document Action              |Edit Limit                            |
     Then User clicks on edit icon
     Then User enters limit value on Edit limit screen
       |Limit Value|
@@ -202,11 +201,11 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
   Scenario: Validate that User update the Limit Scope values via Edit Limit should get reflected in Compare functionality
     Given User will go to Document screen
     And user will select Column Values on Document listing screen
-      |Column Name              |value                                 |
-      |PB-1 Legal Entity Name   |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB 1                     |Osttra Group Ltd.                     |
-      |Client 1                 |3G Fund, L.P.                         |
-      |Document Status          |Enforced                              |
+      |Column Name                  |value                                 |
+      |PB-1 Legal Entity Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB-1 Legal Entity Name       |Osttra Group Ltd.                     |
+      |Client-1 Legal Entity Name   |3G Fund, L.P.                         |
+      |Document Status              |Enforced                              |
     Then User clicks on edit icon
     And User will select action type for edit
       | Action type      |
@@ -249,7 +248,6 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
       | $ 100,000     |
     Then User clicks on close button
 
-
   @TC=7280
   Scenario:Validate that compare button is Not available for Enforced,Cancelled & Terminated button
     Given User will go to Document screen
@@ -273,19 +271,19 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
     Scenario: Deleting draft & terminating the enforced Document
       Given User is on Document Page
       And user will select Column Values on Document listing screen
-        |Column Name              |value                                 |
-        |PB-1 Legal Entity Name   |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-        |EB 1                     |Osttra Group Ltd.                     |
-        |Client 1                 |3G Fund, L.P.                         |
-        |Document Status          |Draft                                 |
+        |Column Name                  |value                                 |
+        |PB-1 Legal Entity Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+        |EB-1 Legal Entity Name       |Osttra Group Ltd.                     |
+        |Client-1 Legal Entity Name   |3G Fund, L.P.                         |
+        |Document Status              |Draft                                 |
       Then User deletes the document if it exists
       Then User validates the message
         |Document is deleted|
       Then user will select Column Values on Document listing screen
-        |Column Name              |value                                 |
-        |PB-1 Legal Entity Name   |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-        |EB 1                     |Osttra Group Ltd.                     |
-        |Client 1                 |3G Fund, L.P.                         |
-        |Document Status          |Enforced                              |
+        |Column Name                  |value                                 |
+        |PB-1 Legal Entity Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+        |EB-1 Legal Entity Name       |Osttra Group Ltd.                     |
+        |Client-1 Legal Entity Name   |3G Fund, L.P.                         |
+        |Document Status              |Enforced                              |
       Then User clicks on Terminate button
       Then User validates the notification for Document Termination

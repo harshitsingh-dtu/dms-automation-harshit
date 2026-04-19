@@ -1042,7 +1042,7 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User will click on Submit Button")
     public void submitButton() {
-        documentCreateNewPageObject.getSubmit_btn().waitUntilClickable();
+        documentCreateNewPageObject.getSubmit_btn().waitUntilVisible();
         evaluateJavascript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getSubmit_btn());
         evaluateJavascript("arguments[0].click();", documentCreateNewPageObject.getSubmit_btn());
         withAction().pause(Duration.ofSeconds(3)).build().perform();

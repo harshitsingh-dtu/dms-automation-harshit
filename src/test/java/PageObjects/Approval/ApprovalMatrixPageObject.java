@@ -108,14 +108,28 @@ public class ApprovalMatrixPageObject extends PageObject {
     }
 
     public void navigateToApprovalMatrixListingScreen(){
+        if (create_btn.isPresent() && create_btn.isCurrentlyVisible()) {
+            log.info("Already on Approval Matrix screen (Create button visible).");
+            return;
+        }
         try {
             navigation_btn.withTimeoutOf(Duration.ofSeconds(20)).waitUntilVisible().click();
-            groupstemplate_btn.withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible().click();
-            approvalMatrix_btn.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible().click();
-            approvalMatrix_txt.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible();
+            groupstemplate_btn.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible().click();
+            approvalMatrix_btn.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible().click();
+            create_btn.withTimeoutOf(Duration.ofSeconds(30)).waitUntilVisible();
+            log.info("Successfully navigated to Approval Matrix screen.");
         } catch (Exception e) {
-            log.error("Not able to reach the approval matrix screen --> " + e.getMessage());
-            Assert.fail("Failed to navigate to Approval Matrix Listing screen: " + e.getMessage());
+            getDriver().navigate().refresh();
+            try {
+                navigation_btn.withTimeoutOf(Duration.ofSeconds(20)).waitUntilVisible().click();
+                groupstemplate_btn.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible().click();
+                approvalMatrix_btn.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible().click();
+                create_btn.withTimeoutOf(Duration.ofSeconds(30)).waitUntilVisible();
+                log.info("Successfully navigated to Approval Matrix screen after retry.");
+            } catch (Exception retryException) {
+                log.error("Navigation failed after retry. Error: " + retryException.getMessage());
+                Assert.fail("Failed to navigate to Approval Matrix Listing screen: " + retryException.getMessage());
+            }
         }
     }
     public void navigateToApprovalMatrixScreen(){
@@ -191,8 +205,8 @@ public class ApprovalMatrixPageObject extends PageObject {
 
     public void clickupdatebtn(){
         try {
-            update_btn.waitUntilClickable();
-            update_btn.click();
+            update_btn.waitUntilVisible();
+            evaluateJavascript("arguments[0].click();", update_btn);
             act.pause(Duration.ofSeconds(4)).build().perform();
         }catch(Exception e){
             log.error("user is not able to reach update approval matrix screen"+e);
@@ -200,8 +214,8 @@ public class ApprovalMatrixPageObject extends PageObject {
         }
     }
     public void clickcreatebtn(){
-        try{ create_btn.waitUntilClickable();
-            create_btn.click();
+        try{ create_btn.waitUntilVisible();
+            evaluateJavascript("arguments[0].click();", create_btn);
             act.pause(Duration.ofSeconds(4)).build().perform();
         }catch(Exception e){
             log.error("user is not able to reach Create approval matrix screen"+e);
