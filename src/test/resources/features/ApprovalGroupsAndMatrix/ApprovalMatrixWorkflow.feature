@@ -28,7 +28,6 @@ Feature: Validation workflows for Approval matrix listing page
   @TC-1898
   Scenario: Validate Org type filter on Approval Matrix Listing screen
     Given user is on approval matrix listing screen
-    Then User validates the select org type dropdown values
     Then User will select the Org type on Approval Listing screen
       |Org Type|
       |PB  |
@@ -43,7 +42,7 @@ Feature: Validation workflows for Approval matrix listing page
       |OSTTRA INDIA SERVICES PRIVATE LIMITED           |OSTTRA INDIA SERVICES PRIVATE LIMITED     |PB             |4 Way          |
     Then User validates the select org type dropdown values
 
-# Failing due to bug
+# Failing due to bug https://osttra.atlassian.net/browse/DMGS-8697
   @TC-1665
   Scenario: Validate org type dropdown data when doc type- DN
     Given User is on the create approval matrix screen

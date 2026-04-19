@@ -28,7 +28,7 @@ Feature: Workflow for Approval Groups Validation
       |group name|
       |Automation_OT_ApprovalGroup_DN_Osttra|
 
-  #failing due to bug
+  # Failing due to bug https://osttra.atlassian.net/browse/DMGS-8697
   @TC-1895
   Scenario:Validate Org type filter on Approval Group Listing screen
     Given User is on Approval group screen

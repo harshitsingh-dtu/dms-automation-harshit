@@ -1,4 +1,5 @@
 @DF_DNIntegration @Regression
+@Fixed @Limit_AuthScope_withEnforced_EDN
 @US=DMGS-3806 @US=DMGS-3815
 
 Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where EDN is in Draft or enforced state
@@ -9,8 +10,8 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name         |value                                 |
-      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB Name             |3G Fund, L.P.                         |
+      |PB Legal Entity Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB Legal Entity Name             |3G Fund, L.P.                         |
       |Lifecycle status    |Approved                              |
     Then User clicks on edit icon
     And User will select acting as LEIs for edit
@@ -40,8 +41,8 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
     And User clicks on Add Auth Line
     Then User clicks on Next button
     Then User deletes the limit Lines in DF
-#      | Calculation Type|Netting Type | Bullion trades| Delta |Product Family |
-#      | NOP             |Greater L/S  | Exclude Metals|  NO   | Cash          |
+      | Calculation Type|Netting Type | Bullion trades| Delta |Product Family |
+      | NOP             |Greater L/S  | Exclude Metals|  NO   | Cash          |
     * User will input Calculation Type
       | Calculation Type |
       | NOP              |
@@ -59,7 +60,7 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
     Then User clicks on Add Limit button
     And User clicks on Next button
     Then User Final Preview & Submit the Document
-#    Then User clicks on ignore button for name change
+    Then User clicks on ignore button for name change
     Then User validates Scope change Preview tab is visible
     Then User validates Auth Scope tab should be disabled in Scope Change Preview tab
     Then User clicks on Limit Scope in Scope Change Preview Tab
@@ -74,8 +75,8 @@ Scenario: User validates adding new Limit & Auth lines should update Draft & App
   Given User is on Document Framework Page
   And user will select Column Values on Document Framework screen
     |Column Name         |value                                 |
-    |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-    |EB Name             |3G Fund, L.P.                         |
+    |PB Legal Entity Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+    |EB Legal Entity Name             |3G Fund, L.P.                         |
     |Lifecycle status    |Approved                              |
   And User navigates to Associated Doc Count Column
   And User click on Associated Doc Count
@@ -136,8 +137,8 @@ Scenario: User validates that deleting an existing limit line should NOT create 
   Given User is on Document Framework Page
   And user will select Column Values on Document Framework screen
     |Column Name         |value                                 |
-    |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-    |EB Name             |3G Fund, L.P.                         |
+    |PB Legal Entity Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+    |EB Legal Entity Name             |3G Fund, L.P.                         |
     |Lifecycle status    |Approved                              |
   Then User clicks on edit icon
   And User will select acting as LEIs for edit
@@ -167,8 +168,8 @@ Scenario: User validates deleting the auth/limit line should show Enforced DN in
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name         |value                                 |
-      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB Name             |3G Fund, L.P.                         |
+      |PB Legal Entity Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB Legal Entity Name             |3G Fund, L.P.                         |
       |Lifecycle status    |Approved                              |
     And User navigates to Associated Doc Count Column
     And User click on Associated Doc Count
@@ -228,8 +229,8 @@ Scenario: User validates deleting the auth/limit line should show Enforced DN in
     Given User is on Document Framework Page
     And user will validates the document data coming on the top
       |Column Name         |value                                 |
-      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB Name             |3G Fund, L.P.                         |
+      |PB Legal Entity Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB Legal Entity Name             |3G Fund, L.P.                         |
       |Lifecycle status    |Approved                              |
     Then User clicks on All documents in side menu
     And user will select Column Values on Document listing screen
@@ -253,8 +254,8 @@ Scenario: User validates deleting the auth/limit line should show Enforced DN in
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name         |value                                 |
-      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB Name             |3G Fund, L.P.                         |
+      |PB Legal Entity Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB Legal Entity Name             |3G Fund, L.P.                         |
       |Lifecycle status    |Approved                              |
     And User navigates to Associated Doc Count Column
     And User click on Associated Doc Count

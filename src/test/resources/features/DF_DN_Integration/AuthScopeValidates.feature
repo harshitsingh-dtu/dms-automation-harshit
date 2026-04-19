@@ -39,7 +39,6 @@ Feature: Edit/Copy/Delete Auth Lines in an EDN
 @TC=6864 @TC=6865 @TC=6869 @TC=6989 @TC=6988 @TC=6977 @TC=7284 @TC=7026 @TC=7033
   Scenario: Validate that User is able to edit the copied Auth Line in EDN
     Given User is on the all document screen
-    And User clicks on Column Selection button
     And user will select Column Values on Document listing screen
       |Column Name                   |value               |
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
@@ -83,7 +82,6 @@ Feature: Edit/Copy/Delete Auth Lines in an EDN
   @TC=6978 @TC=6980 @TC=6981
   Scenario: Validate that User validates the Deliverable & Non-Deliverable messages
     Given User is on the all document screen
-    And User clicks on Column Selection button
     And user will select Column Values on Document listing screen
       |Column Name                   |value               |
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |

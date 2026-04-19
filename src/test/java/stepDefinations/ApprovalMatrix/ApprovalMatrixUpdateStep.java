@@ -90,14 +90,14 @@ public class ApprovalMatrixUpdateStep extends PageObject {
 
     @And("user will click on Submit button of confirmation pop-up")
     public void confirmation_Submit_popUp() {
-        approvalMatrixUpdatePageObject.getConfirmation_submit_btn().click();
+        evaluateJavascript("arguments[0].click();", approvalMatrixUpdatePageObject.getConfirmation_submit_btn());
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     @And("User validates for the updated Approval group name in Approval matrix")
     public void user_validates_the_approval_GroupName(String ApprovalGroupName) {
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", approvalMatrixUpdatePageObject.getApprovalGroupName());
         withAction().pause(Duration.ofSeconds(1)).build().perform();
-        approvalMatrixUpdatePageObject.getApprovalGroupName().click();
+        evaluateJavascript("arguments[0].click();", approvalMatrixUpdatePageObject.getApprovalGroupName());
         approvalMatrixUpdatePageObject.getApprovalGroupName().sendKeys(Keys.BACK_SPACE,ApprovalGroupName);
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertEquals(ApprovalGroupName,approvalMatrixUpdatePageObject.getDropDownList().getText());
@@ -109,7 +109,7 @@ public class ApprovalMatrixUpdateStep extends PageObject {
 
     @And("user will click on Apply All button")
     public void userWillClickOnApplyAllButton() {
-        approvalMatrixUpdatePageObject.getApply_all_button().click();
+        evaluateJavascript("arguments[0].click();", approvalMatrixUpdatePageObject.getApply_all_button());
 
     }
 
@@ -126,15 +126,14 @@ public class ApprovalMatrixUpdateStep extends PageObject {
     @And("user click on Sequential checkbox")
     public void userClickOnSequentialCheckbox() {
         approvalMatrixUpdatePageObject.getSequential_radioBox().waitUntilPresent();
-        approvalMatrixUpdatePageObject.getSequential_radioBox().click();
+        evaluateJavascript("arguments[0].click();", approvalMatrixUpdatePageObject.getSequential_radioBox());
     }
 
     @And("User click on confirm button")
     public void userClickOnConfirmButton() {
         Assert.assertTrue(approvalMatrixUpdatePageObject.getConfirm_button().waitUntilVisible().isVisible());
-        approvalMatrixUpdatePageObject.getConfirm_button().click();
-    }
-    @And("^User validates Submit button is disabled$")
+        evaluateJavascript("arguments[0].click();", approvalMatrixUpdatePageObject.getConfirm_button());
+    }    @And("^User validates Submit button is disabled$")
     public void user_validates_submit_button_is_disabled() {
         approvalMatrixUpdatePageObject.getSubmit_btn().waitUntilVisible();
         Assert.assertFalse("The Submit button is expected to be disabled, but it was enabled.",

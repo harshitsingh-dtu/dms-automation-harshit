@@ -1,4 +1,5 @@
 @DF_DNIntegration @Regression
+@Fixed @GeneralTerms_and_DraftEDN
 @US=DMGS-3312 @US=DMGS-3210 @US=DMGS-3211 @US=DMGS-3502 @US=DMGS-3313 @US=DMGS-2822 @US=DMGS-3326 @US=DMGS-3806
 
 Feature: Impact on Draft DN When DF is Draft/in-approval/Approved/Rejected/Expired state
@@ -6,14 +7,20 @@ Feature: Impact on Draft DN When DF is Draft/in-approval/Approved/Rejected/Expir
   @TC=6849 @TC=6853 @TC=7112 @TC-6696
   Scenario: User edits a DocumentFramework and makes it in draft state
     Given User is on Document Framework Page
+    And User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name                |
+      | PB Legal Entity Name       |
+      | EB Legal Entity Name       |
+      | Lifecycle status           |
     And user will select Column Values on Document Framework screen
-      |Column Name         |value                |
-      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB Name             |3G Fund, L.P.        |
-      |Lifecycle status    |Approved       |
+      |Column Name             |value                                 |
+      |PB Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB Legal Entity Name    |3G Fund, L.P.                         |
+      |Lifecycle status        |Approved                              |
     Then User clicks on edit icon
     And User will select acting as LEIs for edit
-      | Acting as            |
+      | Acting as                             |
       | OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User will click on Submit Button
     Then User adds General Terms via API for DN Document Framework
@@ -50,10 +57,10 @@ Scenario: Validate General Terms date on associated DN
   Scenario: User edits a DocumentFramework and makes in in-approval state
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
-        |Column Name         |value                |
-        |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-        |EB Name             |3G Fund, L.P.        |
-        |Lifecycle status    |Approved       |
+        |Column Name                |value                |
+        |PB Legal Entity Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+        |EB Legal Entity Name       |3G Fund, L.P.        |
+        |Lifecycle status           |Approved       |
     Then User clicks on edit icon
     And User will select acting as LEIs for edit
       | Acting as            |
@@ -84,8 +91,8 @@ Scenario: Validate General Terms date on associated DN
     And User clicks on Submit for Scope Change Preview
     And user will select Column Values on Document Framework screen
       |Column Name   |value                |
-      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
-      |EB Name       |3G Fund, L.P.        |
+      |PB Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
+      |EB Legal Entity Name        |3G Fund, L.P.        |
       |Lifecycle status    |In-Approval    |
     And User validates the DF on listing screen
 
@@ -129,8 +136,8 @@ Scenario: Validate General Terms date on associated DN
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name         |value                |
-      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB Name             |3G Fund, L.P.        |
+      |PB Legal Entity Name              |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB Legal Entity Name              |3G Fund, L.P.        |
       |Lifecycle status    |Approved             |
     And User fetches the document version ID
     And user will clear the filter for following column
@@ -151,8 +158,8 @@ Scenario: Validate General Terms date on associated DN
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name         |value                                   |
-      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED   |
-      |EB Name             |3G Fund, L.P.                           |
+      |PB Legal Entity Name              |OSTTRA INDIA SERVICES PRIVATE LIMITED   |
+      |EB Legal Entity Name              |3G Fund, L.P.                           |
       |Lifecycle status    |Approved                                |
     And User fetches the document version ID
     Then User clicks on All documents in side menu
@@ -181,8 +188,8 @@ Scenario: Validate General Terms date on associated DN
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name         |value                |
-      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
-      |EB Name             |3G Fund, L.P.        |
+      |PB Legal Entity Name              |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
+      |EB Legal Entity Name              |3G Fund, L.P.        |
       |Lifecycle status    |Approved             |
     Then User clicks on edit icon
     And User will select acting as LEIs for edit
@@ -194,8 +201,8 @@ Scenario: Validate General Terms date on associated DN
     And User clicks on Submit for Scope Change Preview
     And user will select Column Values on Document Framework screen
       |Column Name   |value                |
-      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
-      |EB Name       |3G Fund, L.P.        |
+      |PB Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
+      |EB Legal Entity Name        |3G Fund, L.P.        |
       |Lifecycle status    |In-Approval    |
     And User validates the DF on listing screen
     Then User will click on reject icon
@@ -221,8 +228,8 @@ Scenario: Validate General Terms date on associated DN
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name         |value                |
-      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
-      |EB Name             |3G Fund, L.P.        |
+      |PB Legal Entity Name              |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
+      |EB Legal Entity Name              |3G Fund, L.P.        |
       |Lifecycle status    |Expired              |
     Then User validates the Approval Workflow for DN in the preview on DF listing screen
 
