@@ -3,8 +3,8 @@
 
 Feature: Workflow for Approval Groups and Approval Matrix Amendments in 4 Way
 
-  @TC-1333 @TC-1395 @TC=1389 @TC=6105 @Sanity @TC=03 @TC=04 @TC=05 @TC=06 @TC=07 @TC=10
-  Scenario: Validate deletion of an approval group if it is linked to an approval matrix for 4 Way
+  @Sanity @TC-1333 @TC-1395 @TC=1389 @TC=6105 @TC=03 @TC=04 @TC=05 @TC=06 @TC=07 @TC=10
+  Scenario: Validate deletion error message of an approval group if it is linked to an approval matrix for 4 Way
     Given User is on create new approval group screen
     And User generates unique the group name,organization name,LEI's,org type
       | group name                   | organisation name                     | doc type | LEI's                                 | org type |
@@ -36,7 +36,10 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in 4 Way
     Then User clicks on Delete button for approval group
     Then Click on Yes button of popup
     Then User validate error message upon failed deletion of approval group
-    Then User is on approval matrix listing screen
+
+  @Sanity
+  Scenario: Validate deletion of an approval group when it's unlinked to an approval matrix for 4 Way
+    Given User is on approval matrix listing screen
     When user searches for a approval matrix and validates the results
       | approval matrix                       | LEI name                              | org type filter | doc type filter |
       | OSTTRA INDIA SERVICES PRIVATE LIMITED | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB              | 4 Way           |
@@ -98,7 +101,7 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in 4 Way
     And user will click on Submit button of confirmation pop-up
 
   @TC=11 @TC=12
-  Scenario: Check approval group deletion over different 4 Way Draft status
+  Scenario: Check approval group deletion over different 4 Way "Draft" status
     Given User will go to Document screen
     Then User will click on Create new document
     Then User select document type,acting as
@@ -126,7 +129,7 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in 4 Way
     Then Click on Yes button of popup
     Then User validate error message upon failed deletion of approval group
 
-  Scenario: Check approval group deletion over different 4 Way in-approval status
+  Scenario: Check approval group deletion over different 4 Way "in-approval" status
     Given User will go to Document screen
     When User clicks on Column Selection button
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
@@ -197,7 +200,7 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in 4 Way
     Then User validate error message upon failed deletion of approval group
 
   @TC=13 @TC=14 @TC=15
-  Scenario: Check approval group deletion over Approved status for doc for second approver
+  Scenario: Check approval group deletion over "Approved" status for doc for second approver
     Given User will go to Document screen
     And user will select Column Values on Document listing screen
       | Column Name                | value                                 |
@@ -229,7 +232,7 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in 4 Way
     Then User clicks on Terminate button
     Then User will click submit button on the terminate confirmation pop up
 
- @ResetData @ApprovalMatrixReset
+ @ResetData @ApprovalMatrixReset @Sanity
  Scenario: Resetting the Approval Matrix
    Given user is on approval matrix listing screen
    When user searches for a approval matrix and validates the results
@@ -247,7 +250,7 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in 4 Way
    And user will click on Submit button of confirmation pop-up
    And user validates the approval matrix screen
 
-   @ResetData @ApprovalGroupDeletion
+   @ResetData @ApprovalGroupDeletion @Sanity
    Scenario: Delete the approval groups created
      Given User is on Approval group screen
      And User selects the status

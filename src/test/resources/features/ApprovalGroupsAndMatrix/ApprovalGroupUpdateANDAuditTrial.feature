@@ -20,6 +20,7 @@ Scenario: Verify use of 'Update' action for renaming
         |Approval Group Name                           |
         |Automation_OT_ApprovalGroup_4way_Osttra_TBD   |
     Then User will click on Submit Button
+    And user will click on Submit button of confirmation pop-up
     Then User validates the message
         |Group name updated successfully.|
 
@@ -83,6 +84,7 @@ Scenario: Validate approval group name change in Bulk edit Approve/Reject screen
     And User will select approval group for reject
         | Approval Group                              |
         |Automation_OT_ApprovalGroup_4way_Osttra_TBD  |
+    And Validate No options should Not be displayed
     Then User clicks on Cancel button
     Then User clicks on Bulk Action button
     And User selects Reject from Bulk Action menu
@@ -95,6 +97,7 @@ Scenario: Validate approval group name change in Bulk edit Approve/Reject screen
     And User will select approval group for reject
         | Approval Group                               |
         | Automation_OT_ApprovalGroup_4way_Osttra_TBD  |
+    And Validate No options should Not be displayed
 
 #@TC_18 - To be done
 #Scenario: Validate Unauthorized Role Access

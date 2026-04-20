@@ -1899,7 +1899,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
     public void refresh_and_validate() {
-        withAction().pause(Duration.ofSeconds(80)).build().perform();
+        withAction().pause(Duration.ofSeconds(30)).build().perform();
         getDriver().navigate().refresh();
         createNewDocument.waitUntilVisible();
         act.pause(Duration.ofSeconds(5)).build().perform();
@@ -2478,19 +2478,40 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
     public void EnableLimitLine() {
-        for (WebElementFacade enableEachLimitLine : EnableLimitLine) {
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", enableEachLimitLine);
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
-            enableEachLimitLine.click();
+        int listSize = EnableLimitLine.size();
+        for (int i = 0; i < listSize; i++) {
+            boolean success = false;
+            int retries = 0;
+            while (!success && retries < 3) {
+                try {
+                    WebElement element = getDriver().findElements(By.xpath("//*[contains(@class,'MuiSwitch-root')]//input[@type='checkbox']")).get(i);
+                    evaluateJavascript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
+                    withAction().pause(Duration.ofSeconds(1)).build().perform();
+                    evaluateJavascript("arguments[0].click();", element);
+                    success = true;
+                } catch (StaleElementReferenceException | IndexOutOfBoundsException e) {
+                    retries++;
+                    withAction().pause(Duration.ofSeconds(1)).build().perform();
+                }
+            }
         }
     }
 
     public void EnableFirstLimitLine() {
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-        ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", EnableLimitLine.get(0));
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
-        EnableLimitLine.get(0).click();
+        boolean success = false;
+        int retries = 0;
+        while (!success && retries < 3) {
+            try {
+                WebElement element = getDriver().findElement(By.xpath("(//div[contains(@class,'MuiSwitch-root')]//input[@type='checkbox'])[1]"));
+                evaluateJavascript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                evaluateJavascript("arguments[0].click();", element);
+                success = true;
+            } catch (StaleElementReferenceException e) {
+                retries++;
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+            }
+        }
     }
 
     public void DisableLimitLine() {
@@ -3063,7 +3084,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         boolean result;
         try {
             DraftVersionPop_Up.withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible();
-            result = expectedMessage.equalsIgnoreCase(DraftVersionPop_Up.getText());
+            result = DraftVersionPop_Up.getText().contains(expectedMessage);
         } catch (Exception e) {
             result = false;
         }

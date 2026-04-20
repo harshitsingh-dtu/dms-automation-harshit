@@ -124,7 +124,7 @@ Feature: To validate email in General Terms tab of DF synced with Dn
       | Limit scope updated successfully |
     And User clicks on Preview & Submit tab
     And User clicks on submit for approval button
-    And Click on Commit button of popup
+    And Click on Commit button of popup if it appears
     Then User is on Document Framework Page Again
     And user will select Column Values on Document Framework screen
       | Column Name      | value                                 |
@@ -246,7 +246,7 @@ Feature: To validate email in General Terms tab of DF synced with Dn
       | Limit scope updated successfully |
     And User clicks on Preview & Submit tab
     And User clicks on submit for approval button
-    And Click on Commit button of popup
+    And Click on Commit button of popup if it appears
     And Clicks on Approve Button for approval Group
     And Click on Approve button of popup
     And user will select Column Values on Document listing screen

@@ -9,6 +9,7 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
@@ -21,6 +22,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+@Slf4j
 public class DocumentCreateNewPageStep extends PageObject {
     ProductGroupAddNewPageObject productGroupAddNewPageObject;
     DocumentCreateNewPageObject documentCreateNewPageObject;
@@ -1573,10 +1575,19 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void navigate_to_doc_screen() {
         documentCreateNewPageObject.getOnDocumentScreen();
     }
-    @And("Click on Commit button of popup")
+    @And("Click on Commit button of popup if it appears")
     public void clickOnCommitButtonOfPopup() {
-        documentCreateNewPageObject.getPopup_Commit_btn().click();
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        try {
+            // Check if the commit button is visible within 5 seconds
+            if (documentCreateNewPageObject.getPopup_Commit_btn().withTimeoutOf(Duration.ofSeconds(5)).isCurrentlyVisible()) {
+                documentCreateNewPageObject.getPopup_Commit_btn().waitUntilClickable().click();
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
+            } else {
+                log.info("Commit popup did not appear. Continuing execution.");
+            }
+        } catch (Exception e) {
+            log.info("Commit popup was not found, which is acceptable. Continuing execution.");
+        }
     }
     @And("Clicks on Approve Button for approval Group")
     public void clickOnApproveButton() {

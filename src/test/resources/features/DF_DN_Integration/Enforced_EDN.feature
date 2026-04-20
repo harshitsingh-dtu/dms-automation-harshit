@@ -35,7 +35,6 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
       |Limit scope updated successfully|
     Then User Final Preview & Submit the Document
     Then User checks if Legal Name changes pop-up appears ignore it
-    Then Users click on Commit button on the following functionality is not supported pop-up
     Then User validates the Document approved message
       |Document is Approved|
     Then User waits for some time, refreshes the page and validates the status
@@ -127,9 +126,15 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
     And User will click on Apply More Filters
     And User will be redirected to Advance Filters Screen
     Then User enters Auth Scope values in Advance filters
-      |Product Family|
-      |Bullion       |
+      |Product Family|Product                   |Tenor Value|Tenor         |
+      |Bullion       |Bullion Vanilla Options   |100        |Business Days |
     Then Click on Apply Filters
+    And user will select Column Values on Document listing screen
+      |Column Name                  |value                                 |
+      |PB-1 Legal Entity Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB-1 Legal Entity Name       |Osttra Group Ltd.                     |
+      |Client-1 Legal Entity Name   |3G Fund, L.P.                         |
+      |Document Status              |Enforced                              |
     And Verify the Total Record Count
       |1|
 
