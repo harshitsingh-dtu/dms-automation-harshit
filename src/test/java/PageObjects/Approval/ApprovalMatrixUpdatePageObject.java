@@ -75,7 +75,8 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
 
         //navigating to Document Action
-        WebElement DocumentAction = getDriver().findElement(By.xpath("//*[text()='"+dataTable.get("Document Action")+"']"));
+        // Handles extra spaces and line breaks
+        WebElement DocumentAction = getDriver().findElement(By.xpath("//td[normalize-space()='" + dataTable.get("Document actions") + "']"));
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",DocumentAction);
         DocumentAction.click();
 //        withAction().pause(Duration.ofSeconds(2)).click().build().perform();

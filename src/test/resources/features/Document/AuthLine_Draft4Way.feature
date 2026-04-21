@@ -3,7 +3,7 @@
 
 Feature: Validate the Draft 4Way Auth lines with FX cash Spot Tenor values
 
-  @DMGS-6758 @TC-8392 @TC-8378 @TC-8382 @TC-8381
+  @DMGS-6758 @TC-8392 @TC-8378 @TC-8382 @TC-8381 @TC-8392
   Scenario: Verify that For 4Way, the 'Calendar Days' tenors for FX Spot products allows to change the number of days up to the inherited calendar days limit
     Given User is on the all document screen
     Then User clicks on Column Selection button
@@ -49,6 +49,7 @@ Feature: Validate the Draft 4Way Auth lines with FX cash Spot Tenor values
       |currency list|
       |AUD|
       |CAD|
+    And User will submit the changes
     Then User enters the Tenor Type
       | Up-to-spot |
     Then User clicks on Save As Draft button
