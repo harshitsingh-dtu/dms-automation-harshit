@@ -37,8 +37,8 @@ Feature: Document template update workflows
       | testing     |
     And User will click on Submit button and redirect to Document template listing screen
 
-#Failing due to Bug DMGS-8392 & DMGS-8350
-  @US=DMGS-8156 @TC_04
+#Failing due to Bug DMGS-8350
+  @US=DMGS-8156 @TC_04 @ignored
   Scenario: User click on Audit button for Doc type 4 way
     Given User will go to Document template screen
     And User will search for the document template

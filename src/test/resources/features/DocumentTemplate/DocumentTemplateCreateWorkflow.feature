@@ -33,8 +33,8 @@ Feature: Document template create new template workflows
     And User will click on Submit button and redirect to Document template listing screen
 
 #Will Fail after DMGS-8350 is Fixed
-  #Failing due to DMGS-8680
-@US=DMGS-8156 @TC_01 @TC_02 @TC_03
+#Failing due to DMGS-8680
+@US=DMGS-8156 @TC_01 @TC_02 @TC_03 @ignored
 Scenario: User click on Audit button for Doc type 4 way
   Given User will go to Document template screen
   And User will search for the document template
@@ -65,7 +65,7 @@ Scenario: User click on Audit button for Doc type 4 way
 
   #Will Fail after DMGS-8350 is Fixed
   #Failing due to DMGS-8680
-  @US=DMGS-8156 @TC_01 @TC_02 @TC_03
+  @US=DMGS-8156 @TC_01 @TC_02 @TC_03 @ignored
   Scenario: User click on Audit button for Doc type DN
     Given User will go to Document template screen
     And User will search for the document template

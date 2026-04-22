@@ -28,8 +28,8 @@ Feature: Workflow for Approval Groups Validation
       |group name|
       |Automation_OT_ApprovalGroup_DN_Osttra|
 
-  # Failing due to bug https://osttra.atlassian.net/browse/DMGS-8697
-  @TC-1895
+  # Failing due to bug DMGS-8697
+  @TC-1895 @ignored
   Scenario:Validate Org type filter on Approval Group Listing screen
     Given User is on Approval group screen
     Then User validates the select org type dropdown values

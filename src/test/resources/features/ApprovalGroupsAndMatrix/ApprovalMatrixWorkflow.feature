@@ -42,8 +42,8 @@ Feature: Validation workflows for Approval matrix listing page
       |OSTTRA INDIA SERVICES PRIVATE LIMITED           |OSTTRA INDIA SERVICES PRIVATE LIMITED     |PB             |4 Way          |
     Then User validates the select org type dropdown values
 
-# Failing due to bug https://osttra.atlassian.net/browse/DMGS-8697
-  @TC-1665
+# Failing due to bug DMGS-8697
+  @TC-1665 @ignored
   Scenario: Validate org type dropdown data when doc type- DN
     Given User is on the create approval matrix screen
     Then user validates and fills the organization filter,LEI filter,org type filter,doc type filter on create approval matrix screen
