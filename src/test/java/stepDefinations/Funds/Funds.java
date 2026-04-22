@@ -91,6 +91,11 @@ public class Funds extends PageObject {
     }
     @And("User clicks on Add Button")
     public void clicks_Add_button() {
-        Funds.getValidate_AddButton().click();
+        Funds.clickAddButton();
+    }
+
+    @And("User removes all funds from client1")
+    public void user_removes_all_funds_from_client1() {
+        Funds.removeAllFunds();
     }
 }

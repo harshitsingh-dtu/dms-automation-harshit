@@ -175,13 +175,20 @@ public class QueryBuilderStep extends PageObject {
     @And("User removes the query applied")
     public void remove_query_block() {
         queryBuilderPageObject.getClear_selectquery_dropdown().click();
+        // Force a UI refresh by clicking on an unrelated field to trigger the filter clearing
+        queryBuilderPageObject.getDocumentIDField().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertTrue(queryBuilderPageObject.getBlank_selectquery_dropdown().isVisible());
     }
     @And("User validates query is removed")
     public void validate_query_block_removed() {
-        Assert.assertTrue(queryBuilderPageObject.getEnforced_document().isVisible());
+        // Use waitUntilVisible to handle the time it takes for the table to refresh
+        queryBuilderPageObject.getEnforced_document().waitUntilVisible();
+        Assert.assertTrue("Enforced documents should be visible after clearing the query", 
+                          queryBuilderPageObject.getEnforced_document().isVisible());
     }
+
+
     @And("User will click on Apply More Filters")
     public void click_Apply_More_Filters() {
         queryBuilderPageObject.getApplyMoreFilters_btn().click();

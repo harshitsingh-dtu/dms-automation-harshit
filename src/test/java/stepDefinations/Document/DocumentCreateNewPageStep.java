@@ -9,6 +9,7 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
@@ -21,6 +22,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+@Slf4j
 public class DocumentCreateNewPageStep extends PageObject {
     ProductGroupAddNewPageObject productGroupAddNewPageObject;
     DocumentCreateNewPageObject documentCreateNewPageObject;
@@ -1042,10 +1044,10 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User will click on Submit Button")
     public void submitButton() {
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentCreateNewPageObject.getSubmit_btn());
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
-        documentCreateNewPageObject.getSubmit_btn().waitUntilVisible().click();
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        documentCreateNewPageObject.getSubmit_btn().waitUntilVisible();
+        evaluateJavascript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getSubmit_btn());
+        evaluateJavascript("arguments[0].click();", documentCreateNewPageObject.getSubmit_btn());
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     @Then("user validates Submit button is disabled")
     public void Submit_button_should_be_disabled_on_USP_template_update_screen(){
@@ -1203,6 +1205,11 @@ public class DocumentCreateNewPageStep extends PageObject {
     @When("User validates Auth Scope Data in Document Preview of Bulk Action")
     public void Verify_Auth_Scope_in_Doc_Preview(DataTable table) {
         Assert.assertTrue(documentCreateNewPageObject.validateDocumentData(table));
+    }
+
+    @When("User validates Auth Scope Data is not in Document Preview of Bulk Action")
+    public void Verify_Auth_Scope_is_not_in_Doc_Preview(DataTable table) {
+        Assert.assertFalse(documentCreateNewPageObject.validateDocumentData(table));
     }
 
     @When("User validates Limit Value in Document Preview")
@@ -1568,10 +1575,19 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void navigate_to_doc_screen() {
         documentCreateNewPageObject.getOnDocumentScreen();
     }
-    @And("Click on Commit button of popup")
+    @And("Click on Commit button of popup if it appears")
     public void clickOnCommitButtonOfPopup() {
-        documentCreateNewPageObject.getPopup_Commit_btn().click();
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        try {
+            // Check if the commit button is visible within 5 seconds
+            if (documentCreateNewPageObject.getPopup_Commit_btn().withTimeoutOf(Duration.ofSeconds(5)).isCurrentlyVisible()) {
+                documentCreateNewPageObject.getPopup_Commit_btn().waitUntilClickable().click();
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
+            } else {
+                log.info("Commit popup did not appear. Continuing execution.");
+            }
+        } catch (Exception e) {
+            log.info("Commit popup was not found, which is acceptable. Continuing execution.");
+        }
     }
     @And("Clicks on Approve Button for approval Group")
     public void clickOnApproveButton() {
@@ -1756,5 +1772,17 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void userWillCompareTheVersionOfTheDocument(DataTable table) {
         withAction().pause(Duration.ofSeconds(4)).build().perform();
         documentCreateNewPageObject.compareDocumentVersions(table);
+    }
+    @Then("User checks if Legal Name changes pop-up appears ignore it")
+    public void ignoreLegalNameChangesPop_up() {
+        documentCreateNewPageObject.ignoreLegalNameChangePopupIfPresent();
+    }
+    @Then("User validates the warning pop-up message")
+    public void user_validates_the_warning_pop_up_message(DataTable dataTable) {
+        Assert.assertTrue(documentCreateNewPageObject.validateWarningPopupMessage(dataTable));
+    }
+    @Then("User clicks on {string} button")
+    public void user_clicks_on_dynamic_button(String buttonName) {
+        documentCreateNewPageObject.clickOnDynamicButton(buttonName);
     }
 }

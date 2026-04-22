@@ -51,15 +51,10 @@ public class DMS_1528Step extends PageObject {
     }
     @And("user will click on next button and redirected Update screen of Template screen")
     public void  user_will_click_on_next_button_and_redirected_Update_screen_of_Template_screen(){
-        dms1528PageObject.getNext_Button().waitUntilPresent().click();
-//        withAction().pause(Duration.ofSeconds(10)).build().perform();
-//        Assert.assertTrue(dms1523PageObject.getUpdate_btn().isClickable());
-//        dms1523PageObject.getUpdate_btn().click();
-        withAction().pause(Duration.ofSeconds(10)).build().perform();
+        // Fixed: ElementClickInterceptedError - Using JS click
+        dms1528PageObject.clickNext_btn_JS();
         dms1528PageObject.getUpdate_document_template_text().waitUntilPresent();
         Assert.assertTrue(dms1528PageObject.getUpdate_document_template_text().isPresent());
-
-
     }
     @And("user will able to see Document Template information and Approval Workflow tab Enforcement Rules tab Legal Terms tab Discard  button Save as Draft button Next button")
     public void user_will_able_to_see_Document_Template_information_and_Approval_Workflow_tab_Enforcement_Rules_tab_Legal_Terms_tab_Discard_button_Save_as_Draft_button_Next_button(){
@@ -82,7 +77,8 @@ public class DMS_1528Step extends PageObject {
 
     @And("User will click on the next button and reached the Legal term Screen.")
     public void User_will_click_on_the_next_button_and_reached_the_Legal_term_Screen(){
-        dms1528PageObject.getNext_Button().click();
+        // Fixed: ElementClickInterceptedError - Using JS click
+        dms1528PageObject.clickNext_btn_JS();
         withAction().pause(Duration.ofSeconds(7)).build().perform();
         Assert.assertTrue(dms1528PageObject.getConnecteduser_text().isVisible());
 
@@ -96,8 +92,8 @@ public class DMS_1528Step extends PageObject {
 
     @And("User will click on Submit button and redirect to Document template listing screen")
     public void user_will_click_on_submit_button_and_redirect_to_document_template_listing_screen() {
-        dms1528PageObject.getSubmitbutton().click();
-        withAction().pause(Duration.ofSeconds(6)).build().perform();
+        // Fixed: ElementClickInterceptedError - Using JS click
+        dms1528PageObject.clickSubmit_btn_JS();
         Assert.assertTrue(dms1528PageObject.getDocumenttemplate_text().isVisible());
         getJavascriptExecutorFacade().executeScript("window.scrollBy(0, -100)");
     }

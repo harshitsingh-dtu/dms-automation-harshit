@@ -14,6 +14,7 @@ import net.serenitybdd.screenplay.ui.Button;
 import net.serenitybdd.screenplay.ui.PageElement;
 import org.junit.Assert;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
@@ -46,7 +47,7 @@ public class ApprovalMatrixPageObject extends PageObject {
     @FindBy(xpath = "//input[@placeholder='Select Doc Type']")
     private WebElementFacade selectDocType;
 
-    @FindBy(xpath = "//div[@class='title']")
+    @FindBy(xpath = "//*[contains(translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'approval matrix')]")
     private WebElementFacade approvalMatrix_txt;
 
     @FindBy(xpath = "//th[1]")
@@ -108,31 +109,71 @@ public class ApprovalMatrixPageObject extends PageObject {
     }
 
     public void navigateToApprovalMatrixListingScreen(){
+        if (create_btn.isPresent() && create_btn.isCurrentlyVisible()) {
+            log.info("Already on Approval Matrix screen (Create button visible).");
+            return;
+        }
         try {
-            withAction().pause(Duration.ofSeconds(6)).build().perform();
-            navigation_btn.waitUntilClickable();
-            navigation_btn.click();
-            groupstemplate_btn.waitUntilVisible();
-            groupstemplate_btn.click();
-            approvalMatrix_btn.waitUntilClickable();
-            approvalMatrix_btn.click();
-            approvalMatrix_txt.waitUntilVisible();
-        }catch (Exception e){
-            log.error("Not able to reach the approval matrix screen -->"+e);
-            Assert.fail();
+            navigation_btn.withTimeoutOf(Duration.ofSeconds(20)).waitUntilVisible().click();
+            groupstemplate_btn.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible().click();
+            approvalMatrix_btn.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible().click();
+            create_btn.withTimeoutOf(Duration.ofSeconds(30)).waitUntilVisible();
+            log.info("Successfully navigated to Approval Matrix screen.");
+        } catch (Exception e) {
+            getDriver().navigate().refresh();
+            try {
+                navigation_btn.withTimeoutOf(Duration.ofSeconds(20)).waitUntilVisible().click();
+                groupstemplate_btn.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible().click();
+                approvalMatrix_btn.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible().click();
+                create_btn.withTimeoutOf(Duration.ofSeconds(30)).waitUntilVisible();
+                log.info("Successfully navigated to Approval Matrix screen after retry.");
+            } catch (Exception retryException) {
+                log.error("Navigation failed after retry. Error: " + retryException.getMessage());
+                Assert.fail("Failed to navigate to Approval Matrix Listing screen: " + retryException.getMessage());
+            }
         }
     }
     public void navigateToApprovalMatrixScreen(){
         try {
-            withAction().pause(Duration.ofSeconds(6)).build().perform();
-            navigation_btn.waitUntilClickable();
-            navigation_btn.click();
-            approvalMatrix_btn.waitUntilClickable();
-            approvalMatrix_btn.click();
-            approvalMatrix_txt.waitUntilVisible();
-        }catch (Exception e){
+            log.info("Navigating to Approval Matrix screen...");
+            getDriver().navigate().refresh();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+
+            // Click navigation menu button
+            navigation_btn.withTimeoutOf(Duration.ofSeconds(20)).waitUntilVisible();
+            try {
+                navigation_btn.click();
+            } catch (Exception e) {
+                ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", navigation_btn);
+            }
+
+            // Click Groups & Template - sometimes mandatory to expand menu
+            try {
+                groupstemplate_btn.withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible();
+                try {
+                    groupstemplate_btn.click();
+                } catch (Exception e) {
+                    ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", groupstemplate_btn);
+                }
+            } catch (Exception e) {
+                log.info("Groups & template menu item not clickable or already expanded: " + e.getMessage());
+            }
+
+            // Click Approval Matrix button
+            approvalMatrix_btn.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible();
+            try {
+                approvalMatrix_btn.click();
+            } catch (Exception e) {
+                ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", approvalMatrix_btn);
+            }
+            
+            // Wait for page title with a generous timeout
+            log.info("Waiting for Approval Matrix page title...");
+            approvalMatrix_txt.withTimeoutOf(Duration.ofSeconds(20)).waitUntilVisible();
+            
+        } catch (Exception e) {
             log.error("Not able to reach the approval matrix screen -->"+e);
-            Assert.fail();
+            Assert.fail("Failed to navigate to Approval Matrix screen: " + e.getMessage());
         }
     }
 
@@ -179,24 +220,47 @@ public class ApprovalMatrixPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
 
-//        searchBar.type(dataTable.get("approval matrix"));
+        try {
+            // Select LEI
+            selectLEI.waitUntilVisible();
+            ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", selectLEI);
+            selectLEI.type(dataTable.get("LEI name"));
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            WebElement leiOption = getDriver().findElement(org.openqa.selenium.By.xpath("//li/p[contains(text(), '" + dataTable.get("LEI name") + "')]"));
+            ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", leiOption);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
 
-        withAction().moveToElement(selectLEI).click().sendKeys(dataTable.get("LEI name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-        act.pause(Duration.ofSeconds(2)).build().perform();
+            // Select Doc Type
+            selectDocType.waitUntilVisible();
+            ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", selectDocType);
+            selectDocType.type(dataTable.get("doc type filter"));
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            WebElement docOption = getDriver().findElement(org.openqa.selenium.By.xpath("//li/p[contains(text(), '" + dataTable.get("doc type filter") + "')]"));
+            ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", docOption);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
 
-        withAction().moveToElement(selectDocType).click().sendKeys(dataTable.get("doc type filter")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-        act.pause(Duration.ofSeconds(2)).build().perform();
+            // Select Org Type
+            selectOrgType.waitUntilVisible();
+            ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", selectOrgType);
+            selectOrgType.type(dataTable.get("org type filter"));
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            WebElement orgOption = getDriver().findElement(org.openqa.selenium.By.xpath("//li/p[text()='" + dataTable.get("org type filter") + "']"));
+            ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", orgOption);
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
 
-        withAction().moveToElement(selectOrgType).click().sendKeys(dataTable.get("org type filter")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-        act.pause(Duration.ofSeconds(2)).build().perform();
-
-        return searchedMatrix.getText().equalsIgnoreCase(dataTable.get("approval matrix"));
+            searchedMatrix.waitUntilVisible();
+            log.info("Found matrix: " + searchedMatrix.getText());
+            return searchedMatrix.getText().trim().equalsIgnoreCase(dataTable.get("approval matrix").trim());
+        } catch (Exception e) {
+            log.error("Error during searchApprovalMatrix: " + e.getMessage());
+            return false;
+        }
     }
 
     public void clickupdatebtn(){
         try {
-            update_btn.waitUntilClickable();
-            update_btn.click();
+            update_btn.waitUntilVisible();
+            evaluateJavascript("arguments[0].click();", update_btn);
             act.pause(Duration.ofSeconds(4)).build().perform();
         }catch(Exception e){
             log.error("user is not able to reach update approval matrix screen"+e);
@@ -204,8 +268,8 @@ public class ApprovalMatrixPageObject extends PageObject {
         }
     }
     public void clickcreatebtn(){
-        try{ create_btn.waitUntilClickable();
-            create_btn.click();
+        try{ create_btn.waitUntilVisible();
+            evaluateJavascript("arguments[0].click();", create_btn);
             act.pause(Duration.ofSeconds(4)).build().perform();
         }catch(Exception e){
             log.error("user is not able to reach Create approval matrix screen"+e);

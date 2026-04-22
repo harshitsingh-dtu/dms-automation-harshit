@@ -31,12 +31,13 @@ Feature: Workflow for Basic filtering of Document page
       | Document Type  |
       | EB-1 LEI    |
       | PB-1 Legal Entity Name     |
-      | Allowed Currencies         |
+      | Document Status            |
     And user will select Column Values on Document listing screen
       |Column Name            |value               |
       |Document Type          |DN                  |
-      |PB-1 Legal Entity Name |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
-      |EB-1 LEI            |6SHGI4ZSSLCXXQSBB395      |
+      |PB-1 Legal Entity Name |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
+      |EB-1 LEI               |6SHGI4ZSSLCXXQSBB395      |
+      |Document Status        |Draft               |
     Then User validates the document version ID
       |Document Version ID|
       | DN-|

@@ -39,7 +39,7 @@ public class QueryBuilderPageObject extends PageObject {
     private WebElementFacade Blank_selectquery_dropdown;
     @FindBy(xpath = "//div[@class='report-action']//button[@title='Clear']")
     private WebElementFacade clear_selectquery_dropdown;
-    @FindBy(xpath = "//span[contains(text(),'enforced')]")
+    @FindBy(xpath = "//span[contains(translate(text(), 'ENFORCED', 'enforced'), 'enforced')]")
     private WebElementFacade enforced_document;
     @FindBy(xpath = "//div[@class='query-builder-wrapper']//input[@placeholder='Enter query name']")
     private WebElementFacade queryname;
@@ -342,15 +342,20 @@ public class QueryBuilderPageObject extends PageObject {
         if(dataTable.containsKey("Product"))
         {
             String[] splitValuesArray = dataTable.get("Product").split(",");
-            auth_Product.waitUntilClickable().click();
+            auth_Product.waitUntilVisible();
+            evaluateJavascript("arguments[0].click();", auth_Product);
             for (String eachValue : splitValuesArray) {
-                WebElement eachValueElement = getDriver().findElement(By.xpath("//*[contains(text(),'"+eachValue+"')]"));
-                withAction().moveToElement(eachValueElement).click().pause(Duration.ofSeconds(1)).build().perform();
+                WebElement eachValueElement = getDriver().findElement(By.xpath("//li[contains(text(),'"+eachValue+"')]"));
+                evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", eachValueElement);
+                evaluateJavascript("arguments[0].click();", eachValueElement);
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
             }
         }
         withAction().moveToElement(auth_Tenor).click().sendKeys(dataTable.get("Tenor Value")).pause(Duration.ofSeconds(2)).build().perform();
-        withAction().moveToElement(auth_SelectTenor).click().sendKeys(dataTable.get("Tenor")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-    }
+        evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", auth_Tenor);
+        evaluateJavascript("arguments[0].click();", auth_Tenor);
+        auth_Tenor.sendKeys(dataTable.get("Tenor Value"), Keys.ARROW_DOWN, Keys.RETURN);
+        }
 
     public void maxValueOfLimitValue(DataTable dataTable) {
         String expectedFormattedValue = dataTable.asLists(String.class).get(0).get(0).trim();

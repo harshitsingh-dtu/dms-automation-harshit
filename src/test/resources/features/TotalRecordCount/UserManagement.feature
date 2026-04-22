@@ -1,4 +1,4 @@
-@Regression @UserManagement
+@Regression @UserManagement @Fixed
 @TotalRecordCount
 Feature: Validation of Total Record count on User Management Screen
 

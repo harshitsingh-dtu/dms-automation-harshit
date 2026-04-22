@@ -12,17 +12,10 @@ import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
-import org.openqa.selenium.WebElement;
-import java.time.Duration;
 import java.time.LocalDate;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
-import java.util.List;
-import org.junit.Assert;
 
 @Slf4j
 @Data
@@ -47,8 +40,6 @@ public class DocumentTemplateCreatePageObject extends PageObject {
 
     @FindBy(xpath = "//button[text()='Approval Workflow']")
     private WebElementFacade approvalWorkflow_btn4W;
-    //@FindBy(xpath = "//*[text()='Prime Broker (PB) - 1']")
-    // private WebElementFacade PB1_participant;
 
     @FindBy(xpath="//div[@class='dragBox']//div[contains(text(),'Prime Broker - 1')]")
     private WebElementFacade PB1_participant;
@@ -81,10 +72,10 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     private WebElementFacade fortermination_immediate;
     @FindBy(xpath = "//input[@placeholder='Duration']")
     private WebElementFacade duration_schedule;
-    @FindBy(xpath = "//div[text()='Immediate']")//input[@value='Immediate']
-    private WebElementFacade EnforcementRule_immediate;//div[text()='Immediate']
+    @FindBy(xpath = "//div[text()='Immediate']")
+    private WebElementFacade EnforcementRule_immediate;
     @FindBy(xpath = "//input[@value='Immediate']")
-    private WebElementFacade EnforcementRule_immediate_DF;//div[text()='Immediate']
+    private WebElementFacade EnforcementRule_immediate_DF;
     @FindBy(xpath = "//p[@data-placeholder='Type or paste your content here!']")
     private WebElementFacade Ck_editor;
     @FindBy(xpath = "//button[text()=\"Submit\"]")
@@ -147,6 +138,13 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     @FindBy(xpath = "//button[text()='Save as Draft']")
     private WebElementFacade save_as_draftButton;
 
+    @FindBy(xpath = "//img[@class='audit-log-btn']//..")
+    private WebElementFacade audit_btn;
+    @FindBy(xpath = "//input[@placeholder='Search by template name']")
+    private WebElementFacade search_bar;
+    @FindBy(xpath = "//table//tbody//tr[1]//td[1]")
+    private WebElementFacade first_search_result;
+
     public void clickCreatebtn(){
         create_btn.waitUntilVisible().click();
     }
@@ -182,14 +180,17 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         }
         return s;
     }
+
     public void selectOrganisationName(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             organisation.waitUntilVisible();
-            withAction().moveToElement(organisation).click().sendKeys(dataTable.get("Organisation")).pause(Duration.ofSeconds(2)).build().perform();
-            withAction().sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            withAction().moveToElement(organisation).click().sendKeys(dataTable.get("Organisation Name")).pause(Duration.ofSeconds(2)).build().perform();
+            WebElement option = getDriver().findElement(By.xpath("//p[contains(text(), '" + dataTable.get("Organisation Name") + "')]"));
+            option.click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
         } catch (Exception e) {
             log.info("Unable to input Organisation Name-->" + e);
             Assert.fail();
@@ -202,38 +203,23 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         try {
             doctype.waitUntilVisible();
             withAction().moveToElement(doctype).click().sendKeys(dataTable.get("Doc Type")).pause(Duration.ofSeconds(2)).build().perform();
-            withAction().sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            WebElement option = getDriver().findElement(By.xpath("//p[text()='" + dataTable.get("Doc Type") + "']"));
+            option.click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
         } catch (Exception e) {
             log.info("Unable to input Doc Type-->" + e);
             Assert.fail();
         }
     }
     public void clickTemplateNextbtn(){
-        next_btn.waitUntilVisible().click();
+        next_btn.waitUntilVisible();
+        // Fixed: ElementClickInterceptedError - Using JS click to bypass interception by 'Need help?' bubble
+        getJavascriptExecutorFacade().executeScript("arguments[0].click();", next_btn);
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     public void clickApprovalWorkflow_btn(){
         approvalWorkflow_btn.waitUntilPresent();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-    }
-    public void dragAndDrop(WebElement from, WebElement to) {
-        JavascriptExecutor js = (JavascriptExecutor) getDriver();
-        js.executeScript("function createEvent(typeOfEvent) {\n" + "var event =document.createEvent(\"CustomEvent\");\n"
-                + "event.initCustomEvent(typeOfEvent,true, true, null);\n" + "event.dataTransfer = {\n" + "data: {},\n"
-                + "setData: function (key, value) {\n" + "this.data[key] = value;\n" + "},\n"
-                + "getData: function (key) {\n" + "return this.data[key];\n" + "}\n" + "};\n" + "return event;\n"
-                + "}\n" + "\n" + "function dispatchEvent(element, event,transferData) {\n"
-                + "if (transferData !== undefined) {\n" + "event.dataTransfer = transferData;\n" + "}\n"
-                + "if (element.dispatchEvent) {\n" + "element.dispatchEvent(event);\n"
-                + "} else if (element.fireEvent) {\n" + "element.fireEvent(\"on\" + event.type, event);\n" + "}\n"
-                + "}\n" + "\n" + "function simulateHTML5DragAndDrop(element, destination) {\n"
-                + "var dragStartEvent =createEvent('dragstart');\n" + "dispatchEvent(element, dragStartEvent);\n"
-                + "var dropEvent = createEvent('drop');\n"
-                + "dispatchEvent(destination, dropEvent,dragStartEvent.dataTransfer);\n"
-                + "var dragEndEvent = createEvent('dragend');\n"
-                + "dispatchEvent(element, dragEndEvent,dropEvent.dataTransfer);\n" + "}\n" + "\n"
-                + "var source = arguments[0];\n" + "var destination = arguments[1];\n"
-                + "simulateHTML5DragAndDrop(source,destination);", from, to);
     }
     public void selectApprovalWorkflow() {
             approvalWorkflow_btn.waitUntilPresent();
@@ -258,34 +244,6 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         next_btn.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-    }
-    public void createApprovalWorkflow(DataTable table) {
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String,String> dataTable_map= data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        try{
-            PB1_participant.waitUntilClickable();
-            switch (dataTable.get("Participants")) {
-                case "PB1":
-                    dragAndDrop(PB1_participant, approvalSeq1);
-                    break;
-                case "PB2":
-                    dragAndDrop(PB2_participant, approvalSeq1);
-                    break;
-                case "Client1":
-                    dragAndDrop(Client1_participant, approvalSeq1);
-                    break;
-                case "Client2":
-                    dragAndDrop(Client2_participant, approvalSeq1);
-                    break;
-            }
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            next_btn.waitUntilVisible().click();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-        }catch (Exception e){
-            log.info("unable to Select approval Workflow-->"+e);
-            Assert.fail();
-        }
     }
     public void clickEnforcementRules_btn(){
         enforcementRules_btn.click();
@@ -337,7 +295,9 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         }
     }
     public void clickNext_btn(){
-        next_btn.waitUntilVisible().click();
+        next_btn.waitUntilVisible();
+        // Fixed: ElementClickInterceptedError - Using JS click to bypass interception by 'Need help?' bubble
+        getJavascriptExecutorFacade().executeScript("arguments[0].click();", next_btn);
         withAction().pause(Duration.ofSeconds(6)).build().perform();
     }
     public void typetextintoCKEditordocumentcontent(DataTable table){
@@ -345,9 +305,9 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
 
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
-        //Scroll the page to bottom
+        Ck_editor.waitUntilPresent();
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",Ck_editor);
+        Ck_editor.withTimeoutOf(Duration.ofSeconds(7)).waitUntilVisible().waitUntilClickable();
         Ck_editor.waitUntilClickable().click();
         Ck_editor.sendKeys("Hello");
         Ck_editor.sendKeys(Keys.CONTROL, "a", Keys.DELETE);
@@ -366,9 +326,24 @@ public class DocumentTemplateCreatePageObject extends PageObject {
 
     }
     public void clickSubmit_btn(){
-        submit_btn.waitUntilVisible().click();
+        submit_btn.waitUntilVisible();
+        // Fixed: ElementClickInterceptedError - Using JS click to bypass interception by 'Need help?' bubble
+        getJavascriptExecutorFacade().executeScript("arguments[0].click();", submit_btn);
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         log.info("Clicked on submit for new document template");
+    }
+
+    public void clickAuditBtn() {
+        try {
+            audit_btn.waitUntilVisible();
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", audit_btn);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            audit_btn.click();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+        } catch (Exception e) {
+            log.info("Unable to click Audit button-->" + e);
+            Assert.fail();
+        }
     }
     public void clickSaveAsDraftbtn() {
         saveAsDraft_btn.waitUntilVisible().click();

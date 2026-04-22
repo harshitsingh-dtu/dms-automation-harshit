@@ -26,9 +26,6 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     Actions act=new Actions(getDriver());
     @FindBy(xpath ="//div[@class='input-search']//input")
     private WebElementFacade searchSelectCurrency;
-    //button[@class='card  ']//span
-    @FindBy(xpath ="//button[contains(@class, 'card')]//span")//New
-    private WebElementFacade searchedCurrencyNew;
 
     @FindBy(xpath ="//button[@class='card  ']//span")
     private WebElementFacade searchedCurrency;
@@ -112,19 +109,31 @@ public class CurrencygroupUpdatePageObject extends PageObject {
         searchedCurrency.waitUntilVisible();
     }
 
-    public void search_for_the_currency_and_select_them(List<String> selectcurrencyList){
-        for (int begin=1;begin<selectcurrencyList.size();begin++){
+    public void search_for_the_currency_and_select_them(List<String> selectcurrencyList) {
+        for (int begin = 1; begin < selectcurrencyList.size(); begin++) {
+            String currencyName = selectcurrencyList.get(begin);
+
             searchSelectCurrency.waitUntilVisible();
             searchSelectCurrency.clear();
-            searchSelectCurrency.type(selectcurrencyList.get(begin));
-//            searchedCurrency.waitUntilEnabled();
-            searchedCurrencyNew.waitUntilEnabled();
-            withAction().pause(Duration.ofSeconds(5)).build().perform();
-//            searchedCurrency.click();
-            searchedCurrencyNew.click();
-//            searchSelectCurrency.clear();
-//            searchSelectCurrency.type(selectcurrencyList.get(begin));
-//            searchedCurrency.click();
+            searchSelectCurrency.type(currencyName);
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
+
+            String xpath = "//button[contains(@class, 'card')]//span[normalize-space(text())='" + currencyName + "']";
+            List<WebElementFacade> occurrences = findAll(By.xpath(xpath));
+
+            if (occurrences.isEmpty()) {
+                log.info("No currency cards found for: " + currencyName);
+            } else {
+                for (WebElementFacade occurrence : occurrences) {
+                    if (occurrence.isCurrentlyVisible()) {
+                        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", occurrence);
+                        withAction().pause(Duration.ofSeconds(1)).build().perform();
+                        occurrence.waitUntilClickable().click();
+                        log.info("Clicked on currency occurrence for: " + currencyName);
+                        withAction().pause(Duration.ofSeconds(1)).build().perform();
+                    }
+                }
+            }
         }
     }
 
@@ -381,7 +390,6 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     }
 
     public void selectAndValidateCurrencies(List<String> currencyList) {
-
         for (String currency : currencyList) {
 
             searchSelectCurrency.waitUntilVisible();

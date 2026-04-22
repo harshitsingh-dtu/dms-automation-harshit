@@ -212,7 +212,7 @@ Feature: Covering End to End 4 way Scenarios
     Then user will select document action and approval groups
       | Document Action    | approval groups                          |
       | Terminate Document | Automation_OT_ApprovalGroup_4way_Osttra  |
-    And user will submit
+    And User will click on Submit Button
     And user will click on submit button on Approval matrix Confirmation screen
     Then User validates the message
       |Approval matrix updated successfully|

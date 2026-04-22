@@ -29,7 +29,7 @@ public class FundsPageObject extends PageObject {
     private WebElementFacade AddFundsClient2;
     @FindBy(xpath = "(//button[text() = 'Edit']")
     private WebElementFacade EditFunds;
-    @FindBy(xpath = "//*[@class ='fund-name-header']//div[1]//div[1]//div[1]//div[1]//div[1]")
+    @FindBy(xpath = "//*[@class ='fund-name-header']//input")
     private WebElementFacade SearchFundBar;
     @FindBy(xpath = "//header[text()='Funds']")
     private WebElementFacade FundHeader;
@@ -94,13 +94,43 @@ public class FundsPageObject extends PageObject {
     }
     public void addLongFundName(int length) {
         String longFundName = new String(new char[length]).replace('\0', 'A');
-        SearchFundBar.click();
-        withAction().moveToElement(SearchFundBar).sendKeys(longFundName).pause(Duration.ofSeconds(2)).build().perform();
-        String actualValue = SearchFundBar.getAttribute("value");
-        if (actualValue.length() == length) {
-            System.out.println("Success: Input box holds " + length + " characters.");
+        SearchFundBar.waitUntilVisible();
+        // Use JS click to avoid interception by placeholders
+        ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", SearchFundBar);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        
+        SearchFundBar.clear();
+        SearchFundBar.type(longFundName);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        
+        String actualValue = SearchFundBar.getValue();
+        if (actualValue == null) actualValue = SearchFundBar.getAttribute("value");
+        
+        if (actualValue != null && actualValue.length() == length) {
+            log.info("Success: Input box holds " + length + " characters.");
         } else {
-            throw new AssertionError("Expected " + length + " chars, but found " + actualValue.length());
+            int actualLength = (actualValue == null) ? 0 : actualValue.length();
+            log.error("Length mismatch! Expected: " + length + ", but found: " + actualLength);
+            throw new AssertionError("Expected " + length + " chars, but found " + actualLength);
+        }
+    }
+
+    public void removeAllFunds() {
+        List<WebElementFacade> removeButtons = findAll(By.xpath("//button[@class='cross-btn']"));
+        for (WebElementFacade removeButton : removeButtons) {
+            removeButton.click();
+        }
+    }
+
+    public void clickAddButton() {
+        try {
+            Validate_AddButton.waitUntilPresent().waitUntilClickable();
+            // Use JS click to avoid interception
+            ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", Validate_AddButton);
+            log.info("Add button clicked successfully using JS.");
+        } catch (Exception e) {
+            log.error("Failed to click Add button: " + e.getMessage());
+            Assert.fail("Add button click failed.");
         }
     }
 

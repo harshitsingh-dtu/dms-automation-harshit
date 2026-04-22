@@ -1,5 +1,5 @@
-@ApprovalGroupAndApprovalMatrix @Regression
-@ApprovalMatrix @DMGS-7551 @DMGS-7542
+@ApprovalGroupUpdateANDAuditTrial @Regression
+@ApprovalGroup @DMGS-7551 @DMGS-7542
 
 Feature: Approval Group name amendment
 
@@ -7,19 +7,20 @@ Feature: Approval Group name amendment
 Scenario: Verify use of 'Update' action for renaming
     Given User is on Approval group screen
     When User validates the search field
-    And User selects the deleted status
-        |Status |
-        |False  |
+    And User selects the status
+        |Status  |
+        |Active  |
     When User searches for Approval group name in the search bar and validates
         |group name|
         |Automation_OT_ApprovalGroup_4way_Osttra|
     And user will be able to see update button
     Then User clicks on update button
-    And user is redirected to second screen for new approval screen
+    And user is redirected to update approval group screen
     Then User updates the group name
         |Approval Group Name                           |
         |Automation_OT_ApprovalGroup_4way_Osttra_TBD   |
     Then User will click on Submit Button
+    And user will click on Submit button of confirmation pop-up
     Then User validates the message
         |Group name updated successfully.|
 
@@ -83,6 +84,7 @@ Scenario: Validate approval group name change in Bulk edit Approve/Reject screen
     And User will select approval group for reject
         | Approval Group                              |
         |Automation_OT_ApprovalGroup_4way_Osttra_TBD  |
+    And Validate No options should Not be displayed
     Then User clicks on Cancel button
     Then User clicks on Bulk Action button
     And User selects Reject from Bulk Action menu
@@ -95,6 +97,7 @@ Scenario: Validate approval group name change in Bulk edit Approve/Reject screen
     And User will select approval group for reject
         | Approval Group                               |
         | Automation_OT_ApprovalGroup_4way_Osttra_TBD  |
+    And Validate No options should Not be displayed
 
 #@TC_18 - To be done
 #Scenario: Validate Unauthorized Role Access
@@ -115,7 +118,7 @@ Scenario: Validate the validations & multiple updates
         |Automation_OT_ApprovalGroup_4way_Osttra_TBD |
     And user will be able to see update button
     Then User clicks on update button
-    And user is redirected to second screen for new approval screen
+    And user is redirected to update approval group screen
     Then User updates the group name
         |Approval Group Name |
         | |
@@ -133,9 +136,9 @@ Scenario: Validate the validations & multiple updates
 @DMGS=7542 @TC-01 @TC-02 @TC-03 @TC-06 @TC-08
 Scenario: Validate the Audit Trail for Approval Group Update
     Given User is on Approval group screen
-    And User selects the deleted status
-        |Status |
-        |False  |
+    And User selects the status
+        |Status  |
+        |Active  |
     When User searches for Approval group name in the search bar and validates
         |group name                              |
         |Automation_OT_ApprovalGroup_4way_Osttra |
@@ -152,7 +155,7 @@ Scenario: Validate the Audit Trail for Approval Group creation
         | group name                        | organisation name                         | doc type | LEI's      | org type |
         |Automation_AG_with_User_AuditTrial | OSTTRA INDIA SERVICES PRIVATE LIMITED     | 4 Way    | OSTTRA     | PB       |
     Then clicks on next
-    And user is redirected to second screen for new approval screen
+    And user is redirected to update approval group screen
     Then User clicks on Cancel button
     When User searches for Approval group name in the search bar and validates
         |group name                         |
@@ -167,14 +170,14 @@ Scenario: Validate the Audit Trail for Approval Group creation
 @DMGS=7542 @TC-17
 Scenario: Validate the Audit Trail for Approval Group user added
     Given User is on Approval group screen
-    And User selects the deleted status
-        |Status |
-        |False  |
+    And User selects the status
+        |Status  |
+        |Active  |
     When User searches for Approval group name in the search bar and validates
         |group name                         |
         |Automation_AG_with_User_AuditTrial |
     Then User clicks on update button
-    And user is redirected to second screen for new approval screen
+    And user is redirected to update approval group screen
     And User will search for the users to be added and add them
         |user                         |
         |hsbc.test1@testsso.osttra.com|
@@ -194,14 +197,14 @@ Scenario: Validate the Audit Trail for Approval Group user added
 @DMGS=7542 @TC-18
 Scenario: Validate the Audit Trail for Approval Group user deleted
     Given User is on Approval group screen
-    And User selects the deleted status
-        |Status |
-        |False  |
+    And User selects the status
+        |Status  |
+        |Active  |
     When User searches for Approval group name in the search bar and validates
         |group name                         |
         |Automation_AG_with_User_AuditTrial |
     Then User clicks on update button
-    And user is redirected to second screen for new approval screen
+    And user is redirected to update approval group screen
     And User will search for the users to be removed and remove them
         |user                         |
         |hsbc.test1@testsso.osttra.com|
@@ -221,9 +224,9 @@ Scenario: Validate the Audit Trail for Approval Group user deleted
 @DMGS=7542 @TC-15
 Scenario: Validate that if No Update and then nothing is updated logs
     Given User is on Approval group screen
-    And User selects the deleted status
-        |Status |
-        |False  |
+    And User selects the status
+        |Status  |
+        |Active  |
     When User searches for Approval group name in the search bar and validates
         |group name                         |
         |Automation_AG_with_User_AuditTrial |
@@ -233,9 +236,9 @@ Scenario: Validate that if No Update and then nothing is updated logs
     Then User clicks on close button
     Then User clicks on update button
     Then User clicks on Cancel button
-    And User selects the deleted status
-        |Status |
-        |False  |
+    And User selects the status
+        |Status  |
+        |Active  |
     When User searches for Approval group name in the search bar and validates
         |group name                         |
         |Automation_AG_with_User_AuditTrial |
@@ -246,9 +249,9 @@ Scenario: Validate that if No Update and then nothing is updated logs
 @DMGS=7542 @TC-09 @TC-10 @TC-04 @DMGS-7552_09
 Scenario: Validate the Deletion of approval group & verify in audit trail
     Given User is on Approval group screen
-    And User selects the deleted status
-        |Status |
-        |False  |
+    And User selects the status
+        |Status  |
+        |Active  |
     When User searches for Approval group name in the search bar and validates
         |group name                         |
         |Automation_AG_with_User_AuditTrial |
@@ -266,15 +269,15 @@ Scenario: Validate the Deletion of approval group & verify in audit trail
 @DMGS=7542 @TC-09 @TC-16
 Scenario: Validate the Multi User Update for Approval Group
     Given User is on Approval group screen
-    And User selects the deleted status
-        |Status |
-        |False  |
+    And User selects the status
+        |Status  |
+        |Active  |
     When User searches for Approval group name in the search bar and validates
         |group name           |
         |Automation_MR_AG_TBU |
     And user will be able to see update button
     Then User clicks on update button
-    And user is redirected to second screen for new approval screen
+    And user is redirected to update approval group screen
     Then User updates the group name
         |Approval Group Name    |
         |Automation_MR_AG_test  |
@@ -294,15 +297,15 @@ Scenario: Validate the Multi User Update for Approval Group
 #    Scenario: Validate the Multi User Update for Approval Group
 #        Given User logs in as PB - OSTTRADE
 #        Given User is on Approval group screen
-#        And User selects the deleted status
-#            |Status |
-#            |False  |
+#        And User selects the status
+#            |Status  |
+#           |Active  |
 #        When User searches for Approval group name in the search bar and validates
 #            |group name              |
 #            |Automation_MR_AG_test   |
 #        And user will be able to see update button
 #        Then User clicks on update button
-#        And user is redirected to second screen for new approval screen
+#        And user is redirected to update approval group screen
 #        Then User updates the group name
 #            |Approval Group Name    |
 #            |Automation_MR_AG_TBU   |
@@ -322,9 +325,9 @@ Scenario: Validate the Multi User Update for Approval Group
 #    Scenario: Validate the Multi User Update for Approval Group
 #        Given User logs in as PB - Citigroup
 #        Given User is on Approval group screen
-#        And User selects the deleted status
-#            |Status |
-#            |False  |
+#        And User selects the status
+#           |Status  |
+#           |Active  |
 #        When User searches for Approval group name in the search bar and validates
 #            |group name             |
 #            |Automation_MR_AG_TBU   |

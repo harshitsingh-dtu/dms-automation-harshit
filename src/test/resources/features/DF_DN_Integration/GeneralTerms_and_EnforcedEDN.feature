@@ -1,4 +1,5 @@
 @DF_DNIntegration @Regression
+@Fixed @GeneralTerms_and_EnforcedEDN
 @US=DMGS-3326 @US=DMGS-3303
 
 Feature: Impact on In-Approval/Enforced EDN when DF changes
@@ -8,8 +9,8 @@ Scenario: User updates the Generic Terms dates in DF & approves it
   Given User is on Document Framework Page
   And user will select Column Values on Document Framework screen
     |Column Name         |value                                 |
-    |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-    |EB Name             |ACE URBAN RACE PRIVATE LIMITED        |
+    |PB Legal Entity Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+    |EB Legal Entity Name             |ACE URBAN RACE PRIVATE LIMITED        |
     |Lifecycle status    |Approved                              |
   Then User clicks on edit icon
   And User will click on Submit Button
@@ -47,8 +48,8 @@ Scenario: User updates the Generic Terms dates in DF & approves it
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name         |value                                 |
-      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB Name             |CITIGROUP INC.                        |
+      |PB Legal Entity Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB Legal Entity Name             |CITIGROUP INC.                        |
       |Lifecycle status    |Approved                              |
     Then User clicks on edit icon
     And User will select acting as LEIs for edit

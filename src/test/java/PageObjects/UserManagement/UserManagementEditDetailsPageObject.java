@@ -301,7 +301,10 @@ public class UserManagementEditDetailsPageObject extends PageObject {
     public void clickSubmit_btn(){
         try {
             if (submit_btn.isClickable()){
-                submit_btn.click();
+                submit_btn.withTimeoutOf(Duration.ofSeconds(15)).waitUntilClickable();
+                evaluateJavascript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", submit_btn);
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                evaluateJavascript("arguments[0].click();", submit_btn.getElement());
             }
             withAction().pause(Duration.ofSeconds(6)).build().perform();
         }catch (Exception e){
