@@ -448,7 +448,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     @FindBy(xpath = "//div[@class='content-label']")
 //table[@class='doc-table']//button[@class='link'][1]//div[@class='content-label']
     private WebElementFacade docVersionID_Edit;//table[@class='doc-table']//button[@class='link'][1]
-    @FindBy(xpath = "//td[contains(text(),'DN-')]")
+    @FindBy(xpath = "//span[text()='DN']")
     private WebElementFacade DN_doc_Listing_screen;
     @FindBy(xpath = "//td[text()='4 Way']")
     private WebElementFacade Way4_doc_Listing_screen;

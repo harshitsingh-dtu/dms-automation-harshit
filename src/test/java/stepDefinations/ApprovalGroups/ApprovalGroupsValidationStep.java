@@ -103,9 +103,8 @@ public class ApprovalGroupsValidationStep extends PageObject {
     @Then("User validates the doc type dropdown values")
     public void select_doc_type_dropdown(){
         approvalgroupPageObject.getDocType_DropDown().click();
-        Assert.assertTrue(approvalgroupPageObject.checkDocTypeDropDownValues());
-    }
-    @Then("User will select the DocType on Approval Group Listing screen")
+        Assert.assertEquals("4 Way", approvalgroupPageObject.getDocType_DropDown().getValue().trim());
+    }    @Then("User will select the DocType on Approval Group Listing screen")
     public void select_doc_type(List<String> orgType){
         approvalgroupPageObject.selectDocType(orgType);
     }

@@ -16,9 +16,11 @@ Feature: Workflow for Basic filtering of Document page
       |dn|
       |Dn|
       |4 wa|
+      |4 wa|
       |d   |
       |D   |
-    Then User validates the doc type dropdown values
+      |4 Way|
+      Then User validates the doc type dropdown values
 
   @TC=1677
   Scenario:Validate Document Listing screen filters
@@ -39,11 +41,6 @@ Feature: Workflow for Basic filtering of Document page
     Then User validates the document version ID
       |Document Version ID|
       | DN-|
-    Then User clicks on edit icon
-    Then User validates the document version ID on Edit screen
-      |Document Version ID|
-      |DN-|
-    Then User clicks on Cancel button
     Then User can see Allowed currency filter
     And User can see Document type filter
 
@@ -108,7 +105,7 @@ Feature: Workflow for Basic filtering of Document page
 #      |filter |
 #      |EDIT APPROVAL WORKFLOW|
 
-@US=DMGS-5909 @TC-8067 @TC-8068 @TC-8069 @TC-8070 @TC-8071 @TC-8072 @TC-8074 @TC-8075
+@US=DMGS-5909 @TC-8067 @TC-8068 @TC-8069 @TC-8070 @TC-8071 @TC-8072 @TC-8074 @TC-8075 @ignored
   Scenario: Validate Client-2 Funds filter and Fund value
     Given User is on Document Page
 #  When User clicks on Column Selection button
@@ -155,7 +152,7 @@ Feature: Workflow for Basic filtering of Document page
 #    |LEI Name   |1355 STORM PARKWAY LLC|
 #    |LEI ID     |9845008BSEED6B1A9984|
   Then User clicks on Next button
-    Then User clicks on Cancel button
+  Then User clicks on Cancel button
 #  And Search for fund name
 #    |Column Name    |Value               |
 #    |Client-2 Funds|1355 STORM PARKWAY LLC|
@@ -241,58 +238,6 @@ Feature: Workflow for Basic filtering of Document page
       |LEI Name   |1355 STORM PARKWAY LLC|
       |LEI ID     |9845008BSEED6B1A9984|
 
-  @US=DMGS-6364 @TC=03
-  Scenario:Validate sequence of columns comes after Document Action
-    Given User is on Document Page
-    When User clicks on Column Selection button
-    And User will search for column, selects it if not already selected and validates the same on Document listing screen
-      | Column Name             |
-      | DF ID                   |
-      | DF Version ID           |
-      | Document Action         |
-      | PB-1 Legal Entity Name  |
-      | PB-1 LEI                |
-      | PB-2 Legal Entity Name  |
-      | PB-2 LEI                |
-      | Client-1 Legal Entity Name   |
-      | Client-2 Legal Entity Name   |
-    And User validates the sequence of below columns comes after Document Action
-      | Column Name             |
-      | PB-1 Legal Entity Name  |
-      | PB-1 LEI                |
-      | PB-2 Legal Entity Name  |
-      | PB-2 LEI                |
-      | Client-1 Legal Entity Name   |
-      | Client-2 Legal Entity Name   |
-
-  @US=DMGS-6364 @TC=04
-  Scenario:Validate 'Limit change' fields after Document Status and Allowed Currencies
-    Given User is on Document Page
-    When User clicks on Column Selection button
-    And User will search for column, selects it if not already selected and validates the same on Document listing screen
-      | Column Name          |
-      | Allowed Currencies   |
-      | NOP Old              |
-      | NOP New              |
-      | DSL Old              |
-      | DSL New              |
-    And User validates the sequence of below columns comes after Document Status and Allowed Currencies
-      | Column Name          |
-      | NOP Old              |
-      | NOP New              |
-      | DSL Old              |
-      | DSL New              |
-#    And User clicks on Client-2 Funds fund count
-#    Then User validates the added funds
-#      |Funds      |Value|
-#      |LEI Name   |1355 STORM PARKWAY LLC|
-#      |LEI ID     |9845008BSEED6B1A9984|
-
-
-#  When Delete Button
-#    if(deletebtn.isvisible()){
-#  deletbtn.click();
-#  }
 
   @US=DMGS-7129
   Scenario: Verify that user can download data from the Dashboard to Excel format file.

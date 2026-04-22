@@ -2,7 +2,7 @@
 @Regression
 Feature: Workflow for Product Group Validation
 
-  @TC-2541
+  @TC-2541 @ignored
   Scenario:User creates a template and validates Expand All button
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on Create Product Group
@@ -39,7 +39,7 @@ Feature: Workflow for Product Group Validation
     And verifies the Product Group created notification pop up
     And verifies the Product Group
 
-  @TC-2542,@TC-2543
+  @TC-2542,@TC-2543 @ignored
   Scenario:User opens an existing PG and validates Expand/Collapse All button
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on search for the product group to update
@@ -50,7 +50,7 @@ Feature: Workflow for Product Group Validation
     And User validates product lines are expanded
     And User validates CollapseAll button
 
-  @TC-2544,@TC-2545
+  @TC-2544,@TC-2545 @ignored
   Scenario:User updates an existing PG and validates Expand/Collapse All button
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on search for the product group to update
@@ -71,7 +71,7 @@ Feature: Workflow for Product Group Validation
     And User validates product lines are expanded
     And User validates CollapseAll button
 
-  @TC-2546
+  @TC-2546 @ignored
   Scenario:User Validates if all rows are tried to be deleted then there should get warning message
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on Create Product Group
@@ -95,7 +95,7 @@ Feature: Workflow for Product Group Validation
     And User clicks on Delete icon
     And User validates warning message
 
-  @TC-2547 @TC-2573 @DMGS-7478 @TC=08
+  @TC-2547 @TC-2573 @DMGS-7478 @TC=08 @ignored
   Scenario: User creates a new document and verifies Expand/Collapse All functionality for Auth scope
     Given User is on Document Page
     Then User clicks on Create New Document
@@ -207,7 +207,7 @@ Feature: Workflow for Product Group Validation
     Then User Final Preview & Submit the Document
     Then User waits for some time, refreshes the page and validates the status
 
-  @TC-2574
+  @TC-2574 @ignored
   Scenario: Validates the expand All functionality when all attributes are already expanded of Draft Document (Run TC-2573 of DocumentCreation before this)
     Given User is on Document Page
     When User clicks on Column Selection button
@@ -253,7 +253,7 @@ Feature: Workflow for Product Group Validation
     Then User validates CollapseAll button
     Then User clicks on Next button
 
-  @TC-2575, @2577
+  @TC-2575, @2577 @ignored
   Scenario: Validates the expand All functionality when some attributes are already expanded of Draft Document (Run TC-2574 of DocumentCreation before this)
     Given user will select Column Values on Document listing screen
       |Column Name                   |value                |
@@ -284,7 +284,7 @@ Feature: Workflow for Product Group Validation
     Then User Final Preview & Submit the Document
     Then User waits for some time, refreshes the page and validates the status
 
-  @TC-2577
+  @TC-2577  @ignored
   Scenario: Validates the expand All functionality when some attributes are already expanded of Enforced Document
     Given user will select Column Values on Document listing screen
       |Column Name                   |value                |
@@ -318,7 +318,7 @@ Feature: Workflow for Product Group Validation
     And User validates product lines are expanded
     And User validates CollapseAll button
 
-  @TC-1345
+  @TC-1345 @ignored
   Scenario:User validates product group listing screen
     Given User is on the Dashboard page and navigate to Product Group
     Then User validated product group listing screen

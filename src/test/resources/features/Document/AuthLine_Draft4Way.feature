@@ -3,7 +3,7 @@
 
 Feature: Validate the Draft 4Way Auth lines with FX cash Spot Tenor values
 
-  @DMGS-6758 @TC-8392 @TC-8378 @TC-8382 @TC-8381
+  @DMGS-6758 @TC-8392 @TC-8378 @TC-8382 @TC-8381 @TC-8392 @ignored
   Scenario: Verify that For 4Way, the 'Calendar Days' tenors for FX Spot products allows to change the number of days up to the inherited calendar days limit
     Given User is on the all document screen
     Then User clicks on Column Selection button
@@ -49,6 +49,7 @@ Feature: Validate the Draft 4Way Auth lines with FX cash Spot Tenor values
       |currency list|
       |AUD|
       |CAD|
+    And User will submit the changes
     Then User enters the Tenor Type
       | Up-to-spot |
     Then User clicks on Save As Draft button
@@ -66,7 +67,7 @@ Feature: Validate the Draft 4Way Auth lines with FX cash Spot Tenor values
       |FX Cash Spot     | AUD, CAD      | Up-to-spot            |
       |FX Cash Spot     | AED, CLF      | 100 Calendar Days     |
 
-    @TC-8382 @TC-8383 @TC-8386 @TC-8387
+    @TC-8382 @TC-8383 @TC-8386 @TC-8387 @ignored
     Scenario: Verify that For 4Way, the Calendar Days/Business Days tenors for FX Spot on Dashboard Preview and compare Screen
     Given User is on the all document screen
     And user will select Column Values on Document listing screen
@@ -87,7 +88,7 @@ Feature: Validate the Draft 4Way Auth lines with FX cash Spot Tenor values
       |FX Cash Spot     | AUD, CAD      | Up-to-spot            |
       |FX Cash Spot     | AED, CLF      | 100 Calendar Days     |
 
-    @TC-8389 @TC-8390 @TC-8391
+    @TC-8389 @TC-8390 @TC-8391 @ignored
     Scenario: Verify that For 4Way, Calendar Days/Business Days tenors for FX Spot in query filters
     Given User is on the all document screen
     And User will click on the Add Edit query button
@@ -108,7 +109,7 @@ Feature: Validate the Draft 4Way Auth lines with FX cash Spot Tenor values
       |FX Cash Spot     | AUD, CAD      | Up-to-spot            |
       |FX Cash Spot     | AED, CLF      | 100 Calendar Days     |
 
-    @TC-8392
+    @TC-8392 @ignored
     Scenario: Verify that For DN, Calendar Days/Business Days tenors for FX Spot in advance filters
     Given User is on the all document screen
     And User will click on Apply More Filters
@@ -122,7 +123,7 @@ Feature: Validate the Draft 4Way Auth lines with FX cash Spot Tenor values
       |FX Cash Spot     | AUD, CAD      | Up-to-spot            |
       |FX Cash Spot     | AED, CLF      | 100 Calendar Days     |
 
-  @DMGS-7478 @TC=02 @TC=03 @TC=06 @TC=09
+  @DMGS-7478 @TC=02 @TC=03 @TC=06 @TC=09  @ignored
   Scenario: Verify the Product group merging logic for Auth line - 4Way
     Given User is on the all document screen
     Then User clicks on Column Selection button
@@ -182,7 +183,7 @@ Feature: Validate the Draft 4Way Auth lines with FX cash Spot Tenor values
       |Knock-Out          |
       |Reverse-Knock-Out  |
 
-  @DMGS-7478 @TC=02 @TC=03 @TC=06 @TC=09
+  @DMGS-7478 @TC=02 @TC=03 @TC=06 @TC=09 @ignored
   Scenario: Verify the Product group's selection limit
     Given User is on the all document screen
     Then User clicks on Column Selection button

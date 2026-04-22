@@ -22,9 +22,9 @@ import java.util.Map;
 public class BasicFilteringPageObject extends PageObject{
     Actions act=new Actions(getDriver());
 
-    @FindBy(xpath = "//tr/th[text()='Allowed Currencies']//input")
+    @FindBy(xpath = "//th[contains(., 'Allowed Currencies')]//input")
     private WebElementFacade filter_allowedcurrency;
-    @FindBy(xpath = "//tr/th[text()='Document Type']//input")
+    @FindBy(xpath = "//th[contains(., 'Document Type')]//input")
     private WebElementFacade filter_documenttype;
     @FindBy(xpath = "//tr/th[text()='Initiator']//input")
     private WebElementFacade filter_documentinitiator;
