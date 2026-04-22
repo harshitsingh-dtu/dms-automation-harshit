@@ -343,7 +343,8 @@ public class CurrencygroupUpdatePageObject extends PageObject {
             searchedCurrency.waitUntilEnabled();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             searchedCurrency.click();
-            Assert.assertTrue("Deliverable accordion is not visible", deliverableAccordion.isVisible());
+            boolean isExpanded = Boolean.parseBoolean(deliverableAccordion.getAttribute("aria-expanded"));
+            Assert.assertTrue("Deliverable accordion is not expanded", isExpanded);
             List<String> actualCurrencies = deliverableCurrencies.stream()
                     .map(WebElementFacade::getText)
                     .map(String::trim)

@@ -33,18 +33,18 @@ public class BulkActionEditRemoveCurrencyPageObject extends PageObject {
     private WebElementFacade Action_type;
     @FindBy(xpath = "//button[text()='Next']")
     private WebElementFacade next_btn;
-    @FindBy(xpath = "//th[text()='Document ID']")
+    @FindBy(xpath = "//th[contains(., 'Document ID')]")
     private WebElementFacade document_id;
     @FindBy(xpath = "(//input[@placeholder='Search'])[1]")
     private WebElementFacade search_document_id;
     @FindBy(xpath = "//table/tbody//td[2]")
     private WebElementFacade searched_document_id;
 
-    @FindBy(xpath = "//th[text()='Document Version ID']")
+    @FindBy(xpath = "//th[contains(., 'Document Version ID')]")
     private WebElementFacade document_Version_id;
     @FindBy(xpath = "(//input[@placeholder='Search'])[2]")
     private WebElementFacade search_document_version_id;
-    @FindBy(xpath = "//th[text()='Document Status']")
+    @FindBy(xpath = "//th[contains(., 'Document Status')]")
     private WebElementFacade document_status;
     @FindBy(xpath = "//div[@class='link']")
     private WebElementFacade searched_document_version_id;

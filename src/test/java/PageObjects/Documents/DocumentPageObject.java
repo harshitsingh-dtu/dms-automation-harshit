@@ -269,9 +269,16 @@ public class DocumentPageObject extends PageObject {
 
     public void clickDocumentDownloadButton() {
         try {
-            documentdownload_btn.waitUntilVisible().click();
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentdownload_btn);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            try {
+                documentdownload_btn.waitUntilVisible().click();
+            } catch (Exception e) {
+                log.warn("Standard click failed for download button, trying JS click.");
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", documentdownload_btn);
+            }
         } catch (Exception e) {
-            log.error("Unable to click document tab-->" + e);
+            log.error("Unable to click download button-->" + e);
             Assert.fail();
         }
     }

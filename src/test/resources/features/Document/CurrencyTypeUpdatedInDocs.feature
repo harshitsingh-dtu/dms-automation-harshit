@@ -61,7 +61,7 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
     And user will select Column Values on Document Framework screen
       | Column Name | value                                 |
       | PB Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | EB Name     | Koudenburg B.V.                       |
+      | EB Name     | De Wit/Koudenburg B.V.                       |
     Then User clicks on Preview of DF
     And User validates Auth Scope Data in view as PDF for Deliverable currencies
       | Deliverable |
@@ -113,7 +113,7 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
     And user will select Column Values on Document Framework screen
       | Column Name | value                                 |
       | PB Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | EB Name     | Koudenburg B.V.                       |
+      | EB Name     | De Wit/Koudenburg B.V.                       |
     Then User clicks on Terminate button
     And User clicks on Yes button
     Then User validates the Document approved message
@@ -265,9 +265,10 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
     Then User clicks on Preview & Submit tab
     Then User clicks on submit for approval button
     And user will select Column Values on Document Framework screen
+    And user will select Column Values on Document Framework screen
       | Column Name | value                                 |
       | PB Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | EB Name     | Koudenburg B.V.                       |
+      | EB Name     | De Wit/Koudenburg B.V.                |
     Then User clicks on Preview of DF
     And User validates Auth Scope Data in view as PDF for Deliverable currencies
       | Deliverable |
