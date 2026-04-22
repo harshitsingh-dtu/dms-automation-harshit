@@ -4,7 +4,6 @@
 
 Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where EDN is in Draft or enforced state
 
-#    have bug DMGS-5978
   @DMGS-6336 @TC_11 @TC=7285
   Scenario: User edits a DocumentFramework and expands scope of Limit scope & Auth Scope
     Given User is on Document Framework Page
