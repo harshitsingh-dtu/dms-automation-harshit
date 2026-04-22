@@ -159,7 +159,7 @@ public class QueryBuilderColumnsPageObject extends PageObject {
             WebElementFacade filterOnListingScreen = find(By.xpath("//th[.//span[normalize-space()='" + dataTable.get("Column Name") + "']]//input"));
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            filterOnListingScreen.click();
+            evaluateJavascript("arguments[0].click();", filterOnListingScreen);
             filterOnListingScreen.clear();
             if(dataTable.get("Column Name").contains("PB") || dataTable.get("Column Name").contains("EB") || dataTable.get("Column Name").contains("Client"))
             {
@@ -169,9 +169,11 @@ public class QueryBuilderColumnsPageObject extends PageObject {
                 }
                 else {
                     withAction().sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(5)).build().perform();
-                    WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[text()='" + dataTable.get("value") + "']"));
+                    WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[text()='" + dataTable.get("value").trim() + "']"));
                     withAction().pause(Duration.ofSeconds(5)).build().perform();
-                    valueOnListingScreen.waitUntilPresent().click();
+                    valueOnListingScreen.waitUntilPresent();
+                    evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", valueOnListingScreen);
+                    evaluateJavascript("arguments[0].click();", valueOnListingScreen);
                 }
             }
             else {

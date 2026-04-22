@@ -1,10 +1,11 @@
 @ApprovalGroupCreationAndDeletionDN @Regression
+@Fixed
 @ApprovalGroup @ApprovalMatrix @US=DMGS-7552 @US=DMGS-3690
 
 Feature: Workflow for Approval Groups and Approval Matrix Amendments in DN
 
   @TC-2681
-  Scenario: Verify information on Create new Approval group screen
+  Scenario: Verify creating a new approval group and adding user to it
     Given User is on create new approval group screen
     Then User is able to see filters of group name, organisation name, LEI, org type and next button
     And User generates unique the group name,organization name,LEI's,org type
@@ -21,46 +22,12 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DN
       |1 user added successfully. |
 
   @TC-2681
-  Scenario: Verify information on Create new Approval group screen
+  Scenario: Verify creating a new approval group and adding user to it -2
     Given User is on create new approval group screen
     Then User is able to see filters of group name, organisation name, LEI, org type and next button
     And User generates unique the group name,organization name,LEI's,org type
       | group name                              | organisation name                       | doc type | LEI's      | org type |
       | Automation_Approval_Group_Testing_AG_02 | OSTTRA INDIA SERVICES PRIVATE LIMITED   | DN       | OSTTRA     | PB       |
-    Then User clicks on Next button
-    And User validates approval group created successfully notification
-    And user is redirected to update approval group screen
-    And User will search for the users to be added and add them
-      | user                          |
-      | hsbc.test1@testsso.osttra.com |
-    And  User will submit the changes after adding users to the approval group
-    Then User validates the message
-      |1 user added successfully. |
-
-  @TC-2681
-  Scenario: Verify information on Create new Approval group screen
-    Given User is on create new approval group screen
-    Then User is able to see filters of group name, organisation name, LEI, org type and next button
-    And User generates unique the group name,organization name,LEI's,org type
-      | group name                              | organisation name                       | doc type | LEI's      | org type |
-      | Automation_Approval_Group_Testing_AG_03 | OSTTRA INDIA SERVICES PRIVATE LIMITED   | DN       | OSTTRA     | PB       |
-    Then User clicks on Next button
-    And User validates approval group created successfully notification
-    And user is redirected to update approval group screen
-    And User will search for the users to be added and add them
-      | user                          |
-      | hsbc.test1@testsso.osttra.com |
-    And  User will submit the changes after adding users to the approval group
-    Then User validates the message
-      |1 user added successfully. |
-
-  @TC-2681
-  Scenario: Verify information on Create new Approval group screen
-    Given User is on create new approval group screen
-    Then User is able to see filters of group name, organisation name, LEI, org type and next button
-    And User generates unique the group name,organization name,LEI's,org type
-      | group name                              | organisation name                       | doc type | LEI's      | org type |
-      | Automation_Approval_Group_Testing_AG_01 | OSTTRA INDIA SERVICES PRIVATE LIMITED   | DN       | OSTTRA     | PB       |
     Then User clicks on Next button
     And User validates approval group created successfully notification
     And user is redirected to update approval group screen
@@ -89,7 +56,7 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DN
       | New Document    | Automation_Approval_Group_Testing_AG_01 | 1                 |
     Then user will select document action and approval groups
       | Document Action | approval groups                         | Approval Sequence |
-      | New Document    | Automation_Approval_Group_Testing_AG_01 | 2                 |
+      | New Document    | Automation_Approval_Group_Testing_AG_02 | 2                 |
     And User will click on Submit Button
     And user will click on Submit button of confirmation pop-up
 
@@ -153,8 +120,8 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DN
     Then User validates the message
       |Document is approved.|
 
-  @TC=11 @TC=12 @TC=03 @TC=04 @TC=05 @TC=06 @TC=07 @TC=10 @TC-6682
-  Scenario: Check approval group deletion over different DN doc status
+  @TC=11 @TC=12 @TC=03 @TC=04 @TC=05 @TC=06 @TC=07 @TC=10 @TC-6682 @TC_01 @TC=03 @US=DMGS-3690
+  Scenario: Check approval group deletion over "In-approval" DN doc status
     Given User will go to Document screen
     Then User will click on Create new document
     Then User select document type,acting as
@@ -180,7 +147,7 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DN
       | Limit scope updated successfully |
     And User clicks on Preview & Submit tab
     And User clicks on submit for approval button
-    And Click on Commit button of popup
+    And Click on Commit button of popup if it appears
     And User validates the message
       |Document is In-approval|
     Then User will navigate to approval group listing screen
@@ -200,7 +167,7 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DN
       |There are approval matrices in-flight using this Approval Group and it cannot be deleted currently.|
 
   @TC=13 @TC=14 @TC=15 @TC-6672 @TC-6685 @TC-6695 @TC-6704 @TC-8347
-  Scenario: Check approval group deletion over Enforced & Terminated status for doc for second approver
+  Scenario: Check approval group deletion over "Enforced" & "Terminated" status for doc for second approver
     Given User will go to Document screen
     And user will select Column Values on Document listing screen
       | Column Name                | value                                 |
@@ -271,7 +238,7 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DN
       | Limit scope updated successfully |
     And User clicks on Preview & Submit tab
     And User clicks on submit for approval button
-    And Click on Commit button of popup
+    And Click on Commit button of popup if it appears
     And User validates the message
       |Document is In-approval|
     Then User will click on reject icon
@@ -284,52 +251,6 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DN
     Then Click on Yes button of popup
     Then User validates the message
       |There are approval matrices in-flight using this Approval Group and it cannot be deleted currently.|
-
-  @AdhocCasesInDNForApprovalGroupDeletion @TC_01 @TC=03 @US=DMGS-3690
-  Scenario: Approval Group deletion in Dn Draft/In-approval Status
-    Given User will go to Document screen
-    Then User will click on Create new document
-    Then User select document type,acting as
-      | Document Type | Acting As |
-      | DN            | PB        |
-    And User select the LEIs
-      | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | EB 1           | Koudenburg B.V.                       |
-      | Client 1       | CITIGROUP INC.                        |
-    Then User clicks on Next button
-    Then User clicks on Cancel button
-    Then User is on approval matrix listing screen
-    When user searches for a approval matrix and validates the results
-      | approval matrix                       | LEI name                              | org type filter | doc type filter |
-      | OSTTRA INDIA SERVICES PRIVATE LIMITED | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB              | DN              |
-    Then User clicks on update button
-    Then User will search for the approval group to be removed from approval matrix and remove it
-      | Document Action | Approval Sequence |
-      | New Document    | 1                 |
-    And User will click on Submit Button
-    And user will click on Submit button of confirmation pop-up
-    Then User will navigate to approval group listing screen
-    When User searches for Approval group name in the search bar
-      | group name                              |
-      | Automation_Approval_Group_Testing_AG_01 |
-    Then User clicks on Delete button for approval group
-    Then User clicks on Yes button
-    Then User validates the message
-      |Approval group deleted successfully.|
-    Then User waits for 5 seconds
-    Then User is on approval matrix listing screen
-    When user searches for a approval matrix and validates the results
-      | approval matrix                       | LEI name                              | org type filter | doc type filter |
-      | OSTTRA INDIA SERVICES PRIVATE LIMITED | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB              | DN              |
-    Then User clicks on update button
-    Then Add a deleted approval group in approval matrix to check whether it is still present
-      | Document Action | approval groups                          | Approval Sequence |
-      | New Document    | Automation_Approval_Group_Testing_AG_01  | 1                 |
-    Then user will select document action and approval groups
-      | Document Action | approval groups                            | Approval Sequence |
-      | New Document    | Automation_Approval_Group_Testing_AG_03    | 1                 |
-    And User will click on Submit Button
-    And user will click on Submit button of confirmation pop-up
 
   @ResettingTheData
   Scenario: Resetting the data

@@ -102,5 +102,5 @@ Feature: Approval group data validations through creation journey
       | PB       |
     And User is able to add the LEI Org type combination
     And user will submit the changes
-    Then User validates the Document approved message
-      | Updated Successfully |
+    Then User validates the message
+      |User updated successfully|
