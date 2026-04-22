@@ -127,6 +127,7 @@ public class ApprovalgroupUpdatePageObject extends PageObject {
             log.error("Unable to submit the changes-->" + e.getMessage());
             Assert.fail("Failed to click submit button: " + e.getMessage());
         }
+
     }
 
     public void searchUsersAndValidateNoRecordFound(DataTable users) {

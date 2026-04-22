@@ -81,8 +81,12 @@ public class ApprovalgroupCreatePageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         randomStr =  DocumentTemplateCreatePageObject.randomStringGenerator();
-        try {groupname_box.waitUntilClickable();
-            groupname_box.type(dataTable.get("group name")+randomStr);
+        String fullGroupName = dataTable.get("group name")+randomStr;
+        try {
+            groupname_box.waitUntilClickable();
+            groupname_box.type(fullGroupName);
+            net.serenitybdd.core.Serenity.setSessionVariable("STORED_APPROVAL_GROUP_NAME").to(fullGroupName);
+            log.info("Saved unique approval group name to session: " + fullGroupName);
         }
         catch (Exception e){log.error("user is unable to input the group name -->"+e);
             Assert.fail();}

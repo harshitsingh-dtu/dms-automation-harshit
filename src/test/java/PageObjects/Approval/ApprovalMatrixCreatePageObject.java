@@ -51,6 +51,8 @@ public class ApprovalMatrixCreatePageObject extends PageObject {
     private WebElementFacade cancel_btn;
     @FindBy(xpath = "//div[contains(text(),'Approval Matrix already exists. ')]")
     private WebElementFacade matrix_already_exists;
+    @FindBy(xpath = "//button[contains(., '+ Add Parallel Column')]")
+    private WebElementFacade add_parallel_column;
 
 
     public void checkiforganizationfilter_and_type(DataTable organizationfilter){

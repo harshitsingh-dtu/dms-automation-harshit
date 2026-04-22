@@ -1056,11 +1056,13 @@ public class DocumentCreateNewPageObject extends PageObject {
                     }
                 }
             }
+
         } catch (Exception e) {
             log.info("Unable to select Parties -->" + e);
             Assert.fail();
         }
     }
+
 
     public void clickSelectPartiesAsPB1(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -2529,9 +2531,14 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
     public void captureDocumentVersionID() {
+        createDocVersionID.withTimeoutOf(Duration.ofSeconds(60)).waitUntilVisible();
         String versionText = createDocVersionID.getText().trim();
         Serenity.setSessionVariable("STORED_VERSION_ID").to(versionText);
         System.out.println("Captured Version ID: " + versionText);
+    }
+
+    public void waitForCreationScreen() {
+        createDocVersionID.withTimeoutOf(Duration.ofSeconds(60)).waitUntilVisible();
     }
 
     public void verifyBulkApproveVersionMatches() {

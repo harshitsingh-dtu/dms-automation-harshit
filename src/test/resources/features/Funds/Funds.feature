@@ -1,4 +1,4 @@
-@Regression @Funds
+@Regression @Funds  @Fixed
 
 Feature: Validating Funds Functionality
 
@@ -54,6 +54,7 @@ Feature: Validating Funds Functionality
       | Funds    | Value                  |
       | LEI Name | 1355 STORM PARKWAY LLC |
       | LEI ID   | 9845008BSEED6B1A9984   |
+    And User removes all funds from client1
     Then User clicks on Cancel button
     Then User select document type,acting as
       | Document Type | Acting As |
@@ -90,21 +91,20 @@ Feature: Validating Funds Functionality
     And User clicks on Add fund button for client1
     And User validates no record found
 
-  # Not able to get the xpath for Add button
-#  @TC-6663
-#  Scenario: To validate the funds can be added of length 100
-#    Given User is on Document Page
-#    Then User clicks on Create New Document
-#    Then User select document type,acting as
-#      | Document Type | Acting As |
-#      | DN            | PB        |
-#    And User clicks on Add fund button for client1
-#    And User adds a fund with 100 characters to validate input capacity
-#    And User clicks on Add Button
-#    And User clicks on Save button
-#    And User clicks on Add fund button for client1
-#    Then User validates text is visible
-#      | Text                                                                                                 |
-#      | AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA |
-#  Then User clicks on Cancel button
+  @TC-6663
+  Scenario: To validate the funds can be added of length 100
+    Given User is on Document Page
+    Then User clicks on Create New Document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | DN            | PB        |
+    And User clicks on Add fund button for client1
+    And User adds a fund with 100 characters to validate input capacity
+    And User clicks on Add Button
+    And User clicks on Save button
+    And User clicks on Add fund button for client1
+    Then User validates text is visible
+      | Text                                                                                                 |
+      | AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA |
+  Then User clicks on Cancel button
 

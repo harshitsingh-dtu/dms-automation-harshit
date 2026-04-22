@@ -26,6 +26,7 @@ public class ApprovalMatrixStep extends PageObject {
     }
     @Given("user navigates to approval matrix screen")
     public void user_navigates_to_approval_matrix_listing_screen(){
+//        withAction().pause(Duration.ofSeconds(5)).build().perform();
         approvalMatrixPageObject.navigateToApprovalMatrixScreen();
         approvalMatrixPageObject.getCreate_btn().withTimeoutOf(Duration.ofSeconds(20)).waitUntilVisible();
     }

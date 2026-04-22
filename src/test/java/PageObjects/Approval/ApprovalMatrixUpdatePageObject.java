@@ -126,6 +126,17 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> rowData : data) {
             HashMap<String, String> dataTable = Maps.newHashMap(rowData);
+            String groupName = dataTable.get("approval groups");
+
+            // Check if we should use a stored unique group name from a previous scenario
+            String storedGroupName = net.serenitybdd.core.Serenity.sessionVariableCalled("STORED_APPROVAL_GROUP_NAME");
+            if (storedGroupName != null && !storedGroupName.isEmpty()) {
+                if (groupName.equalsIgnoreCase("AUTO_GENERATED") || storedGroupName.startsWith(groupName)) {
+                    log.info("Using stored approval group name: " + storedGroupName);
+                    groupName = storedGroupName;
+                }
+            }
+
             WebElement DocumentAction = getDriver().findElement(By.xpath("//*[text()='" + dataTable.get("Document Action") + "']"));
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentAction);
             evaluateJavascript("arguments[0].click();", DocumentAction);

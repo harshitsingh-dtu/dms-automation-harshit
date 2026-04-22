@@ -339,13 +339,23 @@ public class DocumentFrameworkPageObject extends PageObject {
 
 
     public void filterAndSelectColumnValues_DF(DataTable table) {
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(6)).build().perform();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> dataTable_map : data) {
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-            WebElementFacade filterOnListingScreen = find(By.xpath("//th[.//span[normalize-space()='" + dataTable.get("Column Name") + "']]//input"));
+            String columnName = dataTable.get("Column Name");
+            
+            log.info("Filtering column: " + columnName);
+            
+            // Wait for the specific column header to be present in DOM
+            WebElementFacade filterOnListingScreen = find(By.xpath("//th[descendant::span[normalize-space()='" + columnName + "']]//input"));
+            filterOnListingScreen.waitUntilPresent();
+            
+            // Scroll it into view (crucial for horizontal scrolling grids)
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
-            filterOnListingScreen.click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            
+            filterOnListingScreen.waitUntilClickable().click();
             filterOnListingScreen.clear();
             if (dataTable.get("Column Name").contains("PB") || dataTable.get("Column Name").contains("EB") || dataTable.get("Column Name").contains("Client")) {
                 if (dataTable.get("value").trim().equalsIgnoreCase("A1 Fund SPC")) {
@@ -365,18 +375,36 @@ public class DocumentFrameworkPageObject extends PageObject {
     }
 
     public void clearfilter(DataTable table) {
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> dataTable_map : data) {
-            HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-            WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
-            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
+            String columnName = dataTable_map.get("Column Name");
+            log.info("Clearing filter for column: " + columnName);
+            
+            // Find the header cell specifically
+            WebElementFacade headerCell = find(By.xpath("//th[descendant::span[normalize-space()='" + columnName + "']]"));
+            headerCell.waitUntilPresent();
+            
+            // Scroll it into view
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", headerCell);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            
+            // Hover over the header to make the clear button visible
+            withAction().moveToElement(headerCell).build().perform();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            
+            // Find the cross/clear button within this specific header
+            WebElementFacade clickCross = headerCell.find(By.xpath(".//button[1]"));
+            
+            try {
+                // Try standard click
+                clickCross.withTimeoutOf(Duration.ofSeconds(3)).waitUntilClickable().click();
+            } catch (Exception e) {
+                // Fallback to JS click if hover didn't trigger clickability or it's intercepted
+                log.info("Standard click failed for clear button on " + columnName + ", trying JS click...");
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", clickCross);
+            }
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-            filterOnListingScreen.click();
-            WebElementFacade clickCross = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//button[1]"));
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            clickCross.click();
-            withAction().pause(Duration.ofSeconds(3)).build().perform();
         }
     }
 
@@ -484,8 +512,13 @@ public class DocumentFrameworkPageObject extends PageObject {
     }
 
     public void drapanddropforapprovalworkflow(DataTable table) {
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        if (!data.isEmpty()) {
+            String firstParticipant = data.get(0).get("Participants");
+            log.info("Waiting for Approval Workflow screen to load. Checking for participant: " + firstParticipant);
+            find(By.xpath("//div[@class='dragBox']//div[contains(text(),'" + firstParticipant + "')] | //div[@class='dragBox']//div[contains(text(),'Initiator')]")).withTimeoutOf(Duration.ofSeconds(60)).waitUntilVisible();
+        }
+        
         List<String> participantsList = new ArrayList<>();
         String script =
                 "function simulateDragAndDrop(source, destination) {\n" +

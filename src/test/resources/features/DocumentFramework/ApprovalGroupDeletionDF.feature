@@ -32,6 +32,7 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DF
     Then user will select document action and approval groups
       | Document Action | approval groups                            | Approval Sequence |
       | New Document    | Automation_Approval_Group_Testing_AGT1_008 | 1                 |
+    Then User adds Parallel Column in Approval Matrix Screen
     Then user will select document action and approval groups
       | Document Action | approval groups                            | Approval Sequence |
       | New Document    | Automation_Approval_Group_Testing_AGT1_009 | 2                 |
@@ -49,7 +50,9 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DF
       | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
       | EB 1           | Koudenburg B.V.                       |
     Then User clicks on Next button
-    Then User will use drag and drop PB1 to approval Seq 1 in DF
+    Then User will Drag participants and arrange them in approval sequence correspondence to their document action
+      |Participants     |Document_Action           |Approval_sequence|
+      |Prime Broker - 1 |New Document Framework    |1                |
     Then User clicks on enforcement rules tab for DF
     And User validates the enforcement screen
     And User will select Enforcement rule for new document for amendment and for termination
@@ -95,11 +98,17 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DF
     Then User clicks on Preview & Submit tab
     Then User clicks on submit for approval button
     And user will select Column Values on Document Framework screen
-      | Column Name      | value                                 |
-      | PB Name          | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | EB Name          | Koudenburg B.V.                       |
-      | Lifecycle status | In-approval                           |
+      | Column Name          | value                                 |
+      | PB Legal Entity Name | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB Legal Entity Name | Koudenburg B.V.                       |
+      | Lifecycle status     | In-approval                           |
     And Clicks on Approve Button for approval Group
+    Then User will select acting as LEIs for approval
+      | Acting as                 |
+      | 254900SLCV8KI86BHL86(PB)  |
+    And User will select approval group for approval
+      | Approval Group             |
+      | Automation_Approval_Group_Testing_AGT1_008 |
     And Click on Approve button of popup
     Then User will navigate to approval group listing screen
     When User searches for Approval group name in the search bar
@@ -110,10 +119,10 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DF
     Then User validate error message upon failed deletion of approval group
     Then User is on Document Framework Page Again
     And user will select Column Values on Document Framework screen
-      | Column Name      | value                                 |
-      | PB Name          | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | EB Name          | Koudenburg B.V.                       |
-      | Lifecycle status | In-approval                           |
+      | Column Name          | value                                 |
+      | PB Legal Entity Name | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB Legal Entity Name | Koudenburg B.V.                       |
+      | Lifecycle status     | In-approval                           |
     And Clicks on Approve Button for approval Group
     And Click on Approve button of popup
     Then User will navigate to approval group listing screen
@@ -128,10 +137,10 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DF
   Scenario: Check approval group deletion over Reject status for doc
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
-      | Column Name      | value                                 |
-      | PB Name          | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | EB Name          | Koudenburg B.V.                       |
-      | Lifecycle status | Approved                              |
+      | Column Name          | value                                 |
+      | PB Legal Entity Name | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB Legal Entity Name | Koudenburg B.V.                       |
+      | Lifecycle status     | Approved                              |
     Then User clicks on Terminate button
     Then Click on Yes button of popup
     And Click on create New Document Framework button
@@ -207,9 +216,6 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DF
     Then User will search for the approval group to be removed from approval matrix and remove it
       | Document Action | Approval Sequence |
       | New Document    | 1                 |
-    Then User will search for the approval group to be removed from approval matrix and remove it
-      | Document Action | Approval Sequence |
-      | New Document    | 1                 |
     And User will click on Submit Button
     And user will click on Submit button of confirmation pop-up
     Then User is on Document Framework Page
@@ -246,3 +252,14 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DF
       | Automation_Approval_Group_Testing_AGT1_009 |
     Then User clicks on Delete button for approval group
     Then Click on Yes button of popup
+
+  Scenario: Reset the Approval Group data used
+    Given User is on approval matrix listing screen
+    When user searches for a approval matrix and validates the results
+      | approval matrix                       | LEI name                              | org type filter | doc type filter |
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB              | DN              |
+    Then user clicks on the update button
+    Then user will select document action and approval groups on DF
+      | Document Action | approval groups                       | Approval Sequence |
+      | New Document    | Automation_OT_ApprovalGroup_DN_Osttra | 1                 |
+    And User will submit the changes
