@@ -75,14 +75,6 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
     @FindBy(xpath = "//button[normalize-space()='+ Add Parallel Column']")
     private WebElementFacade AddNewColumnButton;
 
-
-        //navigating to Document Action
-        // Handles extra spaces and line breaks
-        WebElement DocumentAction = getDriver().findElement(By.xpath("//td[normalize-space()='" + dataTable.get("Document actions") + "']"));
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",DocumentAction);
-        DocumentAction.click();
-//        withAction().pause(Duration.ofSeconds(2)).click().build().perform();
-
     private final String ACTION_ROW_DROPDOWN = "//td[normalize-space()='New Document']/following-sibling::td//input";
     private final String Clear_approval_group = "//td[normalize-space()='Edit Approval Workflow']/following-sibling::td//button[@title='Clear']";
 
