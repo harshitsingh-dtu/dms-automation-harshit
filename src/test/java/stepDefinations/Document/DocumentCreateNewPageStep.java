@@ -1324,6 +1324,24 @@ public class DocumentCreateNewPageStep extends PageObject {
         }
     }
 
+    @And("User selects the multiple Settlement types")
+    public void select_Multiple_Settlement_Types(List<String> types) {
+        for (String type : types) {
+            if (type.equalsIgnoreCase("Non Deliverable")) {
+                WebElementFacade element = documentCreateNewPageObject.getNon_deliverable();
+                element.waitUntilPresent();
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
+                try { element.click(); } catch (Exception e) { getJavascriptExecutorFacade().executeScript("arguments[0].click();", element); }
+            } else if (type.equalsIgnoreCase("Deliverable")) {
+                WebElementFacade element = documentCreateNewPageObject.getDeliverable();
+                element.waitUntilPresent();
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
+                try { element.click(); } catch (Exception e) { getJavascriptExecutorFacade().executeScript("arguments[0].click();", element); }
+            }
+            withAction().pause(java.time.Duration.ofMillis(500)).build().perform();
+        }
+    }
+
     @And("User clicks on document version ID on Dashboard")
     public void clickOnDocument(){
         documentCreateNewPageObject.getDocumentLink().waitUntilVisible();
