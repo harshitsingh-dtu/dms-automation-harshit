@@ -91,4 +91,33 @@ public class ProductGroupCreateWorkflowPageStep extends PageObject {
     public void validate_product_group_name_length (){
         productGroupCreatePageObject.validateProductGroupNameMaxLength();
     }
+
+    @Given("User creates a new Product Group from the feature file data")
+    public void userCreatesNewProductGroup(DataTable table) {
+        productGroupCreatePageObject.createNewProductGroupFromFeature(table);
+    }
+
+    @Given("^User (enters|Update) the Product Group details$")
+    public void userEntersOrUpdatesTheProductGroupDetails(String action, DataTable table) {
+        if (action.equalsIgnoreCase("enters")) {
+            productGroupCreatePageObject.enterProductGroupDetails(table);
+        } else if (action.equalsIgnoreCase("Update")) {
+            productGroupCreatePageObject.updateProductGroupDetails(table);
+        }
+    }
+
+    @Then("^User Click on ProductLine delete button$")
+    public void user_click_on_productline_delete_button() {
+        productGroupCreatePageObject.clickProductLineDeleteBtn();
+    }
+
+    @Then("Autline Validation on LastLine Deletion")
+    public void autlineValidationOnLastLineDeletion() {
+        productGroupCreatePageObject.validateLastLineDeletionAlert();
+    }
+
+    @Then("Copy the existing line")
+    public void copyTheExistingLine() {
+        productGroupCreatePageObject.clickCopyButton();
+    }
 }

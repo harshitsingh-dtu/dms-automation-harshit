@@ -181,7 +181,6 @@ public class ProductGroupUpdatePageObject extends PageObject {
         Assert.assertTrue(organisation_name.isVisible());
         Assert.assertTrue(createdOn.isVisible());
         Assert.assertTrue(Action.isVisible());
-        Assert.assertTrue(Action.isVisible());
         Assert.assertEquals("Search by product group name",Searchbar.getAttribute("placeholder"));
     }
 }
