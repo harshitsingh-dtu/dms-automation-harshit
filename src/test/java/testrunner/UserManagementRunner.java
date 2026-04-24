@@ -13,7 +13,7 @@ import org.openqa.selenium.WebDriver;
                 "pretty",
                 "rerun:target/rerun.txt"
         },
-        tags = "@ProductGroupCreateWorkflow and @ProductGroupValidation",
+        tags = "@ProductGroupCreateWorkflow or  @ProductGroupValidation",
         glue = "stepDefinations")
 public class UserManagementRunner extends PageObject {
 }
