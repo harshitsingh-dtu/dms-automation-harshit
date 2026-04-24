@@ -64,8 +64,15 @@ public class ProductGroupUpdatePageObject extends PageObject {
     private WebElementFacade createdOn;
     @FindBy(xpath = "//div[text()=\"Action\"]")
     private WebElementFacade Action;
+    @FindBy(xpath = "//div[contains(text(),'Product Group deleted successfully!')]")
+    private WebElementFacade PG_dlt_popUp;
 
 
+    public void deleteProductGroupAndValidate(DataTable table) {
+        clickProductGroupSearch_bar(table);
+        getPG_Delete_btn().waitUntilVisible().click();
+        Assert.assertTrue("Delete product group notification was not shown", PG_dlt_popUp.isVisible());
+    }
 
     public void clickProductGroupSearch_bar(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);

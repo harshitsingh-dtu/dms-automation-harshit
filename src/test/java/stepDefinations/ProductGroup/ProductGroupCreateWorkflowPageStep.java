@@ -120,4 +120,9 @@ public class ProductGroupCreateWorkflowPageStep extends PageObject {
     public void copyTheExistingLine() {
         productGroupCreatePageObject.clickCopyButton();
     }
+
+    @And("^Click on Submit and verifies the Product Group (created )?notification pop up$")
+    public void click_on_submit_and_verify() {
+        productGroupCreatePageObject.submitAndVerify();
+    }
 }

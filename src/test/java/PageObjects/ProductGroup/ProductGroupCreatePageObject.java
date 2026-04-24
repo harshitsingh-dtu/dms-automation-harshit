@@ -128,7 +128,7 @@ public class ProductGroupCreatePageObject extends PageObject {
             
             AddProductLine();
         }
-        Submit_btn();
+        submitAndVerify();
     }
     
     public void enterProductGroupDetails(DataTable table) {
@@ -339,6 +339,18 @@ public class ProductGroupCreatePageObject extends PageObject {
     public void Submit_btn(){
         Submit_btn.waitUntilClickable().click();
     }
+    
+    public void submitAndVerify() {
+        Submit_btn();
+        try {
+            act.pause(Duration.ofSeconds(2)).build().perform();
+            Assert.assertTrue("Notification popup not visible", Notification_popUp.isVisible());
+        } catch (Exception e) {
+             log.error("Unable to find notification popup-->"+e);
+        }
+        ProductGroupText();
+    }
+
     public void ProductGroupText(){
         Assert.assertTrue( createProductGroup.isVisible());
     }
