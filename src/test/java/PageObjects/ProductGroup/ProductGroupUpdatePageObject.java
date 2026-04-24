@@ -79,6 +79,7 @@ public class ProductGroupUpdatePageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
+            productGroupSearch_bar.clear();
             withAction().moveToElement(productGroupSearch_bar).click().sendKeys(dataTable.get("Product group")).pause(Duration.ofSeconds(3)).build().perform();
             act.pause(Duration.ofSeconds(3)).build().perform();
         }catch (Exception e){

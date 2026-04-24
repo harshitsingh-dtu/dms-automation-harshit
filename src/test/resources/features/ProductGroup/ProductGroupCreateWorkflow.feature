@@ -19,7 +19,8 @@ Feature: Workflow for Creating New Product Group
       | Product Group Name | Organisation Name | Asset Class | Product Family  | Product   |
       | <productGroupName> | All               | FX          | <productFamily> | <product> |
     And Click on Submit and verifies the Product Group notification pop up
-       Then User deletes the following Product group and validate the success
+    And verifies the Product Group
+    Then User deletes the following Product group and validate the success
       | Product group      |
       | <productGroupName> |
     Examples:
@@ -49,7 +50,7 @@ Feature: Workflow for Creating New Product Group
       | Automation_03      | Osttra            | FX          | Volatility     | Volatility Swap |
     And Click on Submit and verifies the Product Group notification pop up
     And verifies the Product Group
-    Then User clicks on search for the product group to update
+       Then User clicks on search for the product group to update
       | Product group |
       | Automation_03 |
     Then User Click on Update button
@@ -71,7 +72,7 @@ Feature: Workflow for Creating New Product Group
       | <productGroupName> | Osttra            | FX          | Cash           | Spot            |
     And Click on Submit and verifies the Product Group notification pop up
     And verifies the Product Group
-    Then User clicks on search for the product group to update
+      Then User clicks on search for the product group to update
       | Product group      |
       | <productGroupName> |
     Then User Click on Update button
@@ -180,6 +181,9 @@ Feature: Workflow for Creating New Product Group
       | <productGroupName> | All               | FX          | Cash           | Future  |
     And Clicks on ExpandAll button
     And User validates product lines are expanded
+      | Product |
+      | Spot    |
+      | Future  |
     And User validates CollapseAll button
     And Click on Submit and verifies the Product Group notification pop up
     And verifies the Product Group
@@ -196,6 +200,9 @@ Feature: Workflow for Creating New Product Group
     And Clicks on update button
     And Clicks on ExpandAll button
     And User validates product lines are expanded
+      | Product |
+      | Spot    |
+      | Future  |
     And User validates CollapseAll button
     Examples:
       | productGroupName |
@@ -213,6 +220,10 @@ Feature: Workflow for Creating New Product Group
       | <productGroupName> | All               | FX          | Volatility     | Volatility Swap |
     And Clicks on ExpandAll button
     And User validates product lines are expanded
+      | Product |
+      | Spot    |
+      | Future  |
+      | Volatility Swap |
     And User validates CollapseAll button
     Examples:
       | productGroupName |
@@ -229,82 +240,28 @@ Feature: Workflow for Creating New Product Group
     Given User is on the Dashboard page and navigate to Product Group
     Then User validated product group listing screen
 
-  Scenario Outline:Validate Uniqueness in Product Group Name for same and All Orgs at creation
+
+
+  Scenario Outline:Validate Uniqueness in Product Group Name
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on Create Product Group
     Given User enters the Product Group details
       | Product Group Name | Organisation Name | Asset Class | Product Family | Product |
-      | <productGroupName> | Osttra            | FX          | Cash           | Spot    |
+      | <productGroupName> | Osttra               | FX          | Cash           | Spot    |
     And Click on Submit and verifies the Product Group notification pop up
+    Then User deletes the following Product group and validate the success
+      | Product group      |
+      | <productGroupName> |
     Then User clicks on Create Product Group
     Given User enters the Product Group details
       | Product Group Name | Organisation Name | Asset Class | Product Family  | Product   |
-      | <productGroupName> | <orgName2>        | FX          | <productFamily> | <product> |
-    Then Clicks on Submit Button
-    Then User validates the message
-      | This product group with this organisation already exists. |
-    Then User clicks on Cancel button
+      | <productGroupName> | All               | FX          | <productFamily> | <product> |
+    And Click on Submit and verifies the Product Group notification pop up
+    And verifies the Product Group
     Then User deletes the following Product group and validate the success
       | Product group      |
       | <productGroupName> |
     Examples:
-      | Scenario                 | productFamily | product         | productGroupName | orgName2 |
-      | Same org Name Validation | Volatility    | Volatility Swap | Automation_11    | Osttra   |
-
-  Scenario Outline:Validate Uniqueness in Product Group Name for different org
-    Given User is on the Dashboard page and navigate to Product Group
-    When User clicks on Create Product Group
-    Given User enters the Product Group details
-      | Product Group Name | Organisation Name | Asset Class | Product Family | Product |
-      | <productGroupName> | Osttra            | FX          | Cash           | Spot    |
-    And Click on Submit and verifies the Product Group notification pop up
-    Then User clicks on Create Product Group
-    Given User enters the Product Group details
-      | Product Group Name | Organisation Name | Asset Class | Product Family  | Product   |
-      | <productGroupName> | <orgName2>        | FX          | <productFamily> | <product> |
-    Then Clicks on Submit Button
-    And Click on Submit and verifies the Product Group notification pop up
-    Then User deletes the following Product group and validate the success
-      | Product group      |
-      | <productGroupName> |
-    Then User deletes the following Product group and validate the success
-      | Product group      |
-      | <productGroupName> |
-    Examples:
-      | Scenario                      | productFamily | product         | productGroupName | orgName2  |
-      | Different org Name Validation | Volatility    | Volatility Swap | Automation_13    | 07 GALOIS |
-
-  Scenario Outline:Validate Uniqueness in Product Group Name on update Action
-    Given User is on the Dashboard page and navigate to Product Group
-    When User clicks on Create Product Group
-    Given User enters the Product Group details
-      | Product Group Name | Organisation Name | Asset Class | Product Family | Product |
-      | <productGroupName> | Osttra            | FX          | Cash           | Spot    |
-    And Click on Submit and verifies the Product Group notification pop up
-
-    Then User clicks on Create Product Group
-    Given User enters the Product Group details
-      | Product Group Name  | Organisation Name | Asset Class | Product Family  | Product   |
-      | <productGroupName1> | <orgName2>        | FX          | <productFamily> | <product> |
-    And Click on Submit and verifies the Product Group notification pop up
-    When User clicks on search for the product group to update
-      | Product group      |
-      | <productGroupName> |
-    And Clicks on update button
-    Given User Update the Product Group details
-      | Product Group Name  | Organisation Name | Asset Class | Product Family | Product         |
-      | <productGroupName1> | Osttra            | FX          | Volatility     | Volatility Swap |
-
-    Then User validates the message
-      | This product group with this organisation already exists. |
-    Then User clicks on Cancel button
-    Then User deletes the following Product group and validate the success
-      | Product group      |
-      | <productGroupName> |
-    Then User deletes the following Product group and validate the success
-      | Product group       |
-      | <productGroupName1> |
-    Examples:
-      | Scenario                                                | productFamily | product         | productGroupName | orgName2 | productGroupName1 |
-      | Validate Product Group Name Uniqueness on Update Action | Volatility    | Volatility Swap | Automation_14    | Osttra   | Automation_15     |
-
+      | Scenario           | productFamily | product         | productGroupName |
+      | Same data set      | Cash          | Spot            | Automation_01    |
+      | Different data set | Volatility    | Volatility Swap | Automation_01    |

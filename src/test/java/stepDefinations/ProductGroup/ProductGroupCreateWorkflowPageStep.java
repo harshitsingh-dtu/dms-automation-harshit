@@ -78,9 +78,8 @@ public class ProductGroupCreateWorkflowPageStep extends PageObject {
 
     }
     @And("^User validates product lines are expanded$")
-    public void verifies_the_product_lines_expanded() {
-        act.pause(Duration.ofSeconds(2)).build().perform();
-        productGroupCreatePageObject.ProductLinesExpanded();
+    public void verifies_the_product_lines_expanded(DataTable table) {
+        productGroupCreatePageObject.ProductLinesExpanded(table);
     }
 
     @Then("User is on product Group Page")
@@ -121,7 +120,7 @@ public class ProductGroupCreateWorkflowPageStep extends PageObject {
         productGroupCreatePageObject.clickCopyButton();
     }
 
-    @And("^Click on Submit and verifies the Product Group notification pop up$")
+    @And("^Click on Submit and verifies the Product Group (?:created )?notification pop up$")
     public void click_on_submit_and_verify() {
         productGroupCreatePageObject.submitAndVerify();
     }

@@ -60,7 +60,7 @@ public class ProductGroupCreatePageObject extends PageObject {
     private WebElementFacade ProductGrp_Btn;
     @FindBy(xpath = "//button[@class='button' and @data-testid='delete-button']//img[@alt='delete-line']")
     private WebElementFacade ProductLine_Delete_Btn;
-    @FindBy(xpath = "//div[contains(@class, 'Toastify__toast-container') and contains(., 'There should be at least one line to create this product group.')]")
+    @FindBy(xpath = "//div[contains(@class, 'Toastify__toast-container') and contains(., 'There should be at least one line to create this product group')]")
     private WebElementFacade lastLineDeletionAlert;
     @FindBy(xpath = "//button[@data-testid='copy-button']")
     private WebElementFacade copyButton;
@@ -350,7 +350,7 @@ public class ProductGroupCreatePageObject extends PageObject {
         }
         ProductGroupText();
     }
-
+    
     public void ProductGroupText(){
         Assert.assertTrue( createProductGroup.isVisible());
     }
@@ -364,9 +364,20 @@ public class ProductGroupCreatePageObject extends PageObject {
     public void ProductGroupDeleteNotificationPopUp(){
         Assert.assertTrue( PG_dlt_popUp.isVisible());
     }
-    public void ProductLinesExpanded(){
-//        Assert.assertTrue( FXCashFuture.isVisible());
-        Assert.assertTrue( EuropeanDigital.isVisible());
+    public void ProductLinesExpanded(DataTable table){
+        List<String> products = table.asList(String.class);
+        for(int i = 1; i < products.size(); i++) { // Start at 1 to skip header
+            String productName = products.get(i).trim();
+            try {
+                String dynamicXpath = "//span[contains(translate(normalize-space(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + productName.toLowerCase() + "')]";
+                WebElementFacade productElement = find(By.xpath(dynamicXpath));
+                productElement.waitUntilVisible();
+                Assert.assertTrue("Product line for " + productName + " is not expanded/visible", productElement.isVisible());
+            } catch (Exception e) {
+                log.error("Error finding expanded product line for: " + productName, e);
+                Assert.fail("Failed to validate expanded product line for: " + productName);
+            }
+        }
     }
 
     public void productGroup(DataTable productgroupname){
