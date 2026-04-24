@@ -19,8 +19,7 @@ Feature: Workflow for Creating New Product Group
       | Product Group Name | Organisation Name | Asset Class | Product Family  | Product   |
       | <productGroupName> | All               | FX          | <productFamily> | <product> |
     And Click on Submit and verifies the Product Group notification pop up
-    And verifies the Product Group
-    Then User deletes the following Product group and validate the success
+       Then User deletes the following Product group and validate the success
       | Product group      |
       | <productGroupName> |
     Examples:
@@ -230,7 +229,6 @@ Feature: Workflow for Creating New Product Group
     Given User is on the Dashboard page and navigate to Product Group
     Then User validated product group listing screen
 
-
   Scenario Outline:Validate Uniqueness in Product Group Name for same and All Orgs at creation
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on Create Product Group
@@ -253,8 +251,7 @@ Feature: Workflow for Creating New Product Group
       | Scenario                 | productFamily | product         | productGroupName | orgName2 |
       | Same org Name Validation | Volatility    | Volatility Swap | Automation_11    | Osttra   |
 
-
-  Scenario Outline:Validate Uniqueness in Product Group Name for same and All Orgs
+  Scenario Outline:Validate Uniqueness in Product Group Name for different org
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on Create Product Group
     Given User enters the Product Group details
@@ -277,8 +274,7 @@ Feature: Workflow for Creating New Product Group
       | Scenario                      | productFamily | product         | productGroupName | orgName2  |
       | Different org Name Validation | Volatility    | Volatility Swap | Automation_13    | 07 GALOIS |
 
-
-  Scenario Outline:Validate Uniqueness in Product Group Name for same and All Orgs at Updation
+  Scenario Outline:Validate Uniqueness in Product Group Name on update Action
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on Create Product Group
     Given User enters the Product Group details

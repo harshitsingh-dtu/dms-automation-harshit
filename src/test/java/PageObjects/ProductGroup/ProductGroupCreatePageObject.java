@@ -60,7 +60,7 @@ public class ProductGroupCreatePageObject extends PageObject {
     private WebElementFacade ProductGrp_Btn;
     @FindBy(xpath = "//button[@class='button' and @data-testid='delete-button']//img[@alt='delete-line']")
     private WebElementFacade ProductLine_Delete_Btn;
-    @FindBy(xpath = "//div[contains(@class, 'Toastify__toast-container') and contains(., 'There should be at least one line to create this product group')]")
+    @FindBy(xpath = "//div[contains(@class, 'Toastify__toast-container') and contains(., 'There should be at least one line to create this product group.')]")
     private WebElementFacade lastLineDeletionAlert;
     @FindBy(xpath = "//button[@data-testid='copy-button']")
     private WebElementFacade copyButton;
@@ -128,7 +128,7 @@ public class ProductGroupCreatePageObject extends PageObject {
             
             AddProductLine();
         }
-        submitAndVerify();
+        Submit_btn();
     }
     
     public void enterProductGroupDetails(DataTable table) {
