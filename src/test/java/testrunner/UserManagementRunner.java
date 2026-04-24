@@ -13,7 +13,7 @@ import org.openqa.selenium.WebDriver;
                 "pretty",
                 "rerun:target/rerun.txt"
         },
-        tags = "@Regression and not @ignored",
+        tags = "@ProductGroupCreateWorkflow",
         glue = "stepDefinations")
 public class UserManagementRunner extends PageObject {
 }
