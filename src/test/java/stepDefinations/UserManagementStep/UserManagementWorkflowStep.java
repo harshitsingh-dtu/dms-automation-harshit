@@ -160,9 +160,9 @@ public class UserManagementWorkflowStep extends PageObject {
         Assert.assertTrue(userManagementEditDetailsPageObject.getSearch_orgType().isVisible());
     }
 
-    @And("^User is able to select Doc type from Doc type dropdown$")
-    public void user_is_able_to_select_doctype_from_doc_type_dropdown(DataTable table){
-        userManagementEditDetailsPageObject.doctype(table);
+    @And("^User removes all existing LEI Org type mappings$")
+    public void user_removes_all_existing_lei_org_type_mappings() {
+        userManagementEditDetailsPageObject.removeAllLeiOrgTypeMappings();
     }
 
     @And("^User is able to select LEI from LEIs dropdown$")
@@ -190,6 +190,11 @@ public class UserManagementWorkflowStep extends PageObject {
     @And("user will submit the changes")
     public void user_will_submit_the_changes() {
         userManagementEditDetailsPageObject.clickSubmit_btn();
+    }
+
+    @Then("User validates the user update notification")
+    public void user_validates_user_update_notification() {
+        userManagementEditDetailsPageObject.validateUserUpdateNotification();
     }
 
     @Then("^User should be able to change the status using toggle button$")
