@@ -204,8 +204,9 @@ public class ApprovalgroupPageObject extends PageObject {
 
     public void checkandclickupdatebtn() {
         try {
-            update_btn.waitUntilClickable();
-            update_btn.click();
+            update_btn.withTimeoutOf(Duration.ofSeconds(15)).waitUntilPresent();
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", update_btn);
+            log.info("Update button clicked successfully using JS.");
         } catch (Exception e) {
             log.error("Unable to reach the update screen" + e);
             Assert.fail();
