@@ -101,6 +101,17 @@ public class ApprovalgroupsCreateStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         approvalgroupCreatePageObject.getCreate_approval_grp().click();
     }
+
+    @Then("^verify the user can view records for all organizations in the table$")
+    public void verify_the_user_can_view_records_for_all_organizations(DataTable entitiesTable) {
+        approvalgroupCreatePageObject.verifyCrossOrgVisibility(entitiesTable);
+    }
+
+    @When("^User creates the approval matrix for the following combinations if not present$")
+    public void user_creates_approval_matrix_if_not_present(DataTable dataTable) {
+        approvalgroupCreatePageObject.createApprovalMatrixIfNotPresent(dataTable);
+    }
+
     @And("User validates approval group name length")
     public void validate_approval_group_name_length (){
         approvalgroupCreatePageObject.validateGroupNameMaxLength();

@@ -121,6 +121,7 @@ Scenario: User click on Audit button for Doc type 4 way
       |Doc Type |
       |4 Way   |
       |DN      |
+    And User clicks on Cancel button
 
   @US=DMGS-8156 @TC_08
   Scenario:Validate that No edit/deletion is possible for the Audit entries

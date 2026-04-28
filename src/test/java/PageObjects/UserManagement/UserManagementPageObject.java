@@ -144,7 +144,7 @@ public class UserManagementPageObject extends PageObject {
     public void userManagementscreen(){
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         getJavascriptExecutorFacade().executeScript("window.scrollBy(0,100)");
-        Assert.assertEquals("User Management",userManagement.getText().trim());
+        Assert.assertEquals("Users & notifications management",userManagement.getText().trim());
         log.info("User is on the user management screen");
     }
     public void checkiffilters(){

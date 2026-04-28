@@ -14,6 +14,10 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.io.File;
 import java.time.Duration;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -67,6 +71,23 @@ public class QueryBuilderColumnsPageObject extends PageObject {
     private WebElementFacade ThirdPosition_Column;
     @FindBy(xpath = "//button[text()='Apply']")
     private WebElementFacade ApplyButton;
+    @FindBy(xpath = "//table/tbody/tr")
+    private List<WebElementFacade> documentTableRows;
+    @FindBy(xpath = "//input[@placeholder='Select Doc Type']")
+    private WebElementFacade docTypeDropdown;
+
+    @FindBy(xpath = "//input[@placeholder='Select Doc Type']")
+    private WebElementFacade docTypeInput;
+
+    @FindBy(xpath = "//input[@placeholder='Select LEIs']")
+    private WebElementFacade leiInput;
+
+    @FindBy(xpath = "//input[@placeholder='Select Org Type']")
+    private WebElementFacade orgTypeInput;
+
+    @FindBy(xpath = "//button[contains(text(),'Add')]")
+    private WebElementFacade addButton;
+
 
     public void selectSearchBar() {
         search_bar.waitUntilPresent().click();
@@ -156,7 +177,8 @@ public class QueryBuilderColumnsPageObject extends PageObject {
         List<Map<String, String>> data = columns.asMaps(String.class, String.class);
         for (Map<String, String> dataTable_map : data) {
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-            WebElementFacade filterOnListingScreen = find(By.xpath("//th[.//span[normalize-space()='" + dataTable.get("Column Name") + "']]//input"));
+//            WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
+            WebElementFacade filterOnListingScreen = find(By.xpath("//span[text()='" + dataTable.get("Column Name") + "']/ancestor::th//input"));
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             evaluateJavascript("arguments[0].click();", filterOnListingScreen);
@@ -357,4 +379,329 @@ public class QueryBuilderColumnsPageObject extends PageObject {
             throw e;
         }
     }
+
+    public void verifyColumnNew(DataTable columns) {
+        List<Map<String, String>> data = columns.asMaps(String.class, String.class);
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(15));
+        for (Map<String, String> row : data) {
+            String columnName = row.get("Column Name");
+            String value = row.get("value");
+            log.info("Applying filter on column '{}' with value '{}'", columnName, value);
+            try {
+                String inputXPath = "//th[contains(., '" + columnName + "')]//input";
+                WebElement filterInput = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(inputXPath)));
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterInput);
+                filterInput.click();
+                filterInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+                filterInput.sendKeys(value);
+                filterInput.sendKeys(Keys.SPACE, Keys.BACK_SPACE);
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                String optionXPath = "//li[@role='option' and contains(., '" + value + "')] | //div[@role='presentation']//*[contains(text(), '" + value + "')]";
+                WebElement option = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(optionXPath)));
+                option.click();
+                getDriver().switchTo().activeElement().sendKeys(Keys.ESCAPE);
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+            } catch (Exception e) {
+                log.error("Failed to filter column '{}'. Error: {}", columnName, e.getMessage());
+                org.junit.Assert.fail("Failed to apply filter on Document listing screen.");
+            }
+        }
+    }
+
+    public void verifyCrossOrgDownloadVisibility(DataTable entities) {
+        List<Map<String, String>> data = entities.asMaps(String.class, String.class);
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(15));
+
+        String columnName = "PB-1 Legal Entity Name";
+
+        for (Map<String, String> row : data) {
+            String entityName = row.get("Legal Entity Name");
+            log.info("Verifying Download visibility for Legal Entity: {}", entityName);
+            try {
+                String headerXPath = "//th[contains(., '" + columnName + "')]";
+                WebElement headerElement = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(headerXPath)));
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });", headerElement);
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                String inputXPath = headerXPath + "//input";
+                WebElement filterInput = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(inputXPath)));
+
+                // 3. CLEAR PREVIOUS SELECTIONS (Click 'x' on the chip if it exists)
+                String clearChipXPath = headerXPath + "//*[local-name()='svg' and (@data-testid='CloseIcon' or contains(@class, 'clear'))]";
+                List<WebElementFacade> clearChips = findAll(By.xpath(clearChipXPath));
+                if (!clearChips.isEmpty() && clearChips.get(0).isCurrentlyVisible()) {
+                    log.info("Clearing previous selection in {}", columnName);
+                    try {
+                        clearChips.get(0).click();
+                    } catch(Exception e) {
+                        getJavascriptExecutorFacade().executeScript("arguments[0].click();", clearChips.get(0));
+                    }
+                    withAction().pause(Duration.ofSeconds(1)).build().perform();
+                }
+                try {
+                    filterInput.click();
+                } catch (Exception clickEx) {
+                    getJavascriptExecutorFacade().executeScript("arguments[0].click();", filterInput); // JS fallback click
+                }
+                filterInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE); // Clear text
+                filterInput.sendKeys(entityName);
+                filterInput.sendKeys(Keys.SPACE, Keys.BACK_SPACE); // React wake-up
+                withAction().pause(Duration.ofSeconds(3)).build().perform(); // wait for dropdown
+
+                // 5. SELECT CHECKBOX OPTION
+                String optionXPath = "//li[@role='option' and contains(., '" + entityName + "')]";
+                WebElement option = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(optionXPath)));
+                option.click();
+
+                // 6. CLOSE DROPDOWN & WAIT FOR TABLE TO FILTER
+                getDriver().switchTo().activeElement().sendKeys(Keys.ESCAPE);
+                withAction().pause(Duration.ofSeconds(4)).build().perform();
+
+                // 7. VERIFY RECORDS & DOWNLOAD ICON
+                List<WebElementFacade> tableRows = findAll(By.xpath("//table/tbody/tr"));
+                boolean hasValidRecords = false;
+                boolean hasDownloadIcon = false;
+
+                for (WebElementFacade tableRow : tableRows) {
+                    if (tableRow.isCurrentlyVisible() && !tableRow.getText().toLowerCase().contains("no record")) {
+                        hasValidRecords = true;
+
+                        // Scroll to the far right to ensure the "Action" column is in view before verifying
+                        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'end' });", tableRow);
+
+                        // Look for an action button/SVG in the final "Action" column
+                        String actionColXPath = ".//td[last()]//button";
+                        if (!tableRow.findElements(By.xpath(actionColXPath)).isEmpty()) {
+                            hasDownloadIcon = true;
+                        }
+                        break; // We only need to verify the first valid row has the icon
+                    }
+                }
+
+                // 8. ASSERTIONS
+                if (!hasValidRecords) {
+                    org.junit.Assert.fail("DOWNLOAD Validation Failed: No 'Enforced' documents found for '" + entityName + "'.");
+                }
+                if (!hasDownloadIcon) {
+                    org.junit.Assert.fail("DOWNLOAD Validation Failed: Documents found for '" + entityName + "', but no Action/Download icon is visible!");
+                }
+
+                log.info("Validation Passed: Download capability successfully verified for '{}'.", entityName);
+
+            } catch (Exception e) {
+                log.error("Failed during cross-org download validation for '{}'. Error: {}", entityName, e.getMessage());
+                org.junit.Assert.fail("Failed to search or validate download visibility for: " + entityName);
+            }
+        }
+    }
+
+    public void verifyCrossOrgDownloadVisibilityNew(DataTable entities) {
+        List<Map<String, String>> data = entities.asMaps(String.class, String.class);
+        String columnName = "PB-1 Legal Entity Name";
+
+        for (Map<String, String> row : data) {
+            String entityName = row.get("Legal Entity Name");
+            String currentAction = "Initializing"; // Tracks exact point of failure
+            log.info("--- Starting Download visibility check for: {} ---", entityName);
+
+            try {
+                // 1. LOCATE AND SCROLL THE COLUMN HEADER INTO VIEW
+                currentAction = "Locating column header: " + columnName;
+                String headerXPath = "//th[contains(., '" + columnName + "')] | //span[contains(text(), '" + columnName + "')]/ancestor::th";
+                WebElementFacade headerElement = $(By.xpath(headerXPath)).waitUntilPresent();
+
+                // Force horizontal scroll to bring the column into the center of the viewport
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });", headerElement);
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+                // 2. CLEAR PREVIOUS SELECTIONS (Click 'x' on the chip if it exists)
+                currentAction = "Checking for existing selected chips to clear";
+                String clearChipXPath = headerXPath + "//*[local-name()='svg' and (@data-testid='CancelIcon' or contains(@class, 'clear'))]";
+                List<WebElementFacade> clearChips = findAll(By.xpath(clearChipXPath));
+
+                if (!clearChips.isEmpty() && clearChips.get(0).isCurrentlyVisible()) {
+                    currentAction = "Clicking the 'x' to clear the previous organization";
+                    log.info("Clearing previous selection...");
+                    getJavascriptExecutorFacade().executeScript("arguments[0].click();", clearChips.get(0)); // JS Click bypasses intercept errors
+                    withAction().pause(Duration.ofSeconds(1)).build().perform();
+                }
+
+                // 3. FIND INPUT AND TYPE
+                currentAction = "Locating the input search field inside the column header";
+                WebElementFacade filterInput = $(By.xpath(headerXPath + "//input")).waitUntilPresent();
+
+                currentAction = "Clicking and clearing the input field";
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", filterInput);
+                filterInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+
+                currentAction = "Typing the Legal Entity name: " + entityName;
+                filterInput.sendKeys(entityName);
+                filterInput.sendKeys(Keys.SPACE, Keys.BACK_SPACE); // React wake-up trick
+                withAction().pause(Duration.ofSeconds(3)).build().perform(); // Wait for API
+
+                // 4. SELECT CHECKBOX OPTION
+                currentAction = "Selecting the target organization from the dropdown popper";
+                String optionXPath = "//li[@role='option' and contains(., '" + entityName + "')] | //div[@role='presentation']//li[contains(., '" + entityName + "')]";
+                WebElementFacade option = $(By.xpath(optionXPath)).waitUntilVisible().waitUntilClickable();
+                option.click();
+
+                // 5. CLOSE DROPDOWN & WAIT FOR TABLE TO FILTER
+                currentAction = "Closing dropdown and waiting for table to filter";
+                getDriver().switchTo().activeElement().sendKeys(Keys.ESCAPE);
+                withAction().pause(Duration.ofSeconds(4)).build().perform();
+
+                // 6. VERIFY RECORDS & DOWNLOAD ICON
+                currentAction = "Verifying the resulting table rows and Action icons";
+                List<WebElementFacade> tableRows = findAll(By.xpath("//table/tbody/tr"));
+                boolean hasValidRecords = false;
+                boolean hasDownloadIcon = false;
+
+                for (WebElementFacade tableRow : tableRows) {
+                    if (tableRow.isCurrentlyVisible() && !tableRow.getText().toLowerCase().contains("no record")) {
+                        hasValidRecords = true;
+
+                        // Scroll to the far right to ensure the "Action" column is in view before verifying
+                        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'end' });", tableRow);
+
+                        // Look for an action button/SVG in the final "Action" column
+                        String actionColXPath = ".//td[last()]//button | .//td[last()]//a | .//td[last()]//*[local-name()='svg']";
+                        if (!tableRow.findElements(By.xpath(actionColXPath)).isEmpty()) {
+                            hasDownloadIcon = true;
+                        }
+                        break; // We only need to verify the first valid row has the icon
+                    }
+                }
+
+                // 7. FINAL ASSERTIONS
+                if (!hasValidRecords) {
+                    org.junit.Assert.fail("DOWNLOAD Validation Failed: No 'Enforced' documents found for '" + entityName + "'.");
+                }
+                if (!hasDownloadIcon) {
+                    org.junit.Assert.fail("DOWNLOAD Validation Failed: Documents found for '" + entityName + "', but no Action/Download icon is visible!");
+                }
+
+                log.info("Validation Passed: Download capability successfully verified for '{}'.", entityName);
+
+            } catch (Exception e) {
+                // If it fails, it will now tell you the EXACT action that caused the crash!
+                log.error("Failed during action: '{}' for entity '{}'. Exact Error: {}", currentAction, entityName, e.getMessage());
+                org.junit.Assert.fail("Failed during: " + currentAction + " | Entity: " + entityName);
+            }
+        }
+    }
+
+    public void verifyViewAndDownloadForOrganisations(List<Map<String, String>> orgData) {
+        Assert.assertFalse("Document table is empty.", documentTableRows.isEmpty());
+
+        // 1. Verify specific organizations from the data table are present
+        for (Map<String, String> rowData : orgData) {
+            String expectedOrg = rowData.get("Legal Entity Name");
+            boolean found = documentTableRows.stream().anyMatch(r -> r.getTextContent().contains(expectedOrg));
+            Assert.assertTrue("Organization '" + expectedOrg + "' not found in the table.", found);
+        }
+
+        // 2. Count valid documents and download them
+        int expectedDownloadCount = 0;
+        long startTime = System.currentTimeMillis();
+
+        log.info("Starting download of all documents on the screen...");
+
+        for (WebElementFacade row : documentTableRows) {
+            // Filter out empty rows or "no record" rows
+            if (row.isCurrentlyVisible() && !row.getText().toLowerCase().contains("no record")) {
+                // The XPath targets both button and icon variants for the download action
+                WebElementFacade downloadBtn = row.findBy(By.xpath(".//button[contains(@class,'download')]|.//i[contains(@class,'download')]|.//button[contains(.,'Download')]"));
+
+                if (downloadBtn.isPresent() && downloadBtn.isCurrentlyVisible()) {
+                    // Scroll the download button into view to ensure it's clickable
+                    getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'end' });", downloadBtn);
+                    downloadBtn.waitUntilClickable().click();
+                    expectedDownloadCount++;
+                    // Short pause to ensure the browser handles multiple download triggers correctly
+                    withAction().pause(Duration.ofSeconds(2)).build().perform();
+                } else {
+                    log.warn("Download button not found or not visible for row: {}", row.getText().substring(0, Math.min(row.getText().length(), 50)));
+                }
+            }
+        }
+
+        Assert.assertTrue("No documents were found to download!", expectedDownloadCount > 0);
+        log.info("Successfully triggered {} downloads.", expectedDownloadCount);
+
+        // 3. Verify the count of downloaded files in the Downloads folder
+        verifyFilesOnDisk(startTime, expectedDownloadCount);
+    }
+
+    private void verifyFilesOnDisk(long startTime, int expectedCount) {
+        String downloadPath = System.getProperty("user.home") + File.separator + "Downloads";
+        File dir = new File(downloadPath);
+
+        // Polling to wait for all downloads to finish
+        int timeoutSeconds = 30;
+        int actualCount = 0;
+
+        log.info("Verifying {} files in Downloads folder: {}", expectedCount, downloadPath);
+
+        for (int i = 0; i < timeoutSeconds; i++) {
+            File[] files = dir.listFiles();
+            actualCount = 0;
+            if (files != null) {
+                for (File file : files) {
+                    // Check if file was modified after we started the download
+                    // and ignore temporary/partial download files
+                    if (file.lastModified() >= startTime &&
+                            !file.getName().endsWith(".crdownload") &&
+                            !file.getName().endsWith(".tmp")) {
+                        actualCount++;
+                    }
+                }
+            }
+
+            if (actualCount >= expectedCount) {
+                break;
+            }
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+        }
+
+        log.info("Actual files found on disk: {}", actualCount);
+        Assert.assertEquals("The count of downloaded documents does not match the count on the screen!", expectedCount, actualCount);
+    }
+
+    private void selectFromSearchableDropdown(WebElementFacade inputField, String value) {
+        inputField.click();
+        inputField.clear();
+        inputField.sendKeys(value);
+
+        // Wait for the result to appear and click the specific option matching the text
+        // This targets the dropdown option that appears after typing
+        String optionXpath = String.format("//div[contains(@class,'option')]//span[text()='%s'] | //li[text()='%s']", value, value);
+
+        WebElementFacade option = element(By.xpath(optionXpath));
+
+        if(option.isVisible()) {
+            option.click();
+        } else {
+            // Fallback: If standard click fails, use JavaScript click
+            evaluateJavascript("arguments[0].click();", option);
+        }
+    }
+
+    public void configureUserMappings(List<Map<String, String>> data) {
+        Map<String, String> mapping = data.get(0);
+
+        // 1. Select Doc Type
+        selectFromSearchableDropdown(docTypeInput, mapping.get("Doc Type"));
+
+        // 2. Select LEI
+        selectFromSearchableDropdown(leiInput, mapping.get("LEI"));
+
+        // 3. Select Org Type
+        selectFromSearchableDropdown(orgTypeInput, mapping.get("Org type"));
+
+        // 4. Click the Add button
+        Assert.assertTrue("Add button is not enabled after selections!", addButton.isEnabled());
+        addButton.click();
+    }
+
 }

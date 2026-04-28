@@ -1,5 +1,6 @@
 package PageObjects.OrgManagement;
 
+import io.cucumber.datatable.DataTable;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
@@ -16,6 +17,7 @@ import org.openqa.selenium.support.ui.ExpectedCondition;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.Map;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
@@ -190,12 +192,47 @@ public class OrgManagementPageObject extends PageObject {
         organizationManagement_btn.waitUntilClickable().click();
     }
 
+    public void navigateToOrganizationManagement() {
+        try {
+            log.info("Navigating to Organisation Management screen...");
+            getDriver().navigate().refresh();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+
+            navigation_btn.withTimeoutOf(Duration.ofSeconds(20)).waitUntilVisible();
+            try {
+                navigation_btn.click();
+            } catch (Exception e) {
+                ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", navigation_btn);
+            }
+
+            organization_btn.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible();
+            try {
+                organization_btn.click();
+            } catch (Exception e) {
+                ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", organization_btn);
+            }
+
+            organizationManagement_btn.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible();
+            try {
+                organizationManagement_btn.click();
+            } catch (Exception e) {
+                ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", organizationManagement_btn);
+            }
+
+            organization_text.withTimeoutOf(Duration.ofSeconds(20)).waitUntilVisible();
+            log.info("Successfully navigated to Organisation screen.");
+        } catch (Exception e) {
+            log.error("Failed to navigate to Organisation screen: " + e.getMessage());
+            Assert.fail("Navigation to Organisation screen failed.");
+        }
+    }
+
     public void typeInPredictiveSearchBar(List<String> lei) {
         try {
             for (int begin = 0; begin < lei.size(); begin++) {
                 String searchTerm = lei.get(begin).trim();
                 if (searchTerm.isEmpty() || searchTerm.equalsIgnoreCase("search_orgname") || searchTerm.equalsIgnoreCase("search lei")) continue;
-                
+
                 searchbar_listingPage.waitUntilVisible();
                 searchbar_listingPage.clear();
                 searchbar_listingPage.typeAndEnter(searchTerm);
@@ -315,7 +352,7 @@ public class OrgManagementPageObject extends PageObject {
                 .sendKeys(docType)
                 .build().perform();
             act.pause(Duration.ofSeconds(1)).build().perform();
-            
+
             String dynamicXpath = "//li[contains(normalize-space(),'" + docType + "')]";
             WebElementFacade option = find(By.xpath(dynamicXpath));
             if (option.isPresent()) {
@@ -340,14 +377,14 @@ public class OrgManagementPageObject extends PageObject {
     }
 
     public String firstPageCount() {
-        String first = current_record_page_value.getText();
+        String first= current_record_page_value.getText();
         next_page_button.click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         return first;
     }
 
     public String anyPageCount() {
-        String anyPageNum = current_record_page_value.getText();
+        String anyPageNum= current_record_page_value.getText();
 //        next_page_button.click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         return anyPageNum;
@@ -361,6 +398,73 @@ public class OrgManagementPageObject extends PageObject {
         assertThat(pbSwitch.isSelected())
                 .as("PB org type should be Online for LEI: " + leiName)
                 .isTrue();
+    }
+
+    public void searchAndUpdateOrgStatusToLiteAndReset(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> row : data) {
+            String orgName = row.get("Organisation Name");
+            log.info("--- Processing Status Toggle (Online <-> Lite) for: {} ---", orgName);
+
+            try {
+                searchbar_listingPage.waitUntilClickable().click();
+                searchbar_listingPage.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+                searchbar_listingPage.sendKeys(orgName);
+                searchbar_listingPage.sendKeys(Keys.RETURN);
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
+
+                if (norecordfound_txt.isCurrentlyVisible()) {
+                    org.junit.Assert.fail("Organisation not found: " + orgName);
+                }
+
+                toggleStatusFlow(orgName, "Lite");
+
+                toggleStatusFlow(orgName, "Online");
+
+                log.info("Successfully toggled and reset status for '{}'.", orgName);
+
+            } catch (Exception e) {
+                log.error("Failed status toggle for org '{}': {}", orgName, e.getMessage());
+                org.junit.Assert.fail("Status toggle failed for: " + orgName);
+            }
+        }
+    }
+
+    private void toggleStatusFlow(String orgName, String targetStatus) {
+        log.info("Toggling '{}' to status: {}", orgName, targetStatus);
+
+        String updateBtnXPath = "//tr[contains(., '" + orgName + "')]//button[contains(., 'Update')]";
+        WebElementFacade updateBtn = $(By.xpath(updateBtnXPath)).waitUntilPresent();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center' });", updateBtn);
+        getJavascriptExecutorFacade().executeScript("arguments[0].click();", updateBtn);
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        String pbToggleXPath = "//td[@data-testid='switch-cell-988400E8JLGRF86IFT72-PBStatus']//input[@type='checkbox']";
+        WebElementFacade pbToggle = $(By.xpath(pbToggleXPath)).waitUntilPresent();
+
+        String currentStatusText = pbToggle.getText().trim();
+        log.info("Current PB status: " + currentStatusText);
+
+        if (!currentStatusText.equalsIgnoreCase(targetStatus)) {
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", pbToggle);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+            try {
+                WebElementFacade confirmYes = $(By.xpath("//button[text()='Yes']"));
+                if (confirmYes.withTimeoutOf(Duration.ofSeconds(3)).isCurrentlyVisible()) {
+                    getJavascriptExecutorFacade().executeScript("arguments[0].click();", confirmYes);
+                    log.info("Confirmation 'Yes' clicked.");
+                }
+            } catch (Exception e) { /* ignore */ }
+
+            String submitBtnXPath = "//button[contains(., 'Submit') or contains(., 'Save') or contains(., 'Update')]";
+            WebElementFacade submitBtn = $(By.xpath(submitBtnXPath)).waitUntilClickable();
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", submitBtn);
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+        } else {
+            log.info("Already in status '{}', skipping toggle.", targetStatus);
+            $(By.xpath("//button[contains(., 'Cancel')]")).click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }
     }
 
     public void validateNeutralButton() {

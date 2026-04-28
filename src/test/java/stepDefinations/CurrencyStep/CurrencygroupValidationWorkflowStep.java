@@ -2,9 +2,11 @@ package stepDefinations.CurrencyStep;
 
 import PageObjects.Currency.CurrencygroupCreateNewPageObject;
 import PageObjects.Currency.CurrencygroupPageObject;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
 import java.time.Duration;
 import org.junit.Assert;
@@ -41,6 +43,17 @@ public class CurrencygroupValidationWorkflowStep extends PageObject {
     public void user_can_reach_to_currencypair_group_screen(){
         currencygroupPageObject.navigatetoCurrencyPairgroupscreen();
     }
+
+    @When("^User creates and updates the following currency groups$")
+    public void user_creates_and_updates_currency_groups(DataTable dataTable) {
+        currencygroupPageObject.createAndUpdateCurrencyGroups(dataTable);
+    }
+
+    @When("^User creates and updates the following currency pair groups$")
+    public void user_creates_and_updates_currency_pair_groups(DataTable dataTable) {
+        currencygroupPageObject.createAndUpdateCurrencyPairGroups(dataTable);
+    }
+
     @Then("Create new group button is visible to the User")
     public void create_new_group_button_is_visible_to_the_user(){
         currencygroupPageObject.checkifCreatenewbtn();
@@ -50,6 +63,16 @@ public class CurrencygroupValidationWorkflowStep extends PageObject {
     public void organization_filter_is_visible_to_the_user(){
         currencygroupPageObject.checkiforganizationfilter();
     }
+
+    @Then("^Verify the user can view currency records for all organizations$")
+    public void verify_the_user_can_view_currency_records_for_all_organizations(DataTable orgTable) {
+        currencygroupPageObject.verifyCurrencyCrossOrgVisibility(orgTable);
+    }
+
+//    @When("^User switches to the Currencies-Pair Group tab$")
+//    public void user_switches_to_currencies_pair_group_tab() {
+//        currencygroupPageObject.switchToCurrenciesPairGroupTab();
+//    }
 
     @And("Search bar is visible to the User")
     public void search_bar_is_visible_to_the_user() {

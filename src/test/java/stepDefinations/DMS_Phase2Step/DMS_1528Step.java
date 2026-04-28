@@ -5,12 +5,14 @@ import PageObjects.DMS_PHASE2PageObject.DMS_1528PageObject;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
 import org.openqa.selenium.NoSuchElementException;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.Map;
 
 
 public class DMS_1528Step extends PageObject {
@@ -33,6 +35,26 @@ public class DMS_1528Step extends PageObject {
         dms1528PageObject.SelectOrganisationName(datatable);
         dms1528PageObject.SelectDocType(datatable);
 
+    }
+
+    @When("^User creates the following document templates$")
+    public void user_creates_the_following_document_templates(DataTable dataTable) {
+        dms1528PageObject.createMultipleDocumentTemplates(dataTable);
+    }
+
+    @Then("^Verify the user can view document template for all organizations$")
+    public void verify_the_user_can_view_doc_template_for_all_organizations() {
+        dms1528PageObject.validateViewAllAccessOnly();
+    }
+
+    @Then("^verify the created document templates are visible on the listing screen$")
+    public void verify_created_templates_are_visible() {
+        dms1528PageObject.verifyGeneratedTemplatesVisibility();
+    }
+
+    @When("^User updates the created document templates by modifying their names$")
+    public void user_updates_created_document_templates() {
+        dms1528PageObject.updateGeneratedDocumentTemplates();
     }
 
     @Then("user will enter template name organisation Name")
