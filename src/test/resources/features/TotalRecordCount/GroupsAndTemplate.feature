@@ -1,4 +1,4 @@
-@Regression @GroupsAndTemplate @Fixed
+@Regression @GroupsAndTemplate
 @TotalRecordCount
 Feature: Total Record count should be visible on Groups & Template
 

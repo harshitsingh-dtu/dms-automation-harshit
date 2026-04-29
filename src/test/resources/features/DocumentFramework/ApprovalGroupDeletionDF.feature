@@ -99,8 +99,8 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DF
     Then User clicks on submit for approval button
     And user will select Column Values on Document Framework screen
       | Column Name          | value                                 |
-      | PB Legal Entity Name | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | EB Legal Entity Name | Koudenburg B.V.                       |
+      | PB Name | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB Name | Koudenburg B.V.                       |
       | Lifecycle status     | In-approval                           |
     And Clicks on Approve Button for approval Group
     Then User will select acting as LEIs for approval
@@ -120,8 +120,8 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DF
     Then User is on Document Framework Page Again
     And user will select Column Values on Document Framework screen
       | Column Name          | value                                 |
-      | PB Legal Entity Name | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | EB Legal Entity Name | Koudenburg B.V.                       |
+      | PB Name | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB Name | Koudenburg B.V.                       |
       | Lifecycle status     | In-approval                           |
     And Clicks on Approve Button for approval Group
     And Click on Approve button of popup
@@ -138,8 +138,8 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DF
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       | Column Name          | value                                 |
-      | PB Legal Entity Name | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | EB Legal Entity Name | Koudenburg B.V.                       |
+      | PB Name | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB Name | Koudenburg B.V.                       |
       | Lifecycle status     | Approved                              |
     Then User clicks on Terminate button
     Then Click on Yes button of popup

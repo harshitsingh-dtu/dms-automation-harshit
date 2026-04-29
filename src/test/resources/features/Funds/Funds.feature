@@ -1,4 +1,4 @@
-@Regression @Funds  @Fixed
+@Regression @Funds
 
 Feature: Validating Funds Functionality
 

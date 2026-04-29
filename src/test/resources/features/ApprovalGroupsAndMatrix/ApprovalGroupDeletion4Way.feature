@@ -1,5 +1,5 @@
 @ApprovalGroupAmendments4Way @Regression @US=DMGS-7552
-@ApprovalMatrix  @ApprovalGroup @Fixed
+@ApprovalMatrix  @ApprovalGroup
 
 Feature: Workflow for Approval Groups and Approval Matrix Amendments in 4 Way
 

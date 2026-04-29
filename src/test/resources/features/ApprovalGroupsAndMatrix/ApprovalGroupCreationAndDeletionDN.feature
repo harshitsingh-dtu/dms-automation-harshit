@@ -1,5 +1,5 @@
 @ApprovalGroupCreationAndDeletionDN @Regression
-@Fixed
+
 @ApprovalGroup @ApprovalMatrix @US=DMGS-7552 @US=DMGS-3690
 
 Feature: Workflow for Approval Groups and Approval Matrix Amendments in DN

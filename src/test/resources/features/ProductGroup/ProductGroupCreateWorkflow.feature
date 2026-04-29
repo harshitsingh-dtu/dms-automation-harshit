@@ -1,9 +1,9 @@
-@productgroup @ProductGroupCreateWorkflow @Fixed
+@productgroup @ProductGroupCreateWorkflow
 @Regression
 
 Feature: Workflow for Creating New Product Group
 
-  @TC-2697 @TC-2698 @Sanity @TC-6662 @ignored
+  @TC-2697 @TC-2698 @Sanity @TC-6662 @ignore
   Scenario:User creates a product group with data, delete it and recreates the same
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on Create Product Group
@@ -58,7 +58,7 @@ Feature: Workflow for Creating New Product Group
     And verifies the Product Group deleted notification pop up
 
 
-  @TC-2699 @TC-2700 @ignored
+  @TC-2699 @TC-2700 @ignore
   Scenario:User creates an empty product group, delete it and recreates the same
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on Create Product Group
@@ -87,7 +87,7 @@ Feature: Workflow for Creating New Product Group
 #    And verifies the Product Group created notification pop up
 #    And verifies the Product Group
 
-  @TC-2702 @TC-2712 @TC=6255 @TC=6261 @ignored
+  @TC-2702 @TC-2712 @TC=6255 @TC=6261 @ignore
   Scenario:User creates a empty product group with data, delete it and recreates the same
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on Create Product Group
@@ -151,7 +151,7 @@ Feature: Workflow for Creating New Product Group
     Then User clicks on PG delete button
     And verifies the Product Group deleted notification pop up
 
-  @TC-6681 @ignored
+  @TC-6681 @ignore
   Scenario: To Validate duplicate product line in product group
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on Create Product Group
@@ -187,7 +187,7 @@ Feature: Workflow for Creating New Product Group
       | Duplicate Product Line. |
     Then User clicks on Cancel button
 
-  @TC-6710 @ignored
+  @TC-6710 @ignore
   Scenario: To Validate updating a product group
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on Create Product Group

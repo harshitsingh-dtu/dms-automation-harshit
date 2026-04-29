@@ -1,6 +1,6 @@
 @Regression @US=DMGS-3163 @US=DMGS-8156
 @documenttemplate @DocumentTemplateCreateWorkflow
-@Fixed
+
 
 Feature: Document template create new template workflows
 
@@ -34,7 +34,7 @@ Feature: Document template create new template workflows
 
 #Will Fail after DMGS-8350 is Fixed
 #Failing due to DMGS-8680
-@US=DMGS-8156 @TC_01 @TC_02 @TC_03 @ignored
+@US=DMGS-8156 @TC_01 @TC_02 @TC_03 @ignore
 Scenario: User click on Audit button for Doc type 4 way
   Given User will go to Document template screen
   And User will search for the document template
@@ -65,7 +65,7 @@ Scenario: User click on Audit button for Doc type 4 way
 
   #Will Fail after DMGS-8350 is Fixed
   #Failing due to DMGS-8680
-  @US=DMGS-8156 @TC_01 @TC_02 @TC_03 @ignored
+  @US=DMGS-8156 @TC_01 @TC_02 @TC_03 @ignore
   Scenario: User click on Audit button for Doc type DN
     Given User will go to Document template screen
     And User will search for the document template

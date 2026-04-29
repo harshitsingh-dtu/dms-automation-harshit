@@ -1,4 +1,4 @@
-@Regression @Fixed
+@Regression
 @documenttemplate @DocumentTemplateUpdate @US=DMGS-8156
 
 Feature: Document template update workflows
@@ -38,7 +38,7 @@ Feature: Document template update workflows
     And User will click on Submit button and redirect to Document template listing screen
 
 #Failing due to Bug DMGS-8350
-  @US=DMGS-8156 @TC_04 @ignored
+  @US=DMGS-8156 @TC_04 @ignore
   Scenario: User click on Audit button for Doc type 4 way
     Given User will go to Document template screen
     And User will search for the document template

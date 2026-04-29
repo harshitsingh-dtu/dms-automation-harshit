@@ -1,4 +1,4 @@
-@Regression @Organisation @Fixed
+@Regression @Organisation
 @TotalRecordCount
 Feature: Validation of Total Record count on Organisation
 

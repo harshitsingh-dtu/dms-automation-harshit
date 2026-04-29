@@ -1,6 +1,6 @@
 @Regression
 @revisedmenu
-@Fixed
+
 Feature: Validate Revised side menu
 
   @TC-2665 @TC-2666

@@ -13,8 +13,8 @@ Feature: Associated Doc Count & Enforcement Rule validation
     | Associated Doc Count   |
     And user will select Column Values on Document Framework screen
       |Column Name          |value                                 |
-      |PB Legal Entity Name |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB Legal Entity Name |3G Fund, L.P.                         |
+      |PB Name |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB Name |3G Fund, L.P.                         |
       |Lifecycle status     |Approved                              |
   And User navigates to Associated Doc Count Column
   And User click on Associated Doc Count
@@ -34,8 +34,8 @@ Feature: Associated Doc Count & Enforcement Rule validation
     | DF Status    |
     And user will select Column Values on Document Framework screen
       |Column Name          |value                                 |
-      |PB Legal Entity Name |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB Legal Entity Name |3G Fund, L.P.                         |
+      |PB Name |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB Name |3G Fund, L.P.                         |
       |Lifecycle status     |Approved                              |
     And User clicks on Preview of DF
     And User captures the DF version ID
@@ -50,8 +50,8 @@ Feature: Associated Doc Count & Enforcement Rule validation
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name          |value                                 |
-      |PB Legal Entity Name |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB Legal Entity Name |3G Fund, L.P.                         |
+      |PB Name |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB Name |3G Fund, L.P.                         |
       |Lifecycle status     |Approved                              |
     Then User clicks on edit icon
     And User will select acting as LEIs for edit
@@ -68,21 +68,21 @@ Feature: Associated Doc Count & Enforcement Rule validation
     And User clicks on Cancel button
     Then user will select Column Values on Document Framework screen
       |Column Name          |value                                 |
-      |PB Legal Entity Name |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB Legal Entity Name |3G Fund, L.P.                         |
+      |PB Name |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB Name |3G Fund, L.P.                         |
       |Lifecycle status     |Draft                                 |
     And Validate Associated Doc count value for stored DF
       |Doc Count Value|
       |0              |
 
   #DMGS-8782 bug
-@TC=6893 @TC-6896 @TC-UserSpecific @Bug=DMGS-7226 @ignored
+@TC=6893 @TC-6896 @TC-UserSpecific @Bug=DMGS-7226 @ignore
 Scenario: Validate Enforcement Rule on DF edit
     Given User is on Document Framework Page
     Then user will select Column Values on Document Framework screen
       |Column Name          |value                                 |
-      |PB Legal Entity Name |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB Legal Entity Name |3G Fund, L.P.                         |
+      |PB Name |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB Name |3G Fund, L.P.                         |
       |Lifecycle status     |Draft                                 |
     Then User clicks on edit icon
     Then User clicks on enforcement rules tab for DF
@@ -100,8 +100,8 @@ Scenario: Validate Enforcement Rule on DF edit
     And User clicks on ignore button for name change
     And user will select Column Values on Document Framework screen
         |Column Name          |value                                 |
-        |PB Legal Entity Name |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-        |EB Legal Entity Name |3G Fund, L.P.                         |
+        |PB Name |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+        |EB Name |3G Fund, L.P.                         |
         |Lifecycle status     |Approved                              |
     And Validate No options should Not be displayed
 
