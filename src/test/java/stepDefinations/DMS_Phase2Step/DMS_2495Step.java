@@ -125,8 +125,8 @@ public class DMS_2495Step extends PageObject {
     @And("Click on Apply button on Impacted Documents screen")
     public void clickOnApplyButtonOnImpactedDocumentsScreen()
     {
-        Assert.assertTrue(DMS_2495.getImpacted_document_screen_apply_btn().isEnabled());
-        DMS_2495.getImpacted_document_screen_apply_btn().click();
+        DMS_2495.getImpacted_document_screen_apply_btn().waitUntilEnabled();
+        evaluateJavascript("arguments[0].click();", DMS_2495.getImpacted_document_screen_apply_btn());
     }
 
     @And("Verify user is on lite user alert screen")

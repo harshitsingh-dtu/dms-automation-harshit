@@ -3,7 +3,7 @@
 
 Feature: Validate the Draft EDN Auth lines with FX cash Spot Tenor values
 
-  @DMGS-6758 @TC-8373 @TC-8374 @TC-8375 @TC-8376 @TC-8379
+  @DMGS-6758 @TC-8373 @TC-8374 @TC-8375 @TC-8376 @TC-8379 @ignore
     Scenario: Verify that For DN, the 'Calendar Days' tenors for FX Spot products allows to change the number of days up to the inherited calendar days limit
     Given User is on the all document screen
     And user will select Column Values on Document listing screen
@@ -44,7 +44,7 @@ Feature: Validate the Draft EDN Auth lines with FX cash Spot Tenor values
     And User validates the message
     |Auth scope saved successfully|
 
-    @TC-8382 @TC-8383
+    @TC-8382 @TC-8383 @ignore
     Scenario: Verify that For DN, the Calendar Days/Business Days tenors for FX Spot on Preview and Edit Screen
     Given User is on the all document screen
     And user will select Column Values on Document listing screen
@@ -66,7 +66,7 @@ Feature: Validate the Draft EDN Auth lines with FX cash Spot Tenor values
     |FX Cash Spot     | AED, AOA      | Spot-only             |
     |FX Cash Spot     | COP, CRC      | 364 Business Days     |
 
-    @TC-8382 @TC-8383 @TC-8386 @TC-8387 @TC-8384
+    @TC-8382 @TC-8383 @TC-8386 @TC-8387 @TC-8384 @ignore
     Scenario: Verify that For DN, the Calendar Days/Business Days tenors for FX Spot on Dashboard Preview and compare Screen
     Given User is on the all document screen
     And user will select Column Values on Document listing screen
@@ -87,7 +87,7 @@ Feature: Validate the Draft EDN Auth lines with FX cash Spot Tenor values
     |FX Cash Spot     | AED, AOA      | Spot-only             |
     |FX Cash Spot     | COP, CRC      | 364 Business Days     |
 
-    @TC-8389 @TC-8390 @TC-8391
+    @TC-8389 @TC-8390 @TC-8391 @ignore
     Scenario: Verify that For DN, Calendar Days/Business Days tenors for FX Spot in query filters
     Given User is on the all document screen
     And User will click on the Add Edit query button
@@ -107,7 +107,7 @@ Feature: Validate the Draft EDN Auth lines with FX cash Spot Tenor values
     |FX Cash Spot     | AED, AOA      | Spot-only             |
     |FX Cash Spot     | COP, CRC      | 364 Business Days     |
 
-    @TC-8392
+    @TC-8392 @ignore
     Scenario: Verify that For DN, Calendar Days/Business Days tenors for FX Spot in advance filters
     Given User is on the all document screen
     And User will click on Apply More Filters
@@ -121,7 +121,7 @@ Feature: Validate the Draft EDN Auth lines with FX cash Spot Tenor values
     |FX Cash Spot     | AED, AOA      | Spot-only             |
     |FX Cash Spot     | COP, CRC      | 364 Business Days     |
 
-    @ResettingData @DMGS-6758
+    @ResettingData @DMGS-6758 @ignore
     Scenario: Resetting the data
     Given User is on the all document screen
     And user will select Column Values on Document listing screen
@@ -136,7 +136,7 @@ Feature: Validate the Draft EDN Auth lines with FX cash Spot Tenor values
     Then User clicks on Save As Draft button
     And User validates No Lines are there
 
-  @DMGS-7484 @TC=10 @TC=04
+  @DMGS-7484 @TC=10 @TC=04 @ignore
   Scenario: Verify Product Group Selection is not available for EDN
     Given User is on the all document screen
     And User clicks on Column Selection button

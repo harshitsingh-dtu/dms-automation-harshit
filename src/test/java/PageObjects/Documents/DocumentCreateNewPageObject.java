@@ -60,8 +60,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade selectClient2;
     @FindBy(xpath = "//*[text()='Select Executing Broker - 1']")
     private WebElementFacade selectEB;
-    @FindBy(xpath = "//button[text()='Next']")
-    private WebElementFacade next_btn;
+    @FindBy(xpath = "//button[contains(., 'Next')]")
+    private WebElementFacade next_btn;//button[text()='Next']
     @FindBy(xpath = "//button[text()='Approval Workflow']")
     private WebElementFacade approvalWorkflow_btn;
     @FindBy(xpath = "//button[text()=\"Save as Draft\"]")
@@ -141,8 +141,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade authSelectTenor4W;
     @FindBy(xpath = "//button[text()=\"Add Auth Line\"]")
     private WebElementFacade addAuthLine;
-    @FindBy(xpath = "//*[@data-testid='ArrowForwardIosSharpIcon']")
-    private List<WebElementFacade> ExpandAuthLine;
+    @FindBy(xpath = "//*[local-name()='svg' and @data-testid='ArrowForwardIosSharpIcon']")
+    private WebElementFacade ExpandAuthLine;
     @FindBy(xpath = "//div[contains(text(),'No attributes available')]")
     private WebElementFacade FXCashFuture;
     @FindBy(xpath = "(//button[text()='Limit Scope'])[1]")
@@ -448,7 +448,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     @FindBy(xpath = "//div[@class='content-label']")
 //table[@class='doc-table']//button[@class='link'][1]//div[@class='content-label']
     private WebElementFacade docVersionID_Edit;//table[@class='doc-table']//button[@class='link'][1]
-    @FindBy(xpath = "//td[contains(text(),'DN-')]")
+    @FindBy(xpath = "//span[text()='DN']")
     private WebElementFacade DN_doc_Listing_screen;
     @FindBy(xpath = "//td[text()='4 Way']")
     private WebElementFacade Way4_doc_Listing_screen;
@@ -548,6 +548,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade IgnoreButton_Screen;
     @FindBy(xpath = "//button[normalize-space()='Submit for approval']")
     private WebElementFacade SubmitForApprovalButtonForEdit;
+    @FindBy(xpath = "//p[@class= 'dialog-message']")
+    private WebElementFacade DraftVersionPop_Up;
 
     //LimitLine Fields
     @FindBy(xpath = "//th[text()='Include Limit Line']")
@@ -587,7 +589,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade ShowLatestVersionCheckbox;
     @FindBy(xpath = "(//table[@class='doc-table']//tbody//td[1])[1]")
     private WebElementFacade firstDocID;
-    @FindBy(xpath = "//*[text()='Document ID']//input")
+    @FindBy(xpath = "//*[normalize-space()='Document ID']/ancestor::th//input")
     private WebElementFacade DocumentIDsearchBox;
     @FindBy(xpath = "(//img[@alt='Compare'])[1]")
     private WebElementFacade CompareButton;
@@ -988,13 +990,15 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
     }
 
-
     public void selectLEIForNotification(DataTable table) {
         try {
             List<List<String>> leilist = table.asLists();
             for (List<String> columns : leilist) {
-                if (columns.get(1).equalsIgnoreCase("Random")) {
-                    switch (columns.get(0)) {
+                String LeiType = columns.get(0);
+                String leiValue = columns.get(1);
+
+                if (leiValue.equalsIgnoreCase("Random")) {
+                    switch (LeiType) {
                         case "Prime Broker 1":
                             act.moveToElement(selectPB1).click().pause(Duration.ofSeconds(2)).build().perform();
                             randomLEI();
@@ -1013,39 +1017,48 @@ public class DocumentCreateNewPageObject extends PageObject {
                             break;
                     }
                 } else {
-                    switch (columns.get(0)) {
+                    WebElementFacade targetElement = null;
+                    switch (LeiType) {
                         case "Prime Broker 1":
-                            selectPB1.waitUntilVisible();
-                            act.moveToElement(selectPB1).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
-                            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(2)).build().perform();
-                            act.sendKeys(Keys.RETURN).build().perform();
+                            targetElement = selectPB1;
                             break;
                         case "Prime Broker 2":
-                            act.moveToElement(selectPB2).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
-                            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(2)).build().perform();
-                            act.sendKeys(Keys.RETURN).build().perform();
+                            targetElement = selectPB2;
                             break;
                         case "Client 1":
-                            act.moveToElement(selectClient1).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
-                            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(2)).build().perform();
-                            act.sendKeys(Keys.RETURN).build().perform();
+                            targetElement = selectClient1;
                             break;
                         case "Client 2":
-                            act.moveToElement(selectClient2).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
-                            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(2)).build().perform();
-                            act.sendKeys(Keys.RETURN).build().perform();
+                            targetElement = selectClient2;
                             break;
                         case "EB 1":
-                            act.moveToElement(selectEB).click().sendKeys(columns.get(1)).pause(Duration.ofSeconds(2)).build().perform();
-                            act.sendKeys(Keys.BACK_SPACE).pause(Duration.ofSeconds(2)).build().perform();
-                            act.sendKeys(Keys.RETURN).build().perform();
+                            targetElement = selectEB;
                             break;
+                    }
+
+                    if (targetElement != null) {
+                        targetElement.waitUntilVisible();
+                        act.moveToElement(targetElement).click().sendKeys(leiValue).pause(Duration.ofSeconds(3)).build().perform();
+
+                        String exactMatchXpath = "//*[contains(@class, 'menu') or contains(@class, 'results') or @role='presentation' or @role='listbox']//*[text()='" + leiValue + "']";
+
+                        try {
+                            WebElementFacade exactOption = find(By.xpath(exactMatchXpath));
+                            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", exactOption);
+                            exactOption.waitUntilClickable().click();
+                        } catch (Exception ex) {
+                            WebElementFacade fallbackOption = find(By.xpath("//*[text()='" + leiValue + "']"));
+                            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", fallbackOption);
+                            fallbackOption.waitUntilClickable().click();
+                        }
+
+                        withAction().pause(Duration.ofSeconds(1)).build().perform();
                     }
                 }
             }
 
         } catch (Exception e) {
-            log.info("Unable to select Parties as PB2-->" + e);
+            log.info("Unable to select Parties -->" + e);
             Assert.fail();
         }
     }
@@ -1201,9 +1214,17 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
     public void clickNextbtn() {
-        withAction().pause(Duration.ofSeconds(7)).build().perform();
-        next_btn.waitUntilClickable().click();
-        withAction().pause(Duration.ofSeconds(7)).build().perform();
+        next_btn.withTimeoutOf(Duration.ofSeconds(15)).waitUntilClickable();
+        evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", next_btn);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        getJavascriptExecutorFacade().executeScript("arguments[0].click();", next_btn);
+        try {
+            new WebDriverWait(getDriver(), Duration.ofSeconds(10)).until(
+                    driver -> ((JavascriptExecutor) driver).executeScript("return document.readyState").equals("complete")
+            );
+        } catch (Exception e) {
+            log.warn("Page load wait timed out or interrupted: " + e.getMessage());
+        }
     }
 
     public void clickNextbtnonAuthScope() {
@@ -1459,6 +1480,36 @@ public class DocumentCreateNewPageObject extends PageObject {
         return overallResult;
     }
 
+    public boolean validateDataIsNotInDocumentPreview(DataTable table) {
+        boolean overallResult = true;
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> rowData : data) {
+            String targetXpath = "";
+            String valueToLog = "";
+            if (rowData.containsKey("Product")) {
+                String val = rowData.get("Product");
+                targetXpath = "//*[contains(text(),'" + val + "')]";
+                valueToLog = "Product: " + val;
+            }
+            if (!targetXpath.isEmpty()) {
+                boolean isFound = false;
+                try {
+                    withTimeoutOf(Duration.ofSeconds(5)).find(By.xpath(targetXpath));
+                    isFound = true;
+                } catch (NoSuchElementException e) {
+                    isFound = false;
+                }
+                if (isFound) {
+                    System.out.println("FAILED to NOT find: " + valueToLog);
+                    overallResult = false;
+                } else {
+                    System.out.println("✅ Did NOT find " + valueToLog);
+                }
+            }
+        }
+        return overallResult;
+    }
+
 
     public boolean validateLimitValueData(DataTable table) {
         boolean overallResult = true;
@@ -1561,9 +1612,8 @@ public class DocumentCreateNewPageObject extends PageObject {
 
     public void clickOnExpandIcon() {
         ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
-        act.pause(Duration.ofSeconds(1)).build().perform();
-        ExpandAuthLine.get(0).click();
-//        ExpandAuthLine.get(1).click();
+        act.pause(Duration.ofSeconds(2)).build().perform();
+        ExpandAuthLine.click();
     }
 
     public void clickOnExpandIconForAuthLine(String AuthLine) {
@@ -1585,7 +1635,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void clickOnOneExpandIcon() {
         ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
         act.pause(Duration.ofSeconds(1)).build().perform();
-        ExpandAuthLine.get(0).click();
+        ExpandAuthLine.click();
         act.pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(FXCashFuture.isVisible());
     }
@@ -1851,7 +1901,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
     public void refresh_and_validate() {
-        withAction().pause(Duration.ofSeconds(80)).build().perform();
+        withAction().pause(Duration.ofSeconds(30)).build().perform();
         getDriver().navigate().refresh();
         createNewDocument.waitUntilVisible();
         act.pause(Duration.ofSeconds(5)).build().perform();
@@ -2338,8 +2388,17 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
     public void firstDocumentID() {
-        withAction().moveToElement(DocumentIDsearchBox).click().sendKeys(firstDocID.getText()).pause(Duration.ofSeconds(2)).build().perform();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        try {
+            firstDocID.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible();
+            String documentIdToSearch = firstDocID.getText().trim();
+            DocumentIDsearchBox.waitUntilClickable();
+            DocumentIDsearchBox.clear();
+            DocumentIDsearchBox.type(documentIdToSearch);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        } catch (Exception e) {
+            log.error("Failed to capture and search for the first document ID: " + e.getMessage());
+            Assert.fail("Could not search for the first document ID from the list.");
+        }
     }
 
     public void validateText(DataTable table) {
@@ -2421,19 +2480,40 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
     public void EnableLimitLine() {
-        for (WebElementFacade enableEachLimitLine : EnableLimitLine) {
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", enableEachLimitLine);
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
-            enableEachLimitLine.click();
+        int listSize = EnableLimitLine.size();
+        for (int i = 0; i < listSize; i++) {
+            boolean success = false;
+            int retries = 0;
+            while (!success && retries < 3) {
+                try {
+                    WebElement element = getDriver().findElements(By.xpath("//*[contains(@class,'MuiSwitch-root')]//input[@type='checkbox']")).get(i);
+                    evaluateJavascript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
+                    withAction().pause(Duration.ofSeconds(1)).build().perform();
+                    evaluateJavascript("arguments[0].click();", element);
+                    success = true;
+                } catch (StaleElementReferenceException | IndexOutOfBoundsException e) {
+                    retries++;
+                    withAction().pause(Duration.ofSeconds(1)).build().perform();
+                }
+            }
         }
     }
 
     public void EnableFirstLimitLine() {
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-        ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", EnableLimitLine.get(0));
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
-        EnableLimitLine.get(0).click();
+        boolean success = false;
+        int retries = 0;
+        while (!success && retries < 3) {
+            try {
+                WebElement element = getDriver().findElement(By.xpath("(//div[contains(@class,'MuiSwitch-root')]//input[@type='checkbox'])[1]"));
+                evaluateJavascript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                evaluateJavascript("arguments[0].click();", element);
+                success = true;
+            } catch (StaleElementReferenceException e) {
+                retries++;
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+            }
+        }
     }
 
     public void DisableLimitLine() {
@@ -2451,9 +2531,14 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
     public void captureDocumentVersionID() {
+        createDocVersionID.withTimeoutOf(Duration.ofSeconds(60)).waitUntilVisible();
         String versionText = createDocVersionID.getText().trim();
         Serenity.setSessionVariable("STORED_VERSION_ID").to(versionText);
         System.out.println("Captured Version ID: " + versionText);
+    }
+
+    public void waitForCreationScreen() {
+        createDocVersionID.withTimeoutOf(Duration.ofSeconds(60)).waitUntilVisible();
     }
 
     public void verifyBulkApproveVersionMatches() {
@@ -2987,6 +3072,45 @@ public class DocumentCreateNewPageObject extends PageObject {
             }
         } catch (Exception e) {
             throw new RuntimeException("Unexpected error while validating document versions", e);
+        }
+    }
+    public void ignoreLegalNameChangePopupIfPresent() {
+        try {
+            if (LegalNameChangeScreen.withTimeoutOf(Duration.ofSeconds(5)).isCurrentlyVisible()) {
+                IgnoreButton_Screen.waitUntilClickable().click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+            } else {
+                log.info("'Legal Name(s) Changed!' pop-up was not present. Continuing execution.");
+            }
+        } catch (Exception e) {
+            log.info("'Legal Name(s) Changed!' pop-up was not found, which is acceptable. Continuing execution.");
+        }
+    }
+    public boolean validateWarningPopupMessage(DataTable dataTable) {
+        String expectedMessage = dataTable.asList().get(0);
+        boolean result;
+        try {
+            DraftVersionPop_Up.withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible();
+            result = DraftVersionPop_Up.getText().contains(expectedMessage);
+        } catch (Exception e) {
+            result = false;
+        }
+        return result;
+    }
+    public void clickOnDynamicButton(String buttonName) {
+        try {
+            String xpath = String.format("//button[normalize-space(text())='%s']", buttonName);
+            WebElementFacade button = find(By.xpath(xpath));
+            button.withTimeoutOf(Duration.ofSeconds(2)).waitUntilClickable();
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", button);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            button.click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+            log.info("Successfully clicked on button: " + buttonName);
+        } catch (Exception e) {
+            log.error("Failed to click on button: " + buttonName + " | Error: " + e.getMessage());
+            Assert.fail("Could not click on button: " + buttonName);
         }
     }
 }

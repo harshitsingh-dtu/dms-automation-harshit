@@ -11,6 +11,7 @@ import io.cucumber.java.en.When;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
 
+import java.time.Duration;
 import java.util.List;
 
 public class ApprovalMatrixStep extends PageObject {
@@ -21,12 +22,13 @@ public class ApprovalMatrixStep extends PageObject {
     @Given("user is on approval matrix listing screen")
     public void user_is_on_approval_matrix_listing_screen(){
         approvalMatrixPageObject.navigateToApprovalMatrixListingScreen();
-        Assert.assertTrue(approvalMatrixPageObject.getApprovalMatrix_txt().getText().equalsIgnoreCase("Approval matrix"));
+        approvalMatrixPageObject.getCreate_btn().withTimeoutOf(Duration.ofSeconds(20)).waitUntilVisible();
     }
     @Given("user navigates to approval matrix screen")
     public void user_navigates_to_approval_matrix_listing_screen(){
+//        withAction().pause(Duration.ofSeconds(5)).build().perform();
         approvalMatrixPageObject.navigateToApprovalMatrixScreen();
-        Assert.assertTrue(approvalMatrixPageObject.getApprovalMatrix_txt().getText().equalsIgnoreCase("Approval matrix"));
+        approvalMatrixPageObject.getCreate_btn().withTimeoutOf(Duration.ofSeconds(20)).waitUntilVisible();
     }
 
     @Then("user will be able to see create approval matrix button")

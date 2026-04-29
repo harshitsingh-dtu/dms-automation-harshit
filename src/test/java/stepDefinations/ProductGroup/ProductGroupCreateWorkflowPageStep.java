@@ -34,18 +34,31 @@ public class ProductGroupCreateWorkflowPageStep extends PageObject {
     public void user_clicks_on_create_product_group() {
         productGroupCreatePageObject.clickCreateProductGroup();
     }
-    @And("^Enters the new Product group name$")
-    public void enters_the_new_product_group_name(DataTable table) {
-        productGroupCreatePageObject.productGroupName(table);
-    }
-    @And("^User enters the Product group name$")
-    public void enters_the_product_group_name(DataTable table) {
-        productGroupCreatePageObject.getProductGroupName().waitUntilVisible().sendKeys(table.asList().get(1));
+    @When("Enters the new Product group name")
+    @And("User enters the Product group name")
+    public void enters_the_product_group_name (DataTable table) {
+        productGroupCreatePageObject.productGroup(table);
     }
     @And("^Select the Organisation Name$")
     public void select_the_organisation(DataTable table) {
         productGroupCreatePageObject.Organisation(table);
     }
+
+    @When("^User creates the following product groups$")
+    public void user_creates_following_product_groups(DataTable dataTable) {
+        productGroupCreatePageObject.createMultipleProductGroups(dataTable);
+    }
+
+    @Then("^verify the created product groups are visible on the listing screen$")
+    public void verify_created_product_groups_are_visible() {
+        productGroupCreatePageObject.verifyGeneratedProductGroupsVisibility();
+    }
+
+    @When("^User updates the created product groups by modifying their names$")
+    public void user_updates_created_product_groups() {
+        productGroupCreatePageObject.updateGeneratedProductGroups();
+    }
+
     @Then("^Select asset class in Auth Products$")
     public void select_asset_class_in_auth_products(DataTable table) {
         productGroupCreatePageObject.AssetClass(table);

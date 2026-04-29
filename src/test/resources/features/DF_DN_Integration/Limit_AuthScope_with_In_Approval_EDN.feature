@@ -1,9 +1,9 @@
 @DF_DNIntegration @Regression
+ @Limit_AuthScope_with_In_Approval_EDN
 @US=DMGS-3806 @US=DMGS-3815
 
 Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where EDN is in In-Approval state
 
-#    have bug DMGS-5978
   @TC=7285 @TC=7049
   Scenario: User edits a DocumentFramework and expands scope of Limit scope & Auth Scope for In-approval EDN
     Given User is on Document Framework Page

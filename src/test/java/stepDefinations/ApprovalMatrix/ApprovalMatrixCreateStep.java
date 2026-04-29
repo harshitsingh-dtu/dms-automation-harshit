@@ -46,6 +46,12 @@ public class ApprovalMatrixCreateStep extends PageObject {
         approvalMatrixCreatePageObject.checkifLEIsfilter_and_type(table);
         approvalMatrixCreatePageObject.checkifOrgtypefilter_and_type(table);
     }
+
+    @Then("User adds Parallel Column in Approval Matrix Screen")
+    public void add_Parallel_Columns(){
+        approvalMatrixCreatePageObject.getAdd_parallel_column().click();
+    }
+
     @And("^User can see the cancel button on the create approval matrix screen$")
     public void user_can_see_the_cancel_button_on_the_create_approval_matrix_screen() {
         approvalMatrixCreatePageObject.checkifcancalbtn();

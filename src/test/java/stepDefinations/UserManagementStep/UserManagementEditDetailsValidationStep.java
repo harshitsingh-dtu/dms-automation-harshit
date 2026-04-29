@@ -69,14 +69,19 @@ public class UserManagementEditDetailsValidationStep {
         userManagementEditDetailsPageObject.checkrolemapping();
     }
 
-    @And("^User is able to assign a role$")
-    public void user_is_able_to_assign_a_role(DataTable table) {
-        userManagementEditDetailsPageObject.typerolemapping(table);
+    @Then("^verify the user can view and edit user profiles for all organizations$")
+    public void verify_cross_org_user_edit_access(DataTable orgTable) {
+        userManagementEditDetailsPageObject.verifyCrossOrgUserEditAccess(orgTable);
     }
 
-    @And("^User is able to remove a role$")
-    public void user_is_able_to_remove_a_role(DataTable table) {
-        userManagementEditDetailsPageObject.remove_roleMapping(table);
+    @And("^User is able to assign a role$")
+    public void user_is_able_to_assign_a_role(DataTable table) {
+        userManagementEditDetailsPageObject.typerolemappingnew(table);
+    }
+
+    @And("^User is able to remove all the role$")
+    public void user_is_able_to_remove_a_role() {
+        userManagementEditDetailsPageObject.remove_roleMapping2new();
     }
     @Then("Under the Added LEIs & Org type listing section, Doc type Filter, to get the list of LEI Org type that exists under the doc type")
     public void under_the_added_le_is_org_type_listing_section_doc_type_filter_to_get_the_list_of_lei_org_type_that_exists_under_the_doc_type() {

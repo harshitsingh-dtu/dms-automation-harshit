@@ -72,42 +72,77 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
     private WebElementFacade Sequential_radioBox;
     @FindBy(xpath = "//button[normalize-space()='Confirm']")
     private WebElementFacade Confirm_button;
+    @FindBy(xpath = "//button[normalize-space()='+ Add Parallel Column']")
+    private WebElementFacade AddNewColumnButton;
 
     private final String ACTION_ROW_DROPDOWN = "//td[normalize-space()='New Document']/following-sibling::td//input";
     private final String Clear_approval_group = "//td[normalize-space()='Edit Approval Workflow']/following-sibling::td//button[@title='Clear']";
 
 
     public void DocumentActionandapprovalgroup(DataTable table) {
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String, String> dataTable_map = data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        Map<String, String> data = table.asMaps(String.class, String.class).get(0);
+        String action = data.get("Document Action");
+        int targetSequence = Integer.parseInt(data.get("Approval Sequence"));
+        String group = data.get("approval groups");
 
-        //navigating to Document Action
-        WebElement DocumentAction = getDriver().findElement(By.xpath("//*[text()='" + dataTable.get("Document Action") + "']"));
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentAction);
-        DocumentAction.click();
-//        withAction().pause(Duration.ofSeconds(2)).click().build().perform();
+        String rowInputsXpath = "//td[normalize-space()='" + action + "']/parent::tr//input";
+        List<WebElementFacade> existingInputs = findAll(By.xpath(rowInputsXpath));
 
-        //Navigate to drop-down
-        WebElement DocumentAction_DropDown = getDriver().findElement(By.xpath("(//*[text()='" + dataTable.get("Document Action") + "']//..//input)[" + dataTable.get("Approval Sequence") + "]"));
-        DocumentAction_DropDown.isDisplayed();
+        if (existingInputs.size() < targetSequence) {
+            int clicksNeeded = targetSequence - existingInputs.size();
+            for (int i = 0; i < clicksNeeded; i++) {
+                evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", AddNewColumnButton);
+                AddNewColumnButton.waitUntilVisible();
+                evaluateJavascript("arguments[0].click();", AddNewColumnButton);
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+            }
+        }
 
-        act.moveToElement(DocumentAction_DropDown).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("approval groups")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        WebElementFacade inputField = find(By.xpath("(//td[normalize-space()='" + action + "']/parent::tr//input)[" + targetSequence + "]"));
+        evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", inputField);
 
-//        Assert.assertTrue(getDriver().findElement(By.xpath("//*[@value='"+dataTable.get("approval groups")+"']")).isDisplayed());
+        withAction().moveToElement(inputField).pause(Duration.ofMillis(500)).perform();
+        String clearBtnXpath = "(//td[normalize-space()='" + action + "']/parent::tr//button[@title='Clear'])[" + targetSequence + "]";
+        List<WebElementFacade> clearButtons = findAll(By.xpath(clearBtnXpath));
+
+        if (!clearButtons.isEmpty() && clearButtons.get(0).isCurrentlyVisible()) {
+            evaluateJavascript("arguments[0].click();", clearButtons.get(0));
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+        } else {
+            inputField.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+        }
+
+        withAction().click(inputField)
+                .pause(Duration.ofMillis(500))
+                .sendKeys(group)
+                .pause(Duration.ofSeconds(2))
+                .sendKeys(Keys.ARROW_DOWN, Keys.RETURN)
+                .build().perform();
     }
 
     public void DocumentActionandapprovalgroupUpdate(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> rowData : data) {
             HashMap<String, String> dataTable = Maps.newHashMap(rowData);
+            String groupName = dataTable.get("approval groups");
+
+            // Check if we should use a stored unique group name from a previous scenario
+            String storedGroupName = net.serenitybdd.core.Serenity.sessionVariableCalled("STORED_APPROVAL_GROUP_NAME");
+            if (storedGroupName != null && !storedGroupName.isEmpty()) {
+                if (groupName.equalsIgnoreCase("AUTO_GENERATED") || storedGroupName.startsWith(groupName)) {
+                    log.info("Using stored approval group name: " + storedGroupName);
+                    groupName = storedGroupName;
+                }
+            }
+
             WebElement DocumentAction = getDriver().findElement(By.xpath("//*[text()='" + dataTable.get("Document Action") + "']"));
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentAction);
-            DocumentAction.click();
+            evaluateJavascript("arguments[0].click();", DocumentAction);
             WebElement DocumentAction_DropDown = getDriver().findElement(By.xpath("(//*[text()='" + dataTable.get("Document Action") + "']//..//input)[" + dataTable.get("Approval Sequence") + "]"));
             DocumentAction_DropDown.isDisplayed();
-            act.moveToElement(DocumentAction_DropDown).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("approval groups")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentAction_DropDown);
+            evaluateJavascript("arguments[0].click();", DocumentAction_DropDown);
+            act.pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("approval groups")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             System.out.println("Completed action for: " + dataTable.get("approval groups"));
         }
@@ -122,13 +157,13 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
             String inputXpath = "//table[@class='matrix-table']/tbody/tr/td[text()='" + actionLabel + "']/..//input";
             WebElement inputField = getDriver().findElement(By.xpath(inputXpath));
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", inputField);
-            inputField.click();
+            evaluateJavascript("arguments[0].click();", inputField);
             String popperXpath = "//div[@role='presentation' and contains(@class, 'MuiAutocomplete-popper')]";
             waitFor(ExpectedConditions.visibilityOfElementLocated(By.xpath(popperXpath)));
             List<WebElement> options = getDriver().findElements(By.xpath(popperXpath + "//li[@role='option']"));
             if (!options.isEmpty()) {
                 WebElement lastOption = options.get(options.size() - 1);
-                lastOption.click();
+                evaluateJavascript("arguments[0].click();", lastOption);
                 System.out.println("Selected last option for: " + actionLabel);
             } else {
                 System.out.println("No options found in the dropdown!");
@@ -167,12 +202,12 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
         );
         getJavascriptExecutorFacade()
                 .executeScript("arguments[0].scrollIntoView({ block: 'center' });", documentActionElement);
-        documentActionElement.click();
+        evaluateJavascript("arguments[0].click();", documentActionElement);
         WebElement approvalDropdown = getDriver().findElement(
                 By.xpath("(//*[text()='" + dataTable.get("Document Action") + "']//..//input)["
                         + dataTable.get("Approval Sequence") + "]")
         );
-        approvalDropdown.click();
+        evaluateJavascript("arguments[0].click();", approvalDropdown);
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         List<WebElement> approvalGroupElements = getDriver().findElements(
                 By.xpath("//li[normalize-space()='" + dataTable.get("approval groups") + "']")

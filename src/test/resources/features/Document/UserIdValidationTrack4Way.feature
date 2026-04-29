@@ -14,7 +14,7 @@ Feature: To Validate the User Ids present in the track for 4Way
     Then user will select document action and approval groups
       | Document Action | approval groups  | Approval Sequence |
       | New Document    | Automation_AG_04 | 2                 |
-    And user will submit
+    And User will click on Submit Button
     And user will click on Submit button of confirmation pop-up
 
   @TC-07
@@ -364,11 +364,8 @@ Feature: To Validate the User Ids present in the track for 4Way
       | approval matrix                       | LEI name                              | org type filter | doc type filter |
       | OSTTRA INDIA SERVICES PRIVATE LIMITED | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB              | 4 Way           |
     Then user clicks on the update button
-    Then User will search for the approval group to be removed from approval matrix and remove it
-      | Document Action | Approval Sequence |
-      | New Document    | 1                 |
-    Then User will search for the approval group to be removed from approval matrix and remove it
-      | Document Action | Approval Sequence |
-      | New Document    | 1                 |
-    And user will submit
+    Then user will select document action and approval groups
+      | Document Action    | approval groups                        | Approval Sequence |
+      | New Document       | Automation_OT_ApprovalGroup_4way_Osttra| 1                 |
+    And User will click on Submit Button
     And user will click on Submit button of confirmation pop-up

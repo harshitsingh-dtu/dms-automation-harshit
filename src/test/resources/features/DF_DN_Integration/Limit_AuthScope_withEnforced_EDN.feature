@@ -1,9 +1,9 @@
 @DF_DNIntegration @Regression
+ @Limit_AuthScope_withEnforced_EDN
 @US=DMGS-3806 @US=DMGS-3815
 
 Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where EDN is in Draft or enforced state
 
-#    have bug DMGS-5978
   @DMGS-6336 @TC_11 @TC=7285
   Scenario: User edits a DocumentFramework and expands scope of Limit scope & Auth Scope
     Given User is on Document Framework Page
@@ -40,8 +40,8 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
     And User clicks on Add Auth Line
     Then User clicks on Next button
     Then User deletes the limit Lines in DF
-#      | Calculation Type|Netting Type | Bullion trades| Delta |Product Family |
-#      | NOP             |Greater L/S  | Exclude Metals|  NO   | Cash          |
+      | Calculation Type|Netting Type | Bullion trades| Delta |Product Family |
+      | NOP             |Greater L/S  | Exclude Metals|  NO   | Cash          |
     * User will input Calculation Type
       | Calculation Type |
       | NOP              |
@@ -59,7 +59,7 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
     Then User clicks on Add Limit button
     And User clicks on Next button
     Then User Final Preview & Submit the Document
-#    Then User clicks on ignore button for name change
+    Then User clicks on ignore button for name change
     Then User validates Scope change Preview tab is visible
     Then User validates Auth Scope tab should be disabled in Scope Change Preview tab
     Then User clicks on Limit Scope in Scope Change Preview Tab

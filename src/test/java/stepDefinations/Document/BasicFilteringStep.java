@@ -21,14 +21,14 @@ public class BasicFilteringStep extends PageObject {
     public void user_can_see_allowed_currency_filter(){
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",basicFilteringPageObject.getFilter_allowedcurrency());
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        Assert.assertTrue(basicFilteringPageObject.getFilter_allowedcurrency().isVisible());
+        Assert.assertTrue(basicFilteringPageObject.getFilter_allowedcurrency().isDisplayed());
     }
 
     @And("^User can see Document type filter$")
     public void user_can_see_document_type_filter() {
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",basicFilteringPageObject.getFilter_documenttype());
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        Assert.assertTrue(basicFilteringPageObject.getFilter_documenttype().isVisible());
+        Assert.assertTrue(basicFilteringPageObject.getFilter_documenttype().isDisplayed());
     }
 
     @And("^User can see Document initiator filter$")

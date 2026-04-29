@@ -88,9 +88,13 @@ Scenario: Validate all the approval agreement Screen Elements
       |Updated LEI Name|
       |Testing LEI     |
     Then User clicks on Discard button
+    Then User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name                |
+      | PB Name       |
     And user will select Column Values on Document Framework screen
-      |Column Name   |value         |
-      |PB Name       |Testing LEI   |
+      |Column Name         |value         |
+      |PB Name|Testing LEI   |
     And User validates the updated name is coming on DashboardFilters
       |Testing LEI|
     Then User is on Document Page

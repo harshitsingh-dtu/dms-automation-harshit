@@ -84,7 +84,7 @@ Feature: Validation of USP rider flow
   And User Validates the USP Rider Audit history Screen
   And User Validates the data on USP Rider Audit history Screen
     | Audit Event      | Date   |          Updated By            |Event Changes|
-    | Update USP Rider |Current  |hsbc.test1@testsso.osttra.com| Contact: 76543210 to 765432109 |
+    | Update USP Rider |Current |hsbc.test1@testsso.osttra.com   | Contact: from 76543210 to 765432109 |
   Then User clicks on close button
 
 

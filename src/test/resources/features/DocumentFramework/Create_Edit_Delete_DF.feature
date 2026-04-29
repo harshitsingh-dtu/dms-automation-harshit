@@ -154,7 +154,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
 #      | group name | organisation name   | doc type | LEI's          | org type |
 #      |Automation_Akshita| OSTTRA INDIA SERVICES PRIVATE LIMITED      | DN    | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
 #    Then clicks on next
-#    And user is redirected to second screen for new approval screen
+#    And user is redirected to update approval group screen
 #    And User will search for the users to be added and add them
 #      |user|
 #      |hsbc.test1@testsso.osttra.com|

@@ -164,7 +164,8 @@ public class DocumentPageStep extends PageObject {
 
     @And("^User is able to see the Delete button$")
     public void user_is_able_to_see_the_delete_button() {
-        Assert.assertTrue(documentPageObject.getDocumentdelete_btn().isVisible());
+        Assert.assertFalse(documentPageObject.getDocumentdelete_btn().isEmpty());
+        Assert.assertTrue(documentPageObject.getDocumentdelete_btn().get(0).isVisible());
     }
 
     @And("^User is able to see the Terminate button$")

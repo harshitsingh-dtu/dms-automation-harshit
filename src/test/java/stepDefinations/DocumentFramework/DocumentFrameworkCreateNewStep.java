@@ -7,7 +7,9 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
+import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
@@ -17,6 +19,7 @@ import org.openqa.selenium.WebElement;
 import java.time.Duration;
 import java.util.List;
 
+@Slf4j
 public class DocumentFrameworkCreateNewStep extends PageObject {
     DocumentFrameworkPageObject DocumentFrameworkPageObject;
     DocumentPageObject DocumentPageObject;
@@ -132,8 +135,20 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         Assert.assertTrue(DocumentFrameworkPageObject.getAssociated_Doc_Search_with_DocVersionID().isVisible());
     }
 
+    @And("User captures the DF version ID")
+    public void capture_df_version_id() {
+        DocumentFrameworkPageObject.captureDFVersionID();
+    }
+
+    @And("Validate Associated Doc count value for stored DF")
+    public void validate_associated_doc_count_stored(DataTable table) {
+        String expectedCount = table.asMaps(String.class, String.class).get(0).get("Doc Count Value");
+        DocumentFrameworkPageObject.validateAssociatedDocCountForStoredDF(expectedCount);
+    }
+
     @And("User validates the Associated DNs tab")
     public void validates_Associted_DN_button() {
+        DocumentFrameworkPageObject.getAssociatedDNs_Button().withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible();
         Assert.assertTrue(DocumentFrameworkPageObject.getAssociatedDNs_Button().isVisible());
     }
 
@@ -159,9 +174,8 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     }
     @And("User deletes the data from approval workflow")
     public void User_Deletes_theData() {
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",DocumentFrameworkPageObject.getDelete_ApprovalWorkflow());
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
-        DocumentFrameworkPageObject.getDelete_ApprovalWorkflow().click();
+        // Calls the loop method to delete ALL participants from the workflow
+        DocumentFrameworkPageObject.deleteAllApprovalWorkflowData();
     }
 
     @And("User validates the message")
@@ -403,10 +417,23 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
 
     @And("User clicks on close button")
     public void closeButton_DF() {
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getCloseButton());
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
-        DocumentFrameworkPageObject.getCloseButton().click();
+        try {
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            WebElementFacade closeBtn = DocumentFrameworkPageObject.getCloseButton();
+            closeBtn.waitUntilPresent();
+            
+            // Scroll to element
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", closeBtn);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            
+            // Use JS click to bypass the 'Need Help' icon or other overlays
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", closeBtn);
+            log.info("Close button clicked successfully using JS.");
+        } catch (Exception e) {
+            log.error("Failed to click Close button: " + e.getMessage());
+            // Fallback to standard click if JS fails for some reason
+            DocumentFrameworkPageObject.getCloseButton().click();
+        }
     }
 
     @And("User validates Close button")

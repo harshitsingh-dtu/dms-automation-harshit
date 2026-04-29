@@ -324,7 +324,7 @@ Feature: Workflow for Delete Document
       | group name | organisation name   | doc type | LEI's          | org type |
       |Automation_| OSTTRA INDIA SERVICES PRIVATE LIMITED      | DN    | 121 WACKER, LLC | PB       |
     Then clicks on next
-    And user is redirected to second screen for new approval screen
+    And user is redirected to update approval group screen
     And User will search for the users to be added and add them
       |user|
       |hsbc.test1@testsso.osttra.com|

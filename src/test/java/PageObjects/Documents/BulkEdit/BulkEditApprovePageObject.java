@@ -103,9 +103,21 @@ public class BulkEditApprovePageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        
+        String groupName = dataTable.get("Approval Group");
+        String storedGroupName = net.serenitybdd.core.Serenity.sessionVariableCalled("STORED_APPROVAL_GROUP_NAME");
+        
+        // If 'AUTO_GENERATED' is provided or if we have a stored name that starts with the provided name
+        if (storedGroupName != null && !storedGroupName.isEmpty()) {
+            if (groupName.equalsIgnoreCase("AUTO_GENERATED") || storedGroupName.startsWith(groupName)) {
+                log.info("Using stored approval group name: " + storedGroupName);
+                groupName = storedGroupName;
+            }
+        }
+
         try{
             approvalGroup_Action.waitUntilVisible();
-            withAction().moveToElement(approvalGroup_Action).click().sendKeys(dataTable.get("Approval Group")).pause(Duration.ofSeconds(2)).build().perform();
+            withAction().moveToElement(approvalGroup_Action).click().sendKeys(groupName).pause(Duration.ofSeconds(2)).build().perform();
             withAction().sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.info("Unable to select Approval Group Action" + e);
@@ -113,6 +125,16 @@ public class BulkEditApprovePageObject extends PageObject {
     }
     public void selectBulkApprovalDocuments(){
         try{
+            String versionID = net.serenitybdd.core.Serenity.sessionVariableCalled("STORED_VERSION_ID");
+            if (versionID != null && !versionID.isEmpty()) {
+                log.info("Selecting specific document with Version ID: " + versionID);
+                WebElementFacade checkbox = $(org.openqa.selenium.By.xpath("//td[contains(text(), '" + versionID + "')]/parent::tr//input[@type='checkbox']"));
+                if (checkbox.isPresent()) {
+                    if (!checkbox.isSelected()) checkbox.click();
+                    return;
+                }
+            }
+            log.info("Falling back to select first checkbox.");
             withAction().pause(Duration.ofSeconds(4)).build().perform();
             inApprovalPage_bulk.waitUntilVisible();
             inApprovalPage_checkbox.waitUntilPresent().click();

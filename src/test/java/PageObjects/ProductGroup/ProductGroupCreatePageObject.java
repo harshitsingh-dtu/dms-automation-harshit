@@ -15,13 +15,16 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 import java.time.Duration;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import static org.assertj.core.api.Assertions.fail;
 
 @Slf4j
 @Data
 public class ProductGroupCreatePageObject extends PageObject {
+    public static String lastGeneratedProductName;
     Actions act=new Actions(getDriver());
     @FindBy(xpath = "//button[text()='+ Create Product Group']")
     private WebElementFacade createProductGroup;
@@ -45,6 +48,8 @@ public class ProductGroupCreatePageObject extends PageObject {
     private WebElementFacade FXCashFuture;
     @FindBy(xpath = "//div[contains(text(),'Settlement Type')]")
     private WebElementFacade FXCashSpot;
+    @FindBy(xpath = "//span[normalize-space()='FX Exotic Options European Digital']")
+    private WebElementFacade EuropeanDigital;
     @FindBy(xpath = "//div[contains(text(),'Product Group deleted successfully!')]")
     private WebElementFacade PG_dlt_popUp;
     @FindBy(xpath = "//div[contains(text(),'At least one product line is required. ')]")
@@ -55,6 +60,8 @@ public class ProductGroupCreatePageObject extends PageObject {
     private WebElementFacade groupstemplate_btn;
     @FindBy(xpath ="//div[text()='Product Group']")//div[text()='Currencies Group']
     private WebElementFacade ProductGrp_Btn;
+
+    public static List<String> generatedProductGroupNames = new ArrayList<>();
 
     public void clickCreateProductGroup(){
         Assert.assertTrue( createProductGroup.isVisible());
@@ -67,7 +74,8 @@ public class ProductGroupCreatePageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             productGroupName.waitUntilVisible();
-            act.moveToElement(productGroupName).click().sendKeys(dataTable.get("Product Group Name")+random).pause(Duration.ofSeconds(2)).build().perform();
+            lastGeneratedProductName = dataTable.get("Product Group Name")+random;
+            act.moveToElement(productGroupName).click().sendKeys(lastGeneratedProductName).pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.error("Unable to input product name-->"+e);
             Assert.fail();
@@ -147,7 +155,7 @@ public class ProductGroupCreatePageObject extends PageObject {
     }
     public void ProductLinesExpanded(){
 //        Assert.assertTrue( FXCashFuture.isVisible());
-        Assert.assertTrue( FXCashSpot.isVisible());
+        Assert.assertTrue( EuropeanDigital.isVisible());
     }
 
     public void productGroup(DataTable productgroupname){
@@ -157,7 +165,8 @@ public class ProductGroupCreatePageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             productGroupName.waitUntilVisible();
-            act.moveToElement(productGroupName).click().sendKeys(dataTable.get("Product Group Name")).pause(Duration.ofSeconds(2)).build().perform();
+            lastGeneratedProductName = dataTable.get("Product Group Name")+random;
+            act.moveToElement(productGroupName).click().sendKeys(lastGeneratedProductName).pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.error("Unable to input product name-->"+e);
             Assert.fail();
@@ -195,4 +204,179 @@ public class ProductGroupCreatePageObject extends PageObject {
             log.info("Product group name field correctly restricts input to 255 characters.");
         }
     }
+
+    public void createMultipleProductGroups(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        generatedProductGroupNames.clear();
+        for (Map<String, String> row : data) {
+            String baseName = row.get("Product Group Name");
+            String orgName = row.get("Organisation Name");
+            String assetClass = row.get("Asset Class");
+            String productFamily = row.get("Product Family");
+            String product = row.get("Product");
+            String uniqueGroupName = baseName + "_" + org.apache.commons.lang3.RandomStringUtils.randomAlphabetic(5);
+            generatedProductGroupNames.add(uniqueGroupName);
+            String currentAction = "Initializing Creation";
+            log.info("--- Starting creation cycle for Product Group: {} ---", uniqueGroupName);
+            try {
+                currentAction = "Clicking '+ Create Product Group' button";
+                WebElementFacade createBtn = $(By.xpath("//button[contains(., 'Create Product Group')]")).waitUntilClickable();
+                createBtn.click();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+                // B. Enter Product Group Name
+                currentAction = "Entering Product Group Name";
+                WebElementFacade nameInput = $(By.xpath("//input[contains(@placeholder, 'product group name') or @name='productGroupName']")).waitUntilPresent();
+                nameInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+                nameInput.sendKeys(uniqueGroupName);
+
+                // C. Select Organisation
+                currentAction = "Selecting Organisation: " + orgName;
+                WebElementFacade orgInput = $(By.xpath("//input[contains(@placeholder, 'Select Organisation')]")).waitUntilPresent();
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", orgInput);
+                orgInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+                orgInput.sendKeys(orgName);
+                orgInput.sendKeys(Keys.SPACE, Keys.BACK_SPACE); // Wake up React API
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
+                $(By.xpath("//li[@role='option' and contains(., '" + orgName + "')]")).waitUntilClickable().click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+                // D. Select Asset Class
+                currentAction = "Selecting Asset Class: " + assetClass;
+                WebElementFacade assetInput = $(By.xpath("//input[contains(@placeholder, 'Asset Class') or contains(@placeholder, 'Select Asset')]")).waitUntilPresent();
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", assetInput);
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                $(By.xpath("//li[@role='option' and contains(., '" + assetClass + "')]")).waitUntilClickable().click();
+
+                // E. Select Product Family
+                currentAction = "Selecting Product Family: " + productFamily;
+                WebElementFacade familyInput = $(By.xpath("//input[contains(@placeholder, 'Product Family')]")).waitUntilPresent();
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", familyInput);
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                $(By.xpath("//li[contains(., '" + productFamily + "')]")).waitUntilClickable().click();
+
+                // F. Select Product
+                currentAction = "Selecting Product: " + product;
+                WebElementFacade productInput = $(By.xpath("//input[@placeholder='Select Product']")).waitUntilPresent();
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", productInput);
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                $(By.xpath("//li[contains(., '" + product + "')]")).waitUntilClickable().click();
+
+                // G. Add Product Line & Submit
+                currentAction = "Clicking 'Add Product Line'";
+                $(By.xpath("//button[contains(., 'Add Product Line')]")).waitUntilClickable().click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+                currentAction = "Clicking 'Submit'";
+                WebElementFacade submitBtn = $(By.xpath("//button[contains(., 'Submit')]")).waitUntilClickable();
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", submitBtn);
+
+                // Wait for the save animation and redirection back to the main listing screen
+                withAction().pause(Duration.ofSeconds(4)).build().perform();
+                log.info("Successfully created and returned to listing for: {}", uniqueGroupName);
+
+            } catch (Exception e) {
+                log.error("Failed during action: '{}' for template '{}'. Error: {}", currentAction, uniqueGroupName, e.getMessage());
+                org.junit.Assert.fail("Failed during: " + currentAction + " | Group: " + uniqueGroupName);
+            }
+        }
+    }
+
+    // 3. The Validation Method
+    public void verifyGeneratedProductGroupsVisibility() {
+        log.info("--- Verifying visibility of newly created Product Groups ---");
+
+        if (generatedProductGroupNames.isEmpty()) {
+            org.junit.Assert.fail("No Product Groups were found in memory. The creation step may have failed.");
+        }
+
+        String searchBoxXPath = "//input[contains(@placeholder, 'Search by product group name')]";
+
+        for (String groupName : generatedProductGroupNames) {
+            String currentAction = "Initializing Search Validation";
+            try {
+                // Search for the specific unique template we just created
+                currentAction = "Locating and clearing the main search box";
+                WebElementFacade searchBox = $(By.xpath(searchBoxXPath)).waitUntilPresent();
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", searchBox);
+                searchBox.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+
+                currentAction = "Searching for generated group: " + groupName;
+                searchBox.sendKeys(groupName);
+                searchBox.sendKeys(Keys.RETURN);
+                withAction().pause(Duration.ofSeconds(3)).build().perform(); // Wait for table to filter
+
+                // Verify it actually appears in the table rows
+                currentAction = "Checking table rows for group: " + groupName;
+                String tableResultXPath = "//table/tbody/tr//td[contains(text(), '" + groupName + "')]";
+                boolean isVisible = !findAll(By.xpath(tableResultXPath)).isEmpty();
+
+                if (isVisible) {
+                    log.info("Validation Passed: Product Group '{}' was successfully created and is visible.", groupName);
+                } else {
+                    org.junit.Assert.fail("VIEW_ALL Security Failure: Product Group '" + groupName + "' was created but is NOT visible on the listing screen.");
+                }
+
+            } catch (Exception e) {
+                log.error("Failed during action: '{}' while validating '{}'. Error: {}", currentAction, groupName, e.getMessage());
+                org.junit.Assert.fail("Validation step failed during: " + currentAction);
+            }
+        }
+        $(By.xpath(searchBoxXPath)).sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+    }
+
+    public void updateGeneratedProductGroups() {
+        log.info("--- Starting Update lifecycle for Product Groups ---");
+
+        if (generatedProductGroupNames.isEmpty()) {
+            fail("No Product Groups found in memory. The creation step may have failed.");
+        }
+
+        List<String> successfullyUpdatedNames = new ArrayList<>();
+
+        for (String groupName : generatedProductGroupNames) {
+            String updatedName = groupName + "_UPD";
+            log.info("Updating Product Group: '{}' to '{}'", groupName, updatedName);
+
+            try {
+                // 1. Search for the previously created product group
+                $("//input[contains(@placeholder, 'Search by product group name') or contains(@placeholder, 'Search')]").waitUntilVisible()
+                        .sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+                $("//input[contains(@placeholder, 'Search by product group name') or contains(@placeholder, 'Search')]").sendKeys(groupName);
+
+                withAction().pause(Duration.ofSeconds(1)).build().perform(); // React debounce pause
+                $("//input[contains(@placeholder, 'Search by product group name') or contains(@placeholder, 'Search')]").sendKeys(Keys.RETURN);
+                withAction().pause(Duration.ofSeconds(3)).build().perform(); // Wait for table to filter
+
+                // 2. Click the Update button on the resulting row
+                evaluateJavascript("arguments[0].click();", $("//tr[contains(., '" + groupName + "')]//button[contains(., 'Update') or contains(., 'Edit')] | //tr[contains(., '" + groupName + "')]//*[local-name()='svg' and (contains(@class, 'edit') or @data-testid='EditIcon')]").waitUntilClickable());
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+                // 3. Clear the old name and enter the updated name
+                $("//input[contains(@placeholder, 'Product group name') or @name='productGroupName']").waitUntilVisible()
+                        .sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE, updatedName);
+
+                // 4. Submit the Update
+                evaluateJavascript("arguments[0].click();", $("//button[contains(., 'Submit') or contains(., 'Update') or contains(., 'Save')]").waitUntilClickable());
+
+                // 5. Wait for the success toast to ensure the backend saved it and the page redirected
+                $("//*[contains(text(), 'successfully') or contains(text(), 'Updated')]").waitUntilVisible();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+                // Save the new name into our temporary list
+                successfullyUpdatedNames.add(updatedName);
+                log.info("Successfully updated product group to '{}'", updatedName);
+
+            } catch (Exception e) {
+                log.error("Failed to update product group '{}'. Error: {}", groupName, e.getMessage());
+                fail("Update lifecycle failed for Product Group: " + groupName + " with error: " + e.getMessage());
+            }
+        }
+
+        // 6. Sync the memory list so any subsequent steps look for the "_UPD" names!
+        generatedProductGroupNames.clear();
+        generatedProductGroupNames.addAll(successfullyUpdatedNames);
+    }
+
 }

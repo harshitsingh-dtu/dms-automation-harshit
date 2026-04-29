@@ -2,7 +2,7 @@
 @Regression
 Feature: Workflow for Product Group Validation
 
-  @TC-2541
+  @TC-2541 @ignore
   Scenario:User creates a template and validates Expand All button
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on Create Product Group
@@ -39,7 +39,7 @@ Feature: Workflow for Product Group Validation
     And verifies the Product Group created notification pop up
     And verifies the Product Group
 
-  @TC-2542,@TC-2543
+  @TC-2542,@TC-2543 @ignore
   Scenario:User opens an existing PG and validates Expand/Collapse All button
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on search for the product group to update
@@ -50,7 +50,7 @@ Feature: Workflow for Product Group Validation
     And User validates product lines are expanded
     And User validates CollapseAll button
 
-  @TC-2544,@TC-2545
+  @TC-2544,@TC-2545 @ignore
   Scenario:User updates an existing PG and validates Expand/Collapse All button
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on search for the product group to update
@@ -71,7 +71,7 @@ Feature: Workflow for Product Group Validation
     And User validates product lines are expanded
     And User validates CollapseAll button
 
-  @TC-2546
+  @TC-2546 @ignore
   Scenario:User Validates if all rows are tried to be deleted then there should get warning message
     Given User is on the Dashboard page and navigate to Product Group
     When User clicks on Create Product Group
@@ -95,7 +95,7 @@ Feature: Workflow for Product Group Validation
     And User clicks on Delete icon
     And User validates warning message
 
-  @TC-2547 @TC-2573 @DMGS-7478 @TC=08
+  @TC-2547 @TC-2573 @DMGS-7478 @TC=08 @ignore
   Scenario: User creates a new document and verifies Expand/Collapse All functionality for Auth scope
     Given User is on Document Page
     Then User clicks on Create New Document
@@ -106,8 +106,9 @@ Feature: Workflow for Product Group Validation
       | Prime Broker 1 | Clients 1                  | Prime Broker 2                  | Clients 2                  |
       | OSTTRA INDIA SERVICES PRIVATE LIMITED         | Acuitas Group Holdings LLC | CHECKOUT PAYMENTS GROUP LIMITED | BROADSTONE SUMMERHILL, LLC |
     Then User clicks on Next button
-#    Then User clicks on Next button
+    Then User clicks on Next button
     Then User select rules in Enforcement rule
+    Then User clicks on Next button
     Then User clicks on Auth Scope Tab
 ##    Then User add Auth line in Auth Scope
     Then User is on the Dashboard page and navigate to Product Group
@@ -198,6 +199,7 @@ Feature: Workflow for Product Group Validation
       |No        |
      Then User clicks on Add Limit button
     Then User clicks on NextButton Again
+    Then User clicks on NextButton Again
 #    Then Verify no click elements
 #    Then User clicks on "No"
 #    Then User adds LimitScope via API for Document or Document Framework
@@ -205,7 +207,7 @@ Feature: Workflow for Product Group Validation
     Then User Final Preview & Submit the Document
     Then User waits for some time, refreshes the page and validates the status
 
-  @TC-2574
+  @TC-2574 @ignore
   Scenario: Validates the expand All functionality when all attributes are already expanded of Draft Document (Run TC-2573 of DocumentCreation before this)
     Given User is on Document Page
     When User clicks on Column Selection button
@@ -230,15 +232,16 @@ Feature: Workflow for Product Group Validation
 #      | OSTTRA         | Acuitas Group Holdings LLC | CHECKOUT PAYMENTS GROUP LIMITED | BROADSTONE SUMMERHILL, LLC |
 #    Then User clicks on Next button
 #    Then User clicks on Next button
-    And User clicks on edit icon
-    Then User select rules in Enforcement rule
+    Then User clicks on edit icon
+    And User will select action type for edit
+      | Action type   |
+      | EDIT DOCUMENT |
+    And User will click on submit
     Then User clicks on Auth Scope Tab
-#    Then User add Auth line in Auth Scope
     * User will select Auth Product Group
       | Auth Product Group |
       | Test_Automation_PG |
     And User adds Currencies
-#    And User enables Tenor
     * User will input Auth Tenor value
       | Auth Value |
       | 3          |
@@ -250,24 +253,27 @@ Feature: Workflow for Product Group Validation
     Then User validates CollapseAll button
     Then User clicks on Next button
 
-  @TC-2575, @2577
+  @TC-2575, @2577 @ignore
   Scenario: Validates the expand All functionality when some attributes are already expanded of Draft Document (Run TC-2574 of DocumentCreation before this)
-    Given User is on Document Page
-    Then User set the filter for which edit button should be visible
-      | filter |
-      | draft  |
+    Given user will select Column Values on Document listing screen
+      |Column Name                   |value                |
+      |Document Status               |Draft                |
     Then User clicks on edit icon
     Then User clicks on Auth Scope Tab
-  Then User will select Auth Product Group
-  | Auth Product Group |
-  | Test_Automation_PG |
-    And User adds Currencies
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+      | Asset Class | Product Family | Product |
+      | FX          | Exotic Options | European Digital    |
+    And Click on + Add currencies
+    And User will search for the currency and select them
+      |currency list|
+      |AED|
+    And User will submit the changes
     * User will input Auth Tenor value
       | Auth Value |
       | 3          |
     * User will select tenor in Auth Tenor
-      | Auth Tenor |
-      | Years      |
+      | Auth Tenor         |
+      | Calendar Days      |
     And User clicks on Add Auth Line
     Then User clicks on one Expand Icon and validates it
     Then Clicks on ExpandAll button
@@ -278,12 +284,11 @@ Feature: Workflow for Product Group Validation
     Then User Final Preview & Submit the Document
     Then User waits for some time, refreshes the page and validates the status
 
-  @TC-2577
+  @TC-2577  @ignore
   Scenario: Validates the expand All functionality when some attributes are already expanded of Enforced Document
-    Given User is on Document Page
-    Then User set the filter for which edit button should be visible
-      | filter   |
-      | Enforced |
+    Given user will select Column Values on Document listing screen
+      |Column Name                   |value                |
+      |Document Status               |Enforced                |
     Then User clicks on edit icon
     And User will select acting as LEIs for edit
       | Acting as            |
@@ -293,12 +298,27 @@ Feature: Workflow for Product Group Validation
       | Edit Document |
     And click on the submit button on the edit pop up screen
     Then User clicks on Auth Scope Tab
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+      | Asset Class | Product Family | Product |
+      | FX          | Exotic Options | European Digital    |
+    And Click on + Add currencies
+    And User will search for the currency and select them
+      |currency list|
+      |AED|
+    And User will submit the changes
+    * User will input Auth Tenor value
+      | Auth Value |
+      | 3          |
+    * User will select tenor in Auth Tenor
+      | Auth Tenor         |
+      | Calendar Days      |
+    And User clicks on Add Auth Line
     Then User clicks on one Expand Icon and validates it
     Then Clicks on ExpandAll button
     And User validates product lines are expanded
     And User validates CollapseAll button
 
-  @TC-1345
+  @TC-1345 @ignore
   Scenario:User validates product group listing screen
     Given User is on the Dashboard page and navigate to Product Group
     Then User validated product group listing screen

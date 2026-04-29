@@ -33,12 +33,12 @@ public class DocumentPageObject extends PageObject {
     @FindBy(xpath = "//div[text()='Documents']")
     public WebElementFacade title_text;
     //    @FindBy(xpath = "(//*[@class=\"pointer\"])[1]")
-    @FindBy(xpath = "//div[@class='flex align-center justify-center pointer sidebar-icon']")
+    @FindBy(xpath = "//div[contains(@class,'sidebar-icon')]")
     private WebElementFacade menu_btn;
-    @FindBy(xpath = "//div[normalize-space()='Document']")
+    @FindBy(xpath = "//div[@data-testid='menu-category-name' and normalize-space()='Document']")
     private WebElementFacade document_tab;
 
-    @FindBy(xpath = "//*[text()='All documents']")
+    @FindBy(xpath = "//*[@data-testid='submenu-link-All documents']")
     private WebElementFacade allDocument_tab;
     @FindBy(xpath = "//div[@class='title']")
     private WebElementFacade document_text;
@@ -84,7 +84,7 @@ public class DocumentPageObject extends PageObject {
 
     @FindBy(xpath = "//tr/th[text()='Document Version ID']")
     private WebElementFacade version_id_col;
-    @FindBy(xpath = "//tr/th[text()='Document Status']")
+    @FindBy(xpath = "//th//span[contains(text(), 'Document Status')]")
     private WebElementFacade documentstatus_col;
 
     @FindBy(xpath = "//tr/th[text()='Track']")
@@ -109,7 +109,7 @@ public class DocumentPageObject extends PageObject {
     @FindBy(xpath = "//button//img[@alt='Download']")
     private WebElementFacade documentdownload_btn;
     @FindBy(xpath = "//button[@aria-label='Delete']//img[@alt='Delete']")
-    private WebElementFacade Documentdelete_btn;
+    private List<WebElementFacade> Documentdelete_btn;
     @FindBy(xpath = "//div[@class='download-container']")
     private WebElementFacade dashboardDownload_btn;
 
@@ -225,10 +225,12 @@ public class DocumentPageObject extends PageObject {
 
     public void clickMenuButton() {
         try {
-            withAction().pause(Duration.ofSeconds(10)).build().perform();
-            menu_btn.waitUntilPresent().click();
-            act.pause(Duration.ofSeconds(1)).build().perform();
-
+            if (document_tab.isVisible()) {
+                log.info("Sidebar already open");
+                return;
+            }
+            menu_btn.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
         } catch (Exception e) {
             log.error("Unable to click Menu button-->" + e);
             Assert.fail();
@@ -237,7 +239,17 @@ public class DocumentPageObject extends PageObject {
 
     public void clickDocumentTab() {
         try {
-            document_tab.waitUntilPresent().click();
+            clickMenuButton();
+            
+            // Check if Document category is already expanded (indicated by arrow-up)
+            if (!findAll(By.xpath("//div[contains(.,'Document')]/following-sibling::*[local-name()='svg' and @data-testid='arrow-up']")).isEmpty() || 
+                allDocument_tab.isVisible()) {
+                log.info("Document category already expanded");
+            } else {
+                document_tab.waitUntilClickable().click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+            }
+            
             allDocument_tab.waitUntilClickable().click();
         } catch (Exception e) {
             log.error("Unable to click document tab-->" + e);
@@ -257,9 +269,16 @@ public class DocumentPageObject extends PageObject {
 
     public void clickDocumentDownloadButton() {
         try {
-            documentdownload_btn.waitUntilVisible().click();
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentdownload_btn);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            try {
+                documentdownload_btn.waitUntilVisible().click();
+            } catch (Exception e) {
+                log.warn("Standard click failed for download button, trying JS click.");
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", documentdownload_btn);
+            }
         } catch (Exception e) {
-            log.error("Unable to click document tab-->" + e);
+            log.error("Unable to click download button-->" + e);
             Assert.fail();
         }
     }

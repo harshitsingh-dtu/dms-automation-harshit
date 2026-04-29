@@ -10,6 +10,8 @@ import org.junit.Assert;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 
+import java.time.Duration;
+
 @Slf4j
 @Data
 public class HeaderSectionObject extends PageObject {
@@ -57,8 +59,8 @@ public class HeaderSectionObject extends PageObject {
         Assert.assertTrue(HelpSection.isDisplayed());
     }
     public void clickOnTExt(String text){
-        searchText = getDriver().findElement(By.xpath("//*[text() = '"+text+"']"));
-        Assert.assertTrue(searchText.isDisplayed());
-        searchText.click();
+        WebElementFacade element = element(By.xpath("//*[text() = '"+text+"']"));
+        element.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible().waitUntilClickable();
+        element.click();
     }
 }

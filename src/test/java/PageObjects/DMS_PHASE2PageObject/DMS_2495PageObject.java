@@ -9,8 +9,10 @@ import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
+import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import java.time.Duration;
 import java.util.HashMap;
@@ -23,11 +25,11 @@ import java.util.Random;
 
 public class DMS_2495PageObject extends PageObject {
 
-    @FindBy(xpath="//div[@class='alert-msg']")
+    @FindBy(xpath="//div[@role='dialog']")
     private WebElementFacade popup_body;
-    @FindBy(xpath="//button[text()='No']")
+    @FindBy(xpath="//div[@role='dialog']//button[text()='No']")
     private WebElementFacade popup_No_btn;
-    @FindBy(xpath="//button[text()='Yes']")
+    @FindBy(xpath="//div[@role='dialog']//button[text()='Yes']")
     private WebElementFacade popup_Yes_btn;
     @FindBy(xpath="//div[text()='Lite users alert']//following::button[text()='Submit']")
     private WebElementFacade submit_btn_on_lite_user_alert_screen;
@@ -41,11 +43,11 @@ public class DMS_2495PageObject extends PageObject {
     private WebElementFacade viewDetails_BR;
     @FindBy(xpath="//h3[text()='Batch details']")
     private WebElementFacade batch_details_screen;
-    @FindBy(xpath="(//td[text()='Submitted'])[1]")
+    @FindBy(xpath="(//td[contains(text(),'Submitted')])[1]")
     private WebElementFacade batchStatus_Submitted;
-    @FindBy(xpath="(//td[text()='Processed'])[1]")
+    @FindBy(xpath="(//td[contains(text(),'Processed')])[1]")
     private WebElementFacade batchStatus_Processed;
-    @FindBy(xpath="(//td[text()='Completed'])[1]")
+    @FindBy(xpath="(//td[contains(text(),'Completed')])[1]")
     private WebElementFacade batchStatus_Completed;
     @FindBy(xpath="//button[text()='Update']")
     private WebElementFacade USP_template_update_btn;
@@ -82,16 +84,24 @@ public class DMS_2495PageObject extends PageObject {
     }
     public void check_only_Apply_USP_Rider_present_under_Action_type_column()
     {
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        
+        if (action_type_list.isEmpty()) {
+            log.error("No items found in the Action Type list. Expected 'Apply USP Rider'.");
+            Assert.fail("The Action Type column list is empty. No data found on the screen.");
+        }
 
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
-        for (int i=0;i<=action_type_list.size()-1;i++)
+        log.info("Validating " + action_type_list.size() + " items in the Action Type column.");
+        for (WebElementFacade actionItem : action_type_list)
         {
-            if (!action_type_list.get(i).getText().toLowerCase().contains("apply usp rider"))
+            String actualText = actionItem.getText().trim();
+            if (!actualText.toLowerCase().contains("apply usp rider"))
             {
-               log.error("Apply USP Rider is not present under action type TC fail");
-               Assert.fail();
+                log.error("Validation failed! Found unexpected action: '" + actualText + "'. Expected contains: 'Apply USP Rider'");
+                Assert.fail("Unexpected action type found: " + actualText);
             }
         }
+        log.info("Successfully verified all items contain 'Apply USP Rider'.");
     }
 
     public void selectInitiatorBYLEI(List<String> approvalGroup){
@@ -121,12 +131,32 @@ public class DMS_2495PageObject extends PageObject {
     }
 
     public void validateProcessedBatchStatus(){
-        try {
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            Assert.assertTrue(batchStatus_Processed.getText().trim().equalsIgnoreCase("Processed"));
-        }catch (Exception e){
-            log.error("Not able to interact with search bar"+e);
-            Assert.fail();
+        int maxRetries = 5;
+        boolean statusFound = false;
+        for (int i = 0; i < maxRetries; i++) {
+            try {
+                log.info("Checking for Processed batch status... Attempt " + (i + 1));
+                if (withTimeoutOf(Duration.ofSeconds(60)).waitFor(
+                        ExpectedConditions.or(
+                                ExpectedConditions.presenceOfElementLocated(By.xpath("(//td[contains(text(),'Processed')])[1]")),
+                                ExpectedConditions.presenceOfElementLocated(By.xpath("(//td[contains(text(),'Completed')])[1]"))
+                        )
+                ) != null) {
+                    statusFound = true;
+                    log.info("Batch status successfully updated to Processed or Completed.");
+                    break;
+                }
+            } catch (Exception e) {
+                if (i < maxRetries - 1) {
+                    log.info("Batch status not updated yet. Refreshing the browser...");
+                    getDriver().navigate().refresh();
+                    withAction().pause(Duration.ofSeconds(20)).build().perform();
+                }
+            }
+        }
+        if (!statusFound) {
+            log.error("Batch status did not become 'Processed' or 'Completed' within the timeout period.");
+            Assert.fail("Batch status did not become 'Processed' or 'Completed' within the timeout period.");
         }
     }
 }

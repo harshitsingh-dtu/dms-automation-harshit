@@ -133,7 +133,7 @@ Scenario: User copies the above document.
     And Click on notification bell icon
 #    Then Check if User will be able to see notification in the dialogue box for terminating the document
 
-  @DraftDocument4Way
+  @DraftDocument4Way @TC-8410 @TC-6687 @TC-6690
   Scenario: User creates a 4way draft document
     Given User is on Document Page
     When User clicks on Create New Document

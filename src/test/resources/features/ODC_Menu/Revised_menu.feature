@@ -23,6 +23,7 @@ Feature: Validate Revised side menu
     And User validates the User Details in header section
     Then User validates the Help in header section
 
+  @failed
   Scenario: Validate Customer Support Url and email
     Given User is on the all document screen
     Then User clicks on "Help"

@@ -8,6 +8,7 @@ import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
 
 import java.time.Duration;
 import java.util.HashMap;
@@ -90,6 +91,48 @@ public class BulkActionEditLimitPageObject extends PageObject {
         }
     }
 
+    public void Select_first_doc()
+    {
+        try {
+            String versionID = net.serenitybdd.core.Serenity.sessionVariableCalled("STORED_VERSION_ID");
+            
+            // Wait for any potential overlay to disappear
+            try {
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                WebElement overlay = getDriver().findElement(org.openqa.selenium.By.className("MuiDialog-container"));
+                if (overlay.isDisplayed()) {
+                    log.info("Overlay detected, waiting for it to disappear...");
+                    waitForAbsenceOf(".MuiDialog-container");
+                }
+            } catch (Exception e) {
+                // No overlay found, proceed
+            }
+
+            if (versionID != null && !versionID.isEmpty()) {
+                log.info("Searching for specific document with Version ID: " + versionID);
+                search_document_id.waitUntilVisible();
+                // Use JS click to avoid interception
+                ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", search_document_id);
+                search_document_id.type(versionID);
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
+            }
+            
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            check_box_for_doc.waitUntilVisible();
+            if (!check_box_for_doc.isSelected()) {
+                // Use JS click here too as it's also prone to interception in grids
+                ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", check_box_for_doc);
+            }
+            // Add a small pause to let the selection register
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            Assert.assertTrue("Document checkbox should be selected", check_box_for_doc.isSelected());
+        }
+        catch (Exception e){
+            log.info("unable to select Document by ID" + e);
+            Assert.fail();
+        }
+    }
+
     public void change_limit_value(DataTable table)
     {List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
@@ -129,4 +172,3 @@ public class BulkActionEditLimitPageObject extends PageObject {
 
     }
 }
-

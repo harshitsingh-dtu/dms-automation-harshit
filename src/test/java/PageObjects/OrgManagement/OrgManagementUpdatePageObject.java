@@ -27,59 +27,59 @@ public class OrgManagementUpdatePageObject extends PageObject {
     Actions act = new Actions(getDriver());
     String[] organizationinfo = {"Organisation id", "Organisation name", "Active users", "Total users", "Address"};
 
-    @FindBy(xpath = "//body[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[2]/div[2]/table[1]/tbody[1]/tr[1]/td[4]/button[1]")
+    @FindBy(xpath = "//button[text()='Update']")
 //Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade update_btn;
 
-    @FindBy(xpath = "//div[@class='content-label']")
+    @FindBy(xpath = "//div[@data-testid='info-header-name']")
 //Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade organizationinformation_txt;
 
-    @FindBy(xpath = "//div[@class='lei-label']")
+    @FindBy(xpath = "//div[contains(@class,'lei-label')]")
 //Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade leiorgtypestatus_txt;
 
-    @FindBy(xpath = "//div[@class='input-search']//input")
+    @FindBy(xpath = "//input[@placeholder='Search by LEI or name']")
 //Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade searchbar;
 
-    @FindBy(xpath = "//div[@class='info-head'][text()='Organisation id']")
+    @FindBy(xpath = "//div[@data-testid='info-header-label-organisationId']")
 //Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade orgnaizationid_col;
 
-    @FindBy(xpath = "//div[@class='info-head'][text()='Organisation id']//following-sibling::div[@class='info-label']")
+    @FindBy(xpath = "//div[@data-testid='info-header-value-organisationId']")
     private WebElementFacade organizationid;
 
 
-    @FindBy(xpath = "//div[@class='info-head'][text()='Organisation name']")
+    @FindBy(xpath = "//div[@data-testid='info-header-label-name']")
 //Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade organizationname_col;
 
-    @FindBy(xpath = "//div[@class='info-head'][text()='Organisation name']//following-sibling::div[@class='info-label']")
+    @FindBy(xpath = "//div[@data-testid='info-header-value-name']")
 //Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade organizationname;
 
-    @FindBy(xpath = "//div[@class='info-head'][text()='Active users']")
+    @FindBy(xpath = "//div[@data-testid='info-header-label-activeUsers']")
 //Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade activeusers_col;
 
-    @FindBy(xpath = "//div[@class='info-head'][text()='Active users']//following-sibling::div[@class='info-label']")
+    @FindBy(xpath = "//div[@data-testid='info-header-value-activeUsers']")
 //Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade activeusers;
 
-    @FindBy(xpath = "//div[@class='info-head'][text()='Total users']")
+    @FindBy(xpath = "//div[@data-testid='info-header-label-totalUsers']")
 //Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade totalusers_col;
 
-    @FindBy(xpath = "//div[@class='info-head'][text()='Total users']//following-sibling::div[@class='info-label']")
+    @FindBy(xpath = "//div[@data-testid='info-header-value-totalUsers']")
 //Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade totalusers;
 
-    @FindBy(xpath = "//button[normalize-space()='Cancel']")
+    @FindBy(xpath = "//button[@data-testid='cancel-button']")
 //Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade cancelbtn;
 
-    @FindBy(xpath = "//button[normalize-space()='Submit']")
+    @FindBy(xpath = "//button[@data-testid='submit-button']")
 //Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade submitbtn;
 
@@ -96,18 +96,19 @@ public class OrgManagementUpdatePageObject extends PageObject {
     @FindBy(xpath = "//th[text()='Org type status']")
     private WebElementFacade orgtypestatus_col;
 
-    @FindBy(xpath = "//td[4]//div[@class='enable-switch ']/label")
+    @FindBy(xpath = "//td[6]//div[contains(@class,'enable-switch')]/label")
     private WebElementFacade PBtoggle_btn;
 
-    @FindBy(xpath = "//td[4]//div[@class='enable-switch ']/label")
+    @FindBy(xpath = "//td[7]//div[contains(@class,'enable-switch')]/label")
     private WebElementFacade EBtoggle_btn;
 
-    @FindBy(xpath = "//td[5]//div[@class='enable-switch ']/label")
+    @FindBy(xpath = "//td[8]//div[contains(@class,'enable-switch')]/label")
     private WebElementFacade Clienttoggle_btn;
 
-    @FindBy(xpath = "(//div[@role='dialog' and not(@aria-hidden='true')]//button[normalize-space()='Yes'])[1]")
+    @FindBy(xpath = "//div[@role='dialog']//button[normalize-space()='Yes']")
     private WebElementFacade confirmation_popup_yes;
-    @FindBy(xpath = "//input[@placeholder='Select Doc Type']")
+    
+    @FindBy(xpath = "//div[@data-testid='doc-type-select']//input")
     private WebElementFacade doctype_filter;
     @FindBy(xpath = "//button[@title='Clear']")
     private WebElementFacade Clear_button;
@@ -118,6 +119,29 @@ public class OrgManagementUpdatePageObject extends PageObject {
 
     @FindBy(xpath = "//div[@role='presentation']")
     private WebElementFacade dropDownList;
+
+    public void Selectdoctype(String docType) {
+        try {
+            doctype_filter.waitUntilVisible().clear();
+            withAction().moveToElement(doctype_filter).click()
+                .pause(Duration.ofSeconds(1))
+                .sendKeys(docType)
+                .build().perform();
+            act.pause(Duration.ofSeconds(1)).build().perform();
+            
+            String dynamicXpath = "//li[contains(normalize-space(),'" + docType + "')]";
+            WebElementFacade option = find(By.xpath(dynamicXpath));
+            if (option.isPresent()) {
+                evaluateJavascript("arguments[0].click();", option);
+            } else {
+                doctype_filter.sendKeys(Keys.ARROW_DOWN, Keys.ENTER);
+            }
+            act.pause(Duration.ofSeconds(2)).build().perform();
+        } catch (Exception e) {
+            log.error("Not able to select doc type on update screen: " + docType + " - " + e);
+            Assert.fail();
+        }
+    }
 
     public void checkifonupdatescreen() {
         try {
@@ -325,14 +349,21 @@ public class OrgManagementUpdatePageObject extends PageObject {
                 skipFirst = false;
                 continue;
             }
+            doctype_filter.waitUntilVisible().clear();
             withAction().moveToElement(doctype_filter).click()
                     .pause(Duration.ofSeconds(1))
                     .sendKeys(item)
                     .build().perform();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            Assert.assertTrue("Dropdown list did not appear for: " + item, dropDownList.isVisible());
-            String dynamicXpath = "//li[contains(.,'" + item + "')]";
-            getDriver().findElement(By.xpath(dynamicXpath)).click();
+            
+            String dynamicXpath = "//li[contains(normalize-space(),'" + item + "')]";
+            WebElementFacade option = find(By.xpath(dynamicXpath));
+            if (option.isPresent()) {
+                evaluateJavascript("arguments[0].click();", option);
+            } else {
+                doctype_filter.sendKeys(Keys.ARROW_DOWN, Keys.ENTER);
+            }
+            act.pause(Duration.ofSeconds(2)).build().perform();
         }
     }
 
@@ -346,7 +377,7 @@ public class OrgManagementUpdatePageObject extends PageObject {
                 case "PB":
                     PBtoggle_btn.waitUntilVisible();
                     act.moveToElement(PBtoggle_btn).build().perform();
-                    if (PBtoggle_btn.getText() == "Lite") {
+                    if (PBtoggle_btn.getText().trim().equalsIgnoreCase("Lite")) {
                         PBtoggle_btn.click();
                         clicksubmit_btn();
                         break;
@@ -356,7 +387,7 @@ public class OrgManagementUpdatePageObject extends PageObject {
                 case "EB":
                     EBtoggle_btn.waitUntilVisible();
                     act.moveToElement(EBtoggle_btn).build().perform();
-                    if (EBtoggle_btn.getText() == "Lite") {
+                    if (EBtoggle_btn.getText().trim().equalsIgnoreCase("Lite")) {
                         EBtoggle_btn.click();
                         clicksubmit_btn();
                         break;
@@ -366,7 +397,7 @@ public class OrgManagementUpdatePageObject extends PageObject {
                 case "Client":
                     Clienttoggle_btn.waitUntilVisible();
                     act.moveToElement(Clienttoggle_btn).build().perform();
-                    if (Clienttoggle_btn.getText() == "Lite") {
+                    if (Clienttoggle_btn.getText().trim().equalsIgnoreCase("Lite")) {
                         Clienttoggle_btn.click();
                         clicksubmit_btn();
                         break;

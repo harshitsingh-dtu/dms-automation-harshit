@@ -87,7 +87,7 @@ Feature: Validation of User Management Edit Details Screen Elements
       |OSTTRA INDIA SERVICES PRIVATE LIMITED  | Active | 4W Org View Only |
     And User will search for the User
       | User       |
-      | jack.jeffreys.1@osttra.com |
+      |jack.jeffreys.1@osttra.com|
     And User will reach on the Edit Details screen
     Then User is able to see role mapping dropdown
     And User is able to remove a role

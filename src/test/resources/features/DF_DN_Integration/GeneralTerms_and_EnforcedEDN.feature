@@ -1,4 +1,5 @@
 @DF_DNIntegration @Regression
+ @GeneralTerms_and_EnforcedEDN
 @US=DMGS-3326 @US=DMGS-3303
 
 Feature: Impact on In-Approval/Enforced EDN when DF changes

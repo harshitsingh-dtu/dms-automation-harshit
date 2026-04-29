@@ -130,7 +130,7 @@ public class ApprovalgroupPageObject extends PageObject {
     private List<WebElementFacade> AG_History_RowCount;
     @FindBy(xpath = "//*[local-name()='svg' and @class='toggle-icon']")
     private WebElementFacade AG_TrackDropDown;
-    @FindBy(xpath = "//input[@placeholder='Select Deleted Status']")
+    @FindBy(xpath = "//input[translate(@placeholder, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = 'select status']")
     private WebElementFacade DeletedStatusDropDown;
     @FindBy(xpath = "//table[contains(@class, 'csm_standard_table')]//tbody/tr")
     private List<WebElementFacade> tableRows;
@@ -204,8 +204,9 @@ public class ApprovalgroupPageObject extends PageObject {
 
     public void checkandclickupdatebtn() {
         try {
-            update_btn.waitUntilClickable();
-            update_btn.click();
+            update_btn.withTimeoutOf(Duration.ofSeconds(15)).waitUntilPresent();
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", update_btn);
+            log.info("Update button clicked successfully using JS.");
         } catch (Exception e) {
             log.error("Unable to reach the update screen" + e);
             Assert.fail();
@@ -247,8 +248,9 @@ public class ApprovalgroupPageObject extends PageObject {
 
     public Boolean check4wayOrgTypeDropDownValues() {
         act.pause(Duration.ofSeconds(3)).build().perform();
-        DocType_DropDown.clear();
         DocType_DropDown.click();
+        DocType_DropDown.sendKeys(Keys.DELETE);
+        act.pause(Duration.ofSeconds(1)).build().perform();
         DocType_DropDown.type("4 Way").sendKeys(Keys.ARROW_DOWN, Keys.ENTER);
         act.pause(Duration.ofSeconds(1)).build().perform();
         OrgType_DropDown.click();
@@ -268,7 +270,6 @@ public class ApprovalgroupPageObject extends PageObject {
 
     public Boolean checkDNOrgTypeDropDownValues() {
         act.pause(Duration.ofSeconds(3)).build().perform();
-        DocType_DropDown.clear();
         DocType_DropDown.click();
         DocType_DropDown.sendKeys(Keys.DELETE);
         DocType_DropDown.type("DN").sendKeys(Keys.ARROW_DOWN, Keys.ENTER);
