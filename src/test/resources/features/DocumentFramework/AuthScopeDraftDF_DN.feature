@@ -8,8 +8,8 @@ Scenario: Verify select all is available in Product Family options for authorisa
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name           |value                                    |
-      |PB Legal Entity Name  |OSTTRA INDIA SERVICES PRIVATE LIMITED    |
-      |EB Legal Entity Name  |ABC ARBITRAGE                            |
+      |PB Name  |OSTTRA INDIA SERVICES PRIVATE LIMITED    |
+      |EB Name  |ABC ARBITRAGE                            |
     And user clicks on Document Edit icon
   And User will select acting as LEIs for edit
     | Acting as            |
@@ -55,8 +55,8 @@ Scenario: Verify select all is available in Product Family options for authorisa
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name           |value                                    |
-      |PB Legal Entity Name  |OSTTRA INDIA SERVICES PRIVATE LIMITED    |
-      |EB Legal Entity Name  |ABC ARBITRAGE                            |
+      |PB Name  |OSTTRA INDIA SERVICES PRIVATE LIMITED    |
+      |EB Name  |ABC ARBITRAGE                            |
     And user clicks on Document Edit icon
     And User clicks on Auth Scope Tab
     Then User deletes all the auth Lines
@@ -201,8 +201,8 @@ Scenario: Removing added lines from EDN
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name           |value                                    |
-      |PB Legal Entity Name  |OSTTRA INDIA SERVICES PRIVATE LIMITED    |
-      |EB Legal Entity Name  |ABC ARBITRAGE                            |
+      |PB Name  |OSTTRA INDIA SERVICES PRIVATE LIMITED    |
+      |EB Name  |ABC ARBITRAGE                            |
     And user clicks on Document Edit icon
     And User clicks on Auth Scope Tab
     Then User deletes all the auth Lines
@@ -216,8 +216,8 @@ Scenario: Removing added lines from EDN
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name           |value                                    |
-      |PB Legal Entity Name  |OSTTRA INDIA SERVICES PRIVATE LIMITED    |
-      |EB Legal Entity Name  |ABC ARBITRAGE                            |
+      |PB Name  |OSTTRA INDIA SERVICES PRIVATE LIMITED    |
+      |EB Name  |ABC ARBITRAGE                            |
     And user clicks on Document Edit icon
     And User clicks on Auth Scope Tab
     * User will select all the visible Auth Product Groups

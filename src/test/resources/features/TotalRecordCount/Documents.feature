@@ -1,4 +1,4 @@
-@Regression @Documents @Fixed
+@Regression @Documents
 @TotalRecordCount
 Feature: Validation of Total Record Count for Document Dashboard
 

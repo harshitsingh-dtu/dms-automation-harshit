@@ -96,8 +96,8 @@ Feature: Workflow for Create and Cancel Document FrameWork
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name          |value                |
-      |PB Legal Entity Name |3G Fund, L.P.        |
-      |EB Legal Entity Name |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |PB Name |3G Fund, L.P.        |
+      |EB Name |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |Lifecycle status     |In-Approval          |
     And User click on Cancel icon and select yes
     And user will clear the filter for following column
@@ -106,7 +106,7 @@ Feature: Workflow for Create and Cancel Document FrameWork
     And User refreshes the browser
     And user will select Column Values on Document Framework screen
       |Column Name         |value                                 |
-      |PB Legal Entity Name|3G Fund, L.P.                         |
-      |EB Legal Entity Name|OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |PB Name|3G Fund, L.P.                         |
+      |EB Name|OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |Lifecycle status    |Cancelled                             |
     Then User validates the Approval Workflow for DN in the preview on DF listing screen

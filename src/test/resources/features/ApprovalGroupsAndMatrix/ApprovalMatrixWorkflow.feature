@@ -1,5 +1,5 @@
 @ApprovalMatrixWorkflow @Regression
-@ApprovalMatrix @Fixed
+@ApprovalMatrix
 
 Feature: Validation workflows for Approval matrix listing page
 
@@ -43,7 +43,7 @@ Feature: Validation workflows for Approval matrix listing page
     Then User validates the select org type dropdown values
 
 # Failing due to bug DMGS-8697
-  @TC-1665 @ignored
+  @TC-1665 @ignore
   Scenario: Validate org type dropdown data when doc type- DN
     Given User is on the create approval matrix screen
     Then user validates and fills the organization filter,LEI filter,org type filter,doc type filter on create approval matrix screen

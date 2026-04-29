@@ -1,4 +1,4 @@
-@Regression @ApprovalAgreement @Fixed
+@Regression @ApprovalAgreement
 @US=DMGS-3215 @US=DMGS-3217 @US=DMGS-3218 @US=DMGS-4955 @US=DMGS-5665
 
 Feature: Validating Approval Agreements Screens and Functionality

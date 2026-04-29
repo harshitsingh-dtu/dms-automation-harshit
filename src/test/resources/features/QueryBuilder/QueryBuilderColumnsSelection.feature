@@ -1,4 +1,4 @@
-@QueryBuilder @QueryBuilderColumnsSelection @Fixed
+@QueryBuilder @QueryBuilderColumnsSelection
 @Regression
 
 Feature: Workflow for Query Builder Columns Selection

@@ -1,5 +1,5 @@
 @AuthScopeValidates @DF_DNIntegration @Regression
-@Fixed
+
 @US=DMGS-3207 @US=DMGS-3303 @US=DMGS-3213 @US=DMGS-3806
 
 Feature: Edit/Copy/Delete Auth Lines in an EDN

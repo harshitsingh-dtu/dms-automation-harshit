@@ -1,5 +1,5 @@
 @DF_DNIntegration @Regression
-@Fixed @Limit_AuthScope_with_In_Approval_EDN
+ @Limit_AuthScope_with_In_Approval_EDN
 @US=DMGS-3806 @US=DMGS-3815
 
 Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where EDN is in In-Approval state

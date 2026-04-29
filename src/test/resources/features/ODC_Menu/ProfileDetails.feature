@@ -1,6 +1,6 @@
 @Regression
 @userprofile
-@Fixed
+
 @US=DMGS-4553 @US=DMGS-3974
 Feature: Validation of Profile Details features/functionality
 

@@ -19,6 +19,7 @@
       <webdriver.base.url></webdriver.base.url>
       <username></username>
       <password></password>
+      <cucumber.filter.tags></cucumber.filter.tags>
     </properties>
   <dependencies>
     <dependency>
@@ -201,6 +202,7 @@
           <reuseForks>false</reuseForks>
           <systemPropertyVariables>
             <webdriver.base.url>${webdriver.base.url}</webdriver.base.url>
+            <cucumber.filter.tags>${cucumber.filter.tags}</cucumber.filter.tags>
           </systemPropertyVariables>
 <!--          <parallel>classes</parallel>-->
 <!--          <parallel>methods</parallel>-->

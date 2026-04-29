@@ -25,13 +25,13 @@ Scenario: Verify use of 'Update' action for renaming
         |Group name updated successfully.|
 
 #    Failing due to bug
-#@TC-02
-#Scenario: Verify An 'Ok' advisory message appears: "All existing Approval Matrices that use this Approval Group will have their name updated automatically."
-#    Given User is on Approval group screen
-#    When User validates the search field
-#    When User searches for Approval group name in the search bar and validates
-#        |group name|
-#        |Automation_AG_empty_test_|
+@TC-02 @ignore
+Scenario: Verify An 'Ok' advisory message appears: "All existing Approval Matrices that use this Approval Group will have their name updated automatically."
+    Given User is on Approval group screen
+    When User validates the search field
+    When User searches for Approval group name in the search bar and validates
+        |group name|
+        |Automation_AG_empty_test_|
 
 @TC-03 @TC-12
 Scenario: Verify the name update in Approval Matrix

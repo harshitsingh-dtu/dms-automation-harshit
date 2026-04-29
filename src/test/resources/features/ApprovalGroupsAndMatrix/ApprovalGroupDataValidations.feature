@@ -1,5 +1,5 @@
 @ApprovalGroupDataValidations @Regression
-@ApprovalGroup @Fixed
+@ApprovalGroup
 
 Feature: Approval group data validations through creation journey
 

@@ -336,28 +336,43 @@ public class DocumentFrameworkPageObject extends PageObject {
     @FindBy(xpath = "//tr//th[1]")
     private WebElementFacade FirstPosition_Column;
 
-
-
     public void filterAndSelectColumnValues_DF(DataTable table) {
         withAction().pause(Duration.ofSeconds(6)).build().perform();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> dataTable_map : data) {
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
             String columnName = dataTable.get("Column Name");
-            
+
             log.info("Filtering column: " + columnName);
-            
-            // Wait for the specific column header to be present in DOM
-            WebElementFacade filterOnListingScreen = find(By.xpath("//th[descendant::span[normalize-space()='" + columnName + "']]//input"));
+
+            String xpath;
+            // Dynamically build XPath if the column is PB (or EB/Client) to handle variations
+            // like "PB-1 name", "PB legal name", "PB lei name", etc.
+            if (columnName.toLowerCase().contains("pb") || columnName.toLowerCase().contains("eb") || columnName.toLowerCase().contains("client")) {
+                String[] nameParts = columnName.split(" ");
+                StringBuilder conditions = new StringBuilder();
+                for (String part : nameParts) {
+                    if (part.trim().isEmpty()) continue;
+                    if (conditions.length() > 0) conditions.append(" and ");
+                    conditions.append("contains(translate(normalize-space(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '")
+                            .append(part.toLowerCase()).append("')");
+                }
+                xpath = "//th[descendant::span[" + conditions.toString() + "]]//input";
+            } else {
+                xpath = "//th[descendant::span[normalize-space()='" + columnName + "']]//input";
+            }
+
+            WebElementFacade filterOnListingScreen = find(By.xpath(xpath));
             filterOnListingScreen.waitUntilPresent();
-            
-            // Scroll it into view (crucial for horizontal scrolling grids)
+
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            
+
             filterOnListingScreen.waitUntilClickable().click();
             filterOnListingScreen.clear();
-            if (dataTable.get("Column Name").contains("PB") || dataTable.get("Column Name").contains("EB") || dataTable.get("Column Name").contains("Client")) {
+
+            String columnNameUpper = columnName.toUpperCase();
+            if (columnNameUpper.contains("PB") || columnNameUpper.contains("EB") || columnNameUpper.contains("CLIENT")) {
                 if (dataTable.get("value").trim().equalsIgnoreCase("A1 Fund SPC")) {
                     withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
                 } else {
@@ -369,6 +384,7 @@ public class DocumentFrameworkPageObject extends PageObject {
             } else {
                 withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
             }
+
             withAction().pause(Duration.ofSeconds(3)).build().perform();
             withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
         }
