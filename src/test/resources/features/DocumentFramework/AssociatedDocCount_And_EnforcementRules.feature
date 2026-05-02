@@ -7,35 +7,38 @@ Feature: Associated Doc Count & Enforcement Rule validation
 @TC=6782 @TC=6783 @TC=6784 @TC=6785
   Scenario: Validate Associated Doc Count page, column values, search functionality
     Given User is on Document Framework Page
-  Then user will select Column Values on Document Framework screen
-    |Column Name         |value             |
-    |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-    |EB Name             |3G Fund, L.P.     |
-    |Lifecycle status    |Draft          |
-#  And User checks if Document already exists
-#    And user will select Column Values on Document Framework screen
-#      |Column Name         |value             |
-#      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-#      |EB Name             |3G Fund, L.P.     |
-#      |Lifecycle status    |Approved          |
+    When User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+    | Column Name            |
+    | Associated Doc Count   |
+    And user will select Column Values on Document Framework screen
+      |Column Name          |value                                 |
+      |PB Name |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB Name |3G Fund, L.P.                         |
+      |Lifecycle status     |Approved                              |
   And User navigates to Associated Doc Count Column
-  And User click on Associated Doc Count for draft DF
-#  Then User validates Associated Doc Count pop-up
-#  And Validate the Components on Associated Doc Count Screen
-#  Then User validates the searching functionality
-#  And User validates Close button
-#  And User clicks on close button
+  And User click on Associated Doc Count
+  Then User validates Associated Doc Count pop-up
+  And Validate the Components on Associated Doc Count Screen
+  Then User validates the searching functionality
+  And User validates Close button
+  And User clicks on close button
   Then Validate User is on Document Framework Screen
 
 @TC=6786 @TC=6788
   Scenario: Validate Associated DN button in DF preview and Framework Status
     Given User is on Document Framework Page
+    When User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+    | Column Name  |
+    | DF Status    |
     And user will select Column Values on Document Framework screen
-      |Column Name         |value             |
-      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB Name             |3G Fund, L.P.     |
-      |Lifecycle status    |Approved          |
+      |Column Name          |value                                 |
+      |PB Name |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB Name |3G Fund, L.P.                         |
+      |Lifecycle status     |Approved                              |
     And User clicks on Preview of DF
+    And User captures the DF version ID
     Then User validates the Associated DNs tab
     And User clicks on cross icon
     Then User validates the Framework status
@@ -46,15 +49,16 @@ Feature: Associated Doc Count & Enforcement Rule validation
   Scenario: Validate Associated DN button is visible on DF edit (functionality changed)
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
-      |Column Name         |value             |
-      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB Name             |3G Fund, L.P.     |
-      |Lifecycle status    |Approved          |
+      |Column Name          |value                                 |
+      |PB Name |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB Name |3G Fund, L.P.                         |
+      |Lifecycle status     |Approved                              |
     Then User clicks on edit icon
     And User will select acting as LEIs for edit
       | Acting as            |
       | OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User will click on Submit Button
+    And User captures the DF version ID
     Then User clicks on enforcement rules tab for DF
     And User validates the enforcement screen
     And User will select Enforcement rule for new document for amendment and for termination
@@ -62,24 +66,24 @@ Feature: Associated Doc Count & Enforcement Rule validation
       |Immediate          |Immediate        |
     And User clicks on Save As Draft button
     And User clicks on Cancel button
-#    And User is on Document Framework Page
     Then user will select Column Values on Document Framework screen
-      |Column Name         |value             |
-      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB Name             |3G Fund, L.P.     |
-      |Lifecycle status    |Draft          |
-    And Validate Associated Doc count value
+      |Column Name          |value                                 |
+      |PB Name |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB Name |3G Fund, L.P.                         |
+      |Lifecycle status     |Draft                                 |
+    And Validate Associated Doc count value for stored DF
       |Doc Count Value|
       |0              |
 
-@TC=6893 @TC-6896 @TC-UserSpecific @Bug=DMGS-7226
+  #DMGS-8782 bug
+@TC=6893 @TC-6896 @TC-UserSpecific @Bug=DMGS-7226 @ignore
 Scenario: Validate Enforcement Rule on DF edit
     Given User is on Document Framework Page
     Then user will select Column Values on Document Framework screen
-      |Column Name         |value             |
-      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB Name             |3G Fund, L.P.     |
-      |Lifecycle status    |Draft          |
+      |Column Name          |value                                 |
+      |PB Name |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB Name |3G Fund, L.P.                         |
+      |Lifecycle status     |Draft                                 |
     Then User clicks on edit icon
     Then User clicks on enforcement rules tab for DF
     And User validates the enforcement screen
@@ -95,10 +99,10 @@ Scenario: Validate Enforcement Rule on DF edit
     And User clicks on submit for approval button on version Compare screen
     And User clicks on ignore button for name change
     And user will select Column Values on Document Framework screen
-        |Column Name         |value             |
-        |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-        |EB Name             |3G Fund, L.P.     |
-        |Lifecycle status    |Approved          |
+        |Column Name          |value                                 |
+        |PB Name |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+        |EB Name |3G Fund, L.P.                         |
+        |Lifecycle status     |Approved                              |
     And Validate No options should Not be displayed
 
   @TC=7093

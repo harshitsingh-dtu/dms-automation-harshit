@@ -1,6 +1,7 @@
 package stepDefinations.QueryBuilderStep;
 
 import PageObjects.QueryBuilder.QueryBuilderColumnsPageObject;
+import PageObjects.UserManagement.UserManagementEditDetailsPageObject;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
@@ -12,11 +13,12 @@ import org.openqa.selenium.By;
 
 import java.time.Duration;
 import java.util.List;
-
+import java.util.Map;
 
 
 public class QueryBuilderColumnsStep extends PageObject {
     QueryBuilderColumnsPageObject queryBuilderColumnsPageObject;
+    UserManagementEditDetailsPageObject userManagementEditDetailsPageObject;
     @When("User clicks on Column Selection button")
     public void user_is_able_to_select_columns_selections() {
         WebElementFacade columnsBtn = queryBuilderColumnsPageObject.getColumnsSelection_btn();
@@ -41,6 +43,29 @@ public class QueryBuilderColumnsStep extends PageObject {
     public void user_will_select_LEIsfor_the_filter(DataTable columns){
         queryBuilderColumnsPageObject.verifyColumn(columns);
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", queryBuilderColumnsPageObject.getDocumentTitle());
+    }
+
+    @And("user will select Column Values on Document Dashboard listing screen")
+    public void user_will_select_LEIsfor_the_filteron_DocDashboard(DataTable columns){
+//        getJavascriptExecutorFacade().executeScript("window.scrollTo(0, window.scrollY);");
+        queryBuilderColumnsPageObject.verifyColumnNew(columns);
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", queryBuilderColumnsPageObject.getDocumentTitle());
+    }
+
+    @Then("Verify the user can view and download documents for all organizations")
+    public void verifyViewAndDownload(List<Map<String, String>> orgTable) {
+        queryBuilderColumnsPageObject.verifyViewAndDownloadForOrganisations(orgTable);
+    }
+
+    @And("User is able to select Doc type from Doc type dropdown")
+    public void userSelectsDocType(List<Map<String, String>> docTypeTable) {
+        userManagementEditDetailsPageObject.selectDocTypeFromDropdown(docTypeTable);
+    }
+
+    @And("User configures Document Mapping details")
+    public void userConfiguresMapping(List<Map<String, String>> mappingData) {
+        // This calls the method we created in UserManagementEditDetailsPageObject
+        queryBuilderColumnsPageObject.configureUserMappings(mappingData);
     }
 
     @And("user will select Column Values Again on Document listing screen")

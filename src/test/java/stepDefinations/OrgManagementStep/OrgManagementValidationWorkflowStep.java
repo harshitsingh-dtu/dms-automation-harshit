@@ -1,6 +1,7 @@
 package stepDefinations.OrgManagementStep;
 
 import PageObjects.OrgManagement.OrgManagementPageObject;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -22,9 +23,26 @@ public class OrgManagementValidationWorkflowStep extends PageObject {
         orgManagementPageObject.navigateToOrganizationScreen();
         Assert.assertTrue(orgManagementPageObject.getOrganization_text().getText().trim().equalsIgnoreCase("Organisations"));
     }
+
+    @Then("^User navigates to the Organisation Management screen$")
+    public void user_navigates_to_the_organisation_management_screen() {
+        orgManagementPageObject.navigateToOrganizationManagement();
+        Assert.assertTrue(orgManagementPageObject.getOrganization_text().withTimeoutOf(Duration.ofSeconds(10)).getText().trim().equalsIgnoreCase("Organisations"));
+    }
+
     @Then("^User searches the Organisation$")
     public void the_search_results_should_appear_by_typing_2_characters(List<String> search_lei)  {
         orgManagementPageObject.typeInPredictiveSearchBar(search_lei);
+    }
+
+//    @Then("^User searches and updates the status for the following Organisations$")
+//    public void user_searches_and_updates_status(DataTable orgTable) {
+//        orgManagementPageObject.searchAndUpdateOrganisationStatus(orgTable);
+//    }
+
+    @Then("^User toggles PB status to Lite and then resets to Online for the following Organisations$")
+    public void user_toggles_status_to_lite_and_resets(DataTable orgTable) {
+        orgManagementPageObject.searchAndUpdateOrgStatusToLiteAndReset(orgTable);
     }
 
 

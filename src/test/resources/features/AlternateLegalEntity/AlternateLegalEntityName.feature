@@ -1,4 +1,4 @@
-@Regression @AlternateLegalEntityName @Fixed
+@Regression @AlternateLegalEntityName
 @US=DMGS-3773
 
 Feature: Validating AlternateLegalEntityName screen and Functionality
@@ -91,10 +91,10 @@ Scenario: Validate all the approval agreement Screen Elements
     Then User clicks on Column Selection button
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
       | Column Name                |
-      | PB Legal Entity Name       |
+      | PB Name       |
     And user will select Column Values on Document Framework screen
       |Column Name         |value         |
-      |PB Legal Entity Name|Testing LEI   |
+      |PB Name|Testing LEI   |
     And User validates the updated name is coming on DashboardFilters
       |Testing LEI|
     Then User is on Document Page

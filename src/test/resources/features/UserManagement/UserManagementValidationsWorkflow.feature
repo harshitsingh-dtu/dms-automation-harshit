@@ -1,4 +1,4 @@
-@Regression @UserManagement @Fixed
+@Regression @UserManagement
 @UserManagementValidationsWorkflow @US=DMGS-4553 @US=DMGS-3920 @US=DMGS-4347
 Feature: User Management validation workflows for listing screen
 

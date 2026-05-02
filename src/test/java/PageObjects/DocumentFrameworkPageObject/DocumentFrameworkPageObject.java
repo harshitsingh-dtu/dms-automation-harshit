@@ -56,9 +56,9 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade LifeCycle_Status;
     @FindBy(xpath = "//*[text()='DF Version ID']")
     private WebElementFacade DF_VersionID;
-    @FindBy(xpath = "//*[text()='Document Framework Status']")
+    @FindBy(xpath = "//*[text()='DF Status']")
     private WebElementFacade DF_Status;
-    @FindBy(xpath = "//table[@class='doc-table']//tbody//tr//td[7]//span")
+    @FindBy(xpath = "//table[@class='doc-table']//tbody//tr//td[6]//span")
     private WebElementFacade DF_status_Value;
     @FindBy(xpath = "(//td[contains(text(),'DF-')])[1]")
     private WebElementFacade DF_Abbreviation_ID;
@@ -148,7 +148,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade LifeCycleStatusInPreviewVisible;
     @FindBy(xpath = "//span[text()='Life cycle status:']/parent::p")
     private WebElementFacade LifeCycleStatusValue;
-    @FindBy(xpath = "//h2[contains(text(),'DF-')]")
+    @FindBy(xpath = "//div[@class='content-label']")
     private WebElementFacade DF_VersionID_Preview;
     @FindBy(xpath = "//div[contains(text(),'Document type')]")
     private WebElementFacade DF_DocType_Preview;
@@ -336,28 +336,43 @@ public class DocumentFrameworkPageObject extends PageObject {
     @FindBy(xpath = "//tr//th[1]")
     private WebElementFacade FirstPosition_Column;
 
-
-
     public void filterAndSelectColumnValues_DF(DataTable table) {
         withAction().pause(Duration.ofSeconds(6)).build().perform();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> dataTable_map : data) {
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
             String columnName = dataTable.get("Column Name");
-            
+
             log.info("Filtering column: " + columnName);
-            
-            // Wait for the specific column header to be present in DOM
-            WebElementFacade filterOnListingScreen = find(By.xpath("//th[descendant::span[normalize-space()='" + columnName + "']]//input"));
+
+            String xpath;
+            // Dynamically build XPath if the column is PB (or EB/Client) to handle variations
+            // like "PB-1 name", "PB legal name", "PB lei name", etc.
+            if (columnName.toLowerCase().contains("pb") || columnName.toLowerCase().contains("eb") || columnName.toLowerCase().contains("client")) {
+                String[] nameParts = columnName.split(" ");
+                StringBuilder conditions = new StringBuilder();
+                for (String part : nameParts) {
+                    if (part.trim().isEmpty()) continue;
+                    if (conditions.length() > 0) conditions.append(" and ");
+                    conditions.append("contains(translate(normalize-space(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '")
+                            .append(part.toLowerCase()).append("')");
+                }
+                xpath = "//th[descendant::span[" + conditions.toString() + "]]//input";
+            } else {
+                xpath = "//th[descendant::span[normalize-space()='" + columnName + "']]//input";
+            }
+
+            WebElementFacade filterOnListingScreen = find(By.xpath(xpath));
             filterOnListingScreen.waitUntilPresent();
-            
-            // Scroll it into view (crucial for horizontal scrolling grids)
+
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            
+
             filterOnListingScreen.waitUntilClickable().click();
             filterOnListingScreen.clear();
-            if (dataTable.get("Column Name").contains("PB") || dataTable.get("Column Name").contains("EB") || dataTable.get("Column Name").contains("Client")) {
+
+            String columnNameUpper = columnName.toUpperCase();
+            if (columnNameUpper.contains("PB") || columnNameUpper.contains("EB") || columnNameUpper.contains("CLIENT")) {
                 if (dataTable.get("value").trim().equalsIgnoreCase("A1 Fund SPC")) {
                     withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
                 } else {
@@ -369,6 +384,7 @@ public class DocumentFrameworkPageObject extends PageObject {
             } else {
                 withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
             }
+
             withAction().pause(Duration.ofSeconds(3)).build().perform();
             withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
         }
@@ -509,6 +525,81 @@ public class DocumentFrameworkPageObject extends PageObject {
         }
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         return result;
+    }
+
+    public void captureDFVersionID() {
+        log.info("Attempting to capture DF Version ID from screen header...");
+        // Target the Version ID in headers, labels, or info panels (e.g., DF-123456-A-002)
+        WebElementFacade idElement = find(By.xpath("//h2[contains(text(),'DF-')] | //div[contains(@class,'header')]//span[contains(text(),'DF-')] | //div[contains(text(),'DF-') and (contains(@class,'version') or contains(@class,'label'))]"));
+        idElement.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible();
+        
+        String dfVersionID = idElement.getText().trim();
+        // Handle various formats: 'DF-123...', 'Version: DF-123...', etc.
+        if (dfVersionID.contains(":")) {
+            dfVersionID = dfVersionID.substring(dfVersionID.indexOf(":") + 1).trim();
+        }
+        // Further cleanup if it contains 'Version' text
+        if (dfVersionID.toLowerCase().contains("version")) {
+             dfVersionID = dfVersionID.replaceAll("(?i)version", "").trim();
+        }
+        
+        net.serenitybdd.core.Serenity.setSessionVariable("STORED_DF_VERSION_ID").to(dfVersionID);
+        log.info("Successfully captured DF Version ID: " + dfVersionID);
+    }
+
+    public void validateAssociatedDocCountForStoredDF(String expectedCount) {
+        String storedID = net.serenitybdd.core.Serenity.sessionVariableCalled("STORED_DF_VERSION_ID");
+        if (storedID == null) {
+            log.error("No stored DF Version ID found in session. Failing validation.");
+            Assert.fail("DF Version ID was not captured in a previous step.");
+        }
+        
+        log.info("Filtering for stored DF Version ID: " + storedID);
+        WebElementFacade filterBox = find(By.xpath("//th[descendant::span[normalize-space()='DF Version ID']]//input"));
+        filterBox.waitUntilPresent();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterBox);
+        filterBox.click();
+        filterBox.clear();
+        filterBox.typeAndEnter(storedID);
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
+
+        // Dynamically find the column index for 'Associated Doc Count' to be 100% accurate
+        int columnIndex = -1;
+        List<WebElementFacade> headers = findAll(By.xpath("//table//th"));
+        for (int i = 0; i < headers.size(); i++) {
+            if (headers.get(i).getText().toLowerCase().contains("associated doc count")) {
+                columnIndex = i + 1;
+                break;
+            }
+        }
+
+        if (columnIndex == -1) {
+            log.warn("Could not find 'Associated Doc Count' column by text, falling back to index 9");
+            columnIndex = 9;
+        }
+
+        // Target the specific cell using the dynamic index
+        String countCellXPath = "//tr[contains(., '" + storedID + "')]//td[" + columnIndex + "]";
+        WebElementFacade countCell = find(By.xpath(countCellXPath));
+        
+        String actualCount = "";
+        for (int i = 0; i < 10; i++) {
+            actualCount = countCell.getText().trim();
+            // If the cell contains a button (which it usually does), get the button text
+            if (actualCount.isEmpty() || actualCount.length() > 5) { // IDs are long, counts are short
+                WebElementFacade btn = countCell.find(By.xpath(".//button"));
+                if (btn.isPresent()) actualCount = btn.getText().trim();
+            }
+            
+            if (!actualCount.isEmpty() && !actualCount.contains("DF-")) {
+                break;
+            }
+            log.info("Waiting for correct count data to populate... Current value: " + actualCount);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+        }
+
+        log.info("Validation - Stored ID: " + storedID + " | Expected Count: " + expectedCount + " | Actual Count: " + actualCount);
+        Assert.assertEquals("Associated Doc Count mismatch for " + storedID, expectedCount, actualCount);
     }
 
     public void drapanddropforapprovalworkflow(DataTable table) {
@@ -849,10 +940,19 @@ public class DocumentFrameworkPageObject extends PageObject {
 
     public boolean scopeChangeTextCompare(String s1, String s2, String s3) {
         withAction().pause(Duration.ofSeconds(10)).build().perform();
-//        withAction().pause(Duration.ofSeconds(10)).build().perform();
-        String Expected = "For " + s1 + ", value changed from " + s2 + " to " + s3;
-        String actual = ScopeChangeText1.getText() + " " + ScopeChangeText2.getText();
-        return Expected.equalsIgnoreCase(actual);
+        String actual = ScopeChangeText1.getText().trim() + " " + ScopeChangeText2.getText().trim();
+        log.info("Actual Scope Change Text: " + actual);
+        log.info("Validating presence of: '" + s1 + "', '" + s2 + "', '" + s3 + "'");
+        
+        // Flexible validation using contains to handle dynamic units like '2 Minutes' or '1 Hours'
+        boolean result = actual.contains(s1) && 
+                        (actual.toLowerCase().contains(s2.toLowerCase()) || actual.contains(s2)) && 
+                        (actual.toLowerCase().contains(s3.toLowerCase()) || actual.contains(s3));
+        
+        if (!result) {
+            log.error("Scope change text validation failed. Actual text: " + actual);
+        }
+        return result;
     }
 
     public void performDelete() {

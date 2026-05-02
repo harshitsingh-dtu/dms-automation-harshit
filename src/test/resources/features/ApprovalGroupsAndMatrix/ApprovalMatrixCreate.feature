@@ -1,5 +1,5 @@
 @ApprovalMatrixCreate @Regression
-@ApprovalMatrix @Fixed
+@ApprovalMatrix
 
 Feature: Workflows for create screen of Approval matrix
 

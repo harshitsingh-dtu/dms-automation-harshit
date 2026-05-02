@@ -1,5 +1,5 @@
 @currencygroup @currencygroupvalidation
-@Regression @Fixed
+@Regression
 Feature: Workflow of Currency group elements Validation
 
 @TC-1340

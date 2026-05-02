@@ -1,5 +1,5 @@
 @currencygroup @CurrencygroupValidationworkflow
-@Regression @Fixed
+@Regression
 Feature: Workflow of Currency group update screen
 
   @TC=1341 @TC=6138 @TC=6844 @Sanity @test

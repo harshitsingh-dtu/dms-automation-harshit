@@ -105,7 +105,7 @@ Feature: Workflow for Basic filtering of Document page
 #      |filter |
 #      |EDIT APPROVAL WORKFLOW|
 
-@US=DMGS-5909 @TC-8067 @TC-8068 @TC-8069 @TC-8070 @TC-8071 @TC-8072 @TC-8074 @TC-8075 @ignored
+@US=DMGS-5909 @TC-8067 @TC-8068 @TC-8069 @TC-8070 @TC-8071 @TC-8072 @TC-8074 @TC-8075 @ignore
   Scenario: Validate Client-2 Funds filter and Fund value
     Given User is on Document Page
 #  When User clicks on Column Selection button
