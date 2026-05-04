@@ -12,7 +12,7 @@ Feature: Validating 4way Continually saving data when applying agreement amendme
       | 4 Way         | PB        |
     And User select the LEIs
       | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | Client 1       | 1355 STORM PARKWAY LLC                |
+      | Client 1       | 07 GALOIS                             |
       | Prime Broker 2 | Xenophon B.V.                         |
       | Client 2       | CITIGROUP INC.                        |
     Then User clicks on Next button
@@ -21,11 +21,11 @@ Feature: Validating 4way Continually saving data when applying agreement amendme
       | Client - 1       | New Document           | 1                 |
     Then User clicks on Next button
     Then User validates the message
-      |Approval Matrix Not Found for Lei Name : 1355 STORM PARKWAY LLC. |
+      |Approval Matrix Not Found for Lei Name : 07 GALOIS. |
     Then User waits for 7 seconds
     Then User clicks on Document terms tab
     Then User validates the message
-      |Approval Matrix Not Found for Lei Name : 1355 STORM PARKWAY LLC. |
+      |Approval Matrix Not Found for Lei Name : 07 GALOIS. |
     Then User waits for 5 seconds
     Then User deletes the data from approval workflow
     Then User clicks on Auth Scope Tab
@@ -69,7 +69,7 @@ Feature: Validating 4way Continually saving data when applying agreement amendme
     And user will select Column Values on Document listing screen
       | Column Name                | value                                 |
       | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | Client-1 Legal Entity Name | 1355 STORM PARKWAY LLC                |
+      | Client-1 Legal Entity Name | 07 GALOIS                             |
       | PB-2 Legal Entity Name     | Xenophon B.V.                         |
       | Client-2 Legal Entity Name | CITIGROUP INC.                        |
       | Document Status            | Draft                                 |
@@ -128,7 +128,7 @@ Feature: Validating 4way Continually saving data when applying agreement amendme
     And user will select Column Values on Document listing screen
       | Column Name                | value                                 |
       | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | Client-1 Legal Entity Name | 1355 STORM PARKWAY LLC                |
+      | Client-1 Legal Entity Name | 07 GALOIS                             |
       | PB-2 Legal Entity Name     | Xenophon B.V.                         |
       | Client-2 Legal Entity Name | CITIGROUP INC.                        |
       | Document Status            | Draft                                 |
@@ -246,7 +246,7 @@ Feature: Validating 4way Continually saving data when applying agreement amendme
     And user will select Column Values on Document listing screen
       | Column Name                | value                                 |
       | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | Client-1 Legal Entity Name | 1355 STORM PARKWAY LLC                |
+      | Client-1 Legal Entity Name | 07 GALOIS                             |
       | PB-2 Legal Entity Name     | Xenophon B.V.                         |
       | Client-2 Legal Entity Name | CITIGROUP INC.                        |
       | Document Status            | Draft                                 |

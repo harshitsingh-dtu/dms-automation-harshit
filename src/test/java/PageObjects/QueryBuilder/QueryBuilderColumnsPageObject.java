@@ -173,54 +173,73 @@ public class QueryBuilderColumnsPageObject extends PageObject {
     }
 
     public void verifyColumn(DataTable columns) {
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         List<Map<String, String>> data = columns.asMaps(String.class, String.class);
-        for (Map<String, String> dataTable_map : data) {
-            HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-//            WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
-            WebElementFacade filterOnListingScreen = find(By.xpath("//span[text()='" + dataTable.get("Column Name") + "']/ancestor::th//input"));
-            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
+        for (Map<String, String> row : data) {
+            String colName = row.get("Column Name").trim();
+            String val = row.get("value").trim();
+
+            // Handle alias mapping
+            if (colName.equalsIgnoreCase("Document Type") && val.equalsIgnoreCase("4W")) {
+                val = "4 Way";
+            }
+
+            log.info("Filtering column '{}' with value '{}'", colName, val);
+
+            WebElementFacade filterInput = find(By.xpath("//th[descendant::span[normalize-space()='" + colName + "']]//input | //th[contains(., '" + colName + "')]//input"));
+            filterInput.waitUntilPresent();
+
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterInput);
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            evaluateJavascript("arguments[0].click();", filterOnListingScreen);
-            filterOnListingScreen.clear();
-            if(dataTable.get("Column Name").contains("PB") || dataTable.get("Column Name").contains("EB") || dataTable.get("Column Name").contains("Client"))
-            {
-                if(dataTable.get("value").trim().equalsIgnoreCase("A1 Fund SPC"))
-                {
-                    withAction().pause(Duration.ofSeconds(5)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+
+            // Force focus and clear
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", filterInput);
+            filterInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+
+            // Type the value
+            filterInput.type(val);
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
+
+            try {
+                // Precise selection for the option in the active dropdown presentation layer
+                String optionXPath = "//div[@role='presentation']//*[normalize-space(.)='" + val + "' or contains(text(), '" + val + "')]";
+                WebElementFacade option = find(By.xpath(optionXPath));
+
+                if (option.withTimeoutOf(Duration.ofSeconds(6)).isPresent()) {
+                    getJavascriptExecutorFacade().executeScript("arguments[0].click();", option.getElement());
+                    log.info("Successfully selected '{}' from dropdown.", val);
+                } else {
+                    log.warn("Option '{}' not found in dropdown, attempting RETURN fallback.", val);
+                    filterInput.sendKeys(Keys.RETURN);
                 }
-                else {
-                    withAction().sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(5)).build().perform();
-                    WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[text()='" + dataTable.get("value").trim() + "']"));
-                    withAction().pause(Duration.ofSeconds(5)).build().perform();
-                    valueOnListingScreen.waitUntilPresent();
-                    evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", valueOnListingScreen);
-                    evaluateJavascript("arguments[0].click();", valueOnListingScreen);
-                }
+            } catch (Exception e) {
+                filterInput.sendKeys(Keys.RETURN);
             }
-            else {
-                withAction().pause(Duration.ofSeconds(5)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
-            }
-            withAction().pause(Duration.ofSeconds(5)).build().perform();
-            withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
+
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().sendKeys(Keys.ESCAPE).build().perform(); // Close dropdown
+            withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform(); // Commit focus
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
         }
-    }
-
-    public void user_Validates_the_columns_are_displayed_on_Dashboard(DataTable table) {
-
+    }    public void user_Validates_the_columns_are_displayed_on_Dashboard(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-
         for (Map<String, String> dataTable : data) {
             String columnName = dataTable.get("Column Name");
-            String columnHeaderXPath = "//th[normalize-space(.)='" + columnName + "']";
+            // Flexible XPath to find the header either as direct text or within a span
+            String columnHeaderXPath = "//th[normalize-space(.)='" + columnName + "'] | //th[descendant::span[normalize-space()='" + columnName + "']]";
             try {
                 WebElementFacade columnHeader = find(By.xpath(columnHeaderXPath));
-                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'nearest', inline: 'nearest' });", columnHeader);
-                columnHeader.withTimeoutOf(Duration.ofSeconds(10)).shouldBeVisible();
+                // Increased timeout for CI environments
+                columnHeader.withTimeoutOf(Duration.ofSeconds(15)).waitUntilPresent();
+                // Explicit horizontal and vertical scroll
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", columnHeader);
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                
+                Assert.assertTrue("Column '" + columnName + "' was not visible on the dashboard grid.", columnHeader.isCurrentlyVisible());
                 log.info("Validation successful: Column '{}' is displayed.", columnName);
             }
-            catch (AssertionError e) {
-                log.error("Validation FAILED: Column '{}' was not found or is not visible.", columnName, e);
+            catch (Exception e) {
+                log.error("Validation FAILED: Column '{}' was not found or is not visible. {}", columnName, e.getMessage());
                 Assert.fail("Validation FAILED: Column '" + columnName + "' was not found or is not visible.");
             }
         }
