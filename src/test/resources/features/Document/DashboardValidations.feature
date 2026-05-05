@@ -23,6 +23,11 @@ Feature: Validate Columns and filters on Dashboards
   @TC=6912
   Scenario: DNM MA ID,DNM MA Main ID should display for migrated EDN on DF dashboard
     Given User is on Document Framework Page
+    When User clicks on Column Selection button
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      |Column Name        |
+      |DNM MA ID          |
+      |DNM MA Main ID     |
     And User Validates the columns are displayed on Dashboard
       |Column Name        |
       |DNM MA ID          |
