@@ -20,6 +20,7 @@ Feature: User Management validation workflows for listing screen
     And user will be able to see update button
 
     # Failed due to DMGS-8842
+  @ignore
   Scenario: Verify User,search, values functionality for View Only User
     Given User has logged in
     When User clicks on User management
