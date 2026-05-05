@@ -19,6 +19,7 @@ Feature: User Management validation workflows for listing screen
     And User can see Active in Active toggle button
     And user will be able to see update button
 
+    # Failed due to DMGS-8842
   Scenario: Verify User,search, values functionality for View Only User
     Given User has logged in
     When User clicks on User management
@@ -112,8 +113,8 @@ Feature: User Management validation workflows for listing screen
       |users|
       |jack.jeffreys.1@osttra.com|
     Then User will search for LEI org type and remove it on the user management service edit screen
-      | Org LEI       |Doc Type| Org type |
-      | OSTTRA INDIA SERVICES PRIVATE LIMITED        |DN      | PB       |
+      | Org LEI                               |Doc Type| Org type |
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED |DN      | PB       |
     And user will submit the changes
     And User reaches the User Management screen
     Then User will search for the User
