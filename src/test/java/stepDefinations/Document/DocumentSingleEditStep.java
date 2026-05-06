@@ -425,7 +425,8 @@ public class DocumentSingleEditStep extends PageObject {
     }
     @Then("Click on + Add currencies")
     public void click_on_add_currencies() {
-//        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentSingleEditPageObject.getAdd_currency_button());
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(documentSingleEditPageObject.getAdd_currency_button().isVisible());
         documentSingleEditPageObject.getAdd_currency_button().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();

@@ -62,9 +62,9 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork (Uses MR @DraftDF)
       | FX          | Volatility | Variance Swap |
     And Click on + Add currencies
     And User validates the Deliverable, Non-Deliverable are displayed
-    And User searches for the currency group pair in AuthScope
+    And User selects the currency group pair in AuthScope
       |Automation_OT_CurrencyPairGroup|
-    And User searches for the currency group in AuthScope
+    And User selects the currency group in AuthScope
       |Automation_OT_currencyGroup|
     And User will search for the currency and select them
       |currency list|

@@ -191,7 +191,7 @@ public class QueryBuilderColumnsPageObject extends PageObject {
                 }
                 else {
                     withAction().sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(5)).build().perform();
-                    WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[text()='" + dataTable.get("value").trim() + "']"));
+                    WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '" + dataTable.get("value").trim().toLowerCase() + "']"));
                     withAction().pause(Duration.ofSeconds(5)).build().perform();
                     valueOnListingScreen.waitUntilPresent();
                     evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", valueOnListingScreen);

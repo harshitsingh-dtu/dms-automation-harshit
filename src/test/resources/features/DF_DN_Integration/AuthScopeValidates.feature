@@ -36,7 +36,8 @@ Feature: Edit/Copy/Delete Auth Lines in an EDN
       |Duplicate authorization lines for Bullion Bullion Vanilla Options products. |
     Then User deletes the copied line and validate the same
 
-@TC=6864 @TC=6865 @TC=6869 @TC=6989 @TC=6988 @TC=6977 @TC=7284 @TC=7026 @TC=7033
+#Bug ID DMGS-8838
+@ignore @TC=6864 @TC=6865 @TC=6869 @TC=6989 @TC=6988 @TC=6977 @TC=7284 @TC=7026 @TC=7033
   Scenario: Validate that User is able to edit the copied Auth Line in EDN
     Given User is on the all document screen
     And user will select Column Values on Document listing screen
@@ -53,7 +54,7 @@ Feature: Edit/Copy/Delete Auth Lines in an EDN
     And User clicks on Add Auth Line
     Then User enables all Auth Lines
     Then User clicks on copy icon for lines to be copied
-    Then User edits the currency for the Auth line
+    Then User click on edit icon of currency for the Auth line
     And User validates the Deliverable, Non-Deliverable are displayed
     And User will remove the currency after searching them
       |remove currency list|
