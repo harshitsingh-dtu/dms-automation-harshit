@@ -79,8 +79,13 @@ public class UserManagementEditDetailsValidationStep {
         userManagementEditDetailsPageObject.typerolemappingnew(table);
     }
 
+    @And("^User is able to remove a role$")
+    public void user_is_able_to_remove_a_role(DataTable table) {
+        userManagementEditDetailsPageObject.remove_roleMapping(table);
+    }
+
     @And("^User is able to remove all the role$")
-    public void user_is_able_to_remove_a_role() {
+    public void user_is_able_to_remove_all_roles() {
         userManagementEditDetailsPageObject.remove_roleMapping2new();
     }
     @Then("Under the Added LEIs & Org type listing section, Doc type Filter, to get the list of LEI Org type that exists under the doc type")
