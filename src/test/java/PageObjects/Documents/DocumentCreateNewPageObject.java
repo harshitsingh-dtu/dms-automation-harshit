@@ -1039,15 +1039,17 @@ public class DocumentCreateNewPageObject extends PageObject {
                     if (targetElement != null) {
                         targetElement.waitUntilVisible();
                         act.moveToElement(targetElement).click().sendKeys(leiValue).pause(Duration.ofSeconds(3)).build().perform();
-
-                        String exactMatchXpath = "//*[contains(@class, 'menu') or contains(@class, 'results') or @role='presentation' or @role='listbox']//*[text()='" + leiValue + "']";
+                        String lowerValue = leiValue.trim().toLowerCase();
+                        //String exactMatchXpath = "//*[contains(@class, 'menu') or contains(@class, 'results') or @role='presentation' or @role='listbox']//*[text()='" + leiValue + "']";
+                        String exactMatchXpath = "//*[contains(@class, 'menu') or contains(@class, 'results') or @role='presentation' or @role='listbox']//*[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerValue + "']";
 
                         try {
                             WebElementFacade exactOption = find(By.xpath(exactMatchXpath));
                             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", exactOption);
                             exactOption.waitUntilClickable().click();
                         } catch (Exception ex) {
-                            WebElementFacade fallbackOption = find(By.xpath("//*[text()='" + leiValue + "']"));
+                            //WebElementFacade fallbackOption = find(By.xpath("//*[text()='" + leiValue + "']"));
+                            WebElementFacade fallbackOption = find(By.xpath("//*[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerValue + "']"));
                             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", fallbackOption);
                             fallbackOption.waitUntilClickable().click();
                         }

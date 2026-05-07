@@ -153,7 +153,9 @@ public class DocumentCountPageObject extends PageObject {
 
     @FindBy(xpath = "//div[text()='Select']")//div[@class='lp-copy-sel__value-container css-hlgwow']
     private WebElementFacade actingAs;
-    @FindBy(xpath = "//span[text()='Active']")
+//    @FindBy(xpath = "//span[text()='Active']")
+//    private WebElementFacade lifecyclestatus;
+    @FindBy(xpath = "//table[@class='doc-table']//tbody//tr[1]//td[3]//span")
     private WebElementFacade lifecyclestatus;
     @FindBy(xpath = "//button[text()='Cancel']")
     private WebElementFacade cancelButton;
@@ -191,7 +193,7 @@ public class DocumentCountPageObject extends PageObject {
         String documentVersion = documentVerID.getText();
         searchDocumentId.sendKeys(documentID);
         searchDocumentVerID.sendKeys(documentVersion);
-        act.pause(Duration.ofSeconds(2)).build().perform();
+        act.pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertEquals(documentId.getText(),documentID);
         Assert.assertEquals(documentVerID.getText(),documentVersion);
     }

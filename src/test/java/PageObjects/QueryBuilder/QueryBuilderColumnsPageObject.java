@@ -90,6 +90,11 @@ public class QueryBuilderColumnsPageObject extends PageObject {
 
 
     public void selectSearchBar() {
+        // Open Column Selection panel if not already open (works for all screens)
+        if (!search_bar.isCurrentlyVisible()) {
+            columnsSelection_btn.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }
         search_bar.waitUntilPresent().click();
     }
 
@@ -191,7 +196,9 @@ public class QueryBuilderColumnsPageObject extends PageObject {
                 }
                 else {
                     withAction().sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(5)).build().perform();
-                    WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[text()='" + dataTable.get("value").trim() + "']"));
+                    //WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[text()='" + dataTable.get("value").trim() + "']"));
+                    String lowerVal = dataTable.get("value").trim().toLowerCase();
+                    WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerVal + "']"));
                     withAction().pause(Duration.ofSeconds(5)).build().perform();
                     valueOnListingScreen.waitUntilPresent();
                     evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", valueOnListingScreen);

@@ -136,6 +136,10 @@ public class ApprovalMatrixUpdateStep extends PageObject {
     }    @And("^User validates Submit button is disabled$")
     public void user_validates_submit_button_is_disabled() {
         approvalMatrixUpdatePageObject.getSubmit_btn().waitUntilVisible();
+        // This allows the JS on the page a few seconds to finish its logic
+        waitForCondition().until(driver ->
+                !approvalMatrixUpdatePageObject.getSubmit_btn().isEnabled()
+        );
         Assert.assertFalse("The Submit button is expected to be disabled, but it was enabled.",
                 approvalMatrixUpdatePageObject.getSubmit_btn().isEnabled());
     }
