@@ -102,7 +102,10 @@ public class ApprovalMatrixCreatePageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             doctype_filter_txt.waitUntilVisible();
-            withAction().moveToElement(doctype_filter).click().pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("doc type filter")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            doctype_filter.click();
+            doctype_filter.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+            act.pause(Duration.ofSeconds(1)).build().perform();
+            withAction().moveToElement(doctype_filter).click().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("doc type filter")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.error("unable to input in the doc type filter-->"+e);
             Assert.fail();

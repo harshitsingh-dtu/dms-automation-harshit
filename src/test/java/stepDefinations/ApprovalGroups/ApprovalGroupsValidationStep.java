@@ -85,11 +85,10 @@ public class ApprovalGroupsValidationStep extends PageObject {
     public void search_for_LEI(List<String> LEIname){
         approvalgroupPageObject.searchLEI(LEIname);
     }
-    @Then("User validates the select org type dropdown values")
+    @Then("User validates the select org type dropdown values for 4 way")
     public void select_org_type_dropdown(){
         Assert.assertTrue(approvalgroupPageObject.check4wayOrgTypeDropDownValues());
     }
-
 
     @Then("User validates the select org type dropdown values for DN")
     public void select_org_type_dropdownforDN(){
@@ -98,13 +97,14 @@ public class ApprovalGroupsValidationStep extends PageObject {
 
     @Then("User will select the Org type on Approval Listing screen")
     public void select_org_type(List<String> orgType){
-       approvalgroupPageObject.selectOrgType(orgType);
+        approvalgroupPageObject.selectOrgType(orgType);
     }
     @Then("User validates the doc type dropdown values")
     public void select_doc_type_dropdown(){
         approvalgroupPageObject.getDocType_DropDown().click();
         Assert.assertEquals("4 Way", approvalgroupPageObject.getDocType_DropDown().getValue().trim());
-    }    @Then("User will select the DocType on Approval Group Listing screen")
+    }
+    @Then("User will select the DocType on Approval Group Listing screen")
     public void select_doc_type(List<String> orgType){
         approvalgroupPageObject.selectDocType(orgType);
     }

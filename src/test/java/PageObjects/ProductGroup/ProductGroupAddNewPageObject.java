@@ -258,7 +258,7 @@ public void clickAddNewProductGroup_AddProduct(DataTable table) {
     String[] splitValuesArray = ProductValues.split(",");
     SelectProduct.waitUntilPresent().click();
     for (String eachValue : splitValuesArray) {
-        WebElement eachValueElement = getDriver().findElement(By.xpath("//*[contains(text(),'"+eachValue+"')]"));
+        WebElement eachValueElement = getDriver().findElement(By.xpath("//*[normalize-space(text())='" + eachValue.trim() + "']"));
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",eachValueElement);
         act.moveToElement(eachValueElement).click().pause(Duration.ofSeconds(5)).build().perform();
     }

@@ -77,7 +77,6 @@ Feature: Workflow of Currency group update screen
       |BRL|
     And User will submit the changes
 
-# DMGS-6964 Bug
 @TC-6191 @TC-6187
   Scenario: User is able to update the currency pair group
     Given User is on the Currency pair screen
@@ -95,7 +94,6 @@ Feature: Workflow of Currency group update screen
       |AUD-CZK|
       |AUD-DKK|
     And User will submit the changes
-
 
   @TC-1343 @TC-6152
   Scenario: User is able to delete existing currency

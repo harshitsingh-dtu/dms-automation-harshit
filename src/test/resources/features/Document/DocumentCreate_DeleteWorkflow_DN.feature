@@ -274,21 +274,21 @@ Feature: Workflow for Delete Document
     Then User adds General Terms via API for DN Document Framework
     Then User adds LimitScope via API for Document or Document Framework
     And user will select Column Values on Document Framework screen
-      |Column Name   |value             |
-      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED             |
-      |EB Name       |2778372 ONTARIO INC.       |
+      |Column Name   |value                                     |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED     |
+      |EB Name       |2778372 ONTARIO INC.                      |
     Then User clicks on edit icon
     Then User will use drag and drop PB1 to approval Seq 1 in DF
     Then User clicks on Next button
     And User clicks on Auth Scope Tab
     Then User Add Asset Class, Product Family, Product to the Auth Scope
-      | Asset Class | Product Family | Product |
-      | FX          | Volatility | Volatility Swap |
+      | Asset Class | Product Family | Product         |
+      | FX          | Volatility     | Volatility Swap |
     And Click on + Add currencies
     And User validates the Deliverable, Non-Deliverable are displayed
-    And User searches for the currency group pair in AuthScope
+    And User selects the currency group pair in AuthScope
       |Automation_OT_CurrencyPairGroup|
-    And User searches for the currency group in AuthScope
+    And User selects the currency group in AuthScope
       |Automation_OT_currencyGroup|
     And User will search for the currency and select them
       |currency list|

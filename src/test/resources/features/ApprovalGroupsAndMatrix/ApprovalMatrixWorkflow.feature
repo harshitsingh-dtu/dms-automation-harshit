@@ -3,7 +3,6 @@
 
 Feature: Validation workflows for Approval matrix listing page
 
-
   @TC_ID=1398 @TC-6694
   Scenario: verify columns, search and pagination on approval matrix page
     Given user is on approval matrix listing screen
@@ -38,15 +37,33 @@ Feature: Validation workflows for Approval matrix listing page
   Scenario: Validate org type dropdown data when doc type- 4 way
     Given user is on approval matrix listing screen
     Then user searches for a approval matrix and validates the results
-      |approval matrix |LEI name  |org type filter|doc type filter|
-      |OSTTRA INDIA SERVICES PRIVATE LIMITED           |OSTTRA INDIA SERVICES PRIVATE LIMITED     |PB             |4 Way          |
-    Then User validates the select org type dropdown values
+      |approval matrix                          |LEI name                               |org type filter|doc type filter|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED    |OSTTRA INDIA SERVICES PRIVATE LIMITED  |PB             |4 Way          |
 
-# Failing due to bug DMGS-8697
-  @TC-1665 @ignore
+  @TC-1665
   Scenario: Validate org type dropdown data when doc type- DN
     Given User is on the create approval matrix screen
     Then user validates and fills the organization filter,LEI filter,org type filter,doc type filter on create approval matrix screen
       | organisation name                       | LEI filter   | org type filter | doc type filter |
       |OSTTRA INDIA SERVICES PRIVATE LIMITED    |OSTTRA INDIA SERVICES PRIVATE LIMITED        |PB         |DN         |
+    Then User validates the select org type dropdown values for DN
+
+  @TC-1664
+  Scenario: Validate org type dropdown data when doc type- 4Way
+    Given User is on the create approval matrix screen
+    Then user validates and fills the organization filter,LEI filter,org type filter,doc type filter on create approval matrix screen
+      | organisation name                       | LEI filter                              | org type filter | doc type filter |
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED    |OSTTRA INDIA SERVICES PRIVATE LIMITED    |PB         |4 Way   |
+    Then User validates the select org type dropdown values for 4 way
+
+  @EnhancedCoverage
+  Scenario: Validate org type dropdown data for DN & 4way on Approval matrix listing screen
+    Given user is on approval matrix listing screen
+    Then User will select the DocType on Approval Group Listing screen
+      |Doc Type|
+      |4 Way |
+     Then User validates the select org type dropdown values for 4 way
+    Then User will select the DocType on Approval Group Listing screen
+      |Doc Type|
+      |DN      |
     Then User validates the select org type dropdown values for DN

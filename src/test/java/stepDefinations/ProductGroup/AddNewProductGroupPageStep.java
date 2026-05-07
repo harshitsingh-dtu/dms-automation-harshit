@@ -170,7 +170,7 @@ public class AddNewProductGroupPageStep extends PageObject {
         Assert.assertEquals(2,productGroupAddNewPageObject.getBullionAuthLines().size());
         Assert.assertEquals(1,productGroupAddNewPageObject.getEnable_AuthButton().size());
     }
-    @Then("User edits the currency for the Auth line")
+    @Then("User click on edit icon of currency for the Auth line")
     public void Edit_CurrencyForAuthLines() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(productGroupAddNewPageObject.getEditCurrencyForAuthLines().isVisible());
