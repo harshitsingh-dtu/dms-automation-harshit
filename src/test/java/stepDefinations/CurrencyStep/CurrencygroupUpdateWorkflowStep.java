@@ -106,8 +106,8 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
         currencygroupPageObject.navigateToCurrencygroupUpdatescreen();
     }
 
-    @Given("User is one the currency Pair group update screen")
-    public void user_is_one_the_currency_pair_group_update_screen(List<String> name){
+    @Given("User is on the currency Pair group update screen")
+    public void user_is_on_the_currency_pair_group_update_screen(List<String> name){
         currencygroupPageObject.navigateToCurrencyscreen();
         currencygroupPageObject.navigatetoCurrencyPairgroupscreen();
         currencygroupPageObject.searchCurrencyPairgroup(name);
@@ -200,15 +200,19 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
         Assert.assertEquals(currencygroupUpdatePageObject.getDeliverableField().size(),1);
         Assert.assertEquals(currencygroupUpdatePageObject.getNonDeliverableField().size(),1);
     }
-    @Then("User searches for the currency group in AuthScope")
+    @Then("User selects the currency group in AuthScope")
     public void searchesCurrencyGroup(List<String> currencyGroup){
         Assert.assertTrue(currencygroupUpdatePageObject.searchForCurrency(currencyGroup));
 
     }
-    @Then("User searches for the currency group pair in AuthScope")
+    @Then("User clicks on the currency group pair tab in AuthScope")
+    public void selectCurrencyGroupPairtab(){
+        currencygroupUpdatePageObject.getCurrencyGroupPairTab().waitUntilVisible();
+        currencygroupUpdatePageObject.getCurrencyGroupPairTab().click();
+    }
+    @Then("User selects the currency group pair in AuthScope")
     public void searchesCurrencyPairGroup(List<String> currencyGroup){
         Assert.assertTrue(currencygroupUpdatePageObject.searchForCurrencyPair(currencyGroup));
-
     }
 
     @And("User selects and validates currencies are deliverable in pop-up")
@@ -228,5 +232,13 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
     @And("User selects and validates both currencies via Advanced Filter")
     public void user_selects_and_validates_both_currencies_via_advanced_filter(List<String> currencies) {
         currencygroupUpdatePageObject.selectAndValidateBothCurrenciesForAdvanceFilters(currencies);
+    }
+    @And("User validates the currency group name is displayed on Auth line")
+    public void user_validates_currencygroupname_displayed(List<String> currencyGroupName) {
+        currencygroupUpdatePageObject.validateCurrencyGroupNameDisplayed(currencyGroupName);
+    }
+    @Then("User edits the currencies for the auth line")
+    public void user_edits_the_currencies_for_the_auth_line(DataTable dataTable) {
+        currencygroupUpdatePageObject.editCurrenciesForAuthLine(dataTable);
     }
 }

@@ -380,6 +380,7 @@ public class DocumentFrameworkPageObject extends PageObject {
                     //WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[text()='" + dataTable.get("value") + "']"));
                     String lowerVal = dataTable.get("value").trim().toLowerCase();
                     WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerVal + "']"));
+                    WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '" + dataTable.get("value").trim().toLowerCase() + "']"));
                     withAction().pause(Duration.ofSeconds(2)).build().perform();
                     valueOnListingScreen.waitUntilVisible().click();
                 }

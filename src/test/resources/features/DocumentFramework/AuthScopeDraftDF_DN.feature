@@ -7,9 +7,9 @@ Feature: Validate SelectAll functionality for authorisation scope in DF/DN/4Way 
 Scenario: Verify select all is available in Product Family options for authorisation scope for a DF
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
-      |Column Name           |value                                    |
-      |PB Name  |OSTTRA INDIA SERVICES PRIVATE LIMITED    |
-      |EB Name  |ABC ARBITRAGE                            |
+      |Column Name      |value                                    |
+      |PB Name          |OSTTRA INDIA SERVICES PRIVATE LIMITED    |
+      |EB Name          |ABC ARBITRAGE                            |
     And user clicks on Document Edit icon
   And User will select acting as LEIs for edit
     | Acting as            |

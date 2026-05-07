@@ -28,18 +28,15 @@ Feature: Workflow for Approval Groups Validation
       |group name|
       |Automation_OT_ApprovalGroup_DN_Osttra|
 
-  # Failing due to bug DMGS-8697
-  @TC-1895 @ignore
+  @TC-1895
   Scenario:Validate Org type filter on Approval Group Listing screen
     Given User is on Approval group screen
-    Then User validates the select org type dropdown values
     Then User will select the Org type on Approval Listing screen
       |Org Type|
       |PB  |
     And User searches for Approval group name in the search bar and validates
       |group name|
       |Automation_OT_ApprovalGroup_DN_Osttra|
-
 
   @TC-1896
   Scenario:Validate Doc type filter on Approval Group Listing screen
@@ -52,7 +49,6 @@ Feature: Workflow for Approval Groups Validation
       |group name|
       |Automation_OT_ApprovalGroup_4way_Osttra|
 
-
   @TC-1388
   Scenario: Verify pagination
     Given User is on Approval group screen
@@ -61,3 +57,27 @@ Feature: Workflow for Approval Groups Validation
     And User can see Total record count
     And when the user is on the first page then prev button should be disabled
     And when the user is on the last page then next button should be disabled
+
+  @EnhancedCoverage
+  Scenario: Validate org type dropdown data for DN & 4way on Approval Group listing screen
+    Given User is on Approval group screen
+    Then User will select the DocType on Approval Group Listing screen
+      |Doc Type|
+      |4 Way |
+    Then User validates the select org type dropdown values for 4 way
+    Then User will select the DocType on Approval Group Listing screen
+      |Doc Type|
+      |DN      |
+    Then User validates the select org type dropdown values for DN
+
+  @EnhancedCoverage
+  Scenario: Validate org type dropdown data for DN & 4way on Approval Group creation screen
+    Given User is on create new approval group screen
+    Then user validates and fills the organization filter,LEI filter,org type filter,doc type filter on create approval matrix screen
+      | organisation name                       | LEI filter                              | org type filter | doc type filter |
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED    |OSTTRA INDIA SERVICES PRIVATE LIMITED    |PB         |4 Way   |
+    Then User validates the select org type dropdown values for 4 way
+    Then user validates and fills the organization filter,LEI filter,org type filter,doc type filter on create approval matrix screen
+      | organisation name                       | LEI filter                              | org type filter | doc type filter |
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED    |OSTTRA INDIA SERVICES PRIVATE LIMITED    |PB               |DN   |
+    Then User validates the select org type dropdown values for DN

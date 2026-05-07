@@ -184,8 +184,16 @@ public class ApprovalMatrixPageObject extends PageObject {
         Assert.assertTrue(update_btn.isVisible());
     }
 
-    public void checkifviewbtn(){
-        Assert.assertTrue(view_btn.isVisible());
+    public void checkifviewbtn() {
+        try {
+            view_btn.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible();
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", view_btn);
+            Assert.assertTrue("The 'View' button is NOT visible on the Approval Matrix screen!", view_btn.isCurrentlyVisible());
+            log.info("Successfully verified visibility of 'View' button.");
+        } catch (Exception e) {
+            log.error("Failed to verify 'View' button visibility: " + e.getMessage());
+            Assert.fail("The 'View' button was not found or is not visible.");
+        }
     }
 
     public void checkifAllcolumns(){
@@ -226,7 +234,8 @@ public class ApprovalMatrixPageObject extends PageObject {
             ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", selectLEI);
             selectLEI.type(dataTable.get("LEI name"));
             withAction().pause(Duration.ofSeconds(3)).build().perform();
-            WebElement leiOption = getDriver().findElement(org.openqa.selenium.By.xpath("//li/p[contains(text(), '" + dataTable.get("LEI name") + "')]"));
+            WebElement leiOption = getDriver().findElement(org.openqa.selenium.By.xpath(
+                    "//li/p[translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '" + dataTable.get("LEI name").trim().toLowerCase() + "']"));
             ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", leiOption);
             withAction().pause(Duration.ofSeconds(2)).build().perform();
 
@@ -249,7 +258,7 @@ public class ApprovalMatrixPageObject extends PageObject {
             withAction().pause(Duration.ofSeconds(3)).build().perform();
 
             searchedMatrix.waitUntilVisible();
-            log.info("Found matrix: " + searchedMatrix.getText());
+            System.out.println("Found matrix: " + searchedMatrix.getText());
             return searchedMatrix.getText().trim().equalsIgnoreCase(dataTable.get("approval matrix").trim());
         } catch (Exception e) {
             log.error("Error during searchApprovalMatrix: " + e.getMessage());

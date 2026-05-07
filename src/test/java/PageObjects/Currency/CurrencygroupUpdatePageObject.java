@@ -43,6 +43,8 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     private WebElementFacade searchedNonDeliverableCurrencyDF;
     @FindBy(xpath ="//div[contains(@class,'filter')]//input[contains(@placeholder,'Search currencies')]")
     private WebElementFacade searchRemoveCurrency;
+    @FindBy(xpath = "//button[text()='+ Add currencies']")
+    private WebElementFacade authCurrencies;
 
     @FindBy(xpath ="//*[contains(@class,'card card-select')]")
     private WebElementFacade searchedRemoveCurrency;
@@ -89,6 +91,8 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     private WebElementFacade deliverableAccordion;
     @FindBy(xpath = "//div[contains(@id,'panel-header-Non-Deliverable')]")
     private WebElementFacade nonDeliverableAccordion;
+    @FindBy(xpath = "//button[text()='Currencies-pair']")
+    private WebElementFacade CurrencyGroupPairTab;
 
 
     public void checkifsearchcurrency(List<String > currency){
@@ -329,7 +333,7 @@ public class CurrencygroupUpdatePageObject extends PageObject {
         clickCurrenciesButton.waitUntilVisible().click();
         searchCurrencyName.waitUntilVisible();
         withAction().moveToElement(searchCurrencyName).click().sendKeys(selectCurrencyGroup.get(0)).pause(Duration.ofSeconds(2)).build().perform();
-        withAction().sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
+        withAction().sendKeys(Keys.ARROW_DOWN,Keys.ENTER).build().perform();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         return find(By.xpath("//input[@value='" + selectCurrencyGroup.get(0)+ "']")).isDisplayed();
 
@@ -338,7 +342,7 @@ public class CurrencygroupUpdatePageObject extends PageObject {
         clickCurrencyGroupPair.waitUntilVisible().click();
         searchCurrencyName.waitUntilVisible();
         withAction().moveToElement(searchCurrencyName).click().sendKeys(selectCurrencyGroup.get(0)).pause(Duration.ofSeconds(2)).build().perform();
-        withAction().sendKeys(Keys.ARROW_DOWN,Keys.ENTER);
+        withAction().sendKeys(Keys.ARROW_DOWN,Keys.ENTER).build().perform();
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         return find(By.xpath("//input[@value='" + selectCurrencyGroup.get(0)+ "']")).isDisplayed();
 
@@ -429,5 +433,105 @@ public class CurrencygroupUpdatePageObject extends PageObject {
             log.info("Selected {} under Non Deliverable Group", currency);
         }
     }
+    public void validateCurrencyGroupNameDisplayed(List<String> currencyGroup) {
+        String groupName = currencyGroup.get(0).trim();
 
+        log.info("Validating if currency group name is displayed: " + groupName);
+        String xpath = "//*[contains(@class, 'currencies') or contains(@class, 'auth-line')]//*[contains(text(), '" + groupName + "')] | //*[normalize-space(text())='" + groupName + "']";
+
+        try {
+            WebElementFacade groupNameElement = find(By.xpath(xpath));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", groupNameElement);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            Assert.assertTrue("Currency group name '" + groupName + "' is NOT displayed on the Auth Line.", groupNameElement.isCurrentlyVisible());
+            log.info("Successfully validated that '" + groupName + "' is displayed.");
+
+        } catch (Exception e) {
+            log.error("Failed to find currency group name: " + groupName + " on the Auth line. Error: " + e.getMessage());
+            Assert.fail("Currency group name '" + groupName + "' was not found on the screen.");
+        }
+    }
+    public void editCurrenciesForAuthLine(DataTable dataTable) {
+        List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
+
+        for (Map<String, String> row : data) {
+            String editIconXpath = "//tr[.//span[normalize-space(text())='" + row.get("Auth line").trim() + "'] or .//div[normalize-space(text())='" + row.get("Auth line").trim() + "']]//img[@title='Edit' or @alt='Edit' or contains(@class,'edit')] | //div[contains(@class,'accordion') or contains(@class,'row')][.//span[normalize-space(text())='" + row.get("Auth line").trim() + "']]//img[@title='Edit']";
+            try {
+                WebElementFacade editIcon = find(By.xpath(editIconXpath));
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", editIcon);
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+                editIcon.waitUntilClickable().click();
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
+            } catch (Exception e) {
+                log.error("Failed to find/click Edit icon for Auth line: " + row.get("Auth line").trim());
+                Assert.fail("Failed to find/click Edit icon for Auth line: " + row.get("Auth line").trim());
+            }
+
+            if (!row.get("Add Currencies").trim().equalsIgnoreCase("NA")) {
+                String[] currenciesToAdd = row.get("Add Currencies").trim().split(",");
+                for (String currency : currenciesToAdd) {
+                    currency = currency.trim();
+                    log.info("Adding currency: " + currency);
+
+                    searchSelectCurrency.waitUntilVisible().clear();
+                    searchSelectCurrency.type(currency);
+                    withAction().pause(Duration.ofSeconds(3)).build().perform();
+
+                    String addXpath = "//button[contains(@class, 'card')]//span[normalize-space(text())='" + currency + "'] | //button[contains(@class, 'card') and contains(., '" + currency + "')]";
+                    List<WebElementFacade> addOccurrences = findAll(By.xpath(addXpath));
+
+                    if (addOccurrences.isEmpty()) {
+                        log.warn("Currency card not found to Add: " + currency);
+                    } else {
+                        for (WebElementFacade occurrence : addOccurrences) {
+                            if (occurrence.isCurrentlyVisible()) {
+                                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", occurrence);
+                                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                                occurrence.waitUntilClickable().click();
+                                log.info("Clicked to Add currency: " + currency);
+                                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (!row.get("Remove currencies").trim().equalsIgnoreCase("NA")) {
+                String[] currenciesToRemove = row.get("Remove currencies").trim().split(",");
+                for (String currency : currenciesToRemove) {
+                    currency = currency.trim();
+                    log.info("Removing currency: " + currency);
+
+                    searchRemoveCurrency.waitUntilVisible().clear();
+                    searchRemoveCurrency.type(currency);
+                    withAction().pause(Duration.ofSeconds(3)).build().perform();
+
+                    String removeXpath = "//*[contains(@class,'card card-select') and contains(., '" + currency + "')] | //*[contains(@class,'card card-select')]//span[normalize-space(text())='" + currency + "']";
+                    List<WebElementFacade> removeOccurrences = findAll(By.xpath(removeXpath));
+
+                    if (removeOccurrences.isEmpty()) {
+                        log.warn("Currency card not found to Remove: " + currency);
+                    } else {
+                        for (WebElementFacade occurrence : removeOccurrences) {
+                            if (occurrence.isCurrentlyVisible()) {
+                                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", occurrence);
+                                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                                occurrence.waitUntilClickable().click();
+                                log.info("Clicked to Remove currency: " + currency);
+                                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                            }
+                        }
+                    }
+                }
+            }
+            try {
+                submit_btn.waitUntilClickable().click();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+            } catch(Exception e) {
+                log.error("Failed to submit currency changes.");
+                Assert.fail("Failed to submit currency changes.");
+            }
+        }
+    }
 }
