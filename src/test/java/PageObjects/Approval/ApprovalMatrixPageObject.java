@@ -184,8 +184,16 @@ public class ApprovalMatrixPageObject extends PageObject {
         Assert.assertTrue(update_btn.isVisible());
     }
 
-    public void checkifviewbtn(){
-        Assert.assertTrue(view_btn.isVisible());
+    public void checkifviewbtn() {
+        try {
+            view_btn.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible();
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", view_btn);
+            Assert.assertTrue("The 'View' button is NOT visible on the Approval Matrix screen!", view_btn.isCurrentlyVisible());
+            log.info("Successfully verified visibility of 'View' button.");
+        } catch (Exception e) {
+            log.error("Failed to verify 'View' button visibility: " + e.getMessage());
+            Assert.fail("The 'View' button was not found or is not visible.");
+        }
     }
 
     public void checkifAllcolumns(){

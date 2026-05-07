@@ -204,23 +204,25 @@ public class QueryBuilderColumnsPageObject extends PageObject {
             withAction().pause(Duration.ofSeconds(5)).build().perform();
             withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
         }
-    }
-
-    public void user_Validates_the_columns_are_displayed_on_Dashboard(DataTable table) {
-
+    }    public void user_Validates_the_columns_are_displayed_on_Dashboard(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-
         for (Map<String, String> dataTable : data) {
             String columnName = dataTable.get("Column Name");
-            String columnHeaderXPath = "//th[normalize-space(.)='" + columnName + "']";
+            // Flexible XPath to find the header either as direct text or within a span
+            String columnHeaderXPath = "//th[normalize-space(.)='" + columnName + "'] | //th[descendant::span[normalize-space()='" + columnName + "']]";
             try {
                 WebElementFacade columnHeader = find(By.xpath(columnHeaderXPath));
-                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'nearest', inline: 'nearest' });", columnHeader);
-                columnHeader.withTimeoutOf(Duration.ofSeconds(10)).shouldBeVisible();
+                // Increased timeout for CI environments
+                columnHeader.withTimeoutOf(Duration.ofSeconds(15)).waitUntilPresent();
+                // Explicit horizontal and vertical scroll
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", columnHeader);
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                
+                Assert.assertTrue("Column '" + columnName + "' was not visible on the dashboard grid.", columnHeader.isCurrentlyVisible());
                 log.info("Validation successful: Column '{}' is displayed.", columnName);
             }
-            catch (AssertionError e) {
-                log.error("Validation FAILED: Column '{}' was not found or is not visible.", columnName, e);
+            catch (Exception e) {
+                log.error("Validation FAILED: Column '{}' was not found or is not visible. {}", columnName, e.getMessage());
                 Assert.fail("Validation FAILED: Column '" + columnName + "' was not found or is not visible.");
             }
         }

@@ -102,8 +102,8 @@ public class UserManagementEditDetailsPageObject extends PageObject {
 
     @FindBy(xpath = "//div[@role='alert']//div[text()='Mapping already exists']")
     private WebElementFacade alert_popup;
-    @FindBy(xpath = "//div[text()=\"Select LEIs\"]")
-    private WebElementFacade search_addedLEI;//input[@placeholder="Legal entity name"]
+    @FindBy(xpath = "//input[@placeholder=\"Search by LEI name\"]")
+    private WebElementFacade search_addedLEI;
     @FindBy(xpath = "//input[@type='text' and @placeholder='Select Org Type']")
     private WebElementFacade search_addedOrgtype;
     @FindBy(xpath = "//input[@type='text' and @placeholder='Select Doc Type']")

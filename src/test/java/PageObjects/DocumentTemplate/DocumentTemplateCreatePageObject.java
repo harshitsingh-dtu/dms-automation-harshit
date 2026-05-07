@@ -315,15 +315,20 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     public boolean validateDocumentTerms(String DocumentTerms) {
+        try {
+            documentTermText.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible();
             String inputText = documentTermText.getText();
-            if(inputText.contains(DocumentTerms)){
+            if (inputText.contains(DocumentTerms)) {
                 next_btn.waitUntilClickable().click();
                 return true;
-            }
-            else {
+            } else {
+                log.info("Document terms mismatch. Expected: " + DocumentTerms + " but found: " + inputText);
                 return false;
             }
-
+        } catch (Exception e) {
+            log.error("Element not found or not visible: " + e.getMessage());
+            return false;
+        }
     }
     public void clickSubmit_btn(){
         submit_btn.waitUntilVisible();
