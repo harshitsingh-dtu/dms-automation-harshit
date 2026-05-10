@@ -13,9 +13,7 @@ import org.apache.commons.codec.binary.Base32;
 import org.apache.commons.codec.binary.Hex;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.TakesScreenshot;
-import org.openqa.selenium.OutputType;
-import java.io.File;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.interactions.Actions;
 
@@ -23,8 +21,6 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.time.Duration;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 
 @Data
 @Slf4j
@@ -77,17 +73,19 @@ public class Hooks extends PageObject {
     @FindBy(xpath = "//button[contains(text(),'I understand')]")
     private WebElementFacade Accept_Button;
 
-    // Logout page recovery - data-testid confirmed via DevTools
+    // NEW: Logout page "Click here to login again" link
+    // XPath confirmed via DevTools: data-testid="login-link"
     @FindBy(xpath = "//a[@data-testid='login-link']")
     private WebElementFacade clickHereToLoginAgain;
 
-    // Dashboard ready indicator - same element used by clickMenuButton()
-    // in DocumentPageObject. Present ONLY on authenticated ODC dashboard.
+    // NEW: Dashboard sidebar icon - only present on authenticated ODC dashboard
+    // Same element used by DocumentPageObject.clickMenuButton() line 232
     @FindBy(xpath = "//div[contains(@class,'sidebar-icon')]")
     private WebElementFacade sidebarIcon;
 
     // =========================================================
-    // STATIC FIELDS - volatile added for thread safety
+    // STATIC FIELDS
+    // volatile added: prevents stale reads in parallel test runs
     // =========================================================
     static WebDriver driver;
     static volatile boolean cookiesResult = false;
@@ -117,72 +115,50 @@ public class Hooks extends PageObject {
 
     // =========================================================
     // @Before order=2
-    // Every checkpoint logs + takes a screenshot into the Serenity
-    // report so you can see EXACTLY what the browser showed at each
-    // stage of the hook when analysing a failed Jenkins build.
+    //
+    // FIX SUMMARY:
+    // 1. deleteStaleCookieFile() - removes expired cookies.ser
+    //    from previous Jenkins build before first scenario
+    // 2. isOnLogoutPage() now detects BOTH the ODC logout page
+    //    AND the SSO login page as "session not valid"
+    // 3. recoverFromLogoutPage() handles both cases correctly
+    // 4. waitForDashboardToLoad() confirms dashboard is ready
+    //    before allowing any scenario step to run - eliminates
+    //    AssertionError on first step of every scenario
     // =========================================================
     @Before(value = "not @PureApi", order = 2)
     public void beforeHookBrowserLaunch() throws IOException {
-
         if (!cookiesResult) {
-            // PATH 1: Fresh login
-            reportStep("HOOK START - Fresh Login Path",
-                    "No active session. Deleting stale cookies and performing fresh login.");
-
+            // PATH 1: No session - fresh login
             deleteStaleCookieFile();
             open();
             withAction().pause(Duration.ofSeconds(10)).build().perform();
-
-            takeDebugScreenshot("01_before_login_SSO_page");
-
             login();
-
             withAction().pause(Duration.ofSeconds(5)).build().perform();
-            takeDebugScreenshot("02_after_login_completed");
-
         } else {
             // PATH 2: Cookie restore
-            reportStep("HOOK START - Cookie Restore Path",
-                    "Active session found. Restoring cookies from cookies.ser.");
-
             cookies.loadCookies(getDriver(), configfileReader.getDataFromConfigFile("webdriver.base.url"));
             withAction().pause(Duration.ofSeconds(5)).build().perform();
 
-            takeDebugScreenshot("03_after_cookie_restore");
-
             if (isOnLogoutPage()) {
-                reportStep("SESSION EXPIRED DETECTED",
-                        "Logout page found after cookie restore. URL: " + getDriver().getCurrentUrl() +
-                                ". Performing recovery login.");
-
-                takeDebugScreenshot("04_session_expired_logout_page");
-
+                log.warn("Session expired after cookie restore. Recovering...");
                 recoverFromLogoutPage();
                 cookiesResult = false;
                 login();
                 withAction().pause(Duration.ofSeconds(5)).build().perform();
-
-                takeDebugScreenshot("05_after_recovery_login");
-            } else {
-                reportStep("SESSION VALID",
-                        "Cookie restore successful. URL: " + getDriver().getCurrentUrl());
             }
         }
 
-        // Wait for dashboard - the single most important check
         waitForDashboardToLoad();
-
-        reportStep("HOOK COMPLETE - Dashboard Ready",
-                "sidebar-icon confirmed visible. URL: " + getDriver().getCurrentUrl() +
-                        ". Scenario steps can now execute safely.");
-
-        takeDebugScreenshot("06_dashboard_loaded_hook_complete");
     }
 
     // =========================================================
-    // login() - Original flow exactly preserved
-    // Debug screenshots + Serenity report steps added at each
-    // stage so the Jenkins report shows exactly where login failed.
+    // login()
+    // Original flow preserved.
+    // FIX 1: Autocomplete dropdown dismissed before clicking Login
+    // FIX 2: TOTP timing safety (waits for next 30s window)
+    // FIX 3: navigate().to(baseUrl) instead of refresh() on retry
+    // FIX 4: Logout/SSO page recovery inside retry loop
     // =========================================================
     public void login() {
         int retryCount = 3;
@@ -192,75 +168,74 @@ public class Hooks extends PageObject {
         while (attempts < retryCount && !success) {
             attempts++;
             log.info("Login Attempt: " + attempts);
-            reportStep("LOGIN ATTEMPT " + attempts + " of " + retryCount,
-                    "Starting login. URL: " + getDriver().getCurrentUrl());
 
             try {
                 // 1. Enter email
                 username.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible().waitUntilClickable();
-                username.clear();
-                username.sendKeys(configfileReader.getDataFromConfigFile("username"));
-                login.waitUntilClickable().click();
-                reportStep("LOGIN - Email Entered", "Email submitted. Waiting for next screen.");
 
-                // 2. Handle popup if it appears
+                // FIX 1: Dismiss autocomplete dropdown
+                // Chrome shows a suggestion dropdown after sendKeys() that covers
+                // the Login button, causing click to fail. Steps:
+                // a) click field to focus, b) clear via JS, c) type email,
+                // d) press ESCAPE to dismiss dropdown, e) JS click Login button
+                username.click();
+                ((JavascriptExecutor) getDriver()).executeScript("arguments[0].value = '';", username);
+                username.sendKeys(configfileReader.getDataFromConfigFile("username"));
+                username.sendKeys(Keys.ESCAPE);
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                ((JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", login.waitUntilPresent());
+
+                // 2. Handle Important Information popup if it appears
                 boolean popupHandled = false;
                 try {
                     Important_Info_PopUp.withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible();
                     log.info("Important Info Pop-up detected. Handling...");
-                    takeDebugScreenshot("login_important_info_popup");
                     CheckBox_tick.waitUntilClickable().click();
                     Accept_Button.waitUntilClickable().click();
                     popupHandled = true;
-                    reportStep("LOGIN - Popup Handled", "Important Information popup dismissed.");
                 } catch (Exception e) {
                     log.info("Important Info Pop-up did not appear. Proceeding to password...");
                 }
 
                 // 3. Enter password
                 pass.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible().waitUntilClickable();
-                takeDebugScreenshot("login_password_screen");
                 pass.clear();
                 pass.sendKeys(configfileReader.getDataFromConfigFile("password"));
                 submit.waitUntilClickable().click();
-                reportStep("LOGIN - Password Submitted", "Password entered and submitted.");
 
                 // 4. Handle TOTP
                 if (!popupHandled) {
                     TotpCode.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible().waitUntilClickable();
                     TotpCode.clear();
 
+                    // FIX 2: TOTP timing safety
+                    // If <=4s remain in the 30s TOTP window, the server may receive
+                    // the code after the window rolls over and reject it.
+                    // Wait for next window before generating the code.
                     long secondsRemaining = 30 - (System.currentTimeMillis() / 1000L) % 30;
                     if (secondsRemaining <= 4) {
                         log.warn("TOTP window ending in " + secondsRemaining + "s - waiting for next window.");
-                        reportStep("LOGIN - TOTP Window Safety",
-                                "Only " + secondsRemaining + "s left in TOTP window. Waiting for next window.");
                         withAction().pause(Duration.ofSeconds(secondsRemaining + 1)).build().perform();
                     }
 
-                    takeDebugScreenshot("login_totp_screen");
                     TotpCode.sendKeys(getTOTPCode(configfileReader.getDataFromConfigFile("secretKey")));
                     submit.waitUntilClickable().click();
-                    reportStep("LOGIN - TOTP Submitted", "TOTP code entered and submitted.");
                 }
 
                 // 5. Save cookies
                 withAction().pause(Duration.ofSeconds(3)).build().perform();
                 cookies.saveCookies(getDriver());
-
                 log.info("Login executed successfully.");
                 cookiesResult = true;
                 success = true;
-                reportStep("LOGIN SUCCESS",
-                        "Login completed on attempt " + attempts + ". Cookies saved. URL: " + getDriver().getCurrentUrl());
 
             } catch (Exception e) {
                 log.warn("Login failed on attempt " + attempts + " due to: " + e.getMessage());
-                takeDebugScreenshot("login_FAILED_attempt_" + attempts);
-                reportStep("LOGIN FAILED - Attempt " + attempts,
-                        "Error: " + e.getMessage() + " | URL: " + getDriver().getCurrentUrl());
 
                 if (attempts < retryCount) {
+                    // FIX 3: Navigate to base URL instead of refresh()
+                    // refresh() on logout/error page reloads the same page.
+                    // navigate().to(baseUrl) gets back to a clean starting point.
                     log.info("Navigating to base URL to retry...");
                     try {
                         getDriver().navigate().to(configfileReader.getDataFromConfigFile("webdriver.base.url"));
@@ -269,11 +244,9 @@ public class Hooks extends PageObject {
                     }
                     withAction().pause(Duration.ofSeconds(5)).build().perform();
 
+                    // FIX 4: Recover if retry landed on logout or SSO login page
                     if (isOnLogoutPage()) {
-                        log.warn("Retry landed on logout page - clicking login link.");
-                        takeDebugScreenshot("login_retry_logout_page_attempt_" + attempts);
-                        reportStep("LOGIN RETRY - Logout Page Detected",
-                                "Retry navigated to logout page. Clicking login link to recover. URL: " + getDriver().getCurrentUrl());
+                        log.warn("Retry landed on logout/SSO page - recovering...");
                         recoverFromLogoutPage();
                     }
                 }
@@ -281,9 +254,6 @@ public class Hooks extends PageObject {
         }
 
         if (!success) {
-            takeDebugScreenshot("login_FINAL_FAILURE_all_retries_exhausted");
-            reportStep("LOGIN COMPLETE FAILURE",
-                    "All " + retryCount + " login attempts failed. See screenshots above for details.");
             org.junit.Assert.fail("Failed to login securely after " + retryCount + " attempts.");
         }
     }
@@ -300,47 +270,38 @@ public class Hooks extends PageObject {
 
     // =========================================================
     // waitForDashboardToLoad
-    // Waits up to 30s for sidebar-icon (the ODC dashboard menu).
-    // This is the same element clickMenuButton() uses. When this
-    // returns, ALL first-step navigation calls will succeed.
+    //
+    // Waits up to 30s for the sidebar-icon to appear.
+    // This element is ONLY present on the authenticated ODC
+    // dashboard - it is the same element clickMenuButton() uses.
+    //
+    // WHY THIS IS NEEDED:
+    // The @Before hook was finishing with only a time-based pause.
+    // On Jenkins the page loads slower. Scenario step 1 ran before
+    // the dashboard was ready -> AssertionError on every scenario.
+    // This method guarantees the dashboard is fully loaded before
+    // any scenario step executes.
+    //
+    // Emergency re-login if dashboard fails to load.
     // =========================================================
     private void waitForDashboardToLoad() {
         try {
             log.info("waitForDashboardToLoad: waiting for sidebar-icon...");
-            reportStep("DASHBOARD WAIT - Started",
-                    "Waiting up to 30s for ODC dashboard to fully load. URL: " + getDriver().getCurrentUrl());
-
-            sidebarIcon
-                    .withTimeoutOf(Duration.ofSeconds(30))
-                    .waitUntilVisible();
-
-            takeDebugScreenshot("dashboard_loaded_confirmed");
+            sidebarIcon.withTimeoutOf(Duration.ofSeconds(30)).waitUntilVisible();
             log.info("waitForDashboardToLoad: dashboard ready.");
-
         } catch (Exception e) {
             String currentUrl = getDriver().getCurrentUrl();
-            takeDebugScreenshot("dashboard_FAILED_to_load");
-            reportStep("DASHBOARD WAIT - FAILED",
-                    "Dashboard did not load in 30s. URL: " + currentUrl + " | Error: " + e.getMessage());
             log.error("waitForDashboardToLoad: NOT loaded after 30s. URL=" + currentUrl);
 
-            // Emergency recovery if on logout page
             if (isOnLogoutPage()) {
-                takeDebugScreenshot("dashboard_wait_found_logout_page");
-                reportStep("DASHBOARD WAIT - Emergency Re-login",
-                        "Logout page found during dashboard wait. Attempting emergency re-login.");
+                log.warn("waitForDashboardToLoad: logout/SSO page detected - emergency re-login.");
                 try {
                     recoverFromLogoutPage();
                     cookiesResult = false;
                     login();
-                    sidebarIcon
-                            .withTimeoutOf(Duration.ofSeconds(30))
-                            .waitUntilVisible();
-                    takeDebugScreenshot("dashboard_loaded_after_emergency_login");
-                    reportStep("DASHBOARD WAIT - Emergency Re-login SUCCESS",
-                            "Dashboard loaded after emergency re-login. URL: " + getDriver().getCurrentUrl());
+                    sidebarIcon.withTimeoutOf(Duration.ofSeconds(30)).waitUntilVisible();
+                    log.info("waitForDashboardToLoad: emergency re-login successful.");
                 } catch (Exception recoveryEx) {
-                    takeDebugScreenshot("dashboard_emergency_login_FAILED");
                     org.junit.Assert.fail(
                             "Dashboard failed to load after login and emergency recovery. " +
                                     "URL: " + currentUrl + " | Error: " + recoveryEx.getMessage()
@@ -356,81 +317,11 @@ public class Hooks extends PageObject {
     }
 
     // =========================================================
-    // takeDebugScreenshot
-    // Takes a named screenshot and attaches it to the Serenity
-    // HTML report using Serenity.takeScreenshot(). The name
-    // appears as a label in the Jenkins report so you can see
-    // exactly what the browser showed at each hook checkpoint.
-    //
-    // Naming convention used (visible in Jenkins report):
-    //   01_before_login_SSO_page
-    //   02_after_login_completed
-    //   03_after_cookie_restore
-    //   04_session_expired_logout_page    <- tells you session dropped
-    //   05_after_recovery_login
-    //   06_dashboard_loaded_hook_complete
-    //   login_FAILED_attempt_1            <- tells you login failed
-    //   login_retry_logout_page_attempt_1
-    //   login_FINAL_FAILURE_all_retries_exhausted
-    //   dashboard_FAILED_to_load          <- tells you page issue
-    // =========================================================
-    private void takeDebugScreenshot(String label) {
-        // Saves PNG directly via WebDriver TakesScreenshot.
-        // Serenity.recordReportData() / Serenity.takeScreenshot() both require
-        // BaseStepListener which is NOT available inside @Before hooks in this
-        // version of Serenity. Using WebDriver directly is the only reliable way.
-        // Screenshots are saved to target/hook-screenshots/ and archived by Jenkins.
-        // Add to Jenkinsfile: archiveArtifacts 'target/hook-screenshots/*.png'
-        try {
-            String fileTimestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("HHmmss"));
-            String fileName = "target/hook-screenshots/HOOK_" + fileTimestamp + "_" + label + ".png";
-            Files.createDirectories(Paths.get("target/hook-screenshots"));
-            byte[] bytes = ((TakesScreenshot) getDriver()).getScreenshotAs(OutputType.BYTES);
-            Files.write(Paths.get(fileName), bytes);
-            log.info("=== [HOOK SCREENSHOT] " + label + " | " + fileName + " | URL: " + getDriver().getCurrentUrl());
-        } catch (Exception e) {
-            log.warn("[HOOK SCREENSHOT FAILED] " + label + " | " + e.getMessage());
-        }
-    }
-
-    // =========================================================
-    // reportStep
-    // Adds a named step with description to the Serenity HTML
-    // report using Serenity.reportThat(). These appear as green
-    // info steps in the Jenkins report between the scenario steps,
-    // showing exactly what the hook did at each checkpoint.
-    //
-    // In Jenkins report you will see:
-    //   [HOOK] HOOK START - Fresh Login Path
-    //   [HOOK] LOGIN ATTEMPT 1 of 3
-    //   [HOOK] LOGIN - Email Entered
-    //   [HOOK] LOGIN - Password Submitted
-    //   [HOOK] LOGIN - TOTP Submitted
-    //   [HOOK] LOGIN SUCCESS
-    //   [HOOK] DASHBOARD WAIT - Started
-    //   [HOOK] HOOK COMPLETE - Dashboard Ready
-    //   --- then your scenario steps ---
-    // =========================================================
-    private void reportStep(String title, String detail) {
-        // Serenity.recordReportData() and Serenity.reportThat() both require
-        // BaseStepListener which is NOT registered during @Before hooks in this
-        // Serenity version. They throw "CurrentListener is null" internally and
-        // print a full ERROR stack trace that pollutes logs — even when caught.
-        // SOLUTION: log-only approach. These logs appear in two places:
-        //   1. Jenkins Console Output — searchable via === [HOOK] markers
-        //   2. Serenity HTML report "Output" tab — Serenity captures slf4j
-        //      output automatically per scenario into the Output tab.
-        //      Open scenario in report -> click "Output" tab -> see all hooks.
-        String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
-        log.info("================================================");
-        log.info("=== [HOOK] " + title);
-        log.info("=== DETAIL : " + detail);
-        log.info("=== TIME   : " + timestamp);
-        log.info("================================================");
-    }
-
-    // =========================================================
     // deleteStaleCookieFile
+    //
+    // Deletes cookies.ser before the first scenario of every build.
+    // Jenkins workspace keeps cookies.ser from previous builds.
+    // Those cookies are expired and cause immediate session failure.
     // =========================================================
     private void deleteStaleCookieFile() {
         try {
@@ -438,8 +329,6 @@ public class Hooks extends PageObject {
             if (Files.exists(cookiePath)) {
                 Files.delete(cookiePath);
                 log.info("deleteStaleCookieFile: deleted stale cookies.ser.");
-            } else {
-                log.info("deleteStaleCookieFile: no stale cookies.ser found.");
             }
         } catch (Exception e) {
             log.warn("deleteStaleCookieFile: could not delete - " + e.getMessage());
@@ -448,12 +337,34 @@ public class Hooks extends PageObject {
 
     // =========================================================
     // isOnLogoutPage
+    //
+    // Returns true when the browser is NOT on the ODC dashboard.
+    // Detects THREE states that mean "session is not valid":
+    //
+    // 1. docs.osttra.com/logout    = ODC logout page
+    // 2. sso.osttra.com/saml/login = SSO login page
+    //    (confirmed from logs: expired cookies redirect here)
+    // 3. data-testid=logout-content DOM element (DOM fallback)
+    // 4. null/empty URL            = driver/browser issue
+    //
+    // OLD BUG: only checked for "/logout" so when loadCookies()
+    // redirected to SSO login page it returned false (session valid)
+    // causing waitForDashboardToLoad() to fail after 30s.
     // =========================================================
     private boolean isOnLogoutPage() {
         try {
             String url = getDriver().getCurrentUrl();
-            if (url != null && url.contains("docs.osttra.com/logout")) {
-                log.warn("isOnLogoutPage: logout URL -> " + url);
+
+            if (url == null || url.trim().isEmpty()) {
+                log.warn("isOnLogoutPage: URL null/empty - session invalid.");
+                return true;
+            }
+            if (url.contains("docs.osttra.com/logout")) {
+                log.warn("isOnLogoutPage: ODC logout page -> " + url);
+                return true;
+            }
+            if (url.contains("sso.osttra.com/saml/login")) {
+                log.warn("isOnLogoutPage: SSO login page (session expired) -> " + url);
                 return true;
             }
             boolean logoutDomPresent = !getDriver()
@@ -472,16 +383,34 @@ public class Hooks extends PageObject {
 
     // =========================================================
     // recoverFromLogoutPage
+    //
+    // Handles two session-invalid states:
+    //
+    // CASE 1 - SSO login page (sso.osttra.com/saml/login):
+    //   Already on login form. No link to click.
+    //   Just return - login() will fill credentials directly.
+    //
+    // CASE 2 - ODC logout page (docs.osttra.com/logout):
+    //   Has "Click here to login again" (data-testid=login-link).
+    //   Click it to navigate to SSO login page, then login() runs.
     // =========================================================
     private void recoverFromLogoutPage() {
         try {
-            log.info("recoverFromLogoutPage: clicking login-link...");
+            String url = getDriver().getCurrentUrl();
+
+            if (url != null && url.contains("sso.osttra.com/saml/login")) {
+                log.info("recoverFromLogoutPage: already on SSO login page - no action needed.");
+                return;
+            }
+
+            log.info("recoverFromLogoutPage: clicking login-link on ODC logout page...");
             clickHereToLoginAgain
                     .withTimeoutOf(Duration.ofSeconds(8))
                     .waitUntilVisible()
                     .click();
             withAction().pause(Duration.ofSeconds(3)).build().perform();
-            log.info("recoverFromLogoutPage: success.");
+            log.info("recoverFromLogoutPage: clicked - now on SSO login page.");
+
         } catch (Exception e) {
             log.warn("recoverFromLogoutPage: link click failed - navigating to base URL.");
             try {
