@@ -32,10 +32,6 @@ public class Hooks extends PageObject {
     private Actions act;
     ConfigFileReader configfileReader;
 
-    // =========================================================
-    // ORIGINAL FIELDS - UNCHANGED
-    // =========================================================
-
     @FindBy(xpath = "//input[@placeholder='Enter email address']")
     private WebElementFacade username;
 
@@ -90,10 +86,6 @@ public class Hooks extends PageObject {
     static WebDriver driver;
     static volatile boolean cookiesResult = false;
     private static boolean globalSetupDone = false;
-
-    // =========================================================
-    // ORIGINAL @Before order=1 - UNCHANGED
-    // =========================================================
     @Before(value = "not @PureApi", order = 1)
     public static void globalSetup() {
         if (!globalSetupDone) {
@@ -113,33 +105,21 @@ public class Hooks extends PageObject {
         }
     }
 
-    // =========================================================
-    // @Before order=2
-    //
-    // FIX SUMMARY:
-    // 1. deleteStaleCookieFile() - removes expired cookies.ser
-    //    from previous Jenkins build before first scenario
-    // 2. isOnLogoutPage() now detects BOTH the ODC logout page
-    //    AND the SSO login page as "session not valid"
-    // 3. recoverFromLogoutPage() handles both cases correctly
-    // 4. waitForDashboardToLoad() confirms dashboard is ready
-    //    before allowing any scenario step to run - eliminates
-    //    AssertionError on first step of every scenario
-    // =========================================================
+    //Secondary hook to manage browser launch and decide between session restore or fresh login
     @Before(value = "not @PureApi", order = 2)
     public void beforeHookBrowserLaunch() throws IOException {
         if (!cookiesResult) {
-            // PATH 1: No session - fresh login
+            // Path 1: Fresh Login - Delete old session file and start credential flow
             deleteStaleCookieFile();
             open();
             withAction().pause(Duration.ofSeconds(10)).build().perform();
             login();
             withAction().pause(Duration.ofSeconds(5)).build().perform();
         } else {
-            // PATH 2: Cookie restore
+            // Path 2: Session Restore - Attempt to load cookies to bypass login
             cookies.loadCookies(getDriver(), configfileReader.getDataFromConfigFile("webdriver.base.url"));
             withAction().pause(Duration.ofSeconds(5)).build().perform();
-
+            // If the restored session is rejected, perform emergency recovery and login
             if (isOnLogoutPage()) {
                 log.warn("Session expired after cookie restore. Recovering...");
                 recoverFromLogoutPage();
@@ -148,18 +128,9 @@ public class Hooks extends PageObject {
                 withAction().pause(Duration.ofSeconds(5)).build().perform();
             }
         }
-
+        // Verification: Ensure the ODC dashboard is fully loaded before test steps begin
         waitForDashboardToLoad();
     }
-
-    // =========================================================
-    // login()
-    // Original flow preserved.
-    // FIX 1: Autocomplete dropdown dismissed before clicking Login
-    // FIX 2: TOTP timing safety (waits for next 30s window)
-    // FIX 3: navigate().to(baseUrl) instead of refresh() on retry
-    // FIX 4: Logout/SSO page recovery inside retry loop
-    // =========================================================
     public void login() {
         int retryCount = 3;
         int attempts = 0;
@@ -170,19 +141,16 @@ public class Hooks extends PageObject {
             log.info("Login Attempt: " + attempts);
 
             try {
-                // 1. Enter email
+                // Wait for the username field to be ready for interaction
                 username.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible().waitUntilClickable();
-
-                // FIX 1: Dismiss autocomplete dropdown
-                // Chrome shows a suggestion dropdown after sendKeys() that covers
-                // the Login button, causing click to fail. Steps:
-                // a) click field to focus, b) clear via JS, c) type email,
-                // d) press ESCAPE to dismiss dropdown, e) JS click Login button
                 username.click();
+                // Clear existing values via JavaScript to prevent autocomplete interference
                 ((JavascriptExecutor) getDriver()).executeScript("arguments[0].value = '';", username);
                 username.sendKeys(configfileReader.getDataFromConfigFile("username"));
+                // Press Escape to dismiss any browser-native autocomplete dropdowns
                 username.sendKeys(Keys.ESCAPE);
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
+                // Click Login button using JS to ensure it registers even if partially obscured
                 ((JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", login.waitUntilPresent());
 
                 // 2. Handle Important Information popup if it appears
@@ -217,12 +185,11 @@ public class Hooks extends PageObject {
                         log.warn("TOTP window ending in " + secondsRemaining + "s - waiting for next window.");
                         withAction().pause(Duration.ofSeconds(secondsRemaining + 1)).build().perform();
                     }
-
+                // Generate 6-digit MFA code and submit
                     TotpCode.sendKeys(getTOTPCode(configfileReader.getDataFromConfigFile("secretKey")));
                     submit.waitUntilClickable().click();
                 }
-
-                // 5. Save cookies
+                // Post-Login: Save the successful session cookies for future tests
                 withAction().pause(Duration.ofSeconds(3)).build().perform();
                 cookies.saveCookies(getDriver());
                 log.info("Login executed successfully.");
@@ -233,7 +200,7 @@ public class Hooks extends PageObject {
                 log.warn("Login failed on attempt " + attempts + " due to: " + e.getMessage());
 
                 if (attempts < retryCount) {
-                    // FIX 3: Navigate to base URL instead of refresh()
+                    //Navigate to base URL instead of refresh()
                     // refresh() on logout/error page reloads the same page.
                     // navigate().to(baseUrl) gets back to a clean starting point.
                     log.info("Navigating to base URL to retry...");
@@ -244,7 +211,7 @@ public class Hooks extends PageObject {
                     }
                     withAction().pause(Duration.ofSeconds(5)).build().perform();
 
-                    // FIX 4: Recover if retry landed on logout or SSO login page
+                    // FIX Recover if retry landed on logout or SSO login page
                     if (isOnLogoutPage()) {
                         log.warn("Retry landed on logout/SSO page - recovering...");
                         recoverFromLogoutPage();
@@ -257,10 +224,7 @@ public class Hooks extends PageObject {
             org.junit.Assert.fail("Failed to login securely after " + retryCount + " attempts.");
         }
     }
-
-    // =========================================================
-    // ORIGINAL getTOTPCode - UNCHANGED
-    // =========================================================
+    // Decodes the Secret Key and generates a valid 6-digit TOTP code
     private String getTOTPCode(String secretKey) {
         Base32 base32 = new Base32();
         byte[] bytes = base32.decode(secretKey);
@@ -315,14 +279,8 @@ public class Hooks extends PageObject {
             }
         }
     }
-
-    // =========================================================
-    // deleteStaleCookieFile
-    //
-    // Deletes cookies.ser before the first scenario of every build.
-    // Jenkins workspace keeps cookies.ser from previous builds.
-    // Those cookies are expired and cause immediate session failure.
-    // =========================================================
+    //deleteStaleCookieFile
+    // Deletes the local cookie file to ensure a clean login for the first test of a build
     private void deleteStaleCookieFile() {
         try {
             java.nio.file.Path cookiePath = Paths.get("src/test/resources/cookies.ser");
@@ -334,23 +292,7 @@ public class Hooks extends PageObject {
             log.warn("deleteStaleCookieFile: could not delete - " + e.getMessage());
         }
     }
-
-    // =========================================================
-    // isOnLogoutPage
-    //
-    // Returns true when the browser is NOT on the ODC dashboard.
-    // Detects THREE states that mean "session is not valid":
-    //
-    // 1. docs.osttra.com/logout    = ODC logout page
-    // 2. sso.osttra.com/saml/login = SSO login page
-    //    (confirmed from logs: expired cookies redirect here)
-    // 3. data-testid=logout-content DOM element (DOM fallback)
-    // 4. null/empty URL            = driver/browser issue
-    //
-    // OLD BUG: only checked for "/logout" so when loadCookies()
-    // redirected to SSO login page it returned false (session valid)
-    // causing waitForDashboardToLoad() to fail after 30s.
-    // =========================================================
+    // Checks current URL and DOM to detect if the session has been kicked out to a logout/login page
     private boolean isOnLogoutPage() {
         try {
             String url = getDriver().getCurrentUrl();
@@ -380,20 +322,7 @@ public class Hooks extends PageObject {
             return false;
         }
     }
-
-    // =========================================================
-    // recoverFromLogoutPage
-    //
-    // Handles two session-invalid states:
-    //
-    // CASE 1 - SSO login page (sso.osttra.com/saml/login):
-    //   Already on login form. No link to click.
-    //   Just return - login() will fill credentials directly.
-    //
-    // CASE 2 - ODC logout page (docs.osttra.com/logout):
-    //   Has "Click here to login again" (data-testid=login-link).
-    //   Click it to navigate to SSO login page, then login() runs.
-    // =========================================================
+    // Navigates from the logout screen back to the SSO login form to allow re-entry
     private void recoverFromLogoutPage() {
         try {
             String url = getDriver().getCurrentUrl();
