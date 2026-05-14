@@ -11,6 +11,7 @@ import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 
@@ -345,7 +346,7 @@ public class QueryBuilderPageObject extends PageObject {
             auth_Product.waitUntilVisible();
             evaluateJavascript("arguments[0].click();", auth_Product);
             for (String eachValue : splitValuesArray) {
-                WebElement eachValueElement = getDriver().findElement(By.xpath("//li[contains(text(),'"+eachValue+"')]"));
+                WebElement eachValueElement = getDriver().findElement(By.xpath("//li/span[contains(text(),'"+eachValue+"')]"));
                 evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", eachValueElement);
                 evaluateJavascript("arguments[0].click();", eachValueElement);
                 withAction().pause(Duration.ofSeconds(1)).build().perform();

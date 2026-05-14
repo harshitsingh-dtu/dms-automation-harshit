@@ -23,6 +23,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
 @Slf4j
 @Data
 public class QueryBuilderColumnsPageObject extends PageObject {
@@ -127,6 +128,40 @@ public class QueryBuilderColumnsPageObject extends PageObject {
             withAction().moveToElement(apply_search).click().pause(Duration.ofSeconds(2)).build().perform();
      }
 
+    public void verifyColumn(DataTable columns) {
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        List<Map<String, String>> data = columns.asMaps(String.class, String.class);
+        for (Map<String, String> dataTable_map : data) {
+            HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+//            WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
+            WebElementFacade filterOnListingScreen = find(By.xpath("//span[text()='" + dataTable.get("Column Name") + "']/ancestor::th//input"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            evaluateJavascript("arguments[0].click();", filterOnListingScreen);
+            filterOnListingScreen.clear();
+            if(dataTable.get("Column Name").contains("PB") || dataTable.get("Column Name").contains("EB") || dataTable.get("Column Name").contains("Client"))
+            {
+                if(dataTable.get("value").trim().equalsIgnoreCase("A1 Fund SPC"))
+                {
+                    withAction().pause(Duration.ofSeconds(5)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+                }
+                else {
+                    withAction().sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(5)).build().perform();
+                    WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[text()='" + dataTable.get("value").trim() + "']"));
+                    withAction().pause(Duration.ofSeconds(5)).build().perform();
+                    valueOnListingScreen.waitUntilPresent();
+                    evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", valueOnListingScreen);
+                    evaluateJavascript("arguments[0].click();", valueOnListingScreen);
+                }
+            }
+            else {
+                withAction().pause(Duration.ofSeconds(5)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            }
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
+        }
+    }
+
     public void verifyAllColumns(DataTable columns) {
 
         List<Map<String, String>> data = columns.asMaps(String.class, String.class);
@@ -172,39 +207,7 @@ public class QueryBuilderColumnsPageObject extends PageObject {
         }
     }
 
-    public void verifyColumn(DataTable columns) {
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
-        List<Map<String, String>> data = columns.asMaps(String.class, String.class);
-        for (Map<String, String> dataTable_map : data) {
-            HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-//            WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
-            WebElementFacade filterOnListingScreen = find(By.xpath("//span[text()='" + dataTable.get("Column Name") + "']/ancestor::th//input"));
-            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
-            evaluateJavascript("arguments[0].click();", filterOnListingScreen);
-            filterOnListingScreen.clear();
-            if(dataTable.get("Column Name").contains("PB") || dataTable.get("Column Name").contains("EB") || dataTable.get("Column Name").contains("Client"))
-            {
-                if(dataTable.get("value").trim().equalsIgnoreCase("A1 Fund SPC"))
-                {
-                    withAction().pause(Duration.ofSeconds(5)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
-                }
-                else {
-                    withAction().sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(5)).build().perform();
-                    WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '" + dataTable.get("value").trim().toLowerCase() + "']"));
-                    withAction().pause(Duration.ofSeconds(5)).build().perform();
-                    valueOnListingScreen.waitUntilPresent();
-                    evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", valueOnListingScreen);
-                    evaluateJavascript("arguments[0].click();", valueOnListingScreen);
-                }
-            }
-            else {
-                withAction().pause(Duration.ofSeconds(5)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
-            }
-            withAction().pause(Duration.ofSeconds(5)).build().perform();
-            withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
-        }
-    }    public void user_Validates_the_columns_are_displayed_on_Dashboard(DataTable table) {
+    public void user_Validates_the_columns_are_displayed_on_Dashboard(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> dataTable : data) {
             String columnName = dataTable.get("Column Name");
