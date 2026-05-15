@@ -262,14 +262,9 @@ public class DocumentFrameworkPageObject extends PageObject {
     @FindBy(xpath = "(//div[text()='Master Agreement ISDA'])[2]")
     private WebElementFacade ISDA_text_inPDF;
 
-    @FindBy(xpath = "//*[text()='Approval Workflow for DN']")
-    private WebElementFacade Approval_Workflow_DN;
-
     @FindBy(xpath = "//img[@alt='Delete']")
     private WebElementFacade DeleteIcon;
 
-    @FindBy(xpath = "//button[text()='Yes']")
-    private WebElementFacade YesButton;
     @FindBy(xpath = "//button[text()='No']")
     private WebElementFacade NoButton;
 
