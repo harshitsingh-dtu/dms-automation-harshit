@@ -49,7 +49,7 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User clicks on Create New Document")
     public void user_clicks_on_create_new_document() {
-        withAction().pause(Duration.ofSeconds(10)).build().perform();
+        withAction().pause(Duration.ofSeconds(12)).build().perform();
         documentCreateNewPageObject.clickNewDocument();
     }
     @Then("User clicks on edit icon")
