@@ -63,7 +63,7 @@ public class AlternateLegalEntityCreateStep extends PageObject {
     public void Click_On_AddNew_Button(){
         Assert.assertTrue(AlternateLegalEntityPageObject.getAddNewButton().isDisplayed());
         AlternateLegalEntityPageObject.getAddNewButton().click();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
     }
     @Then("^User enters new Alternate name and Comments$")
     public void user_Enters_New_AlternateName(DataTable table){

@@ -36,7 +36,7 @@ Scenario: Validate all the approval agreement Screen Elements
     Then Validate User is on Alternate Legal Entity names Screen
     Then User searches for the LEI in the search bar
       |update screen search lei   |
-      |LEBE INVEST AS 1                   |
+      |10019038 Canada Ltd.       |
     Then User clicks on update button
     Then User clicks on versions button
     Then User click on Add new button
@@ -222,8 +222,8 @@ Scenario: Validate all the approval agreement Screen Elements
     Then User clicks on versions button
     Then User click on Add new button
     And User enters new Alternate name and Comments
-      |New Alternate Name|Comments        |
-      |LEBE INVEST AS 1           | Resetting Data |
+      |New Alternate Name    |Comments        |
+      |10019038 Canada Ltd.  | Resetting Data |
     Then Clicks on Submit Button
     Then User validates text is visible
       |Text                      |

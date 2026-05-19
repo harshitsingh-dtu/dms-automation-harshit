@@ -29,7 +29,7 @@ Scenario: Validate if restriction is created and in Draft state then the in app 
     |COP|
     |CRC|
     |ISK|
-#  And User will submit the changes
+  And User will submit the changes
   And User enables Tenor
   * User will input Auth Tenor value
     | Auth Value |
@@ -62,12 +62,17 @@ Scenario: Validate if restriction is created and in Draft state then the in app 
   Then User is able to check the notification for new draft DF
 
   @TC=6578 @TC=6577
-  Scenario: Validate if restriction is edited then the in app notification is send & no Notification for expired
-    Given User is on Document Framework Page
-    And user will select Column Values on Document Framework screen
-      |Column Name   |value                |
-      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
-      |EB Name       |3243575 CANADA INC.  |
+    Scenario: Validate if restriction is edited then the in app notification is send & no Notification for expired
+      Given User is on Document Framework Page
+      When User clicks on Column Selection button
+      And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      |Column Name|
+      |PB Name    |
+      |EB Name    |
+      And user will select Column Values on Document Framework screen
+      |Column Name   |value                                |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED|
+      |EB Name       |3243575 CANADA INC.                  |
     And user clicks on Document Edit icon
     And User will select acting as for edit document
       |acting as|

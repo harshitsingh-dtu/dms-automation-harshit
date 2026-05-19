@@ -49,7 +49,7 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User clicks on Create New Document")
     public void user_clicks_on_create_new_document() {
-        withAction().pause(Duration.ofSeconds(10)).build().perform();
+        withAction().pause(Duration.ofSeconds(12)).build().perform();
         documentCreateNewPageObject.clickNewDocument();
     }
     @Then("User clicks on edit icon")
@@ -653,11 +653,17 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User clicks on Auth Scope Tab in Final Preview")
     public void user_click_on_Auth_Scope_inPReview() {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        WebElementFacade authScopeBtn = documentCreateNewPageObject.getAuthScope_InPreview();
+        authScopeBtn.withTimeoutOf(Duration.ofSeconds(20)).waitUntilPresent();
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", authScopeBtn);
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getAuthScope_InPreview());
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-        Assert.assertTrue(documentCreateNewPageObject.getAuthScope_InPreview().isVisible());
-        documentCreateNewPageObject.getAuthScope_InPreview().click();
+        Assert.assertTrue("Auth Scope tab in preview is not visible", authScopeBtn.isCurrentlyVisible());
+        try {
+            authScopeBtn.click();
+        } catch (Exception e) {
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].click();", authScopeBtn);
+        }
         withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
 

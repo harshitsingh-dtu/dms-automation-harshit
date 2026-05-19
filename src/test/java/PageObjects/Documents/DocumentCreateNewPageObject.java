@@ -107,7 +107,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade DocumentTermsDocTemplate;
     @FindBy(xpath = "(//button[text()='Auth Scope'])[1]")
     private WebElementFacade AuthScope_tab;
-    @FindBy(xpath = "(//button[text()='Auth Scope'])[2]")
+    @FindBy(xpath = "//div[contains(@class, 'preview')]//button[text()='Auth Scope'] | (//button[text()='Auth Scope'])[2]")
     private WebElementFacade AuthScope_InPreview;
     @FindBy(xpath = "//input[@placeholder='Select Product Group']")
     private WebElementFacade AuthProducts_group;
@@ -448,7 +448,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     @FindBy(xpath = "//div[@class='content-label']")
 //table[@class='doc-table']//button[@class='link'][1]//div[@class='content-label']
     private WebElementFacade docVersionID_Edit;//table[@class='doc-table']//button[@class='link'][1]
-    @FindBy(xpath = "//span[text()='DN']")
+    @FindBy(xpath = "//table[@class='doc-table']/tbody/tr/td[text()='DN']")
     private WebElementFacade DN_doc_Listing_screen;
     @FindBy(xpath = "//td[text()='4 Way']")
     private WebElementFacade Way4_doc_Listing_screen;
@@ -994,8 +994,8 @@ public class DocumentCreateNewPageObject extends PageObject {
         try {
             List<List<String>> leilist = table.asLists();
             for (List<String> columns : leilist) {
-                String LeiType = columns.get(0);
-                String leiValue = columns.get(1);
+                String LeiType = columns.get(0).trim();
+                String leiValue = columns.get(1).trim();
 
                 if (leiValue.equalsIgnoreCase("Random")) {
                     switch (LeiType) {
@@ -1045,8 +1045,13 @@ public class DocumentCreateNewPageObject extends PageObject {
 
                         try {
                             WebElementFacade exactOption = find(By.xpath(exactMatchXpath));
-                            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", exactOption);
-                            exactOption.waitUntilClickable().click();
+                            if (exactOption.withTimeoutOf(Duration.ofSeconds(8)).isPresent()) {
+                                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", exactOption);
+                                exactOption.click();
+                                log.info("Selected exact match for: " + leiValue);
+                            } else {
+                                throw new Exception("Exact option not present");
+                            }
                         } catch (Exception ex) {
                             //WebElementFacade fallbackOption = find(By.xpath("//*[text()='" + leiValue + "']"));
                             WebElementFacade fallbackOption = find(By.xpath("//*[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerValue + "']"));
@@ -1060,7 +1065,7 @@ public class DocumentCreateNewPageObject extends PageObject {
             }
 
         } catch (Exception e) {
-            log.info("Unable to select Parties -->" + e);
+            log.info("Unable to select Parties -->" + e.getMessage());
             Assert.fail();
         }
     }
@@ -1227,6 +1232,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         } catch (Exception e) {
             log.warn("Page load wait timed out or interrupted: " + e.getMessage());
         }
+        withAction().pause(Duration.ofSeconds(10)).build().perform();
     }
 
     public void clickNextbtnonAuthScope() {
