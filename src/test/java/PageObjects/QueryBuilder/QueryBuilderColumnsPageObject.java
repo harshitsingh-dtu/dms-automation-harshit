@@ -91,6 +91,11 @@ public class QueryBuilderColumnsPageObject extends PageObject {
 
 
     public void selectSearchBar() {
+        // Open Column Selection panel if not already open (works for all screens)
+        if (!search_bar.isCurrentlyVisible()) {
+            columnsSelection_btn.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }
         search_bar.waitUntilPresent().click();
     }
 

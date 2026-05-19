@@ -1038,13 +1038,10 @@ public class DocumentCreateNewPageObject extends PageObject {
 
                     if (targetElement != null) {
                         targetElement.waitUntilVisible();
-                        // Use Ctrl+A + Backspace to clear for React state consistency
-                        act.moveToElement(targetElement).click()
-                           .sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE)
-                           .sendKeys(leiValue).pause(Duration.ofSeconds(4)).build().perform();
-
-                        // Improved XPath using normalize-space
-                        String exactMatchXpath = "//*[contains(@class, 'menu') or contains(@class, 'results') or @role='presentation' or @role='listbox']//*[normalize-space(.)='" + leiValue + "']";
+                        act.moveToElement(targetElement).click().sendKeys(leiValue).pause(Duration.ofSeconds(3)).build().perform();
+                        String lowerValue = leiValue.trim().toLowerCase();
+                        //String exactMatchXpath = "//*[contains(@class, 'menu') or contains(@class, 'results') or @role='presentation' or @role='listbox']//*[text()='" + leiValue + "']";
+                        String exactMatchXpath = "//*[contains(@class, 'menu') or contains(@class, 'results') or @role='presentation' or @role='listbox']//*[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerValue + "']";
 
                         try {
                             WebElementFacade exactOption = find(By.xpath(exactMatchXpath));
@@ -1056,8 +1053,10 @@ public class DocumentCreateNewPageObject extends PageObject {
                                 throw new Exception("Exact option not present");
                             }
                         } catch (Exception ex) {
-                            log.warn("Dropdown selection failed for '" + leiValue + "', attempting keyboard fallback.");
-                            act.sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+                            //WebElementFacade fallbackOption = find(By.xpath("//*[text()='" + leiValue + "']"));
+                            WebElementFacade fallbackOption = find(By.xpath("//*[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerValue + "']"));
+                            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", fallbackOption);
+                            fallbackOption.waitUntilClickable().click();
                         }
 
                         withAction().pause(Duration.ofSeconds(1)).build().perform();

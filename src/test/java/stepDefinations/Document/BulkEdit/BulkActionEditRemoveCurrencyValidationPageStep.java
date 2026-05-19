@@ -67,6 +67,7 @@ public class BulkActionEditRemoveCurrencyValidationPageStep extends PageObject
     @Then("User clicks on NextButton")
     public void user_clicks_on_nextButton() {
         bulkActionEditRemoveCurrencyPageObject.click_Nextbtn();
+        waitForAbsenceOf("//div[contains(@class,'modal-backdrop')]");
     }
 
     @Then("User clicks on NextButton Again")

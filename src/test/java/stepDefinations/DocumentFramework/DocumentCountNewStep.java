@@ -25,9 +25,9 @@ public class DocumentCountNewStep extends PageObject {
         documentCountPageObject.associatedDrawer();
     }
 
-    @Then("Validate user click on close & return to document framwork screen")
-    public void validateUserClickOnCloseReturnToDocumentFramworkScreen() {
-        documentCountPageObject.getCloseButton().click();
+    @Then("Validate user click on close & return to document framework screen")
+    public void validateUserClickOnCloseReturnToDocumentFrameworkScreen() {
+        documentCountPageObject.evaluateJavascript("arguments[0].click();", documentCountPageObject.getCloseButton());
     }
 
     @Then("Validate document ID & version ID search box in Associated Document")
