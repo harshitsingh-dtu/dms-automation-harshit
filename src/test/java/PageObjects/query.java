@@ -61,4 +61,31 @@ public class query extends PageObject {
         }
         return results;
     }
+    /**
+     * Executes a PostgreSQL stored procedure (CALL statement).
+     * Used for document cleanup/reset operations.
+     *
+     * @param procedureCall The full CALL statement as a string.
+     */
+    public void executeStoredProcedure(String procedureCall) {
+        String url      = configFileReader.getDataFromConfigFile("db.url");
+        String user     = configFileReader.getDataFromConfigFile("db.user");
+        String password = configFileReader.getDataFromConfigFile("db.password");
+
+        log.info("Executing stored procedure: " + procedureCall);
+        try {
+            Class.forName("org.postgresql.Driver");
+            try (Connection conn = DriverManager.getConnection(url, user, password);
+                 Statement stmt  = conn.createStatement()) {
+                stmt.execute(procedureCall);
+                log.info("Stored procedure executed successfully.");
+            }
+        } catch (ClassNotFoundException e) {
+            log.error("PostgreSQL JDBC Driver not found.", e);
+            throw new RuntimeException("JDBC Driver not found", e);
+        } catch (SQLException e) {
+            log.error("SQL error during procedure execution: " + e.getMessage(), e);
+            throw new RuntimeException("Stored procedure execution failed: " + e.getMessage(), e);
+        }
+    }
 }
