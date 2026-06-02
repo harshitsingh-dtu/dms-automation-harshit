@@ -13,237 +13,195 @@ public class DocumentResetPageObject extends PageObject {
     query dbQuery;
 
     // =========================================================
-    // PRIVATE HELPER — Fetches lei_org_type id for one participant
-    // orgTypeKey: 1=PB, 2=EB, 3=Client
-    // Called internally — NOT exposed to feature file
+    // COMMON HELPER — Extract document_id from query result
     // =========================================================
-    private String getLeiOrgTypeId(String docTypeId, String leiId, int orgTypeKey) {
-        String sql = String.format(
-                "SELECT id::text FROM odc_org.lei_org_type " +
-                        "WHERE doc_type_id::text = '%s' " +
-                        "AND lei_id = '%s' " +
-                        "AND org_type_key = %d " +
-                        "LIMIT 1",
-                docTypeId, leiId, orgTypeKey
-        );
+    private String findDocumentId(String sql) {
         List<Map<String, Object>> result = dbQuery.fetchData(sql);
         if (result != null && !result.isEmpty()) {
-            return (String) result.get(0).get("id");
+            return (String) result.get(0).get("document_id");
         }
-        log.warn("lei_org_type ID not found for leiId={}, orgTypeKey={}", leiId, orgTypeKey);
         return null;
     }
 
 
     // =========================================================
-    // DN — CHECK if document exists
-    // =========================================================
-    public boolean doesDNDocumentExist(String docTypeId,
-                                       String pbLeiId,
-                                       String ebLeiId,
-                                       String clientLeiId) {
-
-        String pbLotId     = getLeiOrgTypeId(docTypeId, pbLeiId, 1);
-        String ebLotId     = getLeiOrgTypeId(docTypeId, ebLeiId, 2);
-        String clientLotId = getLeiOrgTypeId(docTypeId, clientLeiId, 3);
-
-        if (pbLotId == null || ebLotId == null || clientLotId == null) {
-            log.warn("DN existence check failed — one or more IDs not resolved. PB={}, EB={}, Client={}",
-                    pbLotId, ebLotId, clientLotId);
-            return false;
-        }
-
-        String sql = String.format(
-                "SELECT dp.document_id " +
-                        "FROM odc_doc.document d " +
-                        "INNER JOIN odc_doc.document_participants dp ON d.id::text = dp.document_id::text " +
-                        "WHERE d.document_type_id::text = '%s' " +
-                        "GROUP BY dp.document_id " +
-                        "HAVING " +
-                        "SUM(CASE WHEN dp.lei_org_type_doctype_id::text = '%s' AND dp.org_type_id = 1 AND dp.sequence = 1 THEN 1 ELSE 0 END) = 1 " +
-                        "AND SUM(CASE WHEN dp.lei_org_type_doctype_id::text = '%s' AND dp.org_type_id = 2 AND dp.sequence = 1 THEN 1 ELSE 0 END) = 1 " +
-                        "AND SUM(CASE WHEN dp.lei_org_type_doctype_id::text = '%s' AND dp.org_type_id = 3 AND dp.sequence = 1 THEN 1 ELSE 0 END) = 1 " +
-                        "AND COUNT(*) = 3",
-                docTypeId, pbLotId, ebLotId, clientLotId
-        );
-
-        List<Map<String, Object>> result = dbQuery.fetchData(sql);
-        boolean exists = result != null && !result.isEmpty();
-        log.info("DN document exists check result: {}", exists);
-        return exists;
-    }
-
-
-    // =========================================================
-    // DF — CHECK if document exists
-    // =========================================================
-    public boolean doesDFDocumentExist(String docTypeId,
-                                       String pbLeiId,
-                                       String ebLeiId) {
-
-        String pbLotId = getLeiOrgTypeId(docTypeId, pbLeiId, 1);
-        String ebLotId = getLeiOrgTypeId(docTypeId, ebLeiId, 2);
-
-        if (pbLotId == null || ebLotId == null) {
-            log.warn("DF existence check failed — PB={}, EB={}", pbLotId, ebLotId);
-            return false;
-        }
-
-        String sql = String.format(
-                "SELECT dp.document_id " +
-                        "FROM odc_doc.document d " +
-                        "INNER JOIN odc_doc.document_participants dp ON d.id::text = dp.document_id::text " +
-                        "WHERE d.document_type_id::text = '%s' " +
-                        "GROUP BY dp.document_id " +
-                        "HAVING " +
-                        "SUM(CASE WHEN dp.lei_org_type_doctype_id::text = '%s' AND dp.org_type_id = 1 AND dp.sequence = 1 THEN 1 ELSE 0 END) = 1 " +
-                        "AND SUM(CASE WHEN dp.lei_org_type_doctype_id::text = '%s' AND dp.org_type_id = 2 AND dp.sequence = 1 THEN 1 ELSE 0 END) = 1 " +
-                        "AND COUNT(*) = 2",
-                docTypeId, pbLotId, ebLotId
-        );
-
-        List<Map<String, Object>> result = dbQuery.fetchData(sql);
-        boolean exists = result != null && !result.isEmpty();
-        log.info("DF document exists check result: {}", exists);
-        return exists;
-    }
-
-
-    // =========================================================
-    // 4WAY — CHECK if document exists
-    // =========================================================
-    public boolean does4WayDocumentExist(String docTypeId,
-                                         String pb1LeiId,
-                                         String pb2LeiId,
-                                         String client1LeiId,
-                                         String client2LeiId) {
-
-        String pb1LotId     = getLeiOrgTypeId(docTypeId, pb1LeiId, 1);
-        String pb2LotId     = getLeiOrgTypeId(docTypeId, pb2LeiId, 1);
-        String client1LotId = getLeiOrgTypeId(docTypeId, client1LeiId, 3);
-        String client2LotId = getLeiOrgTypeId(docTypeId, client2LeiId, 3);
-
-        if (pb1LotId == null || pb2LotId == null ||
-                client1LotId == null || client2LotId == null) {
-            log.warn("4WAY existence check failed — PB1={}, PB2={}, C1={}, C2={}",
-                    pb1LotId, pb2LotId, client1LotId, client2LotId);
-            return false;
-        }
-
-        String sql = String.format(
-                "SELECT dp.document_id " +
-                        "FROM odc_doc.document d " +
-                        "INNER JOIN odc_doc.document_participants dp ON d.id::text = dp.document_id::text " +
-                        "WHERE d.document_type_id::text = '%s' " +
-                        "GROUP BY dp.document_id " +
-                        "HAVING " +
-                        "SUM(CASE WHEN dp.lei_org_type_doctype_id::text = '%s' AND dp.org_type_id = 1 AND dp.sequence = 1 THEN 1 ELSE 0 END) = 1 " +
-                        "AND SUM(CASE WHEN dp.lei_org_type_doctype_id::text = '%s' AND dp.org_type_id = 1 AND dp.sequence = 2 THEN 1 ELSE 0 END) = 1 " +
-                        "AND SUM(CASE WHEN dp.lei_org_type_doctype_id::text = '%s' AND dp.org_type_id = 3 AND dp.sequence = 1 THEN 1 ELSE 0 END) = 1 " +
-                        "AND SUM(CASE WHEN dp.lei_org_type_doctype_id::text = '%s' AND dp.org_type_id = 3 AND dp.sequence = 2 THEN 1 ELSE 0 END) = 1 " +
-                        "AND COUNT(*) = 4",
-                docTypeId, pb1LotId, pb2LotId, client1LotId, client2LotId
-        );
-
-        List<Map<String, Object>> result = dbQuery.fetchData(sql);
-        boolean exists = result != null && !result.isEmpty();
-        log.info("4WAY document exists check result: {}", exists);
-        return exists;
-    }
-
-
-    // =========================================================
-    // DN — RESET (check first, then delete or skip)
+    // DN — CHECK + RESET
+    // JOIN approach: lot.lei_id directly in HAVING
+    // PB (org_type=1, seq=1) + EB (org_type=2, seq=1)
+    //   + Client (org_type=3, seq=1) → COUNT = 3
     // =========================================================
     public void resetDNDocument(String docTypeId,
                                 String pbLeiId,
                                 String ebLeiId,
                                 String clientLeiId) {
 
-        log.info("--- DN RESET START ---");
-        log.info("Checking DN document existence for PB={}, EB={}, Client={}", pbLeiId, ebLeiId, clientLeiId);
+        log.info("=== DN RESET START ===");
+        log.info("PB={}, EB={}, Client={}", pbLeiId, ebLeiId, clientLeiId);
 
-        if (!doesDNDocumentExist(docTypeId, pbLeiId, ebLeiId, clientLeiId)) {
+        String sql = String.format(
+                "SELECT dp.document_id::text as document_id " +
+                        "FROM odc_doc.document d " +
+                        "INNER JOIN odc_doc.document_participants dp ON d.id::text = dp.document_id::text " +
+                        "INNER JOIN odc_org.lei_org_type lot ON lot.id::text = dp.lei_org_type_doctype_id::text " +
+                        "WHERE d.document_type_id::text = '%s' " +
+                        "GROUP BY dp.document_id " +
+                        "HAVING " +
+                        "SUM(CASE WHEN lot.lei_id = '%s' AND dp.org_type_id = 1 AND dp.sequence = 1 THEN 1 ELSE 0 END) = 1 " +
+                        "AND SUM(CASE WHEN lot.lei_id = '%s' AND dp.org_type_id = 2 AND dp.sequence = 1 THEN 1 ELSE 0 END) = 1 " +
+                        "AND SUM(CASE WHEN lot.lei_id = '%s' AND dp.org_type_id = 3 AND dp.sequence = 1 THEN 1 ELSE 0 END) = 1 " +
+                        "AND COUNT(*) = 3",
+                docTypeId, pbLeiId, ebLeiId, clientLeiId
+        );
+
+        String documentId = findDocumentId(sql);
+
+        if (documentId == null) {
             log.info("DN document NOT found in DB — skipping deletion.");
+            log.info("=== DN RESET SKIPPED ===");
             return;
         }
 
-        log.info("DN document found — proceeding with data reset...");
-        String call = String.format(
-                "CALL odc_doc.cleanup_document(" +
-                        "p_doc_type_id   => '%s', " +
-                        "p_pb_lei_id     => '%s', " +
-                        "p_eb_lei_id     => '%s', " +
-                        "p_client_lei_id => '%s')",
-                docTypeId, pbLeiId, ebLeiId, clientLeiId
-        );
+        log.info("DN document found. document_id={} — deleting...", documentId);
+        String call = String.format("CALL odc_doc.cleanup_document_by_id('%s')", documentId);
         dbQuery.executeStoredProcedure(call);
-        log.info("DN document reset complete.");
-        log.info("--- DN RESET END ---");
+        log.info("DN document deleted successfully. document_id={}", documentId);
+        log.info("=== DN RESET COMPLETE ===");
     }
 
-
     // =========================================================
-    // DF — RESET (check first, then delete or skip)
-    // Also auto-deletes all linked child DN documents
+    // DF — CHECK + RESET
+    // JOIN approach: lot.lei_id directly in HAVING
+    // PB (org_type=1, seq=1) + EB (org_type=2, seq=1) → COUNT = 2
+    //
+    // IMPORTANT: DF can contains child DNs,
+    // so first delete the DNs then DF.
     // =========================================================
     public void resetDFDocument(String docTypeId,
                                 String pbLeiId,
                                 String ebLeiId) {
 
-        log.info("--- DF RESET START ---");
-        log.info("Checking DF document existence for PB={}, EB={}", pbLeiId, ebLeiId);
+        log.info("=== DF RESET START ===");
+        log.info("PB={}, EB={}", pbLeiId, ebLeiId);
 
-        if (!doesDFDocumentExist(docTypeId, pbLeiId, ebLeiId)) {
+        String sql = String.format(
+                "SELECT dp.document_id::text as document_id " +
+                        "FROM odc_doc.document d " +
+                        "INNER JOIN odc_doc.document_participants dp ON d.id::text = dp.document_id::text " +
+                        "INNER JOIN odc_org.lei_org_type lot ON lot.id::text = dp.lei_org_type_doctype_id::text " +
+                        "WHERE d.document_type_id::text = '%s' " +
+                        "GROUP BY dp.document_id " +
+                        "HAVING " +
+                        "SUM(CASE WHEN lot.lei_id = '%s' AND dp.org_type_id = 1 AND dp.sequence = 1 THEN 1 ELSE 0 END) = 1 " +
+                        "AND SUM(CASE WHEN lot.lei_id = '%s' AND dp.org_type_id = 2 AND dp.sequence = 1 THEN 1 ELSE 0 END) = 1 " +
+                        "AND COUNT(*) = 2",
+                docTypeId, pbLeiId, ebLeiId
+        );
+
+        String documentId = findDocumentId(sql);
+
+        if (documentId == null) {
             log.info("DF document NOT found in DB — skipping deletion.");
+            log.info("=== DF RESET SKIPPED ===");
             return;
         }
 
-        log.info("DF document found — proceeding with data reset (child DNs will also be cleaned)...");
-        String call = String.format(
-                "CALL odc_doc.cleanup_document(" +
-                        "p_doc_type_id => '%s', " +
-                        "p_pb_lei_id   => '%s', " +
-                        "p_eb_lei_id   => '%s')",
-                docTypeId, pbLeiId, ebLeiId
+        log.info("DF document found. document_id={}", documentId);
+
+        // Step 1: Find and delete child DNs first
+        log.info("DF: Scanning for child DN documents...");
+        String childDnSql = String.format(
+                "SELECT DISTINCT dv1.document_id::text as document_id " +
+                        "FROM odc_doc.document_version dv1 " +
+                        "WHERE dv1.restriction_version_id IN (" +
+                        "  SELECT id FROM odc_doc.document_version WHERE document_id::text = '%s'" +
+                        ")",
+                documentId
         );
+
+        List<Map<String, Object>> childDns = dbQuery.fetchData(childDnSql);
+        if (childDns != null && !childDns.isEmpty()) {
+            for (Map<String, Object> childDn : childDns) {
+                String childDnId = (String) childDn.get("document_id");
+                log.info("DF: Deleting child DN document_id={}", childDnId);
+                String childCall = String.format("CALL odc_doc.cleanup_document_by_id('%s')", childDnId);
+                dbQuery.executeStoredProcedure(childCall);
+                log.info("DF: Child DN deleted. document_id={}", childDnId);
+            }
+        } else {
+            log.info("DF: No child DNs found.");
+        }
+
+        // Step 2: Delete DF document
+        log.info("DF: Deleting main DF document...");
+        String call = String.format("CALL odc_doc.cleanup_document_by_id('%s')", documentId);
         dbQuery.executeStoredProcedure(call);
-        log.info("DF document reset complete.");
-        log.info("--- DF RESET END ---");
+        log.info("DF document (and linked child DNs) deleted successfully. document_id={}", documentId);
+        log.info("=== DF RESET COMPLETE ===");
     }
 
 
     // =========================================================
-    // 4WAY — RESET (check first, then delete or skip)
+    // 4WAY — CHECK + RESET
+    // EXISTS approach: Each participant checked independently
+    // Avoids GROUP BY counting issues with cross-mapped LEIs
+    //
+    // PB1    (lei_id, org_type, seq=1)
+    // PB2    (lei_id, org_type, seq=2)
+    // Client1 (lei_id, org_type, seq=1)
+    // Client2 (lei_id, org_type, seq=2)
+    //
+    // ORDER BY created_date DESC LIMIT 1 → latest doc only
+    // (same participants can have multiple document)
     // =========================================================
     public void reset4WayDocument(String docTypeId,
-                                  String pb1LeiId,
-                                  String pb2LeiId,
-                                  String client1LeiId,
-                                  String client2LeiId) {
+                                  String pb1LeiId,    int pb1OrgTypeKey,
+                                  String pb2LeiId,    int pb2OrgTypeKey,
+                                  String client1LeiId, int client1OrgTypeKey,
+                                  String client2LeiId, int client2OrgTypeKey) {
 
-        log.info("--- 4WAY RESET START ---");
-        log.info("Checking 4WAY document existence for PB1={}, PB2={}, C1={}, C2={}",
-                pb1LeiId, pb2LeiId, client1LeiId, client2LeiId);
+        log.info("=== 4WAY RESET START ===");
+        log.info("PB1={} orgType={}, PB2={} orgType={}",
+                pb1LeiId, pb1OrgTypeKey, pb2LeiId, pb2OrgTypeKey);
+        log.info("C1={} orgType={}, C2={} orgType={}",
+                client1LeiId, client1OrgTypeKey, client2LeiId, client2OrgTypeKey);
 
-        if (!does4WayDocumentExist(docTypeId, pb1LeiId, pb2LeiId, client1LeiId, client2LeiId)) {
+        String sql = String.format(
+                "SELECT d.id::text as document_id " +
+                        "FROM odc_doc.document d " +
+                        "WHERE d.document_type_id::text = '%s' " +
+                        "  AND EXISTS (SELECT 1 FROM odc_doc.document_participants dp " +
+                        "              JOIN odc_org.lei_org_type lot ON lot.id::text = dp.lei_org_type_doctype_id::text " +
+                        "              WHERE dp.document_id::text = d.id::text AND lot.lei_id = '%s' AND dp.org_type_id = %d AND dp.sequence = 1) " +
+                        "  AND EXISTS (SELECT 1 FROM odc_doc.document_participants dp " +
+                        "              JOIN odc_org.lei_org_type lot ON lot.id::text = dp.lei_org_type_doctype_id::text " +
+                        "              WHERE dp.document_id::text = d.id::text AND lot.lei_id = '%s' AND dp.org_type_id = %d AND dp.sequence = 2) " +
+                        "  AND EXISTS (SELECT 1 FROM odc_doc.document_participants dp " +
+                        "              JOIN odc_org.lei_org_type lot ON lot.id::text = dp.lei_org_type_doctype_id::text " +
+                        "              WHERE dp.document_id::text = d.id::text AND lot.lei_id = '%s' AND dp.org_type_id = %d AND dp.sequence = 1) " +
+                        "  AND EXISTS (SELECT 1 FROM odc_doc.document_participants dp " +
+                        "              JOIN odc_org.lei_org_type lot ON lot.id::text = dp.lei_org_type_doctype_id::text " +
+                        "              WHERE dp.document_id::text = d.id::text AND lot.lei_id = '%s' AND dp.org_type_id = %d AND dp.sequence = 2) " +
+                        "ORDER BY d.created_date DESC " +
+                        "LIMIT 1",
+                docTypeId,
+                pb1LeiId,     pb1OrgTypeKey,
+                pb2LeiId,     pb2OrgTypeKey,
+                client1LeiId, client1OrgTypeKey,
+                client2LeiId, client2OrgTypeKey
+        );
+
+        String documentId = findDocumentId(sql);
+
+        if (documentId == null) {
             log.info("4WAY document NOT found in DB — skipping deletion.");
+            log.info("=== 4WAY RESET SKIPPED ===");
             return;
         }
 
-        log.info("4WAY document found — proceeding with data reset...");
-        String call = String.format(
-                "CALL odc_doc.cleanup_document(" +
-                        "p_doc_type_id    => '%s', " +
-                        "p_pb_lei_id      => '%s', " +
-                        "p_eb_lei_id      => NULL, " +
-                        "p_client_lei_id  => '%s', " +
-                        "p_pb2_lei_id     => '%s', " +
-                        "p_client2_lei_id => '%s')",
-                docTypeId, pb1LeiId, client1LeiId, pb2LeiId, client2LeiId
-        );
+        log.info("4WAY document found. document_id={} — deleting...", documentId);
+        String call = String.format("CALL odc_doc.cleanup_document_by_id('%s')", documentId);
         dbQuery.executeStoredProcedure(call);
-        log.info("4WAY document reset complete.");
-        log.info("--- 4WAY RESET END ---");
+        log.info("4WAY document deleted successfully. document_id={}", documentId);
+        log.info("=== 4WAY RESET COMPLETE ===");
     }
 }
