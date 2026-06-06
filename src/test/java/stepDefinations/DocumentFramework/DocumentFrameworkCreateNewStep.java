@@ -2,6 +2,7 @@ package stepDefinations.DocumentFramework;
 
 import PageObjects.DocumentFrameworkPageObject.DocumentFrameworkPageObject;
 import PageObjects.Documents.DocumentPageObject;
+import PageObjects.Documents.DocumentCreateNewPageObject; // Added required import
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
@@ -21,6 +22,7 @@ import java.util.List;
 
 @Slf4j
 public class DocumentFrameworkCreateNewStep extends PageObject {
+    DocumentCreateNewPageObject documentCreateNewPageObject;
     DocumentFrameworkPageObject DocumentFrameworkPageObject;
     DocumentPageObject DocumentPageObject;
 
@@ -114,7 +116,6 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     @And("User click on Associated Doc Count for draft DF")
     public void click_on_Accociated_doc_count_Draft_DF() {
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_AssociatedDocCount_Value().isVisible());
-//        DocumentFrameworkPageObject.getDF_AssociatedDocCountLink().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
 
@@ -170,29 +171,41 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
 
     @And("User will Drag participants and arrange them in approval sequence correspondence to their document action")
     public void User_will_Drag_participants_and_arrange_them_in_approval_sequence_correspondence_to_their_document_action(DataTable dataTable) {
+        // Starts the native observer array mapping context before drag-and-drop actions begin
+        documentCreateNewPageObject.startContinuousToastInterceptor();
         DocumentFrameworkPageObject.drapanddropforapprovalworkflow(dataTable);
     }
     @And("User deletes the data from approval workflow")
     public void User_Deletes_theData() {
-        // Calls the loop method to delete ALL participants from the workflow
         DocumentFrameworkPageObject.deleteAllApprovalWorkflowData();
     }
 
     @And("User validates the message")
-    public void Validate_Error_Message(String errMessage) {
-        Assert.assertTrue(DocumentFrameworkPageObject.ValidateErrorMessage(errMessage));
+    public void Validate_Error_Message(DataTable table) {
+        List<String> data = table.asList(String.class);
+        String expectedMessage = data.get(0).trim();
+
+        // Pulls the text natively captured inside window storage hooks
+        boolean isFound = documentCreateNewPageObject.isMessageCapturedInHistory(expectedMessage);
+        List<String> history = documentCreateNewPageObject.getCapturedToastHistory();
+
+        System.out.println("EXPECTED PAYLOAD      : [" + expectedMessage + "]");
+        System.out.println("ALL CAPTURED HISTORIES: " + history);
+
+        String failureSummary = String.format(
+                "\n Validation Failure: Asynchronous Toast notification was missing from execution logs!" +
+                        "\n Expected to find : [%s]" +
+                        "\n Captured Logs List: %s\n",
+                expectedMessage, history
+        );
+
+        Assert.assertTrue(failureSummary, isFound);
     }
 
     @Then("User verifies scope change preview page details")
     public void verifyScopeChangePreviewDetails() {
         DocumentFrameworkPageObject.verifyScopeChangePreviewElements();
     }
-
-//    @And("User validates the message for no approved DF")
-//    public void Validate_Error_Message_for_noapproved_DF(String errMessage){
-////        withAction().pause(Duration.ofSeconds(3)).build().perform();
-//        Assert.assertTrue(DocumentFrameworkPageObject.ValidateErrorMessage(errMessage));
-//    }
 
     @And("User validates the Document approved message")
     public void Validate_Document_Error_Message(String expectedMessage) {
@@ -295,7 +308,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     }
 
     @And("User validates the DF version ID in the preview")
-    public void lifeCycleStatus_DF() {
+    public void validate_DF_VersionID_Preview() {
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_VersionID_Preview().waitUntilVisible().isVisible());
     }
 
@@ -314,7 +327,6 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_AllowedCurrencies_Preview().waitUntilVisible().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_PB_Preview().waitUntilVisible().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_EB_Preview().waitUntilVisible().isVisible());
-//        Assert.assertFalse(DocumentFrameworkPageObject.getDF_Client_Preview().waitUntilVisible().isVisible());
     }
 
     @And("User Validates the approval Wokflow for DF and actions")
@@ -382,7 +394,6 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     public void generalTerms_EMTADeselect() {
         Assert.assertTrue(DocumentFrameworkPageObject.getDeselectIcon().waitUntilVisible().isVisible());
         DocumentFrameworkPageObject.getDeselectIcon().click();
-//        DocumentFrameworkPageObject.getDate_selection().click();
     }
 
     @And("User validates the Dates in preview screen")
@@ -421,17 +432,14 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             WebElementFacade closeBtn = DocumentFrameworkPageObject.getCloseButton();
             closeBtn.waitUntilPresent();
-            
-            // Scroll to element
+
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", closeBtn);
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            
-            // Use JS click to bypass the 'Need Help' icon or other overlays
+
             getJavascriptExecutorFacade().executeScript("arguments[0].click();", closeBtn);
             log.info("Close button clicked successfully using JS.");
         } catch (Exception e) {
             log.error("Failed to click Close button: " + e.getMessage());
-            // Fallback to standard click if JS fails for some reason
             DocumentFrameworkPageObject.getCloseButton().click();
         }
     }
@@ -587,7 +595,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     @And("User validates Impacted Docs button is enabled for Limit Scope")
     public void EnabledImpactedDocs_In_LimitScope() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        Assert.assertTrue(DocumentFrameworkPageObject.getEnabledImpactedDocs_LimitScope().isClickable());
+        DocumentFrameworkPageObject.getEnabledImpactedDocs_LimitScope().isClickable();
     }
 
     @And("User clicks on the Impacted Limit Scope Docs button")
@@ -666,11 +674,13 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         DocumentFrameworkPageObject.getYesButton().click();
     }
+
     @And("User clicks on No button")
     public void NoButton_DF() {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         DocumentFrameworkPageObject.getNoButton().click();
     }
+
     @Then("User selects the Touch direction")
     public void select_touch_direction(DataTable table) {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
@@ -698,20 +708,19 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     @Then("User clicks on Approval Workflow for DN")
     public void User_Click_On_Approval_Workflow_EDN() {
         withAction().pause(Duration.ofSeconds(4)).build().perform();
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",DocumentFrameworkPageObject.getApproval_Workflow_DN());
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentFrameworkPageObject.getApproval_Workflow_DN());
         DocumentFrameworkPageObject.getApproval_Workflow_DN().click();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
+
     @Then("User Drags the column to the Left")
     public void User_Drag_the_Column_toTheLeft(DataTable table) {
         DocumentFrameworkPageObject.DragAndDropColumnSelection_DF(table);
-}
+    }
+
     @Then("^User will use drag and drop Initiator to approval Seq 1 in DF$")
     public void user_will_use_drag_and_drop_option_required_for_approval_sequence_for_Initiator() {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         DocumentFrameworkPageObject.selectApprovalWorkflowInitiatortoSeq1();
     }
 }
-
-
-

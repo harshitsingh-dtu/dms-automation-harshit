@@ -1287,7 +1287,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @And("Validate No options should be displayed")
     public void NoOptionsDisplayed() {
-        Assert.assertTrue(documentCreateNewPageObject.getNoOptions().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getNoOptions().isDisplayed());
     }
     @And("Validate No options should Not be displayed")
     public void NoOptionsIsNotDisplayed() {
