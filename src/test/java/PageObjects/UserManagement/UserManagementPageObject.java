@@ -118,6 +118,9 @@ public class UserManagementPageObject extends PageObject {
     @FindBy(xpath = "//input[@placeholder='Select Role']")
     private WebElementFacade searchRole;
 
+    @FindBy(xpath = "//div[contains(@class,'MuiAutocomplete-noOptions')]")
+    private WebElementFacade roleDropdownNoOptions;
+
     public void navigateToUserManagement() {
         try {
             withAction().pause(Duration.ofSeconds(10)).build().perform();
@@ -231,6 +234,27 @@ public class UserManagementPageObject extends PageObject {
             }
         }
     }
+    private String lastSearchedRole = "";
+    public void searchRoleWithoutSelecting(DataTable roles) {
+        List<Map<String, String>> data = roles.asMaps(String.class, String.class);
+        for (Map<String, String> row : data) {
+            String roleName = row.get("Roles");
+            try {
+                searchRole.waitUntilVisible();
+                searchRole.click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                searchRole.sendKeys(roleName);
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
+                lastSearchedRole = roleName;
+                log.info("Typed '{}' in Role dropdown without selecting", roleName);
+            } catch (Exception e) {
+                log.error("Failed to type '{}' in Role dropdown: {}", roleName, e.getMessage());
+                Assert.fail("Could not interact with Role search field");
+            }
+        }
+    }
+
+
     public void checkifstatus_btn(){
         try {
             Assert.assertTrue(status_btn.isVisible());
@@ -301,6 +325,56 @@ public class UserManagementPageObject extends PageObject {
                 Assert.assertNotEquals(users.get(user),searched_emailidColumn.getText().trim());
                 log.error("Not able to search for the users");
             }
+        }
+    }
+
+    public boolean validateRoleDropdownNoOptionsDisplayed() {
+        try {
+            // Strategy 1: JS direct DOM — handles MUI portal rendering outside tree
+            String noOptionsText = (String) getJavascriptExecutorFacade().executeScript(
+                    "var el = document.querySelector('.MuiAutocomplete-noOptions');" +
+                            "return el ? el.innerText.trim() : null;"
+            );
+            if (noOptionsText != null && noOptionsText.equalsIgnoreCase("No options")) {
+                log.info("Strategy 1 passed — JS found 'No options': '{}'", noOptionsText);
+                return true;
+            }
+
+            // Strategy 2: Serenity WebElementFacade
+            if (roleDropdownNoOptions.isCurrentlyVisible()) {
+                String text = roleDropdownNoOptions.getText().trim();
+                if (text.equalsIgnoreCase("No options")) {
+                    log.info("Strategy 2 passed — WebElementFacade found 'No options': '{}'", text);
+                    return true;
+                }
+            }
+
+            // Strategy 3: Input retains typed text AND listbox has no options
+            String inputValue = (String) getJavascriptExecutorFacade().executeScript(
+                    "var el = document.querySelector('[data-testid=\"role-multiselect\"] input');" +
+                            "if (!el) el = document.querySelector('input[placeholder=\"Select Role\"]');" +
+                            "return el ? el.value.trim() : '';"
+            );
+            boolean listboxHasOptions = (Boolean) getJavascriptExecutorFacade().executeScript(
+                    "var lb = document.querySelector('[role=\"listbox\"]');" +
+                            "return lb ? lb.querySelectorAll('[role=\"option\"]').length > 0 : false;"
+            );
+            log.info("Strategy 3 check — input: '{}', lastSearched: '{}', listboxHasOptions: {}",
+                    inputValue, lastSearchedRole, listboxHasOptions);
+
+            if (!lastSearchedRole.isEmpty()
+                    && inputValue.equalsIgnoreCase(lastSearchedRole)
+                    && !listboxHasOptions) {
+                log.info("Strategy 3 passed — typed text present, no options in listbox");
+                return true;
+            }
+
+            log.error("All strategies failed to confirm 'No options' state");
+            return false;
+
+        } catch (Exception e) {
+            log.error("Unexpected error during 'No options' validation: {}", e.getMessage());
+            return false;
         }
     }
 

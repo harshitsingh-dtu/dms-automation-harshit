@@ -78,10 +78,23 @@ public class UserManagementWorkflowStep extends PageObject {
     public void user_seacrhesForTheRole(DataTable table) {
         userManagementPageObject.searchRole(table);
     }
+    @When("User searches for the role in User Access Screen without selecting")
+    public void userSearchesForRoleWithoutSelecting(DataTable table) {
+        userManagementPageObject.searchRoleWithoutSelecting(table);
+    }
 
     @And("User validates no record found should Not be displayed")
     public void No_record_Found_ISNOT_Displayed(){
         Assert.assertFalse(userManagementPageObject.getNoRecordFound_text().isCurrentlyVisible());
+    }
+
+    @Then("Validate No options should be displayed in Role dropdown")
+    public void validateNoOptionsInRoleDropdown() {
+        Assert.assertTrue(
+                "FAILED: 'No options' was not displayed in the Role dropdown",
+                userManagementPageObject.validateRoleDropdownNoOptionsDisplayed()
+        );
+        log.info("SUCCESS: 'No options' correctly displayed in Role dropdown");
     }
 
     @And("User validates Create new User button has been removed")
