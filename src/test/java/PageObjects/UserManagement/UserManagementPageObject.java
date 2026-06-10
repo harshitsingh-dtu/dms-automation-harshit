@@ -23,6 +23,8 @@ import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.openqa.selenium.WebElement;
+
 
 @Slf4j
 @Data
@@ -103,7 +105,7 @@ public class UserManagementPageObject extends PageObject {
     @FindBy(xpath = "//button[text()='Add']")
     private WebElementFacade new_user_add_btn;
 
-    @FindBy(xpath = "//div[text()='User already exists. ']")
+    @FindBy(xpath = "//*[@id='generic-error']")
     private WebElementFacade userExists_alert;
 
     @FindBy(xpath ="//div[@class='user-onboarding-heading']")
@@ -429,16 +431,34 @@ public class UserManagementPageObject extends PageObject {
         }
     }
 
-    public boolean search_new_users_and_add(List<String> users){
+    public boolean search_new_users_and_add(List<String> users) {
+        // users.get(0) = "user" (header), users.get(1) = actual email
+        String email = users.get(1);
+
         getJavascriptExecutorFacade().executeScript("window.scrollBy(0,-1000)");
         search_newUsers.waitUntilVisible();
+        search_newUsers.waitUntilClickable().clear();
         search_newUsers.click();
-        typeInto(search_newUsers,users.get(1));
+        search_newUsers.sendKeys(org.openqa.selenium.Keys.chord(org.openqa.selenium.Keys.CONTROL, "a"));
+        search_newUsers.sendKeys(org.openqa.selenium.Keys.DELETE);
+        typeInto(search_newUsers, email);
         withAction().pause(Duration.ofSeconds(5)).build().perform();
-        withAction().moveToElement(new_user_add_btn).click().pause(Duration.ofSeconds(3)).build().perform();
+
+        // DOM structure confirmed from DevTools:
+        // <div class="ops-list">
+        //   <p title="email">email</p>   <- sibling
+        //   <button>Add</button>         <- sibling
+        // </div>
+        // Use p[@title] -> following-sibling::button to click Add for the exact email
+        WebElement addBtnForUser = getDriver().findElement(
+                org.openqa.selenium.By.xpath(
+                        "//p[@title='" + email + "']/following-sibling::button"
+                )
+        );
+        getJavascriptExecutorFacade().executeScript("arguments[0].click();", addBtnForUser);
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         return userExists_alert.isVisible();
     }
-
 
 
 }

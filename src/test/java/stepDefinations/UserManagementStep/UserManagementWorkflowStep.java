@@ -216,7 +216,7 @@ public class UserManagementWorkflowStep extends PageObject {
     }
     @When("^user will search in find and add user and click on Add and Verify User already exists$")
     public void user_will_search_in_find_and_add_user_and_click_on_add(List<String> users){
-       Assert.assertTrue(userManagementPageObject.search_new_users_and_add(users));
+       Assert.assertTrue("User already exists",userManagementPageObject.search_new_users_and_add(users));
     }
 
     @Then("User removes lei mapping for doc type and org type")

@@ -2,7 +2,7 @@
 @UserManagementValidationsWorkflow @US=DMGS-4553 @US=DMGS-3920 @US=DMGS-4347
 Feature: User Management validation workflows for listing screen
 
-  @TC-1371 @TC-1375 @TC-1367 @1366 @TC-1365 @TC-7384 @Sanity @TC=7641 @TC-7643
+  @TC-1371 @TC-1375 @TC-1367 @1366 @TC-1365 @TC-7384 @Sanity @TC=7641 @TC-7643 @fixed
   Scenario: Verify User,search, values functionality
     Given User has logged in
     When User clicks on User management
