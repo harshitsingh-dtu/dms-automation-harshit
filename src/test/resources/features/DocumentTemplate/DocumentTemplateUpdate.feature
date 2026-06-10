@@ -3,7 +3,7 @@
 
 Feature: Document template update workflows
 
-  @TC-2714
+  @TC-2714 @fixed
   Scenario:validate document search functionality
     Given User will go to Document template screen
     And User will search for the document template
