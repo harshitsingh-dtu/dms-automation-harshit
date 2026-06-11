@@ -472,9 +472,9 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade search_versionID;
     @FindBy(xpath = "//div[text()='Bullion Trades']/..//input")
     private WebElementFacade BullionTrade_inputField;
-    @FindBy(xpath = "//th[text()='EB-1 LEI']")
+    @FindBy(xpath = "//th[contains(.,'EB-1 LEI') and not(contains(.,'Legal Entity'))]")
     private WebElementFacade EB1_LEI_Column;
-    @FindBy(xpath = "//th[text()='EB-1 Legal Entity Name']")
+    @FindBy(xpath = "//th[contains(.,'EB-1 Legal Entity Name')]")
     private WebElementFacade EB1_LegalEntityName_Column;
 
     @FindBy(xpath = "//div[@role='alert']")

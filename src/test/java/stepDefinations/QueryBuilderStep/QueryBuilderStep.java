@@ -64,6 +64,9 @@ public class QueryBuilderStep extends PageObject {
     public void user_can_see_and_type_into_the_query_name(){
         try {
             Assert.assertTrue(queryBuilderPageObject.getQueryname().isVisible());
+            // Clear out text properly using explicit Serenity action sequence
+            queryBuilderPageObject.getQueryname().click();
+            queryBuilderPageObject.getQueryname().clear();
             queryBuilderPageObject.getQueryname().typeAndEnter("testing text");
         }
         catch (AssertionError e){
@@ -154,9 +157,13 @@ public class QueryBuilderStep extends PageObject {
             log.error("No error is captured");
         }
     }
+
     @Then("^User clicks on save and apply$")
     public void user_clicks_on_save_and_apply() {
-        queryBuilderPageObject.getSave_and_apply_btn().click();
+        // Safe micro-pause to ensure the React UI catches up with state validation flags
+        withAction().pause(Duration.ofMillis(500)).build().perform();
+
+        queryBuilderPageObject.getSave_and_apply_btn().waitUntilClickable().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
 
