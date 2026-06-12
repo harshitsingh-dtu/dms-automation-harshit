@@ -1,5 +1,6 @@
 package stepDefinations.OrgManagementStep;
 
+import PageObjects.Documents.DocumentCreateNewPageObject;
 import PageObjects.OrgManagement.OrgManagementPageObject;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
@@ -18,6 +19,7 @@ import java.util.List;
 
 public class OrgManagementValidationWorkflowStep extends PageObject {
     OrgManagementPageObject orgManagementPageObject;
+    DocumentCreateNewPageObject documentCreateNewPageObject;
     @Then("^User navigates to the organisation screen$")
     public void user_navigates_to_the_organisation_screen() {
         orgManagementPageObject.navigateToOrganizationScreen();
@@ -124,6 +126,7 @@ public class OrgManagementValidationWorkflowStep extends PageObject {
     @Then("^User click toggle button for DN Push Notification$")
     public void user_enables_DNPushNotification() {
         WebElementFacade toggle = orgManagementPageObject.getDNPushNotifications_button();
+        documentCreateNewPageObject.startContinuousToastInterceptor();
         toggle.waitUntilClickable().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }

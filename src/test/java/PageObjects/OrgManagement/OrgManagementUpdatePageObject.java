@@ -39,7 +39,7 @@ public class OrgManagementUpdatePageObject extends PageObject {
 //Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade leiorgtypestatus_txt;
 
-    @FindBy(xpath = "//input[@placeholder='Search by LEI or name']")
+    @FindBy(xpath = "//input[contains(@placeholder,'Search by LEI')]")
 //Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade searchbar;
 
