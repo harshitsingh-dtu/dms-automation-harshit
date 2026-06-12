@@ -2,7 +2,7 @@
 @Regression
 Feature: Organization Management Functionality
 
-  @TC-1645
+  @TC-1645 @fixed
   Scenario: User is able to change online to lite
     Given User is on the organization update screen
       | listing screen search lei |
@@ -14,7 +14,7 @@ Feature: Organization Management Functionality
       | Org type |
       | PB       |
 
-  @TC-1652 @TC-6700
+  @TC-1652 @TC-6700 @fixed
   Scenario: User is able to change lite to online
     Given User is on the organization update screen
       | listing screen search lei |
@@ -26,7 +26,7 @@ Feature: Organization Management Functionality
       | Org type |
       | PB       |
 
-  @TC-1619 @TC-7573
+  @TC-1619 @TC-7573 @fixed
   Scenario: User is able to see all the elements on the Organization Update screen
     Given User will reach the Organization section
     And User is on the update screen

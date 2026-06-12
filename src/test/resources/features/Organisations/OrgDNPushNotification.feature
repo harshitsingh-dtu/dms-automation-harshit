@@ -1,4 +1,4 @@
-@document_type=4-way @orgManagement @CRDS
+@document_type=4-way @orgManagement
 @Regression @US=3620 @US=3283
 
 Feature: Workflow of DN PushNotifications for organisations
@@ -8,8 +8,8 @@ Feature: Workflow of DN PushNotifications for organisations
     Given User navigates to the organisation screen
     Then User validates DN Push Notification button on Organisation Screen
     Then User searches the Organisation
-      |search_orgname                           |
-      |	Federal Life Insurance Company          |
+      |search_orgname |
+      | BARCLAYS PLC  |
     And User click toggle button for DN Push Notification
     And User validates the message
       |DN push notifications enabled for|
@@ -19,7 +19,7 @@ Feature: Workflow of DN PushNotifications for organisations
       | Document Type | Acting As |
       | DN            | PB        |
     And User select the LEIs
-      |Prime Broker 1   |	Federal Life Insurance Company|
+      |Prime Broker 1   | BARCLAYS PLC  |
     And User validates the Alternate Executing Broker ID field is visible Second
     And User validates the Alternate Client ID field is visible
     Then User enters the random characters into Alternate Executing Broker ID dropdown value button
@@ -91,8 +91,8 @@ Feature: Workflow of DN PushNotifications for organisations
     Given User navigates to the organisation screen
     Then User validates DN Push Notification button on Organisation Screen
     Then User searches the Organisation
-      | search_orgname                          |
-      |	Federal Life Insurance Company          |
+      | search_orgname       |
+      |	 BARCLAYS PLC        |
     Then User click toggle button for DN Push Notification
     And User validates the message
       |DN push notifications disabled for|

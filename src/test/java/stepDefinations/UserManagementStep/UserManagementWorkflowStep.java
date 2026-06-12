@@ -1,5 +1,6 @@
 package stepDefinations.UserManagementStep;
 
+import PageObjects.Documents.DocumentCreateNewPageObject;
 import PageObjects.UserManagement.UserManagementEditDetailsPageObject;
 import PageObjects.UserManagement.UserManagementPageObject;
 import io.cucumber.datatable.DataTable;
@@ -22,7 +23,7 @@ import java.util.Map;
 public class UserManagementWorkflowStep extends PageObject {
     UserManagementPageObject userManagementPageObject;
     UserManagementEditDetailsPageObject userManagementEditDetailsPageObject;
-
+    DocumentCreateNewPageObject documentCreateNewPageObject;
     @Then("^User reaches the User Management screen$")
     public void user_reaches_the_user_management_screen(){
         userManagementPageObject.userManagementscreen();
@@ -212,6 +213,7 @@ public class UserManagementWorkflowStep extends PageObject {
 
     @Then("^User should be able to change the status using toggle button$")
     public void user_should_be_able_to_able_the_status_of_toggle_button(){
+        documentCreateNewPageObject.startContinuousToastInterceptor();
         userManagementPageObject.change_toggle_status();
     }
     @When("^user will search in find and add user and click on Add and Verify User already exists$")
