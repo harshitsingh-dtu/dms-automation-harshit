@@ -130,6 +130,18 @@ public class OrgManagementValidationWorkflowStep extends PageObject {
         toggle.waitUntilClickable().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
+
+    @Then("^User click toggle button for DN Push Notification to enable$")
+    public void user_clicks_toggle_to_enable_DNPushNotification() {
+        documentCreateNewPageObject.startContinuousToastInterceptor();
+        orgManagementPageObject.toggleDNPushNotificationAndEnsureEnabled();
+    }
+
+    @Then("^User click toggle button for DN Push Notification to disable$")
+    public void user_clicks_toggle_to_disable_DNPushNotification() {
+        documentCreateNewPageObject.startContinuousToastInterceptor();
+        orgManagementPageObject.toggleDNPushNotificationAndEnsureDisabled();
+    }
     @Then("^User validates the Alternate Executing Broker ID field is visible$")
     public void user_validates_AlternateExecutingBrokerID() {
         Assert.assertTrue(orgManagementPageObject.getAlternateEB_ID().isVisible());

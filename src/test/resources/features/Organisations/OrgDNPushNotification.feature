@@ -10,7 +10,8 @@ Feature: Workflow of DN PushNotifications for organisations
     Then User searches the Organisation
       |search_orgname |
       | BARCLAYS PLC  |
-    And User click toggle button for DN Push Notification
+    #And User click toggle button for DN Push Notification
+    And User click toggle button for DN Push Notification to enable
     And User validates the message
       |DN push notifications enabled for|
     Then User is on Document Page
@@ -41,6 +42,7 @@ Feature: Workflow of DN PushNotifications for organisations
       |Client-1 Legal Entity Name    |3G Fund, L.P.                         |
       |Document Status               |Draft                                 |
     Then User clicks on edit icon
+    #not abel to find add alternate name
     Then User click on add Alternate ID
     Then User enters the random characters into the Alternate ID in document
     And User validates the message
@@ -93,6 +95,7 @@ Feature: Workflow of DN PushNotifications for organisations
     Then User searches the Organisation
       | search_orgname       |
       |	 BARCLAYS PLC        |
-    Then User click toggle button for DN Push Notification
+    #Then User click toggle button for DN Push Notification
+    Then User click toggle button for DN Push Notification to disable
     And User validates the message
       |DN push notifications disabled for|
