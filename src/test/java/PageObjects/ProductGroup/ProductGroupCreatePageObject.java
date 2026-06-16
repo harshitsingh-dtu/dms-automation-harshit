@@ -60,6 +60,209 @@ public class ProductGroupCreatePageObject extends PageObject {
     private WebElementFacade groupstemplate_btn;
     @FindBy(xpath ="//div[text()='Product Group']")//div[text()='Currencies Group']
     private WebElementFacade ProductGrp_Btn;
+    @FindBy(xpath = "//button[@class='button' and @data-testid='delete-button']//img[@alt='delete-line']")
+    private WebElementFacade ProductLine_Delete_Btn;
+    @FindBy(xpath = "//div[contains(@class, 'Toastify__toast-container') and contains(., 'There should be at least one line to create this product group')]")
+    private WebElementFacade lastLineDeletionAlert;
+    @FindBy(xpath = "//button[@data-testid='copy-button']")
+    private WebElementFacade copyButton;
+
+    public void createNewProductGroupFromFeature(DataTable table) {
+        clickCreateProductGroup();
+        
+        List<Map<String, String>> dataList = table.asMaps(String.class, String.class);
+        
+        // Loop over each row in the datatable and enter details. Add product line after each.
+        for(int i = 0; i < dataList.size(); i++) {
+            Map<String, String> row = dataList.get(i);
+            
+            // Set Product Group Name only for the first row
+            if(i == 0) {
+                 try {
+                    productGroupName.waitUntilVisible();
+                    lastGeneratedProductName = row.get("Product Group Name");
+                    act.moveToElement(productGroupName).click().sendKeys(lastGeneratedProductName).pause(Duration.ofSeconds(2)).build().perform();
+                }catch (Exception e){
+                    log.error("Unable to input product name-->"+e);
+                    Assert.fail();
+                }
+            }
+            
+            // Set Organisation
+             try{
+                organisation.waitUntilClickable().click();
+                act.moveToElement(organisation).click().sendKeys(row.get("Organisation Name")).pause(Duration.ofSeconds(2)).build().perform();
+                act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            }catch (Exception e){
+                log.error("Unable to input organisation-->"+e);
+                Assert.fail();
+            }
+            
+            // Set Asset Class
+             try{
+                SelectAssetClass.click();
+                act.moveToElement(SelectAssetClass).click().sendKeys(row.get("Asset Class")).pause(Duration.ofSeconds(2)).build().perform();
+                act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            }catch (Exception e){
+                log.error("Unable to input Asset class-->"+e);
+                Assert.fail();
+            }
+            
+            // Set Product Family
+            try{
+                SelectProductFamily.click();
+                act.moveToElement(SelectProductFamily).click().sendKeys(row.get("Product Family")).pause(Duration.ofSeconds(5)).build().perform();
+                act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            }catch (Exception e){
+                log.error("Unable to input product family-->"+e);
+                Assert.fail();
+            }
+            
+            // Set Product
+            try{
+                SelectProduct.click();
+                act.moveToElement(SelectProduct).click().sendKeys(row.get("Product")).pause(Duration.ofSeconds(5)).build().perform();
+                act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            }catch (Exception e){
+                log.error("Unable to select Product-->"+e);
+                Assert.fail();
+            }
+            
+            AddProductLine();
+        }
+        Submit_btn();
+    }
+    
+    public void enterProductGroupDetails(DataTable table) {
+        List<Map<String, String>> dataList = table.asMaps(String.class, String.class);
+        
+        // Loop over each row in the datatable and enter details. Add product line after each.
+        for(int i = 0; i < dataList.size(); i++) {
+            Map<String, String> row = dataList.get(i);
+            
+            // Set Product Group Name only for the first row
+            if(i == 0) {
+                 try {
+                    productGroupName.waitUntilVisible();
+                    lastGeneratedProductName = row.get("Product Group Name");
+                    act.moveToElement(productGroupName).click().sendKeys(lastGeneratedProductName).pause(Duration.ofSeconds(2)).build().perform();
+                }catch (Exception e){
+                    log.error("Unable to input product name-->"+e);
+                    Assert.fail();
+                }
+            }
+            
+            // Set Organisation
+             try{
+                organisation.waitUntilClickable().click();
+                act.moveToElement(organisation).click().sendKeys(row.get("Organisation Name")).pause(Duration.ofSeconds(2)).build().perform();
+                act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            }catch (Exception e){
+                log.error("Unable to input organisation-->"+e);
+                Assert.fail();
+            }
+            
+            // Set Asset Class
+             try{
+                SelectAssetClass.click();
+                act.moveToElement(SelectAssetClass).click().sendKeys(row.get("Asset Class")).pause(Duration.ofSeconds(2)).build().perform();
+                act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            }catch (Exception e){
+                log.error("Unable to input Asset class-->"+e);
+                Assert.fail();
+            }
+            
+            // Set Product Family
+            try{
+                SelectProductFamily.click();
+                act.moveToElement(SelectProductFamily).click().sendKeys(row.get("Product Family")).pause(Duration.ofSeconds(5)).build().perform();
+                act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            }catch (Exception e){
+                log.error("Unable to input product family-->"+e);
+                Assert.fail();
+            }
+            
+            // Set Product
+            try{
+                SelectProduct.click();
+                act.moveToElement(SelectProduct).click().sendKeys(row.get("Product")).pause(Duration.ofSeconds(5)).build().perform();
+                act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            }catch (Exception e){
+                log.error("Unable to select Product-->"+e);
+                Assert.fail();
+            }
+            
+            AddProductLine();
+        }
+    }
+
+
+    public void updateProductGroupDetails(DataTable table) {
+        List<Map<String, String>> dataList = table.asMaps(String.class, String.class);
+        
+        // Loop over each row in the datatable and enter details. Add product line after each.
+        for(int i = 0; i < dataList.size(); i++) {
+            Map<String, String> row = dataList.get(i);
+            
+            // Set Product Group Name only for the first row
+            if(i == 0) {
+                 try {
+                    productGroupName.waitUntilVisible();
+                    lastGeneratedProductName = row.get("Product Group Name");
+                    act.moveToElement(productGroupName).click().sendKeys(lastGeneratedProductName).pause(Duration.ofSeconds(2)).build().perform();
+                }catch (Exception e){
+                    log.error("Unable to input product name-->"+e);
+                    Assert.fail();
+                }
+            }
+            
+            // Set Asset Class
+             try{
+                SelectAssetClass.click();
+                act.moveToElement(SelectAssetClass).click().sendKeys(row.get("Asset Class")).pause(Duration.ofSeconds(2)).build().perform();
+                act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            }catch (Exception e){
+                log.error("Unable to input Asset class-->"+e);
+                Assert.fail();
+            }
+            
+            // Set Product Family
+            try{
+                SelectProductFamily.click();
+                act.moveToElement(SelectProductFamily).click().sendKeys(row.get("Product Family")).pause(Duration.ofSeconds(5)).build().perform();
+                act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            }catch (Exception e){
+                log.error("Unable to input product family-->"+e);
+                Assert.fail();
+            }
+            
+            // Set Product
+            try{
+                SelectProduct.click();
+                act.moveToElement(SelectProduct).click().sendKeys(row.get("Product")).pause(Duration.ofSeconds(5)).build().perform();
+                act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            }catch (Exception e){
+                log.error("Unable to select Product-->"+e);
+                Assert.fail();
+            }
+            
+            AddProductLine();
+        }
+    }
+
+
+    public void clickProductLineDeleteBtn() {
+        ProductLine_Delete_Btn.waitUntilClickable().click();
+    }
+
+    public void validateLastLineDeletionAlert() {
+        Assert.assertTrue("Last line deletion alert is not displayed", lastLineDeletionAlert.isVisible());
+    }
+
+    public void clickCopyButton() {
+        copyButton.waitUntilClickable().click();
+    }
+
 
     public static List<String> generatedProductGroupNames = new ArrayList<>();
 
@@ -140,6 +343,18 @@ public class ProductGroupCreatePageObject extends PageObject {
     public void Submit_btn(){
         Submit_btn.waitUntilClickable().click();
     }
+    
+    public void submitAndVerify() {
+        Submit_btn();
+        try {
+            act.pause(Duration.ofSeconds(2)).build().perform();
+            Assert.assertTrue("Notification popup not visible", Notification_popUp.isVisible());
+        } catch (Exception e) {
+             log.error("Unable to find notification popup-->"+e);
+        }
+        ProductGroupText();
+    }
+    
     public void ProductGroupText(){
         Assert.assertTrue( createProductGroup.isVisible());
     }
@@ -153,19 +368,31 @@ public class ProductGroupCreatePageObject extends PageObject {
     public void ProductGroupDeleteNotificationPopUp(){
         Assert.assertTrue( PG_dlt_popUp.isVisible());
     }
-    public void ProductLinesExpanded(){
-//        Assert.assertTrue( FXCashFuture.isVisible());
-        Assert.assertTrue( EuropeanDigital.isVisible());
+    public void ProductLinesExpanded(DataTable table){
+        List<String> products = table.asList(String.class);
+        for(int i = 1; i < products.size(); i++) { // Start at 1 to skip header
+            String productName = products.get(i).trim();
+            try {
+                String dynamicXpath = "//span[contains(translate(normalize-space(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + productName.toLowerCase() + "')]";
+                WebElementFacade productElement = find(By.xpath(dynamicXpath));
+                productElement.waitUntilVisible();
+                Assert.assertTrue("Product line for " + productName + " is not expanded/visible", productElement.isVisible());
+            } catch (Exception e) {
+                log.error("Error finding expanded product line for: " + productName, e);
+                Assert.fail("Failed to validate expanded product line for: " + productName);
+            }
+        }
     }
 
     public void productGroup(DataTable productgroupname){
-        StringBuilder random =  DocumentTemplateCreatePageObject.randomStringGenerator();
+//        StringBuilder random =  DocumentTemplateCreatePageObject.randomStringGenerator();
         List<Map<String, String>> data = productgroupname.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             productGroupName.waitUntilVisible();
-            lastGeneratedProductName = dataTable.get("Product Group Name")+random;
+//            lastGeneratedProductName = dataTable.get("Product Group Name")+random;
+            lastGeneratedProductName = dataTable.get("Product Group Name");
             act.moveToElement(productGroupName).click().sendKeys(lastGeneratedProductName).pause(Duration.ofSeconds(2)).build().perform();
         }catch (Exception e){
             log.error("Unable to input product name-->"+e);
