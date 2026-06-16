@@ -349,8 +349,19 @@ Scenario: User copies the above document.
     Then User validates the Document approved message
       |Document is deleted|
 
-  @Sanity
+  @Sanity @fixed
   Scenario: Validate delete functionality for 4 Way
+
+    Given User resets 4Way document
+      | docTypeId         | 4dcb345e-4611-4a3c-931f-b5325c3df722 |
+      | pb1LeiId          | 254900SLCV8KI86BHL86                 |
+      | pb1OrgTypeKey     | 1                                    |
+      | pb2LeiId          | 335800S55XBFSN89C680                 |
+      | pb2OrgTypeKey     | 1                                    |
+      | client1LeiId      | 335800S55XBFSN89C680                 |
+      | client1OrgTypeKey | 3                                    |
+      | client2LeiId      | 254900SLCV8KI86BHL86                 |
+      | client2OrgTypeKey | 3                                    |
     Given User clicks on Create New Document
     Then User select document type,acting as
       | Document Type | Acting As |

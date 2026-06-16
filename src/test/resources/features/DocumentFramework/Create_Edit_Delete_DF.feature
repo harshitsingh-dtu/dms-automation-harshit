@@ -127,8 +127,12 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
       |Lifecycle status    |Terminated           |
     Then User validates the Approval Workflow for DN in the preview on DF listing screen
 
-  @Sanity
+  @Sanity @fixed
   Scenario: Validate delete functionality for DF
+    Given User resets DF document
+      | docTypeId | 7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
+      | pbLeiId   | 254900SLCV8KI86BHL86                |
+      | ebLeiId   | 549300GT2SFGUD4JWG60                 |
     Given User is on Document Framework Page
     And Click on create New Document Framework button
     And validate the document type value as DN
