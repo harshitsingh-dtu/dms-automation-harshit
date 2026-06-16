@@ -236,8 +236,13 @@ Feature: Workflow for Delete Document
       Then User validates the Document approved message
         |Document is terminated|
 
-    @Sanity
+    @Sanity @fixed
     Scenario: Validate delete functionality for DN
+      Given User resets DN document
+        | docTypeId   | 2bf00cd5-9056-41a1-a44d-5eb7a555010d |
+        | pbLeiId     | 254900SLCV8KI86BHL86                 |
+        | ebLeiId     | 549300ZLVED0VPNQPO73                 |
+        | clientLeiId | 724500Q59D1FS2E4PI53                 |
     Given User will go to Document screen
     Then User clicks on Create New Document
     Then User select document type,acting as

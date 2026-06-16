@@ -39,17 +39,20 @@ public class DocumentResetPageObject extends PageObject {
         log.info("PB={}, EB={}, Client={}", pbLeiId, ebLeiId, clientLeiId);
 
         String sql = String.format(
-                "SELECT dp.document_id::text as document_id " +
+                "SELECT d.id::text as document_id " +
                         "FROM odc_doc.document d " +
-                        "INNER JOIN odc_doc.document_participants dp ON d.id::text = dp.document_id::text " +
-                        "INNER JOIN odc_org.lei_org_type lot ON lot.id::text = dp.lei_org_type_doctype_id::text " +
                         "WHERE d.document_type_id::text = '%s' " +
-                        "GROUP BY dp.document_id " +
-                        "HAVING " +
-                        "SUM(CASE WHEN lot.lei_id = '%s' AND dp.org_type_id = 1 AND dp.sequence = 1 THEN 1 ELSE 0 END) = 1 " +
-                        "AND SUM(CASE WHEN lot.lei_id = '%s' AND dp.org_type_id = 2 AND dp.sequence = 1 THEN 1 ELSE 0 END) = 1 " +
-                        "AND SUM(CASE WHEN lot.lei_id = '%s' AND dp.org_type_id = 3 AND dp.sequence = 1 THEN 1 ELSE 0 END) = 1 " +
-                        "AND COUNT(*) = 3",
+                        "  AND EXISTS (SELECT 1 FROM odc_doc.document_participants dp " +
+                        "              JOIN odc_org.lei_org_type lot ON lot.id::text = dp.lei_org_type_doctype_id::text " +
+                        "              WHERE dp.document_id::text = d.id::text AND lot.lei_id = '%s' AND dp.org_type_id = 1 AND dp.sequence = 1) " +
+                        "  AND EXISTS (SELECT 1 FROM odc_doc.document_participants dp " +
+                        "              JOIN odc_org.lei_org_type lot ON lot.id::text = dp.lei_org_type_doctype_id::text " +
+                        "              WHERE dp.document_id::text = d.id::text AND lot.lei_id = '%s' AND dp.org_type_id = 2 AND dp.sequence = 1) " +
+                        "  AND EXISTS (SELECT 1 FROM odc_doc.document_participants dp " +
+                        "              JOIN odc_org.lei_org_type lot ON lot.id::text = dp.lei_org_type_doctype_id::text " +
+                        "              WHERE dp.document_id::text = d.id::text AND lot.lei_id = '%s' AND dp.org_type_id = 3 AND dp.sequence = 1) " +
+                        "ORDER BY d.created_date DESC " +
+                        "LIMIT 1",
                 docTypeId, pbLeiId, ebLeiId, clientLeiId
         );
 
@@ -84,16 +87,17 @@ public class DocumentResetPageObject extends PageObject {
         log.info("PB={}, EB={}", pbLeiId, ebLeiId);
 
         String sql = String.format(
-                "SELECT dp.document_id::text as document_id " +
+                "SELECT d.id::text as document_id " +
                         "FROM odc_doc.document d " +
-                        "INNER JOIN odc_doc.document_participants dp ON d.id::text = dp.document_id::text " +
-                        "INNER JOIN odc_org.lei_org_type lot ON lot.id::text = dp.lei_org_type_doctype_id::text " +
                         "WHERE d.document_type_id::text = '%s' " +
-                        "GROUP BY dp.document_id " +
-                        "HAVING " +
-                        "SUM(CASE WHEN lot.lei_id = '%s' AND dp.org_type_id = 1 AND dp.sequence = 1 THEN 1 ELSE 0 END) = 1 " +
-                        "AND SUM(CASE WHEN lot.lei_id = '%s' AND dp.org_type_id = 2 AND dp.sequence = 1 THEN 1 ELSE 0 END) = 1 " +
-                        "AND COUNT(*) = 2",
+                        "  AND EXISTS (SELECT 1 FROM odc_doc.document_participants dp " +
+                        "              JOIN odc_org.lei_org_type lot ON lot.id::text = dp.lei_org_type_doctype_id::text " +
+                        "              WHERE dp.document_id::text = d.id::text AND lot.lei_id = '%s' AND dp.org_type_id = 1 AND dp.sequence = 1) " +
+                        "  AND EXISTS (SELECT 1 FROM odc_doc.document_participants dp " +
+                        "              JOIN odc_org.lei_org_type lot ON lot.id::text = dp.lei_org_type_doctype_id::text " +
+                        "              WHERE dp.document_id::text = d.id::text AND lot.lei_id = '%s' AND dp.org_type_id = 2 AND dp.sequence = 1) " +
+                        "ORDER BY d.created_date DESC " +
+                        "LIMIT 1",
                 docTypeId, pbLeiId, ebLeiId
         );
 
