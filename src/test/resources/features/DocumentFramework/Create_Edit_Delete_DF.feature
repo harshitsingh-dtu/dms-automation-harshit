@@ -146,8 +146,8 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
     Then User clicks on Cancel button
     And user will select Column Values on Document Framework screen
       |Column Name   |value     |
-      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED            |
-      |EB Name       |Enbridge Supplemental Pension Plan Canadian Grantor Trust        |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED     |
+      |EB Name       |Enbridge Supplemental Pension Plan        |
     And User click on delete button
     Then User validates the Document approved message
       |Document is deleted|

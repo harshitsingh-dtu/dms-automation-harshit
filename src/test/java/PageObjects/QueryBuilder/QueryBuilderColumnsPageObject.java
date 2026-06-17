@@ -151,18 +151,34 @@ public class QueryBuilderColumnsPageObject extends PageObject {
                     withAction().pause(Duration.ofSeconds(5)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
                 }
                 else {
-                    withAction().sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(5)).build().perform();
-                    //WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[text()='" + dataTable.get("value").trim() + "']"));
                     String filterValue = dataTable.get("value").trim();
-                    WebElementFacade valueOnListingScreen = find(By.xpath(
-                            "//div[@role='presentation']//*[translate(text()," +
-                                    "'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='" +
-                                    filterValue.toLowerCase() + "']"
+                    withAction().sendKeys(filterValue).pause(Duration.ofSeconds(5)).build().perform();
+                    withAction().pause(Duration.ofSeconds(3)).build().perform();
+                    // Find all matching options in dropdown
+                    List<WebElementFacade> options = findAll(By.xpath(
+                            "//div[@role='presentation']//*[contains(translate(text()," +
+                                    "'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'" +
+                                    filterValue.toLowerCase() + "')]"
                     ));
-                    withAction().pause(Duration.ofSeconds(5)).build().perform();
-                    valueOnListingScreen.waitUntilPresent();
-                    evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", valueOnListingScreen);
-                    evaluateJavascript("arguments[0].click();", valueOnListingScreen);
+                    // Pick EXACT text match (case-insensitive)
+                    WebElementFacade exactMatch = null;
+                    for (WebElementFacade option : options) {
+                        if (option.getText().trim().equalsIgnoreCase(filterValue)) {
+                            exactMatch = option;
+                            break;
+                        }
+                    }
+
+                    if (exactMatch != null) {
+                        evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", exactMatch);
+                        evaluateJavascript("arguments[0].click();", exactMatch);
+                    } else {
+                        // No exact match — fail clearly instead of clicking wrong option
+                        log.error("No exact match found for '{}'. Available options: {}", filterValue,
+                                options.stream().map(o -> o.getText().trim()).collect(java.util.stream.Collectors.toList()));
+                        Assert.fail("Dropdown exact match not found for: '" + filterValue +
+                                "'. Please check the value in feature file matches exactly with UI dropdown.");
+                    }
                 }
             }
             else {
