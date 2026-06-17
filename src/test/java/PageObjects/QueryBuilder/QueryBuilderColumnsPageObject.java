@@ -155,15 +155,19 @@ public class QueryBuilderColumnsPageObject extends PageObject {
                     withAction().sendKeys(filterValue).pause(Duration.ofSeconds(5)).build().perform();
                     withAction().pause(Duration.ofSeconds(3)).build().perform();
                     // Find all matching options in dropdown
+                    String lowerValue = filterValue.toLowerCase();
                     List<WebElementFacade> options = findAll(By.xpath(
-                            "//div[@role='presentation']//*[contains(translate(text()," +
-                                    "'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'" +
-                                    filterValue.toLowerCase() + "')]"
+                            "//div[@role='presentation']//*[contains(translate(normalize-space(.), " +
+                                    "'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')] | " +
+                                    "//li[@role='option' and contains(translate(normalize-space(.), " +
+                                    "'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')]"
                     ));
                     // Pick EXACT text match (case-insensitive)
                     WebElementFacade exactMatch = null;
                     for (WebElementFacade option : options) {
-                        if (option.getText().trim().equalsIgnoreCase(filterValue)) {
+                        String optionText = option.getText().replaceAll("\\s+", " ").trim();
+                        String compareValue = filterValue.replaceAll("\\s+", " ").trim();
+                        if (optionText.equalsIgnoreCase(compareValue)) {
                             exactMatch = option;
                             break;
                         }
