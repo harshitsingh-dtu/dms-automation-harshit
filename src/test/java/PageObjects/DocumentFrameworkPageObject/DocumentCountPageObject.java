@@ -157,6 +157,8 @@ public class DocumentCountPageObject extends PageObject {
     private WebElementFacade lifecyclestatus;
     @FindBy(xpath = "//button[text()='Cancel']")
     private WebElementFacade cancelButton;
+    @FindBy(xpath = "(//button[@aria-label='Audit'])[1]")
+    private List<WebElementFacade> allTrackButtons;
 
     public void userClicksOnDocCount() {
        Assert.assertTrue(doccounthyperlink.isEnabled());
@@ -205,4 +207,13 @@ public class DocumentCountPageObject extends PageObject {
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", lifecyclestatus);
        Assert.assertTrue(lifecyclestatus.isDisplayed());
     }
+
+    public void clickFirstRowTrackButton() {
+        if (!allTrackButtons.isEmpty()) {
+            allTrackButtons.get(0).waitUntilClickable().click();
+        } else {
+            throw new RuntimeException("No 'Track' buttons were found on the dashboard grid table!");
+        }
+    }
+
 }
