@@ -13,7 +13,7 @@ import org.openqa.selenium.WebDriver;
                 "pretty",
                 "rerun:target/rerun.txt"
         },
-        tags = "@Regression and not @ignored",
+        tags = "@Smoke or @Regression and not @ignored",
         glue = "stepDefinations")
 public class UserManagementRunner extends PageObject {
 }

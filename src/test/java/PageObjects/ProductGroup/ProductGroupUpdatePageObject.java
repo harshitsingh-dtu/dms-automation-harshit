@@ -64,14 +64,22 @@ public class ProductGroupUpdatePageObject extends PageObject {
     private WebElementFacade createdOn;
     @FindBy(xpath = "//div[text()=\"Action\"]")
     private WebElementFacade Action;
+    @FindBy(xpath = "//div[contains(text(),'Product Group deleted successfully!')]")
+    private WebElementFacade PG_dlt_popUp;
 
 
+    public void deleteProductGroupAndValidate(DataTable table) {
+        clickProductGroupSearch_bar(table);
+        getPG_Delete_btn().waitUntilVisible().click();
+        Assert.assertTrue("Delete product group notification was not shown", PG_dlt_popUp.isVisible());
+    }
 
     public void clickProductGroupSearch_bar(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
+            productGroupSearch_bar.clear();
             withAction().moveToElement(productGroupSearch_bar).click().sendKeys(dataTable.get("Product group")).pause(Duration.ofSeconds(3)).build().perform();
             act.pause(Duration.ofSeconds(3)).build().perform();
         }catch (Exception e){
@@ -180,7 +188,6 @@ public class ProductGroupUpdatePageObject extends PageObject {
         Assert.assertTrue(product_group_name.isVisible());
         Assert.assertTrue(organisation_name.isVisible());
         Assert.assertTrue(createdOn.isVisible());
-        Assert.assertTrue(Action.isVisible());
         Assert.assertTrue(Action.isVisible());
         Assert.assertEquals("Search by product group name",Searchbar.getAttribute("placeholder"));
     }

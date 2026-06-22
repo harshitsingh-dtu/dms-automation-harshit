@@ -98,9 +98,8 @@ public class ProductGroupCreateWorkflowPageStep extends PageObject {
 
     }
     @And("^User validates product lines are expanded$")
-    public void verifies_the_product_lines_expanded() {
-        act.pause(Duration.ofSeconds(2)).build().perform();
-        productGroupCreatePageObject.ProductLinesExpanded();
+    public void verifies_the_product_lines_expanded(DataTable table) {
+        productGroupCreatePageObject.ProductLinesExpanded(table);
     }
 
     @Then("User is on product Group Page")
@@ -110,5 +109,39 @@ public class ProductGroupCreateWorkflowPageStep extends PageObject {
     @And("User validates product group name length")
     public void validate_product_group_name_length (){
         productGroupCreatePageObject.validateProductGroupNameMaxLength();
+    }
+
+    @Given("User creates a new Product Group from the feature file data")
+    public void userCreatesNewProductGroup(DataTable table) {
+        productGroupCreatePageObject.createNewProductGroupFromFeature(table);
+    }
+
+    @Given("^User (enters|Update) the Product Group details$")
+    public void userEntersOrUpdatesTheProductGroupDetails(String action, DataTable table) {
+        if (action.equalsIgnoreCase("enters")) {
+            productGroupCreatePageObject.enterProductGroupDetails(table);
+        } else if (action.equalsIgnoreCase("Update")) {
+            productGroupCreatePageObject.updateProductGroupDetails(table);
+        }
+    }
+
+    @Then("^User Click on ProductLine delete button$")
+    public void user_click_on_productline_delete_button() {
+        productGroupCreatePageObject.clickProductLineDeleteBtn();
+    }
+
+    @Then("Autline Validation on LastLine Deletion")
+    public void autlineValidationOnLastLineDeletion() {
+        productGroupCreatePageObject.validateLastLineDeletionAlert();
+    }
+
+    @Then("Copy the existing line")
+    public void copyTheExistingLine() {
+        productGroupCreatePageObject.clickCopyButton();
+    }
+
+    @And("^Click on Submit and verifies the Product Group (?:created )?notification pop up$")
+    public void click_on_submit_and_verify() {
+        productGroupCreatePageObject.submitAndVerify();
     }
 }
