@@ -258,7 +258,7 @@ Scenario: Validate the Deletion of approval group & verify in audit trail
     Then User clicks on Delete icon
     Then Click on Yes button of popup
     Then User validates the message
-        |Approval group deleted successfully.|
+        |Approval group deleted successfully|
     Then User clicks on Audit button for Approval Group
     And User Validates the Approval Group Audit history Screen
     And User Validates the data on Approval Group Audit history Screen
