@@ -104,7 +104,7 @@ public class DMS_2495Step extends PageObject {
     @And("Click on update button to update USP template")
     public void clickOnUpdateButtonToUpdateUSPTemplate()
     {
-        DMS_2495.getUSP_template_update_btn().click();
+        DMS_2495.getUSP_template_update_btn().waitUntilVisible().click();
     }
 
     @And("Make changes in template and click on submit button")
