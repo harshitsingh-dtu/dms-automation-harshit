@@ -182,24 +182,19 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
 
     @And("User validates the message")
     public void Validate_Error_Message(DataTable table) {
-        List<String> data = table.asList(String.class);
-        String expectedMessage = data.get(0).trim();
+        String expectedMessage = table.asList(String.class).get(0).trim();
 
-        // Pulls the text natively captured inside window storage hooks
-        boolean isFound = documentCreateNewPageObject.isMessageCapturedInHistory(expectedMessage);
-        List<String> history = documentCreateNewPageObject.getCapturedToastHistory();
+        try {
+            // Let Serenity handle the waiting natively. It will safely wait up to 10 seconds for the toast to appear.
+            find(By.xpath("//*[contains(normalize-space(.), '" + expectedMessage + "')]"))
+                    .withTimeoutOf(Duration.ofSeconds(10))
+                    .waitUntilVisible();
 
-        System.out.println("EXPECTED PAYLOAD      : [" + expectedMessage + "]");
-        System.out.println("ALL CAPTURED HISTORIES: " + history);
+            log.info("Successfully validated toast message: " + expectedMessage);
 
-        String failureSummary = String.format(
-                "\n Validation Failure: Asynchronous Toast notification was missing from execution logs!" +
-                        "\n Expected to find : [%s]" +
-                        "\n Captured Logs List: %s\n",
-                expectedMessage, history
-        );
-
-        Assert.assertTrue(failureSummary, isFound);
+        } catch (Exception e) {
+            Assert.fail("Toast message missing! Expected to see: [" + expectedMessage + "] within 10 seconds.");
+        }
     }
 
     @Then("User verifies scope change preview page details")
