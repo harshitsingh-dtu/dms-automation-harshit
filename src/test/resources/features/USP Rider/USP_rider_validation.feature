@@ -220,7 +220,7 @@ Feature: Validation of USP rider creation
     And Verify user is on lite user alert screen
     Then Verify user is on bulk request screen
 
-  @Sanity @TC-2596 @TC-2594 @TC-5912
+  @TC-2596 @TC-2594 @TC-5912
   Scenario:Verify USP rider update functionality - Enforced Document
     Given Click on USP rider template tab under Groups & Template tab
     Then Select doc type on USP listing screen
@@ -257,7 +257,6 @@ Feature: Validation of USP rider creation
       |Client-1 Legal Entity Name |CITIGROUP INC.                     |
       |Document Status               |Draft                           |
     And User deletes the 4 Way document if it exists
-
 
   @TC-2591
   Scenario:Verify USP rider update functionality

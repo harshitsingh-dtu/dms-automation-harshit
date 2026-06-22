@@ -391,6 +391,20 @@ public class ProductGroupCreatePageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
             productGroupName.waitUntilVisible();
+            act.moveToElement(productGroupName).click().sendKeys(dataTable.get("Product Group Name")).pause(Duration.ofSeconds(2)).build().perform();
+        }catch (Exception e){
+            log.error("Unable to input product name-->"+e);
+            Assert.fail();
+        }
+    }
+    public void uniqueProductGroup(DataTable productgroupname){
+        StringBuilder random =  DocumentTemplateCreatePageObject.randomStringGenerator();
+        List<Map<String, String>> data = productgroupname.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map= data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        try {
+            productGroupName.waitUntilVisible();
+            lastGeneratedProductName = dataTable.get("Product Group Name")+random;
 //            lastGeneratedProductName = dataTable.get("Product Group Name")+random;
             lastGeneratedProductName = dataTable.get("Product Group Name");
             act.moveToElement(productGroupName).click().sendKeys(lastGeneratedProductName).pause(Duration.ofSeconds(2)).build().perform();

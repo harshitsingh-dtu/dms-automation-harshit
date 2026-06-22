@@ -1051,6 +1051,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User will click on Submit Button")
     public void submitButton() {
         documentCreateNewPageObject.getSubmit_btn().waitUntilVisible();
+        documentCreateNewPageObject.startContinuousToastInterceptor();
         evaluateJavascript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getSubmit_btn());
         evaluateJavascript("arguments[0].click();", documentCreateNewPageObject.getSubmit_btn());
         withAction().pause(Duration.ofSeconds(3)).build().perform();
@@ -1287,7 +1288,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @And("Validate No options should be displayed")
     public void NoOptionsDisplayed() {
-        Assert.assertTrue(documentCreateNewPageObject.getNoOptions().isVisible());
+        Assert.assertTrue(documentCreateNewPageObject.getNoOptions().isDisplayed());
     }
     @And("Validate No options should Not be displayed")
     public void NoOptionsIsNotDisplayed() {

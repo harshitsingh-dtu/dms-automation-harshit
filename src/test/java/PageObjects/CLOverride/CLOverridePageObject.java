@@ -19,8 +19,10 @@ import org.openqa.selenium.interactions.Actions;
 
 import java.text.SimpleDateFormat;
 import java.time.Duration;
-import java.util.Calendar;
-import java.util.HashMap;
+import java.util.*;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import java.util.List;
 import java.util.Map;
 
@@ -29,6 +31,14 @@ import java.util.Map;
 public class CLOverridePageObject extends PageObject {
     Actions act = new Actions(getDriver());
     ConfigFileReader configFileReader = new ConfigFileReader();
+
+    // Add this variable at the class level to store the runtime typed text
+    private String actualTypedText = "";
+    // Add this variable at the class level to temporarily store the dynamic value
+    private String lastTypedPBText = "";
+
+    // Fixed: Pointed Logger directly to this class context
+    private static final Logger log = LoggerFactory.getLogger(CLOverridePageObject.class);
 
     @FindBy(xpath = "//div[text()='CreditLink override']")
     private WebElementFacade CLOverrideTab;
@@ -109,7 +119,6 @@ public class CLOverridePageObject extends PageObject {
         );
 
         getJavascriptExecutorFacade().executeScript("arguments[0].click();", hoveredOption);
-
     }
 
     public String getCurrentTimeStamp() {
@@ -119,16 +128,24 @@ public class CLOverridePageObject extends PageObject {
     }
 
     public void enterTextInPB(String text) {
-        //generating a unique name
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", PB_Override_Box);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
+
         if (Clear_textBox.isCurrentlyVisible()) {
             Clear_textBox.click();
         }
-        withAction().moveToElement(PB_Override_Box).click().sendKeys(text + " " + getCurrentTimeStamp()).build().perform();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
 
+        // Generate the dynamic random text segment
+        String randomText = org.apache.commons.lang3.RandomStringUtils.randomAlphanumeric(5);
+
+        // Construct the complete exact text being submitted
+        this.lastTypedPBText = text + " " + randomText + " " + getCurrentTimeStamp();
+
+        // Send the exact constructed string to the input field
+        withAction().moveToElement(PB_Override_Box).click().sendKeys(this.lastTypedPBText).build().perform();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
+
     public void enterTextInPBOnly(String text) {
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", PB_Override_Box);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
@@ -201,6 +218,7 @@ public class CLOverridePageObject extends PageObject {
 
         withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
+
     public void enterTextInClientFor4Way() {
         String randomText = getRandomText(10);
 
@@ -241,6 +259,7 @@ public class CLOverridePageObject extends PageObject {
             Clear_textBox.click();
         }
     }
+
     public void removeTextInClientFor4way() {
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", Client_Override_Box2);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
@@ -254,26 +273,50 @@ public class CLOverridePageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable = data.get(0);
 
+        String uiUpdatedBy = CL_OverrideUpdatedByFirstRow.getText().trim();
+        String uiEventChanges = CL_OverrideEventChangesFirstRow.getText().trim();
+
+        log.info("[DEBUG] --- START AUDIT HISTORY TAB VALIDATION ---");
+        log.info("[DEBUG] UI Text Captured - Updated By   : '{}'", uiUpdatedBy);
+        log.info("[DEBUG] UI Text Captured - Event Changes : '{}'", uiEventChanges);
+        log.info("[DEBUG] Class Stored Variable (lastTypedPBText): '{}'", this.lastTypedPBText);
+
         if (dataTable.get("Event Changes").contains("PB Override ID was Added")) {
-            //EventChanges
-            String baseExpected = dataTable.get("Event Changes");
-            int lastQuoteIndex = baseExpected.lastIndexOf("'");
-            String expectedWithTimestamp = baseExpected.substring(0, lastQuoteIndex)
-                    + " " + getCurrentTimeStamp() + "'";
+            String baseExpectedFromTable = dataTable.get("Event Changes").trim();
+            String expectedFinalString;
 
-            // Perform the checks
-            boolean isUpdatedByCorrect = CL_OverrideUpdatedByFirstRow.getText().equalsIgnoreCase(dataTable.get("Updated By"));
-            boolean isEventChangesCorrect = CL_OverrideEventChangesFirstRow.getText().equalsIgnoreCase(expectedWithTimestamp);
+            if (this.lastTypedPBText != null && !this.lastTypedPBText.isEmpty()) {
+                int firstQuoteIndex = baseExpectedFromTable.indexOf("'");
+                String messagePrefix = baseExpectedFromTable.substring(0, firstQuoteIndex + 1);
+                expectedFinalString = messagePrefix + this.lastTypedPBText + "'";
 
-            // Returns true only if BOTH conditions are met
+                this.lastTypedPBText = ""; // Context reset
+            } else {
+                int lastQuoteIndex = baseExpectedFromTable.lastIndexOf("'");
+                expectedFinalString = baseExpectedFromTable.substring(0, lastQuoteIndex)
+                        + " " + getCurrentTimeStamp() + "'";
+            }
+
+            boolean isUpdatedByCorrect = uiUpdatedBy.equalsIgnoreCase(dataTable.get("Updated By").trim());
+            boolean isEventChangesCorrect = uiEventChanges.equalsIgnoreCase(expectedFinalString);
+
+            //log.info("[DEBUG] Expected Values vs Actual UI Elements:");
+            //log.info("[DEBUG] -> Updated By | Expected: '{}' | Actual: '{}' | Match: {}", dataTable.get("Updated By").trim(), uiUpdatedBy, isUpdatedByCorrect);
+           // log.info("[DEBUG] -> Event Chg  | Expected: '{}' | Actual: '{}' | Match: {}", expectedFinalString, uiEventChanges, isEventChangesCorrect);
+            //log.info("[DEBUG] --- END AUDIT HISTORY TAB VALIDATION ---");
+
             return isUpdatedByCorrect && isEventChangesCorrect;
         } else {
-            // Perform the checks
-            boolean isUpdatedByCorrect = CL_OverrideUpdatedByFirstRow.getText().equalsIgnoreCase(dataTable.get("Updated By"));
-            boolean isEventChangesCorrect = CL_OverrideEventChangesFirstRow.getText().equalsIgnoreCase(dataTable.get("Event Changes"));
+            boolean isUpdatedByCorrect = uiUpdatedBy.equalsIgnoreCase(dataTable.get("Updated By").trim());
+            boolean isEventChangesCorrect = uiEventChanges.equalsIgnoreCase(dataTable.get("Event Changes").trim());
+
+            //log.info("[DEBUG] -> Standard Check - Updated By Match: {} | Event Changes Match: {}", isUpdatedByCorrect, isEventChangesCorrect);
+            //log.info("[DEBUG] --- END AUDIT HISTORY TAB VALIDATION ---");
+
             return isUpdatedByCorrect && isEventChangesCorrect;
         }
     }
+
     public boolean validateAuditHistoryData(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable = data.get(0);
@@ -329,6 +372,7 @@ public class CLOverridePageObject extends PageObject {
     public void validateOrganisationInformationVisible() {
         organisationInformation_label.shouldBeVisible();
     }
+
     public boolean verifyRequiredRoles(List<String> requiredRoles) {
         try {
             String actualRoles = rolesTextElement.waitUntilVisible().getText();

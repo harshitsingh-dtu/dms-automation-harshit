@@ -1,5 +1,6 @@
 package stepDefinations.UserManagementStep;
 
+import PageObjects.Documents.DocumentCreateNewPageObject;
 import PageObjects.UserManagement.UserManagementEditDetailsPageObject;
 import PageObjects.UserManagement.UserManagementPageObject;
 import io.cucumber.datatable.DataTable;
@@ -22,7 +23,7 @@ import java.util.Map;
 public class UserManagementWorkflowStep extends PageObject {
     UserManagementPageObject userManagementPageObject;
     UserManagementEditDetailsPageObject userManagementEditDetailsPageObject;
-
+    DocumentCreateNewPageObject documentCreateNewPageObject;
     @Then("^User reaches the User Management screen$")
     public void user_reaches_the_user_management_screen(){
         userManagementPageObject.userManagementscreen();
@@ -78,10 +79,23 @@ public class UserManagementWorkflowStep extends PageObject {
     public void user_seacrhesForTheRole(DataTable table) {
         userManagementPageObject.searchRole(table);
     }
+    @When("User searches for the role in User Access Screen without selecting")
+    public void userSearchesForRoleWithoutSelecting(DataTable table) {
+        userManagementPageObject.searchRoleWithoutSelecting(table);
+    }
 
     @And("User validates no record found should Not be displayed")
     public void No_record_Found_ISNOT_Displayed(){
         Assert.assertFalse(userManagementPageObject.getNoRecordFound_text().isCurrentlyVisible());
+    }
+
+    @Then("Validate No options should be displayed in Role dropdown")
+    public void validateNoOptionsInRoleDropdown() {
+        Assert.assertTrue(
+                "FAILED: 'No options' was not displayed in the Role dropdown",
+                userManagementPageObject.validateRoleDropdownNoOptionsDisplayed()
+        );
+        log.info("SUCCESS: 'No options' correctly displayed in Role dropdown");
     }
 
     @And("User validates Create new User button has been removed")
@@ -199,11 +213,12 @@ public class UserManagementWorkflowStep extends PageObject {
 
     @Then("^User should be able to change the status using toggle button$")
     public void user_should_be_able_to_able_the_status_of_toggle_button(){
+        documentCreateNewPageObject.startContinuousToastInterceptor();
         userManagementPageObject.change_toggle_status();
     }
     @When("^user will search in find and add user and click on Add and Verify User already exists$")
     public void user_will_search_in_find_and_add_user_and_click_on_add(List<String> users){
-       Assert.assertTrue(userManagementPageObject.search_new_users_and_add(users));
+       Assert.assertTrue("User already exists",userManagementPageObject.search_new_users_and_add(users));
     }
 
     @Then("User removes lei mapping for doc type and org type")

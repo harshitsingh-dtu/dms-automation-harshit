@@ -3,6 +3,22 @@
 
 Feature: Validation for Query Builder
 
+  Scenario: User creates a Add/Edit Query for Document listing screen - Dataset for @TC-1563,TC-1568,TC-1567
+    Given User is on the all document screen
+    And User will click on the Add Edit query button
+    And User will be redirected to Add Edit query screen
+    When User gives the unique query name on Add Edit screen
+      |query name|
+      |Automation_Query|
+    And User clicks on Add query block
+    And User selects the field operator and value
+      |field            |operator|value |
+      |Document Status  |=       |Draft |
+    Then User clicks on save and apply
+    Then User validates the document status
+      |status|
+      |Draft |
+
   @TC-1562
   Scenario: Verify the Add/Edit query screen elements
     Given User is on the all document screen
@@ -39,7 +55,7 @@ Feature: Validation for Query Builder
       | status |
       | Draft  |
 
-  @TC-1563
+  @TC-1563 @fixed
   Scenario: Verify the functionality when existing query is applied
     Given User is on the all document screen
     When User will select a existing query from select query dropdown on document screen
@@ -49,7 +65,7 @@ Feature: Validation for Query Builder
       | status |
       | Draft  |
 
-  @TC-1568
+  @TC-1568 @fixed
   Scenario: Add query block to a existing query
     Given User is on the all document screen
     When User will select a existing query from select query dropdown on document screen
@@ -66,7 +82,7 @@ Feature: Validation for Query Builder
       | 4W-                 |
 
 
-  @TC-1567
+  @TC-1567 @fixed
   Scenario: Verify User is able to remove a query block
     Given User is on the all document screen
     When User will select a existing query from select query dropdown on document screen
@@ -120,7 +136,7 @@ Feature: Validation for Query Builder
     And User will be redirected to Advance Filters Screen
     Then User validates the fields on the filter screen
 
-  @TC-1696 @TC-1700 @TC-1701
+  @TC-1696 @TC-1700 @TC-1701 @fixed
   Scenario: Validate select field dropdown values for Query builder -Data created by API
     Given User is on the all document screen
     When User clicks on Column Selection button

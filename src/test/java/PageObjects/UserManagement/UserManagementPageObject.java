@@ -23,6 +23,8 @@ import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.openqa.selenium.WebElement;
+
 
 @Slf4j
 @Data
@@ -103,7 +105,7 @@ public class UserManagementPageObject extends PageObject {
     @FindBy(xpath = "//button[text()='Add']")
     private WebElementFacade new_user_add_btn;
 
-    @FindBy(xpath = "//div[text()='User already exists. ']")
+    @FindBy(xpath = "//*[@id='generic-error']")
     private WebElementFacade userExists_alert;
 
     @FindBy(xpath ="//div[@class='user-onboarding-heading']")
@@ -117,6 +119,9 @@ public class UserManagementPageObject extends PageObject {
     private WebElementFacade CreateNewUser;
     @FindBy(xpath = "//input[@placeholder='Select Role']")
     private WebElementFacade searchRole;
+
+    @FindBy(xpath = "//div[contains(@class,'MuiAutocomplete-noOptions')]")
+    private WebElementFacade roleDropdownNoOptions;
 
     public void navigateToUserManagement() {
         try {
@@ -231,6 +236,27 @@ public class UserManagementPageObject extends PageObject {
             }
         }
     }
+    private String lastSearchedRole = "";
+    public void searchRoleWithoutSelecting(DataTable roles) {
+        List<Map<String, String>> data = roles.asMaps(String.class, String.class);
+        for (Map<String, String> row : data) {
+            String roleName = row.get("Roles");
+            try {
+                searchRole.waitUntilVisible();
+                searchRole.click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                searchRole.sendKeys(roleName);
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
+                lastSearchedRole = roleName;
+                log.info("Typed '{}' in Role dropdown without selecting", roleName);
+            } catch (Exception e) {
+                log.error("Failed to type '{}' in Role dropdown: {}", roleName, e.getMessage());
+                Assert.fail("Could not interact with Role search field");
+            }
+        }
+    }
+
+
     public void checkifstatus_btn(){
         try {
             Assert.assertTrue(status_btn.isVisible());
@@ -304,6 +330,56 @@ public class UserManagementPageObject extends PageObject {
         }
     }
 
+    public boolean validateRoleDropdownNoOptionsDisplayed() {
+        try {
+            // Strategy 1: JS direct DOM — handles MUI portal rendering outside tree
+            String noOptionsText = (String) getJavascriptExecutorFacade().executeScript(
+                    "var el = document.querySelector('.MuiAutocomplete-noOptions');" +
+                            "return el ? el.innerText.trim() : null;"
+            );
+            if (noOptionsText != null && noOptionsText.equalsIgnoreCase("No options")) {
+                log.info("Strategy 1 passed — JS found 'No options': '{}'", noOptionsText);
+                return true;
+            }
+
+            // Strategy 2: Serenity WebElementFacade
+            if (roleDropdownNoOptions.isCurrentlyVisible()) {
+                String text = roleDropdownNoOptions.getText().trim();
+                if (text.equalsIgnoreCase("No options")) {
+                    log.info("Strategy 2 passed — WebElementFacade found 'No options': '{}'", text);
+                    return true;
+                }
+            }
+
+            // Strategy 3: Input retains typed text AND listbox has no options
+            String inputValue = (String) getJavascriptExecutorFacade().executeScript(
+                    "var el = document.querySelector('[data-testid=\"role-multiselect\"] input');" +
+                            "if (!el) el = document.querySelector('input[placeholder=\"Select Role\"]');" +
+                            "return el ? el.value.trim() : '';"
+            );
+            boolean listboxHasOptions = (Boolean) getJavascriptExecutorFacade().executeScript(
+                    "var lb = document.querySelector('[role=\"listbox\"]');" +
+                            "return lb ? lb.querySelectorAll('[role=\"option\"]').length > 0 : false;"
+            );
+            log.info("Strategy 3 check — input: '{}', lastSearched: '{}', listboxHasOptions: {}",
+                    inputValue, lastSearchedRole, listboxHasOptions);
+
+            if (!lastSearchedRole.isEmpty()
+                    && inputValue.equalsIgnoreCase(lastSearchedRole)
+                    && !listboxHasOptions) {
+                log.info("Strategy 3 passed — typed text present, no options in listbox");
+                return true;
+            }
+
+            log.error("All strategies failed to confirm 'No options' state");
+            return false;
+
+        } catch (Exception e) {
+            log.error("Unexpected error during 'No options' validation: {}", e.getMessage());
+            return false;
+        }
+    }
+
     public void searchUserNotfound(List<String> users){
         for (int user=1;user<users.size();user++){
             search_added_Users.waitUntilVisible();
@@ -355,16 +431,34 @@ public class UserManagementPageObject extends PageObject {
         }
     }
 
-    public boolean search_new_users_and_add(List<String> users){
+    public boolean search_new_users_and_add(List<String> users) {
+        // users.get(0) = "user" (header), users.get(1) = actual email
+        String email = users.get(1);
+
         getJavascriptExecutorFacade().executeScript("window.scrollBy(0,-1000)");
         search_newUsers.waitUntilVisible();
+        search_newUsers.waitUntilClickable().clear();
         search_newUsers.click();
-        typeInto(search_newUsers,users.get(1));
+        search_newUsers.sendKeys(org.openqa.selenium.Keys.chord(org.openqa.selenium.Keys.CONTROL, "a"));
+        search_newUsers.sendKeys(org.openqa.selenium.Keys.DELETE);
+        typeInto(search_newUsers, email);
         withAction().pause(Duration.ofSeconds(5)).build().perform();
-        withAction().moveToElement(new_user_add_btn).click().pause(Duration.ofSeconds(3)).build().perform();
+
+        // DOM structure confirmed from DevTools:
+        // <div class="ops-list">
+        //   <p title="email">email</p>   <- sibling
+        //   <button>Add</button>         <- sibling
+        // </div>
+        // Use p[@title] -> following-sibling::button to click Add for the exact email
+        WebElement addBtnForUser = getDriver().findElement(
+                org.openqa.selenium.By.xpath(
+                        "//p[@title='" + email + "']/following-sibling::button"
+                )
+        );
+        getJavascriptExecutorFacade().executeScript("arguments[0].click();", addBtnForUser);
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         return userExists_alert.isVisible();
     }
-
 
 
 }

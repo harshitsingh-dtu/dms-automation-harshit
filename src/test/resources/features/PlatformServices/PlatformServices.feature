@@ -26,7 +26,7 @@ Feature: Validate Platform Services Functionality is no longer visible for ODC
       |User|
       |surbhi.singh2@osttra.com|
     Then User clicks on update button
-    Then User searches for the role in User Access Screen
+    Then User searches for the role in User Access Screen without selecting
       |Roles                   |
       |Osttra Platform services|
-    Then Validate No options should be displayed
+    Then Validate No options should be displayed in Role dropdown

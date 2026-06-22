@@ -135,7 +135,13 @@ public class QueryBuilderPageObject extends PageObject {
             List<Map<String, String>> data = table.asMaps(String.class, String.class);
             Map<String,String> dataTable_map= data.get(0);
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-            withAction().moveToElement(AddEdit_selectquery_dropdown).click().sendKeys(dataTable.get("query block")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            String baseQueryName = dataTable.get("query block").trim();
+            // Read the exact generated name stored during creation (handles random suffix)
+            String storedName = net.serenitybdd.core.Serenity.sessionVariableCalled("STORED_QUERY_" + baseQueryName);
+            String queryToSelect = (storedName != null && !storedName.toString().isEmpty())
+                    ? storedName.toString() : baseQueryName;
+            log.info("Selecting existing query: " + queryToSelect);
+            withAction().moveToElement(AddEdit_selectquery_dropdown).click().sendKeys(queryToSelect).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(4)).build().perform();
         }catch (Exception e){
             log.error("Unable to select the existing query");
@@ -146,7 +152,12 @@ public class QueryBuilderPageObject extends PageObject {
             List<Map<String, String>> data = table.asMaps(String.class, String.class);
             Map<String, String> dataTable_map = data.get(0);
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-            withAction().moveToElement(AddEdit_selectquery_dropdown).click().sendKeys(dataTable.get("query block")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            String baseQueryName = dataTable.get("query block").trim();
+            String storedName = net.serenitybdd.core.Serenity.sessionVariableCalled("STORED_QUERY_" + baseQueryName);
+            String queryToSelect = (storedName != null && !storedName.toString().isEmpty())
+                    ? storedName.toString() : baseQueryName;
+            log.info("Selecting existing query (Add Edit screen): " + queryToSelect);
+            withAction().moveToElement(AddEdit_selectquery_dropdown).click().sendKeys(queryToSelect).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         } catch (Exception e) {
             log.error("Unable to select the existing query");
         }
@@ -165,17 +176,37 @@ public class QueryBuilderPageObject extends PageObject {
             log.error("Unable to remove the existing queryblock");
         }
     }
+
     public void AddEdit_queryname(DataTable table){
-        StringBuilder random =  DocumentTemplateCreatePageObject.randomStringGenerator();
+        StringBuilder random = DocumentTemplateCreatePageObject.randomStringGenerator();
         try {
             List<Map<String, String>> data = table.asMaps(String.class, String.class);
             Map<String, String> dataTable_map = data.get(0);
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-            withAction().moveToElement(queryname).click().sendKeys(dataTable.get("query name")+random).build().perform();
-        }catch (Exception e) {
-            log.error("Unable to name query");
+            String fullQueryName = dataTable.get("query name") + random;
+
+            // --- FIX IMPLEMENTED HERE ---
+            queryname.waitUntilClickable().click();
+
+            // Clean sweeping any ghost characters or placeholders
+            queryname.sendKeys(org.openqa.selenium.Keys.chord(org.openqa.selenium.Keys.CONTROL, "a"));
+            queryname.sendKeys(org.openqa.selenium.Keys.DELETE);
+
+            // Native Serenity typeInto bubbles the value directly into the application's React state
+            typeInto(queryname, fullQueryName);
+
+            // Focus away to commit 'onBlur' events
+            queryname.sendKeys(org.openqa.selenium.Keys.TAB);
+            // -----------------------------
+
+            // Store under base-name key so other scenarios in this run can find the exact generated name
+            net.serenitybdd.core.Serenity.setSessionVariable("STORED_QUERY_" + dataTable.get("query name").trim()).to(fullQueryName);
+            log.info("Saved unique query name to session: " + fullQueryName);
+        } catch (Exception e) {
+            log.error("Unable to name query", e);
         }
     }
+
     public void AddEdit_queryblock_details(DataTable table){
         try {
             Calendar cal= Calendar.getInstance();
@@ -234,7 +265,7 @@ public class QueryBuilderPageObject extends PageObject {
 
             if (row.get("condition").equalsIgnoreCase("and")){
                 add_queryblock.click();
-                 block++;
+                block++;
             } else if (row.get("condition").equalsIgnoreCase("or")) {
                 add_queryblock.click();
                 //add or
@@ -356,7 +387,7 @@ public class QueryBuilderPageObject extends PageObject {
         evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", auth_Tenor);
         evaluateJavascript("arguments[0].click();", auth_Tenor);
         auth_Tenor.sendKeys(dataTable.get("Tenor Value"), Keys.ARROW_DOWN, Keys.RETURN);
-        }
+    }
 
     public void maxValueOfLimitValue(DataTable dataTable) {
         String expectedFormattedValue = dataTable.asLists(String.class).get(0).get(0).trim();

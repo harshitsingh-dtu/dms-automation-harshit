@@ -472,9 +472,9 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade search_versionID;
     @FindBy(xpath = "//div[text()='Bullion Trades']/..//input")
     private WebElementFacade BullionTrade_inputField;
-    @FindBy(xpath = "//th[text()='EB-1 LEI']")
+    @FindBy(xpath = "//th[contains(.,'EB-1 LEI') and not(contains(.,'Legal Entity'))]")
     private WebElementFacade EB1_LEI_Column;
-    @FindBy(xpath = "//th[text()='EB-1 Legal Entity Name']")
+    @FindBy(xpath = "//th[contains(.,'EB-1 Legal Entity Name')]")
     private WebElementFacade EB1_LegalEntityName_Column;
 
     @FindBy(xpath = "//div[@role='alert']")
@@ -1043,6 +1043,8 @@ public class DocumentCreateNewPageObject extends PageObject {
                         //String exactMatchXpath = "//*[contains(@class, 'menu') or contains(@class, 'results') or @role='presentation' or @role='listbox']//*[text()='" + leiValue + "']";
                         String exactMatchXpath = "//*[contains(@class, 'menu') or contains(@class, 'results') or @role='presentation' or @role='listbox']//*[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerValue + "']";
 
+                        //String exactMatchXpath = "//*[contains(@class, 'menu') or contains(@class, 'results') or @role='presentation' or @role='listbox']" +
+                        //        "//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')]";
                         try {
                             WebElementFacade exactOption = find(By.xpath(exactMatchXpath));
                             if (exactOption.withTimeoutOf(Duration.ofSeconds(8)).isPresent()) {
@@ -1053,8 +1055,10 @@ public class DocumentCreateNewPageObject extends PageObject {
                                 throw new Exception("Exact option not present");
                             }
                         } catch (Exception ex) {
+
                             //WebElementFacade fallbackOption = find(By.xpath("//*[text()='" + leiValue + "']"));
                             WebElementFacade fallbackOption = find(By.xpath("//*[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerValue + "']"));
+                            //WebElementFacade fallbackOption = find(By.xpath("//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')]"));
                             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", fallbackOption);
                             fallbackOption.waitUntilClickable().click();
                         }
@@ -3120,5 +3124,66 @@ public class DocumentCreateNewPageObject extends PageObject {
             log.error("Failed to click on button: " + buttonName + " | Error: " + e.getMessage());
             Assert.fail("Could not click on button: " + buttonName);
         }
+    }
+    /**
+     * Native DOM Mutation Observer Injector
+     * Hooks natively into Chrome's mutation event space to trap toast overlays
+     * instantly when they hit the DOM tree, independent of Java thread execution.
+     */
+    public void startContinuousToastInterceptor() {
+        log.info("Arch-Interceptor: Injecting native JavaScript DOM MutationObserver context...");
+        try {
+            String observerScript =
+                    "if (!window.toastObserver) {" +
+                            "    window.capturedToasts = [];" +
+                            "    window.toastObserver = new MutationObserver(function(mutations) {" +
+                            "        mutations.forEach(function(mutation) {" +
+                            "            mutation.addedNodes.forEach(function(node) {" +
+                            "                if (node.nodeType === 1) {" +
+                            "                    let match = node.querySelector('.Toastify__toast-body') || " +
+                            "                                (node.classList && node.classList.contains('Toastify__toast-body') ? node : null);" +
+                            "                    if (match) {" +
+                            "                        let cleanText = match.innerText.replace(/[✕✖×✕\\s\\n]$/, '').trim();" +
+                            "                        if (cleanText && !window.capturedToasts.includes(cleanText)) {" +
+                            "                            window.capturedToasts.push(cleanText);" +
+                            "                        }" +
+                            "                    }" +
+                            "                }" +
+                            "            });" +
+                            "        });" +
+                            "    });" +
+                            "    window.toastObserver.observe(document.body, { childList: true, subtree: true });" +
+                            "    console.log('Native Toast Observer successfully attached to window context.');" +
+                            "}";
+
+            getJavascriptExecutorFacade().executeScript(observerScript);
+        } catch (Exception e) {
+            log.error("Failed to inject native DOM MutationObserver: " + e.getMessage());
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    public List<String> getCapturedToastHistory() {
+        try {
+            // Pull the persistent historical array directly from Chrome's window execution context
+            Object response = getJavascriptExecutorFacade().executeScript("return window.capturedToasts || [];");
+            if (response instanceof List) {
+                return (List<String>) response;
+            }
+        } catch (Exception e) {
+            log.warn("Failed to retrieve native window.capturedToasts array: " + e.getMessage());
+        }
+        return new java.util.ArrayList<>();
+    }
+
+    public boolean isMessageCapturedInHistory(String expectedMessage) {
+        List<String> history = getCapturedToastHistory();
+        log.info("Arch-Interceptor: Evaluating native browser toast history logs: " + history);
+        for (String toast : history) {
+            if (toast.toLowerCase().contains(expectedMessage.toLowerCase().trim())) {
+                return true;
+            }
+        }
+        return false;
     }
 }

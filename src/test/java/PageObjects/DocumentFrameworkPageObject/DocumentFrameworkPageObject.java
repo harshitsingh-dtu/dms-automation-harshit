@@ -373,25 +373,47 @@ public class DocumentFrameworkPageObject extends PageObject {
                 if (dataTable.get("value").trim().equalsIgnoreCase("A1 Fund SPC")) {
                     withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
                 } else {
-                    withAction().sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(4)).build().perform();
-
-                    String optionXpath = "//div[@role='presentation']//*[contains(normalize-space(.), '" + dataTable.get("value").trim() + "')] | " +
-                                         "//li[@role='option' and contains(normalize-space(.), '" + dataTable.get("value").trim() + "')]";
+                    String filterValue = dataTable.get("value").trim();
+                    withAction().sendKeys(filterValue).pause(Duration.ofSeconds(4)).build().perform();
 
                     try {
-                        WebElementFacade option = find(By.xpath(optionXpath));
-                        option.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible();
-                        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", option);
+                        // Find all matching options in dropdown
+                        String lowerValue = filterValue.toLowerCase();
+                        List<WebElementFacade> options = findAll(By.xpath(
+                                "//div[@role='presentation']//*[contains(translate(normalize-space(.), " +
+                                        "'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')] | " +
+                                        "//li[@role='option' and contains(translate(normalize-space(.), " +
+                                        "'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')]"
+                        ));
 
-                        try {
-                            option.click();
-                        } catch (Exception e) {
-                            getJavascriptExecutorFacade().executeScript("arguments[0].click();", option);
+                        // Pick EXACT text match (case-insensitive)
+                        WebElementFacade exactMatch = null;
+                        for (WebElementFacade option : options) {
+                            String optionText = option.getText().replaceAll("\\s+", " ").trim();
+                            String compareValue = filterValue.replaceAll("\\s+", " ").trim();
+                            if (optionText.equalsIgnoreCase(compareValue)) {
+                                exactMatch = option;
+                                break;
+                            }
                         }
-                        log.info("Successfully selected option: " + dataTable.get("value"));
+
+                        if (exactMatch != null) {
+                            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", exactMatch);
+                            try {
+                                exactMatch.click();
+                            } catch (Exception e) {
+                                getJavascriptExecutorFacade().executeScript("arguments[0].click();", exactMatch);
+                            }
+                            log.info("Successfully selected exact match: " + filterValue);
+                        } else {
+                            log.error("No exact match found for '{}'. Available options: {}", filterValue,
+                                    options.stream().map(o -> o.getText().trim()).collect(java.util.stream.Collectors.toList()));
+                            Assert.fail("Dropdown exact match not found for: '" + filterValue +
+                                    "'. Please check the value in feature file matches exactly with UI dropdown.");
+                        }
                     } catch (Exception ex) {
-                        log.warn("Option '" + dataTable.get("value") + "' not found via click, attempting keyboard selection fallback.");
-                        filterOnListingScreen.sendKeys(Keys.ARROW_DOWN, Keys.RETURN);
+                        log.error("Failed to select option '{}'. Error: {}", filterValue, ex.getMessage());
+                        Assert.fail("Failed to select dropdown option: '" + filterValue + "'");
                     }
                 }
             } else {

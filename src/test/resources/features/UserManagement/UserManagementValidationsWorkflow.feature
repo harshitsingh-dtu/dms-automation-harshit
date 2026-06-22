@@ -2,7 +2,7 @@
 @UserManagementValidationsWorkflow @US=DMGS-4553 @US=DMGS-3920 @US=DMGS-4347
 Feature: User Management validation workflows for listing screen
 
-  @TC-1371 @TC-1375 @TC-1367 @1366 @TC-1365 @TC-7384 @Sanity @TC=7641 @TC-7643
+  @TC-1371 @TC-1375 @TC-1367 @1366 @TC-1365 @TC-7384 @Sanity @TC=7641 @TC-7643 @fixed
   Scenario: Verify User,search, values functionality
     Given User has logged in
     When User clicks on User management
@@ -19,8 +19,7 @@ Feature: User Management validation workflows for listing screen
     And User can see Active in Active toggle button
     And user will be able to see update button
 
-    # Failed due to DMGS-8842
-  @ignore
+
   Scenario: Verify User,search, values functionality for View Only User
     Given User has logged in
     When User clicks on User management
@@ -132,6 +131,9 @@ Feature: User Management validation workflows for listing screen
       |jack.jeffreys.1@osttra.com|
     Then User clicks on update button
     Then User can see role mapping,LEI,Org type actions
+    Then User will search for LEI org type and remove it on the user management service edit screen
+      | Org LEI                               |Doc Type| Org type |
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED |DN      | PB       |
     And User is able to select Doc type from Doc type dropdown
       |Doc Type|
       |DN|
@@ -143,6 +145,7 @@ Feature: User Management validation workflows for listing screen
       |PB|
     And User is able to add the LEI Org type combination
     And user will submit the changes
+    Then User validates the user update notification
     And User reaches the User Management screen
 
   @TC-1365 @TC-1369 @TC-7736 @TC-7644

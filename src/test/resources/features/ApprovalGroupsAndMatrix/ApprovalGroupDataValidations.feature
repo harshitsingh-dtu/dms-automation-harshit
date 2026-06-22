@@ -42,7 +42,7 @@ Feature: Approval group data validations through creation journey
     Then User clicks on Delete button for approval group
     Then Click on Yes button of popup
     Then User validates the message
-      |Approval group deleted successfully.|
+      |Approval group deleted successfully|
 
   @TC=1724
   Scenario: verify no of user in Approval group when user LEI Org type mapping is removed
@@ -82,7 +82,7 @@ Feature: Approval group data validations through creation journey
     Then User clicks on Delete button for approval group
     Then Click on Yes button of popup
     Then User validates the message
-      |Approval group deleted successfully.|
+      |Approval group deleted successfully|
 
   @TC=1724_1
   Scenario: Resetting the user lei mapping

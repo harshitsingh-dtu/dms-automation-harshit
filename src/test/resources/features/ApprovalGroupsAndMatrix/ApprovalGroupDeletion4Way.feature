@@ -7,8 +7,8 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in 4 Way
   Scenario: Validate deletion error message of an approval group if it is linked to an approval matrix for 4 Way
     Given User is on create new approval group screen
     And User generates unique the group name,organization name,LEI's,org type
-      | group name                   | organisation name                     | doc type | LEI's                                 | org type |
-      | Automation_AG_with_User_TBD  | OSTTRA INDIA SERVICES PRIVATE LIMITED | 4 Way    | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
+      | group name                      | organisation name                     | doc type | LEI's                                 | org type |
+      | Automation_AG_with_User_Sanity  | OSTTRA INDIA SERVICES PRIVATE LIMITED | 4 Way    | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
     Then User clicks on Next button
     And user is redirected to update approval group screen
     And User will search for the users to be added and add them
@@ -21,21 +21,22 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in 4 Way
       | OSTTRA INDIA SERVICES PRIVATE LIMITED | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB              | 4 Way           |
     Then user clicks on the update button
     Then user will select document action and approval groups
-      | Document Action | approval groups                | Approval Sequence |
-      | New Document    | Automation_AG_with_User_TBD    | 1                 |
+      | Document Action | approval groups                   | Approval Sequence |
+      | New Document    | Automation_AG_with_User_Sanity    | 1                 |
     And User will click on Submit Button
     And user will click on Submit button of confirmation pop-up
     Then User will navigate to approval group listing screen
     When User searches for Approval group name in the search bar
-      | group name                    |
-      | Automation_AG_with_User_TBD   |
+      | group name                       |
+      | Automation_AG_with_User_Sanity   |
     Then User clicks on Delete button for approval group
     Then User validates the delete message on the popup
     Then User clicks on the No button on popup
     Then User redirects to approval group screen with no action performed
     Then User clicks on Delete button for approval group
     Then Click on Yes button of popup
-    Then User validate error message upon failed deletion of approval group
+    Then User validates the message
+      |There are approval matrices in-flight using this Approval Group and it cannot be deleted currently|
 
   @Sanity
   Scenario: Validate deletion of an approval group when it's unlinked to an approval matrix for 4 Way
@@ -51,8 +52,8 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in 4 Way
     And user will click on Submit button of confirmation pop-up
     Then User will navigate to approval group listing screen
     When User searches for Approval group name in the search bar
-      | group name                    |
-      | Automation_AG_with_User_TBD   |
+      | group name                       |
+      | Automation_AG_with_User_Sanity   |
     Then User clicks on Delete button for approval group
     Then User clicks on Yes button
     Then User is on approval matrix listing screen
@@ -61,8 +62,8 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in 4 Way
       | OSTTRA INDIA SERVICES PRIVATE LIMITED | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB              | 4 Way           |
     Then user clicks on the update button
     Then Add a deleted approval group in approval matrix to check whether it is still present
-      | Document Action | approval groups               | Approval Sequence |
-      | New Document    | Automation_AG_with_User_TBD   | 1                 |
+      | Document Action | approval groups                  | Approval Sequence |
+      | New Document    | Automation_AG_with_User_Sanity   | 1                 |
 
   @CreatingApprovalGroup
   Scenario: Creating approval group for further operations
@@ -232,25 +233,22 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in 4 Way
     Then User clicks on Terminate button
     Then User will click submit button on the terminate confirmation pop up
 
- @ResetData @ApprovalMatrixReset @Sanity
- Scenario: Resetting the Approval Matrix
-   Given user is on approval matrix listing screen
-   When user searches for a approval matrix and validates the results
-     |approval matrix                         |LEI name                              |org type filter|doc type filter|
-     |OSTTRA INDIA SERVICES PRIVATE LIMITED   |OSTTRA INDIA SERVICES PRIVATE LIMITED |PB             |4 Way          |
-   Then User clicks on update button
-   And user validates the update approval matrix screen
-   Then user will select document action and approval groups
-     | Document Action    | approval groups                        | Approval Sequence |
-     | New Document       | Automation_OT_ApprovalGroup_4way_Osttra| 1                 |
-   Then User will search for the approval group to be removed from approval matrix and remove it
-     | Document Action     | Approval Sequence |
-     | New Document        | 2                 |
-   And User will click on Submit Button
-   And user will click on Submit button of confirmation pop-up
-   And user validates the approval matrix screen
+  @ResetData @ApprovalMatrixReset
+  Scenario: Resetting the Approval Matrix sequence 2
+    Given user is on approval matrix listing screen
+    When user searches for a approval matrix and validates the results
+      |approval matrix                         |LEI name                              |org type filter|doc type filter|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED   |OSTTRA INDIA SERVICES PRIVATE LIMITED |PB             |4 Way          |
+    Then User clicks on update button
+    And user validates the update approval matrix screen
+    Then User will search for the approval group to be removed from approval matrix and remove it
+      | Document Action     | Approval Sequence |
+      | New Document        | 2                 |
+    And User will click on Submit Button
+    And user will click on Submit button of confirmation pop-up
+    And user validates the approval matrix screen
 
-   @ResetData @ApprovalGroupDeletion @Sanity
+   @ResetData @ApprovalGroupDeletion
    Scenario: Delete the approval groups created
      Given User is on Approval group screen
      And User selects the status
@@ -262,11 +260,41 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in 4 Way
      Then User clicks on Delete button for approval group
      Then Click on Yes button of popup
      Then User validates the message
-       |Approval group deleted successfully.|
+       |Approval group deleted successfully|
      Then User searches for Approval group name in the search bar and validates
        |group name                     |
        |Automation_AG_with_User_TBD_03 |
      Then User clicks on Delete button for approval group
      Then Click on Yes button of popup
      Then User validates the message
-       |Approval group deleted successfully.|
+       |Approval group deleted successfully|
+
+  @ResetData @ApprovalMatrixReset @Sanity
+  Scenario: Resetting the Approval Matrix as per OT script
+    Given user is on approval matrix listing screen
+    When user searches for a approval matrix and validates the results
+      |approval matrix                         |LEI name                              |org type filter|doc type filter|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED   |OSTTRA INDIA SERVICES PRIVATE LIMITED |PB             |4 Way          |
+    Then User clicks on update button
+    And user validates the update approval matrix screen
+    Then user will select document action and approval groups
+      | Document Action    | approval groups                        | Approval Sequence |
+      | New Document       | Automation_OT_ApprovalGroup_4way_Osttra| 1                 |
+    And User will click on Submit Button
+    And user will click on Submit button of confirmation pop-up
+    And user validates the approval matrix screen
+
+  @ResetData @ApprovalGroupDeletion @Sanity
+  Scenario: Delete the approval groups created for Sanity
+    Given User is on Approval group screen
+    And User selects the status
+      |Status  |
+      |Active  |
+    When User searches for Approval group name in the search bar and validates
+      |group name                     |
+      |Automation_AG_with_User_Sanity |
+    Then User clicks on Delete button for approval group
+    Then Click on Yes button of popup
+    Then User waits for 2 seconds
+    Then User validates the message
+      |Approval group deleted successfully|

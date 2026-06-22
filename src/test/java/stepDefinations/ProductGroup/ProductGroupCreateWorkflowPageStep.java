@@ -39,6 +39,10 @@ public class ProductGroupCreateWorkflowPageStep extends PageObject {
     public void enters_the_product_group_name (DataTable table) {
         productGroupCreatePageObject.productGroup(table);
     }
+    @And("User enters unique Product group name")
+    public void unique_product_group_name (DataTable table) {
+        productGroupCreatePageObject.uniqueProductGroup(table);
+    }
     @And("^Select the Organisation Name$")
     public void select_the_organisation(DataTable table) {
         productGroupCreatePageObject.Organisation(table);

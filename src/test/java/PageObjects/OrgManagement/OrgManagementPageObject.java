@@ -487,6 +487,66 @@ public class OrgManagementPageObject extends PageObject {
             throw new AssertionError("Submit button should be clickable after clicking Online.");
         }
     }
+
+    /**
+     * Implements the comment in OrgDNPushNotification.feature:
+     * "if toggle is already enabled then make it disabled, and then click enable it again"
+     * Ensures the scenario always ends with the toggle Enabled
+     */
+    public void toggleDNPushNotificationAndEnsureEnabled() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+        // The underlying <input type="checkbox"> inside the MUI switch is visually
+        // hidden, so Serenity's isSelected() (which requires an interactable/displayed
+        // element) times out. Read .checked directly via JS instead.
+        Boolean isCurrentlyEnabled = (Boolean) getJavascriptExecutorFacade().executeScript(
+                "var el = document.querySelector(\"div.enable-switch input[type='checkbox']\");" +
+                        "return el ? el.checked : false;"
+        );
+        log.info("DN Push Notification current state - Enabled: " + isCurrentlyEnabled);
+
+        if (Boolean.TRUE.equals(isCurrentlyEnabled)) {
+            log.info("Toggle already Enabled. Disabling first, then re-enabling to capture 'enabled for' message.");
+            // Click 1: disable (fires 'disabled for' toast - irrelevant to this validation)
+            DNPushNotifications_button.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            // Click 2: re-enable (fires 'enabled for' toast - this is what the scenario validates)
+            DNPushNotifications_button.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        } else {
+            // Already Disabled: single click enables it directly
+            DNPushNotifications_button.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }
+    }
+    /**
+     * "if it is disabled first, check the state - if disabled then first
+     * make this enabled, then click" (to perform the disable action).
+     * Ensures the scenario always ends with the toggle Disabled
+     */
+    public void toggleDNPushNotificationAndEnsureDisabled() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+        Boolean isCurrentlyEnabled = (Boolean) getJavascriptExecutorFacade().executeScript(
+                "var el = document.querySelector(\"div.enable-switch input[type='checkbox']\");" +
+                        "return el ? el.checked : false;"
+        );
+        log.info("DN Push Notification current state - Enabled: " + isCurrentlyEnabled);
+
+        if (Boolean.TRUE.equals(isCurrentlyEnabled)) {
+            // Already Enabled: single click disables it directly
+            DNPushNotifications_button.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        } else {
+            log.info("Toggle already Disabled. Enabling first, then disabling to capture 'disabled for' message.");
+            // Click 1: enable (fires 'enabled for' toast - irrelevant to this validation)
+            DNPushNotifications_button.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            // Click 2: disable (fires 'disabled for' toast - this is what the scenario validates)
+            DNPushNotifications_button.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }
+    }
 }
 
 

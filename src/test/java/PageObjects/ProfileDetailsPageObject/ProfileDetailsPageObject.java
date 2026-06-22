@@ -182,7 +182,7 @@ public class ProfileDetailsPageObject extends PageObject {
     }
     public void validateProfileDetailsTab(){
       try {
-          Assert.assertEquals("Profile details", ProfileDetailsHeader.getText().trim());
+          Assert.assertEquals("Profile Details", ProfileDetailsHeader.getText().trim());
           withAction().pause(Duration.ofSeconds(1)).build().perform();
           Assert.assertEquals("User's Name", UserName.getText().trim());
           withAction().pause(Duration.ofSeconds(1)).build().perform();
@@ -196,7 +196,7 @@ public class ProfileDetailsPageObject extends PageObject {
           withAction().pause(Duration.ofSeconds(1)).build().perform();
           Assert.assertTrue(RolesList.isVisible());
           withAction().pause(Duration.ofSeconds(1)).build().perform();
-          Assert.assertEquals("Mapped Legal entities & Org type", MappedLegalEntity.getText().trim());
+          Assert.assertEquals("Mapped Legal Entities & Org Type", MappedLegalEntity.getText().trim());
           withAction().pause(Duration.ofSeconds(1)).build().perform();
           Assert.assertTrue(LegalEntityList.isVisible());
           withAction().pause(Duration.ofSeconds(1)).build().perform();
