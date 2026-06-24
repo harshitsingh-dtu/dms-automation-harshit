@@ -15,24 +15,22 @@ Feature: Re-add columns and filters showing emails and user identifiers (DMGS-89
     And User verifies "Last Updated By" column is visible
     And User verifies "Last Updated By" filter is visible
 
-  @TC-02
+  @TC-02 @TC-03
   Scenario: Validate that user is able to view or add the ‘Last Updated By’ column and the associated filter from the Documents dashboard
-    Given User will go to Document screen
-    And Verifies the Documents Page
-    Then User clicks on Column Selection button
-    And User will search for column, selects it if not already selected and validates the same on Document listing screen
-      | Column Name     |
-      | Last Updated By |
-    And User verifies "Last Updated By" column is visible
-    And User verifies "Last Updated By" filter is visible
-
-  @TC-03
-  Scenario: Validate that Last Updated By column is available in column selector
     Given User will go to Document screen
     And Verifies the Documents Page
     Then User clicks on Column Selection button
     And Verify columns are visible
       | Last Updated By |
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name     |
+      | Last Updated By |
+    And User verifies "Last Updated By" column is visible
+    And User verifies "Last Updated By" filter is visible
+    When User applies filter on Document Screen
+      | Column Name     | value                         |
+      | Last Updated By | hsbc.test1@testsso.osttra.com |
+    And User verifies data is populated in the "Last Updated By" column
 
   @TC-04
   Scenario: Validate that Last Updated By column is available in query filter
@@ -40,8 +38,20 @@ Feature: Re-add columns and filters showing emails and user identifiers (DMGS-89
     And Verifies the Documents Page
     When User will click on the Add Edit query button
     And User will be redirected to Add Edit query screen
+    When User gives the unique query name on Add Edit screen
+      |query name|
+      |Automation_Query|
     And User clicks on Add query block
     Then User verifies "Last Updated By" is available in query fields
+    And User selects the field operator and value
+      |field            |operator|value                          | condition |
+      |Document Status  |=       |Draft                          | AND       |
+      |Last Updated By  | =      | hsbc.test1@testsso.osttra.com | null      |
+    Then User clicks on save and apply
+    Then User validates the document status
+      |status|
+      |Draft |
+    And User verifies "Last Updated By" column is visible
 
   @TC-05
   Scenario: Validate that Last Updated By column is available on bulk edit page

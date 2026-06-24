@@ -13,6 +13,8 @@ import org.openqa.selenium.Keys;
 import lombok.extern.slf4j.Slf4j;
 
 import java.time.Duration;
+import java.util.List;
+import java.util.Map;
 
 @Slf4j
 public class DMGS_8959_Step extends PageObject {
@@ -110,6 +112,27 @@ public class DMGS_8959_Step extends PageObject {
     @When("User opens Approval Agreements History report")
     public void ClickOnTheTrackButtonToOpenApprovalAgreementsHistory() {
         documentCountPageObject.clickFirstRowTrackButton();
+    }
+
+    @And("User verifies data is populated in the \"Last Updated By\" column")
+    public void userVerifiesDataIsPopulatedInTheLastUpdatedByColumn() {
+        String cellData = documentCountPageObject.getLastUpdatedByColumnData();
+        Assert.assertNotNull("Regression Failure: The data cell was completely null!", cellData);
+        Assert.assertFalse("Regression Failure: The filtered row returned an empty cell!", cellData.trim().isEmpty());
+        Assert.assertTrue("Regression Failure: The populated data '" + cellData + "' does not look like a valid email address!",
+                cellData.contains("@") && cellData.contains(".com"));
+        log.info("Successfully verified populated email data in column: {}", cellData);
+    }
+
+    @When("^User applies filter on Document Screen$")
+    public void userAppliesFilterOnDocumentScreen(DataTable dataTable) {
+        List<Map<String, String>> rows = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> row : rows) {
+            String columnName = row.get("Column Name");
+            String filterValue = row.get("value");
+            log.info("Filtering column '{}' by value: {}", columnName, filterValue);
+            documentCountPageObject.applyFilterToColumn(columnName, filterValue);
+        }
     }
 
 }

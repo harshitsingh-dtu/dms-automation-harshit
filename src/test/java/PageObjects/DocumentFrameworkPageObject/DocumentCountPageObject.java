@@ -159,6 +159,8 @@ public class DocumentCountPageObject extends PageObject {
     private WebElementFacade cancelButton;
     @FindBy(xpath = "(//button[@aria-label='Audit'])[1]")
     private List<WebElementFacade> allTrackButtons;
+    @FindBy(xpath = "//table//tr[1]/td[count(//th[contains(., 'Last Updated By')]/preceding-sibling::th) + 1]")
+    private WebElementFacade firstRowLastUpdatedByCell;
 
     public void userClicksOnDocCount() {
        Assert.assertTrue(doccounthyperlink.isEnabled());
@@ -214,6 +216,21 @@ public class DocumentCountPageObject extends PageObject {
         } else {
             throw new RuntimeException("No 'Track' buttons were found on the dashboard grid table!");
         }
+    }
+
+    public String getLastUpdatedByColumnData() {
+        return firstRowLastUpdatedByCell.withTimeoutOf(java.time.Duration.ofSeconds(10))
+                .waitUntilVisible()
+                .getText();
+    }
+
+    public void applyFilterToColumn(String columnName, String filterValue) {
+        String dynamicXpath = "//span[contains(text(), '" + columnName + "')]/following::input[1] ";
+        WebElementFacade filterInput = element(By.xpath(dynamicXpath));
+        filterInput.withTimeoutOf(java.time.Duration.ofSeconds(10))
+                .waitUntilVisible()
+                .clear();
+        filterInput.typeAndEnter(filterValue);
     }
 
 }
