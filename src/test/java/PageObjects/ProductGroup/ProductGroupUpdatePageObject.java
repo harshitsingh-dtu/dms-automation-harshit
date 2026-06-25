@@ -70,7 +70,9 @@ public class ProductGroupUpdatePageObject extends PageObject {
 
     public void deleteProductGroupAndValidate(DataTable table) {
         clickProductGroupSearch_bar(table);
+        act.pause(Duration.ofSeconds(2)).build().perform();
         getPG_Delete_btn().waitUntilVisible().click();
+        act.pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue("Delete product group notification was not shown", PG_dlt_popUp.isVisible());
     }
 
