@@ -24,8 +24,7 @@ public class DMGS_8959_Step extends PageObject {
     public void user_verifies_column_visible_df(String columnName) {
         WebElementFacade col = find(By.xpath("//span[contains(text(), '" + columnName + "')]"));
         evaluateJavascript("arguments[0].scrollIntoView({behavior: 'smooth', block: 'center', inline: 'center'});", col);
-        col.waitUntilVisible();
-        Assert.assertTrue("Column '" + columnName + "' should be visible on Document Framework screen", col.isVisible());
+        col.withTimeoutOf(java.time.Duration.ofSeconds(10)).shouldBeVisible();
         log.info("Verified column '" + columnName + "' is visible on DF screen");
     }
 
@@ -45,8 +44,7 @@ public class DMGS_8959_Step extends PageObject {
         withAction().sendKeys(fieldName).build().perform();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         WebElementFacade option = find(By.xpath("//div[@role='presentation']//*[text()='" + fieldName + "']"));
-        Assert.assertTrue("Field '" + fieldName + "' should be available in the query builder fields options", option.isVisible());
-        // Clean up the input to avoid side effects
+        option.withTimeoutOf(java.time.Duration.ofSeconds(10)).shouldBeVisible();
         selectFieldInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
         log.info("Verified field '" + fieldName + "' is available in Query Builder fields");
     }
@@ -110,7 +108,7 @@ public class DMGS_8959_Step extends PageObject {
     }
 
     @When("User opens Approval Agreements History report")
-    public void ClickOnTheTrackButtonToOpenApprovalAgreementsHistory() {
+    public void clickOnTheTrackButtonToOpenApprovalAgreementsHistory() {
         documentCountPageObject.clickFirstRowTrackButton();
     }
 
@@ -133,6 +131,15 @@ public class DMGS_8959_Step extends PageObject {
             log.info("Filtering column '{}' by value: {}", columnName, filterValue);
             documentCountPageObject.applyFilterToColumn(columnName, filterValue);
         }
+    }
+
+    @And("User verifies the retrieved records display the filtered email address in Last Updated By column")
+    public void userVerifiesTheRetrievedRecordsDisplayTheFilteredEmailAddressInLastUpdatedByColumn() {
+        String cellData = documentCountPageObject.getLastUpdatedByColumnData();
+        String expectedEmail = "hsbc.test1@testsso.osttra.com";
+        Assert.assertNotNull("Regression Failure: The 'Last Updated By' data cell was null!", cellData);
+        Assert.assertEquals("Regression Failure: Query filter mismatch! Expected data to be '" + expectedEmail + "' but found '" + cellData + "'", expectedEmail, cellData.trim());
+        log.info("Query Filter Data Verification Successful! Found expected record value: {}", cellData);
     }
 
 }

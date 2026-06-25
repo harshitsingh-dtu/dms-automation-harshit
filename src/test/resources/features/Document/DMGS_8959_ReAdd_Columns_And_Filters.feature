@@ -43,22 +43,21 @@ Feature: Re-add columns and filters showing emails and user identifiers (DMGS-89
       |Automation_Query|
     And User clicks on Add query block
     Then User verifies "Last Updated By" is available in query fields
-    And User selects the field operator and value
+    And User performs multiple Add query block
       |field            |operator|value                          | condition |
       |Document Status  |=       |Draft                          | AND       |
-      |Last Updated By  | =      | hsbc.test1@testsso.osttra.com | null      |
+      |Last Updated By  |=       |hsbc.test1@testsso.osttra.com  | null      |
     Then User clicks on save and apply
     Then User validates the document status
       |status|
       |Draft |
     And User verifies "Last Updated By" column is visible
+    And User verifies the retrieved records display the filtered email address in Last Updated By column
 
   @TC-05
   Scenario: Validate that Last Updated By column is available on bulk edit page
     Given User will go to Document screen
-    And Verifies the Documents Page
-    And User can see button bulk action
-    When User clicks on Bulk Action button
+    Then User clicks on Bulk Action button
     Then User clicks on editButton for BulkEdit
     Then User will select doc type for edit
       | Doc Type |

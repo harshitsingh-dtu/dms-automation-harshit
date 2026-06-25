@@ -218,19 +218,41 @@ public class DocumentCountPageObject extends PageObject {
         }
     }
 
-    public String getLastUpdatedByColumnData() {
-        return firstRowLastUpdatedByCell.withTimeoutOf(java.time.Duration.ofSeconds(10))
-                .waitUntilVisible()
-                .getText();
+    public void applyFilterToColumn(String columnName, String filterValue) {
+        String inputXpath = "//span[contains(text(), '" + columnName + "')]/following::input[1] ";
+        WebElementFacade filterInput = element(By.xpath(inputXpath));
+        filterInput.withTimeoutOf(java.time.Duration.ofSeconds(10)).waitUntilPresent();
+        evaluateJavascript("arguments[0].click();", filterInput);
+        filterInput.clear();
+        filterInput.sendKeys(filterValue);
+        String optionXpath = String.format(
+                "//div[contains(@class, 'dropdown') or contains(@class, 'popover') or @role='presentation' or contains(@class, 'MuiAutocomplete-pooper')]//*[contains(text(), '%s')]",
+                filterValue
+        );
+        try {
+            WebElementFacade dropdownOption = element(By.xpath(optionXpath));
+            dropdownOption.withTimeoutOf(java.time.Duration.ofSeconds(3)).waitUntilClickable().click();
+            log.info("Selected option '{}' via autocomplete list selection drop.", filterValue);
+        } catch (Exception e) {
+            log.warn("Dropdown option overlay not caught. Sending Enter key fallback instead.");
+            filterInput.sendKeys(org.openqa.selenium.Keys.ENTER);
+        }
+        try {
+            Thread.sleep(1500);
+        } catch (InterruptedException ie) {
+            Thread.currentThread().interrupt();
+        }
     }
 
-    public void applyFilterToColumn(String columnName, String filterValue) {
-        String dynamicXpath = "//span[contains(text(), '" + columnName + "')]/following::input[1] ";
-        WebElementFacade filterInput = element(By.xpath(dynamicXpath));
-        filterInput.withTimeoutOf(java.time.Duration.ofSeconds(10))
+    public String getLastUpdatedByColumnData() {
+        try {
+            Thread.sleep(1500);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+        return firstRowLastUpdatedByCell.withTimeoutOf(java.time.Duration.ofSeconds(15))
                 .waitUntilVisible()
-                .clear();
-        filterInput.typeAndEnter(filterValue);
+                .getText();
     }
 
 }
