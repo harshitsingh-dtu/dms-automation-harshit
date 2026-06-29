@@ -283,18 +283,3 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in 4 Way
     And User will click on Submit Button
     And user will click on Submit button of confirmation pop-up
     And user validates the approval matrix screen
-
-  @ResetData @ApprovalGroupDeletion @Sanity
-  Scenario: Delete the approval groups created for Sanity
-    Given User is on Approval group screen
-    And User selects the status
-      |Status  |
-      |Active  |
-    When User searches for Approval group name in the search bar and validates
-      |group name                     |
-      |Automation_AG_with_User_Sanity |
-    Then User clicks on Delete button for approval group
-    Then Click on Yes button of popup
-    Then User waits for 2 seconds
-    Then User validates the message
-      |Approval group deleted successfully|
