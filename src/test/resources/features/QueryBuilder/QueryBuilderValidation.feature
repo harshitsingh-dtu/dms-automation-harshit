@@ -9,12 +9,12 @@ Feature: Validation for Query Builder
     And User will be redirected to Add Edit query screen
     When User gives the unique query name on Add Edit screen
       |query name|
-      |Automation_Query|
+      |Automation_dummy_query|
     And User clicks on Add query block
     And User selects the field operator and value
       |field            |operator|value |
       |Document Status  |=       |Draft |
-    Then User clicks on save and apply
+    Then User clicks on Apply button
     Then User validates the document status
       |status|
       |Draft |
