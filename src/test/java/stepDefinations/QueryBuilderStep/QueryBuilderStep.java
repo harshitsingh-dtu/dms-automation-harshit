@@ -160,6 +160,12 @@ public class QueryBuilderStep extends PageObject {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
 
+    @Then("^User clicks on apply button without saving$")
+    public void userClicksOnApplyButtonWithoutSaving() {
+        log.info("Applying query filters immediately without saving to prevent test environment data clutter...");
+        queryBuilderPageObject.clickApplyButtonOnly();
+    }
+
     @And("^User selects the field operator and value$")
     public void user_selects_the_field_operator_and_value(DataTable table) {
         queryBuilderPageObject.AddEdit_queryblock_details(table);
