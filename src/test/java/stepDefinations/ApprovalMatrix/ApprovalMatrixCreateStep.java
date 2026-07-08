@@ -2,6 +2,7 @@ package stepDefinations.ApprovalMatrix;
 
 import PageObjects.Approval.ApprovalMatrixCreatePageObject;
 import PageObjects.Approval.ApprovalMatrixPageObject;
+import PageObjects.Documents.DocumentCreateNewPageObject;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
@@ -16,6 +17,7 @@ import java.time.Duration;
 public class ApprovalMatrixCreateStep extends PageObject {
     ApprovalMatrixCreatePageObject approvalMatrixCreatePageObject;
     ApprovalMatrixPageObject approvalMatrixPageObject;
+    DocumentCreateNewPageObject documentCreateNewPageObject;
     @Given("User is on the create approval matrix screen")
     public void user_is_on_the_create_approval_matrix_screen()  {
         approvalMatrixPageObject.navigateToApprovalMatrixListingScreen();
@@ -63,6 +65,7 @@ public class ApprovalMatrixCreateStep extends PageObject {
     }
     @And("^User can see and click the next button on the create approval matrix screen$")
     public void user_can_see_and_click_the_next_button_on_the_create_approval_matrix_screen()  {
+        documentCreateNewPageObject.startContinuousToastInterceptor();
         approvalMatrixCreatePageObject.click_next_btn();
     }
     @Then("^User will search for the approval group to be removed from approval matrix and remove it$")

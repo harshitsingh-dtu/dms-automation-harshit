@@ -75,7 +75,9 @@ public class ApprovalgroupsCreateStep extends PageObject {
 
     @And("clicks on next")
     public void clicks_on_next() {
-        withAction().pause(Duration.ofSeconds(3)).moveToElement(approvalgroupCreatePageObject.getNext_btn()).click().build().perform();
+        //withAction().pause(Duration.ofSeconds(3)).moveToElement(approvalgroupCreatePageObject.getNext_btn()).click().build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        evaluateJavascript("arguments[0].click();", approvalgroupCreatePageObject.getNext_btn());
     }
 
     @When("User updates the group name")

@@ -52,7 +52,7 @@ public class FundsPageObject extends PageObject {
         for (Map<String, String> dataTable_map : data) {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         SearchFundBar.click();
-        withAction().moveToElement(SearchFundBar).sendKeys(dataTable.get("Funds")).pause(Duration.ofSeconds(3)).build().perform();
+        withAction().moveToElement(SearchFundBar).sendKeys(dataTable.get("Funds")).pause(Duration.ofSeconds(5)).build().perform();
         find(By.xpath("(//div[contains(text(),'"+dataTable.get("Funds")+"')])[1]")).click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();

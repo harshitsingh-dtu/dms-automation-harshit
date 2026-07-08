@@ -255,6 +255,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User clicks on Next button")
     public void user_clicks_on_next_button() {
+        documentCreateNewPageObject.startContinuousToastInterceptor();
         documentCreateNewPageObject.clickNextbtn();
     }
 

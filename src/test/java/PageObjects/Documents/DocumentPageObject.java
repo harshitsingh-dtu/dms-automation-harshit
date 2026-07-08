@@ -60,36 +60,36 @@ public class DocumentPageObject extends PageObject {
     @FindBy(xpath = "//input[@placeholder='Search with document & version ID']")
     private WebElementFacade search_documentandversionid;
 
-    @FindBy(xpath = "//tr/th[text()='Document ID']//input")
+    @FindBy(xpath = "//tr/th[contains(.,'Document ID')]//input")
     private WebElementFacade search_documentID;
-    @FindBy(xpath = "//tr/th[text()='Document Version ID']//input")
+    @FindBy(xpath = "//tr/th[contains(.,'Document Version ID')]//input")
     private WebElementFacade search_versionID;
     //  @FindBy(xpath = "//input[@placeholder='Status']")
 //  private WebElementFacade filter_status;
-    @FindBy(xpath = "//tr/th[text()='Allowed Currencies']//input")
+    @FindBy(xpath = "//tr/th[contains(.,'Allowed Currencies')]//input")
     private WebElementFacade filter_allowedcurrency;
-    @FindBy(xpath = "//tr/th[text()='Document Type']//input")
+    @FindBy(xpath = "//tr/th[contains(.,'Document Type')]//input")
     private WebElementFacade filter_documenttype;
-    @FindBy(xpath = "//tr/th[text()='Initiator']//input")
+    @FindBy(xpath = "//tr/th[contains(.,'Initiator')]//input")
     private WebElementFacade filter_documentinitiator;
-    @FindBy(xpath = "//tr/th[text()='Document Status']//input")
+    @FindBy(xpath = "//tr/th[contains(.,'Document Status')]//input")
     private WebElementFacade filter_document_status;
-    @FindBy(xpath = "//tr/th[text()='Document Action']//input")
+    @FindBy(xpath = "//tr/th[contains(.,'Document Action')]//input")
     private WebElementFacade filter_documentactions;
-    @FindBy(xpath = "//tr/th[text()='Document ID']")
+    @FindBy(xpath = "//tr/th[contains(.,'Document ID')]")
     private WebElementFacade document_id_col;
 
     @FindBy(xpath = "//tr[1]//td[1]")
     private WebElementFacade searched_document_id;
 
-    @FindBy(xpath = "//tr/th[text()='Document Version ID']")
+    @FindBy(xpath = "//tr/th[contains(.,'Document Version ID')]")
     private WebElementFacade version_id_col;
     @FindBy(xpath = "//th//span[contains(text(), 'Document Status')]")
     private WebElementFacade documentstatus_col;
 
-    @FindBy(xpath = "//tr/th[text()='Track']")
+    @FindBy(xpath = "//tr/th[contains(.,'Track')]")
     private WebElementFacade track_col;
-    @FindBy(xpath = "//tr/th[text()='Action']")
+    @FindBy(xpath = "//tr/th[contains(.,'Action')]")
     private WebElementFacade action_col;
 
     @FindBy(xpath = "//img[@alt='Edit']")

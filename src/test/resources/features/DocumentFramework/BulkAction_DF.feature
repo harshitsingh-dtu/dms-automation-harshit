@@ -6,10 +6,12 @@ Feature: Error to credit link option validation
   Scenario: Verify error to credit link option
     Given User is on Document Page
     Then User clicks on Bulk Action button
+  #testcase is update now.
     And User verify error to CL option from Bulk Action menu
 
 
  @TC-6800 @TC-6799
+   #test needs to be updated.
   Scenario: Verify error to CL new query
     Given User is on the all document screen
     When User clicks on Column Selection button

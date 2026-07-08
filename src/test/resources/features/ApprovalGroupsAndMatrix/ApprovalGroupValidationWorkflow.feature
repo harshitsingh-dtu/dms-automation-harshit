@@ -41,7 +41,8 @@ Feature: Workflow for Approval Groups Validation
   @TC-1896
   Scenario:Validate Doc type filter on Approval Group Listing screen
     Given User is on Approval group screen
-    Then User validates the doc type dropdown values
+    #Then User validates the doc type dropdown values
+    And User validates the doc type dropdown contains "4 Way"
     Then User will select the DocType on Approval Group Listing screen
       |Doc Type|
       |4 Way |

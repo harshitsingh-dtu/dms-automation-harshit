@@ -18,5 +18,7 @@ Feature: Workflows for create screen of Approval matrix
       |organisation name|LEI filter |org type filter|doc type filter|
       |OSTTRA INDIA SERVICES PRIVATE LIMITED            |OSTTRA INDIA SERVICES PRIVATE LIMITED      |PB             |4 Way          |
     And User can see and click the next button on the create approval matrix screen
-    And User validates the Approval matrix already exists message
+   # And User validates the Approval matrix already exists message
+    Then User validates the message
+      | Approval Matrix already exists |
 

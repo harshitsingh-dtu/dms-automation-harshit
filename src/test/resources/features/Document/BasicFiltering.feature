@@ -32,6 +32,7 @@ Feature: Workflow for Basic filtering of Document page
       | EB-1 LEI    |
       | PB-1 Legal Entity Name     |
       | Document Status            |
+      | Allowed Currencies         |
     And user will select Column Values on Document listing screen
       |Column Name            |value               |
       |Document Type          |DN                  |

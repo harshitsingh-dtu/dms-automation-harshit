@@ -138,31 +138,36 @@ public class QueryBuilderColumnsPageObject extends PageObject {
         List<Map<String, String>> data = columns.asMaps(String.class, String.class);
         for (Map<String, String> dataTable_map : data) {
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-//            WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
             WebElementFacade filterOnListingScreen = find(By.xpath("//span[text()='" + dataTable.get("Column Name") + "']/ancestor::th//input"));
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             evaluateJavascript("arguments[0].click();", filterOnListingScreen);
             filterOnListingScreen.clear();
-            if(dataTable.get("Column Name").contains("PB") || dataTable.get("Column Name").contains("EB") || dataTable.get("Column Name").contains("Client"))
-            {
-                if(dataTable.get("value").trim().equalsIgnoreCase("A1 Fund SPC"))
-                {
+
+            if (dataTable.get("Column Name").contains("PB") || dataTable.get("Column Name").contains("EB") || dataTable.get("Column Name").contains("Client")) {
+                if (dataTable.get("value").trim().equalsIgnoreCase("A1 Fund SPC")) {
                     withAction().pause(Duration.ofSeconds(5)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
-                }
-                else {
+                } else {
                     String filterValue = dataTable.get("value").trim();
                     withAction().sendKeys(filterValue).pause(Duration.ofSeconds(5)).build().perform();
                     withAction().pause(Duration.ofSeconds(3)).build().perform();
-                    // Find all matching options in dropdown
+
+                    String listboxId = filterOnListingScreen.getAttribute("aria-controls");
                     String lowerValue = filterValue.toLowerCase();
-                    List<WebElementFacade> options = findAll(By.xpath(
-                            "//div[@role='presentation']//*[contains(translate(normalize-space(.), " +
-                                    "'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')] | " +
-                                    "//li[@role='option' and contains(translate(normalize-space(.), " +
-                                    "'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')]"
-                    ));
-                    // Pick EXACT text match (case-insensitive)
+
+                    String scopedOptionsXpath;
+                    if (listboxId != null && !listboxId.isEmpty()) {
+                        scopedOptionsXpath = "//*[@id='" + listboxId + "']//li[@role='option' and " +
+                                "contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')]";
+                    } else {
+                        scopedOptionsXpath = "//div[@role='presentation']//*[contains(translate(normalize-space(.), " +
+                                "'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')] | " +
+                                "//li[@role='option' and contains(translate(normalize-space(.), " +
+                                "'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')]";
+                    }
+
+                    List<WebElementFacade> options = findAll(By.xpath(scopedOptionsXpath));
+
                     WebElementFacade exactMatch = null;
                     for (WebElementFacade option : options) {
                         String optionText = option.getText().replaceAll("\\s+", " ").trim();
@@ -175,17 +180,31 @@ public class QueryBuilderColumnsPageObject extends PageObject {
 
                     if (exactMatch != null) {
                         evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", exactMatch);
-                        evaluateJavascript("arguments[0].click();", exactMatch);
+
+                        boolean selected = false;
+                        for (int attempt = 1; attempt <= 3 && !selected; attempt++) {
+                            evaluateJavascript("arguments[0].click();", exactMatch);
+                            withAction().pause(Duration.ofMillis(800)).build().perform();
+                            String ariaSelected = exactMatch.getAttribute("aria-selected");
+                            selected = "true".equalsIgnoreCase(ariaSelected);
+                            if (!selected) {
+                                log.warn("Attempt {}: click on '{}' did not register (aria-selected='{}'). Retrying.",
+                                        attempt, filterValue, ariaSelected);
+                            }
+                        }
+
+                        if (!selected) {
+                            Assert.fail("Clicked on '" + filterValue + "' 3 times but selection never registered (aria-selected stayed false). " +
+                                    "This may indicate a rendering issue on this environment.");
+                        }
                     } else {
-                        // No exact match — fail clearly instead of clicking wrong option
                         log.error("No exact match found for '{}'. Available options: {}", filterValue,
                                 options.stream().map(o -> o.getText().trim()).collect(java.util.stream.Collectors.toList()));
                         Assert.fail("Dropdown exact match not found for: '" + filterValue +
                                 "'. Please check the value in feature file matches exactly with UI dropdown.");
                     }
                 }
-            }
-            else {
+            } else {
                 withAction().pause(Duration.ofSeconds(5)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
             }
             withAction().pause(Duration.ofSeconds(5)).build().perform();

@@ -3,9 +3,9 @@
 
 Feature: Approval Group name amendment
 
-@TC-01
+@TC-01 @ApprovalGroupResetCheck
 Scenario: Verify use of 'Update' action for renaming
-    Given User is on Approval group screen
+    Given user navigates to Approval group screen
     When User validates the search field
     And User selects the status
         |Status  |
@@ -20,9 +20,10 @@ Scenario: Verify use of 'Update' action for renaming
         |Approval Group Name                           |
         |Automation_OT_ApprovalGroup_4way_Osttra_TBD   |
     Then User will click on Submit Button
-    And user will click on Submit button of confirmation pop-up
+   # And user will click on Submit button of confirmation pop-up
+    And user will click on Confirm button of confirmation pop-up
     Then User validates the message
-        |Group name updated successfully.|
+        |Group name updated successfully|
 
 #    Failing due to bug
 @TC-02 @ignore
@@ -52,7 +53,7 @@ Scenario: Validate the basic input validations
         |Automation_OT_ApprovalGroup_4way_Osttra_TBD | OSTTRA INDIA SERVICES PRIVATE LIMITED    | 4 Way    | OSTTRA         | PB       |
     Then clicks on next
     Then User validates the message
-        |Group name already exists. |
+        |Group name already exists |
 
 #Failing due to bug
 #@TC_10 @TC_13
@@ -127,8 +128,9 @@ Scenario: Validate the validations & multiple updates
         |Approval Group Name                        |
         | Automation_OT_ApprovalGroup_4way_Osttra   |
     Then User will click on Submit Button
+    And user will click on Confirm button of confirmation pop-up
     Then User validates the message
-        |Group name updated successfully.|
+        |Group name updated successfully|
 
 #TC_09 TC_11  TC_14 TC_15 - Pending with Akshita to provide data
 #    TC_20 & TC_21 - To be done by Akshita
@@ -183,7 +185,7 @@ Scenario: Validate the Audit Trail for Approval Group user added
         |hsbc.test1@testsso.osttra.com|
     And  User will submit the changes after adding users to the approval group
     Then User validates the message
-        |1 user added successfully.|
+        |1 user added successfully|
     Then User searches for Approval group name in the search bar and validates
         |group name                         |
         |Automation_AG_with_User_AuditTrial |
@@ -210,7 +212,7 @@ Scenario: Validate the Audit Trail for Approval Group user deleted
         |hsbc.test1@testsso.osttra.com|
     And  User will submit the changes after adding users to the approval group
     Then User validates the message
-        |1 user removed successfully.|
+        |1 user removed successfully|
     Then User searches for Approval group name in the search bar and validates
         |group name                         |
         |Automation_AG_with_User_AuditTrial |
@@ -255,20 +257,28 @@ Scenario: Validate the Deletion of approval group & verify in audit trail
     When User searches for Approval group name in the search bar and validates
         |group name                         |
         |Automation_AG_with_User_AuditTrial |
-    Then User clicks on Delete icon
+     #Then User clicks on Delete icon
+    Then User clicks on Delete icon for Approval Group
     Then Click on Yes button of popup
     Then User validates the message
         |Approval group deleted successfully|
+    And User selects the status
+        |Status  |
+        |Inactive|
+    When User searches for Approval group name in the search bar and validates
+        |group name                         |
+        |Automation_AG_with_User_AuditTrial |
     Then User clicks on Audit button for Approval Group
     And User Validates the Approval Group Audit history Screen
     And User Validates the data on Approval Group Audit history Screen
         | Group Name                              | Audit Event  | Date     | Updated By                    | Event Changes                                                         |
-        | Automation_AG_with_User_AuditTrial      | Delete Group | Current  |hsbc.test1@testsso.osttra.com  |Approval group Updated:Approval group Status: From Active to Inactive  |
+        | Automation_AG_with_User_AuditTrial      | Delete Group | Current  |hsbc.test1@testsso.osttra.com  |Approval group Status: From Active to Inactive  |
     Then User clicks on close button
 
-@DMGS=7542 @TC-09 @TC-16
+@DMGS=7542 @TC-09 @TC-16  @MultiUserApprovalGroupResetCheck
 Scenario: Validate the Multi User Update for Approval Group
-    Given User is on Approval group screen
+    #Given User is on Approval group screen
+    Given user navigates to Approval group screen
     And User selects the status
         |Status  |
         |Active  |
@@ -282,16 +292,17 @@ Scenario: Validate the Multi User Update for Approval Group
         |Approval Group Name    |
         |Automation_MR_AG_test  |
     Then User will click on Submit Button
+    And user will click on Confirm button of confirmation pop-up
     Then User validates the message
-        |Group name updated successfully.|
+        |Group name updated successfully|
     Then User searches for Approval group name in the search bar and validates
         |group name            |
         |Automation_MR_AG_test |
     Then User clicks on Audit button for Approval Group
     And User Validates the Approval Group Audit history Screen
     And User Validates the data on Approval Group Audit history Screen
-        | Group Name              | Audit Event  | Date     | Updated By                    | Event Changes                                                                          |
-        | Automation_MR_AG_test   | Update Group | Current  |hsbc.test1@testsso.osttra.com  |Approval group name updated: From "Automation_MR_AG_TBU" to " Automation_MR_AG_test"    |
+        | Group Name              | Audit Event  | Date     | Updated By                    | Event Changes                                                                         |
+        | Automation_MR_AG_test   | Update Group | Current  |hsbc.test1@testsso.osttra.com  |Approval group name updated: From "Automation_MR_AG_TBU" to "Automation_MR_AG_test"    |
 
 #    @DMGS=7542 @TC-16
 #    Scenario: Validate the Multi User Update for Approval Group

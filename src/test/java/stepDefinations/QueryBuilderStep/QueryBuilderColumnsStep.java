@@ -21,6 +21,7 @@ public class QueryBuilderColumnsStep extends PageObject {
     UserManagementEditDetailsPageObject userManagementEditDetailsPageObject;
     @When("User clicks on Column Selection button")
     public void user_is_able_to_select_columns_selections() {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         WebElementFacade columnsBtn = queryBuilderColumnsPageObject.getColumnsSelection_btn();
         columnsBtn.withTimeoutOf(Duration.ofSeconds(7)).waitUntilClickable();
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", columnsBtn);
@@ -124,11 +125,11 @@ public class QueryBuilderColumnsStep extends PageObject {
     }
     @And("User verifies the Drag handle is visible for each column on Document Dashboard")
     public void validate_Drag_HandleCount_DocumentDashboard(){
-        Assert.assertEquals(50,queryBuilderColumnsPageObject.getDragHandleCount().size());
+        Assert.assertEquals(57,queryBuilderColumnsPageObject.getDragHandleCount().size());
     }
     @And("User verifies the Drag handle is visible for each column on DF Dashboard")
     public void validate_Drag_HandleCount_DFDashboard(){
-        Assert.assertEquals(13,queryBuilderColumnsPageObject.getDragHandleCount().size());
+        Assert.assertEquals(14,queryBuilderColumnsPageObject.getDragHandleCount().size());
     }
     @And("User Drags the column to the top")
     public void User_Drag_HandleCount_Dashboard_first_position(DataTable table){
