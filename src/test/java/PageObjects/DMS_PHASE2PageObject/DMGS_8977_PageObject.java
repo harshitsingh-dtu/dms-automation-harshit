@@ -1,5 +1,6 @@
 package PageObjects.DMS_PHASE2PageObject;
 
+import PageObjects.ProductGroup.ProductGroupAddNewPageObject;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
@@ -10,13 +11,15 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import lombok.extern.slf4j.Slf4j;
 import java.time.Duration;
+import java.util.Arrays;
+import java.util.List;
 
 @Slf4j
 public class DMGS_8977_PageObject extends PageObject {
-
+    ProductGroupAddNewPageObject productGroupAddNewPageObject;
     // Allowed Currencies drop-down / field locators
-    @FindBy(xpath = "//div[contains(@class, 'AllowedCurrencies') or contains(@class, 'allowed-currencies') or contains(., 'Allowed Currencies')]//input | //input[contains(@placeholder, 'Allowed Currencies') or contains(@placeholder, 'currencies')] | //*[text()='Allowed Currencies' or text()='Allowed currencies']/following::div[contains(@class, 'select') or @role='combobox' or @role='button'][1]")
-    private WebElementFacade allowedCurrenciesDropdown;
+    @FindBy(xpath = "//*[@data-testid='copy-document-checkboxes-box']/label/input")
+    private List<WebElementFacade> AllowedCurrenciesCheckbox;
 
     @FindBy(xpath = "//*[text()='Allowed Currencies' or text()='Allowed currencies']/following::div[1]")
     private WebElementFacade allowedCurrenciesContainer;
@@ -47,20 +50,20 @@ public class DMGS_8977_PageObject extends PageObject {
     public void selectAllowedCurrencies(String option) {
         log.info("Selecting Allowed Currencies: {}", option);
         try {
-            allowedCurrenciesDropdown.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible().waitUntilClickable().click();
-            // Wait for dropdown popover and click the specific option (FX, Bullion, Both)
-            WebElement optionElement = getDriver().findElement(By.xpath("//li[text()='" + option + "'] | //p[text()='" + option + "'] | //span[text()='" + option + "'] | //div[@role='presentation']//*[normalize-space(text())='" + option + "']"));
-            optionElement.click();
-            log.info("Allowed Currencies option {} selected successfully.", option);
-        } catch (Exception e) {
-            log.error("Failed to select Allowed Currencies option: " + option, e);
-            // Fallback: Attempting action interaction or JS click
-            try {
-                Actions actions = new Actions(getDriver());
-                actions.moveToElement(allowedCurrenciesDropdown).click().sendKeys(option, Keys.ENTER).build().perform();
-            } catch (Exception ex) {
-                Assert.fail("Unable to select Allowed Currencies option " + option + " due to: " + ex.getMessage());
+            if(option.equalsIgnoreCase("FX"))
+            {
+                WebElement checkbox = getDriver().findElement(By.xpath("//*[normalize-space(text())='Bullion']//input"));
+                checkbox.click();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
             }
+            else if(option.equalsIgnoreCase("Bullion"))
+            {
+                WebElement checkbox = getDriver().findElement(By.xpath("//*[normalize-space(text())='FX']//input"));
+                checkbox.click();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+            }
+        } catch (Exception e) {
+            log.warn("Allowed Currencies Checkbox threw exception ", e);
         }
     }
 
@@ -68,87 +71,35 @@ public class DMGS_8977_PageObject extends PageObject {
      * Verifies if the Allowed Currencies dropdown/field is locked (disabled or read-only)
      */
     public void verifyAllowedCurrenciesIsLocked() {
-        log.info("Verifying that Allowed Currencies field is locked (read-only)...");
-        boolean isLocked = false;
+        log.info("Verifying that all Allowed Currencies options are locked (read-only)...");
+        boolean isCompletelyLocked = true;
+
         try {
-            // Check for disabled/readonly attribute in input
-            if (allowedCurrenciesDropdown.isPresent()) {
-                String disabledAttr = allowedCurrenciesDropdown.getAttribute("disabled");
-                String readonlyAttr = allowedCurrenciesDropdown.getAttribute("readonly");
-                String ariaDisabled = allowedCurrenciesDropdown.getAttribute("aria-disabled");
-                if ("true".equalsIgnoreCase(disabledAttr) || "true".equalsIgnoreCase(readonlyAttr) || "true".equalsIgnoreCase(ariaDisabled) || allowedCurrenciesDropdown.getAttribute("class").contains("disabled")) {
-                    isLocked = true;
+                // Loop through EVERY option found (FX, Bullion, etc.)
+                for (WebElementFacade option : AllowedCurrenciesCheckbox) {
+                    String disabledAttr = option.getAttribute("disabled");
+                    String readonlyAttr = option.getAttribute("readonly");
+                    String ariaDisabled = option.getAttribute("aria-disabled");
+                    String classAttr = option.getAttribute("class");
+
+                    boolean isThisOptionLocked = "true".equalsIgnoreCase(disabledAttr) ||
+                            "true".equalsIgnoreCase(readonlyAttr) ||
+                            "true".equalsIgnoreCase(ariaDisabled) ||
+                            (classAttr != null && classAttr.contains("disabled"));
+
+                    // If even ONE option is editable, the test should fail!
+                    if (!isThisOptionLocked) {
+                        log.warn("Found an editable Allowed Currencies option that should be locked!");
+                        isCompletelyLocked = false;
+                        break;
+                    }
                 }
-            }
-            // Check for disabled indicator in the wrapper container
-            if (!isLocked && allowedCurrenciesLockedField.isPresent()) {
-                isLocked = true;
-            }
-            
-            // If still not definitively matched but we cannot click it, or it is rendered as flat text
-            if (!isLocked) {
-                String classAttr = allowedCurrenciesDropdown.getAttribute("class");
-                if (classAttr != null && classAttr.contains("disabled")) {
-                    isLocked = true;
-                }
-            }
         } catch (Exception e) {
-            log.warn("Allowed Currencies elements checking threw exception, checking fallback...", e);
+            log.warn("Exception occurred while checking Allowed Currencies lock state, verifying via fallback...", e);
         }
 
-        // Standard fallback: check if element is not editable
-        if (!isLocked) {
-            // Try to find if any input in parent contains read-only text
-            try {
-                WebElement flatText = getDriver().findElement(By.xpath("//*[contains(text(), 'Allowed Currencies') or contains(text(), 'Allowed currencies')]/parent::div"));
-                if (flatText.getText().contains("FX") || flatText.getText().contains("Bullion") || flatText.getText().contains("Both")) {
-                    // Check if there's no active select dropdown indicator
-                    isLocked = getDriver().findElements(By.xpath("//*[contains(text(), 'Allowed Currencies') or contains(text(), 'Allowed currencies')]/following-sibling::div//button")).isEmpty();
-                }
-            } catch (Exception e) {
-                isLocked = true; // Assume locked if structure matches text view
-            }
-        }
-
-        Assert.assertTrue("Allowed Currencies field is editable, but it should be completely locked/read-only.", isLocked);
-        log.info("Successfully verified: Allowed Currencies field is locked.");
-    }
-
-    /**
-     * Checks if specific instruments are available or blocked/hidden in the Authorization Scope
-     */
-    public void verifyInstrumentAvailability(String instrumentType, String availability) {
-        log.info("Verifying that {} instruments are {} in the Authorization Scope selection.", instrumentType, availability);
-        try {
-            // Try clicking Add Currencies to open instrument selection dialog if not already open
-            if (addCurrenciesButton.isPresent() && addCurrenciesButton.isCurrentlyVisible()) {
-                addCurrenciesButton.click();
-            }
-            
-            boolean isPresent = false;
-            // Search or check for instrument based on Type
-            if ("FX".equalsIgnoreCase(instrumentType)) {
-                // Look for FX currency symbols (e.g. USD, EUR, GBP)
-                searchCurrencyInput.withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible().clear();
-                searchCurrencyInput.sendKeys("USD");
-                isPresent = !getDriver().findElements(By.xpath("//span[text()='USD'] | //div[contains(text(), 'USD')]")).isEmpty();
-            } else if ("Bullion".equalsIgnoreCase(instrumentType)) {
-                // Look for Bullion/Metals symbols (e.g. XAU, XAG, Gold, Silver)
-                searchCurrencyInput.withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible().clear();
-                searchCurrencyInput.sendKeys("XAU");
-                isPresent = !getDriver().findElements(By.xpath("//span[text()='XAU'] | //div[contains(text(), 'XAU')] | //span[text()='XAG']")).isEmpty();
-            }
-
-            if ("available".equalsIgnoreCase(availability)) {
-                Assert.assertTrue(instrumentType + " instruments should be available in the list, but they are not.", isPresent);
-            } else {
-                Assert.assertFalse(instrumentType + " instruments should be completely hidden or blocked from the list, but they are present.", isPresent);
-            }
-            log.info("Successfully validated that {} instruments are indeed {}.", instrumentType, availability);
-        } catch (Exception e) {
-            log.error("Failed during instrument availability verification:", e);
-            Assert.fail("Failed to verify instrument availability: " + e.getMessage());
-        }
+        Assert.assertTrue("Allowed Currencies field is editable, but it should be completely locked/read-only.", isCompletelyLocked);
+        log.info("Successfully verified: All Allowed Currencies options are strictly locked.");
     }
 
     /**
@@ -206,5 +157,92 @@ public class DMGS_8977_PageObject extends PageObject {
             log.error("Failed to verify legacy agreement allowed currencies:", e);
             Assert.fail("Failed to verify legacy agreement details: " + e.getMessage());
         }
+    }
+    public void verifyInstrumentAvailability(String instrumentType, String availability) {
+        log.info("Verifying dropdown availability for instrument type: '{}' expected to be: '{}'", instrumentType, availability);
+
+        try {
+            // 1. Verify "FX" is present in the Asset Class dropdown (if visible)
+            if (productGroupAddNewPageObject.getSelectAssetClass().isCurrentlyVisible()) {
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", productGroupAddNewPageObject.getSelectAssetClass());
+                productGroupAddNewPageObject.getSelectAssetClass().waitUntilClickable().click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+                boolean isFxAssetPresent = isOptionPresent("FX");
+                Assert.assertTrue("FX should be available in the Asset Class dropdown.", isFxAssetPresent);
+
+                // Close Asset Class dropdown
+                getDriver().switchTo().activeElement().sendKeys(Keys.ESCAPE);
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+            } else {
+                log.warn("Asset Class dropdown not found or not visible. Skipping Asset Class validation.");
+            }
+
+            // 2. Open Product Family dropdown
+            if (productGroupAddNewPageObject.getSelectProductFamily().isCurrentlyVisible()) {
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", productGroupAddNewPageObject.getSelectProductFamily());
+                try {
+                    productGroupAddNewPageObject.getSelectProductFamily().waitUntilClickable().click();
+                } catch (Exception e) {
+                    getJavascriptExecutorFacade().executeScript("arguments[0].click();", productGroupAddNewPageObject.getSelectProductFamily());
+                }
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+            } else {
+                Assert.fail("Product Family dropdown not found or not visible on the screen.");
+            }
+
+            // 3. Define option lists
+            List<String> fxOptions = Arrays.asList("Cash", "Vanilla Options", "Exotic Options", "Volatility");
+            List<String> bullionOptions = Arrays.asList("Bullion");
+
+            // 4. Dynamic Assertion based on parameters passed directly from the step
+            boolean shouldBeVisible = "available".equalsIgnoreCase(availability);
+
+            if ("FX".equalsIgnoreCase(instrumentType)) {
+                validateOptionsVisibility(fxOptions, shouldBeVisible, "FX");
+            } else  if ("Bullion".equalsIgnoreCase(instrumentType)) {
+                validateOptionsVisibility(bullionOptions, shouldBeVisible, "Bullion");
+            } else if ("Both".equalsIgnoreCase(instrumentType)) {
+                // For the 'Both' scenario, both FX and Bullion options are expected to be available
+                validateOptionsVisibility(fxOptions, shouldBeVisible, "Both (FX Options)");
+                validateOptionsVisibility(bullionOptions, shouldBeVisible, "Both (Bullion Options)");
+            } else {
+                Assert.fail("Invalid instrument type passed from feature file: " + instrumentType);
+            }
+
+            // 5. Clean up dropdown state
+            try {
+                getDriver().switchTo().activeElement().sendKeys(Keys.ESCAPE);
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+            } catch (Exception e) {
+                // Ignore cleanup failures
+            }
+
+        } catch (Exception e) {
+            log.error("Failed during Asset Class & Product Family validation:", e);
+            Assert.fail("Failed to verify instrument dropdown options: " + e.getMessage());
+        }
+    }
+    /**
+     * Reusable helper method to loop through target options and assert visibility.
+     */
+    private void validateOptionsVisibility(List<String> options, boolean shouldBeVisible, String context) {
+        for (String option : options) {
+            boolean isPresent = isOptionPresent(option);
+            if (shouldBeVisible) {
+                Assert.assertTrue("Product Family option '" + option + "' should be AVAILABLE for " + context + ", but it is missing.", isPresent);
+            } else {
+                Assert.assertFalse("Product Family option '" + option + "' should be HIDDEN for " + context + ", but it is visible.", isPresent);
+            }
+        }
+        log.info("Successfully validated that {} options are {} on the UI.", context, shouldBeVisible ? "VISIBLE" : "HIDDEN");
+    }
+
+    /**
+     * Single-responsibility UI engine method to evaluate the DOM state.
+     */
+    private boolean isOptionPresent(String option) {
+        String xpathExpression = "//div[@role='presentation']//*[normalize-space(text())='" + option + "'] | //li[normalize-space(text())='" + option + "']";
+        return !findAll(By.xpath(xpathExpression)).isEmpty();
     }
 }

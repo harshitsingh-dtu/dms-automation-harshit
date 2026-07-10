@@ -202,4 +202,5 @@ public class DMS_1767Step extends PageObject {
     public void User_will_input_Acting_As_on_Request_Document_Creation_screen(DataTable table){
         DMS1767RequestsDocumentCreationPageObject.input_actingAs(table);
     }
+
 }

@@ -37,12 +37,9 @@ public class DocumentPageStep extends PageObject {
         documentPageObject.clickDocumentTab();
     }
 
-    @And("^Verifies the Documents Page$")
+    @And("^User Verifies the Documents Page$")
     public void verifies_the_documents_page() {
         documentPageObject.verifyDocumentText();
-//        documentPageObject.clickMenuButton();
-//        documentPageObject.checkTitle();
-
     }
 
     @When("^User will search using Document ID on All Document listing screen$")
