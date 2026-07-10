@@ -1,4 +1,6 @@
 @DMGS8977 @Regression
+@AllowedCurrencies
+
 Feature: User Story DMGS-8977 - Allowed Currencies & Authorization Scope Verification
 
   Background:
