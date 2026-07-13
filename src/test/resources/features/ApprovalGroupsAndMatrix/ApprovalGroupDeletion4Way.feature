@@ -283,4 +283,3 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in 4 Way
     And User will click on Submit Button
     And user will click on Submit button of confirmation pop-up
     And user validates the approval matrix screen
-    

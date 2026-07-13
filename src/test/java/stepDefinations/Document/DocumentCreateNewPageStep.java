@@ -1198,10 +1198,6 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(documentCreateNewPageObject.getDocCreatedSuccessfully().isDisplayed());
     }
-    @When("user will select value for Document Status filter value")
-    public void user_select_document_filter(DataTable table) {
-        documentCreateNewPageObject.selectDocumentStatus(table);
-    }
 
     @When("user will select value for Lifecycle Status filter value")
     public void user_select_document_filter_for_lifecycleStatus(DataTable table) {
