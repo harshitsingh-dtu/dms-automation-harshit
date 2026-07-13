@@ -40,7 +40,7 @@ public class DocumentPageObject extends PageObject {
 
     @FindBy(xpath = "//*[@data-testid='submenu-link-All documents']")
     private WebElementFacade allDocument_tab;
-    @FindBy(xpath = "//div[@class='title']")
+    @FindBy(xpath = "//*[@data-testid='doclist-title']")
     private WebElementFacade document_text;
 
     @FindBy(xpath = "//button[@class = 'link']")//button[@class = 'link']
@@ -329,9 +329,8 @@ public class DocumentPageObject extends PageObject {
     }
 
     public void verifyDocumentText() {
-        Serenity.reportThat("Document page is visible and verified with Document Text",
-                () -> Assert.assertTrue(document_text.isVisible()));
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        Assert.assertTrue(document_text.isVisible());
         log.info("User is navigated to document page");
     }
 

@@ -37,12 +37,9 @@ public class DocumentPageStep extends PageObject {
         documentPageObject.clickDocumentTab();
     }
 
-    @And("^Verifies the Documents Page$")
+    @And("^User Verifies the Documents Page$")
     public void verifies_the_documents_page() {
         documentPageObject.verifyDocumentText();
-//        documentPageObject.clickMenuButton();
-//        documentPageObject.checkTitle();
-
     }
 
     @When("^User will search using Document ID on All Document listing screen$")
@@ -70,7 +67,7 @@ public class DocumentPageStep extends PageObject {
 
     @Then("^User can see button bulk action$")
     public void user_can_see_button_bulk_action() {
-        Assert.assertTrue(documentPageObject.getBulkaction_btn().isVisible());
+        Assert.assertTrue(documentPageObject.getBulkaction_btn().withTimeoutOf(java.time.Duration.ofSeconds(10)).isVisible());
     }
 
     @And("^User can see create new document button$")

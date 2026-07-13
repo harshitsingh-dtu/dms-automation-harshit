@@ -49,11 +49,14 @@ public class SecondaryUserSteps {
 
     @Then("^Close the secondary browser$")
     public void close_the_secondary_browser() {
-        secondaryLogin.closeIncognitoBrowser();
         if (primaryDriver != null) {
+            WebdriverManager manager = ThucydidesWebDriverSupport.getWebdriverManager();
+            manager.registerDriver(primaryDriver);
+            Pages pages = ThucydidesWebDriverSupport.getPages();
+            pages.setDriver(primaryDriver);
             ThucydidesWebDriverSupport.useDriver(primaryDriver);
-            ThucydidesWebDriverSupport.getPages().setDriver(primaryDriver);
         }
+        secondaryLogin.closeIncognitoBrowser();
     }
 
 }

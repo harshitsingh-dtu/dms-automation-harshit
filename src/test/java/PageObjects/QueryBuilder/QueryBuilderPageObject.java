@@ -136,6 +136,9 @@ public class QueryBuilderPageObject extends PageObject {
     private WebElementFacade auth_TenorValue_DN;
     @FindBy(xpath = "//input[@id='auth-tenor-select']")
     private WebElementFacade auth_SelectTenor_DN;
+    @FindBy(xpath = "//button[text()='Apply']")
+    private WebElementFacade applyOnlyBtn;
+
 
     public void select_existing_query(DataTable table){
         try {
@@ -523,4 +526,23 @@ public class QueryBuilderPageObject extends PageObject {
         String rawValue = actualFormattedValue.replace("$", "").replace(",", "");
         Assert.assertEquals("Raw max value mismatch", "999999999999999", rawValue);
     }
+
+    public void clickApplyButtonOnly() {
+        applyOnlyBtn.withTimeoutOf(Duration.ofSeconds(15))
+                .waitUntilPresent()
+                .waitUntilVisible()
+                .waitUntilClickable();
+
+        try {
+            applyOnlyBtn.click();
+        } catch (Exception e) {
+            log.warn("Standard button click intercepted by dialog overlay canvas tree. Executing JavaScript action bypass.");
+            evaluateJavascript("arguments[0].click();", applyOnlyBtn);
+        }
+        log.info("Query filter criteria injected onto table view successfully!");
+
+        // Give the network a brief 2.5-second buffer window to completely re-render table cell values
+        try { Thread.sleep(2500); } catch (InterruptedException ie) { Thread.currentThread().interrupt(); }
+    }
+
 }

@@ -22,8 +22,9 @@ public class DMS_1769Step extends PageObject
         Assert.assertTrue(As_a_UserIShouldBeAbleToViewNewRolesAsPerTheDocumentTypePageObject.getNavigation_btn().isEnabled());
         As_a_UserIShouldBeAbleToViewNewRolesAsPerTheDocumentTypePageObject.getNavigation_btn().click();
         Assert.assertTrue(As_a_UserIShouldBeAbleToViewNewRolesAsPerTheDocumentTypePageObject.getDocument_tab().isEnabled());
-        As_a_UserIShouldBeAbleToViewNewRolesAsPerTheDocumentTypePageObject.getDocument_tab().click();
+//        As_a_UserIShouldBeAbleToViewNewRolesAsPerTheDocumentTypePageObject.getDocument_tab().click();
         Assert.assertTrue(DMS_1769.getApproval_request_tab().isEnabled());
+        DMS_1769.getApproval_request_tab().click();
     }
 
     @And("Verify Approval Request tab should not visible")

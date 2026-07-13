@@ -335,6 +335,72 @@ public class DocumentFrameworkPageObject extends PageObject {
     @FindBy(xpath = "//tr//th[1]")
     private WebElementFacade FirstPosition_Column;
 
+    @FindBy(xpath = "//div[@role='button' and @aria-label='Need help?']")
+    private WebElementFacade needHelpButton;
+
+    @FindBy(xpath = "//textarea[@placeholder='Enter your question here']")
+    private WebElementFacade chatInputArea;
+
+    @FindBy(xpath = "//button[@aria-label='submit question']")
+    private WebElementFacade submitQuestionButton;
+
+    @FindBy(xpath = "//button[contains(@class, 'o-digital-assistant-faq')]")
+    private WebElementFacade suggestedQuestionChips;
+
+    // 2. Contact Support Link
+    @FindBy(xpath = "//a[contains(@class, 'o-subtle-action') and text()='Contact support']")
+    private WebElementFacade contactSupportLink;
+
+    // 3. Disclaimer Text
+    @FindBy(xpath = "//span[contains(text(), 'Answers are generated')]")
+    private WebElementFacade disclaimerText;
+
+    @FindBy(xpath = "//section[contains(@class, 'o-digital-assistant-response')]//p")
+    private WebElementFacade botResponseText;
+
+    @FindBy(xpath = "//label[contains(., 'Subject')]/following::input[1]")
+    private WebElementFacade contactSupportSubjectInput;
+
+    @FindBy(xpath = "//label[contains(., 'Description')]/following::textarea[1]")
+    private WebElementFacade contactSupportDescriptionArea;
+
+    // Using text contains for the buttons and labels
+    @FindBy(xpath = "//button[contains(., 'Send')]")
+    private WebElementFacade sendButton;
+
+    @FindBy(xpath = "//button[contains(., 'Back')]")
+    private WebElementFacade backButton;
+
+    @FindBy(xpath = "//*[contains(text(), 'A confirmation email will be sent')]")
+    private WebElementFacade confirmationEmailText;
+
+    @FindBy(xpath = "//h3[text()='Contact support']")
+    private WebElementFacade contactSupportTitle;
+
+    @FindBy(xpath = "//h3[text()='Need help?']")
+    private WebElementFacade needHelpTitle;
+
+    @FindBy(xpath = "//*[text()='Your message has been sent!']")
+    private WebElementFacade successMessageTitle;
+
+    @FindBy(xpath = "//*[contains(text(), 'Thank you for contacting support')]")
+    private WebElementFacade successMessageBody;
+
+    @FindBy(xpath = "//button[contains(., 'Ask another question')]")
+    private WebElementFacade askAnotherQuestionButton;
+
+    @FindBy(xpath = "//button[contains(., 'Close')]")
+    private WebElementFacade closeChatBotButton;
+
+    @FindBy(xpath = "//*[text()='Beta']")
+    private WebElementFacade betaTag;
+
+    @FindBy(xpath = "(//section[contains(@class, 'o-digital-assistant-response')]//p)[last()]")
+    private WebElementFacade latestBotResponseBubble;
+
+    @FindBy(xpath = "//*[contains(text(), \"We can't find an answer to your question\")]")
+    private WebElementFacade fallbackErrorBubble;
+
     public void filterAndSelectColumnValues_DF(DataTable table) {
         withAction().pause(Duration.ofSeconds(6)).build().perform();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -1069,4 +1135,98 @@ public class DocumentFrameworkPageObject extends PageObject {
             }
         }
     }
+
+    public void clickNeedHelp() {
+        needHelpButton.waitUntilClickable().click();
+    }
+
+    public void askQuestion(String question) {
+        chatInputArea.waitUntilVisible().type(question);
+        submitQuestionButton.waitUntilClickable().click();
+    }
+
+    public String getBotResponseText() {
+        // Chatbots take a moment to type. We add a wait with a timeout here.
+        return botResponseText.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible().getText();
+    }
+
+    public boolean isChatbotUIVisible() {
+        return needHelpTitle.isVisible() &&
+                chatInputArea.isVisible() &&
+                submitQuestionButton.isVisible() &&
+                suggestedQuestionChips.isVisible() &&
+                contactSupportLink.isVisible() &&
+                disclaimerText.isVisible();
+    }
+
+    public void clickContactSupportLink() {
+        contactSupportLink.waitUntilClickable().click();
+    }
+
+    public boolean isContactSupportScreenVisible() {
+        return contactSupportSubjectInput.waitUntilVisible().isVisible();
+    }
+
+    public boolean isContactSupportUIFullyLoaded() {
+        return contactSupportTitle.isVisible() &&
+                contactSupportSubjectInput.isVisible() &&
+                contactSupportDescriptionArea.isVisible() &&
+                sendButton.isVisible() &&
+                backButton.isVisible() &&
+                confirmationEmailText.isVisible();
+    }
+
+    public void fillContactSupportForm(String subject, String description) {
+        contactSupportSubjectInput.waitUntilVisible().type(subject);
+        contactSupportDescriptionArea.waitUntilVisible().type(description);
+    }
+
+    public boolean isSendButtonEnabled() {
+        return sendButton.isEnabled();
+    }
+
+    public void clickBackButton() {
+        backButton.waitUntilClickable().click();
+    }
+
+    public void clickSendButton() {
+        sendButton.waitUntilClickable().click();
+    }
+
+    public boolean isMessageSentSuccessUIVisible() {
+        return successMessageTitle.isVisible() &&
+                successMessageBody.isVisible() &&
+                askAnotherQuestionButton.isVisible() &&
+                closeButton.isVisible();
+    }
+
+    public void clickAskAnotherQuestionButton() {
+        askAnotherQuestionButton.waitUntilClickable().click();
+    }
+
+    public void clickCloseButton() {
+        closeButton.waitUntilClickable().click();
+    }
+
+    public boolean isChatbotClosed() {
+        return !needHelpTitle.isCurrentlyVisible();
+    }
+
+    public boolean isBetaTagVisible() {
+        // Returns true if the Beta tag is still rendering on screen
+        return betaTag.isCurrentlyVisible();
+    }
+
+    public String getLatestBotResponseText() {
+        latestBotResponseBubble.withTimeoutOf(java.time.Duration.ofSeconds(20))
+                .waitUntilVisible();
+        return latestBotResponseBubble.waitUntilVisible().getText();
+    }
+
+    public String getFallbackErrorText() {
+        return fallbackErrorBubble.withTimeoutOf(java.time.Duration.ofSeconds(20))
+                .waitUntilVisible()
+                .getText();
+    }
+
 }

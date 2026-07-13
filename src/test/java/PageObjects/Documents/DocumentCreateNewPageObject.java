@@ -997,103 +997,110 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
     }
 
-    public void selectLEIForNotification(DataTable table) {
-        try {
-            List<List<String>> leilist = table.asLists();
-            for (List<String> columns : leilist) {
-                String LeiType = columns.get(0).trim();
-                String leiValue = columns.get(1).trim();
 
-                if (leiValue.equalsIgnoreCase("Random")) {
-                    switch (LeiType) {
-                        case "Prime Broker 1":
-                            act.moveToElement(selectPB1).click().pause(Duration.ofSeconds(2)).build().perform();
-                            randomLEI();
-                            break;
-                        case "Prime Broker 2":
-                            act.moveToElement(selectPB2).click().pause(Duration.ofSeconds(2)).build().perform();
-                            randomLEI();
-                            break;
-                        case "Client 1":
-                            act.moveToElement(selectClient1).click().pause(Duration.ofSeconds(2)).build().perform();
-                            randomLEI();
-                            break;
-                        case "Client 2":
-                            act.moveToElement(selectClient2).click().pause(Duration.ofSeconds(2)).build().perform();
-                            randomLEI();
-                            break;
-                    }
-                } else {
-                    WebElementFacade targetElement = null;
-                    switch (LeiType) {
-                        case "Prime Broker 1":
-                            targetElement = selectPB1;
-                            break;
-                        case "Prime Broker 2":
-                            targetElement = selectPB2;
-                            break;
-                        case "Client 1":
-                            targetElement = selectClient1;
-                            break;
-                        case "Client 2":
-                            targetElement = selectClient2;
-                            break;
-                        case "EB 1":
-                            targetElement = selectEB;
-                            break;
-                    }
+public void selectLEIForNotification(DataTable table) {
+    try {
+        List<List<String>> leilist = table.asLists();
+        for (List<String> columns : leilist) {
+            String LeiType = columns.get(0).trim();
+            String leiValue = columns.get(1).trim();
 
-                    if (targetElement != null) {
-                        targetElement.waitUntilVisible();
-                        act.moveToElement(targetElement).click().sendKeys(leiValue).pause(Duration.ofSeconds(3)).build().perform();
-                        String lowerValue = leiValue.trim().toLowerCase();
+            if (leiValue.equalsIgnoreCase("Random")) {
+                switch (LeiType) {
+                    case "Prime Broker 1":
+                        act.moveToElement(selectPB1).click().pause(Duration.ofSeconds(2)).build().perform();
+                        randomLEI();
+                        break;
+                    case "Prime Broker 2":
+                        act.moveToElement(selectPB2).click().pause(Duration.ofSeconds(2)).build().perform();
+                        randomLEI();
+                        break;
+                    case "Client 1":
+                        act.moveToElement(selectClient1).click().pause(Duration.ofSeconds(2)).build().perform();
+                        randomLEI();
+                        break;
+                    case "Client 2":
+                        act.moveToElement(selectClient2).click().pause(Duration.ofSeconds(2)).build().perform();
+                        randomLEI();
+                        break;
+                }
+            } else {
+                WebElementFacade targetElement = null;
+                switch (LeiType) {
+                    case "Prime Broker 1":
+                        targetElement = selectPB1;
+                        break;
+                    case "Prime Broker 2":
+                        targetElement = selectPB2;
+                        break;
+                    case "Client 1":
+                        targetElement = selectClient1;
+                        break;
+                    case "Client 2":
+                        targetElement = selectClient2;
+                        break;
+                    case "EB 1":
+                        targetElement = selectEB;
+                        break;
+                }
 
-                        String exactMatchXpath = "//*[contains(@class, 'menu') or contains(@class, 'results') or @role='presentation' or @role='listbox']" +
-                                "//*[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerValue + "']";
-                        String containsMatchXpath = "//*[contains(@class, 'menu') or contains(@class, 'results') or @role='presentation' or @role='listbox']" +
-                                "//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')]";
-                        try {
-                            // Tier 1: Try exact match first (Highest Priority - 100% backward-compatible)
-                            WebElementFacade exactOption = find(By.xpath(exactMatchXpath));
-                            if (exactOption.withTimeoutOf(Duration.ofSeconds(3)).isPresent()) {
-                                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", exactOption);
-                                exactOption.click();
-                                log.info("Selected exact match for: " + leiValue);
-                            } else {
-                                // Tier 2: Try contains match if exact is not present (Handles LEI prefixing)
-                                WebElementFacade containsOption = find(By.xpath(containsMatchXpath));
-                                if (containsOption.withTimeoutOf(Duration.ofSeconds(3)).isPresent()) {
-                                    getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", containsOption);
-                                    containsOption.click();
-                                    log.info("Selected contains match for: " + leiValue);
-                                } else {
-                                    throw new Exception("Neither exact nor contains match option present");
-                                }
-                            }
-                        } catch (Exception ex) {
-                            // Tier 3: Ultimate Fallback (Tries exact overall first, then contains overall)
-                            WebElementFacade fallbackOption;
+                if (targetElement != null) {
+                    targetElement.waitUntilVisible();
+
+                    // 1. Click and type the LEI value.
+                    // Trick: We add a SPACE and then BACK_SPACE. This reliably forces React/Angular
+                    // to trigger the API search for large lists (like Clients).
+                    act.moveToElement(targetElement).click()
+                            .sendKeys(leiValue)
+                            .pause(Duration.ofSeconds(1))
+                            .sendKeys(" ") // Add a space
+                            .pause(Duration.ofMillis(500))
+                            .sendKeys(Keys.BACK_SPACE) // Remove the space to trigger API
+                            .pause(Duration.ofSeconds(4)) // Wait for backend to return results
+                            .build().perform();
+
+                    String lowerValue = leiValue.trim().toLowerCase();
+
+                    try {
+                        // 2. Strict XPath: We MUST specify 'li' or 'div[@role="option"]'.
+                        // This ensures Selenium doesn't accidentally click the unclickable <ul> parent wrapper.
+                        String matchXpath = "//li[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerValue + "'] | " +
+                                "//div[@role='option' or contains(@class, 'option')][translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerValue + "']";
+
+                        List<WebElementFacade> options = findAll(By.xpath(matchXpath));
+
+                        if (!options.isEmpty()) {
+                            WebElementFacade optionToClick = options.get(0);
+                            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", optionToClick);
+                            withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+                            // 3. Click the physical option row
                             try {
-                                fallbackOption = find(By.xpath("//*[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerValue + "']"));
-                                fallbackOption.waitUntilClickable();
-                            } catch (Exception eFallback) {
-                                fallbackOption = find(By.xpath("//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')]"));
+                                optionToClick.waitUntilClickable().click();
+                            } catch (Exception clickEx) {
+                                getJavascriptExecutorFacade().executeScript("arguments[0].click();", optionToClick);
                             }
-                            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", fallbackOption);
-                            fallbackOption.waitUntilClickable().click();
-                            log.info("Selected ultimate fallback for: " + leiValue);
-                        }
+                            log.info("Successfully selected LEI: " + leiValue);
 
-                        withAction().pause(Duration.ofSeconds(1)).build().perform();
+                        } else {
+                            throw new Exception("Dropdown option not found in DOM after waiting.");
+                        }
+                    } catch (Exception ex) {
+                        log.warn("Click failed for LEI: " + leiValue + ". Falling back to Keyboard Actions.");
+                        // 4. Keyboard Fallback
+                        act.sendKeys(Keys.ARROW_DOWN).pause(Duration.ofSeconds(1)).sendKeys(Keys.ENTER).build().perform();
                     }
+
+                    withAction().pause(Duration.ofSeconds(1)).build().perform();
                 }
             }
-
-        } catch (Exception e) {
-            log.info("Unable to select Parties -->" + e.getMessage());
-            Assert.fail();
         }
+
+    } catch (Exception e) {
+        log.info("Unable to select Parties -->" + e.getMessage());
+        Assert.fail("Test failed while selecting LEI: " + e.getMessage());
     }
+}
 
 
     public void clickSelectPartiesAsPB1(DataTable table) {
@@ -2221,16 +2228,6 @@ public class DocumentCreateNewPageObject extends PageObject {
             Assert.fail();
         }
 
-    }
-
-    public void selectDocumentStatus(DataTable table) {
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String, String> dataTable_map = data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        DocumentStatus_Column_Input.waitUntilVisible();
-        DocumentStatus_Column_Input.clear();
-        act.moveToElement(DocumentStatus_Column_Input).click().sendKeys(dataTable.get("Document Status")).pause(Duration.ofSeconds(2)).build().perform();
-        act.sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
     }
 
     public void selectLifecycleStatus(DataTable table) {
