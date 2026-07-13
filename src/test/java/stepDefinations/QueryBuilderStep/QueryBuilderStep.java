@@ -175,6 +175,11 @@ public class QueryBuilderStep extends PageObject {
     public void user_performs_multiple_add_query_block(DataTable table) {
         queryBuilderPageObject.AddEdit_multiple_queryblock_details(table);
     }
+
+    @And("^User performs multiple Add query block for DN$")
+    public void user_performs_multiple_add_query_block_DN(DataTable table) {
+        queryBuilderPageObject.AddEdit_multiple_queryblock_details_DN(table);
+    }
     @And("User will click on Add button for another query line")
     public void clickonAddbuttonToAddquery() {
         queryBuilderPageObject.getAdd_queryblock().click();
@@ -195,7 +200,6 @@ public class QueryBuilderStep extends PageObject {
                           queryBuilderPageObject.getEnforced_document().isVisible());
     }
 
-
     @And("User will click on Apply More Filters")
     public void click_Apply_More_Filters() {
         queryBuilderPageObject.getApplyMoreFilters_btn().click();
@@ -212,6 +216,11 @@ public class QueryBuilderStep extends PageObject {
     public void user_enter_advanceFilter(DataTable table) {
         queryBuilderPageObject.AddAuthScopeValuesInAdvanceFilters(table);
     }
+    @Then("^User reliably selects Auth Scope values in Advance filters$")
+    public void user_reliably_selects_auth_scope_values_in_advance_filters(DataTable table) {
+        queryBuilderPageObject.reliablyAddAuthScopeValues(table);
+    }
+
     @And("^Click on Apply Filters$")
     public void user_advanceFilter() {
         queryBuilderPageObject.getApplyFilters().click();

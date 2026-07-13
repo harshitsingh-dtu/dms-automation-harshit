@@ -224,7 +224,7 @@ Feature: Validating 4way Amendment Scenarios
       | field                      | operator | value                                 | condition |
       | Product Family             | =        | Volatility                            | AND       |
       | Document Type              | =        | 4 Way                                 | AND       |
-      | PB-1 Legal Entity Name     | =        | OSTTRA INDIA SERVICES PRIVATE LIMITED | AND       |
+      | PB-1 Legal Entity Name     | =        | Osttra India Services Private Limited | AND       |
       | Client-1 Legal Entity Name | =        | 1355 STORM PARKWAY LLC                | AND       |
       | PB-2 Legal Entity Name     | =        | Xenophon B.V.                         | AND       |
       | Client-2 Legal Entity Name | =        | CITIGROUP INC.                        | null      |

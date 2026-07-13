@@ -74,7 +74,14 @@ Feature: Validating Bullion Trades & Volatility Swap (Dataset is getting created
       |query name|
       |Automation_Regression|
     And User clicks on Add query block
-    And User performs multiple Add query block
+#    And User performs multiple Add query block
+#      |field                  |operator|value           |condition|
+#      |Product Family         |=       |Volatility      |AND|
+#      |Document Type          |=       |DN              |AND|
+#      |PB-1 Legal Entity Name |=       |OSTTRA INDIA SERVICES PRIVATE LIMITED           |AND|
+#      |EB-1 Legal Entity Name |=       |CITIGROUP INC.  |And|
+#      |Client-1 Legal Entity Name |=       |CITIGROUP INC.  |null|
+    And User performs multiple Add query block for DN
       |field                  |operator|value           |condition|
       |Product Family         |=       |Volatility      |AND|
       |Document Type          |=       |DN              |AND|
@@ -120,9 +127,12 @@ Feature: Validating Bullion Trades & Volatility Swap (Dataset is getting created
     Given User is on the all document screen
     And User will click on Apply More Filters
     And User will be redirected to Advance Filters Screen
-    Then User enters Auth Scope values in Advance filters
-    |Product Family|Product                                         |Tenor Value|Tenor         |
-    |Bullion       |Bullion Exotic Options,Bullion Vanilla Options  |100        |Business Days |
+#    Then User enters Auth Scope values in Advance filters
+#    |Product Family|Product                                         |Tenor Value|Tenor         |
+#    |Bullion       |Bullion Exotic Options,Bullion Vanilla Options  |100        |Business Days |
+    Then User reliably selects Auth Scope values in Advance filters
+      | Product Family | Product                                        | Tenor Value | Tenor         |
+      | Bullion        | Bullion Exotic Options,Bullion Vanilla Options | 100         | Business Days |
 #    Then User clicks on Currencies and enter currency in the advance filter
     Then Verify user able to addCurrency
     |Currencies|

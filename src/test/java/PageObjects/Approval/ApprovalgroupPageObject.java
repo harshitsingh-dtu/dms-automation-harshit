@@ -67,7 +67,7 @@ public class ApprovalgroupPageObject extends PageObject {
 
     @FindBy(xpath = "//th//div[text()='Legal entity name']")
     private WebElementFacade LEIsName_col;
-    @FindBy(xpath = "//*[text()='Legal entity name']")
+    @FindBy(xpath = "//input[@placeholder='Enter group name']")
     private WebElementFacade Rename_UpdateScreen;
 
     @FindBy(xpath = "//tr/td[3]")

@@ -180,6 +180,14 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         DocumentFrameworkPageObject.deleteAllApprovalWorkflowData();
     }
 
+    @And("User validates the toast message")
+    public void Validate_Error_ToastMessage(DataTable table) {
+        String expectedMessage = table.asList(String.class).get(0).trim();
+        boolean found = documentCreateNewPageObject.isMessageCapturedInHistory(expectedMessage);
+        Assert.assertTrue("Toast message never captured! Expected to see: [" + expectedMessage + "]", found);
+        log.info("Successfully validated toast message from captured history: " + expectedMessage);
+    }
+
     @And("User validates the message")
     public void Validate_Error_Message(DataTable table) {
         String expectedMessage = table.asList(String.class).get(0).trim();

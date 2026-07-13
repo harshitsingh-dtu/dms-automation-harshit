@@ -2,6 +2,7 @@ package stepDefinations.Document.BulkEdit;
 
 import PageObjects.Documents.BulkEdit.BulkActionEditRemoveCurrencyPageObject;
 import PageObjects.Documents.BulkEdit.BulkEditApprovePageObject;
+import PageObjects.Documents.DocumentCreateNewPageObject;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
@@ -126,8 +127,7 @@ public class BulkActionEditRemoveCurrencyValidationPageStep extends PageObject
     }
     @Then("Verify and click back button")
     public void verify_back_button()
-    {
-        Assert.assertTrue(bulkActionEditRemoveCurrencyPageObject.getBack_btn().isVisible());
+    {   Assert.assertTrue(bulkActionEditRemoveCurrencyPageObject.getBack_btn().isVisible());
         bulkActionEditRemoveCurrencyPageObject.Click_back_button();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }

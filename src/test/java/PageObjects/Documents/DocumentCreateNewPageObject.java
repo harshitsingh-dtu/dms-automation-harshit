@@ -448,7 +448,9 @@ public class DocumentCreateNewPageObject extends PageObject {
     @FindBy(xpath = "//div[@class='content-label']")
 //table[@class='doc-table']//button[@class='link'][1]//div[@class='content-label']
     private WebElementFacade docVersionID_Edit;//table[@class='doc-table']//button[@class='link'][1]
-    @FindBy(xpath = "//table[@class='doc-table']/tbody/tr/td[text()='DN']")
+    //    @FindBy(xpath = "//table[@class='doc-table']/tbody/tr/td[text()='DN']")
+//    private WebElementFacade DN_doc_Listing_screen;
+    @FindBy(xpath = "//table[@class='doc-table']/tbody/tr/td[1][starts-with(normalize-space(.),'DN-')]")
     private WebElementFacade DN_doc_Listing_screen;
     @FindBy(xpath = "//td[text()='4 Way']")
     private WebElementFacade Way4_doc_Listing_screen;
@@ -509,9 +511,9 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade Drag_DropValidation;
     @FindBy(xpath = "//*[contains(text(),'No options')]")
     private WebElementFacade NoOptions;
-    @FindBy(xpath = "//th[text()='Created On (Local Time)']//input[1]")
+    @FindBy(xpath = "//th[descendant::*[normalize-space()='Created On (Local Time)']]//input[1]")
     private WebElementFacade CreatedOnLocalTimeDatePicker;
-    @FindBy(xpath = "//th[text()='Created On (UTC Time)']//input[1]")
+    @FindBy(xpath = "//th[descendant::*[normalize-space()='Created On (UTC Time)']]//input[1]")
     private WebElementFacade CreatedOnUTCTimeDatePicker;
     @FindBy(xpath = "//div[text()='Confirm']")
     private WebElementFacade ConfirmDate;
@@ -537,7 +539,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     @FindBy(xpath = "//div[@class ='auth-tenure undefined']//div[2]")
     private List<WebElementFacade> TenorValues;
     @FindBy(xpath = "//button[contains(text(),'Submit For Approval')]")
-    private WebElementFacade SubmitForApprovalButton;
+    private WebElementFacade SubmitForApprovalButton;;
     @FindBy(xpath = "//button[text()='Submit for approval']")
     private WebElementFacade SubmitForApprovalButtonForEditLimit;
     @FindBy(xpath = "//button[contains(text(),'Submit for approval')]")
@@ -699,9 +701,14 @@ public class DocumentCreateNewPageObject extends PageObject {
     WebElementFacade limitValueField;
     @FindBy(xpath = "(//header[@class='vhead']//h2)[1]")
     private WebElementFacade approvedVersionHeader;
-
     @FindBy(xpath = "(//header[@class='vhead']//h2)[2]")
     private WebElementFacade currentVersionHeader;
+    @FindBy(xpath = "//label[contains(@data-testid,'auth-accordion-enable-switch-label')]//div[contains(@class,'enable-switch-container')]")
+    private WebElementFacade enableTenorSwitch_DN;
+    @FindBy(xpath = "//input[contains(@data-testid,'auth-accordion-tenor-value-input')]")
+    private WebElementFacade authTenorValueInput_DN;
+    @FindBy(xpath = "//div[contains(@data-testid,'auth-accordion-tenor-type-select')]//input")
+    private WebElementFacade authTenorTypeSelect_DN;
 
 
     public void selectDates(DataTable dataTable) {
@@ -1040,27 +1047,41 @@ public class DocumentCreateNewPageObject extends PageObject {
                         targetElement.waitUntilVisible();
                         act.moveToElement(targetElement).click().sendKeys(leiValue).pause(Duration.ofSeconds(3)).build().perform();
                         String lowerValue = leiValue.trim().toLowerCase();
-                        //String exactMatchXpath = "//*[contains(@class, 'menu') or contains(@class, 'results') or @role='presentation' or @role='listbox']//*[text()='" + leiValue + "']";
-                        String exactMatchXpath = "//*[contains(@class, 'menu') or contains(@class, 'results') or @role='presentation' or @role='listbox']//*[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerValue + "']";
 
-                        //String exactMatchXpath = "//*[contains(@class, 'menu') or contains(@class, 'results') or @role='presentation' or @role='listbox']" +
-                        //        "//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')]";
+                        String exactMatchXpath = "//*[contains(@class, 'menu') or contains(@class, 'results') or @role='presentation' or @role='listbox']" +
+                                "//*[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerValue + "']";
+                        String containsMatchXpath = "//*[contains(@class, 'menu') or contains(@class, 'results') or @role='presentation' or @role='listbox']" +
+                                "//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')]";
                         try {
+                            // Tier 1: Try exact match first (Highest Priority - 100% backward-compatible)
                             WebElementFacade exactOption = find(By.xpath(exactMatchXpath));
-                            if (exactOption.withTimeoutOf(Duration.ofSeconds(8)).isPresent()) {
+                            if (exactOption.withTimeoutOf(Duration.ofSeconds(3)).isPresent()) {
                                 getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", exactOption);
                                 exactOption.click();
                                 log.info("Selected exact match for: " + leiValue);
                             } else {
-                                throw new Exception("Exact option not present");
+                                // Tier 2: Try contains match if exact is not present (Handles LEI prefixing)
+                                WebElementFacade containsOption = find(By.xpath(containsMatchXpath));
+                                if (containsOption.withTimeoutOf(Duration.ofSeconds(3)).isPresent()) {
+                                    getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", containsOption);
+                                    containsOption.click();
+                                    log.info("Selected contains match for: " + leiValue);
+                                } else {
+                                    throw new Exception("Neither exact nor contains match option present");
+                                }
                             }
                         } catch (Exception ex) {
-
-                            //WebElementFacade fallbackOption = find(By.xpath("//*[text()='" + leiValue + "']"));
-                            WebElementFacade fallbackOption = find(By.xpath("//*[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerValue + "']"));
-                            //WebElementFacade fallbackOption = find(By.xpath("//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')]"));
+                            // Tier 3: Ultimate Fallback (Tries exact overall first, then contains overall)
+                            WebElementFacade fallbackOption;
+                            try {
+                                fallbackOption = find(By.xpath("//*[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerValue + "']"));
+                                fallbackOption.waitUntilClickable();
+                            } catch (Exception eFallback) {
+                                fallbackOption = find(By.xpath("//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')]"));
+                            }
                             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", fallbackOption);
                             fallbackOption.waitUntilClickable().click();
+                            log.info("Selected ultimate fallback for: " + leiValue);
                         }
 
                         withAction().pause(Duration.ofSeconds(1)).build().perform();
@@ -1390,6 +1411,48 @@ public class DocumentCreateNewPageObject extends PageObject {
         } catch (Exception e) {
             log.error("Unable to click Auth Scope-->" + e);
             Assert.fail();
+        }
+    }
+    public void validateAuthScopeDataDetailed(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> row : data) {
+            String assetClass = row.get("Asset Class").trim();
+            String productFamily = row.get("Product Family").trim();
+            String product = row.get("Product").trim();
+            String expectedCurrency = row.get("Currencies Deliverable").trim();
+            String expectedTenor = row.get("Tenor").trim(); // e.g. "3Years"
+
+            // 1. Validate Asset Class / Product Family / Product title
+            act.pause(Duration.ofSeconds(2)).build().perform();
+            String actualTitle = AuthLines01.getText().replace("\n", " ").replaceAll("\\s+", " ").trim();
+            String expectedTitle = (assetClass + " " + productFamily + " " + product).replaceAll("\\s+", " ").trim();
+            log.info("Auth Scope Title -> Expected: '{}' | Actual: '{}'", expectedTitle, actualTitle);
+            Assert.assertTrue("Auth Scope title mismatch. Expected: '" + expectedTitle + "', found: '" + actualTitle + "'",
+                    actualTitle.equalsIgnoreCase(expectedTitle));
+
+            // 2. Validate Deliverable Currency
+            WebElementFacade deliverableBlock = find(By.xpath("//span[@class='deliverable-header']/parent::div"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", deliverableBlock);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            String actualCurrencyText = deliverableBlock.getText().replace("Deliverable:", "").trim();
+            log.info("Deliverable Currency -> Expected: '{}' | Actual: '{}'", expectedCurrency, actualCurrencyText);
+            Assert.assertTrue("Deliverable currency mismatch. Expected: '" + expectedCurrency + "', found: '" + actualCurrencyText + "'",
+                    actualCurrencyText.equalsIgnoreCase(expectedCurrency));
+
+            // 3. Validate Tenor (value + unit combined, e.g. "3Years")
+            WebElementFacade tenorValueField = find(By.xpath("//input[@class='accordion-input']"));
+            String actualTenorValue = tenorValueField.getValue().trim();
+
+            WebElementFacade tenorTypeField = find(By.xpath("//div[contains(@data-testid,'tenor-type-select')]//input"));
+            String actualTenorType = tenorTypeField.getValue().trim();
+
+            String actualTenorCombined = (actualTenorValue + actualTenorType).trim();
+            log.info("Tenor -> Expected: '{}' | Actual: '{}' (value='{}', type='{}')",
+                    expectedTenor, actualTenorCombined, actualTenorValue, actualTenorType);
+            Assert.assertTrue("Tenor mismatch. Expected: '" + expectedTenor + "', found: '" + actualTenorCombined + "'",
+                    actualTenorCombined.equalsIgnoreCase(expectedTenor));
+
+            log.info("Auth Scope data validation PASSED for: {}", expectedTitle);
         }
     }
 
@@ -2220,24 +2283,56 @@ public class DocumentCreateNewPageObject extends PageObject {
         Calendar cal = Calendar.getInstance();
         WebElementFacade currentDate;
         String Month = ApprovalAgreementCreatePageObject.theMonth(cal.get(Calendar.MONTH));
-//        String date = cal.get(Calendar.DATE)+Month +cal.get(Calendar.YEAR);
+
+        // 1. Reset scroll to the far left to start from a clean state
+        getJavascriptExecutorFacade().executeScript(
+                "let wrapper = document.querySelector('.conditional-scrollable') || document.querySelector('.doclist-content');" +
+                        "if(wrapper) { wrapper.scrollLeft = 0; }"
+        );
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+        // 2. INCREMENTAL SCROLL: Scroll right slowly until React renders the column
+        boolean isElementFound = false;
+        for (int i = 0; i < 20; i++) { // Try scrolling up to 20 times
+            if (CreatedOnLocalTimeDatePicker.isPresent() && CreatedOnLocalTimeDatePicker.isCurrentlyVisible()) {
+                isElementFound = true;
+                break; // Found it! Stop scrolling.
+            }
+
+            // Scroll right by 300 pixels
+            getJavascriptExecutorFacade().executeScript(
+                    "let wrapper = document.querySelector('.conditional-scrollable') || document.querySelector('.doclist-content');" +
+                            "if(wrapper) { wrapper.scrollBy(300, 0); }"
+            );
+            // Crucial wait to let the React virtual DOM render the new columns
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+        }
+
+        if (!isElementFound) {
+            org.junit.Assert.fail("Could not find the 'Created On (Local Time)' column even after scrolling the table.");
+        }
+
+        // 3. Center it and click
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", CreatedOnLocalTimeDatePicker);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
-        CreatedOnLocalTimeDatePicker.click();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        CreatedOnLocalTimeDatePicker.waitUntilClickable().click();
+
+        // Wait for the calendar pop-up to render
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+        // 4. Select the specific date
         if (cal.get(Calendar.DATE) < 10) {
-            withAction().pause(Duration.ofSeconds(3)).build().perform();
             currentDate = find(By.xpath("//span[contains(text(),'" + Month + "')]/ancestor::div[@class='react-minimal-datetime-range-calendar__header']//following-sibling::div//div[text()='0" + cal.get(Calendar.DATE) + "' and contains(@class,'today')]"));
         } else {
-            withAction().pause(Duration.ofSeconds(3)).build().perform();
             currentDate = find(By.xpath("//span[contains(text(),'" + Month + "')]/ancestor::div[@class='react-minimal-datetime-range-calendar__header']//following-sibling::div//div[text()='" + cal.get(Calendar.DATE) + "' and contains(@class,'today')]"));
         }
+
+        // Perform the double-click for range selection
         currentDate.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         currentDate.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
-
     public void CreatedOnUTCTime() {
         Calendar cal = Calendar.getInstance();
         WebElementFacade currentDate;
@@ -2689,39 +2784,58 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
     public void validateValueNotPresentInDropdown(String leiValue, String fieldName) {
-        WebElement targetContainer;
+        // Maps the step-friendly field name to the data-testid key
+        String key;
         switch (fieldName) {
             case "Prime Broker 1":
-                targetContainer = selectPB1;
+                key = "PB1";
                 break;
             case "Executive Broker 1":
-                targetContainer = selectEB;
+                key = "EB1";
                 break;
             case "Client 1":
-                targetContainer = selectClient1;
+                key = "Client1";
                 break;
             default:
                 throw new IllegalArgumentException("Invalid field name: " + fieldName);
         }
+
         try {
-            log.info("Checking that " + leiValue + " is NOT in " + fieldName);
-            act.moveToElement(targetContainer).click().build().perform();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            act.sendKeys(leiValue).build().perform();
-            log.info("Typed " + leiValue + " into the active dropdown.");
+            log.info("Checking that '{}' is NOT in '{}'", leiValue, fieldName);
+
+            // Locate the input using semantic data-testid wrapper attributes
+            String inputXpath = String.format("//div[@data-testid='party-input-wrapper-%s']//input", key);
+            WebElementFacade targetInput = find(By.xpath(inputXpath));
+
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", targetInput);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            targetInput.waitUntilClickable().click();
+
+            // If the field already has a pre-filled value, clear it first.
+            // Harmless no-op if the field was already empty.
+            targetInput.sendKeys(Keys.chord(Keys.CONTROL, "a"));
+            targetInput.sendKeys(Keys.BACK_SPACE);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+            targetInput.sendKeys(leiValue);
+            log.info("Typed '{}' into '{}' field.", leiValue, fieldName);
             withAction().pause(Duration.ofSeconds(7)).build().perform();
+
             String menuItemsXpath = "//*[contains(@class, 'menu') or contains(@class, 'results')]//*[text()='" + leiValue + "']";
             List<WebElement> matchingOptions = getDriver().findElements(By.xpath(menuItemsXpath));
+
+            log.info("Dropdown check for '{}' -> Options found: {}", leiValue, matchingOptions.size());
+
             if (matchingOptions.isEmpty()) {
-                log.info("Success: " + leiValue + " was NOT found in " + fieldName + " (Filtered correctly).");
+                log.info("Success: '{}' was NOT found in '{}' (filtered correctly).", leiValue, fieldName);
                 act.sendKeys(Keys.ESCAPE).build().perform();
             } else {
-                log.error("Failure: " + leiValue + " was FOUND in " + fieldName + ".");
-                Assert.fail("Data Source Error: Value found in dropdown when it should be hidden.");
+                log.error("Failure: '{}' was FOUND in '{}'.", leiValue, fieldName);
+                Assert.fail("Data Source Error: '" + leiValue + "' found in '" + fieldName + "' dropdown when it should be hidden.");
             }
 
         } catch (Exception e) {
-            log.error("Error during dropdown validation: " + e.getMessage());
+            log.error("Error during dropdown validation for '{}': {}", fieldName, e.getMessage());
             Assert.fail("Test failed due to: " + e.getMessage());
         }
     }
@@ -3186,4 +3300,50 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
         return false;
     }
+    // --- DN Tenor Configuration methods ---
+    public void enableTenor_DN() {
+        try {
+            enableTenorSwitch_DN.waitUntilPresent();
+            getJavascriptExecutorFacade().executeScript(
+                    "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", enableTenorSwitch_DN);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            enableTenorSwitch_DN.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+        } catch (Exception e) {
+            log.error("Unable to enable Tenor for DN-->" + e);
+            Assert.fail();
+        }
+    }
+
+    public void inputAuthTenorValue_DN(DataTable table) {
+        Map<String, String> data = table.asMaps(String.class, String.class).get(0);
+        String value = data.get("Auth Value");
+        try {
+            authTenorValueInput_DN.waitUntilVisible();
+            getJavascriptExecutorFacade().executeScript(
+                    "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", authTenorValueInput_DN);
+            authTenorValueInput_DN.clear();
+            withAction().moveToElement(authTenorValueInput_DN).click().sendKeys(value)
+                    .pause(Duration.ofSeconds(1)).build().perform();
+        } catch (Exception e) {
+            log.error("Unable to input Auth Tenor value for DN-->" + e);
+            Assert.fail();
+        }
+    }
+    public void selectAuthTenorType_DN(DataTable table) {
+        Map<String, String> data = table.asMaps(String.class, String.class).get(0);
+        String tenorType = data.get("Auth Tenor");
+        try {
+            authTenorTypeSelect_DN.waitUntilVisible().click();
+            typeInto(authTenorTypeSelect_DN, tenorType);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            act.sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+        } catch (Exception e) {
+            log.error("Unable to select Auth Tenor type for DN-->" + e);
+            Assert.fail();
+        }
+    }
+
+
 }

@@ -14,7 +14,7 @@ Feature: User validates the GeneralTerms
       | EB-1 Legal Entity Name        |
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
-      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED|
       |EB-1 Legal Entity Name        |CITIGROUP INC.       |
       |Client-1 Legal Entity Name    |CITIGROUP INC.       |
     And User clicks on edit icon
@@ -26,8 +26,10 @@ Feature: User validates the GeneralTerms
     And Common notes section should be displayed and enter dummy text
     And User clicks on Save As Draft button
     And Validate the Address max character limit is 100
+    Then User validates the toast message
+      |General terms saved successfully|
     And Verify and click back button
-    And verify Confirmation popup
+    #And verify Confirmation popup
     And User validates Document terms screen
     And User clicks on Next button
 #    And Validate the Contact max character limit is 400 //check this in UAT its 100
