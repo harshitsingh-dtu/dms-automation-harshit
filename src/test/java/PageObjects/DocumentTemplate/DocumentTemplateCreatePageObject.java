@@ -268,6 +268,35 @@ public class DocumentTemplateCreatePageObject extends PageObject {
                     "Error: Expected exactly 3 'Immediate' label, but found " + immediateElements.size());
         }
     }
+    public void validateEnforcementDataOnPreviewTab(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> expectedValues = data.get(0);
+
+        for (Map.Entry<String, String> column : expectedValues.entrySet()) {
+            String columnName = column.getKey().trim();
+            String expectedValue = column.getValue().trim();
+
+            String bodyCellXpath = "//table[@data-testid='enforcement-preview-table']//tbody//tr/td["
+                    + "count(//table[@data-testid='enforcement-preview-table']//th[normalize-space(.)='" + columnName + "']/preceding-sibling::th) + 1]";
+
+            try {
+                WebElementFacade bodyCell = find(By.xpath(bodyCellXpath));
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", bodyCell);
+                bodyCell.waitUntilVisible();
+
+                String actualValue = bodyCell.getText().replace("\n", " ").trim();
+
+                Assert.assertTrue(
+                        "Enforcement value mismatch for column '" + columnName + "'. Expected to contain: '"
+                                + expectedValue + "', but found: '" + actualValue + "'",
+                        actualValue.equalsIgnoreCase(expectedValue) || actualValue.toLowerCase().contains(expectedValue.toLowerCase()));
+
+                log.info("Validated enforcement column '{}' -> expected: '{}', actual: '{}'", columnName, expectedValue, actualValue);
+            } catch (NoSuchElementException e) {
+                Assert.fail("Could not find column '" + columnName + "' in the enforcement preview table. Check the header text matches the UI exactly.");
+            }
+        }
+    }
 
     public void typeinto_fornewdocument(){
         try{

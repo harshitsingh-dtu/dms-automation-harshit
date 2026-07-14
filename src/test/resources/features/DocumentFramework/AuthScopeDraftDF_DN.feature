@@ -135,7 +135,6 @@ Scenario: Verify select all is available in Product Family options for authorisa
       | Asset Class | Product Family  | Product                  |
       | FX          | Bullion         | Bullion Vanilla Options  |
     And User enables all Auth Lines
-    #Then User clicks on Next button
     Then User clicks on Next Button on Auth Scope
     And User validates the message
       |Auth scope saved successfully|

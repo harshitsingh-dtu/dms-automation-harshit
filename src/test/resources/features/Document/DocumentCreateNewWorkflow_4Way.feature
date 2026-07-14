@@ -3,15 +3,17 @@
 Feature: Workflow for Create New Document
 
 @TC=2482 @TC=2495 @TC=2498 @TC=1748 @TC=6248 @TC-6778 @TC-2484 @IC-2485
-Scenario: User creates a 4way document and enforce it
+  #doubt enforece likha last step pe approve chahiye
+Scenario: User creates a 4way document, sent it to in-approval and enforce it
     Given User is on Document Page
     When User clicks on Column Selection button
-    And User will search for column, selects it if not already selected and validates the same on Document listing screen
-      | Column Name    |
-      | PB-1 Legal Entity Name  |
-      | PB-2 Legal Entity Name  |
-      | Client-1 Legal Entity Name   |
-      | Client-2 Legal Entity Name   |
+#    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+#      | Column Name    |
+#      | PB-1 Legal Entity Name  |
+#      | PB-2 Legal Entity Name  |
+#      | Client-1 Legal Entity Name   |
+#      | Client-2 Legal Entity Name   |
+#      |Document Status               |
     Then User creates a document through API
       |Payload path|
       |src/test/java/resources/DocCreation_4way.json|
@@ -26,7 +28,10 @@ Scenario: User creates a 4way document and enforce it
       |PB-2 Legal Entity Name        |CITIGROUP INC.       |
       |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
     Then User clicks on edit icon
-    Then User will use drag and drop PB1 to approval Seq 1 in DF
+   # Then User will use drag and drop PB1 to approval Seq 1 in DF
+  Then User will Drag participants and arrange them in approval sequence correspondence to their document action
+    | Participants     | Document_Action | Approval_sequence |
+    | Prime Broker - 1 | New Document    | 1                 |
     And User clicks on Next button
 #    Then User clicks on document terms tab
 #    Then User will click on the CK editor and type text into document content
@@ -52,6 +57,7 @@ Scenario: User creates a 4way document and enforce it
     And Verify renaming of Legal term to document terms
     And User clicks on view as PDF button
     And Verify renaming of Legal term to document terms on View as PDF
+    Then User clicks on close button
     Then User Final Preview & Submit the Document
   And user will select Column Values on Document listing screen
     |Column Name                   |value                |
@@ -59,6 +65,7 @@ Scenario: User creates a 4way document and enforce it
     |Client-1 Legal Entity Name    |CITIGROUP INC.       |
     |PB-2 Legal Entity Name        |CITIGROUP INC.       |
     |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
+    |Document Status               |In-approval               |
     Then User approves the document
     Then User waits for some time, refreshes the page and validates the status
 
@@ -71,6 +78,7 @@ Scenario: User copies the above document.
       |Client-1 Legal Entity Name    |CITIGROUP INC.       |
       |PB-2 Legal Entity Name        |CITIGROUP INC.       |
       |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
+      |Document Status               |Enforced               |
     Then User validates the Copy icon and clicks on it
     Then User select acting as
       | Acting As |
@@ -89,12 +97,10 @@ Scenario: User copies the above document.
 #    Then User clicks on document terms tab
 #    Then User validates the Document terms data
     Then User clicks on Auth Scope Tab
-    Then User validates Auth Scope data
-  Then User Add Asset Class, Product Family, Product to the Auth Scope
-    | Asset Class | Product Family | Product |
-    | FX          | Volatility | Volatility Swap |
-  And User adds Currencies
-  Then User validates the Deliverable, Non-Deliverable are displayed
+    #Then User validates Auth Scope data|
+  Then user validate the Auth Scope data
+    | Asset Class | Product Family | Product         | Currencies Deliverable | Tenor  |
+    | FX          | Volatility     | Volatility Swap | AED                     | 3Years |
     Then User clicks on Next button
     Then User validates data in Limit Scope
     And User clicks on Preview & Submit tab
@@ -110,6 +116,7 @@ Scenario: User copies the above document.
       |Client-1 Legal Entity Name    |CITIGROUP INC.       |
       |PB-2 Legal Entity Name        |CITIGROUP INC.       |
       |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
+      |Document Status               |Enforced               |
     And User clicks on Terminate button
     Then User will select Acting as on the terminate confirmation pop up
       |acting as|
@@ -123,6 +130,7 @@ Scenario: User copies the above document.
       |Client-1 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |PB-2 Legal Entity Name        |CITIC Capital China Partners III, L.P.  |
       |Client-2 Legal Entity Name    |CITIC Capital China Partners III, L.P.  |
+      |Document Status               |Enforced               |
     And User clicks on Terminate button
      Then User will select Acting as on the terminate confirmation pop up
       |acting as|
@@ -173,12 +181,14 @@ Scenario: User copies the above document.
     And User enters values in Copied limit line
     |Limit Value|Bullion Trades|
     |25697456    |Include Metals|
-    And User click on save icon for limit line for DF
+    # And User click on save icon for limit line for DF
+    And User click on save icon for limit line for 4way
     And User clicks on copy icon for lines to be copied for DF
     And User enters values in Copied limit line
       |Limit Value|Bullion Trades|
       |1          |Only Metals|
-    And User click on save icon for limit line for DF
+    # And User click on save icon for limit line for DF
+    And User click on save icon for limit line for 4way
     And User clicks on Save As Draft button
     And User validates limit scope updated successfully is displayed
 

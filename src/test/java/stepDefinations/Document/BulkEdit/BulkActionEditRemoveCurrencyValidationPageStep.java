@@ -19,6 +19,7 @@ public class BulkActionEditRemoveCurrencyValidationPageStep extends PageObject
 
     BulkActionEditRemoveCurrencyPageObject bulkActionEditRemoveCurrencyPageObject;
     BulkEditApprovePageObject bulkEditApprovePageObject;
+    DocumentCreateNewPageObject documentCreateNewPageObject;
     @Given("User is on DocumentPage")
     public void user_is_on_documentPage() throws InterruptedException {
 
@@ -63,6 +64,7 @@ public class BulkActionEditRemoveCurrencyValidationPageStep extends PageObject
     }
     @And("User will select action type for edit")
     public void user_will_select_action_type_for_edit(DataTable table) {
+        documentCreateNewPageObject.startContinuousToastInterceptor();
         bulkActionEditRemoveCurrencyPageObject.selectActionType(table);
     }
     @Then("User clicks on NextButton")

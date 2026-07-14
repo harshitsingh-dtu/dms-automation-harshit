@@ -11,9 +11,9 @@ Feature: Validating Limit number formatting
       | Document Type | Acting As |
       | DN            | PB        |
     And User select the LEIs
-      | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | EB 1           | 3G Fund, L.P.                         |
-      | Client 1       | 3G Fund, L.P.                         |
+      | Prime Broker 1 |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB 1           |3G Fund, L.P.                       |
+      | Client 1       |3G Fund, L.P.|
     Then User clicks on Next button
     Then User clicks on Limit Scope
     Then User enable the Limit line and validate the same
@@ -33,7 +33,8 @@ Feature: Validating Limit number formatting
       | $ 999,999,999,999,999 |
     And User clicks on close button
     Then User clicks on Cancel button
-    Then User Click on Column Selection button
+    Given User is on the all document screen
+    When User clicks on Column Selection button
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
       | Column Name                |
       | PB-1 Legal Entity Name     |
@@ -63,8 +64,8 @@ Feature: Validating Limit number formatting
       | 4 Way         | PB        |
     And User select the LEIs
       | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | Client 1       | 1355 STORM PARKWAY LLC                |
-      | Prime Broker 2 | Vladisart Oy                          |
+      | Client 1       | Mercedes-Benz Finance Co., Ltd.       |
+      | Prime Broker 2 | Autohaus Weiss Limited Liability Company|
       | Client 2       | CITIGROUP INC.                        |
     Then User clicks on Next button
     And User clicks on Limit Scope
@@ -103,7 +104,8 @@ Feature: Validating Limit number formatting
       | $ 999,999,999,999,999 |
     And User clicks on close button
     Then User clicks on Cancel button
-    Then User clicks on Column Selection button
+    Given User is on the all document screen
+    When User clicks on Column Selection button
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
       | Column Name                |
       | PB-1 Legal Entity Name     |
