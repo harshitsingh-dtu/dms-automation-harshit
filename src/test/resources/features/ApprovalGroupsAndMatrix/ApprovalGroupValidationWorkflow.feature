@@ -31,7 +31,7 @@ Feature: Workflow for Approval Groups Validation
   @TC-1895
   Scenario:Validate Org type filter on Approval Group Listing screen
     Given User is on Approval group screen
-    Then User will select the Org type on Approval Listing screen
+    Then User will select and click the Org type on Approval Listing screen
       |Org Type|
       |PB  |
     And User searches for Approval group name in the search bar and validates
@@ -41,7 +41,6 @@ Feature: Workflow for Approval Groups Validation
   @TC-1896
   Scenario:Validate Doc type filter on Approval Group Listing screen
     Given User is on Approval group screen
-    #Then User validates the doc type dropdown values
     And User validates the doc type dropdown contains "4 Way"
     Then User will select the DocType on Approval Group Listing screen
       |Doc Type|

@@ -3,17 +3,16 @@
 Feature: Workflow for Create New Document
 
 @TC=2482 @TC=2495 @TC=2498 @TC=1748 @TC=6248 @TC-6778 @TC-2484 @IC-2485
-  #doubt enforece likha last step pe approve chahiye
 Scenario: User creates a 4way document, sent it to in-approval and enforce it
     Given User is on Document Page
     When User clicks on Column Selection button
-#    And User will search for column, selects it if not already selected and validates the same on Document listing screen
-#      | Column Name    |
-#      | PB-1 Legal Entity Name  |
-#      | PB-2 Legal Entity Name  |
-#      | Client-1 Legal Entity Name   |
-#      | Client-2 Legal Entity Name   |
-#      |Document Status               |
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name    |
+      | PB-1 Legal Entity Name  |
+      | PB-2 Legal Entity Name  |
+      | Client-1 Legal Entity Name   |
+      | Client-2 Legal Entity Name   |
+      |Document Status               |
     Then User creates a document through API
       |Payload path|
       |src/test/java/resources/DocCreation_4way.json|

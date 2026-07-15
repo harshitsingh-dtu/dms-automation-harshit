@@ -224,6 +224,12 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         documentCreateNewPageObject.user_select_acting_as_in_DF_DN(table);
     }
+    @And("User searches for acting as value in DF DN Screen")
+    public void user_searches_for_acting_as_value_in_DF_DN(DataTable table) {
+        ((JavascriptExecutor)getDriver()).executeScript("window.scrollTo(0, 0)");
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        documentCreateNewPageObject.search_acting_as_in_DF_DN(table);
+    }
 
     @When("User select unique parties as Client1,PrimeBroker2")
     public void user_select_parties_as_prime_broker1_client1(DataTable table) {
@@ -798,6 +804,11 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User edit the Product family")
     public void user_will_edit_product_family(DataTable table) {
         documentCreateNewPageObject.clickEditProductFamily(table);
+    }
+
+    @Then("User edit the Product family 4way")
+    public void user_will_edit_product_family_4way(DataTable table) {
+        documentCreateNewPageObject.editProductFamily4Way(table);
     }
     @Then("User edit the Product family for DF")
     public void user_will_edit_product_family_DF(DataTable table) {

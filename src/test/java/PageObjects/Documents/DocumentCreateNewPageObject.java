@@ -50,6 +50,9 @@ public class DocumentCreateNewPageObject extends PageObject {
     @FindBy(xpath = "//div[text()='Select']")
     private WebElementFacade selectActingAsDFDN;
 
+    @FindBy(xpath = "//div[contains(@class,'select-acting-as')]//input")
+    private WebElementFacade actingAsInput_DFDN;
+
     @FindBy(xpath = "//*[text()='Select Prime Broker - 1']")
     private WebElementFacade selectPB1;
     @FindBy(xpath = "//*[text()='Select Client - 1']")
@@ -173,7 +176,7 @@ public class DocumentCreateNewPageObject extends PageObject {
 
     @FindBy(xpath = "//div[@class='action-div']/img")
     private WebElementFacade Save_Icon;
-    @FindBy(xpath = "//img[@alt='save-line']")
+    @FindBy(xpath = "//button[contains(@data-testid, 'limit-line-action-toggle-btn')]")
     private WebElementFacade Save_IconDF;
     @FindBy(xpath = "//div[text()='Netting Type']//following-sibling::div//child::input")
     private WebElementFacade nettingType_tab;
@@ -183,6 +186,10 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade delta_tab;
     @FindBy(xpath = "//div[text()='Product family']//following-sibling::div//child::input")
     private WebElementFacade productFamily_tab;
+    @FindBy(xpath = "//div[text()='Product family']/following-sibling::div[@data-testid='multiselect-autocomplete-component']//input")
+    private WebElementFacade productFamilyMultiSelectInput_4Way;
+    @FindBy(xpath = "//div[text()='Product family']/following-sibling::div[@data-testid='multiselect-autocomplete-component']//button[contains(@class,'MuiAutocomplete-popupIndicator')]")
+    private WebElementFacade productFamilyPopupToggle_4Way;
     @FindBy(xpath = "(//input[@placeholder='Select Product Family'])[2]")
     private WebElementFacade SelectFamily_tab_inLimitLine;
     @FindBy(xpath = "(//button[@aria-label='Clear'])[5]")
@@ -906,17 +913,43 @@ public class DocumentCreateNewPageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        String actingAsValue = dataTable.getOrDefault("Acting as", dataTable.get("Acting As"));
         try {
-            selectActingAsDFDN.waitUntilVisible();
+            actingAsInput_DFDN.waitUntilVisible();
             withAction().pause(Duration.ofSeconds(5)).build().perform();
-            withAction().moveToElement(selectActingAsDFDN).click().sendKeys(Keys.BACK_SPACE).build().perform();
+            // CTRL+A then BACKSPACE (not a single BACK_SPACE) so this works whether the field
+            // starts empty or arrives pre-filled with an existing LEI (e.g. Terminate modal).
+            withAction().moveToElement(actingAsInput_DFDN).click()
+                    .keyDown(Keys.CONTROL).sendKeys("a").keyUp(Keys.CONTROL)
+                    .sendKeys(Keys.BACK_SPACE).build().perform();
             withAction().pause(Duration.ofSeconds(5)).build().perform();
-            typeInto(selectActingAsDFDN, dataTable.get("Acting as"));
-            String ActAs = DropDown.replace("@placeholder@", dataTable.get("Acting As"));
+            withAction().sendKeys(actingAsValue).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            String ActAs = DropDown.replace("@placeholder@", actingAsValue);
             getDriver().findElement(By.xpath(ActAs)).click();
         } catch (Exception e) {
             log.info("Unable to select Acting As-->" + e);
             Assert.fail();
+        }
+    }
+
+    public void search_acting_as_in_DF_DN(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        String actingAsValue = dataTable.getOrDefault("Acting as", dataTable.get("Acting As"));
+        try {
+            actingAsInput_DFDN.waitUntilVisible();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            withAction().moveToElement(actingAsInput_DFDN).click()
+                    .keyDown(Keys.CONTROL).sendKeys("a").keyUp(Keys.CONTROL)
+                    .sendKeys(Keys.BACK_SPACE).build().perform();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            withAction().sendKeys(actingAsValue).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        } catch (Exception e) {
+            log.info("Unable to type Acting As value '" + actingAsValue + "' -->" + e);
+            Assert.fail("Unable to type into the Acting As field: " + e.getMessage());
         }
     }
 
@@ -997,111 +1030,85 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
     }
 
+    public void selectLEIForNotification(DataTable table) {
+        try {
+            List<List<String>> leilist = table.asLists();
+            for (List<String> columns : leilist) {
+                String LeiType = columns.get(0).trim();
+                String leiValue = columns.get(1).trim();
 
-public void selectLEIForNotification(DataTable table) {
-    try {
-        List<List<String>> leilist = table.asLists();
-        for (List<String> columns : leilist) {
-            String LeiType = columns.get(0).trim();
-            String leiValue = columns.get(1).trim();
-
-            if (leiValue.equalsIgnoreCase("Random")) {
+                String key;
                 switch (LeiType) {
-                    case "Prime Broker 1":
-                        act.moveToElement(selectPB1).click().pause(Duration.ofSeconds(2)).build().perform();
-                        randomLEI();
-                        break;
-                    case "Prime Broker 2":
-                        act.moveToElement(selectPB2).click().pause(Duration.ofSeconds(2)).build().perform();
-                        randomLEI();
-                        break;
-                    case "Client 1":
-                        act.moveToElement(selectClient1).click().pause(Duration.ofSeconds(2)).build().perform();
-                        randomLEI();
-                        break;
-                    case "Client 2":
-                        act.moveToElement(selectClient2).click().pause(Duration.ofSeconds(2)).build().perform();
-                        randomLEI();
-                        break;
-                }
-            } else {
-                WebElementFacade targetElement = null;
-                switch (LeiType) {
-                    case "Prime Broker 1":
-                        targetElement = selectPB1;
-                        break;
-                    case "Prime Broker 2":
-                        targetElement = selectPB2;
-                        break;
-                    case "Client 1":
-                        targetElement = selectClient1;
-                        break;
-                    case "Client 2":
-                        targetElement = selectClient2;
-                        break;
-                    case "EB 1":
-                        targetElement = selectEB;
-                        break;
+                    case "Prime Broker 1": key = "PB1"; break;
+                    case "Prime Broker 2": key = "PB2"; break;
+                    case "Client 1": key = "Client1"; break;
+                    case "Client 2": key = "Client2"; break;
+                    case "EB 1": key = "EB1"; break;
+                    default:
+                        log.info("Unknown LEI type: " + LeiType);
+                        continue;
                 }
 
-                if (targetElement != null) {
-                    targetElement.waitUntilVisible();
+                WebElementFacade fieldWrapper = find(By.xpath("//div[@data-testid='party-input-wrapper-" + key + "']"));
+                WebElementFacade targetElement = fieldWrapper.find(By.xpath(".//input"));
+                targetElement.waitUntilVisible();
 
-                    // 1. Click and type the LEI value.
-                    // Trick: We add a SPACE and then BACK_SPACE. This reliably forces React/Angular
-                    // to trigger the API search for large lists (like Clients).
-                    act.moveToElement(targetElement).click()
-                            .sendKeys(leiValue)
-                            .pause(Duration.ofSeconds(1))
-                            .sendKeys(" ") // Add a space
-                            .pause(Duration.ofMillis(500))
-                            .sendKeys(Keys.BACK_SPACE) // Remove the space to trigger API
-                            .pause(Duration.ofSeconds(4)) // Wait for backend to return results
-                            .build().perform();
-
-                    String lowerValue = leiValue.trim().toLowerCase();
-
-                    try {
-                        // 2. Strict XPath: We MUST specify 'li' or 'div[@role="option"]'.
-                        // This ensures Selenium doesn't accidentally click the unclickable <ul> parent wrapper.
-                        String matchXpath = "//li[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerValue + "'] | " +
-                                "//div[@role='option' or contains(@class, 'option')][translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerValue + "']";
-
-                        List<WebElementFacade> options = findAll(By.xpath(matchXpath));
-
-                        if (!options.isEmpty()) {
-                            WebElementFacade optionToClick = options.get(0);
-                            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", optionToClick);
-                            withAction().pause(Duration.ofSeconds(1)).build().perform();
-
-                            // 3. Click the physical option row
-                            try {
-                                optionToClick.waitUntilClickable().click();
-                            } catch (Exception clickEx) {
-                                getJavascriptExecutorFacade().executeScript("arguments[0].click();", optionToClick);
-                            }
-                            log.info("Successfully selected LEI: " + leiValue);
-
-                        } else {
-                            throw new Exception("Dropdown option not found in DOM after waiting.");
-                        }
-                    } catch (Exception ex) {
-                        log.warn("Click failed for LEI: " + leiValue + ". Falling back to Keyboard Actions.");
-                        // 4. Keyboard Fallback
-                        act.sendKeys(Keys.ARROW_DOWN).pause(Duration.ofSeconds(1)).sendKeys(Keys.ENTER).build().perform();
-                    }
-
+                if (leiValue.equalsIgnoreCase("Random")) {
+                    act.moveToElement(targetElement).click().pause(Duration.ofSeconds(2)).build().perform();
+                    randomLEI();
                     withAction().pause(Duration.ofSeconds(1)).build().perform();
+                    continue;
                 }
+
+                act.moveToElement(targetElement).click().sendKeys(leiValue).pause(Duration.ofSeconds(3)).build().perform();
+                String lowerValue = leiValue.trim().toLowerCase();
+
+                String exactMatchXpath = ".//div[contains(@class,'lp-copy-sel__menu')]" +
+                        "//*[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerValue + "']";
+                String containsMatchXpath = ".//div[contains(@class,'lp-copy-sel__menu')]" +
+                        "//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')]";
+                try {
+                    // Tier 1: exact match, scoped to this field's own dropdown
+                    WebElementFacade exactOption = fieldWrapper.find(By.xpath(exactMatchXpath));
+                    if (exactOption.withTimeoutOf(Duration.ofSeconds(3)).isPresent()) {
+                        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", exactOption);
+                        exactOption.click();
+                        log.info("Selected exact match for: " + leiValue);
+                    } else {
+                        // Tier 2: contains match, scoped to this field's own dropdown
+                        WebElementFacade containsOption = fieldWrapper.find(By.xpath(containsMatchXpath));
+                        if (containsOption.withTimeoutOf(Duration.ofSeconds(3)).isPresent()) {
+                            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", containsOption);
+                            containsOption.click();
+                            log.info("Selected contains match for: " + leiValue);
+                        } else {
+                            throw new Exception("Neither exact nor contains match option present within this field's dropdown");
+                        }
+                    }
+                } catch (Exception ex) {
+                    // Tier 3: Ultimate fallback -- still scoped to fieldWrapper, not the whole page.
+                    WebElementFacade fallbackOption;
+                    String exactOverall = ".//*[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerValue + "']";
+                    String containsOverall = ".//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')]";
+                    try {
+                        fallbackOption = fieldWrapper.find(By.xpath(exactOverall));
+                        fallbackOption.waitUntilClickable();
+                    } catch (Exception eFallback) {
+                        fallbackOption = fieldWrapper.find(By.xpath(containsOverall));
+                    }
+                    getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", fallbackOption);
+                    fallbackOption.waitUntilClickable().click();
+                    log.info("Selected ultimate fallback for: " + leiValue);
+                }
+
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
             }
+
+        } catch (Exception e) {
+            log.info("Unable to select Parties -->" + e.getMessage());
+            Assert.fail();
         }
-
-    } catch (Exception e) {
-        log.info("Unable to select Parties -->" + e.getMessage());
-        Assert.fail("Test failed while selecting LEI: " + e.getMessage());
     }
-}
-
 
     public void clickSelectPartiesAsPB1(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -1815,11 +1822,11 @@ public void selectLEIForNotification(DataTable table) {
             Assert.fail();
         }
     }
-
     public void clickSelectProductFamily(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        productFamily_tab.click();
-        productFamily_tab.clear();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", productFamilyPopupToggle_4Way);
+        withAction().moveToElement(productFamilyPopupToggle_4Way).click().build().perform();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         for (Map<String, String> dataTable : data) {
             String LimitPF = "//div[@role='presentation']//*[text()='" + dataTable.get("Product Family") + "']";
             WebElement LimitPFValue = getDriver().findElement(By.xpath(LimitPF));
@@ -1834,39 +1841,80 @@ public void selectLEIForNotification(DataTable table) {
     }
 
     public void clickEditProductFamily(DataTable table) {
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", EditProductFamilyValues);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         EditProductFamilyValues.click();
-        RemoveAllProductFamilyValues.click();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
-        for (Map<String, String> dataTable : data) {
-            SelectFamily_tab_inLimitLine.click();
-            String LimitPF = "//div[@role='presentation']//*[text()='" + dataTable.get("Product Family") + "']";
-            WebElement LimitPFValue = getDriver().findElement(By.xpath(LimitPF));
-            LimitPFValue.click();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-        }
+        toggleProductFamilyCheckboxesToMatch(table);
         closeDropDown.click();
     }
 
     public void clickEditProductFamily_DF(DataTable table) {
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", EditProductFamilyValues_DF);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         EditProductFamilyValues_DF.click();
-        RemoveAllProductFamilyValues.click();
+        toggleProductFamilyCheckboxesToMatch(table);
+        closeDropDown.click();
+    }
+
+    public void editProductFamily4Way(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", productFamilyPopupToggle_4Way);
+        withAction().moveToElement(productFamilyPopupToggle_4Way).click().build().perform();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+        String listboxId = productFamilyMultiSelectInput_4Way.getAttribute("aria-controls");
+        if (listboxId == null || listboxId.isEmpty()) {
+            Assert.fail("Product family dropdown did not open (no aria-controls attribute on the input) -- cannot select any options.");
+        }
+
         for (Map<String, String> dataTable : data) {
-            SelectFamily_tab_inLimitLine.click();
-            String LimitPF = "//div[@role='presentation']//*[text()='" + dataTable.get("Product Family") + "']";
-            WebElement LimitPFValue = getDriver().findElement(By.xpath(LimitPF));
-            LimitPFValue.click();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            String desiredLabel = dataTable.get("Product Family").trim();
+            String optionXpath = "(//*[@id='" + listboxId + "']//*[normalize-space(.)='" + desiredLabel + "'])[last()]";
+            List<WebElement> matches = getDriver().findElements(By.xpath(optionXpath));
+            if (matches.isEmpty()) {
+                Assert.fail("Could not find Product Family option matching '" + desiredLabel
+                        + "' inside listbox '" + listboxId + "'. The dropdown's option markup may"
+                        + " differ from what this method expects -- inspect the open dropdown directly to confirm.");
+            }
+            WebElement row = matches.get(0);
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block:'center'});", row);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            try {
+                row.click();
+            } catch (Exception clickEx) {
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", row);
+            }
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
         }
         closeDropDown.click();
+    }
+
+    private void toggleProductFamilyCheckboxesToMatch(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Set<String> desiredFamilies = new HashSet<>();
+        for (Map<String, String> row : data) {
+            desiredFamilies.add(row.get("Product Family").trim());
+        }
+
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        List<WebElement> optionRows = getDriver().findElements(By.xpath("//li[.//input[@type='checkbox']]"));
+
+        for (WebElement row : optionRows) {
+            String label = row.getText().trim();
+            if (label.equalsIgnoreCase("Select All")) {
+                continue; // toggling this would flip every option at once
+            }
+
+            WebElement checkbox = row.findElement(By.xpath(".//input[@type='checkbox']"));
+            boolean isChecked = checkbox.isSelected();
+            boolean shouldBeChecked = desiredFamilies.contains(label);
+
+            if (isChecked != shouldBeChecked) {
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block:'center'});", row);
+                row.click();
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+            }
+        }
     }
 
     public void clickSelectExcludeCLS(DataTable ExcludeCLS) {
@@ -2228,6 +2276,16 @@ public void selectLEIForNotification(DataTable table) {
             Assert.fail();
         }
 
+    }
+
+    public void selectDocumentStatus(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        DocumentStatus_Column_Input.waitUntilVisible();
+        DocumentStatus_Column_Input.clear();
+        act.moveToElement(DocumentStatus_Column_Input).click().sendKeys(dataTable.get("Document Status")).pause(Duration.ofSeconds(2)).build().perform();
+        act.sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
     }
 
     public void selectLifecycleStatus(DataTable table) {

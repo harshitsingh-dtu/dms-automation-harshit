@@ -63,7 +63,6 @@ Scenario: Verify select all is available in Product Family options for authorisa
       |PB Name  |OSTTRA INDIA SERVICES PRIVATE LIMITED    |
       |EB Name  |ABC ARBITRAGE                            |
     And user clicks on Document Edit icon
-    #same issue dropdown mai value selected h to thik verna select kro other vise mt kro.
     And User clicks on Auth Scope Tab
     Then User deletes all the auth Lines
     Then User clicks select All in Auth Scope Product

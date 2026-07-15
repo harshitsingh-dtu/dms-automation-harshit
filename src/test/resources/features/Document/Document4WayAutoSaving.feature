@@ -31,8 +31,8 @@ Feature: Validating 4way Continually saving data when applying agreement amendme
       | Participants     | Document_Action        | Approval_sequence |
       | Client - 1       | New Document           | 1                 |
     Then User clicks on Next button
-    Then User validates the message
-      | Approval Matrix Not Found for Lei Name : 07 GALOIS |
+    Then User validates the toast message
+      |Limit scope updated successfully|
     Then User waits for 7 seconds
     Then User clicks on Document terms tab
     Then User validates the message
