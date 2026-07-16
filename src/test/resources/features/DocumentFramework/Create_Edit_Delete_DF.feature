@@ -131,26 +131,26 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
   Scenario: Validate delete functionality for DF
     Given User resets DF document
       | docTypeId | 7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
-      | pbLeiId   | 254900SLCV8KI86BHL86                |
+      | pbLeiId   | 254900SLCV8KI86BHL86                 |
       | ebLeiId   | 549300GT2SFGUD4JWG60                 |
     Given User is on Document Framework Page
-#    And Click on create New Document Framework button
-#    And validate the document type value as DN
-#    Then User select acting as
-#      | Acting As |
-#      | PB        |
-#    And User select the LEIs
-#      |Prime Broker 1      |OSTTRA INDIA SERVICES PRIVATE LIMITED   |
-#      |EB 1                |Enbridge Supplemental Pension Plan      |
-#    Then User clicks on Next button
-#    Then User clicks on Cancel button
-#    And user will select Column Values on Document Framework screen
-#      |Column Name   |value     |
-#      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED     |
-#      |EB Name       |Enbridge Supplemental Pension Plan        |
-#    And User click on delete button
-#    Then User validates the Document approved message
-#      |Document is deleted|
+    And Click on create New Document Framework button
+    And validate the document type value as DN
+    Then User select acting as
+      | Acting As |
+      | PB        |
+    And User select the LEIs
+      |Prime Broker 1      |OSTTRA INDIA SERVICES PRIVATE LIMITED   |
+      |EB 1                |Enbridge Supplemental Pension Plan      |
+    Then User clicks on Next button
+    Then User clicks on Cancel button
+    And user will select Column Values on Document Framework screen
+      |Column Name   |value     |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED     |
+      |EB Name       |Enbridge Supplemental Pension Plan        |
+    And User click on delete button
+    Then User validates the Document approved message
+      |Document is deleted|
 
 #  Scenario: User creates an ApprovalGroup for DocumentFramework
 #    Given User is on create new approval group screen

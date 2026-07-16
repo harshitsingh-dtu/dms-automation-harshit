@@ -243,15 +243,15 @@ Feature: Workflow for Delete Document
         | pbLeiId     | 254900SLCV8KI86BHL86                 |
         | ebLeiId     | 549300ZLVED0VPNQPO73                 |
         | clientLeiId | 724500Q59D1FS2E4PI53                 |
-    Given User will go to Document screen
+    Then User will go to Document screen
     Then User clicks on Create New Document
     Then User select document type,acting as
       | Document Type | Acting As |
       | DN            | PB        |
     And User select the LEIs
       |Prime Broker 1   |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
-      |EB 1             |3G Fund, L.P.        |
-      |Client 1         |Koudenburg B.V.  |
+      |EB 1             |3G Fund, L.P.                          |
+      |Client 1         |Koudenburg B.V.                        |
     Then User clicks on Next button
     And User is able to see approval workflow tab
     And User clicks on Cancel button

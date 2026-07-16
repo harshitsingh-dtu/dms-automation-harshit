@@ -184,13 +184,12 @@ Scenario: Validate the Audit event for each change
     |PB Legal Entity Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     |EB Legal Entity Name       |CITIGROUP INC.                        |
   And User clicks on Audit button
-#  Then User validates the Audit event and User
-#    |Audit Event           |User                            |
-#    |Create Approval       |hsbc.test1@testsso.osttra.com   |
-#    |Update Approval       |hsbc.test1@testsso.osttra.com   |
-#    |Terminate Approval    |hsbc.test1@testsso.osttra.com   |
-    Then User validates approve has been logged in Event changes
-    Then User validated the date has been logged in Event Changes
+Then User validates the Audit event and User
+  |Audit Event           |User                            |
+  |Create Approval       |hsbc.test1@testsso.osttra.com   |
+  |Update Approval       |hsbc.test1@testsso.osttra.com   |
+  |Terminate Approval    |hsbc.test1@testsso.osttra.com   |
+  Then User validated the date has been logged in Event Changes
 
   @US=4599  @TC-7753 @TC-7754 @TC-7755 @7756 @TC-7757
   Scenario: Validate PB and  EB approver details are not mandatory fields by entering null values
@@ -222,13 +221,20 @@ Scenario: Validate the Audit event for each change
     Then Click on Yes button
     And User validates Agreement Disabled successfully notification
 
-#Complete this when US is ready
-#  @US=5665  @TC_01 @TC_02 @TC_03
-#  Scenario: Validate users can only see user emails in the ‘Last Updated By’ filter values from the Approval Agreements report for users belonging to their organisation whether it’s a PB or EB
-#    Given User is on Approval Agreement Screen
-#    Then Validate User is on Approval Agreement Screen
-#    Then User applies filter on Approval Agreement Screen
-#      |Column Name                |value                             |
-#      |Last Updated By            |hsbc.test1@testsso.osttra.com     |
-#      |Last Updated By            |surbhi.singh2@spglobal.com        |
-#    And Validate User should be a
+  @US=5665  @TC_01 @TC_02 @TC_03
+  Scenario: Validate users can only see user emails in the ‘Last Updated By’ filter values from the Approval Agreements report for users belonging to their organisation whether it’s a PB or EB
+    Given A "CitigroupPB" user logs into the application in an incognito window
+    Then User is on Approval Agreement Screen
+    Then Validate User is on Approval Agreement Screen
+    Then User applies filter on Approval Agreement Screen
+      |Column Name                |value                                  |
+      |Last Updated By            |hsbc.test1@testsso.osttra.com          |
+    And Validate No options should Not be displayed
+    Then User applies filter on Approval Agreement Screen
+      |Column Name                |value                                  |
+      |Last Updated By            |automation.nonosttra01@yopmail.com     |
+    And Validate No options should Not be displayed
+    Then User validates the below drop down values should NOT be displayed
+      |Column Name                |value                                  |
+      |Last Updated By            |hsbc.test1@testsso.osttra.com          |
+    And Close the secondary browser

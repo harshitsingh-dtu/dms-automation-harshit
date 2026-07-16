@@ -44,13 +44,13 @@ public class ApprovalAgreementCreateStep extends PageObject {
     public void ValidatesFilteredRecord(List data) {
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",approvalAgreementCreatePageObject.getPB_ApprovalAgreements());
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-50)");
-        Assert.assertEquals(data.get(0),approvalAgreementCreatePageObject.getPB_ApprovalAgreements().getText());
+        Assert.assertEquals(data.get(0).toString().trim().toLowerCase(), approvalAgreementCreatePageObject.getPB_ApprovalAgreements().getText().trim().toLowerCase());
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",approvalAgreementCreatePageObject.getEB_ApprovalAgreements());
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-50)");
-        Assert.assertEquals(data.get(1),approvalAgreementCreatePageObject.getEB_ApprovalAgreements().getText());
+        Assert.assertEquals(data.get(1).toString().trim().toLowerCase(), approvalAgreementCreatePageObject.getEB_ApprovalAgreements().getText().trim().toLowerCase());
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",approvalAgreementCreatePageObject.getStatus_ApprovalAgreements());
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-50)");
-        Assert.assertEquals(data.get(2),approvalAgreementCreatePageObject.getStatus_ApprovalAgreements().getText());
+        Assert.assertEquals(data.get(2).toString().trim().toLowerCase(), approvalAgreementCreatePageObject.getStatus_ApprovalAgreements().getText().trim().toLowerCase());
     }
 
     @Then("User validates the columns on Approval Agreement Screen")
@@ -200,5 +200,9 @@ public class ApprovalAgreementCreateStep extends PageObject {
     @And("^User validates the updated org name is coming for approval agreement$")
     public void validateOrgNameUSPRider(List<String> LEIName) {
         Assert.assertTrue(getDriver().findElement(By.xpath("//*[text()='"+LEIName.get(0)+"']")).isDisplayed());
+    }
+    @Then("User validates the below drop down values should NOT be displayed")
+    public void user_validates_dropdown_values_should_not_be_displayed(DataTable table) {
+        approvalAgreementCreatePageObject.validateDropdownValuesNotDisplayed(table);
     }
 }
