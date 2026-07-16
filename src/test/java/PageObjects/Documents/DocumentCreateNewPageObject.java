@@ -1036,7 +1036,6 @@ public class DocumentCreateNewPageObject extends PageObject {
             for (List<String> columns : leilist) {
                 String LeiType = columns.get(0).trim();
                 String leiValue = columns.get(1).trim();
-
                 String key;
                 switch (LeiType) {
                     case "Prime Broker 1": key = "PB1"; break;
