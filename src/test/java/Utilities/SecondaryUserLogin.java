@@ -67,6 +67,11 @@ public class SecondaryUserLogin {
                 secretKey = configfileReader.getDataFromConfigFile("secretKeybarclaysEb");
                 break;
 
+            case "CitigroupPB":
+                username = configfileReader.getDataFromConfigFile("usercitigroupPb");
+                password = configfileReader.getDataFromConfigFile("passwordcitigroupPb");
+                break;
+
             default:
                 System.out.println("Error: Unknown user provided.");
                 break;

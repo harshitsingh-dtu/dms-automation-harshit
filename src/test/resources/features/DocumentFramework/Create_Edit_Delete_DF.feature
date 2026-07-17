@@ -131,7 +131,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
   Scenario: Validate delete functionality for DF
     Given User resets DF document
       | docTypeId | 7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
-      | pbLeiId   | 254900SLCV8KI86BHL86                |
+      | pbLeiId   | 254900SLCV8KI86BHL86                 |
       | ebLeiId   | 549300GT2SFGUD4JWG60                 |
     Given User is on Document Framework Page
     And Click on create New Document Framework button
