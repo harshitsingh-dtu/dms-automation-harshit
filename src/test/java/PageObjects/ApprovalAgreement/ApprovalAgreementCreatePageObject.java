@@ -214,8 +214,21 @@ public class ApprovalAgreementCreatePageObject extends PageObject {
 
             withAction().pause(Duration.ofSeconds(5)).build().perform();
 
-            // 3. CLEANUP: Hit clear button to clear the value
-            find(By.xpath(filterOnListingScreen+"//..//button[@title='Clear']")).click();
+            // 3. CLEANUP: Hit clear button to clear the value if displayed (only for single-filter scenarios)
+            if (data.size() == 1) {
+                try {
+                    String clearButtonXpath = !dataTestId.isEmpty() 
+                        ? ("//th[@data-testid='" + dataTestId + "']//input//..//button[@title='Clear']") 
+                        : ("//th[contains(.,'" + columnName + "')]//input//..//button[@title='Clear']");
+                    WebElementFacade clearBtn = find(By.xpath(clearButtonXpath));
+                    if (clearBtn.isCurrentlyVisible() && clearBtn.isEnabled()) {
+                        clearBtn.click();
+                        withAction().pause(Duration.ofSeconds(3)).build().perform();
+                    }
+                } catch (Exception e) {
+                    log.info("Clear button not visible or clickable, skipping cleanup: " + e.getLocalizedMessage());
+                }
+            }
             withAction().pause(Duration.ofSeconds(3)).build().perform();
         }
     }
