@@ -106,58 +106,6 @@ public class ApprovalAgreementCreatePageObject extends PageObject {
     @FindBy(xpath = "//div[@class='preview-container audit']//tbody//td[5]")
     List<WebElementFacade> AgreementDateInAudit;
 
-//    public void filterAndSelectColumnValues(DataTable table)
-//    {
-//        withAction().pause(Duration.ofSeconds(1)).build().perform();
-//        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-//        for (Map<String, String> dataTable_map : data) {
-//            HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-//            String columnName = dataTable.get("Column Name").trim();
-//            String dataTestId = "";
-//            if (columnName.equalsIgnoreCase("Agreement Id") || columnName.equalsIgnoreCase("Agreement ID")) {
-//                dataTestId = "doc-table-th-agreementId";
-//            } else if (columnName.equalsIgnoreCase("PB Legal Entity Name") || columnName.equalsIgnoreCase("PB legal entity name")) {
-//                dataTestId = "doc-table-th-pb1Name";
-//            } else if (columnName.equalsIgnoreCase("PB LEI")) {
-//                dataTestId = "doc-table-th-pb1";
-//            } else if (columnName.equalsIgnoreCase("EB Legal Entity Name") || columnName.equalsIgnoreCase("EB legal entity name")) {
-//                dataTestId = "doc-table-th-eb1Name";
-//            } else if (columnName.equalsIgnoreCase("EB LEI")) {
-//                dataTestId = "doc-table-th-eb1";
-//            } else if (columnName.equalsIgnoreCase("Status")) {
-//                dataTestId = "doc-table-th-status";
-//            } else if (columnName.equalsIgnoreCase("Last Updated By") || columnName.equalsIgnoreCase("Last updated by")) {
-//                dataTestId = "doc-table-th-updatedBy";
-//            } else if (columnName.equalsIgnoreCase("Last Updated On") || columnName.equalsIgnoreCase("Last updated on")) {
-//                dataTestId = "doc-table-th-updatedOn";
-//            }
-//
-//            WebElementFacade filterOnListingScreen;
-//            if (!dataTestId.isEmpty()) {
-//                filterOnListingScreen = find(By.xpath("//th[@data-testid='" + dataTestId + "']//input"));
-//            } else {
-//                filterOnListingScreen = find(By.xpath("//th[contains(.,'" + columnName + "')]//input"));
-//            }
-//            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
-//            filterOnListingScreen.click();
-//            filterOnListingScreen.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.DELETE);
-//            if(dataTable.get("Column Name").contains("PB") || dataTable.get("Column Name").contains("EB"))
-//            {
-//                filterOnListingScreen.sendKeys(dataTable.get("value"));
-//                withAction().pause(Duration.ofSeconds(3)).build().perform();
-//                String targetVal = dataTable.get("value").trim().toLowerCase();
-//                WebElementFacade valueOnListingScreen = find(By.xpath("//div[@role='presentation']//*[translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')=\"" + targetVal + "\"]"));
-//                valueOnListingScreen.waitUntilVisible().click();
-//            }
-//            else {
-//                filterOnListingScreen.sendKeys(dataTable.get("value"));
-//                withAction().pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
-//            }
-//            withAction().pause(Duration.ofSeconds(3)).build().perform();
-//            withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
-//        }
-//    }
-
     public void filterAndSelectColumnValues(DataTable table) {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);

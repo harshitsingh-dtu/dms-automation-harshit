@@ -55,28 +55,7 @@ public class DocumentResetPageObject extends PageObject {
                         "LIMIT 1",
                 docTypeId, pbLeiId, ebLeiId, clientLeiId
         );
-//        String sql = String.format(
-//                "WITH target_document AS ( " +
-//                        "    SELECT d.id as document_id " +
-//                        "    FROM odc_doc.document d " +
-//                        "    WHERE d.document_type_id::text = '%s' " +
-//                        "      AND EXISTS (SELECT 1 FROM odc_doc.document_participants dp " +
-//                        "                  JOIN odc_org.lei_org_type lot ON lot.id::text = dp.lei_org_type_doctype_id::text " +
-//                        "                  WHERE dp.document_id::text = d.id::text AND lot.lei_id = '%s' AND dp.org_type_id = 1 AND dp.sequence = 1) " +
-//                        "      AND EXISTS (SELECT 1 FROM odc_doc.document_participants dp " +
-//                        "                  JOIN odc_org.lei_org_type lot ON lot.id::text = dp.lei_org_type_doctype_id::text " +
-//                        "                  WHERE dp.document_id::text = d.id::text AND lot.lei_id = '%s' AND dp.org_type_id = 2 AND dp.sequence = 1) " +
-//                        "      AND EXISTS (SELECT 1 FROM odc_doc.document_participants dp " +
-//                        "                  JOIN odc_org.lei_org_type lot ON lot.id::text = dp.lei_org_type_doctype_id::text " +
-//                        "                  WHERE dp.document_id::text = d.id::text AND lot.lei_id = '%s' AND dp.org_type_id = 3 AND dp.sequence = 1) " +
-//                        "    ORDER BY d.created_date DESC " +
-//                        "    LIMIT 1 " +
-//                        ") " +
-//                        "DELETE FROM odc_doc.mv_document_versions " +
-//                        "WHERE document_id = (SELECT document_id FROM target_document); " +
-//                        "SELECT odc_doc.sp_refresh_mv_document_version(null, null);",
-//                docTypeId, pbLeiId, ebLeiId, clientLeiId
-//        );
+
         String documentId = findDocumentId(sql);
 
         if (documentId == null) {

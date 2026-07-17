@@ -5,7 +5,6 @@ import com.google.common.collect.Maps;
 import io.cucumber.datatable.DataTable;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
-import lombok.var;
 import net.serenitybdd.core.Serenity;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
@@ -1059,9 +1058,8 @@ public class DocumentCreateNewPageObject extends PageObject {
                             // This ensures Selenium doesn't accidentally click the unclickable <ul> parent wrapper.
                             String matchXpath = "//*[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerValue + "']";
 
-//                            if(matchXpath.equalsIgnoreCase(leiValue)) {
                                 options = findAll(By.xpath(matchXpath));
-//                            }
+
                             if (!options.isEmpty()) {
                                 WebElementFacade optionToClick = options.get(0);
                                 getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", optionToClick);
