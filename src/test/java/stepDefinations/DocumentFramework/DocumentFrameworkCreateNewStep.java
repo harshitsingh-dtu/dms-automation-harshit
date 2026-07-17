@@ -117,6 +117,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     @And("User click on Associated Doc Count for draft DF")
     public void click_on_Accociated_doc_count_Draft_DF() {
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_AssociatedDocCount_Value().isVisible());
+//        DocumentFrameworkPageObject.getDF_AssociatedDocCountLink().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
 
@@ -178,6 +179,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     }
     @And("User deletes the data from approval workflow")
     public void User_Deletes_theData() {
+        // Calls the loop method to delete ALL participants from the workflow
         DocumentFrameworkPageObject.deleteAllApprovalWorkflowData();
     }
 
@@ -202,6 +204,12 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     public void verifyScopeChangePreviewDetails() {
         DocumentFrameworkPageObject.verifyScopeChangePreviewElements();
     }
+
+//    @And("User validates the message for no approved DF")
+//    public void Validate_Error_Message_for_noapproved_DF(String errMessage){
+////        withAction().pause(Duration.ofSeconds(3)).build().perform();
+//        Assert.assertTrue(DocumentFrameworkPageObject.ValidateErrorMessage(errMessage));
+//    }
 
     @And("User validates the Document approved message")
     public void Validate_Document_Error_Message(String expectedMessage) {
@@ -323,6 +331,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_AllowedCurrencies_Preview().waitUntilVisible().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_PB_Preview().waitUntilVisible().isVisible());
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_EB_Preview().waitUntilVisible().isVisible());
+//        Assert.assertFalse(DocumentFrameworkPageObject.getDF_Client_Preview().waitUntilVisible().isVisible());
     }
 
     @And("User Validates the approval Wokflow for DF and actions")
@@ -390,6 +399,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     public void generalTerms_EMTADeselect() {
         Assert.assertTrue(DocumentFrameworkPageObject.getDeselectIcon().waitUntilVisible().isVisible());
         DocumentFrameworkPageObject.getDeselectIcon().click();
+//        DocumentFrameworkPageObject.getDate_selection().click();
     }
 
     @And("User validates the Dates in preview screen")
@@ -436,6 +446,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
             log.info("Close button clicked successfully using JS.");
         } catch (Exception e) {
             log.error("Failed to click Close button: " + e.getMessage());
+            // Fallback to standard click if JS fails for some reason
             DocumentFrameworkPageObject.getCloseButton().click();
         }
     }
@@ -719,4 +730,140 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         DocumentFrameworkPageObject.selectApprovalWorkflowInitiatortoSeq1();
     }
+
+    @When("User click on the Need Help button")
+    public void userClickOnTheNeedHelpButton() {
+        DocumentFrameworkPageObject.clickNeedHelp();
+    }
+
+    @When("User ask the chatbot {string}")
+    public void userAskTheChatbot(String question) {
+        DocumentFrameworkPageObject.askQuestion(question);
+    }
+
+    @Then("User should receive a response containing {string}")
+    public void userShouldReceiveAResponseContaining(String expectedText) {
+        String actualResponse = DocumentFrameworkPageObject.getBotResponseText();
+        Assert.assertTrue(
+                "Expected the bot to mention '" + expectedText + "', but it responded with: " + actualResponse,
+                actualResponse.contains(expectedText)
+        );
+    }
+
+    @When("User click on the Contact Support link in the chatbot")
+    public void userClickOnTheContactSupportLinkInTheChatbot() {
+        DocumentFrameworkPageObject.clickContactSupportLink();
+    }
+
+    @Then("The Contact Support form should open successfully")
+    public void theContactSupportFormShouldOpenSuccessfully() {
+        Assert.assertTrue(
+                "The Contact Support screen did not load after clicking the link!",
+                DocumentFrameworkPageObject.isContactSupportScreenVisible()
+        );
+    }
+
+    @Then("The chatbot UI elements should load successfully")
+    public void theChatbotUIElementsShouldLoadSuccessfully() {
+        Assert.assertTrue(
+                "The chatbot UI is missing expected elements (like chips, link, or disclaimer)!",
+                DocumentFrameworkPageObject.isChatbotUIVisible()
+        );
+    }
+
+    @Then("The Contact Support UI elements should load successfully")
+    public void theContactSupportUIElementsShouldLoadSuccessfully() {
+        Assert.assertTrue(
+                "The Contact Support UI is missing expected elements!",
+                DocumentFrameworkPageObject.isContactSupportUIFullyLoaded()
+        );
+    }
+
+    @When("User fill in the Contact Support form with Subject {string} and Description {string}")
+    public void userFillInTheContactSupportForm(String subject, String description) {
+        DocumentFrameworkPageObject.fillContactSupportForm(subject, description);
+    }
+
+    @Then("The Send button should become enabled")
+    public void theSendButtonShouldBecomeEnabled() {
+        Assert.assertTrue(
+                "Expected the Send button to be enabled after filling the form, but it was disabled!",
+                DocumentFrameworkPageObject.isSendButtonEnabled()
+        );
+    }
+
+    @When("User click the Back button on the Contact Support form")
+    public void userClickTheBackButtonOnTheContactSupportForm() {
+        DocumentFrameworkPageObject.clickBackButton();
+    }
+
+    @Then("User should be returned to the main chatbot screen")
+    public void userShouldBeReturnedToTheMainChatbotScreen() {
+        Assert.assertTrue(
+                "Expected to return to the main chat window, but the UI elements are missing!",
+                DocumentFrameworkPageObject.isChatbotUIVisible()
+        );
+    }
+
+    @When("User click the Send button on the Contact Support form")
+    public void userClickTheSendButtonOnTheContactSupportForm() {
+        DocumentFrameworkPageObject.clickSendButton();
+    }
+
+    @Then("The message sent success screen should load successfully")
+    public void theMessageSentSuccessScreenShouldLoadSuccessfully() {
+        Assert.assertTrue(
+                "Expected the success screen to load, but elements are missing!",
+                DocumentFrameworkPageObject.isMessageSentSuccessUIVisible()
+        );
+    }
+
+    @When("User click the Ask another question button")
+    public void userClickTheAskAnotherQuestionButton() {
+        DocumentFrameworkPageObject.clickAskAnotherQuestionButton();
+    }
+
+    @When("User click the Close button on the success screen")
+    public void userClickTheCloseButtonOnTheSuccessScreen() {
+        DocumentFrameworkPageObject.clickCloseButton();
+    }
+
+    @Then("The chatbot widget should close")
+    public void theChatbotWidgetShouldClose() {
+        Assert.assertTrue(
+                "Expected the chatbot to close, but it is still visible on the screen!",
+                DocumentFrameworkPageObject.isChatbotClosed()
+        );
+    }
+
+    @Then("The Beta tag should not be displayed on the chatbot UI")
+    public void theBetaTagShouldNotBeDisplayedOnTheChatbotUI() {
+        Assert.assertFalse(
+                "Regression Failure: The 'Beta' tag is still visible on the chatbot widget!",
+                DocumentFrameworkPageObject.isBetaTagVisible()
+        );
+    }
+
+    @Then("The chatbot should return a valid non-empty text response")
+    public void theChatbotShouldReturnAValidNonEmptyTextResponse() {
+        String botResponse = DocumentFrameworkPageObject.getLatestBotResponseText();
+        Assert.assertNotNull("Regression Failure: Chatbot response element was null!", botResponse);
+        Assert.assertFalse("Regression Failure: The chatbot returned an empty response bubble!",
+                botResponse.trim().isEmpty());
+        log.info("Verified Chatbot Response: {}", botResponse);
+    }
+
+    @Then("The chatbot should display the standard fallback error message")
+    public void theChatbotShouldDisplayTheStandardFallbackErrorMessage() {
+        String botResponse = DocumentFrameworkPageObject.getFallbackErrorText();
+        String expectedFallbackText = "We can't find an answer to your question.";
+        Assert.assertTrue(
+                "Regression Failure: Chatbot did not show the correct fallback error message! Found: " + botResponse,
+                botResponse.contains(expectedFallbackText)
+        );
+        log.info("Verified Chatbot Fallback Message: {}", botResponse);
+    }
+
 }
+
+

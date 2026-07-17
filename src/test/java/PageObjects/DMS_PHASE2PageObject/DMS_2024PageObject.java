@@ -347,16 +347,11 @@ public class DMS_2024PageObject extends PageObject {
     public void SelectRandomReviewer(){
         try {
             withAction().pause(Duration.ofSeconds(3)).build().perform();
-            Random random = new Random();
-            int randNumber;
-            randNumber = random.nextInt(8) + 2;
-            withAction().pause(Duration.ofSeconds(3)).build().perform();
             withAction().moveToElement(SelectReviwer_INPUT).click().build().perform();
-            for (int i = 1; i < randNumber; i++) {
-                withAction().pause(Duration.ofSeconds(1)).build().perform();
-                withAction().sendKeys(Keys.ARROW_DOWN).build().perform();
-            }
-            withAction().sendKeys(Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().sendKeys("OSTTRA INDIA SERVICES PRIVATE LIMITED").pause(Duration.ofSeconds(2)).build().perform();
+            withAction().sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
         } catch (Exception e) {
             log.error("Unable to select Reviewer to submit Create Document Request-->" + e);
             Assert.fail();

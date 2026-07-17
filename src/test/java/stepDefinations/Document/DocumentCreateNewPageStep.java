@@ -30,6 +30,9 @@ public class DocumentCreateNewPageStep extends PageObject {
     DMS_1548_PageObject DMS_1548;
     @Given("User is on Document Page")
     public void user_is_on_document_page() {
+        WebDriver driver = net.thucydides.core.webdriver.ThucydidesWebDriverSupport.getDriver();
+        setDriver(driver);
+        documentPageObject.setDriver(driver);
         withAction().pause(Duration.ofSeconds(10)).build().perform();
         documentPageObject.clickMenuButton();
         documentPageObject.clickDocumentTab();
@@ -37,6 +40,9 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Given("User is on Document Page Again")
     public void user_is_on_document_page_Again() {
+        WebDriver driver = net.thucydides.core.webdriver.ThucydidesWebDriverSupport.getDriver();
+        setDriver(driver);
+        documentPageObject.setDriver(driver);
         withAction().pause(Duration.ofSeconds(10)).build().perform();
         documentPageObject.clickMenuButton();
         documentPageObject.clickDocumentTabAgain();
@@ -52,6 +58,9 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(12)).build().perform();
         documentCreateNewPageObject.clickNewDocument();
     }
+
+
+
     @Then("User clicks on edit icon")
     public void user_click_on_edit_icon() {
 //        withAction().pause(Duration.ofSeconds(10));

@@ -9,6 +9,8 @@ import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.WebDriver;
+import net.thucydides.core.webdriver.ThucydidesWebDriverSupport;
 
 import java.time.Duration;
 import java.util.List;
@@ -128,6 +130,14 @@ public class LoginStep extends PageObject {
 //            System.out.println("Cookies are "+ getcookies);
 //        }
 //        System.out.println("email is "+ System.getProperty(webdriver.base.url));
+    }
+
+    @Given("The primary browser launches again")
+    public void the_primary_browser_launches_again() {
+        WebDriver driver = ThucydidesWebDriverSupport.getDriver();
+        setDriver(driver);
+        loginPageObject.setDriver(driver);
+        open();
     }
     @Given("^User validates Main page heading as OSTTRA Documentation Centre$")
     public void user_validates_Page_Heading()  {
