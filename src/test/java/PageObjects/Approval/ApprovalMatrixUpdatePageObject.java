@@ -76,6 +76,13 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
     private WebElementFacade Confirm_button;
     @FindBy(xpath = "//button[normalize-space()='+ Add Parallel Column']")
     private WebElementFacade AddNewColumnButton;
+    // Sibling to AddNewColumnButton: same button, different label depending on the
+    // Parallel/Sequential toggle above the table. The earlier @id-based locator was an
+    // unconfirmed guess and did not resolve (NoSuchElementException); switched to exact text
+    // match, mirroring AddNewColumnButton's own proven-working convention, and confirmed
+    // against the actual rendered button text "+ Add Sequence Column".
+    @FindBy(xpath = "//button[normalize-space()='+ Add Sequence Column']")
+    private WebElementFacade AddSequenceColumnButton;
 
     private final String ACTION_ROW_DROPDOWN = "//td[normalize-space()='New Document']/following-sibling::td//input";
     private final String Clear_approval_group = "//td[normalize-space()='Edit Approval Workflow']/following-sibling::td//button[@title='Clear']";
@@ -120,6 +127,26 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
                 .pause(Duration.ofSeconds(2))
                 .sendKeys(Keys.ARROW_DOWN, Keys.RETURN)
                 .build().perform();
+    }
+
+    public void ensureSequenceColumnExists(String sequenceLabel) {
+        String sequenceKey = sequenceLabel.replaceAll("\\s+", "").toLowerCase();
+        String sequenceHeaderXpath = "//*[@data-testid='matrix-header-" + sequenceKey + "']";
+
+        boolean alreadyExists = !getDriver().findElements(By.xpath(sequenceHeaderXpath)).isEmpty();
+
+        if (alreadyExists) {
+            log.info("'" + sequenceLabel + "' column already exists -- skipping Add Sequence Column click.");
+        } else {
+            log.info("'" + sequenceLabel + "' column not found -- clicking Add Sequence Column.");
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", AddSequenceColumnButton);
+            AddSequenceColumnButton.waitUntilClickable();
+            evaluateJavascript("arguments[0].click();", AddSequenceColumnButton);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }
+
+        boolean nowExists = !getDriver().findElements(By.xpath(sequenceHeaderXpath)).isEmpty();
+        Assert.assertTrue("'" + sequenceLabel + "' column was not present and could not be added.", nowExists);
     }
 
     public void DocumentActionandapprovalgroupUpdate(DataTable table) {

@@ -8,6 +8,7 @@ Feature: To Validate the User Ids present in the track for DN
       | approval matrix                       | LEI name                              | org type filter | doc type filter |
       | OSTTRA INDIA SERVICES PRIVATE LIMITED | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB              | DN              |
     Then user clicks on the update button
+    Then user ensures "Sequence 2" column is added in Approval Matrix
     Then user will select document action and approval groups
       | Document Action | approval groups  | Approval Sequence |
       | New Document    | Automation_AG_01 | 1                 |
@@ -342,5 +343,8 @@ Feature: To Validate the User Ids present in the track for DN
     Then User will search for the approval group to be removed from approval matrix and remove it
       | Document Action | Approval Sequence |
       | New Document    | 1                 |
+    Then user will select document action and approval groups
+      | Document Action |approval groups  | Approval Sequence |
+      | New Document    |Automation_OT_ApprovalGroup_DN_Osttra| 1                 |
     And User will click on Submit Button
     And user will click on Submit button of confirmation pop-up
