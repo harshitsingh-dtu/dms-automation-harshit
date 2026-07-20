@@ -76,7 +76,7 @@ public class OrgManagementPageObject extends PageObject {
     @FindBy(xpath = "//th/div[text()='Legal entity name']")
     private WebElementFacade nameoforganization_col;
 
-    @FindBy(xpath = "//th/div[text()='DN Push Notifications']")
+    @FindBy(xpath = "//th/div[@data-testid='doc-table-th-dnPushNotifications' or text()='DN push notifications']")
     private WebElementFacade DNPushNotifications_col;
 
     @FindBy(xpath = "//th/div[text()='Action']")
