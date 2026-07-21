@@ -114,22 +114,22 @@ public class DocumentCountPageObject extends PageObject {
     private WebElementFacade EditPopUp;
 
 
-    @FindBy(xpath = "//th[text()='Next Approval Entity']")
+    @FindBy(xpath = "//th[@data-testid='doc-table-th-nextApprovalEntity' or text()='Next approval entity']")
     private WebElementFacade nextapprovalentity;
     @FindBy(xpath = "//div[@class=\'impacted-heading\']")
     private WebElementFacade associateddrawer;
     @FindBy(xpath = "//button[@class='link document-count']")//div[@class='link document-count']
     private WebElementFacade doccounthyperlink;
 
-    @FindBy(xpath = "//th[text()='Document id']")
+    @FindBy(xpath = "//th[@data-testid='doc-table-th-documentId' or text()='Document id']")
     private WebElementFacade documentID;
-    @FindBy(xpath = "//th[text()='Document Version Id']")
+    @FindBy(xpath = "//th[@data-testid='doc-table-th-documentVersionId' or text()='Document version ID' or text()='Document version Id']")
     private WebElementFacade documentVersionID;
-    @FindBy(xpath = "//th[text()='Document Type']")
+    @FindBy(xpath = "//th[@data-testid='doc-table-th-documentType' or text()='Document type']")
     private WebElementFacade documentType;
-    @FindBy(xpath = "//th[text()='Updated By']")
+    @FindBy(xpath = "//th[@data-testid='doc-table-th-updatedBy' or text()='Updated by']")
     private WebElementFacade updatedBy;
-    @FindBy(xpath = "//th[text()='Updated On']")
+    @FindBy(xpath = "//th[@data-testid='doc-table-th-updatedOn' or text()='Updated on']")
     private WebElementFacade updatedOn;
     @FindBy(xpath = "//th[text()='Status']")
     private WebElementFacade docStatus;

@@ -18,7 +18,7 @@ public class DocumentTrackPageObject extends PageObject {
     //@FindBy(xpath = "//th[normalize-space()='Version ID']//input[@placeholder='Search']")
     //private WebElementFacade document_id;
 
-    @FindBy(xpath="//th[normalize-space()='Document Version ID']//input[@placeholder='Search']")
+    @FindBy(xpath="//th[@data-testid='doc-table-th-documentVersionId' or normalize-space()='Document version ID']//input[@placeholder='Search']")
     private WebElementFacade document_id;
     @FindBy(xpath = "//div[normalize-space()='Track']")
     private WebElementFacade track_text;
