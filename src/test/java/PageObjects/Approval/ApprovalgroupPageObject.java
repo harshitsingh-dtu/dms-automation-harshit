@@ -67,7 +67,7 @@ public class ApprovalgroupPageObject extends PageObject {
 
     @FindBy(xpath = "//th//div[text()='Legal entity name']")
     private WebElementFacade LEIsName_col;
-    @FindBy(xpath = "//*[text()='Legal entity name']")
+    @FindBy(xpath = "//input[@placeholder='Enter group name']")
     private WebElementFacade Rename_UpdateScreen;
 
     @FindBy(xpath = "//tr/td[3]")
@@ -163,6 +163,9 @@ public class ApprovalgroupPageObject extends PageObject {
         navigation_btn.waitUntilVisible().click();
         groupstemplate_btn.waitUntilPresent().click();
         approvalgroup_btn.waitUntilPresent().click();
+    }
+    public void navigateToApprovalGrpScreen() {
+        navigateToApprovalGroupScreen();
     }
 
     public void checkifonListingPage() {
@@ -274,6 +277,19 @@ public class ApprovalgroupPageObject extends PageObject {
         act.pause(Duration.ofSeconds(3)).build().perform();
     }
 
+    public void clickselectOrgType(List<String> OrgType) {
+        String orgTypeValue = OrgType.get(1);
+
+        OrgType_DropDown.waitUntilVisible();
+        ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", OrgType_DropDown);
+        OrgType_DropDown.type(orgTypeValue);
+        act.pause(Duration.ofSeconds(3)).build().perform();
+
+        WebElement orgOption = getDriver().findElement(
+                org.openqa.selenium.By.xpath("//li/p[text()='" + orgTypeValue + "']"));
+        ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", orgOption);
+        act.pause(Duration.ofSeconds(3)).build().perform();
+    }
     public boolean checkDocTypeDropDownValues() {
         act.pause(Duration.ofSeconds(3)).build().perform();
         return dropDownValues.getTextContent().equalsIgnoreCase("DN4 Way");

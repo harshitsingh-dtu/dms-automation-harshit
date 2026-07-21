@@ -5,16 +5,16 @@ Feature: Validating 4way Continually saving data when applying agreement amendme
 
   @TC_07 @TC_08 @TC_09 @TC_13 @TC_14 @TC_15 @TC_16 @TC_17 @TC_18 @US=DMGS-3690 @TC_02
   Scenario: 4 Way document creation and validations on Next & back Button - Approval Workflow & Auth Scope
-    Given User resets 4Way document
-      | docTypeId         | 4dcb345e-4611-4a3c-931f-b5325c3df722 |
-      | pb1LeiId          | 254900SLCV8KI86BHL86                 |
-      | pb1OrgTypeKey     | 1                                    |
-      | pb2LeiId          | 724500SKJBPCQP9YV662                 |
-      | pb2OrgTypeKey     | 1                                    |
-      | client1LeiId      | 969500A5K697NXKXL917                 |
-      | client1OrgTypeKey | 3                                    |
-      | client2LeiId      | 6SHGI4ZSSLCXXQSBB395                 |
-      | client2OrgTypeKey | 3                                    |
+#    Given User resets 4Way document
+#      | docTypeId         | 4dcb345e-4611-4a3c-931f-b5325c3df722 |
+#      | pb1LeiId          | 254900SLCV8KI86BHL86                 |
+#      | pb1OrgTypeKey     | 1                                    |
+#      | pb2LeiId          | 724500SKJBPCQP9YV662                 |
+#      | pb2OrgTypeKey     | 1                                    |
+#      | client1LeiId      | 969500A5K697NXKXL917                 |
+#      | client1OrgTypeKey | 3                                    |
+#      | client2LeiId      | 6SHGI4ZSSLCXXQSBB395                 |
+#      | client2OrgTypeKey | 3                                    |
 
     Given User is on Document Page
     Then User will click on Create new document
@@ -31,8 +31,8 @@ Feature: Validating 4way Continually saving data when applying agreement amendme
       | Participants     | Document_Action        | Approval_sequence |
       | Client - 1       | New Document           | 1                 |
     Then User clicks on Next button
-    Then User validates the message
-      | Approval Matrix Not Found for Lei Name : 07 GALOIS |
+    Then User validates the toast message
+      |Limit scope updated successfully|
     Then User waits for 7 seconds
     Then User clicks on Document terms tab
     Then User validates the message

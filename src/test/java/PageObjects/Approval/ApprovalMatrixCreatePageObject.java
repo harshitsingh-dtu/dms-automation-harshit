@@ -49,7 +49,7 @@ public class ApprovalMatrixCreatePageObject extends PageObject {
     private WebElementFacade next_btn;
     @FindBy(xpath = "//button[normalize-space()='Cancel']")
     private WebElementFacade cancel_btn;
-    @FindBy(xpath = "//div[contains(text(),'Approval Matrix already exists. ')]")
+    @FindBy(xpath = "//div[contains(text(),'Approval Matrix already exists.')]")
     private WebElementFacade matrix_already_exists;
     @FindBy(xpath = "//button[contains(., '+ Add Parallel Column')]")
     private WebElementFacade add_parallel_column;

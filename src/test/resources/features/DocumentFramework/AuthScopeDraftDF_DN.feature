@@ -10,10 +10,15 @@ Scenario: Verify select all is available in Product Family options for authorisa
       |Column Name      |value                                    |
       |PB Name          |OSTTRA INDIA SERVICES PRIVATE LIMITED    |
       |EB Name          |ABC ARBITRAGE                            |
+      |Lifecycle status |Approved                                 |
+
     And user clicks on Document Edit icon
   And User will select acting as LEIs for edit
     | Acting as            |
     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+  And User will select action type for edit
+    | Action type |
+    | EDIT LIMIT|
   And User will click on Submit Button
   And User clicks on Auth Scope Tab
   Then User deletes all the auth Lines if available
@@ -129,7 +134,7 @@ Scenario: Verify select all is available in Product Family options for authorisa
       | Asset Class | Product Family  | Product                  |
       | FX          | Bullion         | Bullion Vanilla Options  |
     And User enables all Auth Lines
-    Then User clicks on Next button
+    Then User clicks on Next Button on Auth Scope
     And User validates the message
       |Auth scope saved successfully|
     Then User clicks on Preview & Submit tab

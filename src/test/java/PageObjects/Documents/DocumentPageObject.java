@@ -250,7 +250,9 @@ public class DocumentPageObject extends PageObject {
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
             }
             
-            allDocument_tab.waitUntilClickable().click();
+            allDocument_tab.waitUntilClickable();
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", allDocument_tab);
+            withAction().pause(Duration.ofSeconds(3)).build().perform(); // wait for page transition
         } catch (Exception e) {
             log.error("Unable to click document tab-->" + e);
             Assert.fail();

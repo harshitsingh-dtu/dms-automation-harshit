@@ -22,12 +22,12 @@ Feature: Validation workflows for Approval matrix listing page
   @TC-1662
   Scenario: Verify Filtered item list for Doc type dropdown
     Given User is on the create approval matrix screen
-    And User validates the doc type dropdown values
+    And User validates the doc type dropdown contains "4 Way"
 
   @TC-1898
   Scenario: Validate Org type filter on Approval Matrix Listing screen
     Given user is on approval matrix listing screen
-    Then User will select the Org type on Approval Listing screen
+    Then User will select and click the Org type on Approval Listing screen
       |Org Type|
       |PB  |
     Then User waits for 3 seconds

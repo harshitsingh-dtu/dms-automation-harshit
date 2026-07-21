@@ -42,6 +42,15 @@ public class ApiIntegrationPageObject extends PageObject {
     private static final String CREATE_DOCUMENT_FRAMEWORK;
     private static final String USERNAME;
 
+    // Per-document-type initiator IDs, read from serenity.conf (initiator.id.df / .dn / .4way)
+    private static final String INITIATOR_ID_DF;
+    private static final String INITIATOR_ID_DN;
+    private static final String INITIATOR_ID_4WAY;
+
+    // 4-Way payloads carry this documentTypeId; DN/DF share a different one.
+    // Used to tell DN apart from 4-Way when both flow through createDocumentAPIcall().
+    private static final String DOC_TYPE_ID_4WAY = "4dcb345e-4611-4a3c-931f-b5325c3df722";
+
     final OkHttpClient client = new OkHttpClient();
     Gson gson = new Gson();
 
@@ -84,6 +93,15 @@ public class ApiIntegrationPageObject extends PageObject {
         GET_LIMIT_SCOPE = WEB_HOST + EnvironmentSpecificConfiguration.from(environmentVariables)
                 .getProperty("limitScope");
 
+        INITIATOR_ID_DF = EnvironmentSpecificConfiguration.from(environmentVariables)
+                .getProperty("initiator.id.df");
+
+        INITIATOR_ID_DN = EnvironmentSpecificConfiguration.from(environmentVariables)
+                .getProperty("initiator.id.dn");
+
+        INITIATOR_ID_4WAY = EnvironmentSpecificConfiguration.from(environmentVariables)
+                .getProperty("initiator.id.4way");
+
     }
 
     public static String jsonToString(String jsonTxt){
@@ -102,12 +120,40 @@ public class ApiIntegrationPageObject extends PageObject {
     }
 
     public  RequestBody getAPIBody(String jsonPath) throws IOException {
+        return getAPIBody(jsonPath, null);
+    }
+
+    /**
+     * Builds the request body from a JSON test-data file.
+     * If the payload contains an "initiatorId" field, it is overridden with the
+     * environment-specific value from serenity.conf rather than the hardcoded
+     * value baked into the JSON test-data file.
+     *
+     * @param jsonPath           path to the JSON test-data file (or a raw documentVersionId)
+     * @param initiatorIdOverride explicit initiator id to use (e.g. DF calls always pass
+     *                            INITIATOR_ID_DF). Pass null to auto-detect DN vs 4-Way
+     *                            based on the payload's documentTypeId.
+     */
+    public  RequestBody getAPIBody(String jsonPath, String initiatorIdOverride) throws IOException {
         MediaType mediaType = MediaType.get("application/json");
         if(jsonPath.startsWith("src/")) {
             InputStream is = Files.newInputStream(Paths.get(jsonPath));
             String jsonTxt = IOUtils.toString(is, StandardCharsets.UTF_8);
-            String jsonData = jsonToString(jsonTxt);
-            return RequestBody.create(jsonData, mediaType);
+            JSONObject jObj = new JSONObject(jsonTxt);
+
+            if (jObj.has("initiatorId")) {
+                String idToUse = initiatorIdOverride;
+
+                // No explicit override supplied (i.e. this is a DN/4-Way call via
+                // createDocumentAPIcall) -> auto-detect from documentTypeId in the payload
+                if (idToUse == null) {
+                    String docTypeId = jObj.optString("documentTypeId", "");
+                    idToUse = DOC_TYPE_ID_4WAY.equals(docTypeId) ? INITIATOR_ID_4WAY : INITIATOR_ID_DN;
+                }
+                jObj.put("initiatorId", idToUse);
+            }
+
+            return RequestBody.create(jObj.toString(), mediaType);
         }
         else {
             String jsonData = "{documentVersionId: \""+jsonPath+"\"}";
@@ -116,28 +162,28 @@ public class ApiIntegrationPageObject extends PageObject {
     }
 
     public  RequestBody getAPIArrayBody(String jsonPath) throws IOException {
-            MediaType mediaType = MediaType.get("application/json");
-            InputStream is = Files.newInputStream(Paths.get(jsonPath));
-            String jsonTxt = IOUtils.toString(is, StandardCharsets.UTF_8);
-            String jsonData = jsonArrayToString(jsonTxt);
-            return RequestBody.create(jsonData, mediaType);
+        MediaType mediaType = MediaType.get("application/json");
+        InputStream is = Files.newInputStream(Paths.get(jsonPath));
+        String jsonTxt = IOUtils.toString(is, StandardCharsets.UTF_8);
+        String jsonData = jsonArrayToString(jsonTxt);
+        return RequestBody.create(jsonData, mediaType);
     }
 
     public String  generateAuthToken() throws IOException {
-            String email= USERNAME.toLowerCase();
-            Request request = new Request.Builder()
-                    .url(AUTH_Token_API+email)
+        String email= USERNAME.toLowerCase();
+        Request request = new Request.Builder()
+                .url(AUTH_Token_API+email)
 //                    .post(getAPIBody("src/test/java/resources/AuthTokenGeneration.json"))
-                    .addHeader("Content-Type", "application/json")  // Add another header
-                    .addHeader("Userroles", USER_ROLES)
+                .addHeader("Content-Type", "application/json")  // Add another header
+                .addHeader("Userroles", USER_ROLES)
 //                    .addHeader("Cookie", getCookies())
-                    .build();
+                .build();
 
-            Response response = client.newCall(request).execute();
-            //Reading json response
-            AuthTokenPOJO AuthToken = gson.fromJson(response.body().string(), AuthTokenPOJO.class);
-            System.out.println("Auth Token : ---- "+AuthToken.getAuthToken());
-            return AuthToken.getAuthToken();
+        Response response = client.newCall(request).execute();
+        //Reading json response
+        AuthTokenPOJO AuthToken = gson.fromJson(response.body().string(), AuthTokenPOJO.class);
+        System.out.println("Auth Token : ---- "+AuthToken.getAuthToken());
+        return AuthToken.getAuthToken();
     }
 
     public Response createDocumentAPIcall(DataTable jsonPath) throws IOException {
@@ -166,7 +212,7 @@ public class ApiIntegrationPageObject extends PageObject {
             String jsonPathValue= json.get(1);
             Request request = new Request.Builder()
                     .url(CREATE_DOCUMENT_FRAMEWORK)
-                    .post(getAPIBody(jsonPathValue))
+                    .post(getAPIBody(jsonPathValue, INITIATOR_ID_DF))
                     .addHeader("Authorization", "Bearer "+generateAuthToken())  // Add header
                     .addHeader("Content-Type", "application/json")  // Add another header
                     .addHeader("Userroles", USER_ROLES)
@@ -245,7 +291,7 @@ public class ApiIntegrationPageObject extends PageObject {
                     .put(getAPIBody("src/test/java/resources/4way_GeneralTerms.json"))
                     .addHeader("Authorization", "Bearer "+generateAuthToken())  // Add header
                     .addHeader("Content-Type", "application/json")  // Add another header
-                    .addHeader("Userroles", USER_ROLES)
+//                    .addHeader("Userroles", USER_ROLES)
 //                    .addHeader("Cookie", getCookies())
                     .build();
 
@@ -308,5 +354,3 @@ public class ApiIntegrationPageObject extends PageObject {
     }
 
 }
-
-
