@@ -60,36 +60,36 @@ public class DocumentPageObject extends PageObject {
     @FindBy(xpath = "//input[@placeholder='Search with document & version ID']")
     private WebElementFacade search_documentandversionid;
 
-    @FindBy(xpath = "//tr/th[contains(.,'Document ID')]//input")
+    @FindBy(xpath = "//tr/th[@data-testid='doc-table-th-documentId' or text()='Document ID']//input")
     private WebElementFacade search_documentID;
-    @FindBy(xpath = "//tr/th[contains(.,'Document Version ID')]//input")
+    @FindBy(xpath = "//tr/th[@data-testid='doc-table-th-documentVersionId' or text()='Document version ID']//input")
     private WebElementFacade search_versionID;
     //  @FindBy(xpath = "//input[@placeholder='Status']")
 //  private WebElementFacade filter_status;
-    @FindBy(xpath = "//tr/th[contains(.,'Allowed Currencies')]//input")
+    @FindBy(xpath = "//tr/th[@data-testid='doc-table-th-allowedCurrencies' or text()='Allowed currencies']//input")
     private WebElementFacade filter_allowedcurrency;
-    @FindBy(xpath = "//tr/th[contains(.,'Document Type')]//input")
+    @FindBy(xpath = "//tr/th[@data-testid='doc-table-th-documentType' or text()='Document type']//input")
     private WebElementFacade filter_documenttype;
-    @FindBy(xpath = "//tr/th[contains(.,'Initiator')]//input")
+    @FindBy(xpath = "//tr/th[@data-testid='doc-table-th-initiator' or text()='Initiator']//input")
     private WebElementFacade filter_documentinitiator;
-    @FindBy(xpath = "//tr/th[contains(.,'Document Status')]//input")
+    @FindBy(xpath = "//tr/th[@data-testid='doc-table-th-documentStatus' or text()='Document status']//input")
     private WebElementFacade filter_document_status;
-    @FindBy(xpath = "//tr/th[contains(.,'Document Action')]//input")
+    @FindBy(xpath = "//tr/th[@data-testid='doc-table-th-documentAction' or text()='Document action']//input")
     private WebElementFacade filter_documentactions;
-    @FindBy(xpath = "//tr/th[contains(.,'Document ID')]")
+    @FindBy(xpath = "//tr/th[@data-testid='doc-table-th-documentId' or text()='Document ID']")
     private WebElementFacade document_id_col;
 
     @FindBy(xpath = "//tr[1]//td[1]")
     private WebElementFacade searched_document_id;
 
-    @FindBy(xpath = "//tr/th[contains(.,'Document Version ID')]")
+    @FindBy(xpath = "//tr/th[@data-testid='doc-table-th-documentVersionId' or text()='Document version ID']")
     private WebElementFacade version_id_col;
-    @FindBy(xpath = "//th//span[contains(text(), 'Document Status')]")
+    @FindBy(xpath = "//th[@data-testid='doc-table-th-documentStatus' or descendant::span[contains(text(), 'Document status')]]")
     private WebElementFacade documentstatus_col;
 
-    @FindBy(xpath = "//tr/th[contains(.,'Track')]")
+    @FindBy(xpath = "//tr/th[@data-testid='doc-table-th-track' or text()='Track']")
     private WebElementFacade track_col;
-    @FindBy(xpath = "//tr/th[contains(.,'Action')]")
+    @FindBy(xpath = "//tr/th[@data-testid='doc-table-th-action' or text()='Action']")
     private WebElementFacade action_col;
 
     @FindBy(xpath = "//img[@alt='Edit']")

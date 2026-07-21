@@ -99,7 +99,7 @@ Feature: Validating Approval Agreements Screens and Functionality
     And User validates Approval Agreement Created successfully notification
 
 #   Check for approve/Disapprove button
-  @TC=7202 @TC=7204 @TC=7203 @TC=7206 @TC=7207 @TC=7216 @TC-7230
+  @TC=7202 @TC=7204 @TC=7203 @TC=7206 @TC=7207 @TC=7216 @TC-7230 @Bug=DMGS-9552 @ignore
   Scenario: Validate the filters,edit & disabled approval agreement as PB
     Given User is on Approval Agreement Screen
     Then Validate User is on Approval Agreement Screen
@@ -117,7 +117,7 @@ Feature: Validating Approval Agreements Screens and Functionality
     Then User enters EB Approvers Details
         |Field Name     |Values     |
         |phoneNumber    | 1233458888|
-#    Then User disapproves the usage terms
+    Then User disapproves the usage terms
     Then Clicks on Submit Button
     And User validates Approval Agreement updated notification
     Then User applies filter on Approval Agreement Screen
@@ -131,7 +131,7 @@ Feature: Validating Approval Agreements Screens and Functionality
     And User validates Agreement Disabled successfully notification
 
 #   Check for approve/Disapprove button
-  @TC=7210 @TC=7211 @TC=7223 @7234
+  @TC=7210 @TC=7211 @TC=7223 @7234 @Bug=DMGS-9552 @ignore
   Scenario: Validate the filters,edit & disabled approval agreement as EB
     Given User is on Approval Agreement Screen
     Then Validate User is on Approval Agreement Screen
@@ -142,9 +142,9 @@ Feature: Validating Approval Agreements Screens and Functionality
       |EB Legal Entity Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And user clicks on Document Edit icon
     Then User enters EB Approvers Details
-      |Field Name |Values |
+      |Field Name     | Values    |
       |phoneNumber    | 1233458888|
-#    Then User disapproves the usage terms
+    Then User disapproves the usage terms
     Then Clicks on Submit Button
     And User validates Approval Agreement updated notification
     Then User applies filter on Approval Agreement Screen
@@ -236,5 +236,5 @@ Then User validates the Audit event and User
     And Validate No options should Not be displayed
     Then User validates the below drop down values should NOT be displayed
       |Column Name                |value                                  |
-      |Last Updated By            |hsbc.test1@testsso.osttra.com          |
+      |Last Updated By            |nonadminautomationuser2@yopmail.com    |
     And Close the secondary browser

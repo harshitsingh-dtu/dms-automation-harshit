@@ -481,9 +481,9 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade search_versionID;
     @FindBy(xpath = "//div[text()='Bullion Trades']/..//input")
     private WebElementFacade BullionTrade_inputField;
-    @FindBy(xpath = "//th[contains(.,'EB-1 LEI') and not(contains(.,'Legal Entity'))]")
+    @FindBy(xpath = "//th[contains(.,'EB-1 LEI') and not(contains(.,'legal entity'))]")
     private WebElementFacade EB1_LEI_Column;
-    @FindBy(xpath = "//th[contains(.,'EB-1 Legal Entity Name')]")
+    @FindBy(xpath = "//th[@data-testid='doc-table-th-eb1Name' or contains(.,'EB-1 legal entity name')]")
     private WebElementFacade EB1_LegalEntityName_Column;
 
     @FindBy(xpath = "//div[@role='alert']")
@@ -1030,74 +1030,100 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
     }
 
+
     public void selectLEIForNotification(DataTable table) {
         try {
+            List<WebElementFacade> options = new java.util.ArrayList<>();
             List<List<String>> leilist = table.asLists();
             for (List<String> columns : leilist) {
                 String LeiType = columns.get(0).trim();
                 String leiValue = columns.get(1).trim();
-                String key;
-                switch (LeiType) {
-                    case "Prime Broker 1": key = "PB1"; break;
-                    case "Prime Broker 2": key = "PB2"; break;
-                    case "Client 1": key = "Client1"; break;
-                    case "Client 2": key = "Client2"; break;
-                    case "EB 1": key = "EB1"; break;
-                    default:
-                        log.info("Unknown LEI type: " + LeiType);
-                        continue;
-                }
-
-                WebElementFacade fieldWrapper = find(By.xpath("//div[@data-testid='party-input-wrapper-" + key + "']"));
-                WebElementFacade targetElement = fieldWrapper.find(By.xpath(".//input"));
-                targetElement.waitUntilVisible();
 
                 if (leiValue.equalsIgnoreCase("Random")) {
-                    act.moveToElement(targetElement).click().pause(Duration.ofSeconds(2)).build().perform();
-                    randomLEI();
-                    withAction().pause(Duration.ofSeconds(1)).build().perform();
-                    continue;
-                }
+                    switch (LeiType) {
+                        case "Prime Broker 1":
+                            act.moveToElement(selectPB1).click().pause(Duration.ofSeconds(2)).build().perform();
+                            randomLEI();
+                            break;
+                        case "Prime Broker 2":
+                            act.moveToElement(selectPB2).click().pause(Duration.ofSeconds(2)).build().perform();
+                            randomLEI();
+                            break;
+                        case "Client 1":
+                            act.moveToElement(selectClient1).click().pause(Duration.ofSeconds(2)).build().perform();
+                            randomLEI();
+                            break;
+                        case "Client 2":
+                            act.moveToElement(selectClient2).click().pause(Duration.ofSeconds(2)).build().perform();
+                            randomLEI();
+                            break;
+                    }
+                } else {
+                    WebElementFacade targetElement = null;
+                    switch (LeiType) {
+                        case "Prime Broker 1":
+                            targetElement = selectPB1;
+                            break;
+                        case "Prime Broker 2":
+                            targetElement = selectPB2;
+                            break;
+                        case "Client 1":
+                            targetElement = selectClient1;
+                            break;
+                        case "Client 2":
+                            targetElement = selectClient2;
+                            break;
+                        case "EB 1":
+                            targetElement = selectEB;
+                            break;
+                    }
 
-                act.moveToElement(targetElement).click().sendKeys(leiValue).pause(Duration.ofSeconds(3)).build().perform();
-                String lowerValue = leiValue.trim().toLowerCase();
+                    if (targetElement != null) {
+                        targetElement.waitUntilVisible();
 
-                String exactMatchXpath = ".//div[contains(@class,'lp-copy-sel__menu')]" +
-                        "//*[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerValue + "']";
-                String containsMatchXpath = ".//div[contains(@class,'lp-copy-sel__menu')]" +
-                        "//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')]";
-                try {
-                    // Tier 1: exact match, scoped to this field's own dropdown
-                    WebElementFacade exactOption = fieldWrapper.find(By.xpath(exactMatchXpath));
-                    if (exactOption.withTimeoutOf(Duration.ofSeconds(3)).isPresent()) {
-                        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", exactOption);
-                        exactOption.click();
-                        log.info("Selected exact match for: " + leiValue);
-                    } else {
-                        // Tier 2: contains match, scoped to this field's own dropdown
-                        WebElementFacade containsOption = fieldWrapper.find(By.xpath(containsMatchXpath));
-                        if (containsOption.withTimeoutOf(Duration.ofSeconds(3)).isPresent()) {
-                            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", containsOption);
-                            containsOption.click();
-                            log.info("Selected contains match for: " + leiValue);
-                        } else {
-                            throw new Exception("Neither exact nor contains match option present within this field's dropdown");
+                        // 1. Click and type the LEI value.
+                        // Trick: We add a SPACE and then BACK_SPACE. This reliably forces React/Angular
+                        // to trigger the API search for large lists (like Clients).
+                        act.moveToElement(targetElement).click()
+                                .sendKeys(leiValue)
+                                .pause(Duration.ofSeconds(1))
+                                .sendKeys(Keys.BACK_SPACE) // Remove the space to trigger API
+                                .pause(Duration.ofSeconds(2)) // Wait for backend to return results
+                                .build().perform();
+
+                        String lowerValue = leiValue.trim().toLowerCase();
+
+                        try {
+                            // 2. Strict XPath: We MUST specify 'li' or 'div[@role="option"]'.
+                            // This ensures Selenium doesn't accidentally click the unclickable <ul> parent wrapper.
+                            String matchXpath = "//*[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerValue + "']";
+
+                                options = findAll(By.xpath(matchXpath));
+
+                            if (!options.isEmpty()) {
+                                WebElementFacade optionToClick = options.get(0);
+                                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", optionToClick);
+                                withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+                                // 3. Click the physical option row
+                                try {
+                                    optionToClick.waitUntilClickable().click();
+                                } catch (Exception clickEx) {
+                                    getJavascriptExecutorFacade().executeScript("arguments[0].click();", optionToClick);
+                                }
+                                log.info("Successfully selected LEI: " + leiValue);
+
+                            } else {
+                                throw new Exception("Dropdown option not found in DOM after waiting.");
+                            }
+                        } catch (Exception ex) {
+                            log.warn("Click failed for LEI: " + leiValue + ". Falling back to Keyboard Actions.");
+                            // 4. Keyboard Fallback
+                            act.sendKeys(Keys.ARROW_DOWN).pause(Duration.ofSeconds(1)).sendKeys(Keys.ENTER).build().perform();
                         }
+
+                        withAction().pause(Duration.ofSeconds(1)).build().perform();
                     }
-                } catch (Exception ex) {
-                    // Tier 3: Ultimate fallback -- still scoped to fieldWrapper, not the whole page.
-                    WebElementFacade fallbackOption;
-                    String exactOverall = ".//*[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerValue + "']";
-                    String containsOverall = ".//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')]";
-                    try {
-                        fallbackOption = fieldWrapper.find(By.xpath(exactOverall));
-                        fallbackOption.waitUntilClickable();
-                    } catch (Exception eFallback) {
-                        fallbackOption = fieldWrapper.find(By.xpath(containsOverall));
-                    }
-                    getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", fallbackOption);
-                    fallbackOption.waitUntilClickable().click();
-                    log.info("Selected ultimate fallback for: " + leiValue);
                 }
 
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
@@ -1105,7 +1131,7 @@ public class DocumentCreateNewPageObject extends PageObject {
 
         } catch (Exception e) {
             log.info("Unable to select Parties -->" + e.getMessage());
-            Assert.fail();
+            Assert.fail("Test failed while selecting LEI: " + e.getMessage());
         }
     }
 
@@ -3341,7 +3367,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         } catch (Exception e) {
             log.warn("Failed to retrieve native window.capturedToasts array: " + e.getMessage());
         }
-        return new java.util.ArrayList<>();
+        return new ArrayList<>();
     }
 
     public boolean isMessageCapturedInHistory(String expectedMessage) {

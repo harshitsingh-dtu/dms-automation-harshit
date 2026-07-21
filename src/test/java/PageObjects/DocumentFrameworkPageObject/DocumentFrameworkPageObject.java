@@ -52,11 +52,11 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade showing_all_DF;
     @FindBy(xpath = "//*[text()='DF ID'] | //*[contains(text(), 'Document framework ID')]")
     private WebElementFacade DF_ID;
-    @FindBy(xpath = "//*[text()='Allowed Currencies']")
+    @FindBy(xpath = "//*[@data-testid='doc-table-th-allowedCurrencies' or text()='Allowed currencies']")
     private WebElementFacade AllowedCurrencies;
     @FindBy(xpath = "//*[text()='Lifecycle status']")
     private WebElementFacade LifeCycle_Status;
-    @FindBy(xpath = "//*[text()='DF Version ID']")
+    @FindBy(xpath = "//*[@data-testid='doc-table-th-dfVersionId' or text()='DF version ID']")
     private WebElementFacade DF_VersionID;
     @FindBy(xpath = "//*[text()='DF Status']")
     private WebElementFacade DF_Status;
@@ -79,15 +79,15 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade DF_AssociatedDocCount_Value;
     @FindBy(xpath = "//div[contains(text(),'Associated Documents for')]")
     private WebElementFacade Associated_Doc_Count_pop_up;
-    @FindBy(xpath = "//th[contains(text(),'Document id')]")
+    @FindBy(xpath = "//th[@data-testid='doc-table-th-documentId' or contains(text(),'Document id')]")
     private WebElementFacade Doc_Count_doc_id;
-    @FindBy(xpath = "//th[contains(text(),'Document Version Id')]")
+    @FindBy(xpath = "//th[@data-testid='doc-table-th-documentVersionId' or contains(text(),'Document version ID') or contains(text(),'Document version Id')]")
     private WebElementFacade Doc_Count_doc_Version_id;
-    @FindBy(xpath = "//th[contains(text(),'Document Type')]")
+    @FindBy(xpath = "//th[@data-testid='doc-table-th-documentType' or contains(text(),'Document type')]")
     private WebElementFacade Doc_Count_doc_TypeId;
-    @FindBy(xpath = "//th[contains(text(),'Updated By')]")
+    @FindBy(xpath = "//th[@data-testid='doc-table-th-updatedBy' or contains(text(),'Updated by')]")
     private WebElementFacade Doc_Count_Updated_By;
-    @FindBy(xpath = "//th[contains(text(),'Updated On')]")
+    @FindBy(xpath = "//th[@data-testid='doc-table-th-updatedOn' or contains(text(),'Updated on')]")
     private WebElementFacade Doc_Count_Updated_On;
     @FindBy(xpath = "//th[contains(text(),'Status')]")
     private WebElementFacade Doc_Count_Status;
@@ -104,7 +104,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     @FindBy(xpath = "//table[@class='custom-batch-table']//tbody//tr[1]//td[1]")
     private WebElementFacade AssociatedDoc_Value;
 
-    @FindBy(xpath = "//th[text()='Doc Type']")
+    @FindBy(xpath = "//th[@data-testid='doc-table-th-docType' or text()='Doc type']")
     private WebElementFacade DocType_OnDF_Dashboard;
     @FindBy(xpath = "//table//th[12]")
     private WebElementFacade DNM_MA_ID_DF_Dashboard;
