@@ -378,7 +378,7 @@ public class OrgManagementPageObject extends PageObject {
 
     public String firstPageCount() {
         String first= current_record_page_value.getText();
-        next_page_button.click();
+        getJavascriptExecutorFacade().executeScript("arguments[0].click();", next_page_button);
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         return first;
     }

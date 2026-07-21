@@ -51,8 +51,11 @@ public class FundsPageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> dataTable_map : data) {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        SearchFundBar.click();
-        withAction().moveToElement(SearchFundBar).sendKeys(dataTable.get("Funds")).pause(Duration.ofSeconds(3)).build().perform();
+        ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", SearchFundBar);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        SearchFundBar.clear();
+        SearchFundBar.type(dataTable.get("Funds"));
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         find(By.xpath("(//div[contains(text(),'"+dataTable.get("Funds")+"')])[1]")).click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
@@ -65,7 +68,7 @@ public class FundsPageObject extends PageObject {
 
         find(By.xpath("//header[text()='"+dataTable.get("Funds")+"']//..//following-sibling::button")).click();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
-        SearchFundBar.click();
+        ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", SearchFundBar);
     }
     public boolean validatedAddedFunds(DataTable table){
         boolean visible = false;

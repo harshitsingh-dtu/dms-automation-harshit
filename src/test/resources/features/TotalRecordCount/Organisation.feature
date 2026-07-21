@@ -1,9 +1,9 @@
-@Regression @Organisation
+@Regression @OrganisationPage
 @TotalRecordCount
 Feature: Validation of Total Record count on Organisation
 
   @TC-2460 @TC-2463
-  Scenario: Validate text label updated to display 'Total record count:' & results remain same on next page
+  Scenario: Validate text label updated to display Total record count & results remain same on next page
     Given User navigates to the organisation screen
     Then User can see showing page
     And User can see Records per page
