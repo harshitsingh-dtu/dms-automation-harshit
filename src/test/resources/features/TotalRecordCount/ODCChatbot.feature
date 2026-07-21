@@ -7,7 +7,7 @@ Feature: Documentation Centre Chatbot Assistance
     Given User will go to Document screen
     Then User click on the Need Help button
     When User ask the chatbot "What is ODC?"
-    Then User should receive a response containing "OSTTRA Documentation Centre (ODC) is an online repository"
+    Then User should receive a response containing "OSTTRA's Documentation Centre (ODC) is a service designed for the digital capture, management, and central storage of electronic FX prime brokerage agreements"
 
   Scenario: Verify Chatbot UI Elements
     Given User will go to Document screen
