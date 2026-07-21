@@ -17,6 +17,7 @@ Feature: Validating workflow for Single Edit Documents
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
       |EB-1 Legal Entity Name        |CITIGROUP INC.       |
       |Client-1 Legal Entity Name    |CITIGROUP INC.       |
+      |Document Status               |Draft                            |
     Then User clicks on edit icon
     Then User validates the document version ID on Edit screen
       |Document Version ID|
@@ -26,7 +27,7 @@ Feature: Validating workflow for Single Edit Documents
       | DN|
     Then User validates allowed currency on edit screen
       |Allowed Currencies|
-      |FX, BULLION|
+      |BULLION, FX|
     Then User validates the PB,EB and Client on edit screen
       |PB                                    |EB            |Client        |
       |OSTTRA INDIA SERVICES PRIVATE LIMITED |CITIGROUP INC.|CITIGROUP INC.|
@@ -54,7 +55,9 @@ Feature: Validating workflow for Single Edit Documents
     And User validates the enforcement screen is read only
     Then User clicks on Preview & Submit tab
     Then User clicks on Enforcement rule Tab in Preview tab
-    And User validates the enforcement data as immediate
+    And User validates the enforcement data on preview tab
+      |For new document enforcement|For amendment|For termination|
+      |Immediate                   |Scheduled     |Immediate      |
 
   @TC=6925 @TC=6926 @TC=6927 @TC=6928 @TC=6929 @TC=6936 @TC=6860
   Scenario: Validate visibility of window period for Auth line

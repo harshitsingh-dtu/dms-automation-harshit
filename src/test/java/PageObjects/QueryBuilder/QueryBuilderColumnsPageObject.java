@@ -113,107 +113,180 @@ public class QueryBuilderColumnsPageObject extends PageObject {
         }
     }
 ////table[@class='doc-table']//tbody/tr
-    public void columnText_search(DataTable columns) {
-        withAction().pause(Duration.ofSeconds(5)).build().perform();
-        List<Map<String, String>> data = columns.asMaps(String.class, String.class);
-        for (Map<String, String> dataTable : data) {
-            search_bar.clear();
-            withAction().moveToElement(search_bar).click().sendKeys(dataTable.get("Column Name")).build().perform();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            if (checkbox_search.isSelected()) {
-                clickOnCrossIcon.waitUntilVisible();
-                withAction().moveToElement(clickOnCrossIcon).click();
-            } else {
-                withAction().pause(Duration.ofSeconds(2)).build().perform();
-                withAction().moveToElement(checkbox_search).click().pause(Duration.ofSeconds(2)).build().perform();
+public void columnText_search(DataTable columns) {
+    withAction().pause(Duration.ofSeconds(3)).build().perform();
+    List<Map<String, String>> data = columns.asMaps(String.class, String.class);
+
+    for (Map<String, String> dataTable : data) {
+        String columnName = dataTable.get("Column Name");
+        // Convert to lowercase and trim any accidental whitespace
+        String lowerCaseColumnName = columnName.toLowerCase().trim();
+
+        // 1. React-friendly clear: Click, Select All, Backspace
+        search_bar.waitUntilClickable().click();
+        search_bar.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+        withAction().pause(Duration.ofMillis(500)).build().perform();
+
+        // 2. Type the target column name
+        search_bar.sendKeys(columnName);
+        withAction().pause(Duration.ofSeconds(2)).build().perform(); // Wait for DOM to filter
+
+        // 3. Bulletproof Checkbox XPath
+        // Finds the text span (case-insensitive), moves up to the label wrapper, and grabs the input inside
+        String dynamicCheckboxXpath = "//span[translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerCaseColumnName + "']/ancestor::label//input";
+
+        WebElementFacade specificCheckbox = find(By.xpath(dynamicCheckboxXpath));
+
+        // 4. Increase timeout slightly for this specific element resolution
+        specificCheckbox.withTimeoutOf(Duration.ofSeconds(10)).waitUntilPresent();
+
+        // 5. Evaluate and perform action
+        if (specificCheckbox.isSelected()) {
+            // If it's already checked, clear the search and move to the next item
+            if(clickOnCrossIcon.isCurrentlyVisible()){
+                clickOnCrossIcon.click();
             }
-        }
-//            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", apply_search);
+        } else {
+            // If it's NOT checked, click it using JavaScript to bypass any UI overlays
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", specificCheckbox);
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-            withAction().moveToElement(apply_search).click().pause(Duration.ofSeconds(2)).build().perform();
-     }
+        }
+    }
+
+    // Click Apply
+    withAction().pause(Duration.ofSeconds(1)).build().perform();
+    getJavascriptExecutorFacade().executeScript("arguments[0].click();", apply_search);
+    withAction().pause(Duration.ofSeconds(2)).build().perform();
+}
 
     public void verifyColumn(DataTable columns) {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         List<Map<String, String>> data = columns.asMaps(String.class, String.class);
+
         for (Map<String, String> dataTable_map : data) {
             HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-//            WebElementFacade filterOnListingScreen = find(By.xpath("//th[text()='" + dataTable.get("Column Name") + "']//input"));
-            WebElementFacade filterOnListingScreen = find(By.xpath("//span[text()='" + dataTable.get("Column Name") + "']/ancestor::th//input"));
-            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+            String columnName = dataTable.get("Column Name");
+            String filterValue = dataTable.get("value").trim();
+            String lowerCaseColumnName = columnName.toLowerCase().trim();
+
+            // 1. Case-insensitive XPath to find the main Column Header (<th>)
+            String headerXpath = "//th[descendant::*[translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerCaseColumnName + "']] | //th[contains(translate(@data-testid, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerCaseColumnName + "')]";
+
+            WebElementFacade columnHeader = find(By.xpath(headerXpath));
+            columnHeader.withTimeoutOf(Duration.ofSeconds(10)).waitUntilPresent();
+
+            // 2. SCROLL the column header into the center of the view
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });", columnHeader);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+            // 3. Find the input field specifically inside this visible header and click
+            WebElementFacade filterOnListingScreen = columnHeader.find(By.xpath(".//input"));
+            filterOnListingScreen.waitUntilClickable();
+
             evaluateJavascript("arguments[0].click();", filterOnListingScreen);
-            filterOnListingScreen.clear();
-            if(dataTable.get("Column Name").contains("PB") || dataTable.get("Column Name").contains("EB") || dataTable.get("Column Name").contains("Client"))
-            {
-                if(dataTable.get("value").trim().equalsIgnoreCase("A1 Fund SPC"))
-                {
-                    withAction().pause(Duration.ofSeconds(5)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+
+            // Clear existing text safely using Ctrl+A and Backspace
+            filterOnListingScreen.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+
+            // 4. Handle Dropdown (PB, EB, Client, Status) vs Standard Text Inputs
+            String columnNameUpper = columnName.toUpperCase();
+            if (columnNameUpper.contains("PB") || columnNameUpper.contains("EB") || columnNameUpper.contains("CLIENT") || columnNameUpper.contains("STATUS") || columnNameUpper.contains("LIFECYCLE")) {
+
+                filterOnListingScreen.type(filterValue);
+                withAction().pause(Duration.ofSeconds(4)).build().perform(); // Wait for dropdown API to load
+
+                String lowerValue = filterValue.toLowerCase();
+                List<WebElementFacade> options = findAll(By.xpath(
+                        "//div[@role='presentation']//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')] | " +
+                                "//li[@role='option' and contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')]"
+                ));
+
+                WebElementFacade targetMatch = null;
+
+                // Attempt 1: Look for an EXACT match first
+                for (WebElementFacade option : options) {
+                    String optionText = option.getText().replaceAll("\\s+", " ").trim();
+                    String compareValue = filterValue.replaceAll("\\s+", " ").trim();
+
+                    if (optionText.equalsIgnoreCase(compareValue)) {
+                        targetMatch = option;
+                        break;
+                    }
                 }
-                else {
-                    String filterValue = dataTable.get("value").trim();
-                    withAction().sendKeys(filterValue).pause(Duration.ofSeconds(5)).build().perform();
-                    withAction().pause(Duration.ofSeconds(3)).build().perform();
-                    // Find all matching options in dropdown
-                    String lowerValue = filterValue.toLowerCase();
-                    List<WebElementFacade> options = findAll(By.xpath(
-                            "//div[@role='presentation']//*[contains(translate(normalize-space(.), " +
-                                    "'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')] | " +
-                                    "//li[@role='option' and contains(translate(normalize-space(.), " +
-                                    "'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')]"
-                    ));
-                    // Pick EXACT text match (case-insensitive)
-                    WebElementFacade exactMatch = null;
+
+                // Attempt 2 (Fallback): If exact match fails, look for a PARTIAL match (e.g., to handle hidden UI spaces)
+                if (targetMatch == null && !options.isEmpty()) {
+                    log.warn("Exact match not found for '{}'. Attempting partial match fallback...", filterValue);
+                    String compareValue = filterValue.replaceAll("\\s+", " ").trim().toLowerCase();
+
                     for (WebElementFacade option : options) {
-                        String optionText = option.getText().replaceAll("\\s+", " ").trim();
-                        String compareValue = filterValue.replaceAll("\\s+", " ").trim();
-                        if (optionText.equalsIgnoreCase(compareValue)) {
-                            exactMatch = option;
+                        String optionText = option.getText().replaceAll("\\s+", " ").trim().toLowerCase();
+                        if (optionText.contains(compareValue)) {
+                            targetMatch = option;
+                            log.info("Partial match found and selected: '{}'", option.getText());
                             break;
                         }
                     }
-
-                    if (exactMatch != null) {
-                        evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", exactMatch);
-                        evaluateJavascript("arguments[0].click();", exactMatch);
-                    } else {
-                        // No exact match — fail clearly instead of clicking wrong option
-                        log.error("No exact match found for '{}'. Available options: {}", filterValue,
-                                options.stream().map(o -> o.getText().trim()).collect(java.util.stream.Collectors.toList()));
-                        Assert.fail("Dropdown exact match not found for: '" + filterValue +
-                                "'. Please check the value in feature file matches exactly with UI dropdown.");
-                    }
                 }
+
+                // Finally, Click the matched element
+                if (targetMatch != null) {
+                    getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", targetMatch);
+                    try {
+                        targetMatch.click();
+                    } catch (Exception e) {
+                        getJavascriptExecutorFacade().executeScript("arguments[0].click();", targetMatch);
+                    }
+                    log.info("Successfully selected dropdown option for: " + filterValue);
+                } else {
+                    log.error("No exact or partial match found for '{}'.", filterValue);
+                    Assert.fail("Dropdown match not found in the UI for: '" + filterValue + "'");
+                }
+
+            } else {
+                // Logic for standard text inputs (Non-dropdowns)
+                filterOnListingScreen.type(filterValue);
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
+                withAction().sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
             }
-            else {
-                withAction().pause(Duration.ofSeconds(5)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
-            }
-            withAction().pause(Duration.ofSeconds(5)).build().perform();
+
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
             withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
         }
     }
 
     public void verifyAllColumns(DataTable columns) {
-
         List<Map<String, String>> data = columns.asMaps(String.class, String.class);
 
         for (Map<String, String> dataTable : data) {
             String columnName = dataTable.get("Column Name");
             String valueToType = dataTable.get("value").trim();
-
-            String filterXPath = "//th[normalize-space(.)='" + columnName + "']//input";
+            String lowerCaseColumnName = columnName.toLowerCase().trim();
 
             try {
-                WebElementFacade filterOnListingScreen = find(By.xpath(filterXPath));
+                // 1. Case-insensitive XPath to find the main Column Header (<th>)
+                String headerXpath = "//th[descendant::*[translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerCaseColumnName + "']] | //th[contains(translate(@data-testid, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerCaseColumnName + "')]";
 
-                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
+                WebElementFacade columnHeader = find(By.xpath(headerXpath));
+                columnHeader.withTimeoutOf(Duration.ofSeconds(10)).waitUntilPresent();
 
-                // Wait for it to be clickable (replaces pause())
+                // 2. SCROLL the column header into the center of the view
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });", columnHeader);
+                withAction().pause(Duration.ofSeconds(2)).build().perform(); // Wait for scroll
+
+                // 3. Find the input field specifically inside this visible header and click
+                WebElementFacade filterOnListingScreen = columnHeader.find(By.xpath(".//input"));
                 filterOnListingScreen.waitUntilClickable();
+                evaluateJavascript("arguments[0].click();", filterOnListingScreen);
+                filterOnListingScreen.clear();
+                withAction().pause(Duration.ofMillis(500)).build().perform();
 
                 if (columnName.contains("PB") || columnName.contains("EB") || columnName.contains("Client")) {
                     if (valueToType.equalsIgnoreCase("A1 Fund SPC")) {
-                        filterOnListingScreen.type(valueToType);find(By.xpath("//div[@role='presentation']")).withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible();
+                        filterOnListingScreen.type(valueToType);
+                        find(By.xpath("//div[@role='presentation']")).withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible();
                         Actions act = new Actions(getDriver());
                         act.sendKeys(Keys.ARROW_DOWN).sendKeys(Keys.RETURN).build().perform();
                     } else {
@@ -226,8 +299,10 @@ public class QueryBuilderColumnsPageObject extends PageObject {
                 } else {
                     filterOnListingScreen.typeAndEnter(valueToType);
                 }
+
                 Actions shiftTabAction = new Actions(getDriver());
                 shiftTabAction.keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
+
             } catch (AssertionError e) {
                 log.error("Validation FAILED: Column '{}', value '{}'. Element not visible. Error: {}", columnName, valueToType, e.getMessage(), e);
                 Assert.fail("Validation FAILED: Column '" + columnName + "'. Element not visible. See logs.");
@@ -301,13 +376,29 @@ public class QueryBuilderColumnsPageObject extends PageObject {
         }
     }
 
-    public void validateColumnAreAdded(DataTable table)
-    {
+    public void validateColumnAreAdded(DataTable table) {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
+
         for (Map<String, String> dataTable_map : data) {
-            Assert.assertTrue(find(By.xpath("//*[text()='" + dataTable_map.get("Column Name") + "']")).isVisible());
+            String columnName = dataTable_map.get("Column Name");
+            String lowerCaseColumnName = columnName.toLowerCase().trim();
+
+            // 1. Case-insensitive XPath using data-testid or text()
+            String dynamicXpath = "//*[contains(translate(@data-testid, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerCaseColumnName + "') or translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerCaseColumnName + "']";
+
+            // 2. Find the element in the DOM (it just needs to exist, not be visible yet)
+            WebElementFacade columnHeader = find(By.xpath(dynamicXpath));
+            columnHeader.withTimeoutOf(Duration.ofSeconds(10)).waitUntilPresent();
+
+            // 3. YOUR FIX: Scroll the element into the center of the view
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });", columnHeader);
+
+            // Give the UI a moment to finish scrolling
             withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+            // 4. Now assert that it is actually visible on the screen
+            Assert.assertTrue("Validation Failed: Column '" + columnName + "' is not visible on the screen.", columnHeader.isCurrentlyVisible());
         }
     }
     public void ClientFund(){

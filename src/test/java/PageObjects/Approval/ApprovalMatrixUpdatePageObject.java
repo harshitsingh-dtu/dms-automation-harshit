@@ -62,6 +62,8 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
     private WebElementFacade submit_btn;
     @FindBy(xpath = "(//button[normalize-space()='Submit'])[2]")
     private WebElementFacade Confirmation_submit_btn;
+    @FindBy(xpath = "//div[contains(@class,'MuiDialog') or @role='presentation']//button[normalize-space()='Confirm']")
+    private WebElementFacade RenameConfirmationConfirmBtn;
     @FindBy(xpath = "(//tr[1]//input)[1]")
     private WebElementFacade ApprovalGroupName;
     @FindBy(xpath = "//div[@role='presentation']")

@@ -50,7 +50,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade lifecycle_Filter;
     @FindBy(xpath = "//*[text()='Showing all Document Frameworks']")
     private WebElementFacade showing_all_DF;
-    @FindBy(xpath = "//*[text()='DF ID']")
+    @FindBy(xpath = "//*[text()='DF ID'] | //*[contains(text(), 'Document framework ID')]")
     private WebElementFacade DF_ID;
     @FindBy(xpath = "//*[@data-testid='doc-table-th-allowedCurrencies' or text()='Allowed currencies']")
     private WebElementFacade AllowedCurrencies;
@@ -402,57 +402,56 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade fallbackErrorBubble;
 
     public void filterAndSelectColumnValues_DF(DataTable table) {
-        withAction().pause(Duration.ofSeconds(6)).build().perform();
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
+
         for (Map<String, String> dataTable_map : data) {
-            HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-            String columnName = dataTable.get("Column Name");
+            String columnName = dataTable_map.get("Column Name");
+            String filterValue = dataTable_map.get("value").trim();
+            String lowerCaseColumnName = columnName.toLowerCase().trim();
 
             log.info("Filtering column: " + columnName);
 
-            String xpath;
-            if (columnName.toLowerCase().contains("pb") || columnName.toLowerCase().contains("eb") || columnName.toLowerCase().contains("client")) {
-                String[] nameParts = columnName.split(" ");
-                StringBuilder conditions = new StringBuilder();
-                for (String part : nameParts) {
-                    if (part.trim().isEmpty()) continue;
-                    if (conditions.length() > 0) conditions.append(" and ");
-                    conditions.append("contains(translate(normalize-space(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '")
-                            .append(part.toLowerCase()).append("')");
-                }
-                xpath = "//th[descendant::span[" + conditions.toString() + "]]//input";
-            } else {
-                xpath = "//th[descendant::span[normalize-space()='" + columnName + "']]//input";
-            }
+            try {
+                // 1. Flexible Case-insensitive XPath using contains() to ignore sort arrows
+                String headerXpath = "//th[descendant::*[contains(translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerCaseColumnName + "')]] | //th[contains(translate(@data-testid, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerCaseColumnName + "')]";
 
-            WebElementFacade filterOnListingScreen = find(By.xpath(xpath));
-            filterOnListingScreen.waitUntilPresent();
+                WebElementFacade columnHeader = find(By.xpath(headerXpath));
+                columnHeader.withTimeoutOf(Duration.ofSeconds(10)).waitUntilPresent();
 
-            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
+                // 2. SCROLL the column header into the center of the view
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });", columnHeader);
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
 
-            filterOnListingScreen.waitUntilClickable().click();
-            filterOnListingScreen.clear();
+                // 3. Find the input field specifically inside this visible header
+                WebElementFacade filterOnListingScreen = columnHeader.find(By.xpath(".//input"));
+                filterOnListingScreen.waitUntilClickable();
 
-            String columnNameUpper = columnName.toUpperCase();
-            if (columnNameUpper.contains("PB") || columnNameUpper.contains("EB") || columnNameUpper.contains("CLIENT")) {
-                if (dataTable.get("value").trim().equalsIgnoreCase("A1 Fund SPC")) {
-                    withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
-                } else {
-                    String filterValue = dataTable.get("value").trim();
-                    withAction().sendKeys(filterValue).pause(Duration.ofSeconds(4)).build().perform();
+                evaluateJavascript("arguments[0].click();", filterOnListingScreen);
 
-                    try {
-                        // Find all matching options in dropdown
+                // Use Ctrl+A / Backspace for a cleaner wipe of existing values like "Draft"
+                filterOnListingScreen.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+
+                // 4. Fill in the values
+                String columnNameUpper = columnName.toUpperCase();
+                // Route PB, EB, Client, AND Lifecycle Status to the Dropdown logic
+                if (columnNameUpper.contains("PB") || columnNameUpper.contains("EB") || columnNameUpper.contains("CLIENT") || columnNameUpper.contains("STATUS") || columnNameUpper.contains("LIFECYCLE")) {
+
+                    if (filterValue.equalsIgnoreCase("A1 Fund SPC")) {
+                        filterOnListingScreen.type(filterValue);
+                        find(By.xpath("//div[@role='presentation']")).withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible();
+                        withAction().sendKeys(Keys.ARROW_DOWN).sendKeys(Keys.RETURN).build().perform();
+                    } else {
+                        filterOnListingScreen.type(filterValue);
+                        withAction().pause(Duration.ofSeconds(4)).build().perform();
+
                         String lowerValue = filterValue.toLowerCase();
                         List<WebElementFacade> options = findAll(By.xpath(
-                                "//div[@role='presentation']//*[contains(translate(normalize-space(.), " +
-                                        "'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')] | " +
-                                        "//li[@role='option' and contains(translate(normalize-space(.), " +
-                                        "'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')]"
+                                "//div[@role='presentation']//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')] | " +
+                                        "//li[@role='option' and contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')]"
                         ));
 
-                        // Pick EXACT text match (case-insensitive)
                         WebElementFacade exactMatch = null;
                         for (WebElementFacade option : options) {
                             String optionText = option.getText().replaceAll("\\s+", " ").trim();
@@ -474,20 +473,23 @@ public class DocumentFrameworkPageObject extends PageObject {
                         } else {
                             log.error("No exact match found for '{}'. Available options: {}", filterValue,
                                     options.stream().map(o -> o.getText().trim()).collect(java.util.stream.Collectors.toList()));
-                            Assert.fail("Dropdown exact match not found for: '" + filterValue +
-                                    "'. Please check the value in feature file matches exactly with UI dropdown.");
+                            Assert.fail("Dropdown exact match not found for: '" + filterValue + "'");
                         }
-                    } catch (Exception ex) {
-                        log.error("Failed to select option '{}'. Error: {}", filterValue, ex.getMessage());
-                        Assert.fail("Failed to select dropdown option: '" + filterValue + "'");
                     }
+                } else {
+                    // For standard text inputs
+                    filterOnListingScreen.type(filterValue);
+                    withAction().pause(Duration.ofSeconds(3)).build().perform();
+                    withAction().sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
                 }
-            } else {
-                withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
-            }
 
-            withAction().pause(Duration.ofSeconds(3)).build().perform();
-            withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
+                withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
+
+            } catch (Exception e) {
+                log.error("Failed to filter column '{}'. Error: {}", columnName, e.getMessage());
+                Assert.fail("Test failed: Could not filter column '" + columnName + "'. See logs.");
+            }
         }
     }
 

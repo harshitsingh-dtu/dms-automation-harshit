@@ -1,5 +1,6 @@
 package stepDefinations.ProductGroup;
 
+import PageObjects.Documents.DocumentCreateNewPageObject;
 import PageObjects.Documents.DocumentPageObject;
 import PageObjects.ProductGroup.ProductGroupCreatePageObject;
 import PageObjects.ProductGroup.ProductGroupValidationPageObject;
@@ -18,6 +19,7 @@ public class ProductGroupCreateWorkflowPageStep extends PageObject {
     DocumentPageObject documentPageObject;
     ProductGroupValidationPageObject productGroupValidationPageObject;
     ProductGroupCreatePageObject productGroupCreatePageObject;
+    DocumentCreateNewPageObject documentCreateNewPageObject;
     @Given("^User is on the Dashboard page and navigate to Product Group$")
     public void user_is_on_the_dashboard_page_and_navigate_to_product_group() {
         withAction().pause(Duration.ofSeconds(10)).build().perform();
@@ -81,6 +83,7 @@ public class ProductGroupCreateWorkflowPageStep extends PageObject {
     }
     @And("^Click on Submit$")
     public void click_on_submit() {
+        documentCreateNewPageObject.startContinuousToastInterceptor();
         productGroupCreatePageObject.Submit_btn();
     }
     @And("^verifies the Product Group$")

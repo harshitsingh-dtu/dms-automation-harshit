@@ -21,6 +21,11 @@ public class ApprovalGroupsValidationStep extends PageObject {
     public void user_is_on_approval_group_screen() {
         approvalgroupPageObject.navigateToApprovalgrpScreen();
     }
+    @Given("user navigates to Approval group screen")
+    public void user_is_on_approval_Group_screen() {
+        approvalgroupPageObject.navigateToApprovalGroupScreen();
+    }
+
 
     @Then("List of Approval group should be visbile to the user")
     public void list_of_approval_group_should_be_visbile_to_the_user()  {
@@ -98,12 +103,28 @@ public class ApprovalGroupsValidationStep extends PageObject {
     @Then("User will select the Org type on Approval Listing screen")
     public void select_org_type(List<String> orgType){
         approvalgroupPageObject.selectOrgType(orgType);
+        approvalgroupPageObject.clickselectOrgType(orgType);
     }
+    @Then("User will select and click the Org type on Approval Listing screen")
+    public void select_click_org_type(List<String> orgType){
+        approvalgroupPageObject.clickselectOrgType(orgType);
+    }
+
     @Then("User validates the doc type dropdown values")
     public void select_doc_type_dropdown(){
         approvalgroupPageObject.getDocType_DropDown().click();
         Assert.assertEquals("4 Way", approvalgroupPageObject.getDocType_DropDown().getValue().trim());
     }
+
+    @Then("User validates the doc type dropdown contains {string}")
+    public void user_validates_the_doc_type_dropdown_contains(String expectedValue) {
+        approvalgroupPageObject.getDocType_DropDown().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        String actualOptionsText = approvalgroupPageObject.getDropDownValues().getTextContent();
+        Assert.assertTrue("Expected dropdown options to contain: " + expectedValue + ", but actual was: " + actualOptionsText,
+                actualOptionsText.toLowerCase().contains(expectedValue.toLowerCase()));
+    }
+
     @Then("User will select the DocType on Approval Group Listing screen")
     public void select_doc_type(List<String> orgType){
         approvalgroupPageObject.selectDocType(orgType);
@@ -124,11 +145,12 @@ public class ApprovalGroupsValidationStep extends PageObject {
     public void AuditButton_ApprovalGroup(){
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", approvalgroupPageObject.getAuditButton());
         withAction().pause(Duration.ofSeconds(1)).build().perform();
-        approvalgroupPageObject.getAuditButton().click();
+        getJavascriptExecutorFacade().executeScript("arguments[0].click();", approvalgroupPageObject.getAuditButton().findElement(org.openqa.selenium.By.tagName("img")));
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     @Then("User Validates the Approval Group Audit history Screen")
     public void user_Validate_AG_OverrideScreen() {
+        approvalgroupPageObject.getAG_HistoryScreen().withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible();
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", approvalgroupPageObject.getAG_HistoryScreen());
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(approvalgroupPageObject.getAG_HistoryScreen().isDisplayed());
@@ -143,11 +165,11 @@ public class ApprovalGroupsValidationStep extends PageObject {
         Assert.assertTrue(approvalgroupPageObject.ValidateApprovalgrpNameInTrack(table));
     }
     @Then("User captures the number of rows")
-    public void user_Captures_the_Audit_HistoryDataRows(DataTable table) {
+    public void user_Captures_the_Audit_HistoryDataRows() {
         approvalgroupPageObject.CaptureNumberofRows();
     }
     @Then("User validates the the number of rows")
-    public void user_validates_the_Audit_HistoryDataRows(DataTable table) {
+    public void user_validates_the_Audit_HistoryDataRows() {
         Assert.assertTrue(approvalgroupPageObject.ValidateNumberofRows());
     }
     @Then("User selects the status")
@@ -183,5 +205,14 @@ public class ApprovalGroupsValidationStep extends PageObject {
     public void user_validates_status_dropdown_values() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         approvalgroupPageObject.validateStatusDropdownValues();
+    }
+    @Then("User clicks on Delete icon for Approval Group")
+    public void user_clicks_on_delete_icon_for_approval_group() {
+        String searchedGroup = getDriver().findElement(org.openqa.selenium.By.xpath("//input[@placeholder='Search by group name']")).getAttribute("value").trim();
+        org.openqa.selenium.WebElement deleteIcon = getDriver().findElement(org.openqa.selenium.By.xpath(String.format("(//tr[td[starts-with(normalize-space(), '%s')]]//div[@class='cross-icon delete'])[1]", searchedGroup)));
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", deleteIcon);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        getJavascriptExecutorFacade().executeScript("arguments[0].click();", deleteIcon);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 }
