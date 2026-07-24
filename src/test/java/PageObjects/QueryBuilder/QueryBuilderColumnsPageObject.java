@@ -40,7 +40,7 @@ public class QueryBuilderColumnsPageObject extends PageObject {
     private WebElementFacade apply_search;
     @FindBy(xpath = "//button[text()='Cancel']")
     private WebElementFacade cancel_search;
-    @FindBy(xpath = "//th[text()='CreditLink Sync Status']")
+    @FindBy(xpath = "//th[@data-testid='doc-table-th-creditLinkSyncStatus' or text()='CreditLink sync status']")
     private WebElementFacade creditLinkStatus;
     @FindBy(xpath = "//span[text()='sent']")
     private WebElementFacade creditLinkSentStatus;

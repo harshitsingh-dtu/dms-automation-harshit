@@ -10,8 +10,8 @@ Feature: Validation of Total Record Count for Document Dashboard
     And User validates the Total record count text
     And User can see Total record count
     And Validate total number of records returned remains same when user switch to next page
-#    And when the user is on the first page then prev button should be disabled
-#    And when the user is on the last page then next button should be disabled
+    And when the user is on the first page then prev button should be disabled
+    And when the user is on the last page then next button should be disabled
 
   @TC-2454 @TC=2455
   Scenario: Total record count after applying filter on Document Dashboard

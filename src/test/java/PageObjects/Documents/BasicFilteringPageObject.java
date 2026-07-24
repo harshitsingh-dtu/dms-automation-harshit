@@ -22,21 +22,21 @@ import java.util.Map;
 public class BasicFilteringPageObject extends PageObject{
     Actions act=new Actions(getDriver());
 
-    @FindBy(xpath = "//th[contains(., 'Allowed Currencies')]//input")
+    @FindBy(xpath = "//th[@data-testid='doc-table-th-allowedCurrencies' or contains(., 'Allowed currencies')]//input")
     private WebElementFacade filter_allowedcurrency;
-    @FindBy(xpath = "//th[contains(., 'Document Type')]//input")
+    @FindBy(xpath = "//th[@data-testid='doc-table-th-documentType' or contains(., 'Document type')]//input")
     private WebElementFacade filter_documenttype;
-    @FindBy(xpath = "//tr/th[text()='Initiator']//input")
+    @FindBy(xpath = "//tr/th[@data-testid='doc-table-th-initiator' or text()='Initiator']//input")
     private WebElementFacade filter_documentinitiator;
-    @FindBy(xpath = "//tr/th[text()='Document Status']//input")
+    @FindBy(xpath = "//tr/th[@data-testid='doc-table-th-documentStatus' or text()='Document status']//input")
     private WebElementFacade filter_document_status;
-    @FindBy(xpath = "//tr/th[text()='Document Action']//input")
+    @FindBy(xpath = "//tr/th[@data-testid='doc-table-th-documentAction' or text()='Document action']//input")
     private WebElementFacade filter_documentactions;
-    @FindBy(xpath = "//th[text()='Document Type']//input")
+    @FindBy(xpath = "//th[@data-testid='doc-table-th-documentType' or text()='Document type']//input")
     private WebElementFacade Document_Type_Input;
     @FindBy(xpath = "//p[contains(@class,'MuiTypography-root MuiTypography-body1')]")
     private WebElementFacade SearchedDocType;
-    @FindBy(xpath = "//tr/th[text()='Allowed Currencies']//parent::div//div[@role='presentation']")
+    @FindBy(xpath = "//tr/th[@data-testid='doc-table-th-allowedCurrencies' or text()='Allowed currencies']//parent::div//div[@role='presentation']")
     private WebElementFacade allowedCurrencyValues;
 
     public void check_if_filterAllowedcurrency_and_type(DataTable table){

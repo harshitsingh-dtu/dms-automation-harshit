@@ -275,7 +275,7 @@ public class ProfileDetailsPageObject extends PageObject {
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             Assert.assertEquals("Details for contacting support email",DetailContactSupport.getText().trim());
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            Assert.assertEquals("FX-support@osttra.com",SupportEmail.getText().trim());
+            Assert.assertEquals("fx-support@osttra.com",SupportEmail.getText().trim());
             withAction().pause(Duration.ofSeconds(1)).build().perform();
 //            Assert.assertEquals("Support contact numbers",SupportContacts.getText().trim());
 //            withAction().pause(Duration.ofSeconds(1)).build().perform();

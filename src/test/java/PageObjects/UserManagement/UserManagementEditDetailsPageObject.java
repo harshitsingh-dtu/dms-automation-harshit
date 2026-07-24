@@ -565,7 +565,7 @@ public class UserManagementEditDetailsPageObject extends PageObject {
     public void removeAllLeiOrgTypeMappings() {
         log.info("Checking for existing LEI/Org Type/Doc Type mappings to remove...");
         try {
-            String deleteBtnXPath = "//th[contains(., 'LEIs & Name')]/ancestor::table//tbody/tr//button";
+            String deleteBtnXPath = "//th[@data-testid='doc-table-th-leisAndName' or contains(., 'LEIs & name')]/ancestor::table//tbody/tr//button";
             List<WebElementFacade> deleteButtons = findAll(By.xpath(deleteBtnXPath));
             int initialCount = deleteButtons.size();
             if (initialCount == 0) {
