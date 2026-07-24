@@ -19,6 +19,7 @@ public class ProductGroupUpdatePageStep extends PageObject {
 
     @When("^User validates no record found$")
     public void user_validates_no_record() {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertTrue(productGroupUpdatePageObject.getNoRecordFound().waitUntilVisible().isDisplayed());
     }
     @When("^User clicks on PG delete button$")

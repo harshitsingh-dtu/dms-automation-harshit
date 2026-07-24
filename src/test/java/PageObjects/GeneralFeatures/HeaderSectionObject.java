@@ -35,7 +35,7 @@ public class HeaderSectionObject extends PageObject {
     private WebElementFacade web;
     @FindBy(xpath = "//button[@class='osttra-modal-close']")
     private WebElementFacade closeIcon;
-    @FindBy(xpath = "//*[text()='FX-support@osttra.com']")
+    @FindBy(xpath = "//*[text()='fx-support@osttra.com']")
     private WebElementFacade supportEmail;
 
     public void validateEnv(){

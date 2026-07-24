@@ -92,7 +92,7 @@ public class OrgManagementValidationWorkflowStep extends PageObject {
     public void enters_pagenumber_and_total_number_of_records_next_page() {
         Assert.assertTrue(orgManagementPageObject.getCurrent_record_page_value().isVisible());
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",orgManagementPageObject.getNext_page_button());
-        orgManagementPageObject.getNext_page_button().waitUntilVisible().click();
+        getJavascriptExecutorFacade().executeScript("arguments[0].click();", orgManagementPageObject.getNext_page_button().waitUntilVisible());
         Assert.assertEquals(orgManagementPageObject.getCurrent_record_page_value().getText(),orgManagementPageObject.anyPageCount());
     }
 

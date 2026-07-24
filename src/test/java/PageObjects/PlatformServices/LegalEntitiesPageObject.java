@@ -61,7 +61,7 @@ public class LegalEntitiesPageObject extends PageObject {
     //    view screen elements
     @FindBy(xpath = "//div[text()='LEI ID']")
     private WebElementFacade viewscreen_column_LEIID;
-    @FindBy(xpath = "//div[text()='Legal Entity Name']")
+    @FindBy(xpath = "//div[@data-testid='doc-table-th-legalEntityName' or text()='Legal entity name']")
     private WebElementFacade viewscreen_column_legalEntityName;
     @FindBy(xpath = "//div[text()='Address']")
     private WebElementFacade viewscreen_column_address;

@@ -24,7 +24,7 @@ import java.util.Random;
 public class DMS_1525_PageObject extends PageObject
 {
 
-    @FindBy(xpath = "//th[text()='Document Type']//input")
+    @FindBy(xpath = "//th[@data-testid='doc-table-th-documentType' or text()='Document type']//input")
     private WebElementFacade Document_Type_Input;
     @FindBy(xpath = "(//img[@alt='menu-drag-icon'])[1]")
     private WebElementFacade navigation_btn;
@@ -40,16 +40,16 @@ public class DMS_1525_PageObject extends PageObject
     private WebElementFacade DN_DocTypeFromDocList;
     @FindBy(xpath = "//td[text()='4 Way']")
     private WebElementFacade four_Way_DocTypeFromDocList;
-    @FindBy(xpath = "//tr/th[text()='Document ID']//input")
+    @FindBy(xpath = "//tr/th[@data-testid='doc-table-th-documentId' or text()='Document ID']//input")
     private WebElementFacade search_documentID;
     @FindBy(xpath = "(//tbody//td)[1]")
     private WebElementFacade resultant_documentID;
 
-    @FindBy(xpath = "//tr/th[text()='Document Version ID']//input")
+    @FindBy(xpath = "//tr/th[@data-testid='doc-table-th-documentVersionId' or text()='Document version ID']//input")
     private WebElementFacade search_versionID;
     @FindBy(xpath = "(//tbody//div)[1]")
     private WebElementFacade resultant_document_versionID;
-    @FindBy(xpath = "//tr/th[text()='Document Status']//input")
+    @FindBy(xpath = "//tr/th[@data-testid='doc-table-th-documentStatus' or text()='Document status']//input")
     private WebElementFacade filter_document_status;
     @FindBy(xpath = "//span[@class='batch-status enforced']")
     private WebElementFacade resultant_document_status;
@@ -71,9 +71,9 @@ public class DMS_1525_PageObject extends PageObject
     private WebElementFacade searched_Result;
     @FindBy(xpath = "//th[text()='EB-1 LEI ID']")
     private WebElementFacade EB_1_LEI_ID_filter_on_listing_screen;
-    @FindBy(xpath = "//tr/th[text()='EB-1 LEI Name']//input")
+    @FindBy(xpath = "//tr/th[@data-testid='doc-table-th-eb1Name' or text()='EB-1 LEI name']//input")
     private WebElementFacade search_EB_1_LEI_Name;
-    @FindBy(xpath = "//tr/th[text()='EB-1 LEI Name']//button")
+    @FindBy(xpath = "//tr/th[@data-testid='doc-table-th-eb1Name' or text()='EB-1 LEI name']//button")
     private WebElementFacade search;
     @FindBy(xpath = "//button[text()='+ Add/Edit query']")
     private WebElementFacade Add_or_Edit_query_btn;
@@ -95,7 +95,7 @@ public class DMS_1525_PageObject extends PageObject
     private WebElementFacade Searched_Select_value;
     @FindBy(xpath = "//button[text()='Save & Apply']")
     private WebElementFacade save_and_apply_btn;
-    @FindBy(xpath = "//tr/th[text()='Document Action']//input")
+    @FindBy(xpath = "//tr/th[@data-testid='doc-table-th-documentAction' or text()='Document action']//input")
     private WebElementFacade search_document_action;
     Random random = new Random();
 

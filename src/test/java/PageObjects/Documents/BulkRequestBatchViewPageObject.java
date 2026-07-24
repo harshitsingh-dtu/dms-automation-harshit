@@ -33,13 +33,13 @@ public class BulkRequestBatchViewPageObject extends PageObject {
     // private WebElementFacade filter_documentaction;
     @FindBy(xpath="//input[@id='mui-26']")
     private WebElementFacade filter_documentaction;
-    @FindBy(xpath = "//th[text()='Batch ID']")
+    @FindBy(xpath = "//th[@data-testid='doc-table-th-batchId' or text()='Batch ID']")
     private WebElementFacade col_batchid;
-    @FindBy(xpath = "//th[text()='Action Type']")
+    @FindBy(xpath = "//th[@data-testid='doc-table-th-actionType' or text()='Action type']")
     private WebElementFacade col_actiontype;
-    @FindBy(xpath = "//th[text()='Initiator']")
+    @FindBy(xpath = "//th[@data-testid='doc-table-th-initiator' or text()='Initiator']")
     private WebElementFacade col_initiator;
-    @FindBy(xpath = "//th[text()='Batch Status']")
+    @FindBy(xpath = "//th[@data-testid='doc-table-th-batchStatus' or text()='Batch status']")
     private WebElementFacade col_batchstatus;
     @FindBy(xpath = "//th[text()='Total']")
     private WebElementFacade col_total;

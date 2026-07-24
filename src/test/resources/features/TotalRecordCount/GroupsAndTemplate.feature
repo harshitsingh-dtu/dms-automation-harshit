@@ -4,7 +4,7 @@ Feature: Total Record count should be visible on Groups & Template
 
 
   @TC-2475 @TC-2476 @TC-2477 @TC-2479
-  Scenario: Validate text label updated to display 'Total record count:' & search for currency group
+  Scenario: Validate text label updated to display Total record count & search for currency group
     Given User is on the Currency screen
     Then User validates the Total record count text
     And Validate total number of records returned remains same when user switch to next page
@@ -19,7 +19,7 @@ Feature: Total Record count should be visible on Groups & Template
 
 
   @TC-2475 @TC-2476 @TC-2477 @TC-2479
-  Scenario: Validate text label updated to display 'Total record count:' & search for currency group pair
+  Scenario: Validate text label updated to display Total record count & search for currency group pair
     Given User is on the Currency pair screen
     Then User validates the Total record count text
     And Validate total number of records returned remains same when user switch to next page

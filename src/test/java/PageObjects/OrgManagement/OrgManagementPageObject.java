@@ -76,7 +76,7 @@ public class OrgManagementPageObject extends PageObject {
     @FindBy(xpath = "//th/div[text()='Legal entity name']")
     private WebElementFacade nameoforganization_col;
 
-    @FindBy(xpath = "//th/div[text()='DN Push Notifications']")
+    @FindBy(xpath = "//th/div[@data-testid='doc-table-th-dnPushNotifications' or text()='DN push notifications']")
     private WebElementFacade DNPushNotifications_col;
 
     @FindBy(xpath = "//th/div[text()='Action']")
@@ -378,7 +378,7 @@ public class OrgManagementPageObject extends PageObject {
 
     public String firstPageCount() {
         String first= current_record_page_value.getText();
-        next_page_button.click();
+        getJavascriptExecutorFacade().executeScript("arguments[0].click();", next_page_button);
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         return first;
     }
