@@ -5,13 +5,23 @@ Feature: Validate Exclude NDF Clear Trades Checkbox for EDN
 
   @TC_01 @TC_02 @TC_03 @TC_05 @TC_06 @TC_07
   Scenario: Verify exclusion option is correctly enabled when limit scope include 'Cash' products and also validates on View as PDF screen.
-    Given User is on the all document screen
-    And User clicks on Column Selection button
+    Given User will go to Document screen
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
       | Column Name                  |
       | PB-1 Legal Entity Name       |
       | Client-1 Legal Entity Name   |
       | EB-1 Legal Entity Name       |
+    Then User will click on Create new document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | DN            | PB        |
+    And User select the LEIs
+      | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB 1           | Osttra Group Ltd.                     |
+      | Client 1       | 3G Fund, L.P.                        |
+    Then User clicks on Next button
+    Then User is on the all document screen
+    And User clicks on Column Selection button
     And user will select Column Values on Document listing screen
       |Column Name                   |value                                 |
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
@@ -41,9 +51,20 @@ Feature: Validate Exclude NDF Clear Trades Checkbox for EDN
   @TC_04 @TC_06 @TC_07
   Scenario: Verify exclusion option is correctly disabled when limit scope doesn't include 'Cash' products and also validates on View as PDF screen.
     Given User is on the all document screen
+    Then User will click on Create new document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | DN            | PB        |
+    And User select the LEIs
+      | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB 1           | 3G Fund, L.P.                     |
+      | Client 1       | 3G Fund, L.P.                        |
+    Then User clicks on Next button
+    Then User refreshes the document screen
+    Then User is on the all document screen
     And user will select Column Values on Document listing screen
       |Column Name                   |value               |
-      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED|
       |EB-1 Legal Entity Name        |3G Fund, L.P.       |
       |Client-1 Legal Entity Name    |3G Fund, L.P.       |
       |Document Status               |Draft               |

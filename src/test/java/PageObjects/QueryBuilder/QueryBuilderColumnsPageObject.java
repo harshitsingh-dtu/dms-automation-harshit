@@ -44,7 +44,7 @@ public class QueryBuilderColumnsPageObject extends PageObject {
     private WebElementFacade creditLinkStatus;
     @FindBy(xpath = "//span[text()='sent']")
     private WebElementFacade creditLinkSentStatus;
-    @FindBy(xpath = "//tbody//tr[1]//td[count(//th[contains(.,'Document Type')]/preceding-sibling::th)+1]")
+    @FindBy(xpath = "//tbody//tr[1]//td[count(//th[descendant-or-self::*[translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='document type']]/preceding-sibling::th) + 1]")
     private WebElementFacade filterResults;
     @FindBy(xpath = "//button[@title='Close']")
     private WebElementFacade closeDropDown;

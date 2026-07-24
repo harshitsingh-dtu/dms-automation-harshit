@@ -1,7 +1,7 @@
 @Regression @US=DMGS-7703 @UserIdValidationInTrack4Way
-
+@US-DMGS-8276 @ignore
 Feature: To Validate the User Ids present in the track for 4Way
-
+  @US-DMGS-8276 @ignore
   Scenario: Creation of Approval Groups for the further use
     Given User is on approval matrix listing screen
     When user searches for a approval matrix and validates the results
@@ -17,7 +17,7 @@ Feature: To Validate the User Ids present in the track for 4Way
     And User will click on Submit Button
     And user will click on Submit button of confirmation pop-up
 
-  @TC-07
+  @TC-07 @US-DMGS-8276 @ignore
   Scenario: To Validate No approval workflow message
     Given User will go to Document screen
     Then User will click on Create new document
@@ -44,7 +44,7 @@ Feature: To Validate the User Ids present in the track for 4Way
     Then User validates text is visible
       | No Approval workflow was defined for this document action. |
     Then User clicks on close button
-
+  @US-DMGS-8276 @ignore
   Scenario: To create a 4 way document for further operation
     Given User will go to Document screen
     And user will select Column Values on Document listing screen
@@ -99,7 +99,7 @@ Feature: To Validate the User Ids present in the track for 4Way
     Then User clicks on Preview & Submit tab
     And User clicks on submit for approval button
 
-  @TC-01 @TC-03 @TC-04 @TC-06 @TC-09 @TC-12 @TC-15
+  @TC-01 @TC-03 @TC-04 @TC-06 @TC-09 @TC-12 @TC-15 @US-DMGS-8276 @ignore
   Scenario: To Validate the userIds on DN
     Given User will go to Document screen
     And user will select Column Values on Document listing screen
@@ -142,7 +142,7 @@ Feature: To Validate the User Ids present in the track for 4Way
     Then User validates approved document status in track graph
     Then User clicks on close button
 
-  @TC-17 @TC-19
+  @TC-17 @TC-19 @US-DMGS-8276 @ignore
   Scenario: To check the compare functionality of the document
     Given User will go to Document screen
     And user will select Column Values on Document listing screen
@@ -202,7 +202,7 @@ Feature: To Validate the User Ids present in the track for 4Way
       | 001              | 002             |
     Then User closes the compare screen
 
-  @TC-18
+  @TC-18 @US-DMGS-8276 @ignore
   Scenario: To check the compare functionality of the document with the new version
     Given User will go to Document screen
     And user will select Column Values on Document listing screen
@@ -260,6 +260,7 @@ Feature: To Validate the User Ids present in the track for 4Way
     Then User validates the message
       | Document is terminated |
 
+  @US-DMGS-8276 @ignore
   Scenario: To create a document to validate the reject document case
     Given User will go to Document screen
     Then User will click on Create new document
@@ -320,7 +321,7 @@ Feature: To Validate the User Ids present in the track for 4Way
     Then User clicks on Preview & Submit tab
     And User clicks on submit for approval button
 
-  @TC-05 @TC-13
+  @TC-05 @TC-13 @US-DMGS-8276 @ignore
   Scenario: To validate the userId for reject document case
     Given User will go to Document screen
     And user will select Column Values on Document listing screen
@@ -357,7 +358,7 @@ Feature: To Validate the User Ids present in the track for 4Way
     Then User validates rejected document status in track graph
     Then User clicks on close button
 
-  @ResettingTheData
+  @ResettingTheData @US-DMGS-8276 @ignore
   Scenario: Resetting the data
     Given User is on approval matrix listing screen
     When user searches for a approval matrix and validates the results

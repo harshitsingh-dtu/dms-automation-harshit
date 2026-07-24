@@ -124,6 +124,8 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade Initiator;
     @FindBy(xpath = "(//div[text()='Drag and Drop here the participant'])[1]")
     private WebElementFacade approvalSeq1;
+    @FindBy(xpath = "//div[@data-testid='drop-cell-placeholder-1-seq-1']")
+    private WebElementFacade dropCellPlaceholder_NewDocument_Seq1;
     @FindBy(xpath = "//td[text()='Edit Document Framework']/..//td[2]/div[1]/div")
     private WebElementFacade approvalSeq2;
     @FindBy(xpath = "//td[text()='Edit Document']/..//td[2]/div[1]/div")
@@ -510,7 +512,7 @@ public class DocumentFrameworkPageObject extends PageObject {
             withAction().pause(Duration.ofSeconds(1)).build().perform();
 
             WebElementFacade clickCross = headerCell.find(By.xpath(".//button[1]"));
-            
+
             try {
                 clickCross.withTimeoutOf(Duration.ofSeconds(3)).waitUntilClickable().click();
             } catch (Exception e) {
@@ -546,10 +548,31 @@ public class DocumentFrameworkPageObject extends PageObject {
     }
 
     public void selectApprovalWorkflowPB1toSeq1() {
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", approvalSeq1);
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", dropCellPlaceholder_NewDocument_Seq1);
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-20)");
-        act.dragAndDrop(PB1_participant, approvalSeq1).build().perform();
-        act.pause(Duration.ofSeconds(5)).build().perform();
+
+        String script =
+                "function simulateDragAndDrop(source, destination) {\n" +
+                        "    const dataTransfer = new DataTransfer();\n" +
+                        "    const dragStartEvent = new DragEvent('dragstart', {bubbles: true, cancelable: true, dataTransfer: dataTransfer});\n" +
+                        "    source.dispatchEvent(dragStartEvent);\n" +
+                        "    const dropEvent = new DragEvent('drop', {bubbles: true, cancelable: true, dataTransfer: dataTransfer});\n" +
+                        "    destination.dispatchEvent(dropEvent);\n" +
+                        "    const dragEndEvent = new DragEvent('dragend', {bubbles: true, cancelable: true, dataTransfer: dataTransfer});\n" +
+                        "    source.dispatchEvent(dragEndEvent);\n" +
+                        "}\n" +
+                        "simulateDragAndDrop(arguments[0], arguments[1]);";
+        getJavascriptExecutorFacade().executeScript(script, PB1_participant, dropCellPlaceholder_NewDocument_Seq1);
+
+        act.pause(Duration.ofSeconds(2)).build().perform();
+
+        boolean stillEmpty = !findAll(By.xpath("//div[@data-testid='drop-cell-placeholder-1-seq-1' and normalize-space()='Drag and Drop here the participant']")).isEmpty();
+        if (stillEmpty) {
+            Assert.fail("Drag and drop of Prime Broker - 1 into Approval sequence - 1 did not register: "
+                    + "the cell still shows the empty placeholder text after the simulated drop.");
+        }
+
+        act.pause(Duration.ofSeconds(3)).build().perform();
     }
 
     public void selectApprovalWorkflowPB1ToSeq2() {
@@ -654,7 +677,7 @@ public class DocumentFrameworkPageObject extends PageObject {
         log.info("Attempting to capture DF Version ID from screen header...");
         WebElementFacade idElement = find(By.xpath("//h2[contains(text(),'DF-')] | //div[contains(@class,'header')]//span[contains(text(),'DF-')] | //div[contains(text(),'DF-') and (contains(@class,'version') or contains(@class,'label'))]"));
         idElement.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible();
-        
+
         String dfVersionID = idElement.getText().trim();
         if (dfVersionID.contains(":")) {
             dfVersionID = dfVersionID.substring(dfVersionID.indexOf(":") + 1).trim();
@@ -662,7 +685,7 @@ public class DocumentFrameworkPageObject extends PageObject {
         if (dfVersionID.toLowerCase().contains("version")) {
              dfVersionID = dfVersionID.replaceAll("(?i)version", "").trim();
         }
-        
+
         net.serenitybdd.core.Serenity.setSessionVariable("STORED_DF_VERSION_ID").to(dfVersionID);
         log.info("Successfully captured DF Version ID: " + dfVersionID);
     }
@@ -673,7 +696,7 @@ public class DocumentFrameworkPageObject extends PageObject {
             log.error("No stored DF Version ID found in session. Failing validation.");
             Assert.fail("DF Version ID was not captured in a previous step.");
         }
-        
+
         log.info("Filtering for stored DF Version ID: " + storedID);
         WebElementFacade filterBox = find(By.xpath("//th[descendant::span[normalize-space()='DF Version ID']]//input"));
         filterBox.waitUntilPresent();
@@ -699,7 +722,7 @@ public class DocumentFrameworkPageObject extends PageObject {
 
         String countCellXPath = "//tr[contains(., '" + storedID + "')]//td[" + columnIndex + "]";
         WebElementFacade countCell = find(By.xpath(countCellXPath));
-        
+
         String actualCount = "";
         for (int i = 0; i < 10; i++) {
             actualCount = countCell.getText().trim();
@@ -707,7 +730,7 @@ public class DocumentFrameworkPageObject extends PageObject {
                 WebElementFacade btn = countCell.find(By.xpath(".//button"));
                 if (btn.isPresent()) actualCount = btn.getText().trim();
             }
-            
+
             if (!actualCount.isEmpty() && !actualCount.contains("DF-")) {
                 break;
             }
@@ -1018,8 +1041,8 @@ public class DocumentFrameworkPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(10)).build().perform();
         String actual = ScopeChangeText1.getText().trim() + " " + ScopeChangeText2.getText().trim();
         log.info("Actual Scope Change Text: " + actual);
-        boolean result = actual.contains(s1) && 
-                        (actual.toLowerCase().contains(s2.toLowerCase()) || actual.contains(s2)) && 
+        boolean result = actual.contains(s1) &&
+                        (actual.toLowerCase().contains(s2.toLowerCase()) || actual.contains(s2)) &&
                         (actual.toLowerCase().contains(s3.toLowerCase()) || actual.contains(s3));
         return result;
     }

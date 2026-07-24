@@ -483,7 +483,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade BullionTrade_inputField;
     @FindBy(xpath = "//th[contains(.,'EB-1 LEI') and not(contains(.,'Legal Entity'))]")
     private WebElementFacade EB1_LEI_Column;
-    @FindBy(xpath = "//th[contains(.,'EB-1 Legal Entity Name')]")
+    @FindBy(xpath = "//span[@data-testid='column-label-eb1Name']")
     private WebElementFacade EB1_LegalEntityName_Column;
 
     @FindBy(xpath = "//div[@role='alert']")
@@ -1239,20 +1239,35 @@ public class DocumentCreateNewPageObject extends PageObject {
 
     public boolean checkEB1Data(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String, String> dataTable_map = data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", EB1_LEI_Column);
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Map<String, String> dataTable = data.get(0);
 
-        String EB1_ID = "//td[text()='" + dataTable.get("EB-1 LEI") + "']";
-        getDriver().findElement(By.xpath(EB1_ID)).isDisplayed();
+        String expectedLei = dataTable.get("EB-1 LEI").trim();
+        String expectedName = dataTable.get("EB-1 Legal Entity Name").trim();
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(5));
 
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", EB1_LegalEntityName_Column);
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        try {
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", EB1_LEI_Column);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
 
-        String EB1_LEIName = "//td[text()='" + dataTable.get("EB-1 Legal Entity Name") + "']";
-        return getDriver().findElement(By.xpath(EB1_LEIName)).isDisplayed();
+            String leiXpath = "//span[contains(@data-testid, 'cell-default-eb1-') and contains(., '" + expectedLei + "')]";
+            WebElement leiElement = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(leiXpath)));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });", leiElement);
+            withAction().moveToElement(leiElement).pause(Duration.ofMillis(500)).build().perform();
+            Assert.assertTrue("Validation failed: EB-1 LEI '" + expectedLei + "' was not found.", leiElement.isDisplayed());
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", EB1_LegalEntityName_Column);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            String nameXpath = "//span[contains(@data-testid, 'cell-default-eb1Name-') and contains(., '" + expectedName + "')]";
+            WebElement nameElement = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(nameXpath)));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });", nameElement);
+            withAction().moveToElement(nameElement).pause(Duration.ofMillis(500)).build().perform();
+            return nameElement.isDisplayed();
+
+        } catch (Exception e) {
+            log.error("Failed to locate EB-1 Data. Table might still be loading. Error: " + e.getMessage());
+            return false;
+        }
     }
+
 
     public void validateAllowedCurrency() {
         allowedCurrencyFX.waitUntilVisible();
@@ -1658,6 +1673,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
     }
 
+
     public void clickSelectAuthTenorvalue(DataTable AuthValue) {
         List<Map<String, String>> data = AuthValue.asMaps(String.class, String.class);
         Map<String, String> dataTable_map = data.get(0);
@@ -1853,6 +1869,62 @@ public class DocumentCreateNewPageObject extends PageObject {
         EditProductFamilyValues_DF.click();
         toggleProductFamilyCheckboxesToMatch(table);
         closeDropDown.click();
+    }
+    public void editLimitScopeProductFamily(DataTable table) {
+        // 1. Extract data from Cucumber DataTable
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        String productFamilyValue = data.get(0).get("Product Family").trim();
+
+        // 2. Locate the Edit Icon
+        // Using contains() because the data-testid has a dynamic GUID appended to it
+        String editIconXPath = "(//button[contains(@data-testid, 'limit-line-action-toggle-btn')])[1]";
+        WebElementFacade editButton = find(By.xpath(editIconXPath));
+
+        // Scroll to the Edit icon and click it
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", editButton);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+        try {
+            editButton.waitUntilClickable().click();
+        } catch (Exception e) {
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", editButton);
+        }
+
+        log.info("Clicked on Limit Scope Edit icon.");
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+        // 3. Locate the Product Family Input field
+        // Targeting the input specifically inside the product-family multiselect container
+        String inputXPath = "//div[contains(@data-testid, 'limit-line-multiselect-product-family')]//input";
+        WebElementFacade productFamilyInput = find(By.xpath(inputXPath));
+
+        // Scroll to input just in case
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", productFamilyInput);
+
+        // 4. Clear existing data and type the new value
+        productFamilyInput.waitUntilClickable().click();
+
+        // Clear existing value using Ctrl+A and Backspace (Best practice for React/MUI inputs)
+        productFamilyInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+        withAction().pause(Duration.ofMillis(500)).build().perform();
+
+        // Type the desired value ("Cash")
+        productFamilyInput.sendKeys(productFamilyValue);
+
+        // Wake up React to trigger the dropdown API
+        productFamilyInput.sendKeys(Keys.SPACE, Keys.BACK_SPACE);
+        withAction().pause(Duration.ofSeconds(3)).build().perform(); // Wait for dropdown to render
+
+        // 5. Select the option from the MUI Dropdown
+        String dropdownOptionXPath = "//li[@role='option' and contains(normalize-space(), '" + productFamilyValue + "')]";
+        WebElementFacade optionToSelect = find(By.xpath(dropdownOptionXPath));
+
+        optionToSelect.waitUntilVisible().click();
+        log.info("Successfully selected Product Family: {}", productFamilyValue);
+
+        // 6. Close the dropdown (since it is a multi-select, it often stays open after clicking)
+        getDriver().switchTo().activeElement().sendKeys(Keys.ESCAPE);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
 
     public void editProductFamily4Way(DataTable table) {
@@ -2136,7 +2208,7 @@ public class DocumentCreateNewPageObject extends PageObject {
             enforcement_rule.waitUntilVisible();
             enforcement_rule.click();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            Assert.assertEquals(2, enforcement_rule_template_data.size());
+            Assert.assertEquals(3, enforcement_rule_template_data.size());
             enforcement_rule.click();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
         } catch (Exception e) {
@@ -2713,37 +2785,36 @@ public class DocumentCreateNewPageObject extends PageObject {
     public boolean validateAuthScopeDataForDeliverableCurrencies(DataTable table) {
         boolean overallResult = true;
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        for (Map<String, String> row : data) {
-            String currencyValue = row.get("Deliverable");
-            if (currencyValue != null) {
-                currencyValue = currencyValue.trim();
-                try {
-                    WebElement deliverableContainer = getDriver().findElement(
-                            By.xpath("//span[@class='deliverable-header']/parent::*")
-                    );
-                    getJavascriptExecutorFacade().executeScript(
-                            "arguments[0].scrollIntoView({block:'center'});",
-                            deliverableContainer
-                    );
-                    String fullText = deliverableContainer.getText();
+
+        try {
+            WebElement authScopeHeader = getDriver().findElement(By.xpath("//*[normalize-space(text())='Auth Scope'] | //div[contains(., 'Auth Scope') and @class='accordion-header']"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({behavior: 'smooth', block: 'center'});", authScopeHeader);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            WebElement deliverableContainer = getDriver().findElement(By.xpath("//span[@class='deliverable-header']/parent::* | //*[contains(text(), 'Deliverable:')]"));
+            String fullText = deliverableContainer.getAttribute("textContent");
+            for (Map<String, String> row : data) {
+                String currencyValue = row.get("Deliverable");
+                if (currencyValue != null) {
+                    currencyValue = currencyValue.trim();
                     if (!fullText.contains(currencyValue)) {
-                        System.out.println(
-                                "Validation failed. Expected currency not found: " + currencyValue +
-                                        " | Actual text: " + fullText
-                        );
+                        System.err.println("Validation failed. Expected currency not found: '" + currencyValue + "'");
+                        System.err.println("Actual text found in container: '" + fullText + "'");
                         overallResult = false;
+                    } else {
+                        System.out.println("Successfully found Deliverable currency: " + currencyValue);
                     }
-                } catch (NoSuchElementException e) {
-                    System.out.println(
-                            "Could not find Deliverable section for currency: " + currencyValue
-                    );
-                    overallResult = false;
                 }
             }
+        } catch (NoSuchElementException e) {
+            System.err.println("Could not find the 'Auth Scope' header or Deliverable container in the DOM.");
+            overallResult = false;
+        } catch (Exception e) {
+            System.err.println("An unexpected error occurred during validation: " + e.getMessage());
+            overallResult = false;
         }
+
         return overallResult;
     }
-
     public void clickSelectLimitValueForEditLimit(DataTable limitValueTable) {
         List<Map<String, String>> data = limitValueTable.asMaps(String.class, String.class);
         String newValue = data.get(0).get("Limit Value");

@@ -85,6 +85,7 @@ public class ProductGroupCreateWorkflowPageStep extends PageObject {
     public void click_on_submit() {
         documentCreateNewPageObject.startContinuousToastInterceptor();
         productGroupCreatePageObject.Submit_btn();
+        act.pause(Duration.ofSeconds(2)).build().perform();
     }
     @And("^verifies the Product Group$")
     public void verifies_the_product_group() {
@@ -121,6 +122,7 @@ public class ProductGroupCreateWorkflowPageStep extends PageObject {
 
     @Given("^User (enters|Update) the Product Group details$")
     public void userEntersOrUpdatesTheProductGroupDetails(String action, DataTable table) {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         if (action.equalsIgnoreCase("enters")) {
             productGroupCreatePageObject.enterProductGroupDetails(table);
         } else if (action.equalsIgnoreCase("Update")) {

@@ -76,6 +76,27 @@ public class ProductGroupUpdatePageObject extends PageObject {
         Assert.assertTrue("Delete product group notification was not shown", PG_dlt_popUp.isVisible());
     }
 
+    public void deleteProductGroupIfExists(DataTable table) {
+        clickProductGroupSearch_bar(table);
+        act.pause(Duration.ofSeconds(3)).build().perform();
+        try {
+            if (PG_Delete_btn.isPresent() && PG_Delete_btn.isCurrentlyVisible()) {
+                log.info("Product group found. Proceeding to delete it.");
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", PG_Delete_btn);
+                act.pause(Duration.ofSeconds(2)).build().perform();
+                if (PG_dlt_popUp.isPresent() && PG_dlt_popUp.isCurrentlyVisible()) {
+                    log.info("Successfully triggered the delete popup/action.");
+                }
+
+            } else {
+                log.info("Product group does not exist. Skipping deletion and moving to the next step.");
+            }
+
+        } catch (Exception e) {
+            log.info("Product group was not found on the screen. Proceeding safely.");
+        }
+    }
+
     public void clickProductGroupSearch_bar(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String,String> dataTable_map= data.get(0);

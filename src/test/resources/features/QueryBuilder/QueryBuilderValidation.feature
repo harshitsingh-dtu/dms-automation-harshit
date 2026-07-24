@@ -125,9 +125,9 @@ Feature: Validation for Query Builder
     Given User is on the all document screen
     When User clicks on Column Selection button
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
-      | Column Name            |
-      | EB-1 LEI               |
-      | EB-1 Legal Entity Name |
+      | Column Name                |
+      | EB-1 LEI                   |
+      | EB-1 Legal Entity Name     |
     And User will click on the Add Edit query button
     And User will be redirected to Add Edit query screen
     And User clicks on Add query block
