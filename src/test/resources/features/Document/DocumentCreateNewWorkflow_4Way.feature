@@ -4,7 +4,18 @@ Feature: Workflow for Create New Document
 
 @TC=2482 @TC=2495 @TC=2498 @TC=1748 @TC=6248 @TC-6778 @TC-2484 @IC-2485
 Scenario: User creates a 4way document, sent it to in-approval and enforce it
-    Given User is on Document Page
+      Given User resets 4Way document
+      | docTypeId         | 4dcb345e-4611-4a3c-931f-b5325c3df722 |
+      | pb1LeiId          | 254900SLCV8KI86BHL86                 |
+      | pb1OrgTypeKey     | 1                                    |
+      | pb2LeiId          | 6SHGI4ZSSLCXXQSBB395                 |
+      | pb2OrgTypeKey     | 1                                    |
+      | client1LeiId      | 6SHGI4ZSSLCXXQSBB395                 |
+      | client1OrgTypeKey | 3                                    |
+      | client2LeiId      | 254900SLCV8KI86BHL86                 |
+      | client2OrgTypeKey | 3                                    |
+  Then User refreshes the browser
+  Given User is on Document Page
     When User clicks on Column Selection button
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
       | Column Name    |
@@ -19,7 +30,9 @@ Scenario: User creates a 4way document, sent it to in-approval and enforce it
     Then User adds immediate enforcement rules via API for 4way Document or Document Framework
     Then User adds General Terms via API for 4way Document
     Then User adds LimitScope via API for Document or Document Framework
-    Then User refreshes the document screen
+    Then User refreshes the browser
+    And User waits for 3 seconds
+    And User is on Document Page
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
@@ -64,12 +77,23 @@ Scenario: User creates a 4way document, sent it to in-approval and enforce it
     |Client-1 Legal Entity Name    |CITIGROUP INC.       |
     |PB-2 Legal Entity Name        |CITIGROUP INC.       |
     |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
-    |Document Status               |In-approval               |
+    |Document status               |In-approval               |
     Then User approves the document
     Then User waits for some time, refreshes the page and validates the status
 
 @TC=2515 @TC=2522 @TC=2525 @TC=2526 @TC=2527 @TC-1751 @TC-2519 @TC-2521 @TC=2518 @TC=2520 @TC=2523 @TC=2524 @TC-7700
 Scenario: User copies the above document.
+
+  Given User resets 4Way document
+    | docTypeId         | 4dcb345e-4611-4a3c-931f-b5325c3df722 |
+    | pb1LeiId          | 254900SLCV8KI86BHL86                 |
+    | pb1OrgTypeKey     | 1                                    |
+    | pb2LeiId          | 549300H7FILSLGGU3C96                 |
+    | pb2OrgTypeKey     | 1                                    |
+    | client1LeiId      | 254900SLCV8KI86BHL86                 |
+    | client1OrgTypeKey | 3                                    |
+    | client2LeiId      | 549300H7FILSLGGU3C96                 |
+    | client2OrgTypeKey | 3                                    |
     Given User is on Document Page
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
@@ -77,7 +101,7 @@ Scenario: User copies the above document.
       |Client-1 Legal Entity Name    |CITIGROUP INC.       |
       |PB-2 Legal Entity Name        |CITIGROUP INC.       |
       |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
-      |Document Status               |Enforced               |
+      |Document status               |Enforced               |
     Then User validates the Copy icon and clicks on it
     Then User select acting as
       | Acting As |
@@ -115,7 +139,7 @@ Scenario: User copies the above document.
       |Client-1 Legal Entity Name    |CITIGROUP INC.       |
       |PB-2 Legal Entity Name        |CITIGROUP INC.       |
       |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
-      |Document Status               |Enforced               |
+      |Document status              |Enforced               |
     And User clicks on Terminate button
     Then User will select Acting as on the terminate confirmation pop up
       |acting as|
@@ -129,7 +153,7 @@ Scenario: User copies the above document.
       |Client-1 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |PB-2 Legal Entity Name        |CITIC Capital China Partners III, L.P.  |
       |Client-2 Legal Entity Name    |CITIC Capital China Partners III, L.P.  |
-      |Document Status               |Enforced               |
+      |Document status               |Enforced               |
     And User clicks on Terminate button
      Then User will select Acting as on the terminate confirmation pop up
       |acting as|
@@ -142,6 +166,16 @@ Scenario: User copies the above document.
 
   @DraftDocument4Way @TC-8410 @TC-6687 @TC-6690
   Scenario: User creates a 4way draft document
+    Given User resets 4Way document
+      | docTypeId         | 4dcb345e-4611-4a3c-931f-b5325c3df722 |
+      | pb1LeiId          | 254900SLCV8KI86BHL86                 |
+      | pb1OrgTypeKey     | 1                                    |
+      | pb2LeiId          | 549300H7FILSLGGU3C96                 |
+      | pb2OrgTypeKey     | 1                                    |
+      | client1LeiId      | 254900SLCV8KI86BHL86                 |
+      | client1OrgTypeKey | 3                                    |
+      | client2LeiId      | 549300H7FILSLGGU3C96                 |
+      | client2OrgTypeKey | 3                                    |
     Given User is on Document Page
     When User clicks on Create New Document
     Then User select document type,acting as

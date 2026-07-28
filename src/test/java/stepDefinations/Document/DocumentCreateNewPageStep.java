@@ -910,6 +910,7 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User clicks on submit for approval button")
     public void submit_for_approval() {
+        documentCreateNewPageObject.startContinuousToastInterceptor();
         documentCreateNewPageObject.getSubmitForApprovalButton().waitUntilClickable();
         documentCreateNewPageObject.getSubmitForApprovalButton().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();

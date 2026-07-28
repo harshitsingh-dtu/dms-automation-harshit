@@ -5,6 +5,11 @@ Feature: Validating Limit number formatting
 
   @TC01 @TC02
   Scenario:  Verify the limit number formatting for DN
+        Given User resets DN document
+      | docTypeId   | 2bf00cd5-9056-41a1-a44d-5eb7a555010d |
+      | pbLeiId     |254900SLCV8KI86BHL86                 |
+      | ebLeiId     |549300ZLVED0VPNQPO73                 |
+      | clientLeiId |549300ZLVED0VPNQPO73                 |
     Given User is on the all document screen
     Then User clicks on Create New Document
     Then User select document type,acting as
@@ -12,7 +17,7 @@ Feature: Validating Limit number formatting
       | DN            | PB        |
     And User select the LEIs
       | Prime Broker 1 |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | EB 1           |3G Fund, L.P.                       |
+      | EB 1           |3G Fund, L.P.|
       | Client 1       |3G Fund, L.P.|
     Then User clicks on Next button
     Then User clicks on Limit Scope
@@ -57,6 +62,16 @@ Feature: Validating Limit number formatting
 
   @documentType=4way
   Scenario:  Verify the limit number formatting for 4 way doc
+        Given User resets 4Way document
+      | docTypeId         | 4dcb345e-4611-4a3c-931f-b5325c3df722 |
+      | pb1LeiId          |254900SLCV8KI86BHL86               |
+      | pb1OrgTypeKey     | 1                                    |
+      | pb2LeiId          |529900PM6WOF03NLDE34                |
+      | pb2OrgTypeKey     | 1                                    |
+      | client1LeiId      |529900OKJD24K7O4X993                 |
+      | client1OrgTypeKey | 3                                    |
+      | client2LeiId      |6SHGI4ZSSLCXXQSBB395                 |
+      | client2OrgTypeKey | 3                                    |
     Given User is on the all document screen
     Then User will click on Create new document
     Then User select document type,acting as
@@ -91,8 +106,8 @@ Feature: Validating Limit number formatting
       | Yes         |
     Then User clicks on Add Limit button
     Then User clicks on Next button
-    And User validates the message
-      | Limit scope updated successfully |
+    Then User validates the toast message
+      |Limit scope updated successfully|
     Then User clicks on Preview & Submit tab
     Then User clicks on Limit Scope Tab in Final Preview
     Then User validates the limit value in the limit line in Pdf

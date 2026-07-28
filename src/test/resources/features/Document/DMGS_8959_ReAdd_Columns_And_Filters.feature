@@ -5,58 +5,58 @@ Feature: Re-add columns and filters showing emails and user identifiers (DMGS-89
     Given User is on the Dashboard
 
   @TC-01
-  Scenario: Validate that user is able to view the ‘Last Updated By’ column and the associated filter from the Document Framework report
+  Scenario: Validate that user is able to view the ‘Last updated by’ column and the associated filter from the Document Framework report
     Given User is on Document Framework Page
     Then Validate User is on Document Framework Screen
     Then User clicks on Column Selection button
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
       | Column Name     |
-      | Last Updated By |
-    And User verifies "Last Updated By" column is visible
-    And User verifies "Last Updated By" filter is visible
+      | Last updated by |
+    And User verifies "Last updated by" column is visible
+    And User verifies "Last updated by" filter is visible
 
   @TC-02 @TC-03
-  Scenario: Validate that user is able to view or add the ‘Last Updated By’ column and the associated filter from the Documents dashboard
+  Scenario: Validate that user is able to view or add the ‘Last updated by’ column and the associated filter from the Documents dashboard
     Given User will go to Document screen
     And Verifies the Documents Page
     Then User clicks on Column Selection button
     And Verify columns are visible
-      | Last Updated By |
+      | Last updated by |
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
       | Column Name     |
-      | Last Updated By |
-    And User verifies "Last Updated By" column is visible
-    And User verifies "Last Updated By" filter is visible
+      | Last updated by |
+    And User verifies "Last updated by" column is visible
+    And User verifies "Last updated by" filter is visible
     When User applies filter on Document Screen
       | Column Name     | value                         |
-      | Last Updated By | hsbc.test1@testsso.osttra.com |
-    And User verifies data is populated in the "Last Updated By" column
+      | Last updated by | hsbc.test1@testsso.osttra.com |
+    And User verifies data is populated in the "Last updated by" column
 
 @TC-04
-Scenario: Validate that Last Updated By column is available in query filter
+Scenario: Validate that Last updated by column is available in query filter
   Given User will go to Document screen
   And Verifies the Documents Page
   Then User clicks on Column Selection button
   And User will search for column, selects it if not already selected and validates the same on Document listing screen
     | Column Name     |
-    | Last Updated By |
+    | Last updated by |
   When User will click on the Add Edit query button
   And User will be redirected to Add Edit query screen
   And User clicks on Add query block
-  Then User verifies "Last Updated By" is available in query fields
+  Then User verifies "Last updated by" is available in query fields
   And User performs multiple Add query block
     | field            | operator | value                         | condition |
     | Document Status  | =        | Draft                         | AND       |
-    | Last Updated By  | =        | hsbc.test1@testsso.osttra.com | null      |
+    | Last updated by  | =        | hsbc.test1@testsso.osttra.com | null      |
   Then User clicks on apply button without saving
   Then User validates the document status
     | status |
     | Draft  |
-  And User verifies "Last Updated By" column is visible
+  And User verifies "Last updated by" column is visible
   And User verifies the retrieved records display the filtered email address in main Documents grid column
 
   @TC-05
-  Scenario: Validate that Last Updated By column is available on bulk edit page
+  Scenario: Validate that Last updated by column is available on bulk edit page
     Given User will go to Document screen
     Then User clicks on Bulk Action button
     Then User clicks on editButton for BulkEdit
@@ -73,8 +73,8 @@ Scenario: Validate that Last Updated By column is available in query filter
     Then User clicks on Column Selection button
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
       | Column Name     |
-      | Last Updated By |
-    Then User verifies "Last Updated By" column is visible
+      | Last updated by |
+    Then User verifies "Last updated by" column is visible
 
   @TC-06 @TC-07
   Scenario: Validate that user is able to view the ‘Requested by’ or 'Reviewed by' columns and the associated filters from the Approval Request report
@@ -146,13 +146,13 @@ Scenario: Validate that Last Updated By column is available in query filter
       |Document is deleted|
 
   @TC-08
-  Scenario: Validate that user is able to view the ‘Last Updated By’ column and the associated filter from the Approval Agreements report
+  Scenario: Validate that user is able to view the ‘Last updated by’ column and the associated filter from the Approval Agreements report
     Given User is on Approval Agreement Screen
-    Then User verifies "Last Updated By" column is visible
-    And User verifies "Last Updated By" filter is visible on Approval Agreements report
+    Then User verifies "Last updated by" column is visible
+    And User verifies "Last updated by" filter is visible on Approval Agreements report
     When User inputs email filter in Approval Agreements report
       | filter_type     | email_value                  |
-      | Last Updated By | hsbc.test1@testsso.osttra.com |
+      | Last updated by | hsbc.test1@testsso.osttra.com |
     And User verifies the retrieved records display the filtered email address in Approval Agreements report column
 
   @TC-09

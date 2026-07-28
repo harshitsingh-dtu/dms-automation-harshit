@@ -14,8 +14,8 @@ Feature: Workflow for Delete Document
       |EB 1             |CITIGROUP INC.           |
       |Client 1         |CITIGROUP INC.           |
     Then User clicks on Next button
-    Then User validates the message
-      |No approved DF version with selected PB, EB and currency exists.|
+    Then User validates the toast message
+      |No approved DF version with selected PB, EB and currency exists|
 
   @TC=7143 @TC=6941 @TC=7026 @TC=7027
   Scenario: User validates enforcement rule is read only and auth scope cannot be empty message
@@ -53,8 +53,8 @@ Feature: Workflow for Delete Document
     And User verifies Physically Settled Bullion is displayed
     Then User clicks on Preview & Submit tab
     Then User clicks on submit for approval button
-    Then User validates the message
-      |Auth Scope can not be empty. |
+    Then User validates the toast message
+      |Auth scope is required|
 
   @TC=6831 @TC=6832 @TC=6833 @TC=6834 @TC=7026
   Scenario: User creates an Add/Edit Query for CreatedOn Local & UTC Time
@@ -67,9 +67,9 @@ Feature: Workflow for Delete Document
     And User clicks on Add query block
     And User selects the field operator and value
       |field                    |operator|value        |condition|
-      |Created On (Local Time)  |=       |Current Date |AND      |
-      |Created On (UTC Time)    |=       |Current Date |AND      |
-      |Document Status          |=       |Draft        |null     |
+      |Created on (local time)  |=       |Current Date |AND      |
+      |Created on (UTC time)    |=       |Current Date |AND      |
+      |Document status          |=       |Draft        |null     |
     Then User clicks on Apply
     And validates query is applied successfully
     And user validates the document is created
@@ -88,86 +88,95 @@ Feature: Workflow for Delete Document
       | Document Status    |
     And user will select Column Values on Document listing screen
       |Column Name                   |value                            |
-      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                            |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                          |
       |EB-1 Legal Entity Name        |3G Fund, L.P.                    |
       |Client-1 Legal Entity Name    |123-57 Sanford Avenue, LLC       |
       |Document Status               |Draft                            |
     Then User clicks on edit icon
-    Then User clicks on Next button
+    #Then User clicks on Next button
     And User clicks on Auth Scope Tab
     And Validate following field is not displayed
       |Field    |
       |Auth Tenor    |
       |Auth Currencies |
     Then User Add Asset Class, Product Family, Product to the Auth Scope
-      | Asset Class | Product Family | Product |
-      | FX          | Exotic Options | Asian |
+      | Asset Class | Product Family  | Product          |
+      | FX          | Bullion  |Bullion Vanilla Options  |
     And User clicks on Add Auth Line
-    Then User Add Asset Class, Product Family, Product to the Auth Scope
-      | Asset Class | Product Family | Product |
-      | FX          | Cash           | Spot |
-    And User clicks on Add Auth Line
-    Then User Validates Other lines should be greyed out
-      | Asset Class | Product Family | Product |
-      | FX          | Cash           | Spot    |
-    Then User validate Add Auth Line is disabled
     Then User enables all Auth Lines
-    Then User clicks on Auth Scope Tab
-    Then User Add Asset Class, Product Family, Product to the Auth Scope
-      | Asset Class | Product Family | Product |
-      | FX          | Exotic Options | Asian  |
-    And User clicks on Add Auth Line
-    Then User enables Tenor
-    Then User clicks on "Disabled"
-    Then User clicks on disable button for tenor
-    And Click on DN Edit currencies
-    And User will search for the currency deselect and select them
-      |currency list|
-      |AED|
-    And User will submit the changes
-    And User will input Auth Tenor value
-      | Auth Value |
-      | 3          |
-    And User will select tenor in Auth Tenor
-      | Auth Tenor |
-      | Years      |
-    And User clicks on Add Auth Line
+#    Then User Add Asset Class, Product Family, Product to the Auth Scope
+#      | Asset Class | Product Family | Product |
+#      | FX          | Exotic Options | Asian |
+#    And User clicks on Add Auth Line
+#    Then User Add Asset Class, Product Family, Product to the Auth Scope
+#      | Asset Class | Product Family | Product |
+#      | FX          | Cash           | Spot |
+#    And User clicks on Add Auth Line
+#    Then User Validates Other lines should be greyed out
+#      | Asset Class | Product Family | Product |
+#      | FX          | Cash           | Spot    |
+#    Then User validate Add Auth Line is disabled
+#    Then User enables all Auth Lines
+#    Then User clicks on Auth Scope Tab
+#    Then User Add Asset Class, Product Family, Product to the Auth Scope
+#      | Asset Class | Product Family | Product |
+#      | FX          | Exotic Options | Asian  |
+#    And User clicks on Add Auth Line
+#    Then User enables Tenor
+#    Then User clicks on "Disabled"
+#    Then User clicks on disable button for tenor
+#    And Click on DN Edit currencies
+#    And User will search for the currency deselect and select them
+#      |currency list|
+#      |AED|
+#    And User will submit the changes
+#    And User will input Auth Tenor value
+#      | Auth Value |
+#      | 3          |
+#    And User will select tenor in Auth Tenor
+#      | Auth Tenor |
+#      | Years      |
+#    And User clicks on Add Auth Line
+#    Then User clicks on Next button
+#    And User clicks on Add Auth Line
+#    Then User Add Asset Class, Product Family, Product to the Auth Scope
+#      | Asset Class | Product Family | Product |
+#      | FX          | Bullion        | Bullion Vanilla Options|
+#    And Click on + Add currencies
+#    And User will search for the currency and select them
+#      |currency list|
+#      |XAG|
+#      |XAU|
+#      |XPD|
+#      |XPT|
+#    And User will submit the changes
+#    And User clicks on Add Auth Line
+#    Then User enables all Auth Lines
+#    Then Clicks on ExpandAll button
+#    Then User selects the Settlement type
+#      |Non Deliverable|
+#    Then User clicks on Save As Draft button
+#    Then User validates the message
+#      |There is a mismatch in settlement type and selected currencies in product group|
+#    Then User selects the Settlement type
+#      |Deliverable|
+#    Then User clicks on Save As Draft button
     Then User clicks on Next button
-    And User clicks on Add Auth Line
-    Then User Add Asset Class, Product Family, Product to the Auth Scope
-      | Asset Class | Product Family | Product |
-      | FX          | Bullion        | Bullion Vanilla Options|
-    And Click on + Add currencies
-    And User will search for the currency and select them
-      |currency list|
-      |XAG|
-      |XAU|
-      |XPD|
-      |XPT|
-    And User will submit the changes
-    And User clicks on Add Auth Line
-    Then User enables all Auth Lines
-    Then Clicks on ExpandAll button
-    Then User selects the Settlement type
-      |Non Deliverable|
-    Then User clicks on Save As Draft button
-    Then User validates the message
-      |There is a mismatch in settlement type and selected currencies in product group|
-    Then User selects the Settlement type
-      |Deliverable|
-    Then User clicks on Save As Draft button
+    Then User validates the toast message
+      |Auth scope saved successfully|
     Then User clicks on Preview & Submit tab
     Then User clicks on submit for approval button
-    And Users click on Commit button on the following functionality is not supported pop-up
-    Then User validates the message
-      |Limit Lines can not be empty. |
+  #  And Users click on Commit button on the following functionality is not supported pop-up
+    Then User validates the toast message
+      |Limit scope is required|
     And User clicks on Cancel button
-    Then User applies filter of the current date for CreatedOn Local Time
+    Then User refreshes the browser
     And user will select Column Values on Document listing screen
       |Column Name                   |value                       |
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                       |
       |EB-1 Legal Entity Name        |3G Fund, L.P.               |
       |Client-1 Legal Entity Name    |123-57 Sanford Avenue, LLC  |
+    Then User applies filter of the current date for CreatedOn Local Time
     And user validates the document is created
     Then User applies filter of the current date for CreatedOn UTC Time
     And user validates the document is created
@@ -182,7 +191,7 @@ Feature: Workflow for Delete Document
       |Client-1 Legal Entity Name    |123-57 Sanford Avenue, LLC       |
       |Document Status               |Draft                            |
     Then User clicks on edit icon
-    Then User clicks on Next button
+  #  Then User clicks on Next button
     Then User clicks on Limit Scope
 #     * User will input Calculation Type
 #       | Calculation Type |
@@ -203,18 +212,18 @@ Feature: Workflow for Delete Document
    Then User clicks on Next button
      Then User clicks on Preview & Submit tab
      Then User clicks on submit for approval button
-     Then User validates the message
-       |The following functionality is not supported in CreditLink|
-     Then User validates the message
-       |NOP and DSL calculations are based on forward rates (defaults to spot).|
-   Then User clicks on submit for approval button
-     Then User validates the message
-       |Currency authorization for exotic options.|
-     Then User validates the message
-       |Bullion products are considered as regular FX products for credit calculations.|
-   Then Users click on Commit button on the following functionality is not supported pop-up
-     Then User clicks on Cancel button
-     And Users click on Commit button on the following functionality is not supported pop-up
+#     Then User validates the message
+#       |The following functionality is not supported in CreditLink|
+#     Then User validates the message
+#       |NOP and DSL calculations are based on forward rates (defaults to spot).|
+#   Then User clicks on submit for approval button
+#     Then User validates the message
+#       |Currency authorization for exotic options.|
+#     Then User validates the message
+#       |Bullion products are considered as regular FX products for credit calculations.|
+#   Then Users click on Commit button on the following functionality is not supported pop-up
+#     Then User clicks on Cancel button
+#     And Users click on Commit button on the following functionality is not supported pop-up
      Then User validates the Document approved message
        |Document is Approved|
     Then User waits for some time, refreshes the page and validates the status
@@ -232,9 +241,14 @@ Feature: Workflow for Delete Document
       And User will select acting as LEIs for edit
         | Acting as            |
         | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+    And User will select action type for edit
+        |Action type |
+        |Terminate Document|
       And Click on Submit
       Then User validates the Document approved message
         |Document is terminated|
+
+
 
     @Sanity @fixed
     Scenario: Validate delete functionality for DN

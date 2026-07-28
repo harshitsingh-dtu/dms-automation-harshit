@@ -31,4 +31,4 @@ Feature: Validate Columns and filters on Dashboards
     And User Validates the columns are displayed on Dashboard
       |Column Name        |
       |DNM MA ID          |
-      |DNM MA Main ID     |
+      |DNM MA main ID     |
