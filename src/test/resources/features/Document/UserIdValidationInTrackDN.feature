@@ -19,6 +19,10 @@ Feature: To Validate the User Ids present in the track for DN
     And user will click on Submit button of confirmation pop-up
 
   Scenario: Creating a DF for further use
+    Given User resets DF document
+      | docTypeId | 7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
+      | pbLeiId   | 254900SLCV8KI86BHL86                 |
+      | ebLeiId   | 724500Q59D1FS2E4PI53                 |
     Given User is on Document Framework Page
     And Click on create New Document Framework button
     Then User select acting as
@@ -77,6 +81,11 @@ Feature: To Validate the User Ids present in the track for DN
 
   @TC-07
   Scenario: To Validate No approval workflow message
+        Given User resets DN document
+      | docTypeId   | 2bf00cd5-9056-41a1-a44d-5eb7a555010d |
+      | pbLeiId     | 254900SLCV8KI86BHL86                 |
+      | ebLeiId     | 724500Q59D1FS2E4PI53                 |
+      | clientLeiId | 6SHGI4ZSSLCXXQSBB395                 |
     Given User will go to Document screen
     Then User will click on Create new document
     Then User select document type,acting as
@@ -120,7 +129,7 @@ Feature: To Validate the User Ids present in the track for DN
       | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
       | EB-1 Legal Entity Name     | Koudenburg B.V.                       |
       | Client-1 Legal Entity Name | CITIGROUP INC.                        |
-      | Document Status            | In-approval                           |
+      | Document status           | In-approval                           |
     And Clicks on Approve Button for approval Group
     And User will select approval group for approval
       | Approval Group   |

@@ -8,15 +8,15 @@ Feature: Validate Columns and filters on Dashboards
     When User clicks on Column Selection button
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
       | Column Name        |
-      | DNM EDN Id         |
-      | DNM EDN Main Id    |
+      |DNM EDN ID         |
+      |DNM EDN main ID    |
     And User will click on the Add Edit query button
     And User will be redirected to Add Edit query screen
     And User clicks on Add query block
-    And User performs multiple Add query block
+    And User performs multiple Add query block for DN
       |field           |operator|value |condition|
-      |DNM EDN Id      |=       |123   |AND      |
-      |DNM EDN Main Id |=       |567   |null     |
+      |DNM EDN ID      |=       |123   |AND      |
+      |DNM EDN main ID |=       |567   |null     |
     Then User clicks on Apply
     And User validates no record found
 
@@ -27,7 +27,7 @@ Feature: Validate Columns and filters on Dashboards
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
       |Column Name        |
       |DNM MA ID          |
-      |DNM MA Main ID     |
+      |DNM MA main ID     |
     And User Validates the columns are displayed on Dashboard
       |Column Name        |
       |DNM MA ID          |

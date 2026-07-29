@@ -262,7 +262,7 @@ public class QueryBuilderPageObject extends PageObject {
             AddEdit_Documentoperator.waitUntilVisible();
             WebElementFacade operatorInput = find(By.xpath("//div[@class='query-builder-rule'][" + block + "]//input[@placeholder='Operators']"));
             withAction().moveToElement(operatorInput).click().sendKeys(row.get("operator")).pause(Duration.ofSeconds(1)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
-            if (row.get("field").contains("Id")) {
+            if (row.get("field").toUpperCase().contains("ID")) {
                 WebElementFacade valueInput = find(By.xpath("//div[@class='query-builder-rule'][" + block + "]//div[3]//input"));
                 withAction().moveToElement(valueInput).click().sendKeys(row.get("value")).pause(Duration.ofSeconds(1)).build().perform();
             } else {
@@ -303,8 +303,9 @@ public class QueryBuilderPageObject extends PageObject {
             AddEdit_Documentoperator.waitUntilVisible();
             withAction().moveToElement(find(By.xpath("//div[@class='query-builder-rule']["+block+"]//input[@placeholder='Operators']"))).click().sendKeys(row.get("operator")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
 
-            if (row.get("field").contains("Id")){
-                withAction().moveToElement(find(By.xpath("//div[@class='query-builder-rule']["+block+"]//div[3]//input"))).click().sendKeys(row.get("value")).pause(Duration.ofSeconds(2)).build().perform();
+            if (row.get("field").toUpperCase().contains("ID")) {
+                WebElementFacade valueInput = find(By.xpath("//div[@class='query-builder-rule'][" + block + "]//div[3]//input"));
+                withAction().moveToElement(valueInput).click().sendKeys(row.get("value")).pause(Duration.ofSeconds(2)).build().perform();
             }
             else
             {
