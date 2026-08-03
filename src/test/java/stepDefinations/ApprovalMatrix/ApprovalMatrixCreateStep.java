@@ -74,7 +74,6 @@ public class ApprovalMatrixCreateStep extends PageObject {
     }
     @And("User clicks on the delete icon for sequence column {string}")
     public void userClicksOnDeleteIconForSequenceColumn(String sequenceId) {
-        // Replace 'queryBuilderColumnsPageObject' with whichever page object you are currently using for this screen
         approvalMatrixCreatePageObject.deleteSequenceColumn(sequenceId);
     }
     @And("User clicks on the Confirm button on the popup")

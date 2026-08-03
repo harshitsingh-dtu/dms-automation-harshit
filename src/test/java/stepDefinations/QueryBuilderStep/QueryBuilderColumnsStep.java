@@ -81,25 +81,14 @@ public class QueryBuilderColumnsStep extends PageObject {
     public void user_validates_theColumn_on_Dashboard(DataTable table){
         queryBuilderColumnsPageObject.user_Validates_the_columns_are_displayed_on_Dashboard(table);
     }
-//    @And("User validates DN Documents are displayed")
-//    public void validate_filter_result(){
-//        withAction().pause(Duration.ofSeconds(3)).build().perform();
-//       Assert.assertTrue(queryBuilderColumnsPageObject.getFilterResults().getText().equalsIgnoreCase("DN"));
-//    }
 
     @And("User validates DN Documents are displayed")
     public void validate_filter_result() {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         WebElementFacade resultElement = queryBuilderColumnsPageObject.getFilterResults();
-
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", resultElement);
         withAction().pause(Duration.ofMillis(500)).build().perform();
-
         String actualText = resultElement.getAttribute("textContent").trim();
-
-        // ADD THIS LINE to force it to print to your console every time!
-        System.out.println("==== DEBUG: The text grabbed from the DOM is: '" + actualText + "' ====");
-
         Assert.assertTrue("Expected text to be 'DN' but found: '" + actualText + "'",
                 actualText.equalsIgnoreCase("DN"));
     }

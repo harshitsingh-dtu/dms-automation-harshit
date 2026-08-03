@@ -76,11 +76,6 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
     private WebElementFacade Confirm_button;
     @FindBy(xpath = "//button[normalize-space()='+ Add Parallel Column']")
     private WebElementFacade AddNewColumnButton;
-    // Sibling to AddNewColumnButton: same button, different label depending on the
-    // Parallel/Sequential toggle above the table. The earlier @id-based locator was an
-    // unconfirmed guess and did not resolve (NoSuchElementException); switched to exact text
-    // match, mirroring AddNewColumnButton's own proven-working convention, and confirmed
-    // against the actual rendered button text "+ Add Sequence Column".
     @FindBy(xpath = "//button[normalize-space()='+ Add Sequence Column']")
     private WebElementFacade AddSequenceColumnButton;
 
