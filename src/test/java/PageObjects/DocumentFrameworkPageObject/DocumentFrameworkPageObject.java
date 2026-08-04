@@ -71,7 +71,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     @FindBy(xpath = "//div[@class='flex align-center justify-center pointer sidebar-icon']")
     private WebElementFacade menu_btn;
 
-    @FindBy(xpath = "//*[text()='Associated Doc Count']")
+    @FindBy(xpath = "//*[text()='Associated doc count']")
     private WebElementFacade DF_AssociatedDocCount;
     @FindBy(xpath = "//button[@class='link document-count']")
     private WebElementFacade DF_AssociatedDocCountLink;

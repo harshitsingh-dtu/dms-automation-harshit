@@ -44,7 +44,7 @@ public class CurrencygroupPageObject extends PageObject {
     @FindBy(xpath = "//div[@class='content-header']//p")
     private WebElementFacade currencyPairgrp_text;
 
-    @FindBy(xpath = "//button[text()='Currencies-pair group']")
+    @FindBy(xpath = "//button[text()='Currencies-pair groups']")
     private WebElementFacade currencyPairgrp_tab;
 
     @FindBy(xpath = "//input[@placeholder='Search by currencies group name']")
