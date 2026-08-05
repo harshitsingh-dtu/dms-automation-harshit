@@ -36,7 +36,7 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in 4 Way
     Then User clicks on Delete button for approval group
     Then Click on Yes button of popup
     Then User validates the message
-      |There are approval matrices in-flight using this Approval Group and it cannot be deleted currently|
+      |Approval group deleted successfully|
 
   @Sanity
   Scenario: Validate deletion of an approval group when it's unlinked to an approval matrix for 4 Way

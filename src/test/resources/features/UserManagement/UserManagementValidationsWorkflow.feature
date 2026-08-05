@@ -153,7 +153,7 @@ Feature: User Management validation workflows for listing screen
     Given User is on the User onboarding screen
     When User will search for the User
       |User|
-      |hsbc.test1@testsso.osttra.com|
+      |surbhi.singh2@osttra.com|
     Then User should be able to change the status using toggle button
     And User validates the message
       |User Status updated to in-active |

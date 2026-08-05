@@ -391,9 +391,11 @@ public class OrgManagementPageObject extends PageObject {
     }
 
     public void validateLeiIsOnlineForPB(String leiName) {
+        String upperLei = leiName.trim().toUpperCase();
         WebElementFacade pbSwitch = find(By.xpath(
-                "//tr[td[normalize-space()='" + leiName + "']]" +
-                        "/td[4]//input[@type='checkbox']"));
+                "//tr[td[translate(normalize-space(.), " +
+                        "'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')='" + upperLei + "']]" +
+                        "//td[contains(@data-testid,'PBStatus')]//input[@type='checkbox']"));
         pbSwitch.shouldBePresent();
         assertThat(pbSwitch.isSelected())
                 .as("PB org type should be Online for LEI: " + leiName)
