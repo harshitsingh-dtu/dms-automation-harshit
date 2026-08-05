@@ -138,7 +138,7 @@ public class ApprovalgroupPageObject extends PageObject {
     private WebElementFacade deleteConfirmationMessage;
     @FindBy(xpath = "//div[@class='title' and text()='Approval groups']")
     private WebElementFacade approvalGroupHeading;
-    @FindBy(xpath = "//div[contains(text(),'There are approval matrices in-flight using this Approval Group and it cannot be deleted currently.')]")
+    @FindBy(xpath = "//div[contains(text(),'There are approval matrices in-flight using this Approval Group and it cannot be deleted currently')]")
     private WebElementFacade approvalGroupDeletionWarning;
     @FindBy(xpath = "//div[normalize-space()='Groups & template']")
     private WebElementFacade groupsTemplate_btn;
