@@ -350,6 +350,7 @@ public class CurrencygroupUpdatePageObject extends PageObject {
 
     public void selectAndValidateDeliverableCurrencies(List<String> currencyList) {
         for (String currency : currencyList) {
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             searchSelectCurrency.waitUntilVisible();
             searchSelectCurrency.clear();
             searchSelectCurrency.type(currency);

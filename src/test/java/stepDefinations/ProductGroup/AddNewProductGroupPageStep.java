@@ -109,6 +109,7 @@ public class AddNewProductGroupPageStep extends PageObject {
 
     @Then("User Validates Other lines should be greyed out")
     public void auth_disabled_lines(DataTable table) {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         productGroupAddNewPageObject.clickAddNewProductGroup_AddAssetClass(table);
         productGroupAddNewPageObject.clickAddNewProductGroup_AddProductFamily(table);
         productGroupAddNewPageObject.Validate_Product_disabled(table);

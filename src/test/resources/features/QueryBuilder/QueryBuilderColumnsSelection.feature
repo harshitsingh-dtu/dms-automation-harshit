@@ -37,5 +37,5 @@ Scenario: User is able to validate the Column Selection in Query Builder
     And user will select Column Values on Document listing screen
       |Column Name            |value               |
       |Document Type          |DN                  |
-      |EB-1 Legal Entity Name |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
+      |EB-1 Legal Entity Name |3G Fund, L.P.|
     Then User validates DN Documents are displayed

@@ -6,10 +6,10 @@ Feature: Organization Management Functionality
   Scenario: User is able to change online to lite
     Given User is on the organization update screen
       | listing screen search lei |
-      | BNP PARIBAS               |
+      |GLOBAL YIELD               |
     When User searches for the LEI in the search bar
       | update screen search lei |
-      | BNP PARIBAS              |
+      |GLOBAL YIELD              |
     Then User is able to change the status of org type from online to lite
       | Org type |
       | PB       |
@@ -18,10 +18,10 @@ Feature: Organization Management Functionality
   Scenario: User is able to change lite to online
     Given User is on the organization update screen
       | listing screen search lei |
-      | BNP PARIBAS               |
+      |GLOBAL YIELD               |
     When User searches for the LEI in the search bar
       | update screen search lei |
-      | BNP PARIBAS              |
+      |GLOBAL YIELD              |
     Then User is able to change the status of org type from lite to online
       | Org type |
       | PB       |

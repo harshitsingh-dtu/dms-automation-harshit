@@ -8,6 +8,7 @@ import io.cucumber.java.en.When;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
 import org.junit.Assert;
+import org.openqa.selenium.JavascriptExecutor;
 
 import java.time.Duration;
 

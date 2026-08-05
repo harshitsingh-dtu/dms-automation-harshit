@@ -53,6 +53,8 @@ public class ApprovalMatrixCreatePageObject extends PageObject {
     private WebElementFacade matrix_already_exists;
     @FindBy(xpath = "//button[contains(., '+ Add Parallel Column')]")
     private WebElementFacade add_parallel_column;
+    @FindBy(xpath = "//div[@role='dialog']//button[normalize-space()='Confirm']")
+    private WebElementFacade confirmPopupBtn;
 
 
     public void checkiforganizationfilter_and_type(DataTable organizationfilter){
@@ -153,4 +155,35 @@ public class ApprovalMatrixCreatePageObject extends PageObject {
             Assert.fail("Could not remove the approval group value from the matrix.");
         }
     }
+    public void deleteSequenceColumn(String sequenceId) {
+        String dynamicXpath = "//*[@data-testid='delete-column-icon-" + sequenceId + "']";
+        WebElementFacade deleteIcon = find(By.xpath(dynamicXpath));
+        deleteIcon.withTimeoutOf(Duration.ofSeconds(10)).waitUntilPresent();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });", deleteIcon);
+        withAction().pause(Duration.ofMillis(500)).build().perform();
+
+        try {
+            deleteIcon.waitUntilClickable().click();
+            log.info("Successfully clicked delete icon for: {}", sequenceId);
+        } catch (Exception e) {
+            log.warn("Standard click intercepted for {}, falling back to JS Click...", sequenceId);
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", deleteIcon);
+        }
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+
+    public void clickConfirmOnPopup() {
+        try {
+            confirmPopupBtn.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible().waitUntilClickable();
+            confirmPopupBtn.click();
+            log.info("Successfully clicked the Confirm button on the popup.");
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+        } catch (Exception e) {
+            log.warn("Standard click failed on Confirm button, attempting JS click. Error: {}", e.getMessage());
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", confirmPopupBtn);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }
+    }
+
 }

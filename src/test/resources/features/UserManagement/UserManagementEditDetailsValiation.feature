@@ -4,11 +4,11 @@ Feature: Validation of User Management Edit Details Screen Elements
 
   Scenario: User Information should be visible on the Edit screen
     Given User is on User Management Edit Details screen
-      |users                     |
-      |hsbc.test1@testsso.osttra.com  |
+      |users                    |
+      |surbhi.singh2@osttra.com|
     Then User will see all the information
       | Field              | Value                      |
-      | Dummy Automation | hsbc.test1@testsso.osttra.com   |
+      | Dummy Automation | hsbc.test1@testsso.osttra.com|
 
   Scenario: Verify Edit button of User management service
     Given User is on the User onboarding screen
@@ -31,13 +31,13 @@ Feature: Validation of User Management Edit Details Screen Elements
   Scenario: verify active button on user service Edit screen
     Given User is on User Management Edit Details screen
       |users|
-      |jack.jeffreys.1@osttra.com |
+      |automation.user1@yopmail.com |
     Then User can see Active in Active toggle button
 
   Scenario: User should be able to see all the LEI's
     Given User is on User Management Edit Details screen
       |users|
-      |jack.jeffreys.1@osttra.com |
+      |automation.user1@yopmail.com |
     When User will search lei on the screen Org LEI
       |Org LEI|
       |CITIGROUP INC.|
@@ -50,7 +50,7 @@ Feature: Validation of User Management Edit Details Screen Elements
     Given User is on the User onboarding screen
     When User will search for the User
       | User        |
-      |jack.jeffreys.1@osttra.com |
+      |automation.user1@yopmail.com|
     And User will reach on the Edit Details screen
     Then User will perform role mapping,Doc type,LEI,Org type actions
       |role mapping|Doc Type|LEI|Org type|
@@ -61,7 +61,7 @@ Feature: Validation of User Management Edit Details Screen Elements
     Given User is on the User onboarding screen
     And User will search for the User
       | User       |
-      |jack.jeffreys.1@osttra.com |
+      |automation.user1@yopmail.com|
     And User will reach on the Edit Details screen
     Then User is able to see role mapping dropdown
     And User is able to assign a role
@@ -76,7 +76,7 @@ Feature: Validation of User Management Edit Details Screen Elements
     Given User is on the User onboarding screen
     And User will search for the User
       | User       |
-      | jack.jeffreys.1@osttra.com |
+      |automation.user1@yopmail.com|
     And User will reach on the Edit Details screen
     Then User is able to see role mapping dropdown
     And User is able to assign a role
@@ -88,7 +88,7 @@ Feature: Validation of User Management Edit Details Screen Elements
       |OSTTRA INDIA SERVICES PRIVATE LIMITED  | Active | 4W Org View Only |
     And User will search for the User
       | User       |
-      |jack.jeffreys.1@osttra.com|
+      |automation.user1@yopmail.com|
     And User will reach on the Edit Details screen
     Then User is able to see role mapping dropdown
     And User is able to remove a role
@@ -101,7 +101,7 @@ Feature: Validation of User Management Edit Details Screen Elements
     Given User is on the User onboarding screen
     And User will search for the User
       |User|
-      |jack.jeffreys.1@osttra.com |
+      |automation.user1@yopmail.com|
     And User will reach on the Edit Details screen
     Then User checks LEIs,Doc Type and Orgtype dropdowns
     And User is able to select Doc type from Doc type dropdown

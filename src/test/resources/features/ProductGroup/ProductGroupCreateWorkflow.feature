@@ -39,11 +39,16 @@ Feature: Workflow for Creating New Product Group
       | Organisation Name |
       | All               |
     And Click on Submit
-    And verifies the Authline Mandatory notification pop up
+    Then User validates the toast message
+      |At least one product line is required|
+    #And verifies the Authline Mandatory notification pop up
 
   @TC-2702 @TC-2712 @TC=6255 @TC=6261
   Scenario:Validate only Line Deletion  on Update Action
     Given User is on the Dashboard page and navigate to Product Group
+    Then User deletes the following Product group if it exists
+      | Product group |
+      | Automation_03 |
     When User clicks on Create Product Group
     Given User enters the Product Group details
       | Product Group Name | Organisation Name | Asset Class | Product Family | Product         |
@@ -64,6 +69,9 @@ Feature: Workflow for Creating New Product Group
   @TC-2702 @TC-2712 @TC=6255 @TC=6261
   Scenario Outline:Validate Line Deletion on Update Action
     Given User is on the Dashboard page and navigate to Product Group
+    Then User deletes the following Product group if it exists
+      | Product group |
+      | Automation_04 |
     When User clicks on Create Product Group
     Given User enters the Product Group details
       | Product Group Name | Organisation Name | Asset Class | Product Family | Product         |
@@ -97,10 +105,8 @@ Feature: Workflow for Creating New Product Group
       | <productGroupName> | All               | FX          | Cash           | Future  |
     Then Clicks on Submit Button
     Then User validates the Document approved message
-      | Duplicate Product Line. |
+      | Duplicate Product Line|
     Then User clicks on Cancel button
-
-
     Examples:
       | productGroupName |
       | Automation_06    |
@@ -115,9 +121,8 @@ Feature: Workflow for Creating New Product Group
     Then Copy the existing line
     Then User click on submit button
     Then User validates the Document approved message
-      | Duplicate Product Line. |
+      | Duplicate Product Line|
     Then User clicks on Cancel button
-
     Examples:
       | productGroupName |
       | Automation_07    |
@@ -125,6 +130,9 @@ Feature: Workflow for Creating New Product Group
   @TC-6681
   Scenario Outline: To Validate duplicate product line in product group Using Copy while updating
     Given User is on the Dashboard page and navigate to Product Group
+    Then User deletes the following Product group if it exists
+      | Product group |
+      | Automation_08 |
     When User clicks on Create Product Group
     Given User enters the Product Group details
       | Product Group Name | Organisation Name | Asset Class | Product Family | Product |
@@ -137,7 +145,7 @@ Feature: Workflow for Creating New Product Group
     Then Copy the existing line
     Then User click on submit button
     Then User validates the Document approved message
-      | Duplicate Product Line. |
+      | Duplicate Product Line|
     Then User clicks on Cancel button
     Then User deletes the following Product group and validate the success
       | Product group      |
@@ -149,6 +157,9 @@ Feature: Workflow for Creating New Product Group
   @TC-6710
   Scenario Outline: To Validate updating a product group
     Given User is on the Dashboard page and navigate to Product Group
+    Then User deletes the following Product group if it exists
+      | Product group |
+      | Automation_09 |
     When User clicks on Create Product Group
     Given User enters the Product Group details
       | Product Group Name | Organisation Name | Asset Class | Product Family | Product |

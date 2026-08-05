@@ -43,7 +43,7 @@ public class DocumentPageObject extends PageObject {
     @FindBy(xpath = "//*[@data-testid='doclist-title']")
     private WebElementFacade document_text;
 
-    @FindBy(xpath = "//button[@class = 'link']")//button[@class = 'link']
+    @FindBy(xpath = "//button[contains(@class,'link')]")//button[@class = 'link']
     private WebElementFacade DN_Document;  //*[contains(text(),'DN-')]
     @FindBy(xpath = "//*[contains(text(),'4W-')]")
     private WebElementFacade Way_Document;
@@ -72,7 +72,7 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade filter_documenttype;
     @FindBy(xpath = "//tr/th[@data-testid='doc-table-th-initiator' or text()='Initiator']//input")
     private WebElementFacade filter_documentinitiator;
-    @FindBy(xpath = "//tr/th[@data-testid='doc-table-th-documentStatus' or text()='Document status']//input")
+    @FindBy(xpath = "//tr/th[@data-testid='doc-table-th-status' or descendant::span[contains(text(),'Document status')]]//input")
     private WebElementFacade filter_document_status;
     @FindBy(xpath = "//tr/th[@data-testid='doc-table-th-documentAction' or text()='Document action']//input")
     private WebElementFacade filter_documentactions;
@@ -106,7 +106,7 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade documentcompare_btn;
     @FindBy(xpath = "//button//img[@alt='Terminate']")
     private WebElementFacade documentterminate_btn;
-    @FindBy(xpath = "//button//img[@alt='Download']")
+    @FindBy(xpath = "//button[@data-testid='download-btn']")
     private WebElementFacade documentdownload_btn;
     @FindBy(xpath = "//button[@aria-label='Delete']//img[@alt='Delete']")
     private List<WebElementFacade> Documentdelete_btn;

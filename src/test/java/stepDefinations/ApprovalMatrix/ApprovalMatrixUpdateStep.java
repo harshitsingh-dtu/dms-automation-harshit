@@ -67,6 +67,11 @@ public class ApprovalMatrixUpdateStep extends PageObject {
         approvalMatrixUpdatePageObject.DocumentActionandapprovalgroup(table);
     }
 
+    @Then("user ensures {string} column is added in Approval Matrix")
+    public void user_ensures_sequence_column_is_added(String sequenceLabel){
+        approvalMatrixUpdatePageObject.ensureSequenceColumnExists(sequenceLabel);
+    }
+
     @Then("user will select document action and approval groups on DF")
     public void user_will_select_document_action_and_approval_groups_on_DF(DataTable table){
         approvalMatrixUpdatePageObject.DocumentActionandapprovalgroupUpdate(table);
@@ -90,6 +95,7 @@ public class ApprovalMatrixUpdateStep extends PageObject {
 
     @And("user will click on Submit button of confirmation pop-up")
     public void confirmation_Submit_popUp() {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         evaluateJavascript("arguments[0].click();", approvalMatrixUpdatePageObject.getConfirmation_submit_btn());
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }

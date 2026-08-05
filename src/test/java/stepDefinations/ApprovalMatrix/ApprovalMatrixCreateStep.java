@@ -72,6 +72,15 @@ public class ApprovalMatrixCreateStep extends PageObject {
     public void user_will_search_for_the_approval_group_to_be_removed_from_approval_matrix_and_remove_it(DataTable table) {
         approvalMatrixCreatePageObject.remove_approval_group(table);
     }
+    @And("User clicks on the delete icon for sequence column {string}")
+    public void userClicksOnDeleteIconForSequenceColumn(String sequenceId) {
+        approvalMatrixCreatePageObject.deleteSequenceColumn(sequenceId);
+    }
+    @And("User clicks on the Confirm button on the popup")
+    public void userClicksConfirmButtonOnPopup() {
+        approvalMatrixCreatePageObject.clickConfirmOnPopup();
+    }
+
     @Then("^User validates the Approval matrix already exists message$")
     public void approval_matrix_already_exists() {
     Assert.assertTrue(approvalMatrixCreatePageObject.getMatrix_already_exists().waitUntilVisible().isDisplayed());

@@ -293,7 +293,7 @@ Scenario: Validate the Multi User Update for Approval Group
         |Automation_MR_AG_test  |
     Then User will click on Submit Button
     And user will click on Confirm button of confirmation pop-up
-    Then User validates the message
+    Then User validates the toast message
         |Group name updated successfully|
     Then User searches for Approval group name in the search bar and validates
         |group name            |

@@ -44,12 +44,13 @@ public class CurrencygroupPageObject extends PageObject {
     @FindBy(xpath = "//div[@class='content-header']//p")
     private WebElementFacade currencyPairgrp_text;
 
-    @FindBy(xpath = "//button[text()='Currencies-pair group']")
+    @FindBy(xpath = "//button[text()='Currencies-pair groups']")
     private WebElementFacade currencyPairgrp_tab;
 
     @FindBy(xpath = "//input[@placeholder='Search by currencies group name']")
     private WebElementFacade search;
-
+    @FindBy(xpath = "//input[@placeholder='Search by currencies-pair group name']")
+    private WebElementFacade currenciespairsearch;
     @FindBy(xpath = "(//button[text()='Update'])")//button[text()='Update']
     private WebElementFacade update_btn;//button[text()='Update'][1]
 
@@ -151,10 +152,10 @@ public class CurrencygroupPageObject extends PageObject {
             currencyPairgrp_tab.waitUntilClickable();
             currencyPairgrp_tab.click();
             currencyPairgrp_text.waitUntilVisible();
-            Assert.assertEquals("Currencies-pair group", currencyPairgrp_text.getText().trim());
+            Assert.assertEquals("Currencies-pair groups", currencyPairgrp_text.getText().trim());
             withAction().pause(Duration.ofSeconds(4)).build().perform();
         } catch (Exception e) {
-            log.error("Not able to check whether on the currency-pair group screen");
+            log.error("Not able to check whether on the currency-pair groups screen");
             getDriver().close();
         }
 
@@ -190,8 +191,8 @@ public class CurrencygroupPageObject extends PageObject {
 
     public void searchCurrencyPairgroup(List<String> name) {
 
-        search.waitUntilVisible();
-        search.type(name.get(1)).waitUntilVisible();
+        currenciespairsearch.waitUntilVisible();
+        currenciespairsearch.type(name.get(1)).waitUntilVisible();
         withAction().pause(Duration.ofSeconds(10)).build().perform();
     }
 
@@ -211,6 +212,9 @@ public class CurrencygroupPageObject extends PageObject {
 
     public void checkifSearchBar() {
         Assert.assertTrue(SearchBar.isVisible());
+    }
+    public void checkifCurrencies_pair_group_SearchBar() {
+        Assert.assertTrue(currenciespairsearch.isVisible());
     }
 
     public void checkifcolumns() {

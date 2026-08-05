@@ -130,6 +130,8 @@ public class DocumentSingleEditStep extends PageObject {
 
     @Then("^user validates the document is created")
     public void documentexists()  {
+        ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentPageObject.getDN_Document());
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(documentPageObject.getDN_Document().isPresent());
     }
     @Then("^User refreshes the document screen$")

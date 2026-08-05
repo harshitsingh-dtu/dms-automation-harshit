@@ -125,6 +125,7 @@ public class UserManagementWorkflowStep extends PageObject {
 
     @And("User will search for the User")
     public void user_will_search_for_the_user(List<String> users){
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         userManagementPageObject.searchUser(users);
 
     }

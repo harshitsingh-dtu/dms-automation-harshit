@@ -5,6 +5,11 @@ Feature: Validate SelectAll functionality for authorisation scope in DF/DN/4Way 
 
 @DMGS-6336 @TC_01 @TC_04 @TC_12
 Scenario: Verify select all is available in Product Family options for LimitScope for a DF
+  Scenario: Reset DF document
+    Given User resets DF document
+      | docTypeId |7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
+      | pbLeiId   |254900SLCV8KI86BHL86                 |
+      | ebLeiId   |5299000GMGMY4R9QB553                 |
   Given User is on Document Framework Page
   Then User creates a document framework through API
     |Payload path|

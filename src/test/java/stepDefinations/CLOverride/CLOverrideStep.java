@@ -177,4 +177,10 @@ public class CLOverrideStep extends PageObject {
         Assert.assertTrue("One or more required roles were not found on the profile screen!",
                 CLOverridePageObject.verifyRequiredRoles(requiredRoles));
     }
+
+    @When("^user clears the PB override text if present$")
+    public void user_clears_the_pb_override_text_if_present() {
+        CLOverridePageObject.clearPBOverrideIfPresent();
+    }
+
 }

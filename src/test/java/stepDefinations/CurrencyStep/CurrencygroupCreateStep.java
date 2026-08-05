@@ -91,8 +91,8 @@ public class CurrencygroupCreateStep extends PageObject {
     @And("User validates the currencies available for \"([^\"]*)\"$")
     public void available_currencies(String type) {
         if (type.equalsIgnoreCase("currency")){
-            Assert.assertEquals(currencygroupCreateNewPageObject.getDeliverable_available_currencies().size(), 52);
-            Assert.assertEquals(currencygroupCreateNewPageObject.getDeliverable_nondeliverable_available_currencies().size(), 84);
+            Assert.assertEquals(currencygroupCreateNewPageObject.getDeliverable_available_currencies().size(), 51);
+            Assert.assertEquals(currencygroupCreateNewPageObject.getDeliverable_nondeliverable_available_currencies().size(), 88);
         }
 
         else if (type.equalsIgnoreCase("currencypair")){

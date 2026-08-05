@@ -806,6 +806,11 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.clickEditProductFamily(table);
     }
 
+    @Then("User clicks on Limit Scope edit icon 4way")
+    public void user_clicks_on_limit_scope_edit_icon_4way(DataTable table) {
+        documentCreateNewPageObject.editLimitScopeProductFamily(table);
+    }
+
     @Then("User edit the Product family 4way")
     public void user_will_edit_product_family_4way(DataTable table) {
         documentCreateNewPageObject.editProductFamily4Way(table);
@@ -836,11 +841,13 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User click on save icon for limit line for DF")
     public void click_On_Save_IconDF() {
+        documentCreateNewPageObject.startContinuousToastInterceptor();
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentCreateNewPageObject.getSave_IconDF());
         documentCreateNewPageObject.getSave_IconDF().click();
     }
     @Then("User click on save icon for limit line for 4way")
     public void click_On_Save_Icon_4way() {
+        documentCreateNewPageObject.startContinuousToastInterceptor();
         WebElement saveBtn = getDriver().findElement(By.xpath("//button[@aria-label='Save']"));
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", saveBtn);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
@@ -903,6 +910,7 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User clicks on submit for approval button")
     public void submit_for_approval() {
+        documentCreateNewPageObject.startContinuousToastInterceptor();
         documentCreateNewPageObject.getSubmitForApprovalButton().waitUntilClickable();
         documentCreateNewPageObject.getSubmitForApprovalButton().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
@@ -1656,6 +1664,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @And("Click on Approve button of popup")
     public void clickOnApproveButtonOfPopup() {
+        documentCreateNewPageObject.startContinuousToastInterceptor();
         documentCreateNewPageObject.getApproveButton().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
