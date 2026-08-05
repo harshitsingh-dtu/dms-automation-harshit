@@ -177,6 +177,7 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
     @When("User searches for the currency pair group")
     public void user_searches_for_the_currency_pair_group(List<String> name){
         currencygroupPageObject.searchCurrencyPairgroup(name);
+
     }
 
     @Then("User will search for the currency pair and select them")

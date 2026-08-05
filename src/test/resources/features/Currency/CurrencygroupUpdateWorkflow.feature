@@ -83,6 +83,7 @@ Feature: Workflow of Currency group update screen
     When User searches for the currency pair group
       |group name|
       |Automation_Test_CurrPair_01 |
+  Then User waits for 2 seconds
     And User clicks on the update button for Currency
     Then User will search for the currency pair and select them
       |currency list|

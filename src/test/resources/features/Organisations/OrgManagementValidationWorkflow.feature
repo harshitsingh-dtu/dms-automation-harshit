@@ -81,7 +81,7 @@ Feature: Workflow of Organization Management Validation
     Given User will reach the Organization section
     Then User searches the Organisation
       | search_orgname |
-      | BNP PARIBAS    |
+      | GLOBAL YIELD    |
     And User is on the update screen
     And Set Doc type filter on Organisation update screen
       | doc type |
@@ -96,7 +96,7 @@ Feature: Workflow of Organization Management Validation
     Given User will reach the Organization section
     When User searches the Organisation
       | search_orgname |
-      | BNP PARIBAS    |
+      | GLOBAL YIELD    |
     And User is on the update screen
     And Set Doc type filter on Organisation update screen
       | doc type |
@@ -113,7 +113,7 @@ Feature: Workflow of Organization Management Validation
       | Address |
     Then User searches the Organisation
       | search_orgname |
-      | BNP PARIBAS    |
+      | GLOBAL YIELD    |
     And User is on the update screen
     And Validate following field is not displayed
       | Field   |
@@ -125,7 +125,7 @@ Feature: Workflow of Organization Management Validation
     Given User will reach the Organization section
     When User searches the Organisation
       | search_orgname |
-      | BNP PARIBAS    |
+      | GLOBAL YIELD    |
     And User is on the update screen
     And Set <Documenttype> doc type in update organization
     Then Click on Org type Status for Bulk Update to <ChangeStatus>
@@ -150,7 +150,7 @@ Feature: Workflow of Organization Management Validation
     Given User will reach the Organization section
     When User searches the Organisation
       | search_orgname |
-      | BNP PARIBAS    |
+      | GLOBAL YIELD    |
     And User is on the update screen
     And Set <Documenttype> doc type in update organization
     And Search for random LEI on organisation update screen
