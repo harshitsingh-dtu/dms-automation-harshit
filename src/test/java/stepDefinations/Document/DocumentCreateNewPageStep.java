@@ -481,6 +481,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_Validates_PB_notes_data(String Notes) {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getPB_Notes_Preview());
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertEquals(documentCreateNewPageObject.getPB_Notes_Preview().getText(),Notes);
     }
     @Then("User validate Common notes data in preview")

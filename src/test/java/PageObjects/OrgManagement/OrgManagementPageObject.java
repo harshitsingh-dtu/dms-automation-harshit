@@ -140,7 +140,7 @@ public class OrgManagementPageObject extends PageObject {
 
     @FindBy(xpath = "/html/body/div[4]/div[3]/div/div[2]/button[2]")
     private WebElementFacade warningYes;
-    @FindBy(xpath = "//*[contains(text(),'DN Push Notification')]")
+    @FindBy(xpath = "//*[contains(translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'dn push notification')]")
     private WebElementFacade DNPushNotifications_OrgScreen;
     @FindBy(xpath = "//div[contains(@class,'enable-switch')]//label")
     private WebElementFacade DNPushNotifications_button;

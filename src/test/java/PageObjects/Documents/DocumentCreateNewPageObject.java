@@ -324,7 +324,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade PB_Notes;
     @FindBy(xpath = "//div[normalize-space(.)='Prime Broker']/../..//div[text()='Notes']/following-sibling::textarea[@placeholder = 'Enter notes (max. 1000 characters)']")
     private WebElementFacade PB_Notes_textarea;
-    @FindBy(xpath = "//div[normalize-space(.)='Prime Broker']/../..//div[text()='Notes']/following-sibling::textarea[@placeholder = 'Enter notes (max. 1000 characters)']")
+    @FindBy(xpath = "//div[@data-testid='gt-info-value-notes']")
     private WebElementFacade PB_Notes_Preview;
     @FindBy(xpath = "//div[normalize-space(.)='Client']/../..//div[text()='Notes']")
     private WebElementFacade Client_Notes;
@@ -334,7 +334,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade Common_Notes;
     @FindBy(xpath = "//div[@class='common-notes']//textarea")
     private WebElementFacade Common_Notes_Textarea;
-    @FindBy(xpath = "//b[text()='Notes']//..//div[@class='gt-field2']")
+    @FindBy(xpath = "//div[@data-testid='gt-notes-section-standard']//div[@data-testid='gt-info-value-info']")
     private WebElementFacade Common_Notes_data;
     @FindBy(xpath = "(//div[text()='Address'])[1]/following-sibling::input")
     private WebElementFacade Address_field_PB;
@@ -3254,8 +3254,13 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
     public void sortInDescendingOrder(String ColumnName) {
-        WebElement element = getDriver().findElement(By.xpath("//div[text()='"+ColumnName+"']//*[local-name()='path']"));
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",element);
+        String xpath = "//div[@class='sorting-head']" +
+                "[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')" +
+                "='" + ColumnName.toLowerCase() + "']";
+        WebElement element = new WebDriverWait(getDriver(), Duration.ofSeconds(10))
+                .until(ExpectedConditions.presenceOfElementLocated(By.xpath(xpath)));
+        getJavascriptExecutorFacade().executeScript(
+                "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         withAction().doubleClick(element).build().perform();
     }
