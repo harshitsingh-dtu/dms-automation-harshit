@@ -90,8 +90,8 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
         String group = data.get("approval groups");
 
         String storedGroupName = net.serenitybdd.core.Serenity.sessionVariableCalled("STORED_APPROVAL_GROUP_NAME");
-        if (storedGroupName != null && !storedGroupName.isEmpty()) {
-            if (group.equalsIgnoreCase("AUTO_GENERATED") || storedGroupName.startsWith(group)) {
+        if (storedGroupName != null && !storedGroupName.isEmpty() && group != null) {
+            if ("AUTO_GENERATED".equalsIgnoreCase(group) || storedGroupName.startsWith(group)) {
                 log.info("Using stored approval group name: " + storedGroupName);
                 group = storedGroupName;
             }
