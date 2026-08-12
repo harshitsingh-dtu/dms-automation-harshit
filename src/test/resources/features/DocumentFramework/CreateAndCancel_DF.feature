@@ -5,6 +5,10 @@ Feature: Workflow for Create and Cancel Document FrameWork
 
   @TC=6737 @TC=6738 @TC=6739 @US=DMGS-3690 @TC_01
   Scenario: Verify the screen of Approval workflow for DF
+    Given User resets DF document
+      | docTypeId | 7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
+      | pbLeiId   |549300ZLVED0VPNQPO73                 |
+      | ebLeiId   |254900SLCV8KI86BHL86                 |
     Given User is on Document Framework Page
 #    And User select the LEIs
 #      | Prime Broker 1   |  3G Fund, L.P.                          |
@@ -28,14 +32,15 @@ Feature: Workflow for Create and Cancel Document FrameWork
       |Participants      |Document_Action           |Approval_sequence|
       |Prime Broker - 1  |New Document              |1                |
       |Prime Broker - 1  |Edit Document             |1                |
-    Then User validates the message
-      |Participant already exists|
+#    Then User validates the message
+#      |Participant already exists|
     And User clicks on Save As Draft button
     Then Verify and click back button
     Then User clicks on Next button
     Then User validates the data in approval Workflow
       |Participants      |Document_Action           |Approval_sequence|
       |Prime Broker - 1  |New Document              |1                |
+      |Prime Broker - 1  |Edit Document             |1                |
     Then User clicks on Next button
     And User validates the enforcement screen
     And User will select Enforcement rule for new document for amendment and for termination

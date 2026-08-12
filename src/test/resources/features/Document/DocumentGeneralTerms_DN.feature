@@ -52,14 +52,14 @@ Scenario: User Validate "Physically Settled Bullion" filter in Dashboard
   When User clicks on Column Selection button
   And User will search for column, selects it if not already selected and validates the same on Document listing screen
     | Column Name    |
-    | Physically Settled Bullion  |
+    | Physically settled bullion  |
   Then user will select Column Values on Document listing screen
     |Column Name                   |value                |
-    |Physically Settled Bullion    |True                 |
+    |Physically settled bullion    |True                 |
   And User validates the documents are displayed with Physically bullion value as True
   Then user will select Column Values on Document listing screen
     |Column Name                   |value                |
-    |Physically Settled Bullion    |False                 |
+    |Physically settled bullion    |False                 |
   And User validates the documents are displayed with Physically bullion value as False
 
 
@@ -71,7 +71,7 @@ Scenario: Validate user is able to make query for "Physically Settled Bullion"
   And User clicks on Add query block
   And User selects the field operator and value
     |field                |operator  |value |
-    |Physically Settled Bullion   |=      |True    |
+    |Physically settled bullion   |=      |True    |
   Then User clicks on Apply
   And User validates the documents are displayed with Physically bullion value as True
   And User will click on the Add Edit query button
@@ -79,6 +79,6 @@ Scenario: Validate user is able to make query for "Physically Settled Bullion"
   And User clicks on Add query block
   And User selects the field operator and value
     |field                |operator  |value |
-    |Physically Settled Bullion   |=      |False    |
+    |Physically settled bullion   |=      |False    |
   Then User clicks on Apply
   And User validates the documents are displayed with Physically bullion value as False

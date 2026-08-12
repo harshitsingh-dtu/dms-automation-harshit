@@ -4,6 +4,10 @@ Feature: To validate the Tenor configuration in DF
 
   @TC=01 @TC=02 @TC=03 @TC=04 @TC=05 @TC=07 @TC=08
   Scenario: To Check overall Tenor Configuration in DF
+    Given User resets DF document
+      | docTypeId | 7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
+      | pbLeiId   | 254900SLCV8KI86BHL86                 |
+      | ebLeiId   | 724500Q59D1FS2E4PI53                 |
     Given User is on Document Framework Page
     And Click on create New Document Framework button
     Then User select acting as

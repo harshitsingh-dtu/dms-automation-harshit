@@ -140,7 +140,7 @@ public class OrgManagementPageObject extends PageObject {
 
     @FindBy(xpath = "/html/body/div[4]/div[3]/div/div[2]/button[2]")
     private WebElementFacade warningYes;
-    @FindBy(xpath = "//*[contains(text(),'DN Push Notification')]")
+    @FindBy(xpath = "//*[contains(translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'dn push notification')]")
     private WebElementFacade DNPushNotifications_OrgScreen;
     @FindBy(xpath = "//div[contains(@class,'enable-switch')]//label")
     private WebElementFacade DNPushNotifications_button;
@@ -391,9 +391,11 @@ public class OrgManagementPageObject extends PageObject {
     }
 
     public void validateLeiIsOnlineForPB(String leiName) {
+        String upperLei = leiName.trim().toUpperCase();
         WebElementFacade pbSwitch = find(By.xpath(
-                "//tr[td[normalize-space()='" + leiName + "']]" +
-                        "/td[4]//input[@type='checkbox']"));
+                "//tr[td[translate(normalize-space(.), " +
+                        "'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')='" + upperLei + "']]" +
+                        "//td[contains(@data-testid,'PBStatus')]//input[@type='checkbox']"));
         pbSwitch.shouldBePresent();
         assertThat(pbSwitch.isSelected())
                 .as("PB org type should be Online for LEI: " + leiName)

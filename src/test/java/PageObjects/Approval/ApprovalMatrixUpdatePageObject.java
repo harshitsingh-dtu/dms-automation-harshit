@@ -89,6 +89,13 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
         int targetSequence = Integer.parseInt(data.get("Approval Sequence"));
         String group = data.get("approval groups");
 
+        String storedGroupName = net.serenitybdd.core.Serenity.sessionVariableCalled("STORED_APPROVAL_GROUP_NAME");
+        if (storedGroupName != null && !storedGroupName.isEmpty() && group != null) {
+            if ("AUTO_GENERATED".equalsIgnoreCase(group) || storedGroupName.startsWith(group)) {
+                log.info("Using stored approval group name: " + storedGroupName);
+                group = storedGroupName;
+            }
+        }
         String rowInputsXpath = "//td[normalize-space()='" + action + "']/parent::tr//input";
         List<WebElementFacade> existingInputs = findAll(By.xpath(rowInputsXpath));
 

@@ -8,7 +8,7 @@ Feature: Validation of Total Record count on User Management Screen
     Then User validates the Total record count text
     And User will search for the User
       |User|
-      |jack.jeffreys@osttra.com|
+      |automation.user1@yopmail.com|
     And Verify the Total Record Count
       |1|
 
@@ -19,7 +19,7 @@ Feature: Validation of Total Record count on User Management Screen
     And Validate total number of records returned remains same when user switch to next page
     Then User will search for the User
       |User|
-      |jack.jeffreys@osttra.com|
+      |automation.user1@yopmail.com|
     And User will search the LEI on the User management screen
     |Organisation|
     |OSTTRA INDIA SERVICES PRIVATE LIMITED       |
