@@ -1406,18 +1406,18 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
     public void clickNextbtn() {
-        next_btn.withTimeoutOf(Duration.ofSeconds(15)).waitUntilClickable();
+        next_btn.withTimeoutOf(Duration.ofSeconds(8)).waitUntilClickable();
         evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", next_btn);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         getJavascriptExecutorFacade().executeScript("arguments[0].click();", next_btn);
         try {
-            new WebDriverWait(getDriver(), Duration.ofSeconds(10)).until(
+            new WebDriverWait(getDriver(), Duration.ofSeconds(2)).until(
                     driver -> ((JavascriptExecutor) driver).executeScript("return document.readyState").equals("complete")
             );
         } catch (Exception e) {
             log.warn("Page load wait timed out or interrupted: " + e.getMessage());
         }
-        withAction().pause(Duration.ofSeconds(10)).build().perform();
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
     }
 
     public void clickNextbtnonAuthScope() {

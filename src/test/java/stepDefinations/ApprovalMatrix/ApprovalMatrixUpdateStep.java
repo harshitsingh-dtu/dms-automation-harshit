@@ -25,6 +25,11 @@ public class ApprovalMatrixUpdateStep extends PageObject {
     public void user_clicks_on_the_update_button() {
         approvalMatrixPageObject.clickupdatebtn();
     }
+    @Then("User click on seqential sequence")
+    public void user_clicks_on_the_sequential_button() {
+        approvalMatrixPageObject.clicksequenctialbtn();
+    }
+
     @When("^User validates the org type and clicks on Update button$")
     public void user_validate_OrgType(List<String> approvalMatrix)  {
         approvalMatrixPageObject.searchAndValidateOrgType(approvalMatrix);
@@ -64,6 +69,7 @@ public class ApprovalMatrixUpdateStep extends PageObject {
 
     @Then("user will select document action and approval groups")
     public void user_will_select_document_action_and_approval_groups(DataTable table){
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         approvalMatrixUpdatePageObject.DocumentActionandapprovalgroup(table);
     }
 

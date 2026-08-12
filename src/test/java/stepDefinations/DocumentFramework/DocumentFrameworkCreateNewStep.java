@@ -196,10 +196,9 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
 
         try {
             // Let Serenity handle the waiting natively. It will safely wait up to 10 seconds for the toast to appear.
-            find(By.xpath("//*[contains(normalize-space(.), '" + expectedMessage + "')]"))
-                    .withTimeoutOf(Duration.ofSeconds(10))
-                    .waitUntilVisible();
 
+             String Actualmessgae =find(By.xpath("//div[@class='Toastify__toast-body']")).getText();
+             Assert.assertEquals(expectedMessage,Actualmessgae);
             log.info("Successfully validated toast message: " + expectedMessage);
 
         } catch (Exception e) {

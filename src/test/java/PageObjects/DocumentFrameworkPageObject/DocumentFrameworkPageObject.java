@@ -60,11 +60,11 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade DF_VersionID;
     @FindBy(xpath = "//*[text()='DF Status']")
     private WebElementFacade DF_Status;
-    @FindBy(xpath = "//table[@class='doc-table']//tbody//tr//td[6]//span")
+    @FindBy(xpath = "//span[starts-with(@data-testid, 'cell-restriction-status-') and contains(@class, 'Active')]")
     private WebElementFacade DF_status_Value;
-    @FindBy(xpath = "(//td[contains(text(),'DF-')])[1]")
+    @FindBy(xpath = "(//td[contains(normalize-space(.), 'DF-')])[1]")
     private WebElementFacade DF_Abbreviation_ID;
-    @FindBy(xpath = "(//button[contains(text(),'DF-')])[1]")
+    @FindBy(xpath = "(//button[contains(normalize-space(.), 'DF-')])[1]")
     private WebElementFacade DF_Abbreviation_VersionID;
     @FindBy(xpath = "//table[@class='doc-table']//tbody//tr//td[3]//span")
     private WebElementFacade Life_cycle_status;
@@ -106,9 +106,9 @@ public class DocumentFrameworkPageObject extends PageObject {
 
     @FindBy(xpath = "//th[@data-testid='doc-table-th-docType' or text()='Doc type']")
     private WebElementFacade DocType_OnDF_Dashboard;
-    @FindBy(xpath = "//table//th[12]")
+    @FindBy(xpath = "//*[@data-testid='column-label-dnmMaId']")
     private WebElementFacade DNM_MA_ID_DF_Dashboard;
-    @FindBy(xpath = "//table//th[13]")
+    @FindBy(xpath = "//*[@data-testid='column-label-dnmMaMainId']")
     private WebElementFacade DNM_MAIN_ID_DF_Dashboard;
     @FindBy(xpath = "//div[normalize-space()='Document']")
     private WebElementFacade document_tab;
@@ -747,7 +747,8 @@ public class DocumentFrameworkPageObject extends PageObject {
         if (!data.isEmpty()) {
             String firstParticipant = data.get(0).get("Participants");
             log.info("Waiting for Approval Workflow screen to load. Checking for participant: " + firstParticipant);
-            find(By.xpath("//div[@class='dragBox']//div[contains(text(),'" + firstParticipant + "')] | //div[@class='dragBox']//div[contains(text(),'Initiator')]")).withTimeoutOf(Duration.ofSeconds(60)).waitUntilVisible();
+            String xpath = "//div[contains(@class,'dragBox')]//*[contains(normalize-space(.),'" + firstParticipant + "')] | //div[contains(@class,'dragBox')]//*[contains(normalize-space(.),'Initiator')]";
+            find(By.xpath(xpath)).withTimeoutOf(Duration.ofSeconds(60)).waitUntilVisible();
         }
 
         String script =
@@ -1110,7 +1111,7 @@ public class DocumentFrameworkPageObject extends PageObject {
 
     public void navigateToDocumentFrameWorkScreen() {
         try {
-            withAction().pause(Duration.ofSeconds(8)).build().perform();
+            withAction().pause(Duration.ofSeconds(15)).build().perform();
             menu_btn.waitUntilClickable().click();
             if (Document_Framework_tab.isVisible()) {
                 withAction().pause(Duration.ofSeconds(2)).build().perform();

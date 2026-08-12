@@ -31,6 +31,10 @@ public class ApprovalMatrixPageObject extends PageObject {
     private WebElementFacade create_btn;
     @FindBy(xpath = "//tr[1]//button[text()='Update']")
     private WebElementFacade update_btn;
+    @FindBy(xpath = "//input[@value='PARALLEL']")
+    private WebElementFacade sequential_btn;
+    @FindBy(xpath = "//button[text()='Confirm']")
+    private WebElementFacade confirm_btn;
     @FindBy(xpath = "//button[text()='View']")
     private WebElementFacade view_btn;
     @FindBy(xpath = "//input[contains(@placeholder,'Search by organisation name')]")
@@ -271,6 +275,17 @@ public class ApprovalMatrixPageObject extends PageObject {
             update_btn.waitUntilVisible();
             evaluateJavascript("arguments[0].click();", update_btn);
             act.pause(Duration.ofSeconds(4)).build().perform();
+        }catch(Exception e){
+            log.error("user is not able to reach update approval matrix screen"+e);
+
+        }
+    }
+    public void clicksequenctialbtn(){
+        try {
+            act.pause(Duration.ofSeconds(2)).build().perform();
+            sequential_btn.waitUntilVisible().click();
+            act.pause(Duration.ofSeconds(2)).build().perform();
+            confirm_btn.waitUntilVisible().click();
         }catch(Exception e){
             log.error("user is not able to reach update approval matrix screen"+e);
 

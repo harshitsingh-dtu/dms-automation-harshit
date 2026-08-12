@@ -156,6 +156,8 @@ public class ApprovalgroupPageObject extends PageObject {
     private WebElementFacade expandButton_approvalGroups;
     @FindBy(xpath = "(//*[name()='svg' and contains(@class, 'toggle-icon')])[2]")
     private WebElementFacade expandButton_ebGroup;
+    @FindBy(xpath = "//input[@placeholder='Select Status']")
+    private WebElementFacade activestatus;
     public static int rowCount;
 
     public void navigateToApprovalgrpScreen() {
@@ -454,5 +456,11 @@ public class ApprovalgroupPageObject extends PageObject {
         if (!allPassed) {
             throw new AssertionError("One or more user ID validations failed");
         }
+    }
+
+    public void selectStatusFilter() {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        activestatus.waitUntilVisible().click();
+        activestatus.sendKeys(Keys.ARROW_UP,Keys.ARROW_UP,Keys.ENTER);
     }
 }
