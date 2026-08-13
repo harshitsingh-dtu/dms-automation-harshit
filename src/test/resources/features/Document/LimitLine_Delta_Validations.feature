@@ -6,6 +6,10 @@ Feature: Validate Delta functionality for Limit line in DF/4Way (Uses MR @DraftD
 @TC_01
 Scenario: Verify that application throws validation when FX-Cash is select for Limit line -DF
   Given User is on Document Framework Page
+    Given User resets DF document
+      | docTypeId | 7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
+      | pbLeiId   | 254900SLCV8KI86BHL86                 |
+      | ebLeiId   | 5299000EAECXJ01JK695                 |
   Then User creates a document framework through API
     |Payload path|
     |src/test/java/resources/DF_Creation_MR5.json|
