@@ -20,6 +20,11 @@ Feature: Workflow for Delete Document
   @TC=7143 @TC=6941 @TC=7026 @TC=7027
   Scenario: User validates enforcement rule is read only and auth scope cannot be empty message
     Given User will go to Document screen
+    Given User resets DN document
+      | docTypeId   | 2bf00cd5-9056-41a1-a44d-5eb7a555010d |
+      | pbLeiId     | 254900SLCV8KI86BHL86                 |
+      | ebLeiId     | 549300ZLVED0VPNQPO73                 |
+      | clientLeiId | 549300GTZKKRPSBCIC83                 |
     When User clicks on Column Selection button
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
       | Column Name    |
@@ -35,7 +40,7 @@ Feature: Workflow for Delete Document
       |EB-1 Legal Entity Name        |3G Fund, L.P.                    |
       |Client-1 Legal Entity Name    |123-57 Sanford Avenue, LLC       |
       |Document Status               |Draft                            |
-    And User checks if Document already exists
+    #And User checks if Document already exists
     Then User clicks on Create New Document
     Then User select document type,acting as
       | Document Type | Acting As |
@@ -248,8 +253,6 @@ Feature: Workflow for Delete Document
       Then User validates the Document approved message
         |Document is terminated|
 
-
-
     @Sanity @fixed
     Scenario: Validate delete functionality for DN
       Given User resets DN document
@@ -286,16 +289,20 @@ Feature: Workflow for Delete Document
 
   Scenario: User creates a DN such that DF exists
     Given User is on Document Framework Page
+        Given User resets DF document
+      | docTypeId | 7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
+      | pbLeiId   | 254900SLCV8KI86BHL86                 |
+      | ebLeiId   | 549300Y0KRJ81QOQO128                 |
     Then User creates a document framework through API
       |Payload path|
-      |src/test/java/resources/DF_Creation.json|
+      |src/test/java/resources/DF_Creation_MR7.json|
     Then User adds immediate enforcement rules via API for DN Document or Document Framework
     Then User adds General Terms via API for DN Document Framework
     Then User adds LimitScope via API for Document or Document Framework
     And user will select Column Values on Document Framework screen
       |Column Name   |value                                     |
       |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED     |
-      |EB Name       |2778372 ONTARIO INC.                      |
+      |EB Name       |1101214 ONTARIO INC.                      |
     Then User clicks on edit icon
     Then User will use drag and drop PB1 to approval Seq 1 in DF
     Then User clicks on Next button
@@ -329,13 +336,18 @@ Feature: Workflow for Delete Document
     And User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
     Then User will go to Document screen
+    Given User resets DN document
+      | docTypeId   | 2bf00cd5-9056-41a1-a44d-5eb7a555010d |
+      | pbLeiId     | 254900SLCV8KI86BHL86                 |
+      | ebLeiId     | 549300Y0KRJ81QOQO128                 |
+      | clientLeiId | 6SHGI4ZSSLCXXQSBB395                 |
     Then User clicks on Create New Document
     Then User select document type,acting as
       | Document Type | Acting As |
       | DN            | PB        |
     And User select the LEIs
       |Prime Broker 1   |OSTTRA INDIA SERVICES PRIVATE LIMITED           |
-      |EB 1             |2778372 ONTARIO INC.           |
+      |EB 1             |1101214 ONTARIO INC.           |
       |Client 1         |CITIGROUP INC.           |
     Then User clicks on Next button
   Then User is on create new approval group screen

@@ -23,7 +23,7 @@ Feature: Approval group data validations through creation journey
     Given User is on create new approval group screen
     And User generates unique the group name,organization name,LEI's,org type
       | group name                          | organisation name | doc type | LEI's         | org type |
-      | Automation_Approval_Group_Test_0101 | 3G Fund, L.P.     | 4 Way    | 3G Fund, L.P. | PB       |
+      | Automation_Approval_Group_Test_0101 | CITIGROUP INC.     | 4 Way    | CITIGROUP INC. | PB       |
     Then User clicks on Next button
     And user is redirected to update approval group screen
     And User will search for the users to be added and validate no record found
