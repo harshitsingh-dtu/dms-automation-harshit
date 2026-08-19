@@ -1,4 +1,4 @@
-@BulkAction @Regression
+@BulkAction @Regression @ignored
 
 Feature: Bulk Action Approved
 

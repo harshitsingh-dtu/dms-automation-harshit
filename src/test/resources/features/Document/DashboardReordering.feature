@@ -40,6 +40,7 @@ Feature: Validate Columns and filters on DF Dashboard, Document Dashboard, Bulk 
       |Document status      |
     Then User clicks on BulkAction button
     Then User clicks on editButton for BulkEdit
+    Then User waits for 2 seconds
     Then User will select doc type for edit
       | Document type |
       | 4 way    |
@@ -50,6 +51,7 @@ Feature: Validate Columns and filters on DF Dashboard, Document Dashboard, Bulk 
       | Action type |
       | EDIT LIMIT|
     Then User clicks on NextButton
+    Then User waits for 2 seconds
     When User clicks on Column Selection button
     And User Drags the column to the top
       |Column Name         |
