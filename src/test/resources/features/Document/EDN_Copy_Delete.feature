@@ -27,15 +27,15 @@ Feature: Validate Client is removed from DN edits
       |Document Status              |Enforced             |
     Then User clicks on edit icon
     Then User will clear Selecting As filter
-    And User select acting as in DF DN Screen
+    And User searches for acting as value in DF DN Screen
       | Acting as |
       | Client    |
     Then Validate No options should be displayed
     Then User clicks on Cancel button
     Then User clicks on Terminate button
     Then User will clear Selecting As filter
-    And User select acting as in DF DN Screen
-      | Acting As |
+    And User searches for acting as value in DF DN Screen
+      | Acting as |
       | Client    |
     Then Validate No options should be displayed
 
@@ -61,10 +61,11 @@ Feature: Validate Client is removed from DN edits
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |EB-1 Legal Entity Name        |ACE URBAN RACE PRIVATE LIMITED        |
       |Client-1 Legal Entity Name    |ACE URBAN RACE PRIVATE LIMITED        |
-      |Document Status              |In-approval                           |
-    Then click on Approve button
+      |Document Status              |Enforced                           |
+    #Then click on Approve button
+    Then User clicks on edit icon
     And User will clear Selecting As filter
-    Then User select acting as in DF DN Screen
+    Then User searches for acting as value in DF DN Screen
       | Acting As |
       | Client    |
     Then Validate No options should be displayed
@@ -107,11 +108,17 @@ Feature: Validate Client is removed from DN edits
 #      |Executing Broker - 1          |CITIGROUP INC.       |
     And User select the LEIs
       |Client 1         |3G Fund, L.P.          |
-    And User validates the message
-      |Document already exists with this combination. |
+    Then User clicks on Next button
+    Then User validates the toast message
+      |Document already exists with this combination|
 
   @TC=7142 @TC-7144
   Scenario: Validate the copy functionality for DN
+    Given User resets DN document
+      | docTypeId   |2bf00cd5-9056-41a1-a44d-5eb7a555010d |
+      | pbLeiId     |254900SLCV8KI86BHL86                 |
+      | ebLeiId     |6SHGI4ZSSLCXXQSBB395                 |
+      | clientLeiId |254900SLCV8KI86BHL86                 |
     Given User will go to Document screen
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
@@ -126,21 +133,28 @@ Feature: Validate Client is removed from DN edits
     And User select the LEIs
       |Client 1         |OSTTRA INDIA SERVICES PRIVATE LIMITED   |
     Then User clicks on Next button
-    Then User validates the Document approved message
-      |Document copied successfully.|
+    Then User validates the toast message
+      |Document copied successfully|
     And User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
-    Then Users click on Commit button on the following functionality is not supported pop-up
+    #Then Users click on Commit button on the following functionality is not supported pop-up
     Then User waits for some time, refreshes the page and validates the status
 
   @TC=6938 @TC=6939
   Scenario: Validate while editing enforced document  "Approval Workflow" option is not seen in Action type
     Given User will go to Document screen
+#    And user will select Column Values on Document listing screen
+#      |Column Name                   |value                                 |
+#      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+#      |EB-1 Legal Entity Name        |CITIGROUP INC.                        |
+#      |Client-1 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+#      |Document Status              |Enforced                              |
+
     And user will select Column Values on Document listing screen
       |Column Name                   |value                                 |
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |EB-1 Legal Entity Name        |CITIGROUP INC.                        |
-      |Client-1 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |Client-1 Legal Entity Name    |3G Fund, L.P.                         |
       |Document Status              |Enforced                              |
     Then User clicks on edit icon
     And User will select acting as LEIs for edit

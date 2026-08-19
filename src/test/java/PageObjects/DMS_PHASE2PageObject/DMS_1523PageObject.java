@@ -143,6 +143,7 @@ public class DMS_1523PageObject extends PageObject {
     public void navigateToApprovalMatrixListingScreen(){
         try {
             withAction().pause(Duration.ofSeconds(6)).build().perform();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
             navigation_btn.waitUntilClickable();
             navigation_btn.click();
             if(approvalMatrix_btn.isVisible()){

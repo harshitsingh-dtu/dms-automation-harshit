@@ -50,6 +50,9 @@ public class DocumentCreateNewPageObject extends PageObject {
     @FindBy(xpath = "//div[text()='Select']")
     private WebElementFacade selectActingAsDFDN;
 
+    @FindBy(xpath = "//div[contains(@class,'select-acting-as')]//input")
+    private WebElementFacade actingAsInput_DFDN;
+
     @FindBy(xpath = "//*[text()='Select Prime Broker - 1']")
     private WebElementFacade selectPB1;
     @FindBy(xpath = "//*[text()='Select Client - 1']")
@@ -173,7 +176,7 @@ public class DocumentCreateNewPageObject extends PageObject {
 
     @FindBy(xpath = "//div[@class='action-div']/img")
     private WebElementFacade Save_Icon;
-    @FindBy(xpath = "//img[@alt='save-line']")
+    @FindBy(xpath = "//button[contains(@data-testid, 'limit-line-action-toggle-btn')]")
     private WebElementFacade Save_IconDF;
     @FindBy(xpath = "//div[text()='Netting Type']//following-sibling::div//child::input")
     private WebElementFacade nettingType_tab;
@@ -183,6 +186,10 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade delta_tab;
     @FindBy(xpath = "//div[text()='Product family']//following-sibling::div//child::input")
     private WebElementFacade productFamily_tab;
+    @FindBy(xpath = "//div[text()='Product family']/following-sibling::div[@data-testid='multiselect-autocomplete-component']//input")
+    private WebElementFacade productFamilyMultiSelectInput_4Way;
+    @FindBy(xpath = "//div[text()='Product family']/following-sibling::div[@data-testid='multiselect-autocomplete-component']//button[contains(@class,'MuiAutocomplete-popupIndicator')]")
+    private WebElementFacade productFamilyPopupToggle_4Way;
     @FindBy(xpath = "(//input[@placeholder='Select Product Family'])[2]")
     private WebElementFacade SelectFamily_tab_inLimitLine;
     @FindBy(xpath = "(//button[@aria-label='Clear'])[5]")
@@ -317,7 +324,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade PB_Notes;
     @FindBy(xpath = "//div[normalize-space(.)='Prime Broker']/../..//div[text()='Notes']/following-sibling::textarea[@placeholder = 'Enter notes (max. 1000 characters)']")
     private WebElementFacade PB_Notes_textarea;
-    @FindBy(xpath = "//div[normalize-space(.)='Prime Broker']/../..//div[text()='Notes']/following-sibling::textarea[@placeholder = 'Enter notes (max. 1000 characters)']")
+    @FindBy(xpath = "//div[@data-testid='gt-info-value-notes']")
     private WebElementFacade PB_Notes_Preview;
     @FindBy(xpath = "//div[normalize-space(.)='Client']/../..//div[text()='Notes']")
     private WebElementFacade Client_Notes;
@@ -327,7 +334,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade Common_Notes;
     @FindBy(xpath = "//div[@class='common-notes']//textarea")
     private WebElementFacade Common_Notes_Textarea;
-    @FindBy(xpath = "//b[text()='Notes']//..//div[@class='gt-field2']")
+    @FindBy(xpath = "//div[@data-testid='gt-notes-section-standard']//div[@data-testid='gt-info-value-info']")
     private WebElementFacade Common_Notes_data;
     @FindBy(xpath = "(//div[text()='Address'])[1]/following-sibling::input")
     private WebElementFacade Address_field_PB;
@@ -448,7 +455,9 @@ public class DocumentCreateNewPageObject extends PageObject {
     @FindBy(xpath = "//div[@class='content-label']")
 //table[@class='doc-table']//button[@class='link'][1]//div[@class='content-label']
     private WebElementFacade docVersionID_Edit;//table[@class='doc-table']//button[@class='link'][1]
-    @FindBy(xpath = "//table[@class='doc-table']/tbody/tr/td[text()='DN']")
+    //    @FindBy(xpath = "//table[@class='doc-table']/tbody/tr/td[text()='DN']")
+//    private WebElementFacade DN_doc_Listing_screen;
+    @FindBy(xpath = "//table[@class='doc-table']/tbody/tr/td[1][starts-with(normalize-space(.),'DN-')]")
     private WebElementFacade DN_doc_Listing_screen;
     @FindBy(xpath = "//td[text()='4 Way']")
     private WebElementFacade Way4_doc_Listing_screen;
@@ -509,9 +518,9 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade Drag_DropValidation;
     @FindBy(xpath = "//*[contains(text(),'No options')]")
     private WebElementFacade NoOptions;
-    @FindBy(xpath = "//th[text()='Created On (Local Time)']//input[1]")
+    @FindBy(xpath = "//th[descendant::*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'created') and contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'local time')]]//input[1]")
     private WebElementFacade CreatedOnLocalTimeDatePicker;
-    @FindBy(xpath = "//th[text()='Created On (UTC Time)']//input[1]")
+    @FindBy(xpath = "//th[descendant::*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'created') and contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'utc time')]]//input[1]")
     private WebElementFacade CreatedOnUTCTimeDatePicker;
     @FindBy(xpath = "//div[text()='Confirm']")
     private WebElementFacade ConfirmDate;
@@ -537,7 +546,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     @FindBy(xpath = "//div[@class ='auth-tenure undefined']//div[2]")
     private List<WebElementFacade> TenorValues;
     @FindBy(xpath = "//button[contains(text(),'Submit For Approval')]")
-    private WebElementFacade SubmitForApprovalButton;
+    private WebElementFacade SubmitForApprovalButton;;
     @FindBy(xpath = "//button[text()='Submit for approval']")
     private WebElementFacade SubmitForApprovalButtonForEditLimit;
     @FindBy(xpath = "//button[contains(text(),'Submit for approval')]")
@@ -699,9 +708,14 @@ public class DocumentCreateNewPageObject extends PageObject {
     WebElementFacade limitValueField;
     @FindBy(xpath = "(//header[@class='vhead']//h2)[1]")
     private WebElementFacade approvedVersionHeader;
-
     @FindBy(xpath = "(//header[@class='vhead']//h2)[2]")
     private WebElementFacade currentVersionHeader;
+    @FindBy(xpath = "//label[contains(@data-testid,'auth-accordion-enable-switch-label')]//div[contains(@class,'enable-switch-container')]")
+    private WebElementFacade enableTenorSwitch_DN;
+    @FindBy(xpath = "//input[contains(@data-testid,'auth-accordion-tenor-value-input')]")
+    private WebElementFacade authTenorValueInput_DN;
+    @FindBy(xpath = "//div[contains(@data-testid,'auth-accordion-tenor-type-select')]//input")
+    private WebElementFacade authTenorTypeSelect_DN;
 
 
     public void selectDates(DataTable dataTable) {
@@ -899,17 +913,43 @@ public class DocumentCreateNewPageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        String actingAsValue = dataTable.getOrDefault("Acting as", dataTable.get("Acting As"));
         try {
-            selectActingAsDFDN.waitUntilVisible();
+            actingAsInput_DFDN.waitUntilVisible();
             withAction().pause(Duration.ofSeconds(5)).build().perform();
-            withAction().moveToElement(selectActingAsDFDN).click().sendKeys(Keys.BACK_SPACE).build().perform();
+            // CTRL+A then BACKSPACE (not a single BACK_SPACE) so this works whether the field
+            // starts empty or arrives pre-filled with an existing LEI (e.g. Terminate modal).
+            withAction().moveToElement(actingAsInput_DFDN).click()
+                    .keyDown(Keys.CONTROL).sendKeys("a").keyUp(Keys.CONTROL)
+                    .sendKeys(Keys.BACK_SPACE).build().perform();
             withAction().pause(Duration.ofSeconds(5)).build().perform();
-            typeInto(selectActingAsDFDN, dataTable.get("Acting as"));
-            String ActAs = DropDown.replace("@placeholder@", dataTable.get("Acting As"));
+            withAction().sendKeys(actingAsValue).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            String ActAs = DropDown.replace("@placeholder@", actingAsValue);
             getDriver().findElement(By.xpath(ActAs)).click();
         } catch (Exception e) {
             log.info("Unable to select Acting As-->" + e);
             Assert.fail();
+        }
+    }
+
+    public void search_acting_as_in_DF_DN(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        String actingAsValue = dataTable.getOrDefault("Acting as", dataTable.get("Acting As"));
+        try {
+            actingAsInput_DFDN.waitUntilVisible();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            withAction().moveToElement(actingAsInput_DFDN).click()
+                    .keyDown(Keys.CONTROL).sendKeys("a").keyUp(Keys.CONTROL)
+                    .sendKeys(Keys.BACK_SPACE).build().perform();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            withAction().sendKeys(actingAsValue).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        } catch (Exception e) {
+            log.info("Unable to type Acting As value '" + actingAsValue + "' -->" + e);
+            Assert.fail("Unable to type into the Acting As field: " + e.getMessage());
         }
     }
 
@@ -989,11 +1029,9 @@ public class DocumentCreateNewPageObject extends PageObject {
             Assert.fail();
         }
     }
-
-
     public void selectLEIForNotification(DataTable table) {
         try {
-            List<WebElementFacade> options = new java.util.ArrayList<>();
+            List<WebElement> options = new java.util.ArrayList<>();
             List<List<String>> leilist = table.asLists();
             for (List<String> columns : leilist) {
                 String LeiType = columns.get(0).trim();
@@ -1019,72 +1057,78 @@ public class DocumentCreateNewPageObject extends PageObject {
                             break;
                     }
                 } else {
-                    WebElementFacade targetElement = null;
+                    // Confirmed via DevTools: data-testid="party-input-wrapper-{key}" is stable and,
+                    // critically, the react-select dropdown menu (lp-copy-sel__menu) renders AS A
+                    // DESCENDANT of this same wrapper -- not portal-rendered elsewhere -- so scoping
+                    // searches to fieldWrapper reliably stays confined to THIS field's own dropdown,
+                    // even when another field (e.g. EB-1) already has the identical LEI text selected.
+                    String key;
                     switch (LeiType) {
-                        case "Prime Broker 1":
-                            targetElement = selectPB1;
-                            break;
-                        case "Prime Broker 2":
-                            targetElement = selectPB2;
-                            break;
-                        case "Client 1":
-                            targetElement = selectClient1;
-                            break;
-                        case "Client 2":
-                            targetElement = selectClient2;
-                            break;
-                        case "EB 1":
-                            targetElement = selectEB;
-                            break;
+                        case "Prime Broker 1": key = "PB1"; break;
+                        case "Prime Broker 2": key = "PB2"; break;
+                        case "Client 1": key = "Client1"; break;
+                        case "Client 2": key = "Client2"; break;
+                        case "EB 1": key = "EB1"; break;
+                        default:
+                            log.info("Unknown LEI type: " + LeiType);
+                            continue;
                     }
 
-                    if (targetElement != null) {
-                        targetElement.waitUntilVisible();
+                    WebElementFacade fieldWrapper = find(By.xpath("//div[@data-testid='party-input-wrapper-" + key + "']"));
+                    WebElementFacade targetElement = fieldWrapper.find(By.xpath(".//input"));
+                    targetElement.waitUntilVisible();
 
-                        // 1. Click and type the LEI value.
-                        // Trick: We add a SPACE and then BACK_SPACE. This reliably forces React/Angular
-                        // to trigger the API search for large lists (like Clients).
-                        act.moveToElement(targetElement).click()
-                                .sendKeys(leiValue)
-                                .pause(Duration.ofSeconds(1))
-                                .sendKeys(Keys.BACK_SPACE) // Remove the space to trigger API
-                                .pause(Duration.ofSeconds(2)) // Wait for backend to return results
-                                .build().perform();
+                    // "type + trailing space + backspace" forces the underlying react-select input's
+                    // onChange/API search to reliably re-fire. The space -- not a real character --
+                    // is what gets removed by the backspace.
+                    act.moveToElement(targetElement).click()
+                            .sendKeys(leiValue + " ")
+                            .pause(Duration.ofSeconds(1))
+                            .sendKeys(Keys.BACK_SPACE)
+                            .pause(Duration.ofSeconds(2))
+                            .build().perform();
 
-                        String lowerValue = leiValue.trim().toLowerCase();
+                    String lowerValue = leiValue.trim().toLowerCase();
 
-                        try {
-                            // 2. Strict XPath: We MUST specify 'li' or 'div[@role="option"]'.
-                            // This ensures Selenium doesn't accidentally click the unclickable <ul> parent wrapper.
-                            String matchXpath = "//*[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerValue + "']";
+                    try {
+                        // Scoped to fieldWrapper AND to this field's own lp-copy-sel__menu --
+                        // confirmed via DevTools to be a genuine descendant, not a page-wide/portal
+                        // element -- so this can never match an already-selected value in a
+                        // different field.
+                        // NOTE: WebElementFacade does not expose a findAll(By) method of its own --
+                        // findAll(...) elsewhere in this class is a PageObject-level (unscoped)
+                        // method. WebElementFacade DOES extend the standard Selenium WebElement,
+                        // which always exposes findElements(By) -- used here instead, which is
+                        // guaranteed to compile and still returns results scoped to fieldWrapper's
+                        // own subtree.
+                        String matchXpath = ".//div[contains(@class,'lp-copy-sel__menu')]" +
+                                "//*[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerValue + "']";
+                        options = fieldWrapper.findElements(By.xpath(matchXpath));
 
-                                options = findAll(By.xpath(matchXpath));
+                        if (!options.isEmpty()) {
+                            WebElement optionToClick = options.get(0);
+                            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", optionToClick);
+                            withAction().pause(Duration.ofSeconds(1)).build().perform();
 
-                            if (!options.isEmpty()) {
-                                WebElementFacade optionToClick = options.get(0);
-                                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", optionToClick);
-                                withAction().pause(Duration.ofSeconds(1)).build().perform();
-
-                                // 3. Click the physical option row
-                                try {
-                                    optionToClick.waitUntilClickable().click();
-                                } catch (Exception clickEx) {
-                                    getJavascriptExecutorFacade().executeScript("arguments[0].click();", optionToClick);
-                                }
-                                log.info("Successfully selected LEI: " + leiValue);
-
-                            } else {
-                                throw new Exception("Dropdown option not found in DOM after waiting.");
+                            try {
+                                optionToClick.click();
+                            } catch (Exception clickEx) {
+                                getJavascriptExecutorFacade().executeScript("arguments[0].click();", optionToClick);
                             }
-                        } catch (Exception ex) {
-                            log.warn("Click failed for LEI: " + leiValue + ". Falling back to Keyboard Actions.");
-                            // 4. Keyboard Fallback
-                            act.sendKeys(Keys.ARROW_DOWN).pause(Duration.ofSeconds(1)).sendKeys(Keys.ENTER).build().perform();
-                        }
+                            log.info("Successfully selected LEI: " + leiValue);
 
-                        withAction().pause(Duration.ofSeconds(1)).build().perform();
+                        } else {
+                            throw new Exception("Dropdown option not found in DOM after waiting.");
+                        }
+                    } catch (Exception ex) {
+                        log.warn("Click failed for LEI: " + leiValue + ". Falling back to Keyboard Actions.");
+                        act.sendKeys(Keys.ARROW_DOWN).pause(Duration.ofSeconds(1)).sendKeys(Keys.ENTER).build().perform();
                     }
+
+                    withAction().pause(Duration.ofSeconds(1)).build().perform();
                 }
+
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
             }
 
         } catch (Exception e) {
@@ -1092,6 +1136,110 @@ public class DocumentCreateNewPageObject extends PageObject {
             Assert.fail("Test failed while selecting LEI: " + e.getMessage());
         }
     }
+
+//    public void selectLEIForNotification(DataTable table) {
+//        try {
+//            List<WebElementFacade> options = new java.util.ArrayList<>();
+//            List<List<String>> leilist = table.asLists();
+//            for (List<String> columns : leilist) {
+//                String LeiType = columns.get(0).trim();
+//                String leiValue = columns.get(1).trim();
+//
+//                if (leiValue.equalsIgnoreCase("Random")) {
+//                    switch (LeiType) {
+//                        case "Prime Broker 1":
+//                            act.moveToElement(selectPB1).click().pause(Duration.ofSeconds(2)).build().perform();
+//                            randomLEI();
+//                            break;
+//                        case "Prime Broker 2":
+//                            act.moveToElement(selectPB2).click().pause(Duration.ofSeconds(2)).build().perform();
+//                            randomLEI();
+//                            break;
+//                        case "Client 1":
+//                            act.moveToElement(selectClient1).click().pause(Duration.ofSeconds(2)).build().perform();
+//                            randomLEI();
+//                            break;
+//                        case "Client 2":
+//                            act.moveToElement(selectClient2).click().pause(Duration.ofSeconds(2)).build().perform();
+//                            randomLEI();
+//                            break;
+//                    }
+//                } else {
+//                    WebElementFacade targetElement = null;
+//                    switch (LeiType) {
+//                        case "Prime Broker 1":
+//                            targetElement = selectPB1;
+//                            break;
+//                        case "Prime Broker 2":
+//                            targetElement = selectPB2;
+//                            break;
+//                        case "Client 1":
+//                            targetElement = selectClient1;
+//                            break;
+//                        case "Client 2":
+//                            targetElement = selectClient2;
+//                            break;
+//                        case "EB 1":
+//                            targetElement = selectEB;
+//                            break;
+//                    }
+//
+//                    if (targetElement != null) {
+//                        targetElement.waitUntilVisible();
+//
+//                        // 1. Click and type the LEI value.
+//                        // Trick: We add a SPACE and then BACK_SPACE. This reliably forces React/Angular
+//                        // to trigger the API search for large lists (like Clients).
+//                        act.moveToElement(targetElement).click()
+//                                .sendKeys(leiValue + " ")
+//                                .pause(Duration.ofSeconds(1))
+//                                .sendKeys(Keys.BACK_SPACE) // Remove the space to trigger API
+//                                .pause(Duration.ofSeconds(2)) // Wait for backend to return results
+//                                .build().perform();
+//
+//                        String lowerValue = leiValue.trim().toLowerCase();
+//
+//                        try {
+//                            // 2. Strict XPath: We MUST specify 'li' or 'div[@role="option"]'.
+//                            // This ensures Selenium doesn't accidentally click the unclickable <ul> parent wrapper.
+//                            String matchXpath = "//*[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerValue + "']";
+//
+//                                options = findAll(By.xpath(matchXpath));
+//
+//                            if (!options.isEmpty()) {
+//                                WebElementFacade optionToClick = options.get(0);
+//                                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", optionToClick);
+//                                withAction().pause(Duration.ofSeconds(1)).build().perform();
+//
+//                                // 3. Click the physical option row
+//                                try {
+//                                    optionToClick.waitUntilClickable().click();
+//                                } catch (Exception clickEx) {
+//                                    getJavascriptExecutorFacade().executeScript("arguments[0].click();", optionToClick);
+//                                }
+//                                log.info("Successfully selected LEI: " + leiValue);
+//
+//                            } else {
+//                                throw new Exception("Dropdown option not found in DOM after waiting.");
+//                            }
+//                        } catch (Exception ex) {
+//                            log.warn("Click failed for LEI: " + leiValue + ". Falling back to Keyboard Actions.");
+//                            // 4. Keyboard Fallback
+//                            act.sendKeys(Keys.ARROW_DOWN).pause(Duration.ofSeconds(1)).sendKeys(Keys.ENTER).build().perform();
+//                        }
+//
+//                        withAction().pause(Duration.ofSeconds(1)).build().perform();
+//                    }
+//                }
+//
+//                withAction().pause(Duration.ofSeconds(1)).build().perform();
+//            }
+//
+//        } catch (Exception e) {
+//            log.info("Unable to select Parties -->" + e.getMessage());
+//            Assert.fail("Test failed while selecting LEI: " + e.getMessage());
+//        }
+//    }
 
     public void clickSelectPartiesAsPB1(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -1223,38 +1371,53 @@ public class DocumentCreateNewPageObject extends PageObject {
 
     public boolean checkEB1Data(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String, String> dataTable_map = data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", EB1_LEI_Column);
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Map<String, String> dataTable = data.get(0);
 
-        String EB1_ID = "//td[text()='" + dataTable.get("EB-1 LEI") + "']";
-        getDriver().findElement(By.xpath(EB1_ID)).isDisplayed();
+        String expectedLei = dataTable.get("EB-1 LEI").trim();
+        String expectedName = dataTable.get("EB-1 Legal Entity Name").trim();
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(5));
 
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", EB1_LegalEntityName_Column);
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        try {
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", EB1_LEI_Column);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
 
-        String EB1_LEIName = "//td[text()='" + dataTable.get("EB-1 Legal Entity Name") + "']";
-        return getDriver().findElement(By.xpath(EB1_LEIName)).isDisplayed();
+            String leiXpath = "//span[contains(@data-testid, 'cell-default-eb1-') and contains(., '" + expectedLei + "')]";
+            WebElement leiElement = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(leiXpath)));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });", leiElement);
+            withAction().moveToElement(leiElement).pause(Duration.ofMillis(500)).build().perform();
+            Assert.assertTrue("Validation failed: EB-1 LEI '" + expectedLei + "' was not found.", leiElement.isDisplayed());
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", EB1_LegalEntityName_Column);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            String nameXpath = "//span[contains(@data-testid, 'cell-default-eb1Name-') and contains(., '" + expectedName + "')]";
+            WebElement nameElement = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(nameXpath)));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });", nameElement);
+            withAction().moveToElement(nameElement).pause(Duration.ofMillis(500)).build().perform();
+            return nameElement.isDisplayed();
+
+        } catch (Exception e) {
+            log.error("Failed to locate EB-1 Data. Table might still be loading. Error: " + e.getMessage());
+            return false;
+        }
     }
+
 
     public void validateAllowedCurrency() {
         allowedCurrencyFX.waitUntilVisible();
     }
 
     public void clickNextbtn() {
-        next_btn.withTimeoutOf(Duration.ofSeconds(15)).waitUntilClickable();
+        next_btn.withTimeoutOf(Duration.ofSeconds(8)).waitUntilClickable();
         evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", next_btn);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         getJavascriptExecutorFacade().executeScript("arguments[0].click();", next_btn);
         try {
-            new WebDriverWait(getDriver(), Duration.ofSeconds(10)).until(
+            new WebDriverWait(getDriver(), Duration.ofSeconds(2)).until(
                     driver -> ((JavascriptExecutor) driver).executeScript("return document.readyState").equals("complete")
             );
         } catch (Exception e) {
             log.warn("Page load wait timed out or interrupted: " + e.getMessage());
         }
-        withAction().pause(Duration.ofSeconds(10)).build().perform();
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
     }
 
     public void clickNextbtnonAuthScope() {
@@ -1408,6 +1571,48 @@ public class DocumentCreateNewPageObject extends PageObject {
         } catch (Exception e) {
             log.error("Unable to click Auth Scope-->" + e);
             Assert.fail();
+        }
+    }
+    public void validateAuthScopeDataDetailed(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> row : data) {
+            String assetClass = row.get("Asset Class").trim();
+            String productFamily = row.get("Product Family").trim();
+            String product = row.get("Product").trim();
+            String expectedCurrency = row.get("Currencies Deliverable").trim();
+            String expectedTenor = row.get("Tenor").trim(); // e.g. "3Years"
+
+            // 1. Validate Asset Class / Product Family / Product title
+            act.pause(Duration.ofSeconds(2)).build().perform();
+            String actualTitle = AuthLines01.getText().replace("\n", " ").replaceAll("\\s+", " ").trim();
+            String expectedTitle = (assetClass + " " + productFamily + " " + product).replaceAll("\\s+", " ").trim();
+            log.info("Auth Scope Title -> Expected: '{}' | Actual: '{}'", expectedTitle, actualTitle);
+            Assert.assertTrue("Auth Scope title mismatch. Expected: '" + expectedTitle + "', found: '" + actualTitle + "'",
+                    actualTitle.equalsIgnoreCase(expectedTitle));
+
+            // 2. Validate Deliverable Currency
+            WebElementFacade deliverableBlock = find(By.xpath("//span[@class='deliverable-header']/parent::div"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", deliverableBlock);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            String actualCurrencyText = deliverableBlock.getText().replace("Deliverable:", "").trim();
+            log.info("Deliverable Currency -> Expected: '{}' | Actual: '{}'", expectedCurrency, actualCurrencyText);
+            Assert.assertTrue("Deliverable currency mismatch. Expected: '" + expectedCurrency + "', found: '" + actualCurrencyText + "'",
+                    actualCurrencyText.equalsIgnoreCase(expectedCurrency));
+
+            // 3. Validate Tenor (value + unit combined, e.g. "3Years")
+            WebElementFacade tenorValueField = find(By.xpath("//input[@class='accordion-input']"));
+            String actualTenorValue = tenorValueField.getValue().trim();
+
+            WebElementFacade tenorTypeField = find(By.xpath("//div[contains(@data-testid,'tenor-type-select')]//input"));
+            String actualTenorType = tenorTypeField.getValue().trim();
+
+            String actualTenorCombined = (actualTenorValue + actualTenorType).trim();
+            log.info("Tenor -> Expected: '{}' | Actual: '{}' (value='{}', type='{}')",
+                    expectedTenor, actualTenorCombined, actualTenorValue, actualTenorType);
+            Assert.assertTrue("Tenor mismatch. Expected: '" + expectedTenor + "', found: '" + actualTenorCombined + "'",
+                    actualTenorCombined.equalsIgnoreCase(expectedTenor));
+
+            log.info("Auth Scope data validation PASSED for: {}", expectedTitle);
         }
     }
 
@@ -1600,6 +1805,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
     }
 
+
     public void clickSelectAuthTenorvalue(DataTable AuthValue) {
         List<Map<String, String>> data = AuthValue.asMaps(String.class, String.class);
         Map<String, String> dataTable_map = data.get(0);
@@ -1763,11 +1969,11 @@ public class DocumentCreateNewPageObject extends PageObject {
             Assert.fail();
         }
     }
-
     public void clickSelectProductFamily(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        productFamily_tab.click();
-        productFamily_tab.clear();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", productFamilyPopupToggle_4Way);
+        withAction().moveToElement(productFamilyPopupToggle_4Way).click().build().perform();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         for (Map<String, String> dataTable : data) {
             String LimitPF = "//div[@role='presentation']//*[text()='" + dataTable.get("Product Family") + "']";
             WebElement LimitPFValue = getDriver().findElement(By.xpath(LimitPF));
@@ -1782,39 +1988,136 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
     public void clickEditProductFamily(DataTable table) {
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", EditProductFamilyValues);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         EditProductFamilyValues.click();
-        RemoveAllProductFamilyValues.click();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
-        for (Map<String, String> dataTable : data) {
-            SelectFamily_tab_inLimitLine.click();
-            String LimitPF = "//div[@role='presentation']//*[text()='" + dataTable.get("Product Family") + "']";
-            WebElement LimitPFValue = getDriver().findElement(By.xpath(LimitPF));
-            LimitPFValue.click();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-        }
+        toggleProductFamilyCheckboxesToMatch(table);
         closeDropDown.click();
     }
 
     public void clickEditProductFamily_DF(DataTable table) {
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", EditProductFamilyValues_DF);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         EditProductFamilyValues_DF.click();
-        RemoveAllProductFamilyValues.click();
+        toggleProductFamilyCheckboxesToMatch(table);
+        closeDropDown.click();
+    }
+    public void editLimitScopeProductFamily(DataTable table) {
+        // 1. Extract data from Cucumber DataTable
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        String productFamilyValue = data.get(0).get("Product Family").trim();
+
+        // 2. Locate the Edit Icon
+        // Using contains() because the data-testid has a dynamic GUID appended to it
+        String editIconXPath = "(//button[contains(@data-testid, 'limit-line-action-toggle-btn')])[1]";
+        WebElementFacade editButton = find(By.xpath(editIconXPath));
+
+        // Scroll to the Edit icon and click it
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", editButton);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+        try {
+            editButton.waitUntilClickable().click();
+        } catch (Exception e) {
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", editButton);
+        }
+
+        log.info("Clicked on Limit Scope Edit icon.");
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+        // 3. Locate the Product Family Input field
+        // Targeting the input specifically inside the product-family multiselect container
+        String inputXPath = "//div[contains(@data-testid, 'limit-line-multiselect-product-family')]//input";
+        WebElementFacade productFamilyInput = find(By.xpath(inputXPath));
+
+        // Scroll to input just in case
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", productFamilyInput);
+
+        // 4. Clear existing data and type the new value
+        productFamilyInput.waitUntilClickable().click();
+
+        // Clear existing value using Ctrl+A and Backspace (Best practice for React/MUI inputs)
+        productFamilyInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+        withAction().pause(Duration.ofMillis(500)).build().perform();
+
+        // Type the desired value ("Cash")
+        productFamilyInput.sendKeys(productFamilyValue);
+
+        // Wake up React to trigger the dropdown API
+        productFamilyInput.sendKeys(Keys.SPACE, Keys.BACK_SPACE);
+        withAction().pause(Duration.ofSeconds(3)).build().perform(); // Wait for dropdown to render
+
+        // 5. Select the option from the MUI Dropdown
+        String dropdownOptionXPath = "//li[@role='option' and contains(normalize-space(), '" + productFamilyValue + "')]";
+        WebElementFacade optionToSelect = find(By.xpath(dropdownOptionXPath));
+
+        optionToSelect.waitUntilVisible().click();
+        log.info("Successfully selected Product Family: {}", productFamilyValue);
+
+        // 6. Close the dropdown (since it is a multi-select, it often stays open after clicking)
+        getDriver().switchTo().activeElement().sendKeys(Keys.ESCAPE);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+
+    public void editProductFamily4Way(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", productFamilyPopupToggle_4Way);
+        withAction().moveToElement(productFamilyPopupToggle_4Way).click().build().perform();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+        String listboxId = productFamilyMultiSelectInput_4Way.getAttribute("aria-controls");
+        if (listboxId == null || listboxId.isEmpty()) {
+            Assert.fail("Product family dropdown did not open (no aria-controls attribute on the input) -- cannot select any options.");
+        }
+
         for (Map<String, String> dataTable : data) {
-            SelectFamily_tab_inLimitLine.click();
-            String LimitPF = "//div[@role='presentation']//*[text()='" + dataTable.get("Product Family") + "']";
-            WebElement LimitPFValue = getDriver().findElement(By.xpath(LimitPF));
-            LimitPFValue.click();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            String desiredLabel = dataTable.get("Product Family").trim();
+            String optionXpath = "(//*[@id='" + listboxId + "']//*[normalize-space(.)='" + desiredLabel + "'])[last()]";
+            List<WebElement> matches = getDriver().findElements(By.xpath(optionXpath));
+            if (matches.isEmpty()) {
+                Assert.fail("Could not find Product Family option matching '" + desiredLabel
+                        + "' inside listbox '" + listboxId + "'. The dropdown's option markup may"
+                        + " differ from what this method expects -- inspect the open dropdown directly to confirm.");
+            }
+            WebElement row = matches.get(0);
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block:'center'});", row);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            try {
+                row.click();
+            } catch (Exception clickEx) {
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", row);
+            }
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
         }
         closeDropDown.click();
+    }
+
+    private void toggleProductFamilyCheckboxesToMatch(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Set<String> desiredFamilies = new HashSet<>();
+        for (Map<String, String> row : data) {
+            desiredFamilies.add(row.get("Product Family").trim());
+        }
+
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        List<WebElement> optionRows = getDriver().findElements(By.xpath("//li[.//input[@type='checkbox']]"));
+
+        for (WebElement row : optionRows) {
+            String label = row.getText().trim();
+            if (label.equalsIgnoreCase("Select All")) {
+                continue; // toggling this would flip every option at once
+            }
+
+            WebElement checkbox = row.findElement(By.xpath(".//input[@type='checkbox']"));
+            boolean isChecked = checkbox.isSelected();
+            boolean shouldBeChecked = desiredFamilies.contains(label);
+
+            if (isChecked != shouldBeChecked) {
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block:'center'});", row);
+                row.click();
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+            }
+        }
     }
 
     public void clickSelectExcludeCLS(DataTable ExcludeCLS) {
@@ -2037,7 +2340,7 @@ public class DocumentCreateNewPageObject extends PageObject {
             enforcement_rule.waitUntilVisible();
             enforcement_rule.click();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            Assert.assertEquals(2, enforcement_rule_template_data.size());
+            Assert.assertEquals(3, enforcement_rule_template_data.size());
             enforcement_rule.click();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
         } catch (Exception e) {
@@ -2178,6 +2481,16 @@ public class DocumentCreateNewPageObject extends PageObject {
 
     }
 
+    public void selectDocumentStatus(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        DocumentStatus_Column_Input.waitUntilVisible();
+        DocumentStatus_Column_Input.clear();
+        act.moveToElement(DocumentStatus_Column_Input).click().sendKeys(dataTable.get("Document Status")).pause(Duration.ofSeconds(2)).build().perform();
+        act.sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+    }
+
     public void selectLifecycleStatus(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable_map = data.get(0);
@@ -2228,24 +2541,56 @@ public class DocumentCreateNewPageObject extends PageObject {
         Calendar cal = Calendar.getInstance();
         WebElementFacade currentDate;
         String Month = ApprovalAgreementCreatePageObject.theMonth(cal.get(Calendar.MONTH));
-//        String date = cal.get(Calendar.DATE)+Month +cal.get(Calendar.YEAR);
+
+        // 1. Reset scroll to the far left to start from a clean state
+        getJavascriptExecutorFacade().executeScript(
+                "let wrapper = document.querySelector('.conditional-scrollable') || document.querySelector('.doclist-content');" +
+                        "if(wrapper) { wrapper.scrollLeft = 0; }"
+        );
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+        // 2. INCREMENTAL SCROLL: Scroll right slowly until React renders the column
+        boolean isElementFound = false;
+        for (int i = 0; i < 20; i++) { // Try scrolling up to 20 times
+            if (CreatedOnLocalTimeDatePicker.isPresent() && CreatedOnLocalTimeDatePicker.isCurrentlyVisible()) {
+                isElementFound = true;
+                break; // Found it! Stop scrolling.
+            }
+
+            // Scroll right by 300 pixels
+            getJavascriptExecutorFacade().executeScript(
+                    "let wrapper = document.querySelector('.conditional-scrollable') || document.querySelector('.doclist-content');" +
+                            "if(wrapper) { wrapper.scrollBy(300, 0); }"
+            );
+            // Crucial wait to let the React virtual DOM render the new columns
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+        }
+
+        if (!isElementFound) {
+            org.junit.Assert.fail("Could not find the 'Created On (Local Time)' column even after scrolling the table.");
+        }
+
+        // 3. Center it and click
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", CreatedOnLocalTimeDatePicker);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
-        CreatedOnLocalTimeDatePicker.click();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        CreatedOnLocalTimeDatePicker.waitUntilClickable().click();
+
+        // Wait for the calendar pop-up to render
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+        // 4. Select the specific date
         if (cal.get(Calendar.DATE) < 10) {
-            withAction().pause(Duration.ofSeconds(3)).build().perform();
             currentDate = find(By.xpath("//span[contains(text(),'" + Month + "')]/ancestor::div[@class='react-minimal-datetime-range-calendar__header']//following-sibling::div//div[text()='0" + cal.get(Calendar.DATE) + "' and contains(@class,'today')]"));
         } else {
-            withAction().pause(Duration.ofSeconds(3)).build().perform();
             currentDate = find(By.xpath("//span[contains(text(),'" + Month + "')]/ancestor::div[@class='react-minimal-datetime-range-calendar__header']//following-sibling::div//div[text()='" + cal.get(Calendar.DATE) + "' and contains(@class,'today')]"));
         }
+
+        // Perform the double-click for range selection
         currentDate.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         currentDate.waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
-
     public void CreatedOnUTCTime() {
         Calendar cal = Calendar.getInstance();
         WebElementFacade currentDate;
@@ -2572,37 +2917,36 @@ public class DocumentCreateNewPageObject extends PageObject {
     public boolean validateAuthScopeDataForDeliverableCurrencies(DataTable table) {
         boolean overallResult = true;
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        for (Map<String, String> row : data) {
-            String currencyValue = row.get("Deliverable");
-            if (currencyValue != null) {
-                currencyValue = currencyValue.trim();
-                try {
-                    WebElement deliverableContainer = getDriver().findElement(
-                            By.xpath("//span[@class='deliverable-header']/parent::*")
-                    );
-                    getJavascriptExecutorFacade().executeScript(
-                            "arguments[0].scrollIntoView({block:'center'});",
-                            deliverableContainer
-                    );
-                    String fullText = deliverableContainer.getText();
+
+        try {
+            WebElement authScopeHeader = getDriver().findElement(By.xpath("//*[normalize-space(text())='Auth Scope'] | //div[contains(., 'Auth Scope') and @class='accordion-header']"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({behavior: 'smooth', block: 'center'});", authScopeHeader);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            WebElement deliverableContainer = getDriver().findElement(By.xpath("//span[@class='deliverable-header']/parent::* | //*[contains(text(), 'Deliverable:')]"));
+            String fullText = deliverableContainer.getAttribute("textContent");
+            for (Map<String, String> row : data) {
+                String currencyValue = row.get("Deliverable");
+                if (currencyValue != null) {
+                    currencyValue = currencyValue.trim();
                     if (!fullText.contains(currencyValue)) {
-                        System.out.println(
-                                "Validation failed. Expected currency not found: " + currencyValue +
-                                        " | Actual text: " + fullText
-                        );
+                        System.err.println("Validation failed. Expected currency not found: '" + currencyValue + "'");
+                        System.err.println("Actual text found in container: '" + fullText + "'");
                         overallResult = false;
+                    } else {
+                        System.out.println("Successfully found Deliverable currency: " + currencyValue);
                     }
-                } catch (NoSuchElementException e) {
-                    System.out.println(
-                            "Could not find Deliverable section for currency: " + currencyValue
-                    );
-                    overallResult = false;
                 }
             }
+        } catch (NoSuchElementException e) {
+            System.err.println("Could not find the 'Auth Scope' header or Deliverable container in the DOM.");
+            overallResult = false;
+        } catch (Exception e) {
+            System.err.println("An unexpected error occurred during validation: " + e.getMessage());
+            overallResult = false;
         }
+
         return overallResult;
     }
-
     public void clickSelectLimitValueForEditLimit(DataTable limitValueTable) {
         List<Map<String, String>> data = limitValueTable.asMaps(String.class, String.class);
         String newValue = data.get(0).get("Limit Value");
@@ -2697,39 +3041,58 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
     public void validateValueNotPresentInDropdown(String leiValue, String fieldName) {
-        WebElement targetContainer;
+        // Maps the step-friendly field name to the data-testid key
+        String key;
         switch (fieldName) {
             case "Prime Broker 1":
-                targetContainer = selectPB1;
+                key = "PB1";
                 break;
             case "Executive Broker 1":
-                targetContainer = selectEB;
+                key = "EB1";
                 break;
             case "Client 1":
-                targetContainer = selectClient1;
+                key = "Client1";
                 break;
             default:
                 throw new IllegalArgumentException("Invalid field name: " + fieldName);
         }
+
         try {
-            log.info("Checking that " + leiValue + " is NOT in " + fieldName);
-            act.moveToElement(targetContainer).click().build().perform();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            act.sendKeys(leiValue).build().perform();
-            log.info("Typed " + leiValue + " into the active dropdown.");
+            log.info("Checking that '{}' is NOT in '{}'", leiValue, fieldName);
+
+            // Locate the input using semantic data-testid wrapper attributes
+            String inputXpath = String.format("//div[@data-testid='party-input-wrapper-%s']//input", key);
+            WebElementFacade targetInput = find(By.xpath(inputXpath));
+
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", targetInput);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            targetInput.waitUntilClickable().click();
+
+            // If the field already has a pre-filled value, clear it first.
+            // Harmless no-op if the field was already empty.
+            targetInput.sendKeys(Keys.chord(Keys.CONTROL, "a"));
+            targetInput.sendKeys(Keys.BACK_SPACE);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+            targetInput.sendKeys(leiValue);
+            log.info("Typed '{}' into '{}' field.", leiValue, fieldName);
             withAction().pause(Duration.ofSeconds(7)).build().perform();
+
             String menuItemsXpath = "//*[contains(@class, 'menu') or contains(@class, 'results')]//*[text()='" + leiValue + "']";
             List<WebElement> matchingOptions = getDriver().findElements(By.xpath(menuItemsXpath));
+
+            log.info("Dropdown check for '{}' -> Options found: {}", leiValue, matchingOptions.size());
+
             if (matchingOptions.isEmpty()) {
-                log.info("Success: " + leiValue + " was NOT found in " + fieldName + " (Filtered correctly).");
+                log.info("Success: '{}' was NOT found in '{}' (filtered correctly).", leiValue, fieldName);
                 act.sendKeys(Keys.ESCAPE).build().perform();
             } else {
-                log.error("Failure: " + leiValue + " was FOUND in " + fieldName + ".");
-                Assert.fail("Data Source Error: Value found in dropdown when it should be hidden.");
+                log.error("Failure: '{}' was FOUND in '{}'.", leiValue, fieldName);
+                Assert.fail("Data Source Error: '" + leiValue + "' found in '" + fieldName + "' dropdown when it should be hidden.");
             }
 
         } catch (Exception e) {
-            log.error("Error during dropdown validation: " + e.getMessage());
+            log.error("Error during dropdown validation for '{}': {}", fieldName, e.getMessage());
             Assert.fail("Test failed due to: " + e.getMessage());
         }
     }
@@ -2891,8 +3254,13 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
     public void sortInDescendingOrder(String ColumnName) {
-        WebElement element = getDriver().findElement(By.xpath("//div[text()='"+ColumnName+"']//*[local-name()='path']"));
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",element);
+        String xpath = "//div[@class='sorting-head']" +
+                "[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')" +
+                "='" + ColumnName.toLowerCase() + "']";
+        WebElement element = new WebDriverWait(getDriver(), Duration.ofSeconds(10))
+                .until(ExpectedConditions.presenceOfElementLocated(By.xpath(xpath)));
+        getJavascriptExecutorFacade().executeScript(
+                "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         withAction().doubleClick(element).build().perform();
     }
@@ -3194,4 +3562,50 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
         return false;
     }
+    // --- DN Tenor Configuration methods ---
+    public void enableTenor_DN() {
+        try {
+            enableTenorSwitch_DN.waitUntilPresent();
+            getJavascriptExecutorFacade().executeScript(
+                    "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", enableTenorSwitch_DN);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            enableTenorSwitch_DN.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+        } catch (Exception e) {
+            log.error("Unable to enable Tenor for DN-->" + e);
+            Assert.fail();
+        }
+    }
+
+    public void inputAuthTenorValue_DN(DataTable table) {
+        Map<String, String> data = table.asMaps(String.class, String.class).get(0);
+        String value = data.get("Auth Value");
+        try {
+            authTenorValueInput_DN.waitUntilVisible();
+            getJavascriptExecutorFacade().executeScript(
+                    "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", authTenorValueInput_DN);
+            authTenorValueInput_DN.clear();
+            withAction().moveToElement(authTenorValueInput_DN).click().sendKeys(value)
+                    .pause(Duration.ofSeconds(1)).build().perform();
+        } catch (Exception e) {
+            log.error("Unable to input Auth Tenor value for DN-->" + e);
+            Assert.fail();
+        }
+    }
+    public void selectAuthTenorType_DN(DataTable table) {
+        Map<String, String> data = table.asMaps(String.class, String.class).get(0);
+        String tenorType = data.get("Auth Tenor");
+        try {
+            authTenorTypeSelect_DN.waitUntilVisible().click();
+            typeInto(authTenorTypeSelect_DN, tenorType);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            act.sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+        } catch (Exception e) {
+            log.error("Unable to select Auth Tenor type for DN-->" + e);
+            Assert.fail();
+        }
+    }
+
+
 }

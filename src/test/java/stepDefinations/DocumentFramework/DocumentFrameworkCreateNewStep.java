@@ -182,16 +182,23 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         DocumentFrameworkPageObject.deleteAllApprovalWorkflowData();
     }
 
+    @And("User validates the toast message")
+    public void Validate_Error_ToastMessage(DataTable table) {
+        String expectedMessage = table.asList(String.class).get(0).trim();
+        boolean found = documentCreateNewPageObject.isMessageCapturedInHistory(expectedMessage);
+        Assert.assertTrue("Toast message never captured! Expected to see: [" + expectedMessage + "]", found);
+        log.info("Successfully validated toast message from captured history: " + expectedMessage);
+    }
+
     @And("User validates the message")
     public void Validate_Error_Message(DataTable table) {
         String expectedMessage = table.asList(String.class).get(0).trim();
 
         try {
             // Let Serenity handle the waiting natively. It will safely wait up to 10 seconds for the toast to appear.
-            find(By.xpath("//*[contains(normalize-space(.), '" + expectedMessage + "')]"))
-                    .withTimeoutOf(Duration.ofSeconds(10))
-                    .waitUntilVisible();
 
+             String Actualmessgae =find(By.xpath("//div[@class='Toastify__toast-body']")).getText();
+             Assert.assertEquals(expectedMessage,Actualmessgae);
             log.info("Successfully validated toast message: " + expectedMessage);
 
         } catch (Exception e) {

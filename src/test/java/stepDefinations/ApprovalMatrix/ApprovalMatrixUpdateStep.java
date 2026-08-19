@@ -25,6 +25,11 @@ public class ApprovalMatrixUpdateStep extends PageObject {
     public void user_clicks_on_the_update_button() {
         approvalMatrixPageObject.clickupdatebtn();
     }
+    @Then("User click on seqential sequence")
+    public void user_clicks_on_the_sequential_button() {
+        approvalMatrixPageObject.clicksequenctialbtn();
+    }
+
     @When("^User validates the org type and clicks on Update button$")
     public void user_validate_OrgType(List<String> approvalMatrix)  {
         approvalMatrixPageObject.searchAndValidateOrgType(approvalMatrix);
@@ -64,7 +69,13 @@ public class ApprovalMatrixUpdateStep extends PageObject {
 
     @Then("user will select document action and approval groups")
     public void user_will_select_document_action_and_approval_groups(DataTable table){
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         approvalMatrixUpdatePageObject.DocumentActionandapprovalgroup(table);
+    }
+
+    @Then("user ensures {string} column is added in Approval Matrix")
+    public void user_ensures_sequence_column_is_added(String sequenceLabel){
+        approvalMatrixUpdatePageObject.ensureSequenceColumnExists(sequenceLabel);
     }
 
     @Then("user will select document action and approval groups on DF")
@@ -90,9 +101,17 @@ public class ApprovalMatrixUpdateStep extends PageObject {
 
     @And("user will click on Submit button of confirmation pop-up")
     public void confirmation_Submit_popUp() {
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         evaluateJavascript("arguments[0].click();", approvalMatrixUpdatePageObject.getConfirmation_submit_btn());
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
+    @And("user will click on Confirm button of confirmation pop-up")
+    public void confirmation_Confirm_popUp() {
+        Assert.assertTrue(approvalMatrixUpdatePageObject.getRenameConfirmationConfirmBtn().waitUntilVisible().isVisible());
+        evaluateJavascript("arguments[0].click();", approvalMatrixUpdatePageObject.getRenameConfirmationConfirmBtn());
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+    }
+
     @And("User validates for the updated Approval group name in Approval matrix")
     public void user_validates_the_approval_GroupName(String ApprovalGroupName) {
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", approvalMatrixUpdatePageObject.getApprovalGroupName());

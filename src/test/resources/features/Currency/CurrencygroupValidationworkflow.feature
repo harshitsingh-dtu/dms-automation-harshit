@@ -14,7 +14,7 @@ Feature: Workflow of Currency group elements Validation
     And User can reach to Currency Pair group screen
     Then Create new group button is visible to the User
     And Organization filter is visible to the User
-    And Search bar is visible to the User
+    And Currencies pair groups Search bar is visible to the User
     And Columns Currency group name, Organizations, Created On, Action is visible to the User
     And Delete button is visible to the User
     And Update button is visible to the user

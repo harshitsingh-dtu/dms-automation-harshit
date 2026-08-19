@@ -18,7 +18,6 @@ Feature: Document template create new template workflows
       |Participants      |Document_Action           |Approval_sequence|
       |Prime Broker - 1  |New Document              |1                |
       |Initiator         |Edit Approval Workflow    |1                |
-    Then User will use drag and drop PB1 to approval Seq 1 in DF
     Then User clicks on Next button
     And User validates the enforcement screen
     And User will select Enforcement rule for new document for amendment and for termination

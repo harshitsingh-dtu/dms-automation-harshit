@@ -50,7 +50,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade lifecycle_Filter;
     @FindBy(xpath = "//*[text()='Showing all Document Frameworks']")
     private WebElementFacade showing_all_DF;
-    @FindBy(xpath = "//*[text()='DF ID']")
+    @FindBy(xpath = "//*[text()='DF ID'] | //*[contains(text(), 'Document framework ID')]")
     private WebElementFacade DF_ID;
     @FindBy(xpath = "//*[@data-testid='doc-table-th-allowedCurrencies' or text()='Allowed currencies']")
     private WebElementFacade AllowedCurrencies;
@@ -60,18 +60,18 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade DF_VersionID;
     @FindBy(xpath = "//*[text()='DF Status']")
     private WebElementFacade DF_Status;
-    @FindBy(xpath = "//table[@class='doc-table']//tbody//tr//td[6]//span")
+    @FindBy(xpath = "//span[starts-with(@data-testid, 'cell-restriction-status-') and contains(@class, 'Active')]")
     private WebElementFacade DF_status_Value;
-    @FindBy(xpath = "(//td[contains(text(),'DF-')])[1]")
+    @FindBy(xpath = "(//td[contains(normalize-space(.), 'DF-')])[1]")
     private WebElementFacade DF_Abbreviation_ID;
-    @FindBy(xpath = "(//button[contains(text(),'DF-')])[1]")
+    @FindBy(xpath = "(//button[contains(normalize-space(.), 'DF-')])[1]")
     private WebElementFacade DF_Abbreviation_VersionID;
     @FindBy(xpath = "//table[@class='doc-table']//tbody//tr//td[3]//span")
     private WebElementFacade Life_cycle_status;
     @FindBy(xpath = "//div[@class='flex align-center justify-center pointer sidebar-icon']")
     private WebElementFacade menu_btn;
 
-    @FindBy(xpath = "//*[text()='Associated Doc Count']")
+    @FindBy(xpath = "//*[text()='Associated doc count']")
     private WebElementFacade DF_AssociatedDocCount;
     @FindBy(xpath = "//button[@class='link document-count']")
     private WebElementFacade DF_AssociatedDocCountLink;
@@ -106,9 +106,9 @@ public class DocumentFrameworkPageObject extends PageObject {
 
     @FindBy(xpath = "//th[@data-testid='doc-table-th-docType' or text()='Doc type']")
     private WebElementFacade DocType_OnDF_Dashboard;
-    @FindBy(xpath = "//table//th[12]")
+    @FindBy(xpath = "//*[@data-testid='column-label-dnmMaId']")
     private WebElementFacade DNM_MA_ID_DF_Dashboard;
-    @FindBy(xpath = "//table//th[13]")
+    @FindBy(xpath = "//*[@data-testid='column-label-dnmMaMainId']")
     private WebElementFacade DNM_MAIN_ID_DF_Dashboard;
     @FindBy(xpath = "//div[normalize-space()='Document']")
     private WebElementFacade document_tab;
@@ -124,6 +124,8 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade Initiator;
     @FindBy(xpath = "(//div[text()='Drag and Drop here the participant'])[1]")
     private WebElementFacade approvalSeq1;
+    @FindBy(xpath = "//div[@data-testid='drop-cell-placeholder-1-seq-1']")
+    private WebElementFacade dropCellPlaceholder_NewDocument_Seq1;
     @FindBy(xpath = "//td[text()='Edit Document Framework']/..//td[2]/div[1]/div")
     private WebElementFacade approvalSeq2;
     @FindBy(xpath = "//td[text()='Edit Document']/..//td[2]/div[1]/div")
@@ -402,57 +404,56 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade fallbackErrorBubble;
 
     public void filterAndSelectColumnValues_DF(DataTable table) {
-        withAction().pause(Duration.ofSeconds(6)).build().perform();
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
+
         for (Map<String, String> dataTable_map : data) {
-            HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-            String columnName = dataTable.get("Column Name");
+            String columnName = dataTable_map.get("Column Name");
+            String filterValue = dataTable_map.get("value").trim();
+            String lowerCaseColumnName = columnName.toLowerCase().trim();
 
             log.info("Filtering column: " + columnName);
 
-            String xpath;
-            if (columnName.toLowerCase().contains("pb") || columnName.toLowerCase().contains("eb") || columnName.toLowerCase().contains("client")) {
-                String[] nameParts = columnName.split(" ");
-                StringBuilder conditions = new StringBuilder();
-                for (String part : nameParts) {
-                    if (part.trim().isEmpty()) continue;
-                    if (conditions.length() > 0) conditions.append(" and ");
-                    conditions.append("contains(translate(normalize-space(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '")
-                            .append(part.toLowerCase()).append("')");
-                }
-                xpath = "//th[descendant::span[" + conditions.toString() + "]]//input";
-            } else {
-                xpath = "//th[descendant::span[normalize-space()='" + columnName + "']]//input";
-            }
+            try {
+                // 1. Flexible Case-insensitive XPath using contains() to ignore sort arrows
+                String headerXpath = "//th[descendant::*[contains(translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerCaseColumnName + "')]] | //th[contains(translate(@data-testid, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerCaseColumnName + "')]";
 
-            WebElementFacade filterOnListingScreen = find(By.xpath(xpath));
-            filterOnListingScreen.waitUntilPresent();
+                WebElementFacade columnHeader = find(By.xpath(headerXpath));
+                columnHeader.withTimeoutOf(Duration.ofSeconds(10)).waitUntilPresent();
 
-            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterOnListingScreen);
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
+                // 2. SCROLL the column header into the center of the view
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });", columnHeader);
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
 
-            filterOnListingScreen.waitUntilClickable().click();
-            filterOnListingScreen.clear();
+                // 3. Find the input field specifically inside this visible header
+                WebElementFacade filterOnListingScreen = columnHeader.find(By.xpath(".//input"));
+                filterOnListingScreen.waitUntilClickable();
 
-            String columnNameUpper = columnName.toUpperCase();
-            if (columnNameUpper.contains("PB") || columnNameUpper.contains("EB") || columnNameUpper.contains("CLIENT")) {
-                if (dataTable.get("value").trim().equalsIgnoreCase("A1 Fund SPC")) {
-                    withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
-                } else {
-                    String filterValue = dataTable.get("value").trim();
-                    withAction().sendKeys(filterValue).pause(Duration.ofSeconds(4)).build().perform();
+                evaluateJavascript("arguments[0].click();", filterOnListingScreen);
 
-                    try {
-                        // Find all matching options in dropdown
+                // Use Ctrl+A / Backspace for a cleaner wipe of existing values like "Draft"
+                filterOnListingScreen.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+
+                // 4. Fill in the values
+                String columnNameUpper = columnName.toUpperCase();
+                // Route PB, EB, Client, AND Lifecycle Status to the Dropdown logic
+                if (columnNameUpper.contains("PB") || columnNameUpper.contains("EB") || columnNameUpper.contains("CLIENT") || columnNameUpper.contains("STATUS") || columnNameUpper.contains("LIFECYCLE")) {
+
+                    if (filterValue.equalsIgnoreCase("A1 Fund SPC")) {
+                        filterOnListingScreen.type(filterValue);
+                        find(By.xpath("//div[@role='presentation']")).withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible();
+                        withAction().sendKeys(Keys.ARROW_DOWN).sendKeys(Keys.RETURN).build().perform();
+                    } else {
+                        filterOnListingScreen.type(filterValue);
+                        withAction().pause(Duration.ofSeconds(4)).build().perform();
+
                         String lowerValue = filterValue.toLowerCase();
                         List<WebElementFacade> options = findAll(By.xpath(
-                                "//div[@role='presentation']//*[contains(translate(normalize-space(.), " +
-                                        "'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')] | " +
-                                        "//li[@role='option' and contains(translate(normalize-space(.), " +
-                                        "'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')]"
+                                "//div[@role='presentation']//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')] | " +
+                                        "//li[@role='option' and contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')]"
                         ));
 
-                        // Pick EXACT text match (case-insensitive)
                         WebElementFacade exactMatch = null;
                         for (WebElementFacade option : options) {
                             String optionText = option.getText().replaceAll("\\s+", " ").trim();
@@ -474,20 +475,23 @@ public class DocumentFrameworkPageObject extends PageObject {
                         } else {
                             log.error("No exact match found for '{}'. Available options: {}", filterValue,
                                     options.stream().map(o -> o.getText().trim()).collect(java.util.stream.Collectors.toList()));
-                            Assert.fail("Dropdown exact match not found for: '" + filterValue +
-                                    "'. Please check the value in feature file matches exactly with UI dropdown.");
+                            Assert.fail("Dropdown exact match not found for: '" + filterValue + "'");
                         }
-                    } catch (Exception ex) {
-                        log.error("Failed to select option '{}'. Error: {}", filterValue, ex.getMessage());
-                        Assert.fail("Failed to select dropdown option: '" + filterValue + "'");
                     }
+                } else {
+                    // For standard text inputs
+                    filterOnListingScreen.type(filterValue);
+                    withAction().pause(Duration.ofSeconds(3)).build().perform();
+                    withAction().sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
                 }
-            } else {
-                withAction().pause(Duration.ofSeconds(1)).sendKeys(dataTable.get("value").trim()).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
-            }
 
-            withAction().pause(Duration.ofSeconds(3)).build().perform();
-            withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
+                withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
+
+            } catch (Exception e) {
+                log.error("Failed to filter column '{}'. Error: {}", columnName, e.getMessage());
+                Assert.fail("Test failed: Could not filter column '" + columnName + "'. See logs.");
+            }
         }
     }
 
@@ -508,7 +512,7 @@ public class DocumentFrameworkPageObject extends PageObject {
             withAction().pause(Duration.ofSeconds(1)).build().perform();
 
             WebElementFacade clickCross = headerCell.find(By.xpath(".//button[1]"));
-            
+
             try {
                 clickCross.withTimeoutOf(Duration.ofSeconds(3)).waitUntilClickable().click();
             } catch (Exception e) {
@@ -544,10 +548,31 @@ public class DocumentFrameworkPageObject extends PageObject {
     }
 
     public void selectApprovalWorkflowPB1toSeq1() {
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", approvalSeq1);
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", dropCellPlaceholder_NewDocument_Seq1);
         getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-20)");
-        act.dragAndDrop(PB1_participant, approvalSeq1).build().perform();
-        act.pause(Duration.ofSeconds(5)).build().perform();
+
+        String script =
+                "function simulateDragAndDrop(source, destination) {\n" +
+                        "    const dataTransfer = new DataTransfer();\n" +
+                        "    const dragStartEvent = new DragEvent('dragstart', {bubbles: true, cancelable: true, dataTransfer: dataTransfer});\n" +
+                        "    source.dispatchEvent(dragStartEvent);\n" +
+                        "    const dropEvent = new DragEvent('drop', {bubbles: true, cancelable: true, dataTransfer: dataTransfer});\n" +
+                        "    destination.dispatchEvent(dropEvent);\n" +
+                        "    const dragEndEvent = new DragEvent('dragend', {bubbles: true, cancelable: true, dataTransfer: dataTransfer});\n" +
+                        "    source.dispatchEvent(dragEndEvent);\n" +
+                        "}\n" +
+                        "simulateDragAndDrop(arguments[0], arguments[1]);";
+        getJavascriptExecutorFacade().executeScript(script, PB1_participant, dropCellPlaceholder_NewDocument_Seq1);
+
+        act.pause(Duration.ofSeconds(2)).build().perform();
+
+        boolean stillEmpty = !findAll(By.xpath("//div[@data-testid='drop-cell-placeholder-1-seq-1' and normalize-space()='Drag and Drop here the participant']")).isEmpty();
+        if (stillEmpty) {
+            Assert.fail("Drag and drop of Prime Broker - 1 into Approval sequence - 1 did not register: "
+                    + "the cell still shows the empty placeholder text after the simulated drop.");
+        }
+
+        act.pause(Duration.ofSeconds(3)).build().perform();
     }
 
     public void selectApprovalWorkflowPB1ToSeq2() {
@@ -652,7 +677,7 @@ public class DocumentFrameworkPageObject extends PageObject {
         log.info("Attempting to capture DF Version ID from screen header...");
         WebElementFacade idElement = find(By.xpath("//h2[contains(text(),'DF-')] | //div[contains(@class,'header')]//span[contains(text(),'DF-')] | //div[contains(text(),'DF-') and (contains(@class,'version') or contains(@class,'label'))]"));
         idElement.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible();
-        
+
         String dfVersionID = idElement.getText().trim();
         if (dfVersionID.contains(":")) {
             dfVersionID = dfVersionID.substring(dfVersionID.indexOf(":") + 1).trim();
@@ -660,7 +685,7 @@ public class DocumentFrameworkPageObject extends PageObject {
         if (dfVersionID.toLowerCase().contains("version")) {
              dfVersionID = dfVersionID.replaceAll("(?i)version", "").trim();
         }
-        
+
         net.serenitybdd.core.Serenity.setSessionVariable("STORED_DF_VERSION_ID").to(dfVersionID);
         log.info("Successfully captured DF Version ID: " + dfVersionID);
     }
@@ -671,7 +696,7 @@ public class DocumentFrameworkPageObject extends PageObject {
             log.error("No stored DF Version ID found in session. Failing validation.");
             Assert.fail("DF Version ID was not captured in a previous step.");
         }
-        
+
         log.info("Filtering for stored DF Version ID: " + storedID);
         WebElementFacade filterBox = find(By.xpath("//th[descendant::span[normalize-space()='DF Version ID']]//input"));
         filterBox.waitUntilPresent();
@@ -697,7 +722,7 @@ public class DocumentFrameworkPageObject extends PageObject {
 
         String countCellXPath = "//tr[contains(., '" + storedID + "')]//td[" + columnIndex + "]";
         WebElementFacade countCell = find(By.xpath(countCellXPath));
-        
+
         String actualCount = "";
         for (int i = 0; i < 10; i++) {
             actualCount = countCell.getText().trim();
@@ -705,7 +730,7 @@ public class DocumentFrameworkPageObject extends PageObject {
                 WebElementFacade btn = countCell.find(By.xpath(".//button"));
                 if (btn.isPresent()) actualCount = btn.getText().trim();
             }
-            
+
             if (!actualCount.isEmpty() && !actualCount.contains("DF-")) {
                 break;
             }
@@ -722,7 +747,8 @@ public class DocumentFrameworkPageObject extends PageObject {
         if (!data.isEmpty()) {
             String firstParticipant = data.get(0).get("Participants");
             log.info("Waiting for Approval Workflow screen to load. Checking for participant: " + firstParticipant);
-            find(By.xpath("//div[@class='dragBox']//div[contains(text(),'" + firstParticipant + "')] | //div[@class='dragBox']//div[contains(text(),'Initiator')]")).withTimeoutOf(Duration.ofSeconds(60)).waitUntilVisible();
+            String xpath = "//div[contains(@class,'dragBox')]//*[contains(normalize-space(.),'" + firstParticipant + "')] | //div[contains(@class,'dragBox')]//*[contains(normalize-space(.),'Initiator')]";
+            find(By.xpath(xpath)).withTimeoutOf(Duration.ofSeconds(60)).waitUntilVisible();
         }
 
         String script =
@@ -1016,8 +1042,8 @@ public class DocumentFrameworkPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(10)).build().perform();
         String actual = ScopeChangeText1.getText().trim() + " " + ScopeChangeText2.getText().trim();
         log.info("Actual Scope Change Text: " + actual);
-        boolean result = actual.contains(s1) && 
-                        (actual.toLowerCase().contains(s2.toLowerCase()) || actual.contains(s2)) && 
+        boolean result = actual.contains(s1) &&
+                        (actual.toLowerCase().contains(s2.toLowerCase()) || actual.contains(s2)) &&
                         (actual.toLowerCase().contains(s3.toLowerCase()) || actual.contains(s3));
         return result;
     }
@@ -1085,7 +1111,7 @@ public class DocumentFrameworkPageObject extends PageObject {
 
     public void navigateToDocumentFrameWorkScreen() {
         try {
-            withAction().pause(Duration.ofSeconds(8)).build().perform();
+            withAction().pause(Duration.ofSeconds(15)).build().perform();
             menu_btn.waitUntilClickable().click();
             if (Document_Framework_tab.isVisible()) {
                 withAction().pause(Duration.ofSeconds(2)).build().perform();

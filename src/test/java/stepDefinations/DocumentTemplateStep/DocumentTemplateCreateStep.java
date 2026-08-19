@@ -83,6 +83,11 @@ public class DocumentTemplateCreateStep extends PageObject {
         Assert.assertTrue(documentTemplateCreatePageObject.getEnforcementRule_immediate_DF().isVisible());
     }
 
+    @And("^User validates the enforcement data on preview tab$")
+    public void validates_enforcement_data_on_preview_tab(DataTable table) {
+        documentTemplateCreatePageObject.validateEnforcementDataOnPreviewTab(table);
+    }
+
     @Then("^User validates the enforcement data as immediate in DF$")
     public void validates_enforcement_data_immediate_in_DF() {
     documentTemplateCreatePageObject.verifySingleImmediateInputIsPresentAndVisible();

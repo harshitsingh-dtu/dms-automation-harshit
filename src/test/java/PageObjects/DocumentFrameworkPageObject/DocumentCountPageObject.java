@@ -190,13 +190,13 @@ public class DocumentCountPageObject extends PageObject {
     }
 
     public void associatedDrawer() {
-        Assert.assertTrue(associateddrawer.isVisible());
-        Assert.assertTrue(docStatus.isVisible());
-        Assert.assertTrue(updatedOn.isVisible());
+        Assert.assertTrue(associateddrawer.isDisplayed());
+        Assert.assertTrue(docStatus.isDisplayed());
+        Assert.assertTrue(updatedOn.isDisplayed());
 //        Assert.assertTrue(updatedBy.isVisible());
-        Assert.assertTrue(documentType.isVisible());
-        Assert.assertTrue(documentVersionID.isVisible());
-        Assert.assertTrue(documentID.isVisible());
+        Assert.assertTrue(documentType.isDisplayed());
+        Assert.assertTrue(documentVersionID.isDisplayed());
+        Assert.assertTrue(documentID.isDisplayed());
     }
 
     public void checkDocIDAndVersion() {

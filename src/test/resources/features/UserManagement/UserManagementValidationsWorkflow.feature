@@ -41,7 +41,7 @@ Feature: User Management validation workflows for listing screen
     Given User is on the User onboarding screen
     When User will search for the User
       |User|
-      |jack.jeffreys.1@osttra.com|
+      |automation.user1@yopmail.com|
     Then User clicks on update button
     Then User can see role mapping,LEI,Org type actions
     And User is able to select Doc type from Doc type dropdown
@@ -66,7 +66,7 @@ Feature: User Management validation workflows for listing screen
     Given User is on the User onboarding screen
     When User will search for the User
       |User|
-      |jack.jeffreys.1@osttra.com|
+      |automation.user1@yopmail.com|
     Then User clicks on update button
     Then User can see role mapping,LEI,Org type actions
     And User is able to select Doc type from Doc type dropdown
@@ -91,7 +91,7 @@ Feature: User Management validation workflows for listing screen
     Given User is on the User onboarding screen
     When User will search for the User
       |User|
-      |jack.jeffreys.1@osttra.com|
+      |automation.user1@yopmail.com|
     Then User clicks on update button
     Then User can see role mapping,LEI,Org type actions
     And User is able to select Doc type from Doc type dropdown
@@ -111,7 +111,7 @@ Feature: User Management validation workflows for listing screen
   Scenario: Verify Removing LEIs
     Given User is on User Management Edit Details screen
       |users|
-      |jack.jeffreys.1@osttra.com|
+      |automation.user1@yopmail.com|
     Then User will search for LEI org type and remove it on the user management service edit screen
       | Org LEI                               |Doc Type| Org type |
       | OSTTRA INDIA SERVICES PRIVATE LIMITED |DN      | PB       |
@@ -119,7 +119,7 @@ Feature: User Management validation workflows for listing screen
     And User reaches the User Management screen
     Then User will search for the User
       |User|
-      |jack.jeffreys.1@osttra.com|
+      |automation.user1@yopmail.com|
     Then User Click on Update button and redirect to update screen
 
     #Failed due to DMGS-6048
@@ -128,7 +128,7 @@ Feature: User Management validation workflows for listing screen
     Given User is on the User onboarding screen
     When User will search for the User
       |User|
-      |jack.jeffreys.1@osttra.com|
+      |automation.user1@yopmail.com|
     Then User clicks on update button
     Then User can see role mapping,LEI,Org type actions
     Then User will search for LEI org type and remove it on the user management service edit screen
@@ -153,7 +153,7 @@ Feature: User Management validation workflows for listing screen
     Given User is on the User onboarding screen
     When User will search for the User
       |User|
-      |jack.jeffreys.1@osttra.com|
+      |surbhi.singh2@osttra.com|
     Then User should be able to change the status using toggle button
     And User validates the message
       |User Status updated to in-active |
@@ -188,4 +188,4 @@ Feature: User Management validation workflows for listing screen
     Then User clicks on update button
     Then User validates all the information on User Access Page
       |FirstName | LastName    |Email ID                |MobileNo     |Org                                   |
-      |Surbhi    | Singh       |surbhi.singh2@osttra.com|1 6289292928 |OSTTRA INDIA SERVICES PRIVATE LIMITED|
+      |Surbhi    | Singh       |surbhi.singh2@osttra.com|+1 6289292928 |OSTTRA INDIA SERVICES PRIVATE LIMITED|

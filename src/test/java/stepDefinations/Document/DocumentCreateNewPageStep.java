@@ -224,6 +224,12 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
         documentCreateNewPageObject.user_select_acting_as_in_DF_DN(table);
     }
+    @And("User searches for acting as value in DF DN Screen")
+    public void user_searches_for_acting_as_value_in_DF_DN(DataTable table) {
+        ((JavascriptExecutor)getDriver()).executeScript("window.scrollTo(0, 0)");
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        documentCreateNewPageObject.search_acting_as_in_DF_DN(table);
+    }
 
     @When("User select unique parties as Client1,PrimeBroker2")
     public void user_select_parties_as_prime_broker1_client1(DataTable table) {
@@ -264,6 +270,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User clicks on Next button")
     public void user_clicks_on_next_button() {
+        documentCreateNewPageObject.startContinuousToastInterceptor();
         documentCreateNewPageObject.clickNextbtn();
     }
 
@@ -474,6 +481,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_Validates_PB_notes_data(String Notes) {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getPB_Notes_Preview());
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertEquals(documentCreateNewPageObject.getPB_Notes_Preview().getText(),Notes);
     }
     @Then("User validate Common notes data in preview")
@@ -727,6 +735,12 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_validate_AuthScope() {
         documentCreateNewPageObject.validateAuthScope();
     }
+
+    @Then("user validate the Auth Scope data")
+    public void user_validate_the_auth_scope_data(DataTable table) {
+        documentCreateNewPageObject.validateAuthScopeDataDetailed(table);
+    }
+
     @Then("User validates Auth Scope is visible")
     public void user_validate_AuthScope_isVisible() {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
@@ -792,6 +806,16 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_will_edit_product_family(DataTable table) {
         documentCreateNewPageObject.clickEditProductFamily(table);
     }
+
+    @Then("User clicks on Limit Scope edit icon 4way")
+    public void user_clicks_on_limit_scope_edit_icon_4way(DataTable table) {
+        documentCreateNewPageObject.editLimitScopeProductFamily(table);
+    }
+
+    @Then("User edit the Product family 4way")
+    public void user_will_edit_product_family_4way(DataTable table) {
+        documentCreateNewPageObject.editProductFamily4Way(table);
+    }
     @Then("User edit the Product family for DF")
     public void user_will_edit_product_family_DF(DataTable table) {
         documentCreateNewPageObject.clickEditProductFamily_DF(table);
@@ -818,8 +842,18 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User click on save icon for limit line for DF")
     public void click_On_Save_IconDF() {
+        documentCreateNewPageObject.startContinuousToastInterceptor();
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentCreateNewPageObject.getSave_IconDF());
         documentCreateNewPageObject.getSave_IconDF().click();
+    }
+    @Then("User click on save icon for limit line for 4way")
+    public void click_On_Save_Icon_4way() {
+        documentCreateNewPageObject.startContinuousToastInterceptor();
+        WebElement saveBtn = getDriver().findElement(By.xpath("//button[@aria-label='Save']"));
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", saveBtn);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        getJavascriptExecutorFacade().executeScript("arguments[0].click();", saveBtn);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
     @Then("User clicks on Delete icon for limit line")
     public void click_On_Delete_Icon_LimitLineDF() {
@@ -877,10 +911,12 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User clicks on submit for approval button")
     public void submit_for_approval() {
+        documentCreateNewPageObject.startContinuousToastInterceptor();
         documentCreateNewPageObject.getSubmitForApprovalButton().waitUntilClickable();
         documentCreateNewPageObject.getSubmitForApprovalButton().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
+
     @Then("User clicks on submit for approval button for Edit Limit")
     public void submit_for_approval_for_edit_limit() {
         documentCreateNewPageObject.getSubmitForApprovalButtonForEditLimit().waitUntilClickable();
@@ -937,6 +973,7 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User clicks on Preview & Submit tab")
     public void user_clicks_on_preview_submit_tab() {
+        documentCreateNewPageObject.startContinuousToastInterceptor();
         documentCreateNewPageObject.clickPreviewAndSubmitTab();
     }
     @Then("User click on Cancel icon and select yes")
@@ -1006,6 +1043,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User clicks on limit line edit icon and enters value")
     public void EditLimitLineAndEnterValue(String LimitValue) {
+        documentCreateNewPageObject.startContinuousToastInterceptor();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         documentCreateNewPageObject.EditLimitLine(LimitValue);
     }
@@ -1258,6 +1296,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @When("User validates the DN document on listing screen")
     public void ValidateDocument() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(documentCreateNewPageObject.getDN_doc_Listing_screen().isVisible());
     }
     @When("User validates the 4Way document on listing screen")
@@ -1626,6 +1665,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @And("Click on Approve button of popup")
     public void clickOnApproveButtonOfPopup() {
+        documentCreateNewPageObject.startContinuousToastInterceptor();
         documentCreateNewPageObject.getApproveButton().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
@@ -1814,5 +1854,20 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User clicks on {string} button")
     public void user_clicks_on_dynamic_button(String buttonName) {
         documentCreateNewPageObject.clickOnDynamicButton(buttonName);
+    }
+
+    @And("User enables Tenor for DN")
+    public void user_enables_tenor_for_DN() {
+        documentCreateNewPageObject.enableTenor_DN();
+    }
+
+    @Then("User will input Auth Tenor value for DN")
+    public void user_will_input_auth_tenor_value_for_DN(DataTable table) {
+        documentCreateNewPageObject.inputAuthTenorValue_DN(table);
+    }
+
+    @Then("User will select tenor in Auth Tenor for DN")
+    public void user_will_select_tenor_in_auth_tenor_for_DN(DataTable table) {
+        documentCreateNewPageObject.selectAuthTenorType_DN(table);
     }
 }

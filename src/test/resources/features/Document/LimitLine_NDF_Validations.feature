@@ -5,13 +5,28 @@ Feature: Validate Exclude NDF Clear Trades Checkbox for EDN
 
   @TC_01 @TC_02 @TC_03 @TC_05 @TC_06 @TC_07
   Scenario: Verify exclusion option is correctly enabled when limit scope include 'Cash' products and also validates on View as PDF screen.
-    Given User is on the all document screen
-    And User clicks on Column Selection button
+        Given User resets DN document
+      | docTypeId   |2bf00cd5-9056-41a1-a44d-5eb7a555010d |
+      | pbLeiId     |254900SLCV8KI86BHL86                 |
+      | ebLeiId     |984500FF08A0VDFA6976                 |
+      | clientLeiId |549300ZLVED0VPNQPO73                 |
+    Given User will go to Document screen
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
       | Column Name                  |
       | PB-1 Legal Entity Name       |
       | Client-1 Legal Entity Name   |
       | EB-1 Legal Entity Name       |
+    Then User will click on Create new document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | DN            | PB        |
+    And User select the LEIs
+      | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB 1           | Osttra Group Ltd.                     |
+      | Client 1       | 3G Fund, L.P.                        |
+    Then User clicks on Next button
+    Then User is on the all document screen
+    And User clicks on Column Selection button
     And user will select Column Values on Document listing screen
       |Column Name                   |value                                 |
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
@@ -30,7 +45,7 @@ Feature: Validate Exclude NDF Clear Trades Checkbox for EDN
     Then User validates the message
       |To exclude FX NDF cleared utilization from credit lines|
     Then User clicks on Next button
-    Then User validates the message
+    Then User validates the toast message
       |Limit scope updated successfully|
     Then User clicks on Preview & Submit tab
     Then User clicks on Limit Scope Tab in Final Preview
@@ -40,10 +55,26 @@ Feature: Validate Exclude NDF Clear Trades Checkbox for EDN
 
   @TC_04 @TC_06 @TC_07
   Scenario: Verify exclusion option is correctly disabled when limit scope doesn't include 'Cash' products and also validates on View as PDF screen.
+    Given User resets DN document
+      | docTypeId   |2bf00cd5-9056-41a1-a44d-5eb7a555010d |
+      | pbLeiId     |254900SLCV8KI86BHL86                |
+      | ebLeiId     |549300ZLVED0VPNQPO73                 |
+      | clientLeiId |549300ZLVED0VPNQPO73                 |
     Given User is on the all document screen
+    Then User will click on Create new document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | DN            | PB        |
+    And User select the LEIs
+      | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB 1           | 3G Fund, L.P.                    |
+      | Client 1       | 3G Fund, L.P.                      |
+    Then User clicks on Next button
+    #Then User refreshes the document screen
+    Then User is on the all document screen
     And user will select Column Values on Document listing screen
       |Column Name                   |value               |
-      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED|
       |EB-1 Legal Entity Name        |3G Fund, L.P.       |
       |Client-1 Legal Entity Name    |3G Fund, L.P.       |
       |Document Status               |Draft               |
@@ -57,7 +88,7 @@ Feature: Validate Exclude NDF Clear Trades Checkbox for EDN
     Then User clicks on limit line edit icon and enters value
       |100|
     Then User clicks on Next button
-    Then User validates the message
+    Then User validates the toast message
       |Limit scope updated successfully|
     Then User clicks on Preview & Submit tab
     Then User clicks on Limit Scope Tab in Final Preview
@@ -111,14 +142,13 @@ Feature: Validate Exclude NDF Clear Trades Checkbox for EDN
     And User select the LEIs
       |Client 1         |Voorro B.V.  |
     Then User clicks on Next button
-    Then User validates the message
-      |Document copied successfully.|
+    Then User validates the toast message
+      |Document copied successfully|
     Then User clicks on Preview & Submit tab
     Then User clicks on Limit Scope Tab in Final Preview
     And Verify NDF Cleared Trades checkbox is set to True in EDN Preview
     Then User clicks on view as PDF button
     And Verify NDF Cleared Trades checkbox is set to true for View as PDF
-
 
  @ResetData @TC_11
  Scenario: Deleting the above created DN using copy functionality - NDF trades are included
@@ -160,8 +190,8 @@ Feature: Validate Exclude NDF Clear Trades Checkbox for EDN
     And User select the LEIs
       |Client 1         |Voorro B.V.  |
     Then User clicks on Next button
-    Then User validates the message
-      |Document copied successfully.|
+    Then User validates the toast message
+      |Document copied successfully|
     Then User clicks on Preview & Submit tab
     Then User clicks on Limit Scope Tab in Final Preview
     And Verify NDF Cleared Trades checkbox is set to False

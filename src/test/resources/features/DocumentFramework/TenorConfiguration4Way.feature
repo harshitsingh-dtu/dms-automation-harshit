@@ -3,6 +3,16 @@
 Feature: To validate the Tenor configuration in 4 Way
 
   Scenario: To validate all above steps in 4 ways
+    Given User resets 4Way document
+      | docTypeId         | 4dcb345e-4611-4a3c-931f-b5325c3df722 |
+      | pb1LeiId          | 254900SLCV8KI86BHL86                 |
+      | pb1OrgTypeKey     | 1                                    |
+      | pb2LeiId          | 743700BTHBACD5DF5C04                 |
+      | pb2OrgTypeKey     | 1                                    |
+      | client1LeiId      | 9845008BSEED6B1A9984                 |
+      | client1OrgTypeKey | 3                                    |
+      | client2LeiId      | 6SHGI4ZSSLCXXQSBB395                 |
+      | client2OrgTypeKey | 3                                    |
     Given User will go to Document screen
     Then User will click on Create new document
     Then User select document type,acting as

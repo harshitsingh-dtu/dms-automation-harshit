@@ -88,4 +88,9 @@ public class ProductGroupUpdatePageStep extends PageObject {
     public void userDeletesTheFollowingProductGroupAndValidateTheSuccess(DataTable table) {
         productGroupUpdatePageObject.deleteProductGroupAndValidate(table);
     }
+
+    @Then("^User deletes the following Product group if it exists$")
+    public void userDeletesTheFollowingProductGroupIfExists(DataTable table) {
+        productGroupUpdatePageObject.deleteProductGroupIfExists(table);
+    }
 }

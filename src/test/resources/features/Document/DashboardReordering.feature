@@ -31,17 +31,17 @@ Feature: Validate Columns and filters on DF Dashboard, Document Dashboard, Bulk 
     When User clicks on Column Selection button
     And User Drags the column to the top
       |Column Name         |
-      |Document Type       |
+      |Document type       |
     Then User clicks on Cancel button
     And User verify the sequence of Columns
       |Sequence             |
       |Document ID          |
-      |Document Version ID  |
-      |Document Status      |
+      |Document version ID  |
+      |Document status      |
     Then User clicks on BulkAction button
     Then User clicks on editButton for BulkEdit
     Then User will select doc type for edit
-      | Doc Type |
+      | Document type |
       | 4 way    |
     Then User will select acting as LEIs for edit
       | Acting as          |
@@ -53,13 +53,13 @@ Feature: Validate Columns and filters on DF Dashboard, Document Dashboard, Bulk 
     When User clicks on Column Selection button
     And User Drags the column to the top
       |Column Name         |
-      |Document Type       |
+      |Document type       |
     Then User clicks on Cancel button
     And User verify the sequence of Columns for Bulk Edit Screen
       |Sequence             |
       |Document ID          |
-      |Document Version ID  |
-      |Document Status      |
+      |Document version ID  |
+      |Document status      |
 
   @TC_03 @TC_06
   Scenario: Verify Re-order column "Accept Button" via Drag & Drop of Document Dashboard & Bulk action
@@ -67,20 +67,20 @@ Feature: Validate Columns and filters on DF Dashboard, Document Dashboard, Bulk 
     When User clicks on Column Selection button
     And User Drags the column to the top
       |Column Name         |
-      |Document Status     |
+      |Document status     |
     Then User can see Apply button on the Add Edit screen
     Then User clicks on Apply button
     And User verify the sequence of Columns
       |Sequence             |
-      |Document Status      |
+      |Document status      |
       |Document ID          |
-      |Document Version ID  |
+      |Document version ID  |
     Then User refreshes the browser
     And User verify the sequence of Columns
       |Sequence             |
-      |Document Status      |
+      |Document status      |
       |Document ID          |
-      |Document Version ID  |
+      |Document version ID  |
     Then User clicks on BulkAction button
     Then User clicks on editButton for BulkEdit
     Then User will select doc type for edit
@@ -96,20 +96,20 @@ Feature: Validate Columns and filters on DF Dashboard, Document Dashboard, Bulk 
     When User clicks on Column Selection button
     And User Drags the column to the top
       |Column Name         |
-      |Document Status     |
+      |Document status     |
     Then User can see Apply button on the Add Edit screen
     Then User clicks on Apply button
     And User verify the sequence of Columns for Bulk Edit Screen
       |Sequence             |
-      |Document Status      |
+      |Document status      |
       |Document ID          |
-      |Document Version ID  |
+      |Document version ID  |
     Then User refreshes the browser
     And User verify the sequence of Columns for Bulk Edit Screen
       |Sequence             |
-      |Document Status      |
+      |Document status      |
       |Document ID          |
-      |Document Version ID  |
+      |Document version ID  |
 
   @TC_02 @TC_03 @TC_011
   Scenario: Verify Drag & Drop of DF Dashboard
@@ -122,23 +122,23 @@ Feature: Validate Columns and filters on DF Dashboard, Document Dashboard, Bulk 
     And User verify the sequence of Columns
       |Sequence             |
       |Lifecycle status     |
-      |DF ID                |
-      |DF Version ID        |
+      |Document framework ID |
+      |DF version ID        |
     Then User refreshes the browser
     And User verify the sequence of Columns
       |Sequence             |
       |Lifecycle status     |
-      |DF ID                |
-      |DF Version ID        |
+      |Document framework ID                |
+      |DF version ID        |
 
   @TC_04
   Scenario: Validating logging out and logging back in, the user’s custom column arrangement is preserved
     Given User is on Document Page
     And User verify the sequence of Columns
       |Sequence             |
-      |Document Status      |
+      |Document status      |
       |Document ID          |
-      |Document Version ID  |
+      |Document version ID  |
     Then User clicks on BulkAction button
     Then User clicks on editButton for BulkEdit
     Then User will select doc type for edit
@@ -153,15 +153,15 @@ Feature: Validate Columns and filters on DF Dashboard, Document Dashboard, Bulk 
     Then User clicks on NextButton
     And User verify the sequence of Columns for Bulk Edit Screen
       |Sequence             |
-      |Document Status      |
+      |Document status      |
       |Document ID          |
-      |Document Version ID  |
+      |Document version ID  |
     Then User is on Document Framework Page Again
     And User verify the sequence of Columns
       |Sequence             |
       |Lifecycle status     |
-      |DF ID                |
-      |DF Version ID        |
+      |Document framework ID|
+      |DF version ID        |
 
 #Step def for line no.172 to be shared by Akshita
 #  @TC_01 @TC_09
@@ -205,20 +205,20 @@ Feature: Validate Columns and filters on DF Dashboard, Document Dashboard, Bulk 
     When User clicks on Column Selection button
     And User Drags the column to 3rd position
       |Column Name         |
-      |Document Status     |
+      |Document status     |
     Then User can see Apply button on the Add Edit screen
     Then User clicks on Apply button
     And User verify the sequence of Columns
       |Sequence             |
       |Document ID          |
-      |Document Version ID  |
-      |Document Status      |
+      |Document version ID  |
+      |Document status      |
     Then User refreshes the browser
     And User verify the sequence of Columns
       |Sequence             |
       |Document ID          |
-      |Document Version ID  |
-      |Document Status      |
+      |Document version ID  |
+      |Document status      |
   Then User clicks on BulkAction button
   Then User clicks on editButton for BulkEdit
   Then User will select doc type for edit
@@ -234,20 +234,20 @@ Feature: Validate Columns and filters on DF Dashboard, Document Dashboard, Bulk 
   When User clicks on Column Selection button
   And User Drags the column to 3rd position
     |Column Name         |
-    |Document Status     |
+    |Document status     |
   Then User can see Apply button on the Add Edit screen
   Then User clicks on Apply button
   And User verify the sequence of Columns for Bulk Edit Screen
     |Sequence             |
     |Document ID          |
-    |Document Version ID  |
-    |Document Status      |
+    |Document version ID  |
+    |Document status      |
   Then User refreshes the browser
   And User verify the sequence of Columns for Bulk Edit Screen
     |Sequence             |
     |Document ID          |
-    |Document Version ID  |
-    |Document Status      |
+    |Document version ID  |
+    |Document status      |
     Then User is on Document Framework Page Again
     When User clicks on Column Selection button
     And User Drags the column to 3rd position
@@ -256,12 +256,12 @@ Feature: Validate Columns and filters on DF Dashboard, Document Dashboard, Bulk 
     Then User clicks on Apply button
     And User verify the sequence of Columns
       |Sequence             |
-      |DF ID                |
-      |DF Version ID        |
+      |Document framework ID                |
+      |DF version ID        |
       |Lifecycle status     |
     Then User refreshes the browser
     And User verify the sequence of Columns
       |Sequence             |
-      |DF ID                |
-      |DF Version ID        |
+      |Document framework ID                |
+      |DF version ID        |
       |Lifecycle status     |

@@ -5,11 +5,22 @@ Feature: Validate SelectAll functionality for authorisation scope in DF/DN/4Way 
 
 @DMGS-6336 @TC_01 @TC_04 @TC_12
 Scenario: Verify select all is available in Product Family options for LimitScope for a DF
-    Given User is on Document Framework Page
+  Scenario: Reset DF document
+    Given User resets DF document
+      | docTypeId |7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
+      | pbLeiId   |254900SLCV8KI86BHL86                 |
+      | ebLeiId   |5299000GMGMY4R9QB553                 |
+  Given User is on Document Framework Page
+  Then User creates a document framework through API
+    |Payload path|
+    |src/test/java/resources/DF_Creation_MR6.json|
+    Then User refreshes the browser
+    Then User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name   |value                                    |
       |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED    |
-      |EB Name       |ABC ARBITRAGE                            |
+      |EB Name       |Diocese of Innsbruck                     |
+      | Lifecycle status | Draft                                 |
     And user clicks on Document Edit icon
     And User waits for 5 seconds
     And User clicks on Limit Scope
@@ -28,7 +39,8 @@ Scenario: Verify select all is available in Product Family options for LimitScop
     And user will select Column Values on Document Framework screen
       |Column Name   |value                                    |
       |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED    |
-      |EB Name       |ABC ARBITRAGE                            |
+      |EB Name       |Diocese of Innsbruck                     |
+      | Lifecycle status | Draft                               |
     And user clicks on Document Edit icon
     And User waits for 5 seconds
     And User clicks on Limit Scope
@@ -51,7 +63,7 @@ Scenario: Verify select all is available in Product Family options for LimitScop
       |Yes        |
     Then User clicks on Add Limit button
     Then User clicks on Next button
-    And User validates the message
+    Then User validates the toast message
       |Limit scope updated successfully|
     And User clicks on Limit Scope Tab in Final Preview
     And User validates the limit line
@@ -72,8 +84,8 @@ Scenario: Verify select all is available in Product Family options for LimitScop
       |Prime Broker 1      |OSTTRA INDIA SERVICES PRIVATE LIMITED   |
       |EB 1                |JP MORGAN DIVERSIFIED RISK              |
     And User clicks on Next button
-    And User validates the message
-      |Document copied successfully.|
+    Then User validates the toast message
+      |Document copied successfully|
     And User waits for 3 seconds
     And User clicks on Limit Scope
     Then User will input Product family
@@ -148,7 +160,7 @@ Scenario: Verify select all is available in Product Family options for LimitScop
       |Yes        |
     Then User clicks on Add Limit button
     Then User clicks on Next button
-    And User validates the message
+    Then User validates the toast message
       |Limit scope updated successfully|
     And User clicks on Preview & Submit tab
     And User clicks on Limit Scope Tab in Final Preview
@@ -169,10 +181,10 @@ Scenario: Verify that Product family added via select all checkbox is showing on
       | PB        |
     Then User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
       | Prime Broker 1     | Clients 1                                | Prime Broker 2                        |Clients 2                              |
-      | Ace child entity_2 | CITIC Capital China Partners III, L.P.   |OSTTRA INDIA SERVICES PRIVATE LIMITED |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED | CITIC Capital China Partners III, L.P.   |Reiter Property Management GbR |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
     Then User clicks on Next button
-    And User validates the message
-      |Document copied successfully.|
+    Then User validates the toast message
+      |Document copied successfully|
     And User waits for 3 seconds
     And User clicks on Limit Scope
     Then User will input Product family
@@ -189,10 +201,10 @@ Scenario: Verify that Product family added via select all checkbox is showing on
     Given User is on the all document screen
     And user will select Column Values on Document listing screen
       |Column Name                   |value                                  |
-      |PB-1 Legal Entity Name        |Ace child entity_2                     |
-      |Client-1 Legal Entity Name    |CITIC Capital China Partners III, L.P. |
-      |PB-2 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
-      |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
+      |PB-1 Legal Entity Name        |Osttra India Services Private Limited|
+      |Client-1 Legal Entity Name    |CITIC Capital China Partners III, L.P.|
+      |PB-2 Legal Entity Name        |Reiter Property Management GbR|
+      |Client-2 Legal Entity Name    |Osttra India Services Private Limited|
     Then User clicks on edit icon
     Then User waits for 5 seconds
     And User clicks on Limit Scope
@@ -218,7 +230,7 @@ Scenario: Verify that Product family added via select all checkbox is showing on
       |Yes        |
     Then User clicks on Add Limit button
     Then User clicks on Next button
-    And User validates the message
+    Then User validates the toast message
       |Limit scope updated successfully|
     And User clicks on Preview & Submit tab
     And User clicks on Limit Scope Tab in Final Preview
@@ -243,12 +255,23 @@ Scenario: Deleting the DF-Copy dataset
     And user will select Column Values on Document Framework screen
       |Column Name   |value                                    |
       |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED    |
-      |EB Name       |ABC ARBITRAGE                            |
+      |EB Name       |Diocese of Innsbruck                            |
     And user clicks on Document Edit icon
     And User waits for 5 seconds
     And User clicks on Limit Scope
     Then User deletes the all the limit lines
     And User validates No Lines are there
+
+  @ResetData @DFReset
+  Scenario: Verify that data is Reset for DF limit scope
+    Given User is on Document Framework Page
+    And user will select Column Values on Document Framework screen
+      |Column Name   |value                                    |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED    |
+      |EB Name       |Diocese of Innsbruck                            |
+    And User click on delete button
+    Then User validates the Document approved message
+      |Document is deleted|
 
   @ResetData @4WayReset
   Scenario: Verify that data is Reset for 4way limit scope
@@ -269,11 +292,11 @@ Scenario: Deleting the DF-Copy dataset
   Scenario: Verify that data is Reset for 4way limit scope
     Given User is on the all document screen
     And user will select Column Values on Document listing screen
-      |Column Name                   |value                                      |
-      |PB-1 Legal Entity Name        |Ace child entity_2                         |
-      |Client-1 Legal Entity Name    |CITIC Capital China Partners III, L.P.     |
-      |PB-2 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED      |
-      |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED      |
+      |Column Name                   |value                                  |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                    |
+      |Client-1 Legal Entity Name    |CITIC Capital China Partners III, L.P. |
+      |PB-2 Legal Entity Name        |Reiter Property Management GbR  |
+      |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
     And User click on delete button
     Then User validates the Document approved message
       |Document is deleted|

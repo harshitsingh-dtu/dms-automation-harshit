@@ -87,6 +87,10 @@ public class ApprovalgroupsUpdateStep extends PageObject {
     public void navigate_to_approval_group_listing_screen(){
         approvalgroupPageObject.navigateToApprovalGroupScreen();
     }
+    @Then("the user selects active from the Status filter")
+    public void the_user_selects_from_the_status_filter() {
+        approvalgroupPageObject.selectStatusFilter();
+    }
     @Then("User verify approved tick mark for the 1st approval group")
     public void user_validated_approvedTick_for_firstApproval_group() {
         approvalgroupPageObject.getFirst_Approved().isVisible();

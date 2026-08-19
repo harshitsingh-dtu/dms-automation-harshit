@@ -79,6 +79,11 @@ public class CurrencygroupValidationWorkflowStep extends PageObject {
         currencygroupPageObject.checkifSearchBar();
     }
 
+    @And("Currencies pair groups Search bar is visible to the User")
+    public void Currencies_pair_group_ssearch_bar_is_visible_to_the_user() {
+        currencygroupPageObject.checkifCurrencies_pair_group_SearchBar();
+    }
+
     @And("Columns Currency group name, Organizations, Created On, Action is visible to the User")
     public void columns_currency_group_name_organizations_created_on_action_is_visible_to_the_user(){
         currencygroupPageObject.checkifcolumns();

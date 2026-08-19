@@ -11,7 +11,7 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
       | PB        |
     And User select the LEIs
       | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | EB 1           | Koudenburg B.V.                       |
+      | EB 1           |De Wit/Koudenburg B.V.                 |
     Then User clicks on Next button
     Then User clicks on enforcement rules tab for DF
     And User validates the enforcement screen
@@ -78,7 +78,7 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
       | DN            | PB        |
     And User select the LEIs
       | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | EB 1           | Koudenburg B.V.                       |
+      | EB 1           | De Wit/Koudenburg B.V.                |
       | Client 1       | CITIGROUP INC.                        |
     Then User clicks on Next button
     Then User clicks on Auth Scope Tab
@@ -98,7 +98,7 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
     And user will select Column Values on Document listing screen
       | Column Name                | value                                 |
       | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | EB-1 Legal Entity Name     | Koudenburg B.V.                       |
+      | EB-1 Legal Entity Name     | De Wit/Koudenburg B.V.                |
       | Client-1 Legal Entity Name | CITIGROUP INC.                        |
     And User clicks on Preview of Document
     And User validates Auth Scope Data in view as PDF for Deliverable currencies
@@ -114,6 +114,7 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
       | Column Name | value                                 |
       | PB Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
       | EB Name     | De Wit/Koudenburg B.V.                       |
+      |Lifecycle status|Approved             |
     Then User clicks on Terminate button
     And User clicks on Yes button
     Then User validates the Document approved message
@@ -128,10 +129,10 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
       | Document Type | Acting As |
       | 4 Way         | PB        |
     And User select the LEIs
-      | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | Client 1       | 1355 STORM PARKWAY LLC                |
-      | Prime Broker 2 | Vladisart Oy                          |
-      | Client 2       | CITIGROUP INC.                        |
+      | Prime Broker 1 |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | Client 1       |1355 STORM PARKWAY LLC                |
+      | Prime Broker 2 |1355 STORM PARKWAY LLC                    |
+      | Client 2       |OSTTRA INDIA SERVICES PRIVATE LIMITED                        |
     Then User clicks on Next button
     Then User clicks on Auth Scope Tab
     Then User Add Asset Class, Product Family, Product to the Auth Scope
@@ -162,8 +163,8 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
       | Column Name                | value                                 |
       | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
       | Client-1 Legal Entity Name | 1355 STORM PARKWAY LLC                |
-      | PB-2 Legal Entity Name     | Vladisart Oy                          |
-      | Client-2 Legal Entity Name | CITIGROUP INC.                        |
+      | PB-2 Legal Entity Name     | 1355 STORM PARKWAY LLC                         |
+      | Client-2 Legal Entity Name | OSTTRA INDIA SERVICES PRIVATE LIMITED                        |
     And User clicks on Preview of Document
     And User validates Auth Scope Data in view as PDF for Deliverable currencies
       | Deliverable |
@@ -216,7 +217,7 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
       | PB        |
     And User select the LEIs
       | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | EB 1           | Koudenburg B.V.                       |
+      | EB 1           | De Wit/Koudenburg B.V.                |
     Then User clicks on Next button
     Then User clicks on enforcement rules tab for DF
     And User validates the enforcement screen
@@ -265,7 +266,6 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
     Then User clicks on Preview & Submit tab
     Then User clicks on submit for approval button
     And user will select Column Values on Document Framework screen
-    And user will select Column Values on Document Framework screen
       | Column Name | value                                 |
       | PB Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
       | EB Name     | De Wit/Koudenburg B.V.                |
@@ -291,7 +291,7 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
       | DN            | PB        |
     And User select the LEIs
       | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | EB 1           | Koudenburg B.V.                       |
+      | EB 1           | De Wit/Koudenburg B.V.                |
       | Client 1       | CITIGROUP INC.                        |
     Then User clicks on Next button
     Then User clicks on Auth Scope Tab
@@ -311,7 +311,7 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
     And user will select Column Values on Document listing screen
       | Column Name                | value                                 |
       | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | EB-1 Legal Entity Name     | Koudenburg B.V.                       |
+      | EB-1 Legal Entity Name     | De Wit/Koudenburg B.V.                |
       | Client-1 Legal Entity Name | CITIGROUP INC.                        |
     And User clicks on Preview of Document
     And User validates Auth Scope Data in view as PDF for Deliverable currencies
@@ -332,7 +332,7 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
     And user will select Column Values on Document Framework screen
       | Column Name | value                                 |
       | PB Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | EB Name     | Koudenburg B.V.                       |
+      | EB Name     | De Wit/Koudenburg B.V.                |
     Then User clicks on Terminate button
     And User clicks on Yes button
     Then User validates the Document approved message
@@ -348,8 +348,8 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
     And User select the LEIs
       | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
       | Client 1       | 1355 STORM PARKWAY LLC                |
-      | Prime Broker 2 | Vladisart Oy                          |
-      | Client 2       | CITIGROUP INC.                        |
+      | Prime Broker 2 | 1355 STORM PARKWAY LLC                         |
+      | Client 2       | OSTTRA INDIA SERVICES PRIVATE LIMITED                        |
     Then User clicks on Next button
     Then User clicks on Auth Scope Tab
     Then User Add Asset Class, Product Family, Product to the Auth Scope
@@ -381,8 +381,8 @@ Feature: Validate the currency type of the currency JPY and USD is deliverable o
       | Column Name                | value                                 |
       | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
       | Client-1 Legal Entity Name | 1355 STORM PARKWAY LLC                |
-      | PB-2 Legal Entity Name     | Vladisart Oy                          |
-      | Client-2 Legal Entity Name | CITIGROUP INC.                        |
+      | PB-2 Legal Entity Name     | 1355 STORM PARKWAY LLC                          |
+      | Client-2 Legal Entity Name | OSTTRA INDIA SERVICES PRIVATE LIMITED                        |
     And User clicks on Preview of Document
     And User validates Auth Scope Data in view as PDF for Deliverable currencies
       | Deliverable |

@@ -2,6 +2,7 @@ package stepDefinations.ApprovalMatrix;
 
 import PageObjects.Approval.ApprovalMatrixCreatePageObject;
 import PageObjects.Approval.ApprovalMatrixPageObject;
+import PageObjects.Documents.DocumentCreateNewPageObject;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
@@ -16,6 +17,7 @@ import java.time.Duration;
 public class ApprovalMatrixCreateStep extends PageObject {
     ApprovalMatrixCreatePageObject approvalMatrixCreatePageObject;
     ApprovalMatrixPageObject approvalMatrixPageObject;
+    DocumentCreateNewPageObject documentCreateNewPageObject;
     @Given("User is on the create approval matrix screen")
     public void user_is_on_the_create_approval_matrix_screen()  {
         approvalMatrixPageObject.navigateToApprovalMatrixListingScreen();
@@ -47,9 +49,10 @@ public class ApprovalMatrixCreateStep extends PageObject {
         approvalMatrixCreatePageObject.checkifOrgtypefilter_and_type(table);
     }
 
-    @Then("User adds Parallel Column in Approval Matrix Screen")
-    public void add_Parallel_Columns(){
-        approvalMatrixCreatePageObject.getAdd_parallel_column().click();
+    @Then("User adds Sequential Column in Approval Matrix Screen")
+    public void add_Sequential_Columns(){
+        approvalMatrixCreatePageObject.getAdd_seqential_column().click();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 
     @And("^User can see the cancel button on the create approval matrix screen$")
@@ -63,12 +66,22 @@ public class ApprovalMatrixCreateStep extends PageObject {
     }
     @And("^User can see and click the next button on the create approval matrix screen$")
     public void user_can_see_and_click_the_next_button_on_the_create_approval_matrix_screen()  {
+        documentCreateNewPageObject.startContinuousToastInterceptor();
         approvalMatrixCreatePageObject.click_next_btn();
     }
     @Then("^User will search for the approval group to be removed from approval matrix and remove it$")
     public void user_will_search_for_the_approval_group_to_be_removed_from_approval_matrix_and_remove_it(DataTable table) {
         approvalMatrixCreatePageObject.remove_approval_group(table);
     }
+    @And("User clicks on the delete icon for sequence column {string}")
+    public void userClicksOnDeleteIconForSequenceColumn(String sequenceId) {
+        approvalMatrixCreatePageObject.deleteSequenceColumn(sequenceId);
+    }
+    @And("User clicks on the Confirm button on the popup")
+    public void userClicksConfirmButtonOnPopup() {
+        approvalMatrixCreatePageObject.clickConfirmOnPopup();
+    }
+
     @Then("^User validates the Approval matrix already exists message$")
     public void approval_matrix_already_exists() {
     Assert.assertTrue(approvalMatrixCreatePageObject.getMatrix_already_exists().waitUntilVisible().isDisplayed());

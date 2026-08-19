@@ -9,6 +9,9 @@ Scenario: Validate renaming on Document Framework listing screen
   And User validates the renaming to showing all DF on listing screen
   And Validate renaming of ID, VersionID, Status to DF respectively
   And Validate the abbreviation of DocumentFramework on Document Version & ID
+  And User will search for column, selects it if not already selected and validates the same on Document listing screen
+    | Column Name    |
+    | PB-1 Legal Entity Name  |
   And Validate renaming of allowed currency to allowed currencies
   And Click on create New Document Framework button
   And Validate renaming on Document Framework create screen

@@ -5,16 +5,16 @@ Feature: Validating 4way Continually saving data when applying agreement amendme
 
   @TC_07 @TC_08 @TC_09 @TC_13 @TC_14 @TC_15 @TC_16 @TC_17 @TC_18 @US=DMGS-3690 @TC_02
   Scenario: 4 Way document creation and validations on Next & back Button - Approval Workflow & Auth Scope
-    Given User resets 4Way document
-      | docTypeId         | 4dcb345e-4611-4a3c-931f-b5325c3df722 |
-      | pb1LeiId          | 254900SLCV8KI86BHL86                 |
-      | pb1OrgTypeKey     | 1                                    |
-      | pb2LeiId          | 724500SKJBPCQP9YV662                 |
-      | pb2OrgTypeKey     | 1                                    |
-      | client1LeiId      | 969500A5K697NXKXL917                 |
-      | client1OrgTypeKey | 3                                    |
-      | client2LeiId      | 6SHGI4ZSSLCXXQSBB395                 |
-      | client2OrgTypeKey | 3                                    |
+#    Given User resets 4Way document
+#      | docTypeId         | 4dcb345e-4611-4a3c-931f-b5325c3df722 |
+#      | pb1LeiId          | 254900SLCV8KI86BHL86                 |
+#      | pb1OrgTypeKey     | 1                                    |
+#      | pb2LeiId          | 724500SKJBPCQP9YV662                 |
+#      | pb2OrgTypeKey     | 1                                    |
+#      | client1LeiId      | 969500A5K697NXKXL917                 |
+#      | client1OrgTypeKey | 3                                    |
+#      | client2LeiId      | 6SHGI4ZSSLCXXQSBB395                 |
+#      | client2OrgTypeKey | 3                                    |
 
     Given User is on Document Page
     Then User will click on Create new document
@@ -28,11 +28,11 @@ Feature: Validating 4way Continually saving data when applying agreement amendme
       | Client 2       | CITIGROUP INC.                        |
     Then User clicks on Next button
     Then User will Drag participants and arrange them in approval sequence correspondence to their document action
-      | Participants     | Document_Action        | Approval_sequence |
-      | Client - 1       | New Document           | 1                 |
+      |Participants      |Document_Action           |Approval_sequence|
+      |Prime Broker - 1  |New Document              |1                |
     Then User clicks on Next button
-    Then User validates the message
-      | Approval Matrix Not Found for Lei Name : 07 GALOIS |
+    Then User validates the toast message
+      |Document workflow updated successfully|
     Then User waits for 7 seconds
     Then User clicks on Document terms tab
     Then User validates the message
@@ -57,15 +57,15 @@ Feature: Validating 4way Continually saving data when applying agreement amendme
     Then User clicks on Add Auth Line
     Then User clicks on General Terms Tab
     Then User validates the message
-      | There is a mismatch in settlement type and selected currencies in product group.|
+      | There is a mismatch in settlement type and selected currencies in product group|
     Then User waits for 7 seconds
     Then Verify and click back button
     Then User validates the message
-      | There is a mismatch in settlement type and selected currencies in product group.|
+      | There is a mismatch in settlement type and selected currencies in product group|
     Then User waits for 7 seconds
     Then User clicks on Next button
     Then User validates the message
-      | There is a mismatch in settlement type and selected currencies in product group.|
+      | There is a mismatch in settlement type and selected currencies in product group|
 
   @TC_10 @TC_11 @TC_012
   Scenario: 4 Way document creation and validations on Next & back Button - Limit Scope & USP Rider
@@ -108,7 +108,8 @@ Feature: Validating 4way Continually saving data when applying agreement amendme
       | Yes         |
     Then User clicks on Add Limit button
     Then User clicks on edit icon
-    Then User edit the Product family
+    #Then User edit the Product family
+    Then User clicks on Limit Scope edit icon 4way
       |Product Family   |
       | Cash            |
     And User click on save icon for limit line for DF
@@ -116,15 +117,15 @@ Feature: Validating 4way Continually saving data when applying agreement amendme
       |Delta and product family selection is invalid|
     Then User clicks on Next button
     Then User validates the message
-      |Please save the changes.|
+      |Please save the changes|
     Then User waits for 7 seconds
     Then Verify and click back button
     Then User validates the message
-      |Please save the changes.|
+      |Please save the changes|
     Then User waits for 7 seconds
     Then User will click on USP Rider tab in document edit
     Then User validates the message
-      |Please save the changes.|
+      |Please save the changes|
 
   @TC_02 @TC_03 @TC_04 @TC_05 @TC_06
   Scenario: 4 Way document saving the data & clicking next & back Button

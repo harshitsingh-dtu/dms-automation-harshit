@@ -32,12 +32,13 @@ Feature: Workflow for Basic filtering of Document page
       | EB-1 LEI    |
       | PB-1 Legal Entity Name     |
       | Document Status            |
+      | Allowed Currencies         |
     And user will select Column Values on Document listing screen
       |Column Name            |value               |
       |Document Type          |DN                  |
       |PB-1 Legal Entity Name |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
       |EB-1 LEI               |6SHGI4ZSSLCXXQSBB395      |
-      |Document Status        |Draft               |
+      |Document Status        |Draft              |
     Then User validates the document version ID
       |Document Version ID|
       | DN-|
@@ -226,7 +227,7 @@ Feature: Workflow for Basic filtering of Document page
     And User will be redirected to Add Edit query screen
     When User gives the unique query name on Add Edit screen
       |query name|
-      |Client-2 Fund|
+      |Client-2 Funds|
     And User clicks on Add query block
     And User selects the field operator and value
       |field            |operator|value |

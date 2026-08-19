@@ -92,6 +92,15 @@ public class CLOverridePageObject extends PageObject {
     @FindBy(xpath = "//div[div[text()='Roles']]/h4")
     private WebElementFacade rolesTextElement;
 
+    @FindBy(xpath = "(//input[contains(@data-testid,'-PBOverrideId')])[1]")
+    private WebElementFacade PB_Override_Input_TestId;
+
+    @FindBy(xpath = "(//button[contains(@data-testid,'edit-save-btn-')])[1]")
+    private WebElementFacade PB_EditSave_Btn_TestId;
+
+    @FindBy(xpath = "(//button[contains(@data-testid,'clear-btn-') and contains(@data-testid,'-PBOverrideId')])[1]")
+    private WebElementFacade PB_Clear_Btn_TestId;
+
     public void selectDocType(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable_map = data.get(0);
@@ -389,4 +398,29 @@ public class CLOverridePageObject extends PageObject {
             return false;
         }
     }
+    public void clearPBOverrideIfPresent() {
+        getJavascriptExecutorFacade().executeScript(
+                "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", PB_Override_Input_TestId);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        String pbValue = PB_Override_Input_TestId.getAttribute("value");
+        log.info("[DEBUG] Current PB Override value: '{}'", pbValue);
+
+        if (pbValue != null && !pbValue.trim().isEmpty()) {
+            PB_EditSave_Btn_TestId.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            if (PB_Clear_Btn_TestId.isCurrentlyVisible()) {
+                PB_Clear_Btn_TestId.click();
+            } else {
+                PB_Override_Input_TestId.clear();
+            }
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            PB_EditSave_Btn_TestId.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+            log.info("[DEBUG] PB Override text cleared and saved.");
+        } else {
+            log.info("[DEBUG] PB Override field already empty - no action taken.");
+        }
+    }
+
 }

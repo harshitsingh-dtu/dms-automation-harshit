@@ -107,6 +107,16 @@ Feature: Validating 4way Amendment Scenarios
 
   @TC-6321
   Scenario: Validate currency pair when specifying the authorization scope on 4 Way doc
+    Given User resets 4Way document
+      | docTypeId         | 4dcb345e-4611-4a3c-931f-b5325c3df722 |
+      | pb1LeiId          | 254900SLCV8KI86BHL86                |
+      | pb1OrgTypeKey     | 1                                    |
+      | pb2LeiId          | 724500SKJBPCQP9YV662                 |
+      | pb2OrgTypeKey     | 1                                    |
+      | client1LeiId      | 9845008BSEED6B1A9984                 |
+      | client1OrgTypeKey | 3                                    |
+      | client2LeiId      | 6SHGI4ZSSLCXXQSBB395                |
+      | client2OrgTypeKey | 3                                    |
     Given User is on Document Page
     Then User will click on Create new document
     Then User select document type,acting as
@@ -175,6 +185,16 @@ Feature: Validating 4way Amendment Scenarios
 
   @TC=6250 @TC=6251 @TC=6252 @TC=6253
   Scenario: Validate query builder for volatility Swap for 4 Way
+    Given User resets 4Way document
+      | docTypeId         | 4dcb345e-4611-4a3c-931f-b5325c3df722 |
+      | pb1LeiId          | 254900SLCV8KI86BHL86                |
+      | pb1OrgTypeKey     | 1                                    |
+      | pb2LeiId          | 724500SKJBPCQP9YV662                 |
+      | pb2OrgTypeKey     | 1                                    |
+      | client1LeiId      | 9845008BSEED6B1A9984                 |
+      | client1OrgTypeKey | 3                                    |
+      | client2LeiId      | 6SHGI4ZSSLCXXQSBB395                |
+      | client2OrgTypeKey | 3                                    |
     Given User is on Document Page
     Then User will click on Create new document
     Then User select document type,acting as
@@ -214,6 +234,7 @@ Feature: Validating 4way Amendment Scenarios
       | FX Volatility Volatility Swap | AED        | 3 Years |
     And User clicks on close button
     And User clicks on Cancel button
+    And User waits for 3 seconds
     And User will click on the Add Edit query button
     And User will be redirected to Add Edit query screen
     When User gives the unique query name on Add Edit screen
@@ -224,7 +245,7 @@ Feature: Validating 4way Amendment Scenarios
       | field                      | operator | value                                 | condition |
       | Product Family             | =        | Volatility                            | AND       |
       | Document Type              | =        | 4 Way                                 | AND       |
-      | PB-1 Legal Entity Name     | =        | OSTTRA INDIA SERVICES PRIVATE LIMITED | AND       |
+      | PB-1 Legal Entity Name     | =        | Osttra India Services Private Limited | AND       |
       | Client-1 Legal Entity Name | =        | 1355 STORM PARKWAY LLC                | AND       |
       | PB-2 Legal Entity Name     | =        | Xenophon B.V.                         | AND       |
       | Client-2 Legal Entity Name | =        | CITIGROUP INC.                        | null      |

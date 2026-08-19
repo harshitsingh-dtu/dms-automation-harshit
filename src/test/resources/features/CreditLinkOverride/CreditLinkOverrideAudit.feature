@@ -74,12 +74,15 @@ Feature: Validating Audit History of Screens and Functionality
     Then User will select the Doc type for CL Overrride
       | Doc Type |
       | DN       |
+    When user clears the PB override text if present
+    Then User will click on Submit Button
+    Then User waits for 3 seconds
     Then User clicks on edit icon
     Then User Enters the text only for PB Column
       | Testing |
     Then User clicks on Save button for Override Values
     Then User will click on Submit Button
-    Then User validates the message
+    Then User validates the toast message
       | Data saved successfully |
     Then User clicks on Audit button for CL Override
     And User Validates the CL Override Audit history Screen

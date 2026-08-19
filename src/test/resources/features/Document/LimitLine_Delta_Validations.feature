@@ -5,11 +5,20 @@ Feature: Validate Delta functionality for Limit line in DF/4Way (Uses MR @DraftD
 
 @TC_01
 Scenario: Verify that application throws validation when FX-Cash is select for Limit line -DF
-    Given User is on Document Framework Page
-    And user will select Column Values on Document Framework screen
-      |Column Name   |value                                    |
-      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED    |
-      |EB Name       |ABC ARBITRAGE                            |
+  Given User is on Document Framework Page
+    Given User resets DF document
+      | docTypeId | 7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
+      | pbLeiId   | 254900SLCV8KI86BHL86                 |
+      | ebLeiId   | 5299000EAECXJ01JK695                 |
+  Then User creates a document framework through API
+    |Payload path|
+    |src/test/java/resources/DF_Creation_MR5.json|
+  Then User adds immediate enforcement rules via API for DN Document or Document Framework
+  And user will select Column Values on Document Framework screen
+    |Column Name         |value                                 |
+    |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+    |EB Name             |WK A Hydropower Plants - Equipment GmbH|
+    |Lifecycle status    |Draft                                 |
     And user clicks on Document Edit icon
     And User waits for 5 seconds
     And User clicks on Limit Scope
@@ -38,9 +47,10 @@ Scenario: Verify that application throws validation when FX-Cash is select for L
   Scenario: Verify that user is able to add/edit limit line if either exotic or Vanilla options are selected for Limit line -DF
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
-      |Column Name   |value                                    |
-      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED    |
-      |EB Name       |ABC ARBITRAGE                            |
+      |Column Name         |value                                 |
+      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB Name             |WK A Hydropower Plants - Equipment GmbH|
+      |Lifecycle status    |Draft                                 |
     And user clicks on Document Edit icon
     And User waits for 5 seconds
     And User clicks on Limit Scope
@@ -69,7 +79,7 @@ Scenario: Verify that application throws validation when FX-Cash is select for L
     Then User validates the message
       |Limit scope updated successfully|
     Then User clicks on edit icon
-    Then User edit the Product family
+    Then User edit the Product family for DF
       |Product Family   |
       | Cash            |
       | Volatility      |
@@ -97,7 +107,7 @@ Scenario: Verify that application throws validation when FX-Cash is select for L
       |EB 1                |JP MORGAN DIVERSIFIED RISK              |
     And Verify next button and click
     And User validates the message
-      |Document copied successfully.|
+      |Document copied successfully|
     And User waits for 3 seconds
     And User clicks on Limit Scope
     And User will input Calculation Type
@@ -128,6 +138,7 @@ Scenario: Verify that application throws validation when FX-Cash is select for L
       |Column Name   |value                                    |
       |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED    |
       |EB Name       |JP MORGAN DIVERSIFIED RISK               |
+      |Lifecycle status |Draft                                 |
     And user clicks on Document Edit icon
     And User waits for 5 seconds
     And User clicks on Limit Scope
@@ -157,7 +168,7 @@ Scenario: Verify that application throws validation when FX-Cash is select for L
     Then User validates the message
       |Limit scope updated successfully|
     Then User clicks on edit icon
-    Then User edit the Product family
+    Then User edit the Product family for DF
       |Product Family   |
       | Cash            |
       | Volatility      |
@@ -177,6 +188,19 @@ Scenario: Verify that application throws validation when FX-Cash is select for L
       |Column Name   |value                                    |
       |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED    |
       |EB Name       |JP MORGAN DIVERSIFIED RISK               |
+      |Lifecycle status|Draft                                 |
+    And User click on delete button
+    Then User validates the Document approved message
+      |Document is deleted|
+
+  @ResetData @DFCopyReset
+  Scenario: Deleting the DF dataset TC_01 and TC_02
+    Given User is on Document Framework Page
+    And user will select Column Values on Document Framework screen
+      |Column Name         |value                                 |
+      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |EB Name             |WK A Hydropower Plants - Equipment GmbH|
+      |Lifecycle status    |Draft                                 |
     And User click on delete button
     Then User validates the Document approved message
       |Document is deleted|
@@ -184,12 +208,17 @@ Scenario: Verify that application throws validation when FX-Cash is select for L
 @TC_05
   Scenario: Verify that application throws validation when FX-Cash is select for Limit line - 4way
     Given User is on the all document screen
+    Then User creates a document through API
+    |Payload path|
+    |src/test/java/resources/DocCreation2_4way.json|
+    Then User refreshes the document screen
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
-      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |Client-1 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |PB-2 Legal Entity Name        |CITIC Capital China Partners III, L.P.      |
-      |Client-2 Legal Entity Name    |CITIC Capital China Partners III, L.P.      |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED|
+      |Client-1 Legal Entity Name    |Rolf Küstner e.K. |
+      |PB-2 Legal Entity Name        |Rolf Küstner e.K. |
+      |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED|
+      |Document Status               |Draft                |
     Then User clicks on edit icon
     Then User waits for 5 seconds
     And User clicks on Limit Scope
@@ -218,9 +247,9 @@ Scenario: Verify that application throws validation when FX-Cash is select for L
     Then User clicks on Add Limit button
     And User validates the message
       |Delta and product family selection is invalid|
-    Then User edit the Product family
-      |Product Family   |
-      | Select All      |
+    Then User edit the Product family 4way
+      |Product Family|
+      |Select All|
   Then User clicks on Add Limit button
   Then User clicks on Save As Draft button
   Then User validates the message
@@ -239,23 +268,38 @@ Scenario: Verify that application throws validation when FX-Cash is select for L
   Then User validates the message
     |Limit scope updated successfully|
 
+
+  @ResetData @DFCopyReset
+  Scenario: Deleting the DF dataset TC_05
+  Given User is on the all document screen
+  And user will select Column Values on Document listing screen
+    |Column Name                   |value                |
+    |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED|
+    |Client-1 Legal Entity Name    |Rolf Küstner e.K. |
+    |PB-2 Legal Entity Name        |Rolf Küstner e.K. |
+    |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED|
+    |Document Status               |Draft                |
+    And User click on delete button
+    Then User validates the Document approved message
+      |Document is deleted|
+
 @TC_06
 Scenario: Verify that application throws validation when FX-Cash is select for Limit line - 4way Copy
     Given User is on the all document screen
     And user will select Column Values on Document listing screen
-      |Column Name                   |value                |
-      | Document Type                | 4 way               |
-      | Document Status              |Enforced             |
+      |Column Name|value|
+      |Document Type|4 way|
+      |Document Status|Enforced|
     And User validates the Copy icon and clicks on it
     Then User select acting as
       | Acting As |
       | PB        |
     Then User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
       | Prime Broker 1     | Clients 1                                | Prime Broker 2                        |Clients 2                              |
-      | Ace child entity_2 | CITIC Capital China Partners III, L.P.   |OSTTRA INDIA SERVICES PRIVATE LIMITED |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED | CITIC Capital China Partners III, L.P.   |Autohaus Weiss Limited Liability Company|OSTTRA SERVICES LIMITED|
     Then Verify next button and click
     And User validates the message
-      |Document copied successfully.|
+      |Document copied successfully|
     And User waits for 3 seconds
     And User clicks on Limit Scope
     And User deletes all the Limit Lines
@@ -284,9 +328,9 @@ Scenario: Verify that application throws validation when FX-Cash is select for L
     Then User clicks on Add Limit button
     And User validates the message
       |Delta and product family selection is invalid|
-    Then User edit the Product family
-      |Product Family   |
-      | Select All      |
+  Then User edit the Product family 4way
+    |Product Family|
+    |Select All|
     Then User clicks on Add Limit button
     Then User clicks on Save As Draft button
     Then User validates the message
@@ -310,10 +354,10 @@ Scenario: Verify that application throws validation when FX-Cash is select for L
     Given User is on the all document screen
     And user will select Column Values on Document listing screen
       |Column Name                   |value                                      |
-      |PB-1 Legal Entity Name        |Ace child entity_2                         |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                         |
       |Client-1 Legal Entity Name    |CITIC Capital China Partners III, L.P.     |
-      |PB-2 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED      |
-      |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED      |
+      |PB-2 Legal Entity Name        |Autohaus Weiss Limited Liability Company      |
+      |Client-2 Legal Entity Name    |OSTTRA SERVICES LIMITED      |
     And User click on delete button
     Then User validates the Document approved message
       |Document is deleted|

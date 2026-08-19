@@ -20,11 +20,11 @@ Feature: Validation of Total Record Count for Document Dashboard
     And User clicks on Add query block
     And User performs multiple Add query block
     |field|operator|value|condition|
-    |Document status |=       |Draft |AND|
-    |PB-1 legal entity name|= |102-43 Corona Avenue Member Sub, LLC |AND|
-    |EB-1 legal entity name|= |HCL|AND|
-    |Client-1 legal entity name|= |Meat-Food Immo Real Estate Development Limited Liability Company|AND|
-    |Document type|= |DN|null|
+    |Document Status |=       |Draft |AND|
+    |PB-1 Legal Entity Name|= |Osttra India Services Private Limited|AND|
+    |EB-1 Legal Entity Name|= |CITIGROUP INC.|AND|
+    |Client-1 Legal Entity Name|= |CITIGROUP INC.|AND|
+    |Document Type|= |DN|null|
     Then User clicks on Apply
     And Verify the Total Record Count
     |1|
