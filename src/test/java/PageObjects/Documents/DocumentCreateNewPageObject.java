@@ -504,7 +504,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade DocCreatedSuccessfully;
     @FindBy(xpath = "//th[text()='Document Status']//input")
     private WebElementFacade DocumentStatus_Column_Input;
-    @FindBy(xpath = "//th[text()='Lifecycle status']//input")
+    @FindBy(xpath = "//th[descendant::*[normalize-space()='Lifecycle status']]//input")
     private WebElementFacade LifecycleStatus_Column_Input;
     @FindBy(xpath = "//div[text()='Enter a non-zero value']")
     private WebElementFacade Non_ZeroValidation;

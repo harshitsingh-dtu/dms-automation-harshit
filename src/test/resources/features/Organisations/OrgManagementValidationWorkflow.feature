@@ -87,6 +87,7 @@ Feature: Workflow of Organization Management Validation
       | doc type |
       | DN       |
     And Search for LEI ID or name that belongs to doc type searched
+    Then User waits for 2 seconds
     And Search for LEI ID or name that does NOT belong to doc type searched
       | random LEI id |
       | dummy data    |

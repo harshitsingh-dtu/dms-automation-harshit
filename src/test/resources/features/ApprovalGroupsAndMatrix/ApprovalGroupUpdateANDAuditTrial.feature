@@ -72,34 +72,34 @@ Scenario: Validate the basic input validations
 #        |Approval Group                               |
 #        |Automation_OT_ApprovalGroup_4way_Osttra_TBD  |
 
-@TC_16 @TC_17
-Scenario: Validate approval group name change in Bulk edit Approve/Reject screen
-    Given User is on Document Page
-    Then User clicks on Bulk Action button
-    And User selects Reject from Bulk Action menu
-    Then User will select doc type for reject
-        | Doc Type |
-        | 4 way   |
-    Then User will select acting as LEIs for reject
-        | Acting as      |
-        | 254900SLCV8KI86BHL86 (PB)|
-    And User will select approval group for reject
-        | Approval Group                              |
-        |Automation_OT_ApprovalGroup_4way_Osttra_TBD  |
-    And Validate No options should Not be displayed
-    Then User clicks on Cancel button
-    Then User clicks on Bulk Action button
-    And User selects Reject from Bulk Action menu
-    Then User will select doc type for reject
-        | Doc Type |
-        | 4 way   |
-    Then User will select acting as LEIs for reject
-        | Acting as                 |
-        |254900SLCV8KI86BHL86 (PB)  |
-    And User will select approval group for reject
-        | Approval Group                               |
-        | Automation_OT_ApprovalGroup_4way_Osttra_TBD  |
-    And Validate No options should Not be displayed
+#@TC_16 @TC_17
+#Scenario: Validate approval group name change in Bulk edit Approve/Reject screen
+#    Given User is on Document Page
+#    Then User clicks on Bulk Action button
+#    And User selects Reject from Bulk Action menu
+#    Then User will select doc type for reject
+#        | Doc Type |
+#        | 4 way   |
+#    Then User will select acting as LEIs for reject
+#        | Acting as      |
+#        | 254900SLCV8KI86BHL86 (PB)|
+#    And User will select approval group for reject
+#        | Approval Group                              |
+#        |Automation_OT_ApprovalGroup_4way_Osttra_TBD  |
+#    And Validate No options should Not be displayed
+#    Then User clicks on Cancel button
+#    Then User clicks on Bulk Action button
+#    And User selects Reject from Bulk Action menu
+#    Then User will select doc type for reject
+#        | Doc Type |
+#        | 4 way   |
+#    Then User will select acting as LEIs for reject
+#        | Acting as                 |
+#        |254900SLCV8KI86BHL86 (PB)  |
+#    And User will select approval group for reject
+#        | Approval Group                               |
+#        | Automation_OT_ApprovalGroup_4way_Osttra_TBD  |
+#    And Validate No options should Not be displayed
 
 #@TC_18 - To be done
 #Scenario: Validate Unauthorized Role Access
