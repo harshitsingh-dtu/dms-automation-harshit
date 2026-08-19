@@ -62,6 +62,11 @@ Feature: Validation of User Management Edit Details Screen Elements
     And User will search for the User
       | User       |
       |automation.user1@yopmail.com|
+    Then User checks if status is active, if not makes it active
+    Then User refreshes the browser
+    And User will search for the User
+      | User       |
+      |automation.user1@yopmail.com|
     And User will reach on the Edit Details screen
     Then User is able to see role mapping dropdown
     And User is able to assign a role

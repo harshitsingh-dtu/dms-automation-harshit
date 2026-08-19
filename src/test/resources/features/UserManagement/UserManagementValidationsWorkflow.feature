@@ -157,8 +157,9 @@ Feature: User Management validation workflows for listing screen
     Then User should be able to change the status using toggle button
     And User validates the message
       |User Status updated to in-active |
+    Then User waits for 2 seconds
     Then User should be able to change the status using toggle button
-    And User validates the message
+    Then User validates the toast message
       |User Status updated to active |
     Then User will set the organization,status,roles filters
       | organisation                           | status | roles         |

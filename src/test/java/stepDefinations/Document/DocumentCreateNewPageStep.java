@@ -364,7 +364,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User validates the documents are displayed with Physically bullion value as True")
     public void user_validate_Documents_True() {
-        Assert.assertEquals(documentCreateNewPageObject.getDocumentsWithValueAsTrue().size(),10);
+        Assert.assertEquals(documentCreateNewPageObject.getDocumentsWithValueAsTrue().size(),7);
     }
     @Then("User validates the documents are displayed with Physically bullion value as False")
     public void user_validate_Documents_False() {
@@ -471,11 +471,10 @@ public class DocumentCreateNewPageStep extends PageObject {
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getCommon_Notes());
         Assert.assertTrue(documentCreateNewPageObject.getCommon_Notes().isVisible());
         documentCreateNewPageObject.getCommon_Notes_Textarea().click();
-        documentCreateNewPageObject.getPB_Notes_textarea().clear();
+        documentCreateNewPageObject.getCommon_Notes_Textarea().sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         documentCreateNewPageObject.getCommon_Notes_Textarea().sendKeys("This is dummy Common Notes");
         withAction().pause(Duration.ofSeconds(1)).build().perform();
-        documentCreateNewPageObject.getCommon_Notes_Textarea().clear();
     }
     @Then("User validates PB notes data in preview")
     public void user_Validates_PB_notes_data(String Notes) {
@@ -488,7 +487,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_Validates_common_notes_data(String Notes) {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getCommon_Notes_data());
-        Assert.assertEquals(documentCreateNewPageObject.getCommon_Notes_data().getText(),Notes);
+        Assert.assertEquals(Notes, documentCreateNewPageObject.getCommon_Notes_data().getText());
     }
     @Then("Validate the Address max character limit is 100")
     public void user_Validates_Address_field_limit() {

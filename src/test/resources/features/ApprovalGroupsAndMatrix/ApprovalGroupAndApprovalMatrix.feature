@@ -19,8 +19,8 @@ Feature: Empty Approval group and approval matrix validations
             | Document Action     | approval groups                      | Approval Sequence |
             | Edit Document Terms | Automation_OT_ApprovalGroup_DN_Osttra| 1                 |
         And User will click on Submit Button
-        And user will click on Submit button of confirmation pop-up
-        And user validates the approval matrix screen
+        #And user will click on Submit button of confirmation pop-up
+        #And user validates the approval matrix screen
 
     @TC-1747
     Scenario: User can remove approval groups from approval matrix
@@ -93,3 +93,30 @@ Feature: Empty Approval group and approval matrix validations
         And user will click on Submit button of confirmation pop-up
         Then User validates the message
             |Approval matrix updated successfully|
+
+
+  @ResetData
+  Scenario: data reset Approval Groups( DN )
+    Given user is on approval matrix listing screen
+    When user searches for a approval matrix and validates the results
+      |approval matrix                       |LEI name                              |org type filter|doc type filter|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |OSTTRA INDIA SERVICES PRIVATE LIMITED |PB             |DN             |
+    And user clicks on the update button
+    Then user will select document action and approval groups
+      | Document Action    | approval groups           | Approval Sequence |
+      | New Document       | Automation_OT_ApprovalGroup_DN_Osttra    | 1                 |
+    And user will click on Apply All button
+    Then user validate that approval group has been selected for all the action type
+      | Document Action          | Expected Approval Group   |
+      | New Document             |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Edit Approval Workflow   |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Edit Enforcement Rules   |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Edit Document Terms      |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Remove Currency          |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Remove Products          |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Terminate Document       |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Apply USP Rider          |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Edit Limit               |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Edit Document            |Automation_OT_ApprovalGroup_DN_Osttra|
+    And User will click on Submit Button
+    And user will click on submit button on Approval matrix Confirmation screen

@@ -17,6 +17,7 @@ Feature: User validates the GeneralTerms
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED|
       |EB-1 Legal Entity Name        |CITIGROUP INC.       |
       |Client-1 Legal Entity Name    |CITIGROUP INC.       |
+      |Document status               |Draft                |
     And User clicks on edit icon
     And User clicks on General Terms Tab
     And User verifies Physically Settled Bullion is displayed

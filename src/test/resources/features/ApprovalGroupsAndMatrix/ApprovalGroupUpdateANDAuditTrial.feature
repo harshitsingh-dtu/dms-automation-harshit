@@ -50,10 +50,11 @@ Scenario: Validate the basic input validations
     Given User is on create new approval group screen
     When User fills the group name,organization name,doc type,LEI's,org type
         | group name                                 | organisation name                        | doc type | LEI's          | org type |
-        |Automation_OT_ApprovalGroup_4way_Osttra_TBD | OSTTRA INDIA SERVICES PRIVATE LIMITED    | 4 Way    | OSTTRA         | PB       |
+        |Automation_OT_ApprovalGroup_4way_Osttra_TBD | OSTTRA INDIA SERVICES PRIVATE LIMITED    | 4 Way    |OSTTRA INDIA SERVICES PRIVATE LIMITED|PB       |
     Then clicks on next
-    Then User validates the message
-        |Group name already exists |
+  Then User waits for 3 seconds
+    Then User validates the toast message
+      |Group name already exists |
 
 #Failing due to bug
 #@TC_10 @TC_13

@@ -201,10 +201,9 @@ public class QueryBuilderStep extends PageObject {
     }
     @And("User validates query is removed")
     public void validate_query_block_removed() {
-        // Use waitUntilVisible to handle the time it takes for the table to refresh
-        queryBuilderPageObject.getEnforced_document().waitUntilVisible();
-        Assert.assertTrue("Enforced documents should be visible after clearing the query", 
-                          queryBuilderPageObject.getEnforced_document().isVisible());
+        queryBuilderPageObject.getBlank_selectquery_dropdown().withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible();
+        Assert.assertTrue("The query dropdown should be empty after the query is removed",
+                queryBuilderPageObject.getBlank_selectquery_dropdown().isVisible());
     }
 
     @And("User will click on Apply More Filters")
