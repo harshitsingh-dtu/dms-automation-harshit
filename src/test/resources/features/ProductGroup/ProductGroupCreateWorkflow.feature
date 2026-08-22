@@ -6,12 +6,15 @@ Feature: Workflow for Creating New Product Group
   @TC-2697 @TC-2698 @Sanity @TC-6662
   Scenario Outline:User creates a product group with data, delete it and recreates the same
     Given User is on the Dashboard page and navigate to Product Group
-    When User clicks on Create Product Group
+    Then User deletes the following Product group if it exists
+      | Product group |
+      | Automation_01 |
+      When User clicks on Create Product Group
     Given User enters the Product Group details
       | Product Group Name | Organisation Name | Asset Class | Product Family | Product |
       | <productGroupName> | All               | FX          | Cash           | Spot    |
     And Click on Submit and verifies the Product Group notification pop up
-    Then User deletes the following Product group and validate the success
+  Then User deletes the following Product group and validate the success
       | Product group      |
       | <productGroupName> |
     Then User clicks on Create Product Group
@@ -20,10 +23,7 @@ Feature: Workflow for Creating New Product Group
       | <productGroupName> | All               | FX          | <productFamily> | <product> |
     And Click on Submit and verifies the Product Group notification pop up
     And verifies the Product Group
-    Then User deletes the following Product group and validate the success
-      | Product group      |
-      | <productGroupName> |
-    Examples:
+        Examples:
       | Scenario           | productFamily | product         | productGroupName |
       | Same data set      | Cash          | Spot            | Automation_01    |
       | Different data set | Volatility    | Volatility Swap | Automation_01    |
@@ -31,6 +31,9 @@ Feature: Workflow for Creating New Product Group
   @TC-2699 @TC-2700
   Scenario:Validate Notification on Empty product group Creation
     Given User is on the Dashboard page and navigate to Product Group
+    Then User deletes the following Product group if it exists
+      | Product group |
+      | Automation_02 |
     When User clicks on Create Product Group
     And User enters the Product group name
       | Product Group Name |
@@ -62,7 +65,7 @@ Feature: Workflow for Creating New Product Group
     Then User Click on ProductLine delete button
     Then Autline Validation on LastLine Deletion
     Then User clicks on Cancel button
-    Then User deletes the following Product group and validate the success
+    Then User deletes the following Product group if it exists
       | Product group |
       | Automation_03 |
 
@@ -71,7 +74,7 @@ Feature: Workflow for Creating New Product Group
     Given User is on the Dashboard page and navigate to Product Group
     Then User deletes the following Product group if it exists
       | Product group |
-      | Automation_04 |
+      |  <productGroupName> |
     When User clicks on Create Product Group
     Given User enters the Product Group details
       | Product Group Name | Organisation Name | Asset Class | Product Family | Product         |
@@ -87,10 +90,8 @@ Feature: Workflow for Creating New Product Group
     Then User Click on ProductLine delete button
     Then Clicks on Submit Button
     Then User validates the message
-      | Product Group updated successfully |
-    Then User deletes the following Product group and validate the success
-      | Product group      |
-      | <productGroupName> |
+      |Product Group updated successfully|
+
     Examples:
       | productGroupName |
       | Automation_04    |
@@ -98,6 +99,9 @@ Feature: Workflow for Creating New Product Group
   @TC-6681
   Scenario Outline: Validate duplicate product line in product group
     Given User is on the Dashboard page and navigate to Product Group
+    Then User deletes the following Product group if it exists
+      | Product group |
+      |  <productGroupName> |
     When User clicks on Create Product Group
     Given User enters the Product Group details
       | Product Group Name | Organisation Name | Asset Class | Product Family | Product |
@@ -114,6 +118,9 @@ Feature: Workflow for Creating New Product Group
   @TC-6681
   Scenario Outline: To Validate duplicate product line in product group Using Copy
     Given User is on the Dashboard page and navigate to Product Group
+    Then User deletes the following Product group if it exists
+      | Product group |
+      |  <productGroupName> |
     When User clicks on Create Product Group
     Given User enters the Product Group details
       | Product Group Name | Organisation Name | Asset Class | Product Family | Product |
@@ -147,7 +154,7 @@ Feature: Workflow for Creating New Product Group
     Then User validates the Document approved message
       | Duplicate Product Line|
     Then User clicks on Cancel button
-    Then User deletes the following Product group and validate the success
+    Then User deletes the following Product group if it exists
       | Product group      |
       | <productGroupName> |
     Examples:
@@ -175,9 +182,7 @@ Feature: Workflow for Creating New Product Group
     Then Clicks on Submit Button
     Then User validates the message
       | Product Group updated successfully |
-    Then User deletes the following Product group and validate the success
-      | Product group      |
-      | <productGroupName> |
+
     Examples:
       | productGroupName | org_Name |
       | Automation_09    | Osttra   |
@@ -185,6 +190,9 @@ Feature: Workflow for Creating New Product Group
   @TC-2541
   Scenario Outline:User creates a template and validates Expand All button
     Given User is on the Dashboard page and navigate to Product Group
+    Then User deletes the following Product group if it exists
+      | Product group |
+      |  <productGroupName> |
     When User clicks on Create Product Group
     Given User enters the Product Group details
       | Product Group Name | Organisation Name | Asset Class | Product Family | Product |
@@ -201,10 +209,43 @@ Feature: Workflow for Creating New Product Group
     Examples:
       | productGroupName |
       | Automation_10    |
+  Scenario Outline:Validate Uniqueness in Product Group Name
+    Given User is on the Dashboard page and navigate to Product Group
+    Then User deletes the following Product group if it exists
+      | Product group |
+      |  <productGroupName> |
+    When User clicks on Create Product Group
+    Given User enters the Product Group details
+      | Product Group Name | Organisation Name | Asset Class | Product Family | Product |
+      | <productGroupName> | Osttra               | FX          | Cash           | Spot    |
+    And Click on Submit and verifies the Product Group notification pop up
+    Then User deletes the following Product group if it exists
+      | Product group      |
+      | <productGroupName> |
+    Then User clicks on Create Product Group
+    Given User enters the Product Group details
+      | Product Group Name | Organisation Name | Asset Class | Product Family  | Product   |
+      | <productGroupName> | All               | FX          | <productFamily> | <product> |
+    And Click on Submit and verifies the Product Group notification pop up
+    And verifies the Product Group
+
+    Examples:
+      | Scenario           | productFamily | product         | productGroupName |
+      | Same data set      | Cash          | Spot            | Automation_11    |
+      | Different data set | Volatility    | Volatility Swap | Automation_11    |
 
   @TC-2542,@TC-2543
   Scenario Outline:User opens an existing PG and validates Expand/Collapse All button
     Given User is on the Dashboard page and navigate to Product Group
+    Then User deletes the following Product group if it exists
+      | Product group |
+      |  <productGroupName> |
+    When User clicks on Create Product Group
+    Given User enters the Product Group details
+      | Product Group Name | Organisation Name | Asset Class | Product Family | Product |
+      | <productGroupName> | All               | FX          | Cash           | Spot    |
+      | <productGroupName> | All               | FX          | Cash           | Future  |
+    And Click on Submit and verifies the Product Group notification pop up
     When User clicks on search for the product group to update
       | Product group      |
       | <productGroupName> |
@@ -217,11 +258,20 @@ Feature: Workflow for Creating New Product Group
     And User validates CollapseAll button
     Examples:
       | productGroupName |
-      | Automation_10    |
+      | Automation_12    |
 
   @TC-2544,@TC-2545
   Scenario Outline:User updates an existing PG and validates Expand/Collapse All button
     Given User is on the Dashboard page and navigate to Product Group
+    Then User deletes the following Product group if it exists
+      | Product group |
+      |  <productGroupName> |
+    When User clicks on Create Product Group
+    Given User enters the Product Group details
+      | Product Group Name | Organisation Name | Asset Class | Product Family | Product |
+      | <productGroupName> | All               | FX          | Cash           | Spot    |
+      | <productGroupName> | All               | FX          | Cash           | Future  |
+    And Click on Submit and verifies the Product Group notification pop up
     When User clicks on search for the product group to update
       | Product group      |
       | <productGroupName> |
@@ -238,13 +288,9 @@ Feature: Workflow for Creating New Product Group
     And User validates CollapseAll button
     Examples:
       | productGroupName |
-      | Automation_10    |
+      | Automation_13    |
 
-  Scenario: Delete the last created ProductGroup
-    Given User is on the Dashboard page and navigate to Product Group
-    Then User deletes the following Product group and validate the success
-      | Product group |
-      | Automation_10 |
+
 
   @TC-1345
   Scenario:User validates product group listing screen
@@ -253,26 +299,3 @@ Feature: Workflow for Creating New Product Group
 
 
 
-  Scenario Outline:Validate Uniqueness in Product Group Name
-    Given User is on the Dashboard page and navigate to Product Group
-    When User clicks on Create Product Group
-    Given User enters the Product Group details
-      | Product Group Name | Organisation Name | Asset Class | Product Family | Product |
-      | <productGroupName> | Osttra               | FX          | Cash           | Spot    |
-    And Click on Submit and verifies the Product Group notification pop up
-    Then User deletes the following Product group and validate the success
-      | Product group      |
-      | <productGroupName> |
-    Then User clicks on Create Product Group
-    Given User enters the Product Group details
-      | Product Group Name | Organisation Name | Asset Class | Product Family  | Product   |
-      | <productGroupName> | All               | FX          | <productFamily> | <product> |
-    And Click on Submit and verifies the Product Group notification pop up
-    And verifies the Product Group
-    Then User deletes the following Product group and validate the success
-      | Product group      |
-      | <productGroupName> |
-    Examples:
-      | Scenario           | productFamily | product         | productGroupName |
-      | Same data set      | Cash          | Spot            | Automation_01    |
-      | Different data set | Volatility    | Volatility Swap | Automation_01    |

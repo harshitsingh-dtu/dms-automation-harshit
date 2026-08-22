@@ -42,7 +42,7 @@ public class ProductGroupCreatePageObject extends PageObject {
     private WebElementFacade AddProductLine_btn;
     @FindBy(xpath = "//button[text()='Submit']")
     private WebElementFacade Submit_btn;
-    @FindBy(xpath = "//div[contains(text(),'Product Group created successfully')]")
+    @FindBy(xpath = "//div[contains(.,'Product Group created successfully') or contains(.,'Product Group updated successfully')]")
     private WebElementFacade Notification_popUp;
     @FindBy(xpath = "//div[contains(text(),'No attributes available')]")
     private WebElementFacade FXCashFuture;
@@ -80,6 +80,7 @@ public class ProductGroupCreatePageObject extends PageObject {
             if(i == 0) {
                  try {
                     productGroupName.waitUntilVisible();
+                    productGroupName.clear();
                     lastGeneratedProductName = row.get("Product Group Name");
                     act.moveToElement(productGroupName).click().sendKeys(lastGeneratedProductName).pause(Duration.ofSeconds(2)).build().perform();
                 }catch (Exception e){
@@ -91,6 +92,7 @@ public class ProductGroupCreatePageObject extends PageObject {
             // Set Organisation
              try{
                 organisation.waitUntilClickable().click();
+                organisation.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
                 act.moveToElement(organisation).click().sendKeys(row.get("Organisation Name")).pause(Duration.ofSeconds(2)).build().perform();
                 act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             }catch (Exception e){
@@ -101,6 +103,7 @@ public class ProductGroupCreatePageObject extends PageObject {
             // Set Asset Class
              try{
                 SelectAssetClass.click();
+                SelectAssetClass.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
                 act.moveToElement(SelectAssetClass).click().sendKeys(row.get("Asset Class")).pause(Duration.ofSeconds(2)).build().perform();
                 act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             }catch (Exception e){
@@ -111,6 +114,7 @@ public class ProductGroupCreatePageObject extends PageObject {
             // Set Product Family
             try{
                 SelectProductFamily.click();
+                SelectProductFamily.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
                 act.moveToElement(SelectProductFamily).click().sendKeys(row.get("Product Family")).pause(Duration.ofSeconds(5)).build().perform();
                 act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             }catch (Exception e){
@@ -121,6 +125,7 @@ public class ProductGroupCreatePageObject extends PageObject {
             // Set Product
             try{
                 SelectProduct.click();
+                SelectProduct.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
                 act.moveToElement(SelectProduct).click().sendKeys(row.get("Product")).pause(Duration.ofSeconds(5)).build().perform();
                 act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             }catch (Exception e){
@@ -144,6 +149,7 @@ public class ProductGroupCreatePageObject extends PageObject {
             if(i == 0) {
                  try {
                     productGroupName.waitUntilVisible();
+                    productGroupName.clear();
                     lastGeneratedProductName = row.get("Product Group Name");
                     act.moveToElement(productGroupName).click().sendKeys(lastGeneratedProductName).pause(Duration.ofSeconds(2)).build().perform();
                 }catch (Exception e){
@@ -155,6 +161,7 @@ public class ProductGroupCreatePageObject extends PageObject {
             // Set Organisation
              try{
                 organisation.waitUntilClickable().click();
+                organisation.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
                 act.moveToElement(organisation).click().sendKeys(row.get("Organisation Name")).pause(Duration.ofSeconds(2)).build().perform();
                 act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             }catch (Exception e){
@@ -165,6 +172,7 @@ public class ProductGroupCreatePageObject extends PageObject {
             // Set Asset Class
              try{
                 SelectAssetClass.click();
+                SelectAssetClass.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
                 act.moveToElement(SelectAssetClass).click().sendKeys(row.get("Asset Class")).pause(Duration.ofSeconds(2)).build().perform();
                 act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             }catch (Exception e){
@@ -175,6 +183,7 @@ public class ProductGroupCreatePageObject extends PageObject {
             // Set Product Family
             try{
                 SelectProductFamily.click();
+                SelectProductFamily.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
                 act.moveToElement(SelectProductFamily).click().sendKeys(row.get("Product Family")).pause(Duration.ofSeconds(5)).build().perform();
                 act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             }catch (Exception e){
@@ -185,6 +194,7 @@ public class ProductGroupCreatePageObject extends PageObject {
             // Set Product
             try{
                 SelectProduct.click();
+                SelectProduct.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
                 act.moveToElement(SelectProduct).click().sendKeys(row.get("Product")).pause(Duration.ofSeconds(5)).build().perform();
                 act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             }catch (Exception e){
@@ -620,4 +630,37 @@ public class ProductGroupCreatePageObject extends PageObject {
         generatedProductGroupNames.addAll(successfullyUpdatedNames);
     }
 
+    public void deleteProductGroupIfExists(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        String groupName = data.get(0).get("Product group");
+
+        // Search for the product group
+        WebElementFacade searchBox = find(By.xpath("//input[contains(@placeholder, 'Search by product group name')]"));
+        searchBox.waitUntilVisible().clear();
+        searchBox.sendKeys(groupName);
+        searchBox.sendKeys(Keys.RETURN);
+
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+
+        // Check if the product group exists
+        String groupXPath = "//td[contains(text(),'" + groupName + "')]";
+        List<WebElementFacade> searchResults = findAll(groupXPath);
+
+        if (!searchResults.isEmpty()) {
+            // If it exists, delete it
+            WebElementFacade deleteButton = find(By.xpath(groupXPath + "/following-sibling::td//button[contains(@data-testid, 'delete')]"));
+            deleteButton.waitUntilClickable().click();
+            
+            WebElementFacade confirmDelete = find(By.xpath("//button[text()='Yes']"));
+            confirmDelete.waitUntilClickable().click();
+
+            // Validate success message
+            PG_dlt_popUp.waitUntilVisible();
+            Assert.assertTrue("Product group deletion message not shown.", PG_dlt_popUp.isVisible());
+            log.info("Product Group '{}' found and deleted successfully.", groupName);
+        } else {
+            // If it doesn't exist, log it
+            log.info("Product Group '{}' not found. Nothing to delete.", groupName);
+        }
+    }
 }
