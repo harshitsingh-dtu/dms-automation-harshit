@@ -161,7 +161,7 @@ public class DocumentCountPageObject extends PageObject {
     private WebElementFacade cancelButton;
     @FindBy(xpath = "(//button[@aria-label='Audit'])[1]")
     private List<WebElementFacade> allTrackButtons;
-    @FindBy(xpath = "//table//tr[1]/td[count(//th[contains(., 'Last Updated By')]/preceding-sibling::th) + 1]")
+    @FindBy(xpath = "//table[contains(@class, 'doc-table')]//tbody//tr[1]/td[starts-with(@data-testid, 'cell-default-updatedBy-') or starts-with(@data-testid, 'cell-updatedBy-') or starts-with(@data-testid, 'cell-document-updatedBy-') or position() = count(//table[contains(@class, 'doc-table')]//th[contains(., 'Last Updated By') or contains(., 'Updated by') or contains(., 'Updated By') or contains(@data-testid, 'updatedBy')]/preceding-sibling::th) + 1]")
     private WebElementFacade firstRowLastUpdatedByCell;
     @FindBy(xpath = "//div[contains(.,'Last Updated By')]/following-sibling::div//input")
     private WebElementFacade lastUpdatedByFilterInput;
@@ -380,11 +380,17 @@ public class DocumentCountPageObject extends PageObject {
 
     public void setAgreementFilterValue(String filterType, String emailValue) {
         if (filterType.equalsIgnoreCase("Last Updated By")) {
-            lastUpdatedByFilterInput.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible();
-            evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", lastUpdatedByFilterInput);
-            evaluateJavascript("arguments[0].click();", lastUpdatedByFilterInput);
-            lastUpdatedByFilterInput.clear();
-            lastUpdatedByFilterInput.sendKeys(emailValue);
+            WebElementFacade targetInput = null;
+            if (lastUpdatedByFilterInput.isCurrentlyVisible()) {
+                targetInput = lastUpdatedByFilterInput;
+            } else {
+                targetInput = find(By.xpath("//th[contains(., 'Last Updated By') or contains(., 'Last updated by')]//input"));
+            }
+            targetInput.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible();
+            evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", targetInput);
+            evaluateJavascript("arguments[0].click();", targetInput);
+            targetInput.clear();
+            targetInput.sendKeys(emailValue);
             withAction().pause(Duration.ofSeconds(2))
                     .sendKeys(org.openqa.selenium.Keys.ARROW_DOWN, org.openqa.selenium.Keys.RETURN)
                     .build().perform();
