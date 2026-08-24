@@ -8,7 +8,7 @@ Feature: Workflow for Creating New Product Group
     Given User is on the Dashboard page and navigate to Product Group
     Then User deletes the following Product group if it exists
       | Product group |
-      | Automation_01 |
+      | <productGroupName> |
       When User clicks on Create Product Group
     Given User enters the Product Group details
       | Product Group Name | Organisation Name | Asset Class | Product Family | Product |
@@ -65,9 +65,7 @@ Feature: Workflow for Creating New Product Group
     Then User Click on ProductLine delete button
     Then Autline Validation on LastLine Deletion
     Then User clicks on Cancel button
-    Then User deletes the following Product group if it exists
-      | Product group |
-      | Automation_03 |
+
 
   @TC-2702 @TC-2712 @TC=6255 @TC=6261
   Scenario Outline:Validate Line Deletion on Update Action
@@ -139,7 +137,7 @@ Feature: Workflow for Creating New Product Group
     Given User is on the Dashboard page and navigate to Product Group
     Then User deletes the following Product group if it exists
       | Product group |
-      | Automation_08 |
+      | <productGroupName> |
     When User clicks on Create Product Group
     Given User enters the Product Group details
       | Product Group Name | Organisation Name | Asset Class | Product Family | Product |
@@ -154,9 +152,7 @@ Feature: Workflow for Creating New Product Group
     Then User validates the Document approved message
       | Duplicate Product Line|
     Then User clicks on Cancel button
-    Then User deletes the following Product group if it exists
-      | Product group      |
-      | <productGroupName> |
+
     Examples:
       | productGroupName |
       | Automation_08    |
@@ -166,7 +162,7 @@ Feature: Workflow for Creating New Product Group
     Given User is on the Dashboard page and navigate to Product Group
     Then User deletes the following Product group if it exists
       | Product group |
-      | Automation_09 |
+      | <productGroupName> |
     When User clicks on Create Product Group
     Given User enters the Product Group details
       | Product Group Name | Organisation Name | Asset Class | Product Family | Product |
