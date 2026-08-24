@@ -70,20 +70,19 @@ public class ProductGroupUpdatePageObject extends PageObject {
 
     public void deleteProductGroupAndValidate(DataTable table) {
         clickProductGroupSearch_bar(table);
-        act.pause(Duration.ofSeconds(2)).build().perform();
-        getPG_Delete_btn().waitUntilVisible().click();
-        act.pause(Duration.ofSeconds(2)).build().perform();
+        getPG_Delete_btn().waitUntilClickable().click();
+        PG_dlt_popUp.waitUntilVisible();
         Assert.assertTrue("Delete product group notification was not shown", PG_dlt_popUp.isVisible());
     }
 
     public void deleteProductGroupIfExists(DataTable table) {
         clickProductGroupSearch_bar(table);
-        act.pause(Duration.ofSeconds(3)).build().perform();
+        act.pause(Duration.ofMillis(500)).build().perform();
         try {
             if (PG_Delete_btn.isPresent() && PG_Delete_btn.isCurrentlyVisible()) {
                 log.info("Product group found. Proceeding to delete it.");
                 getJavascriptExecutorFacade().executeScript("arguments[0].click();", PG_Delete_btn);
-                act.pause(Duration.ofSeconds(2)).build().perform();
+                act.pause(Duration.ofMillis(500)).build().perform();
                 if (PG_dlt_popUp.isPresent() && PG_dlt_popUp.isCurrentlyVisible()) {
                     log.info("Successfully triggered the delete popup/action.");
                 }
@@ -103,8 +102,8 @@ public class ProductGroupUpdatePageObject extends PageObject {
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
             productGroupSearch_bar.clear();
-            withAction().moveToElement(productGroupSearch_bar).click().sendKeys(dataTable.get("Product group")).pause(Duration.ofSeconds(3)).build().perform();
-            act.pause(Duration.ofSeconds(3)).build().perform();
+            withAction().moveToElement(productGroupSearch_bar).click().sendKeys(dataTable.get("Product group")).pause(Duration.ofMillis(500)).build().perform();
+            act.pause(Duration.ofMillis(500)).build().perform();
         }catch (Exception e){
             log.error("Unable to click search bar-->"+e);
             Assert.fail();
@@ -112,7 +111,6 @@ public class ProductGroupUpdatePageObject extends PageObject {
     }
     public void clickProductGroupUpdate_btn(){
         try{
-            Assert.assertTrue(productGroupUpdate_btn.isVisible());
             productGroupUpdate_btn.waitUntilClickable().click();
         }catch (Exception e){
             log.error("Unable to click update button-->"+e);
@@ -126,7 +124,7 @@ public class ProductGroupUpdatePageObject extends PageObject {
         try{
             SelectAssetClass.click();
             SelectAssetClass.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
-            act.moveToElement(SelectAssetClass).click().sendKeys(dataTable.get("Asset Class")).pause(Duration.ofSeconds(2)).build().perform();
+            act.moveToElement(SelectAssetClass).click().sendKeys(dataTable.get("Asset Class")).pause(Duration.ofMillis(500)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.error("Unable to add Asset Class-->"+e);
@@ -140,7 +138,7 @@ public class ProductGroupUpdatePageObject extends PageObject {
         try{
             SelectProductFamily.click();
             SelectProductFamily.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
-            act.moveToElement(SelectProductFamily).click().sendKeys(dataTable.get("Product Family")).pause(Duration.ofSeconds(2)).build().perform();
+            act.moveToElement(SelectProductFamily).click().sendKeys(dataTable.get("Product Family")).pause(Duration.ofMillis(500)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.error("Unable to add Product Family-->"+e);
@@ -154,7 +152,7 @@ public class ProductGroupUpdatePageObject extends PageObject {
         try{
             SelectProduct.click();
             SelectProduct.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
-            act.moveToElement(SelectProduct).click().sendKeys(dataTable.get("Product")).pause(Duration.ofSeconds(2)).build().perform();
+            act.moveToElement(SelectProduct).click().sendKeys(dataTable.get("Product")).pause(Duration.ofMillis(500)).build().perform();
             act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
         }catch (Exception e){
             log.error("Unable to add Product-->"+e);
@@ -170,15 +168,15 @@ public class ProductGroupUpdatePageObject extends PageObject {
     }
     public void expandAll_btn(){
         ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
-        act.pause(Duration.ofSeconds(1)).build().perform();
+        act.pause(Duration.ofMillis(200)).build().perform();
         ExpandAll_btn.waitUntilClickable().click();
     }
     public void warningText(){
-        act.pause(Duration.ofSeconds(1)).build().perform();
+        act.pause(Duration.ofMillis(200)).build().perform();
         warningText.isVisible();
     }
     public void collapseAll_btn(){
-        act.pause(Duration.ofSeconds(1)).build().perform();
+        act.pause(Duration.ofMillis(200)).build().perform();
         Assert.assertTrue( CollapseAll_btn.isVisible());
     }
     public void no_collapseAll_btn(){
@@ -200,7 +198,7 @@ public class ProductGroupUpdatePageObject extends PageObject {
     }
 
     public boolean checkresult() {
-            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            withAction().pause(Duration.ofMillis(500)).build().perform();
             if (searchedresult_grpname.getText().equalsIgnoreCase(Searchbar.getAttribute("value"))){
                 return true;
             }

@@ -22,11 +22,8 @@ public class ProductGroupCreateWorkflowPageStep extends PageObject {
     DocumentCreateNewPageObject documentCreateNewPageObject;
     @Given("^User is on the Dashboard page and navigate to Product Group$")
     public void user_is_on_the_dashboard_page_and_navigate_to_product_group() {
-        withAction().pause(Duration.ofSeconds(10)).build().perform();
         documentPageObject.clickMenuButton();
-        act.pause(Duration.ofSeconds(2)).build().perform();
         productGroupValidationPageObject.clickProductGroupTab();
-        act.pause(Duration.ofSeconds(5)).build().perform();
     }
     @And("^verifies the Authline Mandatory notification pop up$")
     public void verifies_the_authline_mandatory_notification() {

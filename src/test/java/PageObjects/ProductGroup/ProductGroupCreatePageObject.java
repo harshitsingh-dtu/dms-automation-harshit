@@ -79,10 +79,11 @@ public class ProductGroupCreatePageObject extends PageObject {
             // Set Product Group Name only for the first row
             if(i == 0) {
                  try {
-                    productGroupName.waitUntilVisible();
-                    productGroupName.clear();
+                    productGroupName.waitUntilVisible().click();
+                    productGroupName.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
                     lastGeneratedProductName = row.get("Product Group Name");
-                    act.moveToElement(productGroupName).click().sendKeys(lastGeneratedProductName).pause(Duration.ofSeconds(2)).build().perform();
+                    productGroupName.sendKeys(lastGeneratedProductName);
+                    withAction().pause(Duration.ofMillis(500)).build().perform();
                 }catch (Exception e){
                     log.error("Unable to input product name-->"+e);
                     Assert.fail();
@@ -93,7 +94,8 @@ public class ProductGroupCreatePageObject extends PageObject {
              try{
                 organisation.waitUntilClickable().click();
                 organisation.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
-                act.moveToElement(organisation).click().sendKeys(row.get("Organisation Name")).pause(Duration.ofSeconds(2)).build().perform();
+                organisation.sendKeys(row.get("Organisation Name"));
+                withAction().pause(Duration.ofMillis(1200)).build().perform(); // Safe wait for React list filtering
                 act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             }catch (Exception e){
                 log.error("Unable to input organisation-->"+e);
@@ -104,7 +106,7 @@ public class ProductGroupCreatePageObject extends PageObject {
              try{
                 SelectAssetClass.click();
                 SelectAssetClass.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
-                act.moveToElement(SelectAssetClass).click().sendKeys(row.get("Asset Class")).pause(Duration.ofSeconds(2)).build().perform();
+                act.moveToElement(SelectAssetClass).click().sendKeys(row.get("Asset Class")).pause(Duration.ofMillis(500)).build().perform();
                 act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             }catch (Exception e){
                 log.error("Unable to input Asset class-->"+e);
@@ -115,7 +117,7 @@ public class ProductGroupCreatePageObject extends PageObject {
             try{
                 SelectProductFamily.click();
                 SelectProductFamily.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
-                act.moveToElement(SelectProductFamily).click().sendKeys(row.get("Product Family")).pause(Duration.ofSeconds(5)).build().perform();
+                act.moveToElement(SelectProductFamily).click().sendKeys(row.get("Product Family")).pause(Duration.ofMillis(500)).build().perform();
                 act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             }catch (Exception e){
                 log.error("Unable to input product family-->"+e);
@@ -126,7 +128,7 @@ public class ProductGroupCreatePageObject extends PageObject {
             try{
                 SelectProduct.click();
                 SelectProduct.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
-                act.moveToElement(SelectProduct).click().sendKeys(row.get("Product")).pause(Duration.ofSeconds(5)).build().perform();
+                act.moveToElement(SelectProduct).click().sendKeys(row.get("Product")).pause(Duration.ofMillis(500)).build().perform();
                 act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             }catch (Exception e){
                 log.error("Unable to select Product-->"+e);
@@ -148,10 +150,11 @@ public class ProductGroupCreatePageObject extends PageObject {
             // Set Product Group Name only for the first row
             if(i == 0) {
                  try {
-                    productGroupName.waitUntilVisible();
-                    productGroupName.clear();
+                    productGroupName.waitUntilVisible().click();
+                    productGroupName.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
                     lastGeneratedProductName = row.get("Product Group Name");
-                    act.moveToElement(productGroupName).click().sendKeys(lastGeneratedProductName).pause(Duration.ofSeconds(2)).build().perform();
+                    productGroupName.sendKeys(lastGeneratedProductName);
+                    withAction().pause(Duration.ofMillis(500)).build().perform();
                 }catch (Exception e){
                     log.error("Unable to input product name-->"+e);
                     Assert.fail();
@@ -162,7 +165,8 @@ public class ProductGroupCreatePageObject extends PageObject {
              try{
                 organisation.waitUntilClickable().click();
                 organisation.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
-                act.moveToElement(organisation).click().sendKeys(row.get("Organisation Name")).pause(Duration.ofSeconds(2)).build().perform();
+                organisation.sendKeys(row.get("Organisation Name"));
+                withAction().pause(Duration.ofMillis(1200)).build().perform(); // Safe wait for React list filtering
                 act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             }catch (Exception e){
                 log.error("Unable to input organisation-->"+e);
@@ -173,7 +177,7 @@ public class ProductGroupCreatePageObject extends PageObject {
              try{
                 SelectAssetClass.click();
                 SelectAssetClass.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
-                act.moveToElement(SelectAssetClass).click().sendKeys(row.get("Asset Class")).pause(Duration.ofSeconds(2)).build().perform();
+                act.moveToElement(SelectAssetClass).click().sendKeys(row.get("Asset Class")).pause(Duration.ofMillis(500)).build().perform();
                 act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             }catch (Exception e){
                 log.error("Unable to input Asset class-->"+e);
@@ -184,7 +188,7 @@ public class ProductGroupCreatePageObject extends PageObject {
             try{
                 SelectProductFamily.click();
                 SelectProductFamily.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
-                act.moveToElement(SelectProductFamily).click().sendKeys(row.get("Product Family")).pause(Duration.ofSeconds(5)).build().perform();
+                act.moveToElement(SelectProductFamily).click().sendKeys(row.get("Product Family")).pause(Duration.ofMillis(500)).build().perform();
                 act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             }catch (Exception e){
                 log.error("Unable to input product family-->"+e);
@@ -195,7 +199,7 @@ public class ProductGroupCreatePageObject extends PageObject {
             try{
                 SelectProduct.click();
                 SelectProduct.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
-                act.moveToElement(SelectProduct).click().sendKeys(row.get("Product")).pause(Duration.ofSeconds(5)).build().perform();
+                act.moveToElement(SelectProduct).click().sendKeys(row.get("Product")).pause(Duration.ofMillis(500)).build().perform();
                 act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             }catch (Exception e){
                 log.error("Unable to select Product-->"+e);
@@ -217,9 +221,11 @@ public class ProductGroupCreatePageObject extends PageObject {
             // Set Product Group Name only for the first row
             if(i == 0) {
                  try {
-                    productGroupName.waitUntilVisible();
+                    productGroupName.waitUntilVisible().click();
+                    productGroupName.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
                     lastGeneratedProductName = row.get("Product Group Name");
-                    act.moveToElement(productGroupName).click().sendKeys(lastGeneratedProductName).pause(Duration.ofSeconds(2)).build().perform();
+                    productGroupName.sendKeys(lastGeneratedProductName);
+                    withAction().pause(Duration.ofMillis(500)).build().perform();
                 }catch (Exception e){
                     log.error("Unable to input product name-->"+e);
                     Assert.fail();
@@ -229,7 +235,7 @@ public class ProductGroupCreatePageObject extends PageObject {
             // Set Asset Class
              try{
                 SelectAssetClass.click();
-                act.moveToElement(SelectAssetClass).click().sendKeys(row.get("Asset Class")).pause(Duration.ofSeconds(2)).build().perform();
+                act.moveToElement(SelectAssetClass).click().sendKeys(row.get("Asset Class")).pause(Duration.ofMillis(500)).build().perform();
                 act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             }catch (Exception e){
                 log.error("Unable to input Asset class-->"+e);
@@ -239,7 +245,7 @@ public class ProductGroupCreatePageObject extends PageObject {
             // Set Product Family
             try{
                 SelectProductFamily.click();
-                act.moveToElement(SelectProductFamily).click().sendKeys(row.get("Product Family")).pause(Duration.ofSeconds(5)).build().perform();
+                act.moveToElement(SelectProductFamily).click().sendKeys(row.get("Product Family")).pause(Duration.ofMillis(500)).build().perform();
                 act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             }catch (Exception e){
                 log.error("Unable to input product family-->"+e);
@@ -249,7 +255,7 @@ public class ProductGroupCreatePageObject extends PageObject {
             // Set Product
             try{
                 SelectProduct.click();
-                act.moveToElement(SelectProduct).click().sendKeys(row.get("Product")).pause(Duration.ofSeconds(5)).build().perform();
+                act.moveToElement(SelectProduct).click().sendKeys(row.get("Product")).pause(Duration.ofMillis(500)).build().perform();
                 act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             }catch (Exception e){
                 log.error("Unable to select Product-->"+e);
@@ -277,8 +283,7 @@ public class ProductGroupCreatePageObject extends PageObject {
     public static List<String> generatedProductGroupNames = new ArrayList<>();
 
     public void clickCreateProductGroup(){
-        Assert.assertTrue( createProductGroup.isVisible());
-        createProductGroup.waitUntilVisible().click();
+        createProductGroup.waitUntilClickable().click();
     }
     public void productGroupName(DataTable productgroupname){
        StringBuilder random =  DocumentTemplateCreatePageObject.randomStringGenerator();
@@ -357,7 +362,7 @@ public class ProductGroupCreatePageObject extends PageObject {
     public void submitAndVerify() {
         Submit_btn();
         try {
-            act.pause(Duration.ofSeconds(2)).build().perform();
+            Notification_popUp.waitUntilVisible();
             Assert.assertTrue("Notification popup not visible", Notification_popUp.isVisible());
         } catch (Exception e) {
              log.error("Unable to find notification popup-->"+e);
@@ -366,17 +371,21 @@ public class ProductGroupCreatePageObject extends PageObject {
     }
     
     public void ProductGroupText(){
-        Assert.assertTrue( createProductGroup.isVisible());
+        createProductGroup.waitUntilVisible();
+        Assert.assertTrue(createProductGroup.isVisible());
     }
     public void ProductGroupNotificationPopUp(){
-        Assert.assertTrue( Notification_popUp.isVisible());
+        Notification_popUp.waitUntilVisible();
+        Assert.assertTrue(Notification_popUp.isVisible());
     }
 
     public void ProductGroupAlertPopUp(){
-        Assert.assertTrue( alert_popUp.isVisible());
+        alert_popUp.waitUntilVisible();
+        Assert.assertTrue(alert_popUp.isVisible());
     }
     public void ProductGroupDeleteNotificationPopUp(){
-        Assert.assertTrue( PG_dlt_popUp.isVisible());
+        PG_dlt_popUp.waitUntilVisible();
+        Assert.assertTrue(PG_dlt_popUp.isVisible());
     }
     public void ProductLinesExpanded(DataTable table){
         List<String> products = table.asList(String.class);

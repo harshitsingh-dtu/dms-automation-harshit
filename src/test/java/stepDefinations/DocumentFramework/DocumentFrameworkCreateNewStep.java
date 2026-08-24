@@ -195,10 +195,11 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         String expectedMessage = table.asList(String.class).get(0).trim();
 
         try {
-            // Let Serenity handle the waiting natively. It will safely wait up to 10 seconds for the toast to appear.
-
-             String Actualmessgae =find(By.xpath("//div[@class='Toastify__toast-body']")).getText();
-             Assert.assertEquals(expectedMessage,Actualmessgae);
+            // Find and wait for the specific toast containing our expected message to prevent capturing stale/empty toasts
+            WebElementFacade toast = $(By.xpath("//div[contains(@class, 'Toastify__toast-body') and contains(., '" + expectedMessage + "')]"));
+            toast.waitUntilVisible();
+            String Actualmessgae = toast.getText().trim();
+            Assert.assertEquals(expectedMessage, Actualmessgae);
             log.info("Successfully validated toast message: " + expectedMessage);
 
         } catch (Exception e) {
