@@ -46,22 +46,22 @@ public class DMS_2204_PageObject extends PageObject
 
     @FindBy(xpath = "//div[text()='ID']")
     private WebElementFacade ID_column;
-    @FindBy(xpath = "//div[text()='PB Name']")
+    @FindBy(xpath = "//div[text()='PB name']")
     private WebElementFacade PB_Name_column;
-    @FindBy(xpath = "//div[text()='Client Name']")
+    @FindBy(xpath = "//div[text()='Client name']")
     private WebElementFacade Client_Name_column;
-    @FindBy(xpath = "//div[text()='Doc Type']")
+    @FindBy(xpath = "//div[text()='Doc type']")
     private WebElementFacade Doc_type_column;
-    @FindBy(xpath = "//div[text()='Word Clause']")
+    @FindBy(xpath = "//div[text()='Word clause']")
     private WebElementFacade word_clause_column;
 
-    @FindBy(xpath = "//div[text()='Last Updated By']")
+    @FindBy(xpath = "//div[text()='Last updated by']")
     private WebElementFacade Last_Updated_By_column;
-    @FindBy(xpath = "//div[text()='Last Updated On']")
+    @FindBy(xpath = "//div[text()='Last updated on']")
     private WebElementFacade Last_Updated_on_column;
     @FindBy(xpath = "//div[text()='Action']")
     private WebElementFacade Action_column;
-    @FindBy(xpath = "//div[text()='Related Documents']")
+    @FindBy(xpath = "//div[text()='Related documents']")
     private WebElementFacade related_documents_column;
     @FindBy(xpath = "//div[@class='paginator']")
     private WebElementFacade Pagination_column;

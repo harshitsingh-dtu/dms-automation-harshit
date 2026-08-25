@@ -92,6 +92,16 @@ Feature: Validation of USP rider creation
 
   @TC-2346 @TC-2611 @TC-2622
   Scenario: Validate PB Client USP Rider Template combinations are visible for New 4 Way Document
+    Given User resets 4Way document
+      | docTypeId         | 4dcb345e-4611-4a3c-931f-b5325c3df722 |
+      | pb1LeiId          | 254900SLCV8KI86BHL86                 |
+      | pb1OrgTypeKey     | 1                                    |
+      | pb2LeiId          | QHSFEYI7HUOXXZ413E03                 |
+      | pb2OrgTypeKey     | 1                                    |
+      | client1LeiId      | QHSFEYI7HUOXXZ413E03                 |
+      | client1OrgTypeKey | 3                                    |
+      | client2LeiId      | 6SHGI4ZSSLCXXQSBB395                 |
+      | client2OrgTypeKey | 3                                    |
     Given User clicks on Create New Document
     Then User select document type,acting as
       | Document Type | Acting As |
@@ -256,7 +266,7 @@ Feature: Validation of USP rider creation
       |PB-1 Legal Entity Name |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
       |Client-1 Legal Entity Name |CITIGROUP INC.                     |
       |Document Status               |Draft                           |
-    And User deletes the 4 Way document if it exists
+
 
   @TC-2591
   Scenario:Verify USP rider update functionality

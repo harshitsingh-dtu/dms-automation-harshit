@@ -118,10 +118,10 @@ public class DMS_2198PageObject extends PageObject {
     @FindBy(xpath = "//th[text()='No. 12-58']//following::div[@class='radio-block'][3]")
     private WebElementFacade secondSubColumn_radioBlock;
 
-    @FindBy(xpath = "//th[text()='Additional Relief']")
+    @FindBy(xpath = "//th[@data-testid='usp-table-th-subcolumn-additionalRelief']")
     private WebElementFacade additionalRelief_text;
 
-    @FindBy(xpath = "//th[text()='Additional Relief']//following::div[@class='radio-block'][4]")
+    @FindBy(xpath = "//div[contains(@class, 'radio-block') and .//input[contains(@name, 'additionalRelief')]]")
     private WebElementFacade additionalRelief_radioBlock;
 
     @FindBy(xpath = "//span[text()='4 Way']")
