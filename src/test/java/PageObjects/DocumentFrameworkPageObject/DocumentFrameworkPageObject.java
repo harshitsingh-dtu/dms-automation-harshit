@@ -58,7 +58,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade LifeCycle_Status;
     @FindBy(xpath = "//*[@data-testid='doc-table-th-dfVersionId' or text()='DF version ID']")
     private WebElementFacade DF_VersionID;
-    @FindBy(xpath = "//*[text()='DF Status']")
+    @FindBy(xpath = "//*[translate(normalize-space(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = 'df status']")
     private WebElementFacade DF_Status;
     @FindBy(xpath = "//span[starts-with(@data-testid, 'cell-restriction-status-') and contains(@class, 'Active')]")
     private WebElementFacade DF_status_Value;
@@ -79,7 +79,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade DF_AssociatedDocCount_Value;
     @FindBy(xpath = "//div[contains(text(),'Associated Documents for')]")
     private WebElementFacade Associated_Doc_Count_pop_up;
-    @FindBy(xpath = "//th[@data-testid='doc-table-th-documentId' or contains(text(),'Document id')]")
+    @FindBy(xpath = "//th[@data-testid='doc-table-th-documentId' or contains(translate(normalize-space(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'document id')]")
     private WebElementFacade Doc_Count_doc_id;
     @FindBy(xpath = "//th[@data-testid='doc-table-th-documentVersionId' or contains(text(),'Document version ID') or contains(text(),'Document version Id')]")
     private WebElementFacade Doc_Count_doc_Version_id;
@@ -158,17 +158,16 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade DF_DocType_Preview;
     @FindBy(xpath = "//div[contains(text(),'Allowed currencies')]")
     private WebElementFacade DF_AllowedCurrencies_Preview;
-    @FindBy(xpath = "//div[@class='info-container']//div[contains(text(),'Prime Broker')]")
+    @FindBy(xpath = "//div[contains(@data-testid,'info-header-head-title') and contains(text(),'Prime Broker')]")
     private WebElementFacade DF_PB_Preview;
-    @FindBy(xpath = "//div[@class='info-container']//div[contains(text(),'Executing Broker')]")
+    @FindBy(xpath = "//div[contains(@data-testid,'info-header-head-title') and contains(text(),'Executing Broker')]")
     private WebElementFacade DF_EB_Preview;
-    @FindBy(xpath = "//div[@class='info-container']//div[contains(text(),'Client')]")
+    @FindBy(xpath = "//div[contains(@data-testid,'info-header-head-title') and contains(text(),'Client')]")
     private WebElementFacade DF_Client_Preview;
     @FindBy(xpath = "//*[text()='Approval Workflow for Document Framework']")
     private WebElementFacade ApprovalWF_for_DF_Preview;
     @FindBy(xpath = "//*[text()='Approval Workflow for DN']")
     private WebElementFacade Approval_Workflow_DN;
-
     @FindBy(xpath = "//*[text()='Approval Workflow for DN']")
     private WebElementFacade ApprovalWF_for_DN_Preview;
     @FindBy(xpath = "//*[text()='Initiator']")
@@ -403,6 +402,9 @@ public class DocumentFrameworkPageObject extends PageObject {
     @FindBy(xpath = "//*[contains(text(), \"We can't find an answer to your question\")]")
     private WebElementFacade fallbackErrorBubble;
 
+    @FindBy(xpath = "//table[@data-testid='doc-table-element']//tbody//tr[1]//td[starts-with(@data-testid,'table-cell-documentCount-')]")
+    private WebElementFacade DocCount_Row;
+
     public void filterAndSelectColumnValues_DF(DataTable table) {
         withAction().pause(Duration.ofSeconds(4)).build().perform();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -621,6 +623,19 @@ public class DocumentFrameworkPageObject extends PageObject {
         return LifeCycleStatusValue.getText().contains(dataTable.get("Status"));
     }
 
+    public boolean NoLifeCycleStatus(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable_map = data.get(0);
+        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+        String unwantedStatus = dataTable.get("Status");
+
+        if (LifeCycleStatusValue.isCurrentlyVisible()) {
+            String actualText = LifeCycleStatusValue.getText();
+            return actualText.contains(unwantedStatus);
+        }
+        return false;
+    }
+
     public void LifeCycleStatusFilter(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         String val = data.get(0).get("lifeCycle status").trim();
@@ -675,7 +690,13 @@ public class DocumentFrameworkPageObject extends PageObject {
 
     public void captureDFVersionID() {
         log.info("Attempting to capture DF Version ID from screen header...");
-        WebElementFacade idElement = find(By.xpath("//h2[contains(text(),'DF-')] | //div[contains(@class,'header')]//span[contains(text(),'DF-')] | //div[contains(text(),'DF-') and (contains(@class,'version') or contains(@class,'label'))]"));
+
+        WebElementFacade idElement = find(By.xpath(
+                "//h2[contains(text(),'DF-')] | " +
+                        "//div[contains(@class,'header')]//span[contains(text(),'DF-')] | " +
+                        "//div[contains(text(),'DF-') and (contains(@class,'version') or contains(@class,'label'))] | " +
+                        "//table[@data-testid='doc-table']//tbody//tr[1]//button[starts-with(@data-testid,'cell-version-link-')]"
+        ));
         idElement.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible();
 
         String dfVersionID = idElement.getText().trim();
@@ -683,12 +704,13 @@ public class DocumentFrameworkPageObject extends PageObject {
             dfVersionID = dfVersionID.substring(dfVersionID.indexOf(":") + 1).trim();
         }
         if (dfVersionID.toLowerCase().contains("version")) {
-             dfVersionID = dfVersionID.replaceAll("(?i)version", "").trim();
+            dfVersionID = dfVersionID.replaceAll("(?i)version", "").trim();
         }
 
         net.serenitybdd.core.Serenity.setSessionVariable("STORED_DF_VERSION_ID").to(dfVersionID);
         log.info("Successfully captured DF Version ID: " + dfVersionID);
     }
+
 
     public void validateAssociatedDocCountForStoredDF(String expectedCount) {
         String storedID = net.serenitybdd.core.Serenity.sessionVariableCalled("STORED_DF_VERSION_ID");
@@ -740,6 +762,16 @@ public class DocumentFrameworkPageObject extends PageObject {
 
         log.info("Validation - Stored ID: " + storedID + " | Expected Count: " + expectedCount + " | Actual Count: " + actualCount);
         Assert.assertEquals("Associated Doc Count mismatch for " + storedID, expectedCount, actualCount);
+    }
+
+    public void validateAssociatedDocCountRow(String expectedCount) {
+        getJavascriptExecutorFacade().executeScript(
+                "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DF_AssociatedDocCount);
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        DocCount_Row.waitUntilVisible();
+        String actualCount = DocCount_Row.getText().trim();
+        log.info("Associated Doc Count (first row) - Expected: " + expectedCount + " | Actual: " + actualCount);
+        Assert.assertEquals("Associated Doc Count mismatch for first row", expectedCount, actualCount);
     }
 
     public void drapanddropforapprovalworkflow(DataTable table) {
@@ -794,8 +826,12 @@ public class DocumentFrameworkPageObject extends PageObject {
     }
 
     public boolean NoRejectionReasonInDFPreview() {
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", RejectionReasonVisible);
-        return RejectionReasonVisible.isDisplayed();
+        if (RejectionReasonVisible.isCurrentlyVisible()) {
+            getJavascriptExecutorFacade().executeScript(
+                    "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", RejectionReasonVisible);
+            return true;
+        }
+        return false;
     }
 
     public boolean ValidateErrorMessage(String errMessage) {

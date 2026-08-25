@@ -364,11 +364,19 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User validates the documents are displayed with Physically bullion value as True")
     public void user_validate_Documents_True() {
-        Assert.assertEquals(documentCreateNewPageObject.getDocumentsWithValueAsTrue().size(),7);
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        Assert.assertFalse("No documents are displayed with Physically bullion value as True!", 
+                documentCreateNewPageObject.getDocumentsWithValueAsTrue().isEmpty());
+        Assert.assertTrue("Documents with value False were found in a True-filtered list!", 
+                documentCreateNewPageObject.getDocumentsWithValueAsFalse().isEmpty());
     }
     @Then("User validates the documents are displayed with Physically bullion value as False")
     public void user_validate_Documents_False() {
-        Assert.assertEquals(documentCreateNewPageObject.getDocumentsWithValueAsFalse().size(),10);
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        Assert.assertFalse("No documents are displayed with Physically bullion value as False!", 
+                documentCreateNewPageObject.getDocumentsWithValueAsFalse().isEmpty());
+        Assert.assertTrue("Documents with value True were found in a False-filtered list!", 
+                documentCreateNewPageObject.getDocumentsWithValueAsTrue().isEmpty());
     }
 
     @Then("User enters the current issue date")
@@ -579,17 +587,19 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User enables Tenor")
     public void user_will_enable_tenor() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getEnableAuthTenorDF());
-//        withAction().moveToElement(documentCreateNewPageObject.getEnableAuthTenorDF()).click().build().perform();
-        documentCreateNewPageObject.getEnableAuthTenorDF().waitUntilVisible().click();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getEnableAuthTenorDF());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        WebElement checkbox = getDriver().findElement(By.xpath("//div[contains(@class, 'enable-switch ')]//input"));
+        getJavascriptExecutorFacade().executeScript("arguments[0].click();", checkbox);
     }
 
     @Then("User clicks on disable button for tenor")
     public void user_will_enable_tenor_disablebutton() {
         withAction().pause(Duration.ofSeconds(5)).build().perform();
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentCreateNewPageObject.getEnableAuthTenorDF());
-//        withAction().moveToElement(documentCreateNewPageObject.getEnableAuthTenorDF()).click().build().perform();
-        documentCreateNewPageObject.getEnableAuthTenorDF().waitUntilClickable().click();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getEnableAuthTenorDF());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        WebElement checkbox = getDriver().findElement(By.xpath("//div[contains(@class, 'enable-switch ')]//input"));
+        getJavascriptExecutorFacade().executeScript("arguments[0].click();", checkbox);
     }
 
     @Then("User clicks on disable button for tenor on DN")

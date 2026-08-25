@@ -147,6 +147,11 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         String expectedCount = table.asMaps(String.class, String.class).get(0).get("Doc Count Value");
         DocumentFrameworkPageObject.validateAssociatedDocCountForStoredDF(expectedCount);
     }
+    @And("User validates Associated Doc count value row")
+    public void validate_associated_doc_count_first_row(DataTable table) {
+        String expectedCount = table.asMaps(String.class, String.class).get(0).get("Doc Count Value");
+        DocumentFrameworkPageObject.validateAssociatedDocCountRow(expectedCount);
+    }
 
     @And("User validates the Associated DNs tab")
     public void validates_Associted_DN_button() {

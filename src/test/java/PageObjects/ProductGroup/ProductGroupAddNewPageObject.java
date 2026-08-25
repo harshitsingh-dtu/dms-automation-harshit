@@ -141,8 +141,9 @@ public class ProductGroupAddNewPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
+            SelectAssetClass.withTimeoutOf(Duration.ofSeconds(12)).waitUntilPresent();
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",SelectAssetClass);
-            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
             SelectAssetClass.waitUntilVisible().click();
             SelectAssetClass.waitUntilVisible().clear();
             act.moveToElement(SelectAssetClass).click().sendKeys(dataTable.get("Asset Class")).pause(Duration.ofSeconds(2)).build().perform();

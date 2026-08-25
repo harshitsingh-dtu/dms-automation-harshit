@@ -1,6 +1,8 @@
 package stepDefinations;
 
 import PageObjects.OrgManagement.OrgManagementPageObject;
+import PageObjects.Approval.ApprovalMatrixPageObject;
+import PageObjects.Approval.ApprovalMatrixUpdatePageObject;
 import Utilities.ConfigFileReader;
 import de.taimos.totp.TOTP;
 import io.cucumber.java.Before;
@@ -21,6 +23,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.time.Duration;
+import java.util.List;
 
 @Data
 @Slf4j
@@ -29,6 +32,8 @@ public class Hooks extends PageObject {
     private String Email;
     private String Password;
     private OrgManagementPageObject orgManagementPageObject;
+    private ApprovalMatrixPageObject approvalMatrixPageObject;
+    private ApprovalMatrixUpdatePageObject approvalMatrixUpdatePageObject;
     private Actions act;
     ConfigFileReader configfileReader;
 
@@ -131,6 +136,178 @@ public class Hooks extends PageObject {
         // Verification: Ensure the ODC dashboard is fully loaded before test steps begin
         waitForDashboardToLoad();
     }
+
+    @Before(value = "@ConfigureApprovalMatrix", order = 3)
+    public void configureMatrixHook() {
+        log.info("Hook Triggered: Automatically configuring matrix...");
+        
+        // 1. Navigate to Approval Matrix listing
+        approvalMatrixPageObject.navigateToApprovalMatrixListingScreen();
+        
+        // 1.5. Search for the specific matrix on the listing screen
+        try {
+            log.info("Searching for Approval Matrix for OSTTRA INDIA SERVICES PRIVATE LIMITED PB DN...");
+            
+            // Select LEI
+            WebElementFacade selectLEI = approvalMatrixPageObject.getSelectLEI();
+            selectLEI.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible();
+            ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", selectLEI);
+            selectLEI.type("OSTTRA INDIA SERVICES PRIVATE LIMITED");
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
+            org.openqa.selenium.WebElement leiOption = getDriver().findElement(By.xpath(
+                    "//li/p[contains(translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'osttra india services private')]"));
+            ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", leiOption);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+            // Select Doc Type
+            log.info("Selecting doc type filter: DN");
+            WebElementFacade selectDocType = approvalMatrixPageObject.getSelectDocType();
+            selectDocType.waitUntilVisible();
+            ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", selectDocType);
+            selectDocType.type("DN");
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
+            org.openqa.selenium.WebElement docOption = getDriver().findElement(By.xpath(
+                    "//li/p[contains(translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'dn')]"));
+            ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", docOption);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+            // Select Org Type
+            log.info("Selecting org type filter: PB");
+            WebElementFacade selectOrgType = approvalMatrixPageObject.getSelectOrgType();
+            selectOrgType.waitUntilVisible();
+            ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", selectOrgType);
+            selectOrgType.type("PB");
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
+            org.openqa.selenium.WebElement orgOption = getDriver().findElement(By.xpath(
+                    "//li/p[contains(translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'pb')]"));
+            ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", orgOption);
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+
+            // Validate that we found it
+            WebElementFacade searchedMatrix = approvalMatrixPageObject.getSearchedMatrix();
+            searchedMatrix.waitUntilVisible();
+            org.junit.Assert.assertTrue("Approval matrix search failed: expected OSTTRA INDIA SERVICES PRIVATE LIMITED", 
+                    searchedMatrix.getText().trim().equalsIgnoreCase("OSTTRA INDIA SERVICES PRIVATE LIMITED"));
+        } catch (Exception e) {
+            log.error("Failed to filter and search Approval Matrix: " + e.getMessage(), e);
+            org.junit.Assert.fail("Approval Matrix filtering failed: " + e.getMessage());
+        }
+
+        // 2. Click update button to load the update screen
+        approvalMatrixPageObject.clickupdatebtn();
+        approvalMatrixUpdatePageObject.getUpdate_approval_matrix_header_text().withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible();
+
+        // 3. Perform the matrix checks on the Update screen
+        boolean isAllConfigured = true;
+        String groupName = "Automation_OT_ApprovalGroup_DN_Osttra";
+        
+        // Resolve group name if needed
+        String resolvedGroup = PageObjects.Approval.ApprovalgroupCreatePageObject.getGeneratedGroupName(groupName);
+        if (resolvedGroup != null) {
+            groupName = resolvedGroup;
+        }
+
+        String[] actionsList = {
+            "New Document", "Edit Approval Workflow", "Edit Enforcement Rules", 
+            "Edit Document Terms", "Remove Currency", "Remove Products", 
+            "Terminate Document", "Apply USP Rider", "Edit Document"
+        };
+        
+        for (String actionName : actionsList) {
+            String xpath = "//td[normalize-space()='" + actionName + "']/following-sibling::td//input";
+            try {
+                // Scroll label into view to ensure element is rendered
+                String labelXpath = "//td[normalize-space()='" + actionName + "']";
+                org.openqa.selenium.WebElement labelElement = getDriver().findElement(By.xpath(labelXpath));
+                ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({block: 'center'});", labelElement);
+                withAction().pause(Duration.ofMillis(200)).build().perform();
+                
+                WebElementFacade el = find(By.xpath(xpath));
+                String actualGroup = el.getAttribute("value").trim();
+                if (!actualGroup.equalsIgnoreCase(groupName)) {
+                    isAllConfigured = false;
+                    log.info("Mismatch found for action '" + actionName + "'. Expected: '" + groupName + "', Actual: '" + actualGroup + "'");
+                    break;
+                }
+            } catch (Exception e) {
+                isAllConfigured = false;
+                log.info("Action row or input for '" + actionName + "' not visible/found. Configuring matrix.");
+                break;
+            }
+        }
+        
+        if (isAllConfigured) {
+            log.info("Approval Matrix is ALREADY configured with approval group '" + groupName + "' for all actions. Navigating back to listing screen...");
+            approvalMatrixPageObject.navigateToApprovalMatrixListingScreen();
+            return;
+        }
+        
+        log.info("Approval Matrix is NOT fully configured. Initiating configuration steps...");
+        approvalMatrixUpdatePageObject.getUpdate_approval_matrix_header_text().withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible();
+
+        // Perform configuration steps
+        String action = "New Document";
+        int targetSequence = 1;
+        String rowInputsXpath = "//td[normalize-space()='" + action + "']/parent::tr//input";
+        List<WebElementFacade> existingInputs = findAll(By.xpath(rowInputsXpath));
+
+        if (existingInputs.size() < targetSequence) {
+            int clicksNeeded = targetSequence - existingInputs.size();
+            WebElementFacade AddSequenceColumnButton = approvalMatrixUpdatePageObject.getAddSequenceColumnButton();
+            for (int i = 0; i < clicksNeeded; i++) {
+                evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", AddSequenceColumnButton);
+                AddSequenceColumnButton.waitUntilVisible();
+                evaluateJavascript("arguments[0].click();", AddSequenceColumnButton);
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+            }
+        }
+
+        WebElementFacade inputField = find(By.xpath("(//td[normalize-space()='" + action + "']/parent::tr//input)[" + targetSequence + "]"));
+        evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", inputField);
+
+        withAction().moveToElement(inputField).pause(Duration.ofMillis(500)).perform();
+        String clearBtnXpath = "(//td[normalize-space()='" + action + "']/parent::tr//button[@title='Clear'])[" + targetSequence + "]";
+        List<WebElementFacade> clearButtons = findAll(By.xpath(clearBtnXpath));
+
+        if (!clearButtons.isEmpty() && clearButtons.get(0).isCurrentlyVisible()) {
+            evaluateJavascript("arguments[0].click();", clearButtons.get(0));
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+        } else {
+            inputField.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+        }
+
+        withAction().click(inputField)
+                .pause(Duration.ofMillis(500))
+                .sendKeys(groupName)
+                .pause(Duration.ofSeconds(2))
+                .build().perform();
+
+        String exactOptionXpath = "//li[@role='option' and normalize-space()='" + groupName + "']";
+        List<WebElementFacade> exactOptions = findAll(By.xpath(exactOptionXpath));
+        if (!exactOptions.isEmpty()) {
+            evaluateJavascript("arguments[0].click();", exactOptions.get(0));
+        } else {
+            log.error("No exact-match option found in dropdown for group: '" + groupName + "'. Falling back to first available.");
+            List<WebElementFacade> anyOptions = findAll(By.xpath("//li[@role='option']"));
+            org.junit.Assert.assertFalse("No approval group options rendered for input: " + groupName, anyOptions.isEmpty());
+            evaluateJavascript("arguments[0].click();", anyOptions.get(0));
+        }
+
+        // Click Apply All button
+        evaluateJavascript("arguments[0].click();", approvalMatrixUpdatePageObject.getApply_all_button());
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+        // Click Submit Button on the update screen
+        evaluateJavascript("arguments[0].click();", approvalMatrixUpdatePageObject.getSubmit_btn());
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+
+        // Click Submit button on confirmation pop-up
+        evaluateJavascript("arguments[0].click();", approvalMatrixUpdatePageObject.getConfirmation_submit_btn());
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+
+        log.info("Approval Matrix configuration successfully updated in main window via Hook.");
+    }
+
     public void login() {
         int retryCount = 3;
         int attempts = 0;

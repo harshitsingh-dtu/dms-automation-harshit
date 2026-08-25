@@ -5,6 +5,11 @@ Feature: Workflow for DN/DF Amendment Documents
 
   @TC-8420
   Scenario: User enables and disables NDF Cleared Trades checkbox on DN Amendment and verifies Compare Screen
+    Given User resets DN document
+      | docTypeId   | 2bf00cd5-9056-41a1-a44d-5eb7a555010d |
+      | pbLeiId     | 254900SLCV8KI86BHL86                 |
+      | ebLeiId     | 724500VDORS8ACRDA968                 |
+      | clientLeiId | 724500KKIIALL8LA1R98                 |
     Given User will go to Document screen
     Then User clicks on Create New Document
     Then User select document type,acting as
@@ -59,23 +64,29 @@ Feature: Workflow for DN/DF Amendment Documents
 
     @TC-7635
   Scenario: Impacted Auth Scope details on DN Amendment
+      Given User resets DF document
+        | docTypeId | 7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
+        | pbLeiId   | 254900SLCV8KI86BHL86                 |
+        | ebLeiId   | 5493005HN436M5IR0N59                 |
     Given User is on Document Framework Page
-    And Click on create New Document Framework button
-    And validate the document type value as DN
-    Then User select acting as
-      | Acting As |
-      | PB        |
-    And User select the LEIs
-      |Prime Broker 1      |OSTTRA INDIA SERVICES PRIVATE LIMITED   |
-      |EB 1                |Enbridge Supplemental Pension Plan Canadian Grantor Trust      |
-    Then User clicks on Next button
+      Then User creates a document framework through API
+        |Payload path|
+        |src/test/java/resources/DF_Creation_MR8.json|
     Then User adds immediate enforcement rules via API for DN Document or Document Framework
     Then User adds LimitScope via API for Document or Document Framework
+      And user will select Column Values on Document Framework screen
+        |Column Name   |value                                        |
+        |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED       |
+        |EB Name       |Enbridge Supplemental Pension Plan Canadian Grantor Trust|
+      Then User clicks on edit icon
     And User clicks on Auth Scope Tab
-    Then User Add Asset Class, Product Family, Product to the Auth Scope
-      | Asset Class | Product Family | Product     |
-      | FX          | Exotic Options | Asian       |
-      | FX          | Cash           | Future      |
+#    Then User Add Asset Class, Product Family, Product to the Auth Scope
+#      | Asset Class | Product Family | Product     |
+#      | FX          | Exotic Options | Asian       |
+#      | FX          | Cash           | Future      |
+      Then User Add Asset Class, Product Family, Product to the Auth Scope
+        | Asset Class | Product Family | Product |
+        | FX          | Exotic Options,Cash        |Asian,Future|
     And Click on + Add currencies
     And User will search for the currency and select them
       |currency list|
@@ -84,6 +95,7 @@ Feature: Workflow for DN/DF Amendment Documents
       |COP|
       |CRC|
       |ISK|
+      And click on the submit button on pop up screen
     And User enables Tenor
     * User will input Auth Tenor value
       | Auth Value |
@@ -143,8 +155,9 @@ Feature: Workflow for DN/DF Amendment Documents
     And User clicks on edit icon
     And User will select acting as for edit document
       |acting as|
-      |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-    And User will click on Submit Button
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED|
+      And User will click on submit
+      Then User clicks on Auth Scope Tab
     And User deletes the auth Lines
       | Asset Class | Product Family  | Product                 |
       | FX          | Exotic Options  | Asian                   |
@@ -154,7 +167,7 @@ Feature: Workflow for DN/DF Amendment Documents
       | Product Family  |
       | Exotic Options  |
 
-      @TC-7958
+  @TC-7958
   Scenario: Tenor Value impact on DF/DN Amendment Screen
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen

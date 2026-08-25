@@ -352,5 +352,4 @@ public class ApiIntegrationPageObject extends PageObject {
             throw new RuntimeException(e);
         }
     }
-
 }

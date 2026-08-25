@@ -491,4 +491,22 @@ public class DocumentPageStep extends PageObject {
     public void validateInitiatorLeiInTrack(DataTable table) {
         documentPageObject.validateInitiatorDetails(table);
     }
+
+    @And("User clicks on view all notifications")
+    public void user_clicks_on_view_all_notifications() {
+        documentPageObject.clickViewAllNotifications();
+    }
+
+    @And("User clicks on Set Configuration button")
+    public void user_clicks_on_set_configuration_button() {
+        documentPageObject.clickSetConfigurationButton();
+    }
+
+    @And("user will select Column Values on notification")
+    public void user_will_select_column_values_on_notification(DataTable table) {
+        documentPageObject.selectNotificationConfigValues(table);
+    }
+
+
+
 }
