@@ -97,56 +97,56 @@ Scenario: User creates an Empty Approval Group - Dataset for @DMGS=7542
       |approval matrix                       |LEI name                              |org type filter|doc type filter|
       |OSTTRA INDIA SERVICES PRIVATE LIMITED |OSTTRA INDIA SERVICES PRIVATE LIMITED |PB             |DN             |
     And user clicks on the update button
-#    Then user clears the approval groups to reset data
-#      | Document Action          | Expected Approval Group   |
-#      | Edit Approval Workflow   |Automation_OT_ApprovalGroup_DN_Osttra|
-#      | Edit Enforcement Rules   |Automation_OT_ApprovalGroup_DN_Osttra|
-#      | Edit Document Terms      |Automation_OT_ApprovalGroup_DN_Osttra|
-#      | Remove Currency          |Automation_OT_ApprovalGroup_DN_Osttra|
-#      | Remove Products          |Automation_OT_ApprovalGroup_DN_Osttra|
-#      | Terminate Document       |Automation_OT_ApprovalGroup_DN_Osttra|
-#      | Apply USP Rider          |Automation_OT_ApprovalGroup_DN_Osttra|
-#      | Edit Limit               |Automation_OT_ApprovalGroup_DN_Osttra|
-#      | Edit Document            |Automation_OT_ApprovalGroup_DN_Osttra|
-#    And User will click on Submit Button
-#    And user will click on submit button on Approval matrix Confirmation screen
-#    And user validates the approval matrix screen
-#    When user searches for a approval matrix and validates the results
-#      |approval matrix                       |LEI name                              |org type filter|doc type filter|
-#      |OSTTRA INDIA SERVICES PRIVATE LIMITED |OSTTRA INDIA SERVICES PRIVATE LIMITED |PB             |DN             |
-#    And user clicks on the update button
-#    And user click on Sequential checkbox
-#    And User click on confirm button
-#    Then user will select document action and approval groups
-#      | Document Action    | approval groups                          | Approval Sequence |
-#      | New Document       | Automation_OT_ApprovalGroup_DN_Osttra    | 1                 |
-#    And user will click on Apply All button
-#    Then user validate that approval group has been selected for all the action type
-#      | Document Action          | Expected Approval Group   |
-#      | New Document             |Automation_OT_ApprovalGroup_DN_Osttra|
-#      | Edit Approval Workflow   |Automation_OT_ApprovalGroup_DN_Osttra|
-#      | Edit Enforcement Rules   |Automation_OT_ApprovalGroup_DN_Osttra|
-#      | Edit Document Terms      |Automation_OT_ApprovalGroup_DN_Osttra|
-#      | Remove Currency          |Automation_OT_ApprovalGroup_DN_Osttra|
-#      | Remove Products          |Automation_OT_ApprovalGroup_DN_Osttra|
-#      | Terminate Document       |Automation_OT_ApprovalGroup_DN_Osttra|
-#      | Apply USP Rider          |Automation_OT_ApprovalGroup_DN_Osttra|
-#      | Edit Limit               |Automation_OT_ApprovalGroup_DN_Osttra|
-#      | Edit Document            |Automation_OT_ApprovalGroup_DN_Osttra|
-#    And User will click on Submit Button
-#    And user will click on submit button on Approval matrix Confirmation screen
-#    When user searches for a approval matrix and validates the results
-#      |approval matrix                       |LEI name                              |org type filter|doc type filter|
-#      |OSTTRA INDIA SERVICES PRIVATE LIMITED |OSTTRA INDIA SERVICES PRIVATE LIMITED |PB             |DN             |
-#    And user clicks on the update button
-#    Then user clears the approval groups to reset data
-#      | Document Action          | Expected Approval Group   |
-#      | Edit Approval Workflow   |Automation_OT_ApprovalGroup_DN_Osttra|
-#      | Edit Enforcement Rules   |Automation_OT_ApprovalGroup_DN_Osttra|
-#      | Edit Document Terms      |Automation_OT_ApprovalGroup_DN_Osttra|
-#      | Remove Currency          |Automation_OT_ApprovalGroup_DN_Osttra|
-#      | Remove Products          |Automation_OT_ApprovalGroup_DN_Osttra|
-#      | Terminate Document       |Automation_OT_ApprovalGroup_DN_Osttra|
-#      | Apply USP Rider          |Automation_OT_ApprovalGroup_DN_Osttra|
-#      | Edit Limit               |Automation_OT_ApprovalGroup_DN_Osttra|
-#      | Edit Document            |Automation_OT_ApprovalGroup_DN_Osttra|
+    Then user clears the approval groups to reset data
+      | Document Action          | Expected Approval Group   |
+      | Edit Approval Workflow   |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Edit Enforcement Rules   |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Edit Document Terms      |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Remove Currency          |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Remove Products          |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Terminate Document       |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Apply USP Rider          |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Edit Limit               |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Edit Document            |Automation_OT_ApprovalGroup_DN_Osttra|
+    And User will click on Submit Button
+    And user will click on submit button on Approval matrix Confirmation screen
+    And user validates the approval matrix screen
+    When user searches for a approval matrix and validates the results
+      |approval matrix                       |LEI name                              |org type filter|doc type filter|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |OSTTRA INDIA SERVICES PRIVATE LIMITED |PB             |DN             |
+    And user clicks on the update button
+    And user click on Sequential checkbox
+    And User click on confirm button
+    Then user will select document action and approval groups
+      | Document Action    | approval groups                          | Approval Sequence |
+      | New Document       | Automation_OT_ApprovalGroup_DN_Osttra    | 1                 |
+    And user will click on Apply All button
+    Then user validate that approval group has been selected for all the action type
+      | Document Action          | Expected Approval Group   |
+      | New Document             |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Edit Approval Workflow   |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Edit Enforcement Rules   |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Edit Document Terms      |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Remove Currency          |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Remove Products          |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Terminate Document       |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Apply USP Rider          |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Edit Limit               |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Edit Document            |Automation_OT_ApprovalGroup_DN_Osttra|
+    And User will click on Submit Button
+    And user will click on submit button on Approval matrix Confirmation screen
+    When user searches for a approval matrix and validates the results
+      |approval matrix                       |LEI name                              |org type filter|doc type filter|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |OSTTRA INDIA SERVICES PRIVATE LIMITED |PB             |DN             |
+    And user clicks on the update button
+    Then user clears the approval groups to reset data
+      | Document Action          | Expected Approval Group   |
+      | Edit Approval Workflow   |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Edit Enforcement Rules   |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Edit Document Terms      |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Remove Currency          |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Remove Products          |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Terminate Document       |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Apply USP Rider          |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Edit Limit               |Automation_OT_ApprovalGroup_DN_Osttra|
+      | Edit Document            |Automation_OT_ApprovalGroup_DN_Osttra|
