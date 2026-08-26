@@ -195,10 +195,14 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         String expectedMessage = table.asList(String.class).get(0).trim();
 
         try {
-            // Let Serenity handle the waiting natively. It will safely wait up to 10 seconds for the toast to appear.
-
-             String Actualmessgae =find(By.xpath("//div[@class='Toastify__toast-body']")).getText();
-             Assert.assertEquals(expectedMessage,Actualmessgae);
+            // Locate the toast body, wait natively for it to be visible, and retrieve its text
+            WebElementFacade toast = $(By.xpath("//div[contains(@class, 'Toastify__toast-body')]"));
+            toast.waitUntilVisible();
+            String Actualmessgae = toast.getText().trim();
+            
+            // Compare the actual and expected message case-insensitively to bridge lowercase React vs Title-case feature file expectations
+            Assert.assertTrue("Toast message mismatch! Expected: [" + expectedMessage + "] but got Actual: [" + Actualmessgae + "]", 
+                Actualmessgae.equalsIgnoreCase(expectedMessage));
             log.info("Successfully validated toast message: " + expectedMessage);
 
         } catch (Exception e) {

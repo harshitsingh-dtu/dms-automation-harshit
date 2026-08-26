@@ -33,30 +33,20 @@ public class ProductGroupValidationPageObject extends PageObject {
     private WebElementFacade action;
 
     public void clickProductGroupTab(){
-        Assert.assertTrue(groupAndTemplate_tab.isVisible());
-        groupAndTemplate_tab.waitUntilVisible().click();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-        Assert.assertTrue(productGroup_tab.isVisible());
+        groupAndTemplate_tab.waitUntilClickable().click();
         productGroup_tab.waitUntilClickable().click();
     }
     public void verifyProductGroupText(){
         try {
+            productGroup_text.waitUntilVisible();
             Assert.assertTrue(productGroup_text.isVisible());
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
             Assert.assertEquals("Showing all product groups", showing_all_product_text.getText().trim());
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
             Assert.assertTrue(search_box.isVisible());
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
             Assert.assertTrue(create_productGroup_button.isVisible());
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
             Assert.assertEquals("Product group name", productGroup_name.getText().trim());
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
             Assert.assertEquals("Organisation name", organisation_name.getText().trim());
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
             Assert.assertEquals("Created on", created_on.getText().trim());
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
             Assert.assertEquals("Action", action.getText().trim());
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
             log.error("Validate the product group page successfully");
         }
         catch(Exception e){
