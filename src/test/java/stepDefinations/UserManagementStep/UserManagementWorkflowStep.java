@@ -230,4 +230,9 @@ public class UserManagementWorkflowStep extends PageObject {
         userManagementEditDetailsPageObject.removeLeiMapping(docType, orgType);
     }
 
+    @Then("^User checks if status is active, if not makes it active$")
+    public void user_checks_if_status_is_active_if_not_makes_it_active() {
+        userManagementPageObject.ensureStatusIsActive();
+    }
+
 }

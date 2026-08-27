@@ -504,7 +504,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade DocCreatedSuccessfully;
     @FindBy(xpath = "//th[text()='Document Status']//input")
     private WebElementFacade DocumentStatus_Column_Input;
-    @FindBy(xpath = "//th[text()='Lifecycle status']//input")
+    @FindBy(xpath = "//th[descendant::*[normalize-space()='Lifecycle status']]//input")
     private WebElementFacade LifecycleStatus_Column_Input;
     @FindBy(xpath = "//div[text()='Enter a non-zero value']")
     private WebElementFacade Non_ZeroValidation;
@@ -1811,7 +1811,9 @@ public class DocumentCreateNewPageObject extends PageObject {
         Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            authTenorValue4W.waitUntilVisible().clear();
+            authTenorValue4W.waitUntilVisible().waitUntilEnabled();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            authTenorValue4W.clear();
             withAction().moveToElement(authTenorValue4W).click().sendKeys(dataTable.get("Auth Value")).pause(Duration.ofSeconds(3)).build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
         } catch (Exception e) {
@@ -1825,7 +1827,9 @@ public class DocumentCreateNewPageObject extends PageObject {
         Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            authTenorValue4Werror.waitUntilVisible().clear();
+            authTenorValue4Werror.waitUntilVisible().waitUntilEnabled();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            authTenorValue4Werror.clear();
             withAction().moveToElement(authTenorValue4Werror).click().sendKeys(dataTable.get("Auth Value")).pause(Duration.ofSeconds(3)).build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
         } catch (Exception e) {
@@ -1835,7 +1839,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
     public void clickClearAuthTenorvalue() {
-        authTenorValue4Werror.waitUntilVisible().clear();
+        authTenorValue4Werror.waitUntilVisible().waitUntilEnabled().clear();
     }
 
 
@@ -1881,10 +1885,11 @@ public class DocumentCreateNewPageObject extends PageObject {
         Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            authSelectTenor4W.waitUntilVisible().clear();
+            authSelectTenor4W.waitUntilVisible().waitUntilEnabled();
             authSelectTenor4W.waitUntilVisible().click();
             typeInto(authSelectTenor4W, dataTable.get("Auth Tenor"));
             act.sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
         } catch (Exception e) {
             log.error("Unable to select Auth Tenor-->" + e);
             Assert.fail();

@@ -89,13 +89,14 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
         int targetSequence = Integer.parseInt(data.get("Approval Sequence"));
         String group = data.get("approval groups");
 
-        String storedGroupName = net.serenitybdd.core.Serenity.sessionVariableCalled("STORED_APPROVAL_GROUP_NAME");
-        if (storedGroupName != null && !storedGroupName.isEmpty() && group != null) {
-            if ("AUTO_GENERATED".equalsIgnoreCase(group) || storedGroupName.startsWith(group)) {
-                log.info("Using stored approval group name: " + storedGroupName);
-                group = storedGroupName;
-            }
+        String resolvedGroup = PageObjects.Approval.ApprovalgroupCreatePageObject.getGeneratedGroupName(group);
+        if (resolvedGroup != null) {
+            log.info("Resolved '" + group + "' to generated group name: " + resolvedGroup);
+            group = resolvedGroup;
+        } else {
+            log.warn("No generated group found for base name '" + group + "'. Using literal value — this may match multiple stale groups.");
         }
+
         String rowInputsXpath = "//td[normalize-space()='" + action + "']/parent::tr//input";
         List<WebElementFacade> existingInputs = findAll(By.xpath(rowInputsXpath));
 
@@ -127,8 +128,18 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
                 .pause(Duration.ofMillis(500))
                 .sendKeys(group)
                 .pause(Duration.ofSeconds(2))
-                .sendKeys(Keys.ARROW_DOWN, Keys.RETURN)
                 .build().perform();
+
+        String exactOptionXpath = "//li[@role='option' and normalize-space()='" + group + "']";
+        List<WebElementFacade> exactOptions = findAll(By.xpath(exactOptionXpath));
+        if (!exactOptions.isEmpty()) {
+            evaluateJavascript("arguments[0].click();", exactOptions.get(0));
+        } else {
+            log.error("No exact-match option found in dropdown for group: '" + group + "'. Falling back to first available option.");
+            List<WebElementFacade> anyOptions = findAll(By.xpath("//li[@role='option']"));
+            Assert.assertFalse("No approval group options rendered for input: " + group, anyOptions.isEmpty());
+            evaluateJavascript("arguments[0].click();", anyOptions.get(0));
+        }
     }
 
     public void ensureSequenceColumnExists(String sequenceLabel) {

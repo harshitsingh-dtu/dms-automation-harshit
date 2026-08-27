@@ -7,15 +7,20 @@ import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.core.pages.PageObject;
+import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.Map;
 
+@Slf4j
 public class ApprovalMatrixUpdateStep extends PageObject {
     ApprovalMatrixUpdatePageObject approvalMatrixUpdatePageObject;
     ApprovalMatrixCreatePageObject approvalMatrixCreatePageObject;
@@ -161,5 +166,117 @@ public class ApprovalMatrixUpdateStep extends PageObject {
         );
         Assert.assertFalse("The Submit button is expected to be disabled, but it was enabled.",
                 approvalMatrixUpdatePageObject.getSubmit_btn().isEnabled());
+    }
+
+    @Then("^user conditionally configures approval group \"([^\"]*)\" for all action types if not already selected$")
+    public void user_conditionally_configures_approval_group_if_not_selected(String groupName, DataTable table) {
+        log.info("Starting conditional check for approval group in matrix: " + groupName);
+        
+        // Step 1: Read expectations from DataTable and verify if the matrix is already correctly configured
+        List<Map<String, String>> rows = table.asMaps(String.class, String.class);
+        boolean isAllConfigured = true;
+        
+        // Resolve group name if needed
+        String resolvedGroup = PageObjects.Approval.ApprovalgroupCreatePageObject.getGeneratedGroupName(groupName.trim());
+        if (resolvedGroup != null) {
+            groupName = resolvedGroup;
+        } else {
+            groupName = groupName.trim();
+        }
+        
+        for (Map<String, String> row : rows) {
+            String actionName = row.get("Document Action");
+            String xpath = "//td[normalize-space()='" + actionName + "']/following-sibling::td//input";
+            try {
+                // Scroll label into view to ensure element is rendered
+                String labelXpath = "//td[normalize-space()='" + actionName + "']";
+                WebElement labelElement = getDriver().findElement(By.xpath(labelXpath));
+                evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", labelElement);
+                withAction().pause(Duration.ofMillis(200)).build().perform();
+                
+                WebElementFacade el = find(By.xpath(xpath));
+                String actualGroup = el.getAttribute("value").trim();
+                if (!actualGroup.equalsIgnoreCase(groupName)) {
+                    isAllConfigured = false;
+                    log.info("Mismatch found for action '" + actionName + "'. Expected: '" + groupName + "', Actual: '" + actualGroup + "'");
+                    break;
+                }
+            } catch (Exception e) {
+                isAllConfigured = false;
+                log.info("Action row or input for '" + actionName + "' not visible/found. Configuring matrix.");
+                break;
+            }
+        }
+        
+        if (isAllConfigured) {
+            log.info("Approval Matrix is ALREADY configured with approval group '" + groupName + "' for all actions. Navigating back to listing screen...");
+            approvalMatrixPageObject.navigateToApprovalMatrixListingScreen();
+            return;
+        }
+        
+        log.info("Approval Matrix is NOT fully configured. Initiating configuration steps...");
+        
+        // Step 2: Perform configuration steps
+        // Click sequence column if needed
+        String action = "New Document";
+        int targetSequence = 1;
+        String rowInputsXpath = "//td[normalize-space()='" + action + "']/parent::tr//input";
+        List<WebElementFacade> existingInputs = findAll(By.xpath(rowInputsXpath));
+
+        if (existingInputs.size() < targetSequence) {
+            int clicksNeeded = targetSequence - existingInputs.size();
+            WebElementFacade AddSequenceColumnButton = approvalMatrixUpdatePageObject.getAddSequenceColumnButton();
+            for (int i = 0; i < clicksNeeded; i++) {
+                evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", AddSequenceColumnButton);
+                AddSequenceColumnButton.waitUntilVisible();
+                evaluateJavascript("arguments[0].click();", AddSequenceColumnButton);
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+            }
+        }
+
+        WebElementFacade inputField = find(By.xpath("(//td[normalize-space()='" + action + "']/parent::tr//input)[" + targetSequence + "]"));
+        evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", inputField);
+
+        withAction().moveToElement(inputField).pause(Duration.ofMillis(500)).perform();
+        String clearBtnXpath = "(//td[normalize-space()='" + action + "']/parent::tr//button[@title='Clear'])[" + targetSequence + "]";
+        List<WebElementFacade> clearButtons = findAll(By.xpath(clearBtnXpath));
+
+        if (!clearButtons.isEmpty() && clearButtons.get(0).isCurrentlyVisible()) {
+            evaluateJavascript("arguments[0].click();", clearButtons.get(0));
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+        } else {
+            inputField.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+        }
+
+        withAction().click(inputField)
+                .pause(Duration.ofMillis(500))
+                .sendKeys(groupName)
+                .pause(Duration.ofSeconds(2))
+                .build().perform();
+
+        String exactOptionXpath = "//li[@role='option' and normalize-space()='" + groupName + "']";
+        List<WebElementFacade> exactOptions = findAll(By.xpath(exactOptionXpath));
+        if (!exactOptions.isEmpty()) {
+            evaluateJavascript("arguments[0].click();", exactOptions.get(0));
+        } else {
+            log.error("No exact-match option found in dropdown for group: '" + groupName + "'. Falling back to first available.");
+            List<WebElementFacade> anyOptions = findAll(By.xpath("//li[@role='option']"));
+            Assert.assertFalse("No approval group options rendered for input: " + groupName, anyOptions.isEmpty());
+            evaluateJavascript("arguments[0].click();", anyOptions.get(0));
+        }
+
+        // Click Apply All button
+        evaluateJavascript("arguments[0].click();", approvalMatrixUpdatePageObject.getApply_all_button());
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+        // Click Submit Button on the update screen
+        evaluateJavascript("arguments[0].click();", approvalMatrixUpdatePageObject.getSubmit_btn());
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+
+        // Click Submit button on confirmation pop-up
+        evaluateJavascript("arguments[0].click();", approvalMatrixUpdatePageObject.getConfirmation_submit_btn());
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+
+        log.info("Approval Matrix configuration successfully updated in main window.");
     }
 }

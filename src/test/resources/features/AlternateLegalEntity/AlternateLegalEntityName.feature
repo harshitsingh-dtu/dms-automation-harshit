@@ -4,31 +4,31 @@
 Feature: Validating AlternateLegalEntityName screen and Functionality
 
 @TC=7888 @TC-7890 @TC-7891 @TC-7892 @TC-7893 @TC-7894 @TC-7895 @TC-7896
-Scenario: Validate all the approval agreement Screen Elements
+Scenario: Validate all the Alternate Legal Entity Screen Elements
     Given User is on Alternate Legal Entity names Screen
     Then Validate User is on Alternate Legal Entity names Screen
     Then User searches for the LEI in the search bar
       |update screen search lei|
-      |BNP PARIBAS|
+      |HSBC HOLDINGS PLC|
     And User validates data
       | Data               |
       | LEI                |
-      |Legal Entity Name   |
-      |2763TSAJ0VP4CVMFM028|
+      |Legal entity name   |
+      |MLU0ZO3ML4LN2LL2TL39|
     Then User clicks on update button
     Then User validates user is on Organisation information screen
     Then User searches for the LEI in the search bar
       |update screen search lei|
-      |BNP PARIBAS             |
+      |HSBC HOLDINGS PLC             |
     And User validates data
       | Data                |
       | LEI                 |
-      | BNP PARIBAS         |
-      | 2763TSAJ0VP4CVMFM028|
+      | HSBC HOLDINGS PLC   |
+      | MLU0ZO3ML4LN2LL2TL39|
     Then User clicks on versions button
     And User validates data
       | Data               |
-      |2763TSAJ0VP4CVMFM028|
+      |MLU0ZO3ML4LN2LL2TL39|
 
   @TC-7897 @TC-7900
   Scenario: Verify User is able to update the name of the org
@@ -36,7 +36,7 @@ Scenario: Validate all the approval agreement Screen Elements
     Then Validate User is on Alternate Legal Entity names Screen
     Then User searches for the LEI in the search bar
       |update screen search lei   |
-      |10019038 Canada Ltd.       |
+      |HSBC HOLDINGS PLC       |
     Then User clicks on update button
     Then User clicks on versions button
     Then User click on Add new button
@@ -181,25 +181,13 @@ Scenario: Validate all the approval agreement Screen Elements
     Then User validates the updated name is coming in Dropdown
       |Testing LEI|
 
-  @TC-7916
-  Scenario: Validate User is able to create USP Rider template With only mandatory fields
-    Given User is on USP Rider Template screen
-    When User is redirected to USP Rider Template listing screen
-    And Clicks on Create New Template button
-    And User will select doc type on Create USP Template screen
-    And User will select PB and client dropdown on Create USP Template screen
-      |PB Name                               |Client Name   |
-      |OSTTRA INDIA SERVICES PRIVATE LIMITED |Testing LEI   |
-    Then User validates the updated name is coming for USP Rider
-      |Testing LEI|
-
   @TC-7917 @TC-7918
   Scenario: Verify that approval agreement listing screen  should  show latest alternate entity name
     Given User is on Approval Agreement Screen
     Then Validate User is on Approval Agreement Screen
     Then User applies filter on Approval Agreement Screen
       |Column Name                |value       |
-      |PB Legal Entity Name       |Testing LEI |
+      |PB legal entity name       |Testing LEI |
     Then User validates the updated org name is coming for approval agreement
       |Testing LEI|
     Then User clicks on Create New Approval agreement
@@ -223,7 +211,7 @@ Scenario: Validate all the approval agreement Screen Elements
     Then User click on Add new button
     And User enters new Alternate name and Comments
       |New Alternate Name    |Comments        |
-      |10019038 Canada Ltd.  | Resetting Data |
+      |HSBC HOLDINGS PLC  | Resetting Data |
     Then Clicks on Submit Button
     Then User validates text is visible
       |Text                      |

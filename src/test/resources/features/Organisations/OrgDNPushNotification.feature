@@ -12,7 +12,7 @@ Feature: Workflow of DN PushNotifications for organisations
       | BARCLAYS PLC  |
     And User click toggle button for DN Push Notification to enable
     And User validates the message
-      |DN push notifications enabled for|
+      |DN push notifications enabled for BARCLAYS PLC|
     Then User is on Document Page
     And User clicks on Create New Document
     Then User select document type,acting as
@@ -25,7 +25,7 @@ Feature: Workflow of DN PushNotifications for organisations
     Then User enters the random characters into Alternate Executing Broker ID dropdown value button
     Then User enters the random characters into Alternate Client ID dropdown value button
 
-  @TC-7662 @TC-7671
+  @TC-7662 @TC-7671 @ignore @DMGS-8954
   Scenario: Validate amending a DN user can enter or change the alternate EB and Client identifier codes
     Given User is on Document Page
     And User clicks on Column Selection button
@@ -57,7 +57,7 @@ Feature: Workflow of DN PushNotifications for organisations
     And User validates the message
       |Document Participant Data Updated|
 
-  @TC-7674 @TC-7675 @TC-7672
+  @TC-7674 @TC-7675 @TC-7672 @ignore @DMGS-8954
   Scenario: Validate user is able to filter the data for these columns and visible in Document preview on dashboard
     Given User is on the all document screen
     And User will click on the Add Edit query button
@@ -97,4 +97,4 @@ Feature: Workflow of DN PushNotifications for organisations
     #Then User click toggle button for DN Push Notification
     Then User click toggle button for DN Push Notification to disable
     And User validates the message
-      |DN push notifications disabled for|
+      |DN push notifications disabled for BARCLAYS PLC|

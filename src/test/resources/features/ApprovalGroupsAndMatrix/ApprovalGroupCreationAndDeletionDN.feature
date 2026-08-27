@@ -19,7 +19,7 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DN
       | hsbc.test1@testsso.osttra.com |
     And  User will submit the changes after adding users to the approval group
     Then User validates the message
-      |1 user added successfully. |
+      |1 user added successfully |
 
   @TC-2681
   Scenario: Verify creating a new approval group and adding user to it -2
@@ -36,7 +36,7 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DN
       | hsbc.test1@testsso.osttra.com |
     And  User will submit the changes after adding users to the approval group
     Then User validates the message
-      |1 user added successfully. |
+      |1 user added successfully |
 
   @TC=01
   Scenario: To observe the status column of the approval group
@@ -51,6 +51,7 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DN
       | approval matrix                       | LEI name                              | org type filter | doc type filter |
       | OSTTRA INDIA SERVICES PRIVATE LIMITED | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB              | DN              |
     Then User clicks on update button
+    Then user ensures "Sequence 2" column is added in Approval Matrix
     Then user will select document action and approval groups
       | Document Action | approval groups                         | Approval Sequence |
       | New Document    | Automation_Approval_Group_Testing_AG_01 | 1                 |
@@ -63,6 +64,10 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DN
   @CreatingDFForFurtherOperations
   Scenario: create a DF for further operations
     Given User is on Document Framework Page
+        Given User resets DF document
+      | docTypeId | 7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
+      | pbLeiId   | 254900SLCV8KI86BHL86                 |
+      | ebLeiId   | 724500Q59D1FS2E4PI53                 |
     And Click on create New Document Framework button
     Then User select acting as
       | Acting As |
@@ -117,12 +122,17 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DN
     And User clicks on Save As Draft button
     Then User clicks on Preview & Submit tab
     Then User clicks on submit for approval button
-    Then User validates the message
-      |Document is approved.|
+    Then User validates the toast message
+      |Document is Approved|
 
   @TC=11 @TC=12 @TC=03 @TC=04 @TC=05 @TC=06 @TC=07 @TC=10 @TC-6682 @TC_01 @TC=03 @US=DMGS-3690
   Scenario: Check approval group deletion over "In-approval" DN doc status
     Given User will go to Document screen
+        Given User resets DN document
+      | docTypeId   | 2bf00cd5-9056-41a1-a44d-5eb7a555010d |
+      | pbLeiId     | 254900SLCV8KI86BHL86                  |
+      | ebLeiId     | 724500Q59D1FS2E4PI53                 |
+      | clientLeiId | 6SHGI4ZSSLCXXQSBB395                 |
     Then User will click on Create new document
     Then User select document type,acting as
       | Document Type | Acting As |
@@ -157,14 +167,14 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DN
     Then User clicks on Delete button for approval group
     Then Click on Yes button of popup
     Then User validates the message
-      |There are approval matrices in-flight using this Approval Group and it cannot be deleted currently.|
+      |There are approval matrices in-flight using this Approval Group and it cannot be deleted currently|
     When User searches for Approval group name in the search bar
       | group name                                |
       | Automation_Approval_Group_Testing_AG_02   |
     Then User clicks on Delete button for approval group
     Then Click on Yes button of popup
     Then User validates the message
-      |There are approval matrices in-flight using this Approval Group and it cannot be deleted currently.|
+      |There are approval matrices in-flight using this Approval Group and it cannot be deleted currently|
 
   @TC=13 @TC=14 @TC=15 @TC-6672 @TC-6685 @TC-6695 @TC-6704 @TC-8347
   Scenario: Check approval group deletion over "Enforced" & "Terminated" status for doc for second approver
@@ -184,14 +194,14 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DN
     Then User clicks on Delete button for approval group
     Then Click on Yes button of popup
     Then User validates the message
-      |There are approval matrices in-flight using this Approval Group and it cannot be deleted currently.|
+      |There are approval matrices in-flight using this Approval Group and it cannot be deleted currently|
     When User searches for Approval group name in the search bar
       | group name                                 |
       | Automation_Approval_Group_Testing_AG_02    |
     Then User clicks on Delete button for approval group
     Then Click on Yes button of popup
     Then User validates the message
-      |There are approval matrices in-flight using this Approval Group and it cannot be deleted currently.|
+      |There are approval matrices in-flight using this Approval Group and it cannot be deleted currently|
     Then User waits for 10 seconds
     Then User is on document listing screen again
     And user will select Column Values on Document listing screen
@@ -214,6 +224,11 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DN
   @DocumentRejectCase
   Scenario: Check approval group deletion over "Reject" DN doc status
     Given User will go to Document screen
+    Given User resets DN document
+      | docTypeId   | 2bf00cd5-9056-41a1-a44d-5eb7a555010d |
+      | pbLeiId     | 254900SLCV8KI86BHL86                  |
+      | ebLeiId     | 724500Q59D1FS2E4PI53                 |
+      | clientLeiId | 6SHGI4ZSSLCXXQSBB395                 |
     Then User will click on Create new document
     Then User select document type,acting as
       | Document Type | Acting As |
@@ -250,7 +265,7 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in DN
     Then User clicks on Delete button for approval group
     Then Click on Yes button of popup
     Then User validates the message
-      |There are approval matrices in-flight using this Approval Group and it cannot be deleted currently.|
+      |There are approval matrices in-flight using this Approval Group and it cannot be deleted currently|
 
   @ResettingTheData
   Scenario: Resetting the data

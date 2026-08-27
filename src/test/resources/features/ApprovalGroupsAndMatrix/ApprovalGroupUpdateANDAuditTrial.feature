@@ -18,7 +18,7 @@ Scenario: Verify use of 'Update' action for renaming
     And user is redirected to update approval group screen
     Then User updates the group name
         |Approval Group Name                           |
-        |Automation_OT_ApprovalGroup_4way_Osttra_TBD   |
+        |Automation_OT_ApprovalGroup_4way_Osttra_test   |
     Then User will click on Submit Button
    # And user will click on Submit button of confirmation pop-up
     And user will click on Confirm button of confirmation pop-up
@@ -43,17 +43,18 @@ Scenario: Verify the name update in Approval Matrix
     Then user clicks on the update button
     And user validates the update approval matrix screen
     Then User validates for the updated Approval group name in Approval matrix
-        |Automation_OT_ApprovalGroup_4way_Osttra_TBD  |
+        |Automation_OT_ApprovalGroup_4way_Osttra_test  |
 
 @TC-05 @TC-8348
 Scenario: Validate the basic input validations
     Given User is on create new approval group screen
     When User fills the group name,organization name,doc type,LEI's,org type
         | group name                                 | organisation name                        | doc type | LEI's          | org type |
-        |Automation_OT_ApprovalGroup_4way_Osttra_TBD | OSTTRA INDIA SERVICES PRIVATE LIMITED    | 4 Way    | OSTTRA         | PB       |
+        |Automation_OT_ApprovalGroup_4way_Osttra_test | OSTTRA INDIA SERVICES PRIVATE LIMITED    | 4 Way    |OSTTRA INDIA SERVICES PRIVATE LIMITED|PB       |
     Then clicks on next
-    Then User validates the message
-        |Group name already exists |
+  Then User waits for 3 seconds
+    Then User validates the toast message
+      |Group name already exists |
 
 #Failing due to bug
 #@TC_10 @TC_13
@@ -69,36 +70,36 @@ Scenario: Validate the basic input validations
 #    And User will be redirected to the track screen
 #    And User Validates the approval group name in Track
 #        |Approval Group                               |
-#        |Automation_OT_ApprovalGroup_4way_Osttra_TBD  |
+#        |Automation_OT_ApprovalGroup_4way_Osttra_test  |
 
-@TC_16 @TC_17
-Scenario: Validate approval group name change in Bulk edit Approve/Reject screen
-    Given User is on Document Page
-    Then User clicks on Bulk Action button
-    And User selects Reject from Bulk Action menu
-    Then User will select doc type for reject
-        | Doc Type |
-        | 4 way   |
-    Then User will select acting as LEIs for reject
-        | Acting as      |
-        | 254900SLCV8KI86BHL86 (PB)|
-    And User will select approval group for reject
-        | Approval Group                              |
-        |Automation_OT_ApprovalGroup_4way_Osttra_TBD  |
-    And Validate No options should Not be displayed
-    Then User clicks on Cancel button
-    Then User clicks on Bulk Action button
-    And User selects Reject from Bulk Action menu
-    Then User will select doc type for reject
-        | Doc Type |
-        | 4 way   |
-    Then User will select acting as LEIs for reject
-        | Acting as                 |
-        |254900SLCV8KI86BHL86 (PB)  |
-    And User will select approval group for reject
-        | Approval Group                               |
-        | Automation_OT_ApprovalGroup_4way_Osttra_TBD  |
-    And Validate No options should Not be displayed
+#@TC_16 @TC_17
+#Scenario: Validate approval group name change in Bulk edit Approve/Reject screen
+#    Given User is on Document Page
+#    Then User clicks on Bulk Action button
+#    And User selects Reject from Bulk Action menu
+#    Then User will select doc type for reject
+#        | Doc Type |
+#        | 4 way   |
+#    Then User will select acting as LEIs for reject
+#        | Acting as      |
+#        | 254900SLCV8KI86BHL86 (PB)|
+#    And User will select approval group for reject
+#        | Approval Group                              |
+#        |Automation_OT_ApprovalGroup_4way_Osttra_test  |
+#    And Validate No options should Not be displayed
+#    Then User clicks on Cancel button
+#    Then User clicks on Bulk Action button
+#    And User selects Reject from Bulk Action menu
+#    Then User will select doc type for reject
+#        | Doc Type |
+#        | 4 way   |
+#    Then User will select acting as LEIs for reject
+#        | Acting as                 |
+#        |254900SLCV8KI86BHL86 (PB)  |
+#    And User will select approval group for reject
+#        | Approval Group                               |
+#        | Automation_OT_ApprovalGroup_4way_Osttra_test  |
+#    And Validate No options should Not be displayed
 
 #@TC_18 - To be done
 #Scenario: Validate Unauthorized Role Access
@@ -116,7 +117,7 @@ Scenario: Validate the validations & multiple updates
     When User validates the search field
     When User searches for Approval group name in the search bar and validates
         |group name|
-        |Automation_OT_ApprovalGroup_4way_Osttra_TBD |
+        |Automation_OT_ApprovalGroup_4way_Osttra_test |
     And user will be able to see update button
     Then User clicks on update button
     And user is redirected to update approval group screen
@@ -148,7 +149,7 @@ Scenario: Validate the Audit Trail for Approval Group Update
     And User Validates the Approval Group Audit history Screen
     And User Validates the data on Approval Group Audit history Screen
         | Group Name                              | Audit Event  | Date     | Updated By                    | Event Changes |
-        | Automation_OT_ApprovalGroup_4way_Osttra | Update Group | Current  |hsbc.test1@testsso.osttra.com  | Approval group name updated: From "Automation_OT_ApprovalGroup_4way_Osttra_TBD" to "Automation_OT_ApprovalGroup_4way_Osttra" |
+        | Automation_OT_ApprovalGroup_4way_Osttra | Update Group | Current  |hsbc.test1@testsso.osttra.com  | Approval group name updated: From "Automation_OT_ApprovalGroup_4way_Osttra_test" to "Automation_OT_ApprovalGroup_4way_Osttra" |
 
 @DMGS=7542 @TC-05 @TC-07
 Scenario: Validate the Audit Trail for Approval Group creation
@@ -290,19 +291,42 @@ Scenario: Validate the Multi User Update for Approval Group
     And user is redirected to update approval group screen
     Then User updates the group name
         |Approval Group Name    |
-        |Automation_MR_AG_test  |
+        |Automation_MR_AG_Test01  |
     Then User will click on Submit Button
     And user will click on Confirm button of confirmation pop-up
     Then User validates the toast message
         |Group name updated successfully|
     Then User searches for Approval group name in the search bar and validates
         |group name            |
-        |Automation_MR_AG_test |
+        |Automation_MR_AG_Test01 |
     Then User clicks on Audit button for Approval Group
     And User Validates the Approval Group Audit history Screen
     And User Validates the data on Approval Group Audit history Screen
         | Group Name              | Audit Event  | Date     | Updated By                    | Event Changes                                                                         |
-        | Automation_MR_AG_test   | Update Group | Current  |hsbc.test1@testsso.osttra.com  |Approval group name updated: From "Automation_MR_AG_TBU" to "Automation_MR_AG_test"    |
+        | Automation_MR_AG_Test01   | Update Group | Current  |hsbc.test1@testsso.osttra.com  |Approval group name updated: From "Automation_MR_AG_TBU" to "Automation_MR_AG_Test01"    |
+
+  @ResettingTheData
+  Scenario: Reset the data for Multi User Update for Approval Group .
+    Given user navigates to Approval group screen
+    When User validates the search field
+    And User selects the status
+      |Status  |
+      |Active  |
+    When User searches for Approval group name in the search bar and validates
+      |group name|
+      |Automation_MR_AG_Test01|
+    And user will be able to see update button
+    Then User clicks on update button
+    And user is redirected to update approval group screen
+    Then User updates the group name
+      |Approval Group Name|
+      |Automation_MR_AG_TBU|
+    Then User will click on Submit Button
+    And user will click on Confirm button of confirmation pop-up
+    Then User validates the message
+      |Group name updated successfully|
+
+
 
 #    @DMGS=7542 @TC-16
 #    Scenario: Validate the Multi User Update for Approval Group

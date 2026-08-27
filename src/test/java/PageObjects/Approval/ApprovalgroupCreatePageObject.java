@@ -69,6 +69,12 @@ public class ApprovalgroupCreatePageObject extends PageObject {
 
 
     static StringBuilder randomStr;
+    private static final java.util.Map<String, String> GENERATED_GROUP_NAMES = new java.util.HashMap<>();
+
+    public static String getGeneratedGroupName(String baseName) {
+        return GENERATED_GROUP_NAMES.get(baseName);
+    }
+
     public void clickcreatenew_btn(){
         try {createnew_btn.waitUntilClickable();
             createnew_btn.click();}
@@ -90,12 +96,14 @@ public class ApprovalgroupCreatePageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         randomStr =  DocumentTemplateCreatePageObject.randomStringGenerator();
-        String fullGroupName = dataTable.get("group name")+randomStr;
+        String baseGroupName = dataTable.get("group name");
+        String fullGroupName = baseGroupName + randomStr;
         try {
             groupname_box.waitUntilClickable();
             groupname_box.type(fullGroupName);
+            GENERATED_GROUP_NAMES.put(baseGroupName, fullGroupName);
             net.serenitybdd.core.Serenity.setSessionVariable("STORED_APPROVAL_GROUP_NAME").to(fullGroupName);
-            log.info("Saved unique approval group name to session: " + fullGroupName);
+            log.info("Saved unique approval group name for base '" + baseGroupName + "': " + fullGroupName);
         }
         catch (Exception e){log.error("user is unable to input the group name -->"+e);
             Assert.fail();}
@@ -363,24 +371,24 @@ public class ApprovalgroupCreatePageObject extends PageObject {
         List<Map<String, String>> org = dataTable.asMaps(String.class, String.class);
         WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(3));
         for(Map<String, String> orgdata: org){
-        filterBox.waitUntilClickable().click();
-        String entityName = orgdata.get("Legal Entity Name");
-        filterBox.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
-        filterBox.sendKeys(entityName);
+            filterBox.waitUntilClickable().click();
+            String entityName = orgdata.get("Legal Entity Name");
+            filterBox.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+            filterBox.sendKeys(entityName);
             String dropdownOptionXPath = "//li[@role='option' and contains(., '" + entityName + "')]";
             WebElement option = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(dropdownOptionXPath)));
             option.click();
             List<WebElementFacade> tableRows = findAll(By.xpath("//table/tbody/tr"));
-                boolean hasValidRecords = false;
-                for (WebElementFacade row : tableRows) {
-                    if (row.isCurrentlyVisible() && !row.getText().toLowerCase().contains("no record")) {
-                        hasValidRecords = true;
-                        break;
-                    }
+            boolean hasValidRecords = false;
+            for (WebElementFacade row : tableRows) {
+                if (row.isCurrentlyVisible() && !row.getText().toLowerCase().contains("no record")) {
+                    hasValidRecords = true;
+                    break;
                 }
-                if(!hasValidRecords){
-                    Assert.assertFalse(entityName, dataTable.isEmpty());
-                }
+            }
+            if(!hasValidRecords){
+                Assert.assertFalse(entityName, dataTable.isEmpty());
+            }
         }
 
 

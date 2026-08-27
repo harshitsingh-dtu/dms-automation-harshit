@@ -3,6 +3,7 @@ package stepDefinations.ApprovalGroups;
 import PageObjects.Approval.ApprovalgroupCreatePageObject;
 import PageObjects.Approval.ApprovalgroupPageObject;
 import PageObjects.Approval.ApprovalgroupUpdatePageObject;
+import PageObjects.Documents.DocumentCreateNewPageObject;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
@@ -20,6 +21,7 @@ public class ApprovalgroupsCreateStep extends PageObject {
     ApprovalgroupPageObject approvalgroupPageObject;
     ApprovalgroupUpdatePageObject approvalgroupUpdatePageObject;
     ApprovalgroupCreatePageObject approvalgroupCreatePageObject;
+    DocumentCreateNewPageObject documentCreateNewPageObject;
     @Given("User is on create new approval group screen")
     public void user_is_on_create_new_approval_group_screen(){
         approvalgroupPageObject.navigateToApprovalgrpScreen();
@@ -76,6 +78,7 @@ public class ApprovalgroupsCreateStep extends PageObject {
     @And("clicks on next")
     public void clicks_on_next() {
         //withAction().pause(Duration.ofSeconds(3)).moveToElement(approvalgroupCreatePageObject.getNext_btn()).click().build().perform();
+        documentCreateNewPageObject.startContinuousToastInterceptor();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         evaluateJavascript("arguments[0].click();", approvalgroupCreatePageObject.getNext_btn());
     }
@@ -84,7 +87,6 @@ public class ApprovalgroupsCreateStep extends PageObject {
     public void user_validates_approval_group(DataTable table) {
         approvalgroupCreatePageObject.user_updatesApprovalGroupName(table);
     }
-
     @Then("User navigates to Approval group screen")
     public void user_on_approval_group_screen() {
         approvalgroupPageObject.navigateToApprovalgrpScreenValidation();

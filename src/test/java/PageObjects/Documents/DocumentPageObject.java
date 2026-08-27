@@ -123,8 +123,10 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade confirmation_pop_up_actiontype;
     @FindBy(xpath = "//div//label[text()='Approval group']//following::input")
     private WebElementFacade confirmation_pop_up_approvalgroup;
-    @FindBy(xpath = "//input[@id='react-select-2-input']")
+    @FindBy(xpath = "//div[@data-testid='acting-as-section']//div[contains(@class,'select-acting-as')]//input")
     private WebElementFacade confirmation_pop_up_actingas;
+    @FindBy(xpath = "//div[@data-testid='acting-as-section']//div[contains(@class,'select-acting-as')]")
+    private WebElementFacade actingAs_selectContainer;
     @FindBy(xpath = "//button[text()='Cancel']")
     private WebElementFacade confirmation_pop_up_cancel_btn;
     @FindBy(xpath = "//button[text()='Submit']")
@@ -212,6 +214,12 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade initiatorHeading;
     @FindBy(xpath = "//span[normalize-space()='Initiator']/following-sibling::p")
     private WebElementFacade initiatorLei;
+    @FindBy(xpath = "//p[@data-testid='view-all-link']")
+    private WebElementFacade viewAllNotifications_link;
+    @FindBy(xpath = "//button[normalize-space()='Set Configuration']")
+    private WebElementFacade setConfiguration_btn;
+    @FindBy(xpath = "//div[@class='btn-content']//button[contains(@class,'primary-button')]")
+    private WebElementFacade notificationConfig_saveBtn;
 
     public void checkTitle() {
         try {
@@ -427,21 +435,32 @@ public class DocumentPageObject extends PageObject {
     public void confirmation_popup_actingas(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable_map = data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
+            String actingAsValue = null;
+            for (String key : dataTable_map.keySet()) {
+                if (key.trim().equalsIgnoreCase("acting as")) {
+                    actingAsValue = dataTable_map.get(key);
+                    break;
+                }
+            }
+            if (actingAsValue == null) {
+                actingAsValue = "";
+            }
+
             withAction().pause(Duration.ofSeconds(4)).build().perform();
-            confirmation_pop_up_actingas.click();
-            withAction().pause(Duration.ofSeconds(4)).build().perform();
-//            withAction().moveToElement(confirmation_pop_up_actingas).doubleClick().sendKeys(Keys.BACK_SPACE).build().perform();
-//            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            withAction().moveToElement(confirmation_pop_up_actingas).click().sendKeys(dataTable.get("acting as"), Keys.ARROW_DOWN, Keys.ENTER).pause(Duration.ofSeconds(3)).build().perform();
-//            withAction().pause(Duration.ofSeconds(1)).build().perform();
-//            if (submit_button.isVisible()) {
-//                submit_button.click();
-//            }
+            actingAs_selectContainer.waitUntilVisible();
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", actingAs_selectContainer);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            confirmation_pop_up_actingas.waitUntilPresent().waitUntilEnabled();
+
+            withAction().sendKeys(actingAsValue)
+                    .pause(Duration.ofSeconds(2))
+                    .sendKeys(Keys.ARROW_DOWN, Keys.ENTER)
+                    .build()
+                    .perform();
             withAction().pause(Duration.ofSeconds(3)).build().perform();
         } catch (Exception e) {
-            log.error("Unable to select acting as");
+            log.error("Unable to select acting as: " + e.getMessage(), e);
             Assert.fail();
         }
     }
@@ -681,6 +700,78 @@ public class DocumentPageObject extends PageObject {
             throw new AssertionError(
                     "Initiator LEI mismatch. Expected: " + expectedLei + " but found: " + actualLei
             );
+        }
+    }
+
+    public void clickViewAllNotifications() {
+        try {
+            viewAllNotifications_link.waitUntilClickable();
+            viewAllNotifications_link.click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        } catch (Exception e) {
+            log.error("Unable to click 'View all Notifications' link -->" + e);
+            Assert.fail();
+        }
+    }
+
+    public void clickSetConfigurationButton() {
+        try {
+            setConfiguration_btn.waitUntilClickable();
+            setConfiguration_btn.click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        } catch (Exception e) {
+            log.error("Unable to click 'Set Configuration' button -->" + e);
+            Assert.fail();
+        }
+    }
+
+    public void selectNotificationConfigValues(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        boolean anyChangeMade = false;
+
+        try {
+            for (Map<String, String> row : data) {
+                String columnName = row.get("Column Name").trim();
+                String desiredValue = row.get("value").trim();
+                String lowerColumnName = columnName.toLowerCase();
+
+                String checkboxXpath = "//td[contains(@class,'subcategory-name') and " +
+                        "translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerColumnName + "']"
+                        + "/following-sibling::td[contains(@class,'inapp-col')]//input[@type='checkbox']";
+
+                WebElementFacade checkbox = find(By.xpath(checkboxXpath));
+                checkbox.waitUntilPresent();
+                getJavascriptExecutorFacade().executeScript(
+                        "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", checkbox);
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+
+                boolean isCurrentlySelected = checkbox.isSelected();
+                boolean shouldBeSelected = desiredValue.equalsIgnoreCase("selected");
+
+                if (shouldBeSelected && !isCurrentlySelected) {
+                    checkbox.click();
+                    anyChangeMade = true;
+                    log.info("Selected checkbox for: " + columnName);
+                } else if (!shouldBeSelected && isCurrentlySelected) {
+                    checkbox.click();
+                    anyChangeMade = true;
+                    log.info("Deselected checkbox for: " + columnName);
+                } else {
+                    log.info("Checkbox for '" + columnName + "' already in desired state (" + desiredValue + "). No action taken.");
+                }
+            }
+
+            if (anyChangeMade) {
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                notificationConfig_saveBtn.waitUntilClickable().click();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                log.info("Notification configuration saved.");
+            } else {
+                log.info("No changes were made to notification configuration. Skipping Save click.");
+            }
+        } catch (Exception e) {
+            log.error("Unable to select column values on notification config -->" + e);
+            Assert.fail();
         }
     }
 }

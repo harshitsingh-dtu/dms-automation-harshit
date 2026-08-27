@@ -119,7 +119,8 @@ public class UserManagementPageObject extends PageObject {
     private WebElementFacade CreateNewUser;
     @FindBy(xpath = "//input[@placeholder='Select Role']")
     private WebElementFacade searchRole;
-
+    @FindBy(xpath = "//div[contains(@class, 'enable-switch')]//span[contains(@class, 'MuiTypography')]")
+    private WebElementFacade status_text;
     @FindBy(xpath = "//div[contains(@class,'MuiAutocomplete-noOptions')]")
     private WebElementFacade roleDropdownNoOptions;
 
@@ -443,13 +444,6 @@ public class UserManagementPageObject extends PageObject {
         search_newUsers.sendKeys(org.openqa.selenium.Keys.DELETE);
         typeInto(search_newUsers, email);
         withAction().pause(Duration.ofSeconds(5)).build().perform();
-
-        // DOM structure confirmed from DevTools:
-        // <div class="ops-list">
-        //   <p title="email">email</p>   <- sibling
-        //   <button>Add</button>         <- sibling
-        // </div>
-        // Use p[@title] -> following-sibling::button to click Add for the exact email
         WebElement addBtnForUser = getDriver().findElement(
                 org.openqa.selenium.By.xpath(
                         "//p[@title='" + email + "']/following-sibling::button"
@@ -458,6 +452,27 @@ public class UserManagementPageObject extends PageObject {
         getJavascriptExecutorFacade().executeScript("arguments[0].click();", addBtnForUser);
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         return userExists_alert.isVisible();
+    }
+
+    public void ensureStatusIsActive() {
+        try {
+            status_text.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible();
+            String currentStatus = status_text.getText().trim();
+            if (currentStatus.equalsIgnoreCase("In-Active")) {
+                log.info("User status is currently In-Active. Clicking toggle to make it Active.");
+                status_btn.waitUntilClickable().click();
+                withAction().pause(Duration.ofSeconds(3)).build().perform();
+                log.info("Status successfully changed to: " + status_text.getText());
+
+            } else if (currentStatus.equalsIgnoreCase("Active")) {
+                log.info("User status is already Active. No action required.");
+            } else {
+                log.warn("Unexpected status text found on screen: " + currentStatus);
+            }
+        } catch (Exception e) {
+            log.error("Error while verifying or changing user status to Active: " + e.getMessage());
+            Assert.fail("Could not ensure user status is active.");
+        }
     }
 
 
