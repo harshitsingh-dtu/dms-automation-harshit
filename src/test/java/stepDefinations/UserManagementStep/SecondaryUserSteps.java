@@ -1,7 +1,6 @@
 package stepDefinations.UserManagementStep; // Change this to your actual package
 
 import Utilities.SecondaryUserLogin;
-import io.cucumber.java.After;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -22,26 +21,6 @@ public class SecondaryUserSteps {
     WebDriver primaryDriver;
     SecondaryUserLogin secondaryLogin = new SecondaryUserLogin();
     WebDriver secondDriver;
-
-    @After
-    public void tearDown() {
-        // Explicitly quit secondary incognito driver if present
-        try {
-            secondaryLogin.closeIncognitoBrowser();
-        } catch (Exception e) {
-            // Ignore already-closed sessions
-        }
-        
-        // Explicitly quit primary driver to prevent any dangling background processes
-        if (primaryDriver != null) {
-            try {
-                primaryDriver.quit();
-            } catch (Exception e) {
-                // Ignore already-closed sessions
-            }
-        }
-    }
-
     @When("^The secondary user navigates to the document listing screen$")
     public void The_secondary_user_navigates_to_the_document_listing_screen() {
         WebDriverWait wait = new WebDriverWait(secondDriver, Duration.ofSeconds(15));

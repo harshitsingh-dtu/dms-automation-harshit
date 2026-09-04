@@ -27,15 +27,6 @@ public class SecondaryUserLogin {
         options.addArguments("--incognito");
         options.addArguments("--start-maximized");
         options.addArguments("remote-allow-origins=*");
-
-        // Dynamically add pipeline-safe headless Chrome arguments if executing in a headless Linux CI environment
-        if (System.getProperty("os.name").toLowerCase().contains("linux")) {
-            options.addArguments("--headless=new");
-            options.addArguments("--no-sandbox");
-            options.addArguments("--disable-dev-shm-usage");
-            options.addArguments("--disable-gpu");
-        }
-
         incognitoDriver = new ChromeDriver(options);
         WebDriverWait wait = new WebDriverWait(incognitoDriver, Duration.ofSeconds(15));
 
