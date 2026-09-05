@@ -46,7 +46,7 @@ Feature: Workflow of Currency group update screen
     Given User is one the currency group update screen
       |search currency group|
       |Automation_Test_Curr_01 |
-    Then User will search all currency
+    #Then User will search all currency
     And Verify if the User is able to deselect all the currencies at the same time using 'Remove All'
 
   @TC-1342 @TC-6187

@@ -60,7 +60,7 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     @FindBy(xpath ="//input[@placeholder='Enter currencies group name']")
     private WebElementFacade groupname;
 
-    @FindBy(xpath = "//input[@id = 'select-all-checkbox-id-Deliverable']")
+    @FindBy(xpath = "//input[@data-testid='left-select-all-checkbox-Deliverable']")
     private WebElementFacade selectAll_Deliverable;
 
     @FindBy(xpath = "//input[@placeholder='Select Organisation']")
@@ -394,30 +394,64 @@ public class CurrencygroupUpdatePageObject extends PageObject {
         }
     }
 
-    public void selectAndValidateCurrencies(List<String> currencyList) {
-        for (String currency : currencyList) {
+//    public void selectAndValidateCurrencies(List<String> currencyList) {
+//        for (String currency : currencyList) {
+//
+//            searchSelectCurrency.waitUntilVisible();
+//            searchSelectCurrency.clear();
+//            searchSelectCurrency.type(currency);
+//            currencyInDeliverable(currency).waitUntilVisible().click();
+//            log.info("Selected {} under Deliverable", currency);
+//            currencyInNonDeliverable(currency).waitUntilVisible().click();
+//            log.info("Selected {} under Non Deliverable", currency);
+//        }
+//    }
+//    private WebElementFacade currencyInDeliverable(String currency) {
+//        return find(By.xpath(
+//                "//div[contains(@id,'panel-header-Deliverable')]" +
+//                        "/following-sibling::div" +
+//                        "//button[.//text()[normalize-space()='" + currency + "']]"
+//        ));
+//    }
+//
+//    private WebElementFacade currencyInNonDeliverable(String currency) {
+//        return find(By.xpath(
+//                "//div[contains(@id,'panel-header-Non Deliverable')]" +
+//                        "/following-sibling::div" +
+//                        "//button[.//text()[normalize-space()='" + currency + "']]"
+//        ));
+//    }
+public void selectAndValidateCurrencies(List<String> currencyList) {
+    for (String currency : currencyList) {
 
-            searchSelectCurrency.waitUntilVisible();
-            searchSelectCurrency.clear();
-            searchSelectCurrency.type(currency);
-            currencyInDeliverable(currency).waitUntilVisible().click();
-            log.info("Selected {} under Deliverable", currency);
-            currencyInNonDeliverable(currency).waitUntilVisible().click();
-            log.info("Selected {} under Non Deliverable", currency);
-        }
+        searchSelectCurrency.waitUntilVisible();
+        searchSelectCurrency.clear();
+        searchSelectCurrency.type(currency);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+        clickCurrencyCard(currencyInDeliverable(currency), currency, "Deliverable");
+        clickCurrencyCard(currencyInNonDeliverable(currency), currency, "Non Deliverable");
     }
+}
+    private void clickCurrencyCard(WebElementFacade card, String currency, String sectionLabel) {
+        getJavascriptExecutorFacade().executeScript(
+                "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", card
+        );
+        withAction().pause(Duration.ofMillis(500)).build().perform();
+        card.waitUntilVisible().waitUntilClickable().click();
+        log.info("Selected {} under {}", currency, sectionLabel);
+    }
+
     private WebElementFacade currencyInDeliverable(String currency) {
         return find(By.xpath(
-                "//div[contains(@id,'panel-header-Deliverable')]" +
-                        "/following-sibling::div" +
+                "//div[contains(@data-testid,'left-currency-accordion-details-Deliverable')]" +
                         "//button[.//text()[normalize-space()='" + currency + "']]"
         ));
     }
 
     private WebElementFacade currencyInNonDeliverable(String currency) {
         return find(By.xpath(
-                "//div[contains(@id,'panel-header-Non Deliverable')]" +
-                        "/following-sibling::div" +
+                "//div[contains(@data-testid,'left-currency-accordion-details-Non Deliverable')]" +
                         "//button[.//text()[normalize-space()='" + currency + "']]"
         ));
     }

@@ -135,7 +135,7 @@ Feature: Validating 4way Amendment Scenarios
     And Click on + Add currencies
     Then User clicks on multiple Currencies-Pair and enter currency pair in the filter
       | Currencies-pair |
-      | dkk-eur         |
+      | DKK-EUR         |
       | EUR-ISK         |
       | ARS-HUF         |
       | GBP-CNY         |
