@@ -76,7 +76,7 @@ Feature: Validating workflow for Single Edit Documents
       |Auth Currencies |
     Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family | Product |
-      | FX          | Exotic Options | Asian |
+      | FX          | Exotic Options | Double Barrier |
     And User clicks on Add Auth Line
     Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family | Product |
@@ -87,7 +87,7 @@ Feature: Validating workflow for Single Edit Documents
 #      | FX          | Cash           | Spot    |
     Then User validate Add Auth Line is disabled
     Then User enables all Auth Lines
-    And Clicks on ExpandAll button
+    #And Clicks on ExpandAll button
     Then User validates Window period tab should be visible
       |Window|
       |None   |
