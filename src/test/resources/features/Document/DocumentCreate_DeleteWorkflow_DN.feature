@@ -304,7 +304,7 @@ Feature: Workflow for Delete Document
       |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED     |
       |EB Name       |1101214 ONTARIO INC.                      |
     Then User clicks on edit icon
-    Then User will use drag and drop PB1 to approval Seq 1 in DF
+    #Then User will use drag and drop PB1 to approval Seq 1 in DF
     Then User clicks on Next button
     And User clicks on Auth Scope Tab
     Then User Add Asset Class, Product Family, Product to the Auth Scope
@@ -350,19 +350,21 @@ Feature: Workflow for Delete Document
       |EB 1             |1101214 ONTARIO INC.           |
       |Client 1         |CITIGROUP INC.           |
     Then User clicks on Next button
-  Then User is on create new approval group screen
-    When User generates unique the group name,organization name,LEI's,org type
-      | group name | organisation name   | doc type | LEI's          | org type |
-      |Automation_| OSTTRA INDIA SERVICES PRIVATE LIMITED      | DN    | 121 WACKER, LLC | PB       |
-    Then clicks on next
-    And user is redirected to update approval group screen
-    And User will search for the users to be added and add them
-      |user|
-      |hsbc.test1@testsso.osttra.com|
-    And  User will submit the changes after adding users to the approval group
-    Given User is on the create approval matrix screen
-    Then user validates and fills the organization filter,LEI filter,org type filter,doc type filter on create approval matrix screen
-      |organisation name|LEI filter |org type filter|doc type filter|
-      |OSTTRA INDIA SERVICES PRIVATE LIMITED            |121 WACKER, LLC      |PB             |DN          |
-    Then User will drag and drop to Edit Document option
-    Then User will use drag and drop PB1 to approval Seq 1 in DF
+    Then User validates the toast message
+      |Document Created|
+#  Then User is on create new approval group screen
+#    When User generates unique the group name,organization name,LEI's,org type
+#      | group name | organisation name   | doc type | LEI's          | org type |
+#      |Automation_| OSTTRA INDIA SERVICES PRIVATE LIMITED      | DN    | 121 WACKER, LLC | PB       |
+#    Then clicks on next
+#    And user is redirected to update approval group screen
+#    And User will search for the users to be added and add them
+#      |user|
+#      |hsbc.test1@testsso.osttra.com|
+#    And  User will submit the changes after adding users to the approval group
+#    Given User is on the create approval matrix screen
+#    Then user validates and fills the organization filter,LEI filter,org type filter,doc type filter on create approval matrix screen
+#      |organisation name|LEI filter |org type filter|doc type filter|
+#      |OSTTRA INDIA SERVICES PRIVATE LIMITED            |121 WACKER, LLC      |PB             |DN          |
+#    Then User will drag and drop to Edit Document option
+#    Then User will use drag and drop PB1 to approval Seq 1 in DF

@@ -73,10 +73,9 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     private WebElementFacade currency_nodata;
     @FindBy(xpath = "//label[text()='Bullion']")
     private WebElementFacade BullionCheckbox;
-
-    @FindBy(xpath = "//div[text()='Non Deliverable']")
+    @FindBy(xpath = "//div[contains(@data-testid,'left-currency-accordion-title-Non Deliverable')]")
     private List<WebElementFacade> NonDeliverableField;
-    @FindBy(xpath = "//div[text()='Deliverable']")
+    @FindBy(xpath = "//div[contains(@data-testid,'left-currency-accordion-title-Deliverable')]")
     private List<WebElementFacade> DeliverableField;
     @FindBy(xpath = "//div[text()='Deliverable:']")
     private List<WebElementFacade> DeliverableFieldForAuthLine;
