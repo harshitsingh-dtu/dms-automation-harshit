@@ -42,7 +42,7 @@ Feature: Validate Columns and filters on DF Dashboard, Document Dashboard, Bulk 
     Then User clicks on editButton for BulkEdit
     Then User waits for 2 seconds
     Then User will select doc type for edit
-      | Document type |
+      | Doc Type |
       | 4 way    |
     Then User will select acting as LEIs for edit
       | Acting as          |

@@ -38,9 +38,9 @@ public class CurrencygroupCreateNewPageObject extends PageObject {
     private WebElementFacade search;
     @FindBy(xpath ="//button[text()='Currencies-pair group']")
     private WebElementFacade currencyPairgrptab;
-    @FindBy(xpath ="//div[@class='header-title' and text()='Deliverable']")
+    @FindBy(xpath = "//div[contains(@data-testid,'left-currency-accordion-title-Deliverable')]")
     List<WebElementFacade> deliverable;
-    @FindBy(xpath ="//div[@class='header-title' and text()='Non Deliverable']")
+    @FindBy(xpath = "//div[contains(@data-testid,'left-currency-accordion-title-Non Deliverable')]")
     List<WebElementFacade> non_deliverable;
     @FindBy(xpath ="//div[@class='header-label' and text()='Deliverable and Non Deliverable']")
     List<WebElementFacade> non_deliverable_deliverable;

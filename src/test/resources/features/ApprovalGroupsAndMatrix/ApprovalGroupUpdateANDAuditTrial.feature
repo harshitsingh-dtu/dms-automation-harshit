@@ -18,7 +18,7 @@ Scenario: Verify use of 'Update' action for renaming
     And user is redirected to update approval group screen
     Then User updates the group name
         |Approval Group Name                           |
-        |Automation_OT_ApprovalGroup_4way_Osttra_test   |
+        |Automation_OT_ApprovalGroup_4way_Osttra_testRename   |
     Then User will click on Submit Button
    # And user will click on Submit button of confirmation pop-up
     And user will click on Confirm button of confirmation pop-up
@@ -43,14 +43,14 @@ Scenario: Verify the name update in Approval Matrix
     Then user clicks on the update button
     And user validates the update approval matrix screen
     Then User validates for the updated Approval group name in Approval matrix
-        |Automation_OT_ApprovalGroup_4way_Osttra_test  |
+        |Automation_OT_ApprovalGroup_4way_Osttra_testRename  |
 
 @TC-05 @TC-8348
 Scenario: Validate the basic input validations
     Given User is on create new approval group screen
     When User fills the group name,organization name,doc type,LEI's,org type
         | group name                                 | organisation name                        | doc type | LEI's          | org type |
-        |Automation_OT_ApprovalGroup_4way_Osttra_test | OSTTRA INDIA SERVICES PRIVATE LIMITED    | 4 Way    |OSTTRA INDIA SERVICES PRIVATE LIMITED|PB       |
+        |Automation_OT_ApprovalGroup_4way_Osttra_testRename | OSTTRA INDIA SERVICES PRIVATE LIMITED    | 4 Way    |OSTTRA INDIA SERVICES PRIVATE LIMITED|PB       |
     Then clicks on next
   Then User waits for 3 seconds
     Then User validates the toast message
@@ -70,7 +70,7 @@ Scenario: Validate the basic input validations
 #    And User will be redirected to the track screen
 #    And User Validates the approval group name in Track
 #        |Approval Group                               |
-#        |Automation_OT_ApprovalGroup_4way_Osttra_test  |
+#        |Automation_OT_ApprovalGroup_4way_Osttra_testRename  |
 
 #@TC_16 @TC_17
 #Scenario: Validate approval group name change in Bulk edit Approve/Reject screen
@@ -85,7 +85,7 @@ Scenario: Validate the basic input validations
 #        | 254900SLCV8KI86BHL86 (PB)|
 #    And User will select approval group for reject
 #        | Approval Group                              |
-#        |Automation_OT_ApprovalGroup_4way_Osttra_test  |
+#        |Automation_OT_ApprovalGroup_4way_Osttra_testRename  |
 #    And Validate No options should Not be displayed
 #    Then User clicks on Cancel button
 #    Then User clicks on Bulk Action button
@@ -98,7 +98,7 @@ Scenario: Validate the basic input validations
 #        |254900SLCV8KI86BHL86 (PB)  |
 #    And User will select approval group for reject
 #        | Approval Group                               |
-#        | Automation_OT_ApprovalGroup_4way_Osttra_test  |
+#        | Automation_OT_ApprovalGroup_4way_Osttra_testRename  |
 #    And Validate No options should Not be displayed
 
 #@TC_18 - To be done
@@ -108,7 +108,7 @@ Scenario: Validate the basic input validations
 #    When User validates the search field
 #    When User searches for Approval group name in the search bar and validates
 #        |group name|
-#        |Automation_OT_ApprovalGroup_4way_Osttra_test|
+#        |Automation_OT_ApprovalGroup_4way_Osttra_testRename|
 #    And user will be able to see View button
 
 @TC-05 @TC-06 @TC-07 @TC-08 @TC_18
@@ -117,7 +117,7 @@ Scenario: Validate the validations & multiple updates
     When User validates the search field
     When User searches for Approval group name in the search bar and validates
         |group name|
-        |Automation_OT_ApprovalGroup_4way_Osttra_test |
+        |Automation_OT_ApprovalGroup_4way_Osttra_testRename |
     And user will be able to see update button
     Then User clicks on update button
     And user is redirected to update approval group screen
@@ -149,7 +149,7 @@ Scenario: Validate the Audit Trail for Approval Group Update
     And User Validates the Approval Group Audit history Screen
     And User Validates the data on Approval Group Audit history Screen
         | Group Name                              | Audit Event  | Date     | Updated By                    | Event Changes |
-        | Automation_OT_ApprovalGroup_4way_Osttra | Update Group | Current  |hsbc.test1@testsso.osttra.com  | Approval group name updated: From "Automation_OT_ApprovalGroup_4way_Osttra_test" to "Automation_OT_ApprovalGroup_4way_Osttra" |
+        | Automation_OT_ApprovalGroup_4way_Osttra | Update Group | Current  |hsbc.test1@testsso.osttra.com  | Approval group name updated: From "Automation_OT_ApprovalGroup_4way_Osttra_testRename" to "Automation_OT_ApprovalGroup_4way_Osttra" |
 
 @DMGS=7542 @TC-05 @TC-07
 Scenario: Validate the Audit Trail for Approval Group creation

@@ -101,6 +101,7 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
     }
     @Given("User is one the currency group update screen")
     public void user_is_one_the_currency_group_update_screen(List<String> currency_group) {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         currencygroupPageObject.navigateToCurrencyscreen();
         currencygroupPageObject.searchCurrencygroup(currency_group);
         currencygroupPageObject.navigateToCurrencygroupUpdatescreen();

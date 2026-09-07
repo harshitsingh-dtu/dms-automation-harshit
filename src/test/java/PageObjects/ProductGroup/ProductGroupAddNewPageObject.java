@@ -57,7 +57,7 @@ public class ProductGroupAddNewPageObject extends PageObject {
     private WebElementFacade Currency_pair_InFilterDF;
     @FindBy(xpath = "//button[text()='Currencies']")
     private WebElementFacade CurrenciesButton;
-    @FindBy(xpath = "(//*[@placeholder='Search currencies'])[1]")
+    @FindBy(xpath = "//div[@data-testid='left-header-search-container']//input[@placeholder='Search']")
     private WebElementFacade Search_currency;
     @FindBy(xpath = "//div[@class='card ']/span")
     private WebElementFacade Add_Currency;

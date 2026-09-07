@@ -126,11 +126,11 @@ public class QueryBuilderColumnsStep extends PageObject {
     }
     @And("User verifies the Drag handle is visible for each column on Document Dashboard")
     public void validate_Drag_HandleCount_DocumentDashboard(){
-        Assert.assertEquals(57,queryBuilderColumnsPageObject.getDragHandleCount().size());
+        Assert.assertEquals(58,queryBuilderColumnsPageObject.getDragHandleCount().size());
     }
     @And("User verifies the Drag handle is visible for each column on DF Dashboard")
     public void validate_Drag_HandleCount_DFDashboard(){
-        Assert.assertEquals(14,queryBuilderColumnsPageObject.getDragHandleCount().size());
+        Assert.assertEquals(15,queryBuilderColumnsPageObject.getDragHandleCount().size());
     }
     @And("User Drags the column to the top")
     public void User_Drag_HandleCount_Dashboard_first_position(DataTable table){

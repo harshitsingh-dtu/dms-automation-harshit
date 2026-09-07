@@ -561,23 +561,23 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade DraftVersionPop_Up;
 
     //LimitLine Fields
-    @FindBy(xpath = "//th[text()='Include Limit Line']")
+    @FindBy(xpath = "//th[@data-testid='limit-line-table-header-cell-isEnabled']")
     private WebElementFacade LimitLineHeader;
-    @FindBy(xpath = "//th[text()='Calculation type']")
+    @FindBy(xpath = "//th[@data-testid='limit-line-table-header-cell-calculationType']")
     private WebElementFacade CalculationTypeHeader;
-    @FindBy(xpath = "//th[text()='Limit value']")
+    @FindBy(xpath = "//th[@data-testid='limit-line-table-header-cell-limitValue']")
     private WebElementFacade LimitvalueHeader;
-    @FindBy(xpath = "//th[text()='Netting type']")
+    @FindBy(xpath = "//th[@data-testid='limit-line-table-header-cell-nettingType']")
     private WebElementFacade NettingTypeHeader;
-    @FindBy(xpath = "//th[text()='Bullion trades']")
+    @FindBy(xpath = "//th[@data-testid='limit-line-table-header-cell-bullionTrades']")
     private WebElementFacade BullionTradesHeader;
-    @FindBy(xpath = "//th[text()='Delta']")
+    @FindBy(xpath = "//th[@data-testid='limit-line-table-header-cell-delta']")
     private WebElementFacade DeltaHeader;
-    @FindBy(xpath = "//th[text()='Product family']")
+    @FindBy(xpath = "//th[@data-testid='limit-line-table-header-cell-productFamily']")
     private WebElementFacade ProductfamilyHeader;
-    @FindBy(xpath = "//th[text()='Exclude CLS from calculation']")
+    @FindBy(xpath = "//th[@data-testid='limit-line-table-header-cell-excludeCLS']")
     private WebElementFacade ExcludeCLSHeader;
-    @FindBy(xpath = "//th[text()='Action']")
+    @FindBy(xpath = "//th[normalize-space()='Action']")
     private WebElementFacade ActionHeader;
     @FindBy(xpath = "//label[text()='Non Deliverable']/input")
     private WebElementFacade Non_deliverable;

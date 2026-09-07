@@ -26,6 +26,9 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in 4 Way
     And User will click on Submit Button
     And user will click on Submit button of confirmation pop-up
     Then User will navigate to approval group listing screen
+    And User selects the status
+      |Status  |
+      |Active  |
     When User searches for Approval group name in the search bar
       | group name                       |
       | Automation_AG_with_User_Sanity   |
@@ -258,27 +261,6 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in 4 Way
     And user will click on Submit button of confirmation pop-up
     And user validates the approval matrix screen
 
-   @ResetData @ApprovalGroupDeletion
-   Scenario: Delete the approval groups created
-     Given User is on Approval group screen
-     And User selects the status
-       |Status  |
-       |Active  |
-     When User searches for Approval group name in the search bar and validates
-       |group name                     |
-       |Automation_AG_with_User_TBD_02 |
-     Then User clicks on Delete button for approval group
-     Then Click on Yes button of popup
-     Then User validates the message
-       |Approval group deleted successfully|
-     Then User searches for Approval group name in the search bar and validates
-       |group name                     |
-       |Automation_AG_with_User_TBD_03 |
-     Then User clicks on Delete button for approval group
-     Then Click on Yes button of popup
-     Then User validates the message
-       |Approval group deleted successfully|
-
   @ResetData @ApprovalMatrixReset @Sanity
   Scenario: Resetting the Approval Matrix as per OT script
     Given user is on approval matrix listing screen
@@ -293,3 +275,24 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in 4 Way
     And User will click on Submit Button
     And user will click on Submit button of confirmation pop-up
     And user validates the approval matrix screen
+
+  @ResetData @ApprovalGroupDeletion
+  Scenario: Delete the approval groups created
+    Given User is on Approval group screen
+    And User selects the status
+      |Status  |
+      |Active  |
+    When User searches for Approval group name in the search bar and validates
+      |group name                     |
+      |Automation_AG_with_User_TBD_02 |
+    Then User clicks on Delete button for approval group
+    Then Click on Yes button of popup
+    Then User validates the message
+      |Approval group deleted successfully|
+    Then User searches for Approval group name in the search bar and validates
+      |group name                     |
+      |Automation_AG_with_User_TBD_03 |
+    Then User clicks on Delete button for approval group
+    Then Click on Yes button of popup
+    Then User validates the message
+      |Approval group deleted successfully|
