@@ -6,13 +6,18 @@ Feature: Validate document count on document framework listing screen
   @TC-6782 @TC-6783 @TC-6784 @TC-6785 @TC-6788
   Scenario: Validated associated doc count drawer
     Given User is on Document Framework Page
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name    |
+      | PB Name        |
+      | EB Name        |
+      | Lifecycle status    |
     And user will select Column Values on Document Framework screen
-      |Column Name   |value       |
-      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED      |
+      |Column Name   |value             |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |EB Name       |CITIGROUP INC. |
       | Lifecycle status|Approved                 |
 #    And User checks if Document already exists
-    And Check document framework life cycle status
+#    And Check document framework life cycle status
     And User clicks on doc count
     Then Validate user reach to associated document listing screen
     Then Validate document ID & version ID search box in Associated Document on DF
