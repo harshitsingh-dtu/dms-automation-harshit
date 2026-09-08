@@ -11,16 +11,16 @@ Scenario: Verify select all is available in Product Family options for authorisa
       |PB Name          |OSTTRA INDIA SERVICES PRIVATE LIMITED    |
       |EB Name          |ABC ARBITRAGE                            |
       |Lifecycle status |Approved                                 |
-
     And user clicks on Document Edit icon
   And User will select acting as LEIs for edit
     | Acting as            |
     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
   And User will select action type for edit
     | Action type |
-    | EDIT LIMIT|
+    |Edit Document Framework|
   And User will click on Submit Button
   And User clicks on Auth Scope Tab
+  Then Clicks on DF Auth scope Expand All button
   Then User deletes all the auth Lines if available
     Then User clicks select All in Auth Scope Product Family
       | Asset Class | Product Family | Product       |
@@ -64,7 +64,9 @@ Scenario: Verify select all is available in Product Family options for authorisa
       |EB Name  |ABC ARBITRAGE                            |
     And user clicks on Document Edit icon
     And User clicks on Auth Scope Tab
-    Then User deletes all the auth Lines
+    Then Clicks on DF Auth scope Expand All button
+    Then User deletes all the auth Lines if available
+    #Then User deletes all the auth Lines
     Then User clicks select All in Auth Scope Product
       | Asset Class | Product Family        | Product       |
       | FX          | Select All            | Select All    |
@@ -122,6 +124,8 @@ Scenario: Verify select all is available in Product Family options for authorisa
     Then User clicks on edit icon
     Then User waits for 5 seconds
     And User clicks on Auth Scope Tab
+    Then Clicks on DF Auth scope Expand All button
+    Then User deletes all the auth Lines if available
     Then User clicks select All in Auth Scope for Bullion Product Family
       | Asset Class | Product Family | Product                 |
       | FX          | Bullion        | Bullion Vanilla Options |
@@ -156,7 +160,8 @@ Scenario: Verify select all is available in Product Family options for authorisa
     Then User clicks on edit icon
     Then User waits for 5 seconds
     And User clicks on Auth Scope Tab
-    Then User deletes all the auth Lines
+    #Then User deletes all the auth Lines
+    Then User deletes all the auth Lines if available
     Then User clicks select All in Auth Scope for Bullion Product
       | Asset Class | Product Family | Product       |
       | FX          | Bullion        | Select All    |
@@ -195,7 +200,8 @@ Scenario: Removing added lines from EDN
   Then User clicks on edit icon
   Then User waits for 5 seconds
   And User clicks on Auth Scope Tab
-  Then User deletes all the auth Lines
+  Then Clicks on DF Auth scope Expand All button
+  Then User deletes all the auth Lines if available
   Then User clicks on Save As Draft button
   And User validates the message
     |Auth scope saved successfully|
@@ -210,7 +216,8 @@ Scenario: Removing added lines from EDN
       |EB Name  |ABC ARBITRAGE                            |
     And user clicks on Document Edit icon
     And User clicks on Auth Scope Tab
-    Then User deletes all the auth Lines
+    Then Clicks on DF Auth scope Expand All button
+    Then User deletes all the auth Lines if available
     Then User clicks on Save As Draft button
     And User validates the message
       |Auth scope saved successfully|
@@ -230,7 +237,7 @@ Scenario: Removing added lines from EDN
       | Test_Automation_7478   |
     And User adds Currencies
     And User clicks on Add Auth Line
-    Then User clicks on Expand Icon
+    #Then User clicks on Expand Icon
     Then User validates the below attribute is selected
       |Attributes     |
       |Deliverable    |

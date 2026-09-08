@@ -215,6 +215,14 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         }
     }
 
+    @And("User validates the pop-up message")
+    public void  validates_popup_Message(DataTable table) {
+        String expectedMessage = table.asList(String.class).get(0).trim();
+        boolean found = documentCreateNewPageObject.isMessageCapturedInHistory(expectedMessage);
+        Assert.assertTrue("Toast message never captured! Expected to see: [" + expectedMessage + "]", found);
+        log.info("Successfully validated toast message from captured history: " + expectedMessage);
+    }
+
     @Then("User verifies scope change preview page details")
     public void verifyScopeChangePreviewDetails() {
         DocumentFrameworkPageObject.verifyScopeChangePreviewElements();
