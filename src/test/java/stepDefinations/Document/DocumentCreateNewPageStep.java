@@ -941,12 +941,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User clicks on ignore button for name change")
     public void click_on_ignore_button() {
-        try{
-            documentCreateNewPageObject.getIgnoreButton_Screen().click();
-        }
-        catch(NoSuchElementException e){
-            Assert.assertTrue(true);
-        }
+            documentCreateNewPageObject.handleUnsupportedFunctionalityPopUp();
     }
     @Then("Users click on Commit button on the following functionality is not supported pop-up")
     public void functionality_Not_Supported() {
@@ -1879,4 +1874,11 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_will_select_tenor_in_auth_tenor_for_DN(DataTable table) {
         documentCreateNewPageObject.selectAuthTenorType_DN(table);
     }
+    @Then("User clicks on edit icon for limit line")
+    public void click_Limit_Line() {
+        documentCreateNewPageObject.getLimitLineEditIcon().waitUntilVisible();
+        documentCreateNewPageObject.getLimitLineEditIcon().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+
 }

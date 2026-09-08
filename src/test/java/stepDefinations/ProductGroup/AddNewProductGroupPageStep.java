@@ -236,4 +236,8 @@ public class AddNewProductGroupPageStep extends PageObject {
             productGroupAddNewPageObject.addCurrencyPairInput(pair);
         }
     }
+    @Then("User adds product group into Auth Scope")
+    public void user_adds_product_group_into_auth_scope(DataTable table) {
+        productGroupAddNewPageObject.addProductGroupIntoAuthScope(table);
+    }
 }

@@ -121,6 +121,9 @@ public class ProductGroupAddNewPageObject extends PageObject {
     private WebElementFacade ProductFamilyValueDropDown_EDN;
     @FindBy(xpath = "(//div[contains(@class, 'auth-child')]//div[2]//div)[1]")
     private WebElementFacade ProductValueDropDown_EDN;
+    @FindBy(xpath = "//input[@placeholder='Select Product Group']")
+    private WebElementFacade SelectProductGroup;
+
 
 
     public void clickProductGroupSearch_bar(DataTable table) {
@@ -386,8 +389,8 @@ public void DeleteAll_AuthLinesInRemoveProducts() {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         deleteButton.waitUntilClickable().click();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
-        YesButton.click();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+//        YesButton.click();
+//        withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
 }
 public void DeleteAuthLine(DataTable table) {
@@ -453,5 +456,30 @@ public void DeleteLimitLine(DataTable table) {
             log.error("Could not add currency pair: " + pairValue + " | " + e.getMessage());
             Assert.fail("Failed to select currency pair from dropdown: " + pairValue);
         }
+    }
+    public void addProductGroupIntoAuthScope(DataTable table) {
+        String productGroupName = table.asMaps(String.class, String.class).get(0).get("product group");
+
+        SelectProductGroup.waitUntilClickable().click();
+        SelectProductGroup.clear();
+        SelectProductGroup.sendKeys(productGroupName);
+
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+        WebElementFacade optionCheckbox = find(By.xpath("//div[@role='presentation']//*[normalize-space(text())='" + productGroupName + "']"));
+
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", optionCheckbox);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        getJavascriptExecutorFacade().executeScript("arguments[0].click();", optionCheckbox);
+
+        log.info("Successfully clicked checkbox for product group: " + productGroupName);
+
+        // 4. Close the dropdown safely by pressing the ESCAPE key
+        try {
+            SelectProductGroup.sendKeys(Keys.ESCAPE);
+        } catch (Exception e) {
+            withAction().sendKeys(Keys.ESCAPE).build().perform();
+        }
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
 }
