@@ -121,7 +121,7 @@ public class DocumentCountPageObject extends PageObject {
     @FindBy(xpath = "//button[@class='link document-count']")//div[@class='link document-count']
     private WebElementFacade doccounthyperlink;
 
-    @FindBy(xpath = "//th[@data-testid='doc-table-th-documentId' or text()='Document id']")
+    @FindBy(xpath = "//th[@data-testid='doc-table-th-documentId' or normalize-space(text())='Document ID']")
     private WebElementFacade documentID;
     @FindBy(xpath = "//th[@data-testid='doc-table-th-documentVersionId' or text()='Document version ID' or text()='Document version Id']")
     private WebElementFacade documentVersionID;
@@ -211,10 +211,12 @@ public class DocumentCountPageObject extends PageObject {
 
     public void checkDocIDAndVersionDFDoc() {
         String documentID = documentIdDFDoc.getText();
+        act.pause(Duration.ofSeconds(2)).build().perform();
         String documentVersion = documentVerID.getText();
         searchDocumentId.sendKeys(documentID);
+        act.pause(Duration.ofSeconds(2)).build().perform();
         searchDocumentVerID.sendKeys(documentVersion);
-        act.pause(Duration.ofSeconds(3)).build().perform();
+        act.pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertEquals(documentId.getText(),documentID);
         Assert.assertEquals(documentVerID.getText(),documentVersion);
     }

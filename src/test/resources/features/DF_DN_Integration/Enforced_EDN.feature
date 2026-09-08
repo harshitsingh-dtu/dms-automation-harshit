@@ -39,7 +39,7 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
       |Document is Approved|
     Then User waits for some time, refreshes the page and validates the status
 
-  @TC=7029
+  @TC=7029 @DMGS-9333 @TC_03
   Scenario: Validate error message when user perform Remove Currency & try to submit document
     Given User will go to Document screen
     When User clicks on Column Selection button

@@ -38,7 +38,7 @@ public class ProductGroupUpdatePageObject extends PageObject {
     private WebElementFacade AddProductLine_btn;
     @FindBy(xpath = "//button[text()='Submit']")
     private WebElementFacade Submit_btn;
-    @FindBy(xpath = "//*[text()='Expand All']")
+    @FindBy(xpath = "//*[text()='Expand all']")
     private WebElementFacade ExpandAll_btn;
     @FindBy(xpath = "//*[text()='Collapse All']")
     private WebElementFacade CollapseAll_btn;

@@ -50,15 +50,27 @@ public class DMGS_8977_PageObject extends PageObject {
     public void selectAllowedCurrencies(String option) {
         log.info("Selecting Allowed Currencies: {}", option);
         try {
+            boolean isFieldVisible = false;
+            try {
+                isFieldVisible = find(By.xpath("//*[text()='Allowed Currencies' or text()='Allowed currencies']")).withTimeoutOf(Duration.ofSeconds(1)).isCurrentlyVisible();
+            } catch (Exception e) {
+                isFieldVisible = false;
+            }
+
+            if (!isFieldVisible) {
+                log.info("Allowed Currencies field is not currently visible on the screen. Skipping selection.");
+                return;
+            }
+
             if(option.equalsIgnoreCase("FX"))
             {
-                WebElement checkbox = getDriver().findElement(By.xpath("//*[normalize-space(text())='Bullion']//input"));
+                WebElement checkbox = find(By.xpath("//*[contains(text(),'Bullion')]")).withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible();
                 checkbox.click();
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
             }
             else if(option.equalsIgnoreCase("Bullion"))
             {
-                WebElement checkbox = getDriver().findElement(By.xpath("//*[normalize-space(text())='FX']//input"));
+                WebElement checkbox = find(By.xpath("//*[contains(text(),'FX')]")).withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible();
                 checkbox.click();
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
             }

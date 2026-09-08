@@ -106,7 +106,7 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade documentcompare_btn;
     @FindBy(xpath = "//button//img[@alt='Terminate']")
     private WebElementFacade documentterminate_btn;
-    @FindBy(xpath = "//button[@data-testid='download-btn']")
+    @FindBy(xpath = "//button[@class=\"download-container \"]")
     private WebElementFacade documentdownload_btn;
     @FindBy(xpath = "//button[@aria-label='Delete']//img[@alt='Delete']")
     private List<WebElementFacade> Documentdelete_btn;

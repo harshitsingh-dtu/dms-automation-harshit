@@ -716,6 +716,9 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade authTenorValueInput_DN;
     @FindBy(xpath = "//div[contains(@data-testid,'auth-accordion-tenor-type-select')]//input")
     private WebElementFacade authTenorTypeSelect_DN;
+    @FindBy(xpath = "(//button[contains(@data-testid, 'limit-line-action-toggle-btn')])[1]")
+    private WebElementFacade limitLineEditIcon;
+
 
 
     public void selectDates(DataTable dataTable) {
@@ -1909,7 +1912,18 @@ public class DocumentCreateNewPageObject extends PageObject {
 
     public void clickAuthLine() {
         try {
-            addAuthLine.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
+            if (AuthScope_tab.isPresent() && AuthScope_tab.isCurrentlyVisible()) {
+                log.info("Auth Scope tab is visible. Clicking it to ensure we are on the correct tab.");
+                AuthScope_tab.waitUntilClickable().click();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+            }
+            if (addAuthLine.isPresent() && addAuthLine.isEnabled()) {
+                log.info("Add Auth Line button is enabled. Clicking it.");
+                addAuthLine.click();
+            } else {
+                log.info("Add Auth Line button is present but not enabled. Skipping click as an empty Auth Line might already be open.");
+            }
         } catch (Exception e) {
             log.error("Unable to add auth line and click next-->" + e);
             Assert.fail();
@@ -2163,6 +2177,24 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
     public void clickPreviewAndSubmitTab() {
+        try {
+            if (Save_IconDF.isPresent() && Save_IconDF.isCurrentlyVisible()) {
+                log.info("Found unsaved DF limit/auth line (Save_IconDF is visible). Saving it automatically first.");
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", Save_IconDF);
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                Save_IconDF.click();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+            } else if (Save_Icon.isPresent() && Save_Icon.isCurrentlyVisible()) {
+                log.info("Found unsaved limit/auth line (Save_Icon is visible). Saving it automatically first.");
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", Save_Icon);
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                Save_Icon.click();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+            }
+        } catch (Exception e) {
+            log.warn("Attempted to auto-save limit line before preview and submit, but got exception: " + e.getMessage());
+        }
+
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", previewAndSubmit_tab);
         previewAndSubmit_tab.waitUntilVisible();
         previewAndSubmit_tab.waitUntilVisible().click();
@@ -3611,6 +3643,17 @@ public class DocumentCreateNewPageObject extends PageObject {
             Assert.fail();
         }
     }
+    public void handleUnsupportedFunctionalityPopUp() {
+        try {
+            log.info("Checking if the 'Unsupported Functionality' pop-up is present...");
 
-
+            if (IgnoreButton_Screen.isPresent() && IgnoreButton_Screen.isVisible()) {
+                IgnoreButton_Screen.waitUntilClickable().click();
+                log.info("Pop-up appeared. Clicked the Ignore button successfully.");
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+            }
+        } catch (Exception e) {
+            log.info("Pop-up did not appear. Ignoring and proceeding to the next step.");
+        }
+    }
 }
