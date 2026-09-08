@@ -37,10 +37,10 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     private WebElementFacade searchedNon_DeliverableCurrency;
     @FindBy(xpath ="//button[@class='card  ']")
     private WebElementFacade searchedCurrencyCurrencyPair;
-    @FindBy(xpath ="//div[@class='card-content']//button")
-    private WebElementFacade searchedCurrencyDF;
-    @FindBy(xpath ="(//div[contains(., 'Non Deliverable')]//div[@class='card-content']//button)[2]")
-    private WebElementFacade searchedNonDeliverableCurrencyDF;
+//    @FindBy(xpath ="//div[@class='card-content']//button")
+//    private WebElementFacade searchedCurrencyDF;
+//    @FindBy(xpath ="(//div[contains(., 'Non Deliverable')]//div[@class='card-content']//button)[2]")
+//    private WebElementFacade searchedNonDeliverableCurrencyDF;
     @FindBy(xpath ="//div[contains(@class,'filter')]//input[contains(@placeholder,'Search currencies')]")
     private WebElementFacade searchRemoveCurrency;
     @FindBy(xpath = "//button[text()='+ Add currencies']")
@@ -165,36 +165,82 @@ public class CurrencygroupUpdatePageObject extends PageObject {
         }
     }
 
-
-    public void search_for_the_NonDeliverablecurrency_and_select_them(List<String> updated_currencyList){
-        for (int begin=1;begin<updated_currencyList.size();begin++){
-            searchSelectCurrency.waitUntilVisible();
-            searchSelectCurrency.clear();
-            searchSelectCurrency.type(updated_currencyList.get(begin));
-            if (searchedCurrencyDF.isVisible()){
-                withAction().pause(Duration.ofSeconds(5)).build().perform();
-                searchedCurrencyDF.waitUntilVisible().click();
-//                submit_btn.click();
-                withAction().pause(Duration.ofSeconds(5)).build().perform();
-            }
-            else {
-                Assert.assertTrue(currency_nodata.isVisible());
-            }
-//            submit_btn.click();
-        }
-        submit_btn.click();
+    private WebElementFacade currencyCardInNonDeliverableDF(String currency) {
+        String upperCurrency = currency.trim().toUpperCase();
+        return find(By.xpath(
+                "//div[contains(@data-testid,'left-currency-accordion-details-Non Deliverable')]" +
+                        "//button[.//span[normalize-space()='" + upperCurrency + "']]"
+        ));
     }
+//    public void search_for_the_NonDeliverablecurrency_and_select_them(List<String> updated_currencyList){
+//        for (int begin=1;begin<updated_currencyList.size();begin++){
+//            searchSelectCurrency.waitUntilVisible();
+//            searchSelectCurrency.clear();
+//            searchSelectCurrency.type(updated_currencyList.get(begin));
+//            if (searchedCurrencyDF.isVisible()){
+//                withAction().pause(Duration.ofSeconds(5)).build().perform();
+//                searchedCurrencyDF.waitUntilVisible().click();
+////                submit_btn.click();
+//                withAction().pause(Duration.ofSeconds(5)).build().perform();
+//            }
+//            else {
+//                Assert.assertTrue(currency_nodata.isVisible());
+//            }
+////            submit_btn.click();
+//        }
+//        submit_btn.click();
+//    }
+
+public void search_for_the_NonDeliverablecurrency_and_select_them(List<String> updated_currencyList){
+    for (int begin=1;begin<updated_currencyList.size();begin++){
+        String currency = updated_currencyList.get(begin);
+        searchSelectCurrency.waitUntilVisible();
+        searchSelectCurrency.clear();
+        searchSelectCurrency.type(currency);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+        WebElementFacade card = currencyCardInNonDeliverableDF(currency);
+        if (card.isPresent()) {
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", card);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            card.waitUntilVisible().click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+        } else {
+            Assert.assertTrue(currency_nodata.isVisible());
+        }
+    }
+    submit_btn.click();
+}
+
+//    public void search_for_the_NonDeliverablecurrency(List<String> updated_currencyList){
+//        for (int begin=1;begin<updated_currencyList.size();begin++){
+//            searchSelectCurrency.waitUntilVisible();
+//            searchSelectCurrency.clear();
+//            searchSelectCurrency.type(updated_currencyList.get(begin));
+//            if (searchedNonDeliverableCurrencyDF.isVisible()){
+//                withAction().pause(Duration.ofSeconds(5)).build().perform();
+//                searchedNonDeliverableCurrencyDF.waitUntilVisible().click();
+//            }
+//            else {
+//                Assert.assertTrue(currency_nodata.isVisible());
+//            }
+//        }
+//    }
 
     public void search_for_the_NonDeliverablecurrency(List<String> updated_currencyList){
         for (int begin=1;begin<updated_currencyList.size();begin++){
+            String currency = updated_currencyList.get(begin);
             searchSelectCurrency.waitUntilVisible();
             searchSelectCurrency.clear();
-            searchSelectCurrency.type(updated_currencyList.get(begin));
-            if (searchedNonDeliverableCurrencyDF.isVisible()){
-                withAction().pause(Duration.ofSeconds(5)).build().perform();
-                searchedNonDeliverableCurrencyDF.waitUntilVisible().click();
-            }
-            else {
+            searchSelectCurrency.type(currency);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+            WebElementFacade card = currencyCardInNonDeliverableDF(currency);
+            if (card.isPresent()) {
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", card);
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                card.waitUntilVisible().click();
+            } else {
                 Assert.assertTrue(currency_nodata.isVisible());
             }
         }
@@ -568,4 +614,5 @@ public void selectAndValidateCurrencies(List<String> currencyList) {
             }
         }
     }
+
 }

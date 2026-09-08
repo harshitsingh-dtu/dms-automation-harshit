@@ -98,8 +98,11 @@ public class ProductGroupAddNewPageObject extends PageObject {
     private WebElementFacade closeDropDown;
     @FindBy(xpath = "//div[@role='presentation']//*[text()='ALL']")
     private WebElementFacade selectAllProductFamilyCheckbox;
-    @FindBy(xpath = "(//div[@role='presentation']//*[text()='BULLION'])[1]")
+//    @FindBy(xpath = "(//div[@role='presentation']//*[text()='BULLION'])[1]")
+//    private WebElementFacade selectBullionProductFamilyCheckbox;
+    @FindBy(xpath = "//div[@role='presentation']//*[translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='bullion']")
     private WebElementFacade selectBullionProductFamilyCheckbox;
+
     @FindBy(xpath = "//*[@class='auth-child']//div[3]")
     private WebElementFacade ProductFamilyValueDropDown;
     @FindBy(xpath = "(//*[@class='selected-values-container'])[1]")
@@ -121,6 +124,8 @@ public class ProductGroupAddNewPageObject extends PageObject {
     private WebElementFacade ProductFamilyValueDropDown_EDN;
     @FindBy(xpath = "(//div[contains(@class, 'auth-child')]//div[2]//div)[1]")
     private WebElementFacade ProductValueDropDown_EDN;
+    @FindBy(xpath = "//span[@data-testid='auth-scope-expand-collapse-all']")
+    private WebElementFacade AuthScope_ExpandAll_Link;
     @FindBy(xpath = "//input[@placeholder='Select Product Group']")
     private WebElementFacade SelectProductGroup;
 
@@ -171,20 +176,36 @@ public void clickSelectAllProductFamily() {
         Assert.fail();
     }
 }
-public void clickSelectBullionProductFamily() {
-    try {
-        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", SelectProductFamily);
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-        SelectProductFamily.waitUntilClickable().click();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
-        selectBullionProductFamilyCheckbox.waitUntilVisible().click();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-        closeDropDown.click();
-    } catch (Exception e) {
-        log.error("Unable to add selectAll-->" + e);
-        Assert.fail();
+    public void clickSelectBullionProductFamily() {
+        try {
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", SelectProductFamily);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            SelectProductFamily.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+            String listboxId = SelectProductFamily.getAttribute("aria-controls");
+            if (listboxId == null || listboxId.isEmpty()) {
+                Assert.fail("Product Family dropdown did not open (no aria-controls) — cannot select Bullion.");
+            }
+
+            String bullionHeaderXpath = "//*[@id='" + listboxId + "']//li[@role='option']" +
+                    "[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='bullion'][1]";
+            WebElement bullionCheckbox = getDriver().findElement(By.xpath(bullionHeaderXpath));
+
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", bullionCheckbox);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            try {
+                bullionCheckbox.click();
+            } catch (Exception e) {
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", bullionCheckbox);
+            }
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            closeDropDown.click();
+        } catch (Exception e) {
+            log.error("Unable to add selectAll-->" + e);
+            Assert.fail();
+        }
     }
-}
 public void clickSelectAllBullionProduct() {
     try {
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", SelectProduct);
@@ -255,18 +276,41 @@ public String validateSelectAllProduct() {
 
     }
 
-public void clickAddNewProductGroup_AddProduct(DataTable table) {
-    List<Map<String, String>> data = table.asMaps(String.class, String.class);
-    Map<String,String> dataTable_map= data.get(0);
-    String ProductValues = dataTable_map.get("Product");
-    String[] splitValuesArray = ProductValues.split(",");
-    SelectProduct.waitUntilPresent().click();
-    for (String eachValue : splitValuesArray) {
-        WebElement eachValueElement = getDriver().findElement(By.xpath("//*[normalize-space(text())='" + eachValue.trim() + "']"));
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",eachValueElement);
-        act.moveToElement(eachValueElement).click().pause(Duration.ofSeconds(5)).build().perform();
+    public void clickAddNewProductGroup_AddProduct(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String,String> dataTable_map = data.get(0);
+        String ProductValues = dataTable_map.get("Product");
+        String[] splitValuesArray = ProductValues.split(",");
+
+        SelectProduct.waitUntilPresent().click();
+        withAction().pause(Duration.ofMillis(500)).build().perform();
+
+        // Grab the listbox id the dropdown actually opened (aria-controls on the input)
+        String listboxId = SelectProduct.getAttribute("aria-controls");
+        if (listboxId == null || listboxId.isEmpty()) {
+            Assert.fail("Product dropdown did not open (no aria-controls on the input) — cannot select any options.");
+        }
+
+        for (String eachValue : splitValuesArray) {
+            String trimmedValue = eachValue.trim();
+            // Scope strictly to <li role="option"> rows inside THIS open listbox —
+            // avoids matching the duplicate text node inside the selected-values chip container.
+            String optionXpath = "//*[@id='" + listboxId + "']//li[@role='option'][normalize-space(.)='" + trimmedValue + "']";
+            WebElement eachValueElement = getDriver().findElement(By.xpath(optionXpath));
+
+            getJavascriptExecutorFacade().executeScript(
+                    "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", eachValueElement
+            );
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+            try {
+                eachValueElement.click();
+            } catch (Exception e) {
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", eachValueElement);
+            }
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }
     }
-}
 public void Validate_Product_disabled(DataTable table) {
     List<Map<String, String>> data = table.asMaps(String.class, String.class);
     Map<String,String> dataTable_map= data.get(0);
@@ -371,15 +415,31 @@ public void DeleteAll_AuthLines() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 }
+
     public void DeleteAll_AuthLines_IfAvailable(){
-        Iterator<WebElementFacade> itr = Delete_AuthLine.iterator();
-        if(!Delete_AuthLine.isEmpty()){
-            while(itr.hasNext()){
-                WebElement instance = itr.next();
-                instance.click();
-            }
-        }else{
+        List<WebElementFacade> deleteIcons = Delete_AuthLine;
+        if (deleteIcons.isEmpty()) {
             log.info("No document is available with the above values.");
+            return;
+        }
+
+        while (!deleteIcons.isEmpty()) {
+            WebElementFacade icon = deleteIcons.get(0);
+            getJavascriptExecutorFacade().executeScript(
+                    "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", icon
+            );
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+
+            try {
+                icon.waitUntilClickable().click();
+            } catch (Exception e) {
+                log.warn("Standard click intercepted (likely by chatbot overlay), falling back to JS click.");
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", icon);
+            }
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+            // Re-fetch the list since the DOM re-renders after each deletion
+            deleteIcons = Delete_AuthLine;
         }
     }
 public void DeleteAll_AuthLinesInRemoveProducts() {
@@ -457,6 +517,18 @@ public void DeleteLimitLine(DataTable table) {
             Assert.fail("Failed to select currency pair from dropdown: " + pairValue);
         }
     }
+
+    public void clickAuthScopeExpandAll() {
+        AuthScope_ExpandAll_Link.waitUntilVisible();
+        getJavascriptExecutorFacade().executeScript(
+                "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", AuthScope_ExpandAll_Link
+        );
+        withAction().pause(Duration.ofMillis(500)).build().perform();
+        try {
+            AuthScope_ExpandAll_Link.waitUntilClickable().click();
+        } catch (Exception e) {
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", AuthScope_ExpandAll_Link);
+        }
     public void addProductGroupIntoAuthScope(DataTable table) {
         String productGroupName = table.asMaps(String.class, String.class).get(0).get("product group");
 
