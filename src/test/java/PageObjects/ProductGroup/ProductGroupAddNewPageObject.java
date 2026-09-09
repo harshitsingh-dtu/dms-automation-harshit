@@ -529,6 +529,7 @@ public void DeleteLimitLine(DataTable table) {
         } catch (Exception e) {
             getJavascriptExecutorFacade().executeScript("arguments[0].click();", AuthScope_ExpandAll_Link);
         }
+    }
     public void addProductGroupIntoAuthScope(DataTable table) {
         String productGroupName = table.asMaps(String.class, String.class).get(0).get("product group");
 
