@@ -250,13 +250,22 @@ public class DMS_1548_PageObject extends PageObject {
     }
 
     public void Remove_all_product_lines() {
-        withAction().pause(Duration.ofSeconds(8)).build().perform();
-      if (Product_line_delete_button.isVisible()) {
-          for (int i = 0; i <= Product_line_delete_btn.size(); i++) {
-              withAction().pause(Duration.ofSeconds(2)).build().perform();
-              Product_line_delete_button.click();
-          }
-      }
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
+        String deleteIconXPath = "//img[@alt='delete-line']";
+        List<WebElement> deleteButtons = getDriver().findElements(By.xpath(deleteIconXPath));
+        while (deleteButtons.size() > 0) {
+            WebElement deleteBtn = deleteButtons.get(0);
+            ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", deleteBtn);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+            try {
+                deleteBtn.click();
+            } catch (Exception e) {
+                ((JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", deleteBtn);
+            }
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            deleteButtons = getDriver().findElements(By.xpath(deleteIconXPath));
+        }
     }
 
     public void Select_product_grp_belong_to_parent_org_and_click_update_btn() {

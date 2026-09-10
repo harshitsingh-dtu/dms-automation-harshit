@@ -124,7 +124,8 @@ Scenario: Verify select all is available in Product Family options for authorisa
     Then User clicks on edit icon
     Then User waits for 5 seconds
     And User clicks on Auth Scope Tab
-    Then Clicks on DF Auth scope Expand All button
+    #Then Clicks on DF Auth scope Expand All button
+    Then Clicks on DF Auth scope Expand All button if Expand is visible
     Then User deletes all the auth Lines if available
     Then User clicks select All in Auth Scope for Bullion Product Family
       | Asset Class | Product Family | Product                 |
@@ -235,12 +236,30 @@ Scenario: Removing added lines from EDN
     * User will select all the visible Auth Product Groups
       | Auth Product Group     |
       | Test_Automation_7478   |
-    And User adds Currencies
+#    And User adds Currencies
+    And Click on + Add currencies
+    And User will search for the currency and select them
+      |currency list|
+      |AED|
+    And User will submit the changes
     And User clicks on Add Auth Line
-    #Then User clicks on Expand Icon
-    Then User validates the below attribute is selected
-      |Attributes     |
-      |Deliverable    |
-      |Non Deliverable|
-      |Call           |
-      |Up             |
+    Then User validates the following attributes for Auth Line "FX Vanilla Options Vanilla Option"
+      | Column Name     | Selected Attribute           | Non-Selected Attribute |
+      | Settlement Type | Deliverable, Non Deliverable |                         |
+      | Exercise Style  |                               |                         |
+      | Contract Type   |                               | Call, Put               |
+    Then User validates the following attributes for Auth Line "FX Exotic Options One Touch"
+      | Column Name     | Selected Attribute                        | Non-Selected Attribute      |
+      | Exercise Style  |                                            | American                    |
+      | Touch Direction | Up, Down                                   |                              |
+      | Contract Type   | Call                                       | Put                          |
+      | Payout Timing   |                                            | Instant, Settlement         |
+      | Payout Currency |                                            | Term, Base                  |
+      | Barrier Type    | No Barrier, Knock-Out, Reverse-Knock-Out  | Knock-In, Reverse-Knock-In  |
+
+    Then User validates the following attributes for Auth Line "FX Exotic Options Single Barrier Digital"
+      | Column Name     | Selected Attribute | Non-Selected Attribute |
+      | Exercise Style  |                     | European                |
+      | Touch Direction |                     | Up, Down                        |
+      | Contract Type   |                     | Call, Put                     |
+      | Barrier Style   |                     | American, European                      |

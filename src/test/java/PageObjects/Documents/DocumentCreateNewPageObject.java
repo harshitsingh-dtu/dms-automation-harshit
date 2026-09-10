@@ -25,6 +25,7 @@ import java.time.Month;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Data
@@ -718,7 +719,11 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade authTenorTypeSelect_DN;
     @FindBy(xpath = "(//button[contains(@data-testid, 'limit-line-action-toggle-btn')])[1]")
     private WebElementFacade limitLineEditIcon;
+    @FindBy(xpath = "//div[@data-testid='auth-scope-preview-main-container']")
+    private WebElementFacade AuthScopePreviewContainer;
 
+    @FindBy(xpath = "//div[@data-testid='auth-scope-preview-main-container']//div[contains(@data-testid,'auth-line-preview-root-')]")
+    private List<WebElementFacade> AuthLinePreviewRows;
 
 
     public void selectDates(DataTable dataTable) {
@@ -1550,20 +1555,47 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
     }
 
-    public void clickSelectMultipleAuthProductGroup(DataTable AuthProductGroup) {
-        List<Map<String, String>> data = AuthProductGroup.asMaps(String.class, String.class);
+    public void clickSelectMultipleAuthProductGroup(DataTable authProductGroupTable) {
+        List<Map<String, String>> data = authProductGroupTable.asMaps(String.class, String.class);
         Map<String, String> dataTable_map = data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", AuthProducts_group);
+        String searchTerm = dataTable_map.get("Auth Product Group");
+        getJavascriptExecutorFacade().executeScript(
+                "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", AuthProducts_group);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
-        withAction().moveToElement(AuthProducts_group).click().sendKeys(dataTable.get("Auth Product Group")).pause(Duration.ofSeconds(1)).build().perform();
-        for (int round = 1; round <= 2; round++) {
-            for (int i = 0; i < round; i++) {
-                withAction().sendKeys(Keys.ARROW_DOWN, Keys.ENTER).perform();
+        AuthProducts_group.click();
+        withAction().pause(Duration.ofMillis(500)).build().perform();
+        AuthProducts_group.sendKeys(searchTerm);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        String listboxId = AuthProducts_group.getAttribute("aria-controls");
+        if (listboxId == null || listboxId.isEmpty()) {
+            Assert.fail("Auth Product Group dropdown did not open (no aria-controls) for search: " + searchTerm);
+        }
+        List<WebElement> options = getDriver().findElements(By.xpath(
+                "//*[@id='" + listboxId + "']//li[@role='option']"));
+        if (options.isEmpty()) {
+            Assert.fail("No Auth Product Group options found matching: " + searchTerm);
+        }
+        log.info("Found {} Auth Product Group option(s) matching '{}'", options.size(), searchTerm);
+        for (WebElement option : options) {
+            try {
+                WebElement checkbox = option.findElement(By.xpath(".//input[@type='checkbox']"));
+                if (!checkbox.isSelected()) {
+                    getJavascriptExecutorFacade().executeScript("arguments[0].click();", checkbox);
+                    withAction().pause(Duration.ofMillis(500)).build().perform();
+                }
+            } catch (NoSuchElementException e) {
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", option);
+                withAction().pause(Duration.ofMillis(500)).build().perform();
             }
         }
 
+        try {
+            AuthProducts_group.sendKeys(Keys.ESCAPE);
+        } catch (Exception e) {
+            withAction().sendKeys(Keys.ESCAPE).build().perform();
+        }
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        log.info("Selected {} Auth Product Group(s) matching '{}'; dropdown closed.", options.size(), searchTerm);
     }
 
     public void validateAuthScope() {
@@ -1650,6 +1682,85 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
         return overallResult;
     }
+
+    public boolean validateAuthScopeDataInPreview(DataTable table) {
+        boolean overallResult = true;
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+
+        for (Map<String, String> row : data) {
+            String productName = row.get("Product");
+            if (productName == null || productName.trim().isEmpty()) {
+                log.error("Product column is mandatory to identify which Auth Line row to validate.");
+                overallResult = false;
+                continue;
+            }
+            productName = productName.trim();
+
+            WebElementFacade authLineRoot = null;
+            for (WebElementFacade candidate : AuthLinePreviewRows) {
+                WebElement header = candidate.findElement(By.xpath(".//div[contains(@data-testid,'auth-line-preview-header-')]"));
+                if (header.getText().trim().equals(productName)) {
+                    authLineRoot = candidate;
+                    break;
+                }
+            }
+
+            if (authLineRoot == null) {
+                log.error("Could not find Auth Line preview row for product: " + productName);
+                overallResult = false;
+                continue;
+            }
+
+            getJavascriptExecutorFacade().executeScript(
+                    "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", authLineRoot);
+            withAction().pause(Duration.ofMillis(300)).build().perform();
+
+            boolean rowResult = true;
+
+            if (hasValueForKey(row, "Currencies Deliverable")) {
+                String expected = row.get("Currencies Deliverable").trim();
+                boolean found = isTextPresentWithin(authLineRoot, ".//div[@class='deliverable']", expected);
+                if (!found) log.error("Deliverable mismatch for '{}': expected to contain '{}'", productName, expected);
+                rowResult &= found;
+            }
+
+            if (hasValueForKey(row, "Currencies Non-Deliverable")) {
+                String expected = row.get("Currencies Non-Deliverable").trim();
+                boolean found = isTextPresentWithin(authLineRoot, ".//div[@class='non-deliverable']", expected);
+                if (!found) log.error("Non-Deliverable mismatch for '{}': expected to contain '{}'", productName, expected);
+                rowResult &= found;
+            }
+
+            if (hasValueForKey(row, "Tenor")) {
+                String expected = row.get("Tenor").trim();
+                boolean found = isTextPresentWithin(authLineRoot,
+                        ".//div[contains(@data-testid,'auth-line-preview-tenor-value-box-')]", expected);
+                if (!found) log.error("Tenor mismatch for '{}': expected '{}'", productName, expected);
+                rowResult &= found;
+            }
+
+            if (!rowResult) {
+                overallResult = false;
+            }
+        }
+        return overallResult;
+    }
+
+    private boolean hasValueForKey(Map<String, String> row, String key) {
+        return row.containsKey(key) && row.get(key) != null && !row.get(key).trim().isEmpty();
+    }
+
+    private boolean isTextPresentWithin(WebElement scopeRoot, String relativeXpath, String expectedText) {
+        try {
+            WebElement element = scopeRoot.findElement(By.xpath(relativeXpath));
+            String actual = element.getText().replaceAll("\\s+", " ").trim();
+            String expected = expectedText.replaceAll("\\s+", " ").trim();
+            return actual.contains(expected);
+        } catch (NoSuchElementException e) {
+            return false;
+        }
+    }
+
 
     public boolean validateDocumentTermsDataInViewAsPDF(String Data) {
         WebElement DocumentTermsData = getDriver().findElement(By.xpath("//*[contains(text(),'" + Data + "')]"));
@@ -3023,7 +3134,6 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
         return tenorRow;
     }
-
     public void editFirstTenorValue(String value) {
         WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
         String tenorInputXpath = "//input[@class='accordion-input']";
@@ -3032,7 +3142,29 @@ public class DocumentCreateNewPageObject extends PageObject {
             List<WebElement> allTenorInputs = getDriver().findElements(By.xpath(tenorInputXpath));
             if (!allTenorInputs.isEmpty()) {
                 WebElement firstTenorInput = allTenorInputs.get(0);
-                withAction().moveToElement(firstTenorInput).click().pause(Duration.ofMillis(200)).sendKeys(Keys.chord(Keys.CONTROL, "a")).sendKeys(Keys.BACK_SPACE).sendKeys(value).pause(Duration.ofMillis(500)).build().perform();
+
+                getJavascriptExecutorFacade().executeScript(
+                        "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",
+                        firstTenorInput
+                );
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+
+                firstTenorInput.click();
+                withAction().pause(Duration.ofMillis(200)).build().perform();
+                getJavascriptExecutorFacade().executeScript(
+                        "var input = arguments[0];" +
+                                "var nativeInputValueSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;" +
+                                "nativeInputValueSetter.call(input, '');" +
+                                "input.dispatchEvent(new Event('input', { bubbles: true }));",
+                        firstTenorInput
+                );
+                withAction().pause(Duration.ofMillis(300)).build().perform();
+                withAction()
+                        .moveToElement(firstTenorInput)
+                        .sendKeys(value)
+                        .pause(Duration.ofMillis(500))
+                        .build()
+                        .perform();
                 log.info("Successfully updated the first Tenor value to: " + value);
             } else {
                 Assert.fail("No Tenor input fields were found on the screen.");
@@ -3042,7 +3174,6 @@ public class DocumentCreateNewPageObject extends PageObject {
             Assert.fail("Could not edit Auth Tenor value.");
         }
     }
-
     public boolean validateAuthScopeDataForNonDeliverableCurrencies(DataTable table) {
         boolean overallResult = true;
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -3655,5 +3786,131 @@ public class DocumentCreateNewPageObject extends PageObject {
         } catch (Exception e) {
             log.info("Pop-up did not appear. Ignoring and proceeding to the next step.");
         }
+    }
+
+    @FindBy(xpath = "//div[contains(@data-testid,'auth-accordion-row-root-')]")
+    private List<WebElementFacade> AuthLineRows;
+
+    public void validateAttributesForAuthLine(String authLineName, DataTable table) {
+        String expectedNormalized = authLineName.replaceAll("\\s+", "").toLowerCase();
+
+        if (!AuthLineRows.isEmpty()) {
+            getJavascriptExecutorFacade().executeScript(
+                    "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", AuthLineRows.get(0));
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+        }
+
+        WebElement matchedRow = null;
+        for (WebElementFacade row : AuthLineRows) {
+            try {
+                WebElement productSpan = row.findElement(By.xpath(".//span[contains(@data-testid,'auth-accordion-product-text-')]"));
+                String actualNormalized = productSpan.getText().replaceAll("\\s+", "").toLowerCase();
+                log.info("Auth Line row found on screen: '{}'", productSpan.getText().trim());
+                if (actualNormalized.equals(expectedNormalized)) {
+                    matchedRow = row;
+                    break;
+                }
+            } catch (NoSuchElementException ignored) { }
+        }
+
+        if (matchedRow == null) {
+            Assert.fail("Could not find Auth Line row matching: '" + authLineName + "'");
+            return;
+        }
+
+        getJavascriptExecutorFacade().executeScript(
+                "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", matchedRow);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        log.info("Parsed {} row(s) from feature table. First row keys: {}", data.size(), data.isEmpty() ? "N/A" : data.get(0).keySet());
+
+        boolean overallResult = true;
+
+        for (int rowIndex = 0; rowIndex < data.size(); rowIndex++) {
+            Map<String, String> row = data.get(rowIndex);
+            try {
+                String columnName = row.getOrDefault("Column Name", "");
+                columnName = (columnName == null) ? "" : columnName.trim();
+
+                if (columnName.isEmpty()) {
+                    log.error("Row {} is missing a 'Column Name' value. Row content: {}", rowIndex, row);
+                    overallResult = false;
+                    continue;
+                }
+
+                String selectedRaw = row.getOrDefault("Selected Attribute", "");
+                selectedRaw = (selectedRaw == null) ? "" : selectedRaw.trim();
+
+                String nonSelectedRaw = row.getOrDefault("Non-Selected Attribute", "");
+                nonSelectedRaw = (nonSelectedRaw == null) ? "" : nonSelectedRaw.trim();
+
+                if (selectedRaw.isEmpty() && nonSelectedRaw.isEmpty()) {
+                    log.info("Skipping column '{}' — no attributes specified.", columnName);
+                    continue;
+                }
+
+                List<WebElement> headings = matchedRow.findElements(By.xpath(
+                        ".//div[contains(@data-testid,'auth-accordion-attribute-field-heading-')][normalize-space(text())='" + columnName + "']"));
+
+                if (headings.isEmpty()) {
+                    log.error("Attribute column '{}' not found for Auth Line '{}'", columnName, authLineName);
+                    overallResult = false;
+                    continue;
+                }
+
+                WebElement heading = headings.get(0);
+                getJavascriptExecutorFacade().executeScript(
+                        "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", heading);
+                withAction().pause(Duration.ofMillis(400)).build().perform();
+
+                WebElement fieldBlock = heading.findElement(By.xpath("./.."));
+                WebElement contentBox = fieldBlock.findElement(By.xpath(".//div[contains(@data-testid,'auth-accordion-attribute-field-content-box-')]"));
+
+                Map<String, Boolean> actualStates = new HashMap<>();
+                List<WebElement> checkboxLabels = contentBox.findElements(By.xpath(".//label[@class='csm_checkbox']"));
+                for (WebElement label : checkboxLabels) {
+                    WebElement input = label.findElement(By.xpath(".//input[@type='checkbox']"));
+                    String attrText = label.getText() == null ? "" : label.getText().trim();
+                    actualStates.put(attrText, input.isSelected());
+                }
+
+                for (String expectedSelected : splitCsv(selectedRaw)) {
+                    Boolean actual = actualStates.get(expectedSelected);
+                    if (actual == null) {
+                        log.error("Attribute '{}' not found under column '{}' for Auth Line '{}'", expectedSelected, columnName, authLineName);
+                        overallResult = false;
+                    } else if (!actual) {
+                        log.error("Expected '{}' to be SELECTED under '{}' but it was NOT.", expectedSelected, columnName);
+                        overallResult = false;
+                    }
+                }
+
+                for (String expectedNonSelected : splitCsv(nonSelectedRaw)) {
+                    Boolean actual = actualStates.get(expectedNonSelected);
+                    if (actual == null) {
+                        log.error("Attribute '{}' not found under column '{}' for Auth Line '{}'", expectedNonSelected, columnName, authLineName);
+                        overallResult = false;
+                    } else if (actual) {
+                        log.error("Expected '{}' to be NOT selected under '{}' but it WAS selected.", expectedNonSelected, columnName);
+                        overallResult = false;
+                    }
+                }
+
+            } catch (Exception e) {
+                log.error("Unexpected error processing row {} ({}): {}", rowIndex, row, e.toString(), e);
+                overallResult = false;
+            }
+        }
+
+        Assert.assertTrue("Attribute validation failed for Auth Line '" + authLineName + "'. See logs above for details.", overallResult);
+    }
+
+    private List<String> splitCsv(String raw) {
+        if (raw == null || raw.trim().isEmpty()) return Collections.emptyList();
+        return Arrays.stream(raw.split(","))
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .collect(Collectors.toList());
     }
 }

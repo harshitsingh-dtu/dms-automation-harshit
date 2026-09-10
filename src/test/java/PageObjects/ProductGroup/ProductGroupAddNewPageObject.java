@@ -530,6 +530,33 @@ public void DeleteLimitLine(DataTable table) {
             getJavascriptExecutorFacade().executeScript("arguments[0].click();", AuthScope_ExpandAll_Link);
         }
     }
+    public void clickAuthScopeExpandAllIfVisible() {
+        try {
+            boolean isPresent = AuthScope_ExpandAll_Link
+                    .withTimeoutOf(Duration.ofSeconds(3))
+                    .isCurrentlyVisible();
+
+            if (!isPresent) {
+                log.info("'Expand all' link not visible — skipping expand step, continuing.");
+                return;
+            }
+
+            getJavascriptExecutorFacade().executeScript(
+                    "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", AuthScope_ExpandAll_Link
+            );
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            try {
+                AuthScope_ExpandAll_Link.waitUntilClickable().click();
+            } catch (Exception e) {
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", AuthScope_ExpandAll_Link);
+            }
+            log.info("'Expand all' link was visible and clicked.");
+
+        } catch (Exception e) {
+            log.info("'Expand all' link not found — skipping expand step, continuing. (" + e.getMessage() + ")");
+        }
+    }
+
     public void addProductGroupIntoAuthScope(DataTable table) {
         String productGroupName = table.asMaps(String.class, String.class).get(0).get("product group");
 

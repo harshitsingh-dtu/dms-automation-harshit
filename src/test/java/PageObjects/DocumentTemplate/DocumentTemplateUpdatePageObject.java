@@ -38,7 +38,7 @@ public class DocumentTemplateUpdatePageObject extends PageObject {
     private WebElementFacade approvalWorkflow_btn;
     @FindBy(xpath = "//button[text()=\"Enforcement rules\"]")
     private WebElementFacade enforcementRules_btn;
-    @FindBy(xpath = "//button[text()=\"Document terms\"]")
+    @FindBy(xpath = "//button[translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='document terms']")
     private WebElementFacade DocumentTerm_btn;
     @FindBy(xpath = "//*[contains(text(),'For new document')]")
     private WebElementFacade fornewdocument_txt;

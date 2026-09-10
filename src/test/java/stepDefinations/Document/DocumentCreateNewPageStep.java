@@ -1280,6 +1280,10 @@ public class DocumentCreateNewPageStep extends PageObject {
 
         Assert.assertTrue(documentCreateNewPageObject.validateAuthScopeData(table));
     }
+    @When("User validates Auth Scope Data on Preview of Document")
+    public void user_validates_Auth_Scope_Data_on_Preview_of_Document(DataTable table) {
+        Assert.assertTrue(documentCreateNewPageObject.validateAuthScopeDataInPreview(table));
+    }
     @When("User validates the BullionTrade in Preview in DF")
     public void BullionTradeInPDF_DF() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
@@ -1879,6 +1883,11 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.getLimitLineEditIcon().waitUntilVisible();
         documentCreateNewPageObject.getLimitLineEditIcon().click();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+
+    @Then("User validates the following attributes for Auth Line {string}")
+    public void user_validates_the_following_attributes_for_Auth_Line(String authLineName, DataTable table) {
+        documentCreateNewPageObject.validateAttributesForAuthLine(authLineName, table);
     }
 
 }

@@ -158,7 +158,8 @@ Feature: Workflow for DN/DF Amendment Documents
       |OSTTRA INDIA SERVICES PRIVATE LIMITED|
       And User will click on submit
       Then User clicks on Auth Scope Tab
-    And User deletes the auth Lines
+      Then Clicks on DF Auth scope Expand All button if Expand is visible
+      And User deletes the auth Lines
       | Asset Class | Product Family  | Product                 |
       | FX          | Exotic Options  | Asian                   |
     And User clicks on Preview & Submit tab
@@ -181,12 +182,45 @@ Feature: Workflow for DN/DF Amendment Documents
       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User will click on Submit Button
     And User clicks on Auth Scope Tab
+    Then Clicks on DF Auth scope Expand All button if Expand is visible
     And User will edit Auth Tenor value on DF
       | 80         |
     Then User clicks on Next button
     And User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
-    Then User verifies scope change preview page details
+    Then User waits for 3 seconds
+    And user will select Column Values on Document Framework screen
+      |Column Name       |value                                                                        |
+      |PB Name           |OSTTRA INDIA SERVICES PRIVATE LIMITED                                        |
+      |EB Name           |AGESA LIFE AND RETIREMENT INC. PARTICIPATION STOCK RETIREMENT INVESTMENT FUND|
+      |Lifecycle status  |Approved                                                                     |
+    And User clicks on Preview of Document
+    And User validates Auth Scope Data on Preview of Document
+      | Product                      | Currencies Deliverable      | Currencies Non-Deliverable | Tenor            |
+      | FX Volatility Variance Swap  | AED, CLF, COP, CRC, ISK      | CLF, COP, CRC, ISK          | 80 Business Days |
+    And User clicks on close button
+    And User clicks on edit icon
+    And User will select acting as for edit document
+      |acting as|
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+    And User will click on Submit Button
+    And User clicks on Auth Scope Tab
+    Then Clicks on DF Auth scope Expand All button if Expand is visible
+    And User will edit Auth Tenor value on DF
+      | 100         |
+    Then User clicks on Next button
+    And User clicks on Preview & Submit tab
+    Then User Final Preview & Submit the Document
+    Then User waits for 3 seconds
+    And user will select Column Values on Document Framework screen
+      |Column Name       |value                                                                        |
+      |PB Name           |OSTTRA INDIA SERVICES PRIVATE LIMITED                                        |
+      |EB Name           |AGESA LIFE AND RETIREMENT INC. PARTICIPATION STOCK RETIREMENT INVESTMENT FUND|
+      |Lifecycle status  |Approved                                                                     |
+    And User clicks on Preview of Document
+    And User validates Auth Scope Data on Preview of Document
+      | Product                      | Currencies Deliverable      | Currencies Non-Deliverable | Tenor            |
+      | FX Volatility Variance Swap  | AED, CLF, COP, CRC, ISK      | CLF, COP, CRC, ISK          | 100 Business Days |
 
     @TC-7658
   Scenario: User gets prompt before document approval on DN amendment when CreditLink Service is enable

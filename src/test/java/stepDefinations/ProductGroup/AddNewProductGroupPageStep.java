@@ -242,6 +242,12 @@ public class AddNewProductGroupPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         productGroupAddNewPageObject.clickAuthScopeExpandAll();
     }
+    @Then("Clicks on DF Auth scope Expand All button if Expand is visible")
+    public void clicks_on_DF_Auth_scope_Expand_All_button_if_visible() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        productGroupAddNewPageObject.clickAuthScopeExpandAllIfVisible();
+    }
+
     @Then("User adds product group into Auth Scope")
     public void user_adds_product_group_into_auth_scope(DataTable table) {
         productGroupAddNewPageObject.addProductGroupIntoAuthScope(table);
