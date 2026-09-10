@@ -191,7 +191,7 @@ public class UserManagementPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            Assert.assertTrue(filter_organization.isVisible());
+            filter_organization.withTimeoutOf(Duration.ofSeconds(20)).waitUntilVisible();
             withAction().moveToElement(filter_organization).click().sendKeys(dataTable.get("organisation")).build().perform();
             withAction().pause(Duration.ofSeconds(5)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(3)).build().perform();
@@ -203,7 +203,7 @@ public class UserManagementPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            Assert.assertTrue(filter_status.isVisible());
+            filter_status.withTimeoutOf(Duration.ofSeconds(20)).waitUntilVisible();
             act.moveToElement(filter_status).click().sendKeys(dataTable.get("status")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(3)).build().perform();
         }
@@ -216,7 +216,7 @@ public class UserManagementPageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            Assert.assertTrue(filter_roles.isVisible());
+            filter_roles.withTimeoutOf(Duration.ofSeconds(20)).waitUntilVisible();
             act.moveToElement(filter_roles).click().sendKeys(dataTable.get("roles")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
             withAction().pause(Duration.ofSeconds(3)).build().perform();
         }

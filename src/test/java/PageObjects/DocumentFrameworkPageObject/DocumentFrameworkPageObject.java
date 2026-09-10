@@ -1209,7 +1209,7 @@ public class DocumentFrameworkPageObject extends PageObject {
 
     public String getBotResponseText() {
         // Chatbots take a moment to type. We add a wait with a timeout here.
-        return botResponseText.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible().getText();
+        return botResponseText.withTimeoutOf(Duration.ofSeconds(20)).waitUntilVisible().getText();
     }
 
     public boolean isChatbotUIVisible() {

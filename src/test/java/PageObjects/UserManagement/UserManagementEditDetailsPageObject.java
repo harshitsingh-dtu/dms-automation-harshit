@@ -35,6 +35,12 @@ public class UserManagementEditDetailsPageObject extends PageObject {
     @FindBy(xpath ="//tr[1]/td[6]/button[1]")
     private WebElementFacade editDetails_btn;
 
+    @FindBy(xpath="//div[@class='search-add-container ']//input")
+    private WebElementFacade search_added_Users_listing;
+
+    @FindBy(xpath="//tr//td//button[text()='Update']")
+    private WebElementFacade editDetails_btn_listing;
+
     @FindBy(xpath ="//div[text()=\"Select LEIs\"]")
     private WebElementFacade search_LEI;
 
@@ -160,11 +166,10 @@ public class UserManagementEditDetailsPageObject extends PageObject {
 
     public void typerolemappingnew(DataTable rolemapping) {
         List<Map<String, String>> data = rolemapping.asMaps(String.class, String.class);
-        UserManagementPageObject userMgmt = new UserManagementPageObject();
-        userMgmt.setDriver(getDriver());
 
         try {
-            String userEmail = "automation.user3@yopmail.com";
+            String userEmail = emailValue.waitUntilVisible().getText().trim();
+            log.info("Dynamically captured user email: {}", userEmail);
 
             for (Map<String, String> row : data) {
                 String roleData = row.get("role mapping");
@@ -183,19 +188,18 @@ public class UserManagementEditDetailsPageObject extends PageObject {
                     submit_btn.withTimeoutOf(Duration.ofSeconds(10)).waitUntilEnabled();
 
                     log.info("Step 3: Clicking Submit to persist removal and reset state.");
-                    submit_btn.click();
+                    clickSubmit_btn();
 
                     log.info("Step 4: Waiting for redirection to Listing Screen...");
-                    userMgmt.getSearch_added_Users().withTimeoutOf(Duration.ofSeconds(20)).waitUntilPresent();
-                    withAction().pause(Duration.ofSeconds(3)).build().perform();
+                    search_added_Users_listing.withTimeoutOf(Duration.ofSeconds(20)).waitUntilVisible().waitUntilEnabled();
 
                     log.info("Step 5: Re-searching for user '{}' on listing screen.", userEmail);
-                    userMgmt.getSearch_added_Users().clear();
-                    userMgmt.getSearch_added_Users().sendKeys(userEmail, Keys.RETURN);
-                    withAction().pause(Duration.ofSeconds(5)).build().perform();
+                    search_added_Users_listing.clear();
+                    search_added_Users_listing.sendKeys(userEmail, Keys.RETURN);
 
                     log.info("Step 6: Re-entering edit mode.");
-                    userMgmt.clickEditDeatils_btn();
+                    WebElementFacade dynamicEditBtn = find(By.xpath("//tr[td[contains(., '" + userEmail + "')]]//button[text()='Update']"));
+                    dynamicEditBtn.withTimeoutOf(Duration.ofSeconds(15)).waitUntilClickable().click();
                     roleMapping.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible().waitUntilClickable();
                 }
 

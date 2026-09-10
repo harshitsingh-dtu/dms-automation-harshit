@@ -140,7 +140,7 @@ Scenario: Validate if restriction is created and in Draft state then the in app 
       Given User is on Document Framework Page
       And user will select Column Values on Document Framework screen
         |Column Name   |value                |
-        |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
+        |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED   |
         |EB Name       |3243575 CANADA INC.  |
     And user selects the lifecycle status filter value for DF
       |lifeCycle status|
