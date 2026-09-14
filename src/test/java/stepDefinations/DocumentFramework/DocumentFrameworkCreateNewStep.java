@@ -212,11 +212,11 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
             // Locate the toast body, wait natively for it to be visible, and retrieve its text
             WebElementFacade toast = $(By.xpath("//div[contains(@class, 'Toastify__toast-body')]"));
             toast.waitUntilVisible();
-            String Actualmessgae = toast.getText().trim();
+            String Actualmessage = toast.getText().trim();
             
             // Compare the actual and expected message case-insensitively to bridge lowercase React vs Title-case feature file expectations
-            Assert.assertTrue("Toast message mismatch! Expected: [" + expectedMessage + "] but got Actual: [" + Actualmessgae + "]", 
-                Actualmessgae.equalsIgnoreCase(expectedMessage));
+            Assert.assertTrue("Toast message mismatch! Expected: [" + expectedMessage + "] but got Actual: [" + Actualmessage + "]",
+                    Actualmessage.equalsIgnoreCase(expectedMessage));
             log.info("Successfully validated toast message: " + expectedMessage);
 
         } catch (Exception e) {

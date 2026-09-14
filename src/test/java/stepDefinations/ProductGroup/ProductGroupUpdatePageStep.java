@@ -42,6 +42,10 @@ public class ProductGroupUpdatePageStep extends PageObject {
         productGroupUpdatePageObject.submit_btn();
     }
 
+    @Then("^Clicks on (.*) ProductExpand button$")
+    public void clicks_on_productexpand_button(String productName) {
+        productGroupUpdatePageObject.productexpand_btn(productName);
+    }
     @Then("^Clicks on ExpandAll button$")
     public void clicks_on_expandAll_button() {
         productGroupUpdatePageObject.expandAll_btn();
