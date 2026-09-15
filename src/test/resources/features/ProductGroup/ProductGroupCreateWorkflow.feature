@@ -62,6 +62,7 @@ Feature: Workflow for Creating New Product Group
       | Product group |
       | Automation_03 |
     Then User Click on Update button
+    And Clicks on ExpandAll button
     Then User Click on ProductLine delete button
     Then Autline Validation on LastLine Deletion
     Then User clicks on Cancel button
@@ -80,11 +81,13 @@ Feature: Workflow for Creating New Product Group
       | <productGroupName> | Osttra            | FX          | Cash           | Future          |
       | <productGroupName> | Osttra            | FX          | Cash           | Spot            |
     And Click on Submit and verifies the Product Group notification pop up
+    Then User waits for 3 seconds
     And verifies the Product Group
       Then User clicks on search for the product group to update
       | Product group      |
       | <productGroupName> |
     Then User Click on Update button
+    And Clicks on ExpandAll button
     Then User Click on ProductLine delete button
     Then Clicks on Submit Button
     Then User validates the message
@@ -147,6 +150,7 @@ Feature: Workflow for Creating New Product Group
       | Product group      |
       | <productGroupName> |
     Then User Click on Update button
+    And Clicks on ExpandAll button
     Then Copy the existing line
     Then User click on submit button
     Then User validates the Document approved message
@@ -194,6 +198,7 @@ Feature: Workflow for Creating New Product Group
       | Product Group Name | Organisation Name | Asset Class | Product Family | Product |
       | <productGroupName> | All               | FX          | Cash           | Spot    |
       | <productGroupName> | All               | FX          | Cash           | Future  |
+    And Clicks on FX Cash ProductExpand button
     And Clicks on ExpandAll button
     And User validates product lines are expanded
       | Product |
@@ -205,6 +210,7 @@ Feature: Workflow for Creating New Product Group
     Examples:
       | productGroupName |
       | Automation_10    |
+
   Scenario Outline:Validate Uniqueness in Product Group Name
     Given User is on the Dashboard page and navigate to Product Group
     Then User deletes the following Product group if it exists

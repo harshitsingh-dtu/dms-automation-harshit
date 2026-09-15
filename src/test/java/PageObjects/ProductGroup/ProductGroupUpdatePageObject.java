@@ -8,6 +8,7 @@ import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
+import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
@@ -38,8 +39,9 @@ public class ProductGroupUpdatePageObject extends PageObject {
     private WebElementFacade AddProductLine_btn;
     @FindBy(xpath = "//button[text()='Submit']")
     private WebElementFacade Submit_btn;
-    @FindBy(xpath = "//*[text()='Expand all']")
+    @FindBy(xpath = "//*[text()='Expand All']")
     private WebElementFacade ExpandAll_btn;
+
     @FindBy(xpath = "//*[text()='Collapse All']")
     private WebElementFacade CollapseAll_btn;
     @FindBy(xpath = "//img[@title='Delete']")//img[@alt='Delete']
@@ -165,11 +167,25 @@ public class ProductGroupUpdatePageObject extends PageObject {
     }
     public void submit_btn(){
         Submit_btn.waitUntilClickable().click();
+
     }
     public void expandAll_btn(){
         ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
         act.pause(Duration.ofMillis(200)).build().perform();
         ExpandAll_btn.waitUntilClickable().click();
+    }
+
+    public void productexpand_btn(String productName){
+        try {
+            String xpath = "//*[@id='group-accordion-arrow-" + productName + "' or @class='group-accordion-arrow-" + productName + "' or @data-testid='group-accordion-arrow-" + productName + "' or contains(@id, 'group-accordion-arrow-" + productName + "') or contains(@class, 'group-accordion-arrow-" + productName + "')]";
+            WebElementFacade element = $(By.xpath(xpath));
+            ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
+            act.pause(Duration.ofMillis(200)).build().perform();
+            element.waitUntilClickable().click();
+        } catch (Exception e) {
+            log.error("Unable to click ProductExpand button for " + productName + " --> " + e);
+            Assert.fail();
+        }
     }
     public void warningText(){
         act.pause(Duration.ofMillis(200)).build().perform();
