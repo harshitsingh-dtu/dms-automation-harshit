@@ -270,10 +270,24 @@ public String validateSelectAllProduct() {
         SelectProductFamily.waitUntilPresent().click();
         for (String value : splitArray) {
             String trimmedValue = value.trim();
-            WebElement eachValueElement = getDriver().findElement(By.xpath("//*[contains(text(),'" + trimmedValue + "')]"));
+            String dropdownOptionXPath = "//div[@role='presentation']//*[normalize-space(text())='" + trimmedValue + "']";
+            WebElementFacade eachValueElement = find(By.xpath(dropdownOptionXPath));
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", eachValueElement);
-            act.moveToElement(eachValueElement).click().pause(Duration.ofSeconds(3)).build().perform();}
 
+            try {
+                eachValueElement.waitUntilClickable().click();
+            } catch (Exception e) {
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", eachValueElement);
+            }
+
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }
+        try {
+            SelectProductFamily.sendKeys(Keys.ESCAPE);
+        } catch (Exception e) {
+            withAction().sendKeys(Keys.ESCAPE).build().perform();
+        }
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
 
     public void clickAddNewProductGroup_AddProduct(DataTable table) {

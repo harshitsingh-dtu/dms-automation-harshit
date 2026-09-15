@@ -6,18 +6,18 @@ Feature: No-change versioning and approval bypass rules for DN and 4-Ways agreem
    Given User resets DF document
      | docTypeId | 7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
      | pbLeiId   |254900SLCV8KI86BHL86                  |
-     | ebLeiId   |2549009X2AG1P20YAJ63                  |
+     | ebLeiId   |5299000CMRQLOD3YA377                  |
    Given User is on Document Framework Page
    Then User creates a document framework through API
      |Payload path|
-     |src/test/java/resources/DF_Creation_03.json|
+     |src/test/java/resources/DF_Creation_09.json|
    Then User adds immediate enforcement rules via API for DN Document or Document Framework
    Then User adds General Terms via API for DN Document Framework
    Then User adds LimitScope via API for Document or Document Framework
    And user will select Column Values on Document Framework screen
      |Column Name         |value             |
      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED       |
-     |EB Name             |Axos Bank                                   |
+     |EB Name             |Lusa - Portuguese News Agency SA            |
      |Lifecycle status    |Draft                                       |
    Then User clicks on edit icon
    Then User clicks on Next button
@@ -52,7 +52,7 @@ Feature: No-change versioning and approval bypass rules for DN and 4-Ways agreem
     And user will select Column Values on Document Framework screen
       |Column Name         |value                                           |
       |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED           |
-      |EB Name             |Axos Bank                                       |
+      |EB Name             |Lusa - Portuguese News Agency SA                |
       |Lifecycle status    |Approved                                        |
     Then User clicks on edit icon
     And User will select acting as LEIs for edit
@@ -71,7 +71,7 @@ Feature: No-change versioning and approval bypass rules for DN and 4-Ways agreem
     Given User resets DN document
     |docTypeId    | 2bf00cd5-9056-41a1-a44d-5eb7a555010d |
     | pbLeiId     | 254900SLCV8KI86BHL86                 |
-    | ebLeiId     | 2549009X2AG1P20YAJ63                 |
+    | ebLeiId     | 5299000CMRQLOD3YA377                 |
     | clientLeiId | 549300ZLVED0VPNQPO73                 |
     Given User will go to Document screen
     Then User clicks on Create New Document
@@ -80,7 +80,7 @@ Feature: No-change versioning and approval bypass rules for DN and 4-Ways agreem
       | DN            | PB        |
     And User select the LEIs
       |Prime Broker 1   |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB 1             |Axos Bank                             |
+      |EB 1             |Lusa - Portuguese News Agency SA      |
       |Client 1         |3G Fund, L.P.                         |
     Then User clicks on Next button
     Then User clicks on Auth Scope Tab
@@ -123,7 +123,7 @@ Feature: No-change versioning and approval bypass rules for DN and 4-Ways agreem
     And user will select Column Values on Document listing screen
       |Column Name                    |value                                 |
       |PB-1 Legal Entity Name         |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB-1 Legal Entity Name         |Axos Bank                             |
+      |EB-1 Legal Entity Name         |Lusa - Portuguese News Agency SA      |
       |Client-1 Legal Entity Name     |3G Fund, L.P.                         |
       |Document Status                |In-Approval                           |
     Then User clicks on edit icon
@@ -148,7 +148,7 @@ Feature: No-change versioning and approval bypass rules for DN and 4-Ways agreem
     And user will select Column Values on Document listing screen
       |Column Name                    |value                                 |
       |PB-1 Legal Entity Name         |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB-1 Legal Entity Name         |Axos Bank                             |
+      |EB-1 Legal Entity Name         |Lusa - Portuguese News Agency SA      |
       |Client-1 Legal Entity Name     |3G Fund, L.P.                         |
     Then User deletes the document if it exists
     Then User clicks on edit icon
@@ -175,7 +175,7 @@ Feature: No-change versioning and approval bypass rules for DN and 4-Ways agreem
     And user will select Column Values on Document listing screen
       |Column Name                    |value                                 |
       |PB-1 Legal Entity Name         |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB-1 Legal Entity Name         |Axos Bank                             |
+      |EB-1 Legal Entity Name         |Lusa - Portuguese News Agency SA      |
       |Client-1 Legal Entity Name     |3G Fund, L.P.                         |
     Then User deletes the document if it exists
     Then User clicks on edit icon

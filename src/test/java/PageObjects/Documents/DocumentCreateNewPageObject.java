@@ -3148,6 +3148,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
         return tenorRow;
     }
+
     public void editFirstTenorValue(String value) {
         WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
         String tenorInputXpath = "//input[@class='accordion-input']";
@@ -3188,6 +3189,7 @@ public class DocumentCreateNewPageObject extends PageObject {
             Assert.fail("Could not edit Auth Tenor value.");
         }
     }
+
     public boolean validateAuthScopeDataForNonDeliverableCurrencies(DataTable table) {
         boolean overallResult = true;
         List<Map<String, String>> data = table.asMaps(String.class, String.class);

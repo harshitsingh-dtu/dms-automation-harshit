@@ -243,4 +243,38 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
     public void user_edits_the_currencies_for_the_auth_line(DataTable dataTable) {
         currencygroupUpdatePageObject.editCurrenciesForAuthLine(dataTable);
     }
+    @When("^User will click on 'Select All' Checkbox for currency selection$")
+    public void user_will_click_on_select_all_checkbox_for_currency_selection() {
+        currencygroupUpdatePageObject.clickSelectAllCheckbox();
+    }
+    @When("^User clears the currency search bar$")
+    public void user_clear_currency_searchbar() {
+        net.serenitybdd.core.pages.WebElementFacade searchInput = currencygroupUpdatePageObject.getSearchSelectCurrency();
+        searchInput.waitUntilVisible();
+        searchInput.click();
+        searchInput.sendKeys(org.openqa.selenium.Keys.chord(org.openqa.selenium.Keys.CONTROL, "a"), org.openqa.selenium.Keys.BACK_SPACE);
+        try {
+            getJavascriptExecutorFacade().executeScript(
+                "var input = arguments[0];" +
+                "var nativeInputValueSetter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;" +
+                "if (nativeInputValueSetter) { nativeInputValueSetter.call(input, ''); }" +
+                "var ev = new Event('input', { bubbles: true });" +
+                "input.dispatchEvent(ev);" +
+                "var changeEv = new Event('change', { bubbles: true });" +
+                "input.dispatchEvent(changeEv);",
+                searchInput
+            );
+        } catch (Exception e) {
+            // Fallback
+        }
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+    @When("^User will click on All currency permitted checkbox$")
+    public void user_will_click_on_all_currency_permitted_checkbox() {
+        currencygroupUpdatePageObject.clickAllCurrencyPermittedCheckbox();
+    }
+    @Then("^User validates the text \"([^\"]*)\" is displayed$")
+    public void user_validates_the_text_is_displayed(String expectedText) {
+        currencygroupUpdatePageObject.validateTextDisplayed(expectedText);
+    }
 }

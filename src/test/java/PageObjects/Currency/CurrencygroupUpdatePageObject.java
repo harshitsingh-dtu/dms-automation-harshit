@@ -92,6 +92,10 @@ public class CurrencygroupUpdatePageObject extends PageObject {
     private WebElementFacade nonDeliverableAccordion;
     @FindBy(xpath = "//button[text()='Currencies-pair']")
     private WebElementFacade CurrencyGroupPairTab;
+    @FindBy(xpath = "//*[normalize-space(text())='Select All' or normalize-space(text())='Select all']//ancestor::label//input")
+    private List<WebElementFacade> selectAllCheckboxes;
+    @FindBy(xpath = "(//*[normalize-space(text())='All CCY Permitted']/preceding-sibling::span//div//span)[1]")
+    private WebElementFacade allCurrencyPermittedCheckbox;
 
 
     public void checkifsearchcurrency(List<String > currency){
@@ -614,5 +618,62 @@ public void selectAndValidateCurrencies(List<String> currencyList) {
             }
         }
     }
+    public void clickSelectAllCheckbox() {
+        log.info("Clicking on all 'Select All' checkboxes for currency selection");
 
+        if (selectAllCheckboxes.isEmpty()) {
+            Assert.fail("No 'Select All' checkboxes were found on the screen.");
+        }
+        int count = 0;
+        for (WebElementFacade checkbox : selectAllCheckboxes) {
+            if (checkbox.isPresent()) {
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", checkbox);
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+                try {
+                    checkbox.waitUntilClickable().click();
+                } catch (Exception e) {
+                    getJavascriptExecutorFacade().executeScript("arguments[0].click();", checkbox);
+                }
+                count++;
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+            }
+        }
+
+        log.info("Successfully clicked on " + count + " 'Select All' checkbox(es)");
+    }
+
+    public void clickAllCurrencyPermittedCheckbox() {
+        log.info("Clicking on 'All currency permitted' checkbox");
+        allCurrencyPermittedCheckbox.waitUntilPresent();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", allCurrencyPermittedCheckbox);
+        withAction().pause(Duration.ofMillis(500)).build().perform();
+
+        try {
+            allCurrencyPermittedCheckbox.waitUntilClickable().click();
+        } catch (Exception e) {
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", allCurrencyPermittedCheckbox);
+        }
+
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        log.info("Successfully clicked on 'All currency permitted' checkbox");
+    }
+
+    public void validateTextDisplayed(String expectedText) {
+        log.info("Validating if text is displayed: " + expectedText);
+        String xpath = "//*[normalize-space(.)='" + expectedText + "' and not(*[normalize-space(.)='" + expectedText + "'])]";
+
+        try {
+            WebElementFacade textElement = find(By.xpath(xpath));
+            textElement.waitUntilVisible();
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", textElement);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+
+            Assert.assertTrue("Text '" + expectedText + "' is present in DOM but not visible on the UI", textElement.isCurrentlyVisible());
+            log.info("Successfully validated that the text '" + expectedText + "' is displayed.");
+
+        } catch (Exception e) {
+            log.error("Failed to find text: '" + expectedText + "' on the screen. It might be missing or hidden.");
+            Assert.fail("The expected text '" + expectedText + "' was not found on the screen.");
+        }
+    }
 }
