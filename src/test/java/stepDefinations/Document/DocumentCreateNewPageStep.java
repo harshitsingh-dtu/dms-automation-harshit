@@ -1785,6 +1785,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User click on save tenor button")
     public void user_click_save_tenor_button() {
+        documentCreateNewPageObject.startContinuousToastInterceptor();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         documentCreateNewPageObject.getSaveTenor().click();
     }

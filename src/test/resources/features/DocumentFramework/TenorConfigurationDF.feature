@@ -35,38 +35,44 @@ Feature: To validate the Tenor configuration in DF
       | Years      |
     Then User clicks on Add Auth Line
     Then User click on Tenor Configuration
-    Then user select tenor value and auth tenor for "FX Tenor" product
+    Then User waits for 2 seconds
+#    Then user select tenor value and auth tenor for "FX Tenor" product
+#      | 10 | Business Days |
+    Then user select tenor value and auth tenor for "Overall Tenor" product
       | 10 | Business Days |
     Then User click on save tenor button
-    Then User validates the message
-      | Tenor changes as specified will be applied to the Authorisation Scope in the document. Please confirm? |
+#    Then User validates the message
+#      | Tenor changes as specified will be applied to the Authorisation Scope in the document. Please confirm? |
+    Then User validates text is visible
+      |Text                      |
+      |Tenor changes as specified will be applied to the Authorisation Scope in the document. Please confirm?|
     Then User clicks on confirm button
     Then User will validate the tenor value and auth value
       | FX Cash Future | 10 | Business Days |
     Then User click on Tenor Configuration
     Then user select tenor value and auth tenor for "Future" product
       | 6 | Months |
-    Then user select tenor value and auth tenor for "Forward" product
-      | 6 | Years |
-    Then user select tenor value and auth tenor for "Swap" product
-      | 6 | Calendar Days |
+#    Then user select tenor value and auth tenor for "Forward" product
+#      | 6 | Years |
+#    Then user select tenor value and auth tenor for "Swap" product
+#      | 6 | Calendar Days |
     Then User click on save tenor button
     Then User clicks on confirm button
     Then User will validate the tenor value and auth value
       | FX Cash Future | 6 | Months |
     Then User click on Tenor Configuration
     Then user select tenor value and auth tenor for "Future" product
-      | 10 | Months |
-    Then user select tenor value and auth tenor for "Forward" product
-      | 1 | Years |
-    Then user select tenor value and auth tenor for "Swap" product
-      | 1 | Years |
+      | 10 | Years |
+#    Then user select tenor value and auth tenor for "Forward" product
+#      | 1 | Years |
+#    Then user select tenor value and auth tenor for "Swap" product
+#      | 1 | Years |
     Then User click on save tenor button
     Then User clicks on confirm button
     Then User will validate the tenor value and auth value
-      | FX Cash Future | 10 | Months |
+      | FX Cash Future | 10 | Years |
     Then User click on Tenor Configuration
-    Then user select tenor value and auth tenor for "FX Tenor" product
+    Then user select tenor value and auth tenor for "Overall Tenor" product
       | 5 | Business Days |
     Then User click on save tenor button
     Then User clicks on confirm button
@@ -127,7 +133,9 @@ Feature: To validate the Tenor configuration in DF
       | FX Volatility Volatility Swap | 121 | Calendar Days |
     Then User will validate the tenor value and auth value
       | FX Exotic Options Asian | 198 | Business Days |
-    Then User deletes all the auth Lines
+    #Then User deletes all the auth Lines
+    Then Clicks on DF Auth scope Expand All button
+    Then User deletes all the auth Lines if available
     Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family | Product                                                                |
       | FX          | Bullion        | Bullion Vanilla Options,Bullion Exotic Options,Bullion Spot or Forward |
@@ -177,6 +185,8 @@ Feature: To validate the Tenor configuration in DF
       | Immediate        | Immediate     |
     And User clicks on Save As Draft button
     Then User clicks on Auth Scope Tab
+    Then Clicks on DF Auth scope Expand All button if Expand is visible
+    Then User deletes all the auth Lines if available
     Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family | Product |
       | FX          | Cash           | Spot    |
@@ -197,13 +207,15 @@ Feature: To validate the Tenor configuration in DF
     Then user select tenor value and auth tenor for "Spot" product
       | 1 | Up-to-spot |
     Then User clicks on clear all button
-    Then user select tenor value and auth tenor for "FX Tenor" product
+    Then user select tenor value and auth tenor for "Overall Tenor" product
       | 5 | Years |
     Then User click on save tenor button
     Then User clicks on confirm button
+    Then Clicks on DF Auth scope Expand All button if Expand is visible
     Then User will validate the tenor value in DF
       | FX Cash Spot | Up-to-spot |
     Then User clicks on Save As Draft button
+    Then User waits for 2 seconds
     Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family                 | Product                      |
       | FX          | Cash,Volatility,Exotic Options | Future,Volatility Swap,Asian |

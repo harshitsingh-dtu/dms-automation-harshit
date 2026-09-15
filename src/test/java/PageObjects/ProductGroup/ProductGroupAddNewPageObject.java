@@ -267,20 +267,33 @@ public String validateSelectAllProduct() {
         Map<String, String> map_dataTable = data.get(0);
         String productFamilyValues = map_dataTable.get("Product Family");
         String[] splitArray = productFamilyValues.split(",");
-        SelectProductFamily.waitUntilPresent().click();
+        SelectProductFamily.waitUntilPresent().waitUntilClickable().click();
+        withAction().pause(Duration.ofMillis(500)).build().perform();
+        String listboxId = SelectProductFamily.getAttribute("aria-controls");
+        if (listboxId == null || listboxId.isEmpty()) {
+            Assert.fail("Product Family dropdown did not open (no aria-controls on the input). Cannot select options.");
+        }
+
         for (String value : splitArray) {
             String trimmedValue = value.trim();
-            String dropdownOptionXPath = "//div[@role='presentation']//*[normalize-space(text())='" + trimmedValue + "']";
-            WebElementFacade eachValueElement = find(By.xpath(dropdownOptionXPath));
-            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", eachValueElement);
+            String optionXpath = "//*[@id='" + listboxId + "']//li[@role='option']" +
+                    "[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + trimmedValue.toLowerCase() + "']";
+
+            WebElement eachValueElement = getDriver().findElement(By.xpath(optionXpath));
+            getJavascriptExecutorFacade().executeScript(
+                    "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", eachValueElement
+            );
+            withAction().pause(Duration.ofMillis(300)).build().perform();
 
             try {
-                eachValueElement.waitUntilClickable().click();
-            } catch (Exception e) {
-                getJavascriptExecutorFacade().executeScript("arguments[0].click();", eachValueElement);
+                WebElement checkbox = eachValueElement.findElement(By.xpath(".//input[@type='checkbox']"));
+                if (!checkbox.isSelected()) {
+                    eachValueElement.click();
+                }
+            } catch (NoSuchElementException e) {
+                eachValueElement.click();
             }
-
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().pause(Duration.ofMillis(500)).build().perform();
         }
         try {
             SelectProductFamily.sendKeys(Keys.ESCAPE);

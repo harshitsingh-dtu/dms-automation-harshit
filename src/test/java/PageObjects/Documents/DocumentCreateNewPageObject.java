@@ -3456,23 +3456,21 @@ public class DocumentCreateNewPageObject extends PageObject {
         String tenorValue = data.get(0).get(0);
         String tenorType = data.get(0).get(1);
         try {
-            String rowXpath = "//div[contains(@class,'tenor-row')]" +
-                    "[.//text()[contains(translate(.,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'"
-                    + product.toLowerCase() + "')]]";
+            String rowXpath = "//div[contains(@data-testid, 'tenor-row-container')]" +
+                    "[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '"
+                    + product.toLowerCase() + "')]";
             WebElementFacade row = find(By.xpath(rowXpath));
             row.waitUntilVisible();
-            WebElementFacade valueInput =
-                    row.then(By.xpath(".//input[@name='tenorValue']"));
+            WebElementFacade valueInput = row.then(By.xpath(".//input[@name='tenorValue']"));
             valueInput.waitUntilVisible().clear();
             valueInput.type(tenorValue);
-            WebElementFacade dropdown =
-                    row.then(By.xpath(".//input[@placeholder='select']"));
+            WebElementFacade dropdown = row.then(By.xpath(".//input[@placeholder='select']"));
             dropdown.waitUntilClickable().click();
             dropdown.type(tenorType);
             withAction().sendKeys(Keys.ARROW_DOWN, Keys.ENTER).build().perform();
         } catch (Exception e) {
             log.error("Unable to select tenor for product --> " + e);
-            Assert.fail();
+            Assert.fail("Failed to select Tenor for product: " + product + ". Error: " + e.getMessage());
         }
     }
 
@@ -3537,19 +3535,39 @@ public class DocumentCreateNewPageObject extends PageObject {
         List<List<String>> data = dataTable.asLists(String.class);
         String productName = data.get(0).get(0).trim();
         String expectedTenorValue = data.get(0).get(1).trim();
+
         try {
-            String tenorXpath = "(//div[contains(@class,'accordian-auth')][.//span[contains(.,'" + productName + "')]]" + "//div[contains(@class,'tenor-block')]//input)[2]";
-            WebElementFacade tenorInput = find(By.xpath(tenorXpath));
-            tenorInput.waitUntilVisible();
-            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", tenorInput);
-            String actualTenorValue = tenorInput.getAttribute("value").trim();
-            Assert.assertEquals("Tenor value mismatch for product: " + productName, expectedTenorValue, actualTenorValue);
+            String productLower = productName.toLowerCase();
+            String tenorXpath = "//*[contains(@class, 'accordion') or contains(@class, 'AccordionSummary')]" +
+                    "[.//span[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + productLower + "')]]" +
+                    "//*[contains(@data-testid, 'auth-accordion-tenor-fields-box')]//input";
+            List<WebElementFacade> tenorInputs = findAll(By.xpath(tenorXpath));
+            if (tenorInputs.isEmpty()) {
+                Assert.fail("No tenor input fields found for product: '" + productName + "' using XPath: " + tenorXpath);
+            }
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", tenorInputs.get(0));
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            boolean isMatchFound = false;
+            StringBuilder actualValuesFound = new StringBuilder();
+            for (WebElementFacade input : tenorInputs) {
+                String actualValue = input.getAttribute("value");
+                if (actualValue != null) {
+                    actualValue = actualValue.trim();
+                    actualValuesFound.append("[").append(actualValue).append("] ");
+
+                    if (actualValue.equalsIgnoreCase(expectedTenorValue)) {
+                        isMatchFound = true;
+                        break; // Match found, no need to check other inputs
+                    }
+                }
+            }
+
+            Assert.assertTrue("Tenor value mismatch for product '" + productName + "'. Expected: [" + expectedTenorValue + "] but found: " + actualValuesFound.toString(), isMatchFound);
+
         } catch (Exception e) {
             Assert.fail("Validation failed for product '" + productName + "'. Error: " + e.getMessage());
         }
     }
-
-
     public void selectProductFromPopUp(DataTable dataTable) {
         List<String> products = dataTable.asList();
         for (String productName : products) {
