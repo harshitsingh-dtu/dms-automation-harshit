@@ -2081,7 +2081,8 @@ public class DocumentCreateNewPageObject extends PageObject {
         Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            withAction().moveToElement(nettingType_tab).click().sendKeys(dataTable.get("Netting Type")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            nettingType_tab.waitUntilPresent().click();
+            withAction().moveToElement(nettingType_tab).sendKeys(dataTable.get("Netting Type")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
         } catch (Exception e) {
             log.error("Unable to input Netting Type-->" + e);
             Assert.fail();
@@ -2093,7 +2094,8 @@ public class DocumentCreateNewPageObject extends PageObject {
         Map<String, String> dataTable_map = data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try {
-            withAction().moveToElement(delta_tab).click().sendKeys(dataTable.get("Delta")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            delta_tab.waitUntilPresent().click();
+            withAction().moveToElement(delta_tab).sendKeys(dataTable.get("Delta")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
         } catch (Exception e) {
             log.error("Unable to input Delta-->" + e);
             Assert.fail();

@@ -46,7 +46,7 @@ public class NotificationPageObject extends PageObject {
     private WebElementFacade documentterminate_btn;
     @FindBy(xpath="//div//button[text()='Submit']")
     private WebElementFacade submit_button;
-    @FindBy(xpath="(//div[text()='Add document draft for participant'])[1]")
+    @FindBy(xpath="//span[@data-testid='notification-title' and contains(text(), 'Add document draft for participant')]")
     private WebElementFacade DraftDocument_Notification;
     @FindBy(xpath="//*[contains(text(),'Approval sequence notification')]/span")
     private WebElementFacade In_approval_Notification;

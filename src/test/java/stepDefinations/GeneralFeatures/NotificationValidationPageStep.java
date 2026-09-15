@@ -152,7 +152,8 @@ public class NotificationValidationPageStep extends PageObject {
     }
     @Then("User is able to check the notification for new draft DF")
     public void User_is_able_to_check_the_notification_for_new_document_draft(){
-        Assert.assertTrue(notificationPageObject.getDraftDocument_Notification().isVisible());
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue(notificationPageObject.getDraftDocument_Notification().isDisplayed());
     }
     @Then("^User will check the notification for in approval DF$")
     public void User_will_check_the_notification_for_document_approval(){

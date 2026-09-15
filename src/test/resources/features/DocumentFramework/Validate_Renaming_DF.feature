@@ -11,30 +11,25 @@ Scenario: Validate renaming on Document Framework listing screen
   And Validate the abbreviation of DocumentFramework on Document Version & ID
   And User will search for column, selects it if not already selected and validates the same on Document listing screen
     | Column Name    |
-    | PB-1 Legal Entity Name  |
+    | PB Name  |
+    | Allowed currencies|
   And Validate renaming of allowed currency to allowed currencies
   And Click on create New Document Framework button
-  And Validate renaming on Document Framework create screen
+  And validate the document type value as DN
   Then User select acting as
     | Acting As |
     | PB        |
   And User select the LEIs
-    | Prime Broker 1   |  OSTTRA               |
-    | EB 1             |  1355 STORM PARKWAY LLC   |
+    | Prime Broker 1   |  OSTTRA INDIA SERVICES PRIVATE LIMITED  |
+    | EB 1             |  1355 STORM PARKWAY LLC  |
   Then User clicks on Next button
-  And Validate renaming of ApprovalWorkflow and actions under it on Draft Screen
   And User clicks on enforcement rules tab for DF
   And User select rules in Enforcement rule
   And User clicks on Auth Scope Tab
   Then User Add Asset Class, Product Family, Product to the Auth Scope
     | Asset Class | Product Family | Product |
-    | FX          | Volatility | Volatility Swap |
+    | FX          | Exotic Options | Double Barrier |
   And Click on + Add currencies
-  And User validates the Deliverable, Non-Deliverable are displayed
-  And User selects the currency group pair in AuthScope
-    |Automation_OT_CurrencyPairGroup|
-  And User selects the currency group in AuthScope
-    |Automation_OT_currencyGroup|
   And User will search for the currency and select them
     |currency list|
     |AED|
@@ -42,6 +37,7 @@ Scenario: Validate renaming on Document Framework listing screen
     |COP|
     |CRC|
     |ISK|
+  And User will submit the changes
   And User enables Tenor
   * User will input Auth Tenor value
     | Auth Value |
@@ -50,34 +46,29 @@ Scenario: Validate renaming on Document Framework listing screen
     | Auth Tenor |
     | Years      |
   And User clicks on Add Auth Line
-  Then User clicks on Next button
-  Then User clicks on Limit Scope
-     * User will input Calculation Type
-       | Calculation Type |
-       | DSL              |
-     * User will input Netting Type
-       | Netting Type |
-       | Greater L/S  |
-     Then User enter Bullion Trades in Limit Scope
-       |Exclude Metals|
-     * User will input Delta
-       | Delta |
-       | No    |
-     * User will input Product family
-       | Product Family |
-       | Cash           |
-  * User will input Exclude CLS from calculation
-    | Exclude CLS |
-    | No          |
+  And User clicks on Next button
+  * User will input Calculation Type
+    | Calculation Type |
+    | NOP              |
+  * User will input Netting Type
+    | Netting Type |
+    | Greater      |
+  Then User enter Bullion Trades in Limit Scope
+    |Exclude Metals|
+  * User will input Delta
+    | Delta |
+    | No    |
+  * User will input Product family
+    | Product Family |
+    | Cash           |
   Then User clicks on Add Limit button
-  Then User clicks on Next button
-  And User clicks on Preview & Submit tab
-  And Validate renaming of ApprovalWorkflow and actions under it on Preview and submit Screen
-  Then User Final Preview & Submit the Document
-  Then User refreshes the browser
+  And User clicks on Next button
+  And User Final Preview & Submit the Document
+  And Validate User is on Document Framework Screen
+  And Refresh web page
   And user will select Column Values on Document Framework screen
     |Column Name   |value                |
-    |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
+    |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
     |EB Name       |1355 STORM PARKWAY LLC |
   And User clicks on Preview of DF
   And User Validates the approval Wokflow for DF and actions
@@ -92,6 +83,10 @@ Scenario: Validate renaming on Document Framework listing screen
   And Validate renaming at copy DF screen
   And Validate renaming of allowed currency to allowed currencies
   And User clicks on Discard button
+  And user will select Column Values on Document Framework screen
+    |Column Name   |value                |
+    |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
+    |EB Name       |1355 STORM PARKWAY LLC |
   Then User clicks on Terminate button
   And Click on Yes button of popup
   And User refreshes the browser

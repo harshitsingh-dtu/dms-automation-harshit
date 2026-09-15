@@ -57,8 +57,9 @@ Scenario: Validate if restriction is created and in Draft state then the in app 
   And User clicks on Next button
   And User Final Preview & Submit the Document
   And Validate User is on Document Framework Screen
+  And Refresh web page
   Then Click on notification bell icon
-  Then User is able to check the notification for approved DF
+  And User clicks on view all notifications
   Then User is able to check the notification for new draft DF
 
   @TC=6578 @TC=6577
@@ -80,7 +81,9 @@ Scenario: Validate if restriction is created and in Draft state then the in app 
     And User will click on Submit Button
     And User clicks on Next button
     And User Final Preview & Submit the Document
+    And Refresh web page
     Then Click on notification bell icon
+    And User clicks on view all notifications
     And User is able to check the notification for edited DF
     And validate that No notification is sent for expired DF
 
@@ -93,7 +96,7 @@ Scenario: Validate if restriction is created and in Draft state then the in app 
       |EB Name       |3243575 CANADA INC.  |
     And user selects the lifecycle status filter value for DF
       |lifeCycle status|
-      |expired        |
+      |	Terminated        |
     Then User clicks on Preview of DF
     Then User validates the DF version ID in the preview
     Then User Validates the DocumentType, Allowed Currencies, PB & EB for DF

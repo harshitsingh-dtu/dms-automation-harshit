@@ -882,8 +882,8 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User enter Bullion Trades in Limit Scope")
     public void user_will_enterBullionTrade(List<String> bullion) {
-        documentCreateNewPageObject.getBullionTrade_inputField().waitUntilVisible();
-        withAction().moveToElement(documentCreateNewPageObject.getBullionTrade_inputField()).click().sendKeys(bullion.get(0)).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+        documentCreateNewPageObject.getBullionTrade_inputField().waitUntilVisible().click();
+        withAction().moveToElement(documentCreateNewPageObject.getBullionTrade_inputField()).sendKeys(bullion.get(0)).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
     }
     @Then("User Final Preview & Submit the Document")
     public void user_final_preview_submit_the_document() {
@@ -1113,6 +1113,7 @@ public class DocumentCreateNewPageStep extends PageObject {
        }
     @Then("User clicks on Terminate button")
     public void terminateButton() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
         documentCreateNewPageObject.getTerminate_btn().waitUntilVisible().click();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
     }

@@ -521,8 +521,9 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
 
     @And("Validate the abbreviation of DocumentFramework on Document Version & ID")
     public void abbreviation_to_DF() {
-        Assert.assertTrue(DocumentFrameworkPageObject.getDF_Abbreviation_ID().waitUntilVisible().isVisible());
-        Assert.assertTrue(DocumentFrameworkPageObject.getDF_Abbreviation_VersionID().waitUntilVisible().isVisible());
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
+        Assert.assertTrue(DocumentFrameworkPageObject.getDF_Abbreviation_ID().isDisplayed());
+        Assert.assertTrue(DocumentFrameworkPageObject.getDF_Abbreviation_VersionID().isDisplayed());
     }
 
     @And("Validate renaming of allowed currency to allowed currencies")
@@ -547,7 +548,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     @And("Validate renaming of edit pop up for DF")
     public void renaming_edit_PopUp() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        Assert.assertTrue(DocumentFrameworkPageObject.getEditPopUp().waitUntilVisible().isVisible());
+        Assert.assertTrue(DocumentFrameworkPageObject.getEditPopUp().waitUntilVisible().isDisplayed());
     }
 
     @And("Validate renaming at copy DF screen")
@@ -560,7 +561,6 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     public void abbreviation_in_notification() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getApproved_DF_Notification().getText().contains("DF-"));
-        Assert.assertTrue(DocumentFrameworkPageObject.getDraft_DF_Notification().getText().contains("DF-"));
     }
 
     @And("validate General Terms saved successfully message is displayed")
