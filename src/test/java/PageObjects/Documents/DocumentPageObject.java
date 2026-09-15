@@ -220,6 +220,10 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade setConfiguration_btn;
     @FindBy(xpath = "//div[@class='btn-content']//button[contains(@class,'primary-button')]")
     private WebElementFacade notificationConfig_saveBtn;
+    @FindBy(xpath = "//div[@data-testid='confirmation-popup-heading']")
+    private WebElementFacade unsupportedFuncPopupHeading;
+    @FindBy(xpath = "//p[contains(@data-testid, 'confirmation-popup-message')]")
+    private WebElementFacade unsupportedFuncPopupMessage;
 
     public void checkTitle() {
         try {
@@ -269,7 +273,7 @@ public class DocumentPageObject extends PageObject {
 
     public void clickDocumentTabAgain() {
         try {
-//            document_tab.waitUntilPresent().click();
+            document_tab.waitUntilPresent().click();
             allDocument_tab.waitUntilClickable().click();
         } catch (Exception e) {
             log.error("Unable to click document tab-->" + e);
@@ -734,10 +738,9 @@ public class DocumentPageObject extends PageObject {
                 String columnName = row.get("Column Name").trim();
                 String desiredValue = row.get("value").trim();
                 String lowerColumnName = columnName.toLowerCase();
-
-                String checkboxXpath = "//td[contains(@class,'subcategory-name') and " +
-                        "translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerColumnName + "']"
-                        + "/following-sibling::td[contains(@class,'inapp-col')]//input[@type='checkbox']";
+                String checkboxXpath = "//*[(contains(@class, 'category-name') or contains(@class, 'subcategory-name')) and " +
+                        "translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerColumnName + "']" +
+                        "/ancestor::tr//td[contains(@class,'inapp-col')]//input[@type='checkbox']";
 
                 WebElementFacade checkbox = find(By.xpath(checkboxXpath));
                 checkbox.waitUntilPresent();
@@ -746,14 +749,27 @@ public class DocumentPageObject extends PageObject {
                 withAction().pause(Duration.ofMillis(500)).build().perform();
 
                 boolean isCurrentlySelected = checkbox.isSelected();
+                String indeterminateAttr = checkbox.getAttribute("data-indeterminate");
+                boolean isIndeterminate = indeterminateAttr != null && indeterminateAttr.equals("true");
+
                 boolean shouldBeSelected = desiredValue.equalsIgnoreCase("selected");
 
-                if (shouldBeSelected && !isCurrentlySelected) {
-                    checkbox.click();
+                if (shouldBeSelected && (!isCurrentlySelected || isIndeterminate)) {
+                    // If it needs to be selected, but is either unselected or indeterminate, click it.
+                    try {
+                        checkbox.click();
+                    } catch (Exception clickEx) {
+                        getJavascriptExecutorFacade().executeScript("arguments[0].click();", checkbox);
+                    }
                     anyChangeMade = true;
                     log.info("Selected checkbox for: " + columnName);
-                } else if (!shouldBeSelected && isCurrentlySelected) {
-                    checkbox.click();
+                } else if (!shouldBeSelected && (isCurrentlySelected || isIndeterminate)) {
+                    // If it needs to be unselected, but is currently selected or indeterminate, click it.
+                    try {
+                        checkbox.click();
+                    } catch (Exception clickEx) {
+                        getJavascriptExecutorFacade().executeScript("arguments[0].click();", checkbox);
+                    }
                     anyChangeMade = true;
                     log.info("Deselected checkbox for: " + columnName);
                 } else {
@@ -771,8 +787,33 @@ public class DocumentPageObject extends PageObject {
             }
         } catch (Exception e) {
             log.error("Unable to select column values on notification config -->" + e);
-            Assert.fail();
+            Assert.fail("Failed to configure notification settings. " + e.getMessage());
         }
+    }
+
+    public void validateUnsupportedFunctionalityPopup(DataTable dataTable) {
+        List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
+        String expectedHeading = data.get(0).get("Heading").trim();
+        String expectedMessage = data.get(0).get("Message").trim();
+
+        // Wait for the popup to render
+        unsupportedFuncPopupHeading.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible();
+
+        // Extract actual text
+        String actualHeading = unsupportedFuncPopupHeading.getText().trim();
+        String actualMessage = unsupportedFuncPopupMessage.getText().trim();
+
+        log.info("Validating Popup Heading -> Expected: '{}' | Actual: '{}'", expectedHeading, actualHeading);
+        Assert.assertTrue(
+                "Popup Heading mismatch. Expected: [" + expectedHeading + "] but found: [" + actualHeading + "]",
+                actualHeading.equalsIgnoreCase(expectedHeading)
+        );
+
+        log.info("Validating Popup Message -> Expected: '{}' | Actual: '{}'", expectedMessage, actualMessage);
+        Assert.assertTrue(
+                "Popup Message mismatch. Expected: [" + expectedMessage + "] but found: [" + actualMessage + "]",
+                actualMessage.equalsIgnoreCase(expectedMessage)
+        );
     }
 }
 

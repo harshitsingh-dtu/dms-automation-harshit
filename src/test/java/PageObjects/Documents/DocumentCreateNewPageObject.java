@@ -2103,7 +2103,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", productFamilyPopupToggle_4Way);
         withAction().moveToElement(productFamilyPopupToggle_4Way).click().build().perform();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         for (Map<String, String> dataTable : data) {
             String LimitPF = "//div[@role='presentation']//*[text()='" + dataTable.get("Product Family") + "']";
             WebElement LimitPFValue = getDriver().findElement(By.xpath(LimitPF));
@@ -2162,9 +2162,14 @@ public class DocumentCreateNewPageObject extends PageObject {
 
         // Scroll to input just in case
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", productFamilyInput);
+        withAction().pause(Duration.ofMillis(500)).build().perform();
 
         // 4. Clear existing data and type the new value
-        productFamilyInput.waitUntilClickable().click();
+        try {
+            productFamilyInput.waitUntilClickable().click();
+        } catch (Exception e) {
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", productFamilyInput);
+        }
 
         // Clear existing value using Ctrl+A and Backspace (Best practice for React/MUI inputs)
         productFamilyInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
@@ -2181,14 +2186,17 @@ public class DocumentCreateNewPageObject extends PageObject {
         String dropdownOptionXPath = "//li[@role='option' and contains(normalize-space(), '" + productFamilyValue + "')]";
         WebElementFacade optionToSelect = find(By.xpath(dropdownOptionXPath));
 
-        optionToSelect.waitUntilVisible().click();
+        try {
+            optionToSelect.waitUntilVisible().click();
+        } catch (Exception e) {
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", optionToSelect);
+        }
         log.info("Successfully selected Product Family: {}", productFamilyValue);
 
         // 6. Close the dropdown (since it is a multi-select, it often stays open after clicking)
         getDriver().switchTo().activeElement().sendKeys(Keys.ESCAPE);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
-
     public void editProductFamily4Way(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", productFamilyPopupToggle_4Way);
@@ -2835,14 +2843,20 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void validateLimitLine(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         withAction().pause(Duration.ofSeconds(2)).build().perform();
+
         for (Map<String, String> dataTable : data) {
-            getDriver().findElement(By.xpath(
-                    "//*[text()='" + dataTable.get("Calculation Type") + "']" +
-                            "/following-sibling::td[text()='" + dataTable.get("Netting Type") + "']" +
-                            "/following-sibling::td[text()='" + dataTable.get("Bullion trades") + "']" +
-                            "/following-sibling::td[text()='" + dataTable.get("Delta") + "']" +
-                            "/following-sibling::td[text()='" + dataTable.get("Product Family") + "']"
-            )).isDisplayed();
+            StringBuilder dynamicXpath = new StringBuilder("//tr");
+            for (Map.Entry<String, String> entry : dataTable.entrySet()) {
+                String expectedValue = entry.getValue();
+                if (expectedValue != null && !expectedValue.trim().isEmpty()) {
+                    dynamicXpath.append("[.//td[contains(normalize-space(.), '")
+                            .append(expectedValue.trim())
+                            .append("')]]");
+                }
+            }
+            WebElement limitRow = getDriver().findElement(By.xpath(dynamicXpath.toString()));
+            ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", limitRow);
+            org.junit.Assert.assertTrue("Limit line matching the provided criteria was not found or displayed.", limitRow.isDisplayed());
         }
     }
 

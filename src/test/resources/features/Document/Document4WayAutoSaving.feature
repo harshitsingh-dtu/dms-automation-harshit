@@ -33,10 +33,17 @@ Feature: Validating 4way Continually saving data when applying agreement amendme
     Then User clicks on Next button
     Then User validates the toast message
       |Document workflow updated successfully|
+    And Verify and click back button
+    Then User will Drag participants and arrange them in approval sequence correspondence to their document action
+      |Participants      |Document_Action           |Approval_sequence|
+      |Client - 1  |New Document              |2                |
+    Then User clicks on Next button
+    Then User validates the message
+      |Approval matrix for Lei 07 GALOIS does not contain any approval group for action New Document|
     Then User waits for 7 seconds
     Then User clicks on Document terms tab
     Then User validates the message
-      | Approval Matrix Not Found for Lei Name : 07 GALOIS |
+      |Approval matrix for Lei 07 GALOIS does not contain any approval group for action New Document|
     Then User waits for 5 seconds
     Then User deletes the data from approval workflow
     Then User clicks on Auth Scope Tab
@@ -57,15 +64,15 @@ Feature: Validating 4way Continually saving data when applying agreement amendme
     Then User clicks on Add Auth Line
     Then User clicks on General Terms Tab
     Then User validates the message
-      | There is a mismatch in settlement type and selected currencies in product group|
+      | There is a mismatch in settlement type and selected currencies in product group.|
     Then User waits for 7 seconds
     Then Verify and click back button
     Then User validates the message
-      | There is a mismatch in settlement type and selected currencies in product group|
+      | There is a mismatch in settlement type and selected currencies in product group.|
     Then User waits for 7 seconds
     Then User clicks on Next button
     Then User validates the message
-      | There is a mismatch in settlement type and selected currencies in product group|
+      | There is a mismatch in settlement type and selected currencies in product group.|
 
   @TC_10 @TC_11 @TC_012
   Scenario: 4 Way document creation and validations on Next & back Button - Limit Scope & USP Rider
@@ -107,7 +114,7 @@ Feature: Validating 4way Continually saving data when applying agreement amendme
       | Exclude CLS |
       | Yes         |
     Then User clicks on Add Limit button
-    Then User clicks on edit icon
+    #Then User clicks on edit icon
     #Then User edit the Product family
     Then User clicks on Limit Scope edit icon 4way
       |Product Family   |
@@ -117,7 +124,7 @@ Feature: Validating 4way Continually saving data when applying agreement amendme
       |Delta and product family selection is invalid|
     Then User clicks on Next button
     Then User validates the message
-      |Please save the changes|
+      |Delta and product family selection is invalid|
     Then User waits for 7 seconds
     Then Verify and click back button
     Then User validates the message

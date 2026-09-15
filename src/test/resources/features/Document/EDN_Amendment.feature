@@ -188,7 +188,9 @@ Feature: Workflow for DN/DF Amendment Documents
     Then User clicks on Next button
     And User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
+    Then User checks if Legal Name changes pop-up appears ignore it
     Then User waits for 3 seconds
+    And Refresh web page
     And user will select Column Values on Document Framework screen
       |Column Name       |value                                                                        |
       |PB Name           |OSTTRA INDIA SERVICES PRIVATE LIMITED                                        |
@@ -211,6 +213,7 @@ Feature: Workflow for DN/DF Amendment Documents
     Then User clicks on Next button
     And User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
+    Then User checks if Legal Name changes pop-up appears ignore it
     Then User waits for 3 seconds
     And user will select Column Values on Document Framework screen
       |Column Name       |value                                                                        |
@@ -440,6 +443,10 @@ Feature: Workflow for DN/DF Amendment Documents
 
       @TC-8312
   Scenario: DF/DN Amendment with Approval Groups when Document is In-Approval
+        Given User resets DF document
+      | docTypeId | 7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
+      | pbLeiId   | 254900SLCV8KI86BHL86                 |
+      | ebLeiId   | 7JIRH9K3XRCRM50HTR80                 |
     Given User is on create new approval group screen
     When User generates unique the group name,organization name,LEI's,org type
       | group name                    | organisation name                     | doc type | LEI's  | org type |
@@ -451,11 +458,14 @@ Feature: Workflow for DN/DF Amendment Documents
       |hsbc.test1@testsso.osttra.com|
     And  User will submit the changes after adding users to the approval group
     And  Validates User added successfully notification and lands on approval group page
-    Then user navigates to approval matrix screen
+    Then User is on approval matrix listing screen
+#    When user searches for a approval matrix and validates the results
+#      |approval matrix |LEI name  |org type filter|doc type filter|
+#      |OSTTRA INDIA SERVICES PRIVATE LIMITED           |OSTTRA INDIA SERVICES PRIVATE LIMITED     |PB             |DN             |
     When user searches for a approval matrix and validates the results
-      |approval matrix |LEI name  |org type filter|doc type filter|
-      |OSTTRA INDIA SERVICES PRIVATE LIMITED           |OSTTRA INDIA SERVICES PRIVATE LIMITED     |PB             |DN             |
-    And user clicks on the update button
+       | approval matrix                       | LEI name                              | org type filter | doc type filter |
+       | OSTTRA INDIA SERVICES PRIVATE LIMITED | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB              | DN              |
+        And user clicks on the update button
     Then user will select document action and approval groups on DF
       | Document Action        | approval groups               | Approval Sequence |
       | New Document           | Automation_AG_For_DNAmendment | 1                 |
@@ -579,6 +589,10 @@ Feature: Workflow for DN/DF Amendment Documents
 
       @TC-8315 @TC-6755  @US=DMGS-3690 @TC_01
   Scenario: DF/DN Amendment with Approval Groups when Document is Enforced
+    Given User resets DF document
+      | docTypeId | 7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
+      | pbLeiId   | 254900SLCV8KI86BHL86                 |
+       | ebLeiId   | 7JIRH9K3XRCRM50HTR80                 |
     Given User is on Document Framework Page
     And Click on create New Document Framework button
     Then User select acting as
@@ -612,6 +626,7 @@ Feature: Workflow for DN/DF Amendment Documents
       | COP           |
       | CRC           |
       | ISK           |
+    And User will submit the changes
     And User enables Tenor
     * User will input Auth Tenor value
       | Auth Value |
@@ -647,6 +662,7 @@ Feature: Workflow for DN/DF Amendment Documents
       | group name                    | organisation name                     | doc type | LEI's  | org type |
       | Automation_AG_For_DNAmendment | OSTTRA INDIA SERVICES PRIVATE LIMITED | DN        | OSTTRA | PB       |
     Then clicks on next
+    Then User waits for 2 seconds
     And user is redirected to update approval group screen
     And User will search for the users to be added and add them
       |user|
@@ -664,6 +680,7 @@ Feature: Workflow for DN/DF Amendment Documents
       | Edit Approval Workflow | Automation_AG_For_DNAmendment | 1                 |
       | Edit Enforcement Rules | Automation_AG_For_DNAmendment | 1                 |
     And  User is on Document Page Again
+    #And User will go to Document screen
     Then User clicks on Create New Document
     Then User select document type,acting as
       | Document Type | Acting As |
@@ -696,27 +713,31 @@ Feature: Workflow for DN/DF Amendment Documents
     Then User clicks on Next button
     Then User clicks on Preview & Submit tab
     Then User clicks on submit for approval button
+    Then Users click on Commit button on the following functionality is not supported pop-up
     Then click on Approve button on DN
     Then User is on Document Page Again
+    Then User waits for some time, refreshes the page
     And user will select Column Values on Document listing screen
       | Column Name                | value                                 |
       | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
       | EB-1 Legal Entity Name     | Enbridge Pipelines (Ozark) L.L.C.     |
       | Client-1 Legal Entity Name | Koudenburg B.V.                       |
-    Then User waits for some time, refreshes the page
     And User validates the document status
       | status   |
       | Enforced |
-    Then User is on Document Page Again
-    And user will select Column Values on Document listing screen
-      | Column Name                | value                                 |
-      | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | EB-1 Legal Entity Name     | Enbridge Pipelines (Ozark) L.L.C.     |
-      | Client-1 Legal Entity Name | Koudenburg B.V.                       |
+#    Then User is on Document Page Again
+#    And user will select Column Values on Document listing screen
+#      | Column Name                | value                                 |
+#      | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+#      | EB-1 Legal Entity Name     | Enbridge Pipelines (Ozark) L.L.C.     |
+#      | Client-1 Legal Entity Name | Koudenburg B.V.                       |
     And User will click on terminate icon
     And User will select acting as LEIs for edit
       | Acting as            |
       | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+    And User select Action type in the edit pop up screen
+       | action type   |
+       | Terminate Document |
     And Click on Submit
     Then User is on Document Framework Page Again
     And user will select Column Values on Document Framework screen
@@ -726,6 +747,10 @@ Feature: Workflow for DN/DF Amendment Documents
     Then User will click on terminate icon and select yes
 
   Scenario: DF/DN Amendment with Approval Groups when Document is in Approved state
+    Given User resets DF document
+      | docTypeId | 7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
+      | pbLeiId   | 254900SLCV8KI86BHL86                 |
+      | ebLeiId   | 7JIRH9K3XRCRM50HTR80                 |
     Given User is on Document Framework Page
     And Click on create New Document Framework button
     Then User select acting as
@@ -759,6 +784,7 @@ Feature: Workflow for DN/DF Amendment Documents
       | COP           |
       | CRC           |
       | ISK           |
+    And User will submit the changes
     And User enables Tenor
     * User will input Auth Tenor value
       | Auth Value |
@@ -845,12 +871,12 @@ Feature: Workflow for DN/DF Amendment Documents
     Then User clicks on submit for approval button
     Then click on Approve button on DN
     Then User is on Document Page Again
+    Then User waits for some time, refreshes the page
     And user will select Column Values on Document listing screen
       | Column Name                | value                                 |
       | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
       | EB-1 Legal Entity Name     | Enbridge Pipelines (Ozark) L.L.C.     |
       | Client-1 Legal Entity Name | Koudenburg B.V.                       |
-    Then User waits for some time, refreshes the page
     And User validates the document status
       | status   |
       | Approved |

@@ -171,7 +171,7 @@ Feature: Workflow for Delete Document
       |Auth scope saved successfully|
     Then User clicks on Preview & Submit tab
     Then User clicks on submit for approval button
-  #  And Users click on Commit button on the following functionality is not supported pop-up
+    And Users click on Commit button on the following functionality is not supported pop-up
     Then User validates the toast message
       |Limit scope is required|
     And User clicks on Cancel button
@@ -217,6 +217,9 @@ Feature: Workflow for Delete Document
    Then User clicks on Next button
      Then User clicks on Preview & Submit tab
      Then User clicks on submit for approval button
+   And User validates the unsupported functionality popup message for CreditLink
+     | Heading                                                    | Message                                                                 |
+     | The Following Functionality Is Not Supported In CreditLink | NOP and DSL calculations are based on forward rates (defaults to spot). |
 #     Then User validates the message
 #       |The following functionality is not supported in CreditLink|
 #     Then User validates the message
@@ -229,6 +232,7 @@ Feature: Workflow for Delete Document
 #   Then Users click on Commit button on the following functionality is not supported pop-up
 #     Then User clicks on Cancel button
 #     And Users click on Commit button on the following functionality is not supported pop-up
+   And Users click on Commit button on the following functionality is not supported pop-up
      Then User validates the Document approved message
        |Document is Approved|
     Then User waits for some time, refreshes the page and validates the status

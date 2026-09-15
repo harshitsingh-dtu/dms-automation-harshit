@@ -67,9 +67,12 @@ Feature: Associated Doc Count & Enforcement Rule validation
       |PB Name |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |EB Name |3G Fund, L.P.                         |
       |Lifecycle status     |Draft                                 |
-    And Validate Associated Doc count value for stored DF
-      |Doc Count Value|
-      |0              |
+#    And Validate Associated Doc count value for stored DF
+#      |Doc Count Value|
+#      |0              |
+    And User validates Associated Doc count value row
+    |Doc Count Value|
+    |0               |
 
   #DMGS-8782 bug
 @TC=6893 @TC-6896 @TC-UserSpecific @Bug=DMGS-7226 @ignore

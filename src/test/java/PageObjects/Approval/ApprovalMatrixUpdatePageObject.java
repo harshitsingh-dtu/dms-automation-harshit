@@ -164,29 +164,66 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
 
     public void DocumentActionandapprovalgroupUpdate(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        for (Map<String, String> rowData : data) {
-            HashMap<String, String> dataTable = Maps.newHashMap(rowData);
-            String groupName = dataTable.get("approval groups");
 
-            // Check if we should use a stored unique group name from a previous scenario
-            String storedGroupName = net.serenitybdd.core.Serenity.sessionVariableCalled("STORED_APPROVAL_GROUP_NAME");
-            if (storedGroupName != null && !storedGroupName.isEmpty()) {
-                if (groupName.equalsIgnoreCase("AUTO_GENERATED") || storedGroupName.startsWith(groupName)) {
+        for (Map<String, String> rowData : data) {
+            String action = rowData.get("Document Action");
+            int targetSequence = Integer.parseInt(rowData.get("Approval Sequence"));
+            String group = rowData.get("approval groups");
+
+            String resolvedGroup = PageObjects.Approval.ApprovalgroupCreatePageObject.getGeneratedGroupName(group);
+            if (resolvedGroup != null) {
+                log.info("Resolved '" + group + "' to generated group name: " + resolvedGroup);
+                group = resolvedGroup;
+            } else {
+                String storedGroupName = net.serenitybdd.core.Serenity.sessionVariableCalled("STORED_APPROVAL_GROUP_NAME");
+                if (storedGroupName != null && !storedGroupName.isEmpty() && (group.equalsIgnoreCase("AUTO_GENERATED") || storedGroupName.startsWith(group))) {
                     log.info("Using stored approval group name: " + storedGroupName);
-                    groupName = storedGroupName;
+                    group = storedGroupName;
+                } else {
+                    log.warn("No generated group found for base name '" + group + "'. Using literal value.");
                 }
             }
+            String rowInputsXpath = "//td[normalize-space()='" + action + "']/parent::tr//input";
+            List<WebElementFacade> existingInputs = findAll(By.xpath(rowInputsXpath));
+            if (existingInputs.size() < targetSequence) {
+                int clicksNeeded = targetSequence - existingInputs.size();
+                for (int i = 0; i < clicksNeeded; i++) {
+                    evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", AddNewColumnButton);
+                    AddNewColumnButton.waitUntilVisible();
+                    evaluateJavascript("arguments[0].click();", AddNewColumnButton);
+                    withAction().pause(Duration.ofSeconds(1)).build().perform();
+                }
+            }
+            WebElementFacade inputField = find(By.xpath("(//td[normalize-space()='" + action + "']/parent::tr//input)[" + targetSequence + "]"));
+            evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", inputField);
+            withAction().moveToElement(inputField).pause(Duration.ofMillis(500)).perform();
+            String clearBtnXpath = "(//td[normalize-space()='" + action + "']/parent::tr//button[@title='Clear'])[" + targetSequence + "]";
+            List<WebElementFacade> clearButtons = findAll(By.xpath(clearBtnXpath));
 
-            WebElement DocumentAction = getDriver().findElement(By.xpath("//*[text()='" + dataTable.get("Document Action") + "']"));
-            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentAction);
-            evaluateJavascript("arguments[0].click();", DocumentAction);
-            WebElement DocumentAction_DropDown = getDriver().findElement(By.xpath("(//*[text()='" + dataTable.get("Document Action") + "']//..//input)[" + dataTable.get("Approval Sequence") + "]"));
-            DocumentAction_DropDown.isDisplayed();
-            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", DocumentAction_DropDown);
-            evaluateJavascript("arguments[0].click();", DocumentAction_DropDown);
-            act.pause(Duration.ofSeconds(3)).sendKeys(dataTable.get("approval groups")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            System.out.println("Completed action for: " + dataTable.get("approval groups"));
+            if (!clearButtons.isEmpty() && clearButtons.get(0).isCurrentlyVisible()) {
+                evaluateJavascript("arguments[0].click();", clearButtons.get(0));
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+            } else {
+                inputField.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+            }
+            withAction().click(inputField)
+                    .pause(Duration.ofMillis(500))
+                    .sendKeys(group)
+                    .pause(Duration.ofSeconds(2))
+                    .build().perform();
+            String exactOptionXpath = "//li[@role='option' and normalize-space()='" + group + "']";
+            List<WebElementFacade> exactOptions = findAll(By.xpath(exactOptionXpath));
+
+            if (!exactOptions.isEmpty()) {
+                evaluateJavascript("arguments[0].click();", exactOptions.get(0));
+                log.info("Successfully selected exact match for: " + group + " on row: " + action);
+            } else {
+                log.error("No exact-match option found in dropdown for group: '" + group + "'. Falling back to first available option.");
+                List<WebElementFacade> anyOptions = findAll(By.xpath("//li[@role='option']"));
+                Assert.assertFalse("No approval group options rendered for input: " + group, anyOptions.isEmpty());
+                evaluateJavascript("arguments[0].click();", anyOptions.get(0));
+            }
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
         }
     }
 

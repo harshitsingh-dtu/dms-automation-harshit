@@ -900,6 +900,10 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         log.info("Verified Chatbot Fallback Message: {}", botResponse);
     }
 
+    @And("User validates the unsupported functionality popup message for CreditLink")
+    public void userValidatesUnsupportedFunctionalityPopup(DataTable dataTable) {
+        DocumentPageObject.validateUnsupportedFunctionalityPopup(dataTable);
+    }
 }
 
 

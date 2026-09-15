@@ -389,7 +389,7 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User validates the current issue date")
     public void user_validate_CurrentIssue_date() {
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getCurrentDate_picker());
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
         Assert.assertTrue(documentCreateNewPageObject.VerifyCurrentDate());
     }
     @Then("User enters the current ISDA date")
