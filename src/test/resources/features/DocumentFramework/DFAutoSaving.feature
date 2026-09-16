@@ -115,11 +115,12 @@ Feature: Validating DF Continually saving data when applying agreement amendment
       | Exclude CLS |
       | Yes         |
     Then User clicks on Add Limit button
-    Then User clicks on edit icon
+#    Then User clicks on edit icon
     Then User edit the Product family for DF
       |Product Family   |
       | Cash            |
-    And User click on save icon for limit line for DF
+#    And User click on save icon for limit line for DF
+    And User clicks on Save As Draft button
     Then User validates the message
       |Delta and product family selection is invalid|
     Then User clicks on Next button

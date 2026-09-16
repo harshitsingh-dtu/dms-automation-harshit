@@ -849,12 +849,12 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void click_On_Save_Icon() {
         documentCreateNewPageObject.getSave_Icon().click();
     }
-    @Then("User click on save icon for limit line for DF")
-    public void click_On_Save_IconDF() {
-        documentCreateNewPageObject.startContinuousToastInterceptor();
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentCreateNewPageObject.getSave_IconDF());
-        documentCreateNewPageObject.getSave_IconDF().click();
-    }
+//    @Then("User click on save icon for limit line for DF")
+//    public void click_On_Save_IconDF() {
+//        documentCreateNewPageObject.startContinuousToastInterceptor();
+//        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",documentCreateNewPageObject.getSave_IconDF());
+//        documentCreateNewPageObject.getSave_IconDF().click();
+//    }
     @Then("User click on save icon for limit line for 4way")
     public void click_On_Save_Icon_4way() {
         documentCreateNewPageObject.startContinuousToastInterceptor();
@@ -1045,7 +1045,13 @@ public class DocumentCreateNewPageStep extends PageObject {
     public void user_disables_Limit_line() {
         documentCreateNewPageObject.DisableLimitLine();
     }
-    @Then("User clicks on limit line edit icon and enters value")
+//    @Then("User clicks on limit line edit icon and enters value")
+//    public void EditLimitLineAndEnterValue(String LimitValue) {
+//        documentCreateNewPageObject.startContinuousToastInterceptor();
+//        withAction().pause(Duration.ofSeconds(2)).build().perform();
+//        documentCreateNewPageObject.EditLimitLine(LimitValue);
+//    }
+    @Then("^User (?:clicks on limit line edit icon and )?enters (?:limit line )?value$")
     public void EditLimitLineAndEnterValue(String LimitValue) {
         documentCreateNewPageObject.startContinuousToastInterceptor();
         withAction().pause(Duration.ofSeconds(2)).build().perform();

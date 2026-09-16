@@ -114,25 +114,25 @@ Feature: Validating 4way Continually saving data when applying agreement amendme
       | Exclude CLS |
       | Yes         |
     Then User clicks on Add Limit button
-    #Then User clicks on edit icon
-    #Then User edit the Product family
-    Then User clicks on Limit Scope edit icon 4way
+    Then User edit the Product family
       |Product Family   |
       | Cash            |
-    And User click on save icon for limit line for DF
+#    And User click on save icon for limit line for DF
+    And User clicks on Save As Draft button
     Then User validates the message
       |Delta and product family selection is invalid|
+    Then User waits for 7 seconds
     Then User clicks on Next button
     Then User validates the message
       |Delta and product family selection is invalid|
     Then User waits for 7 seconds
     Then Verify and click back button
     Then User validates the message
-      |Please save the changes|
+      |Delta and product family selection is invalid|
     Then User waits for 7 seconds
     Then User will click on USP Rider tab in document edit
     Then User validates the message
-      |Please save the changes|
+      |Delta and product family selection is invalid|
 
   @TC_02 @TC_03 @TC_04 @TC_05 @TC_06
   Scenario: 4 Way document saving the data & clicking next & back Button

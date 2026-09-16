@@ -215,13 +215,13 @@ Scenario: User copies the above document.
     |Limit Value|Bullion Trades|
     |25697456    |Include Metals|
     # And User click on save icon for limit line for DF
-    And User click on save icon for limit line for 4way
+#    And User click on save icon for limit line for 4way
     And User clicks on copy icon for lines to be copied for DF
     And User enters values in Copied limit line
       |Limit Value|Bullion Trades|
       |1          |Only Metals|
     # And User click on save icon for limit line for DF
-    And User click on save icon for limit line for 4way
+#    And User click on save icon for limit line for 4way
     And User clicks on Save As Draft button
     And User validates limit scope updated successfully is displayed
 

@@ -538,7 +538,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade YES_Btn_confirm_cancel_document;
     @FindBy(xpath = "//img[@class='edit-icon ']")
     private List<WebElementFacade> EditLimitLine;
-    @FindBy(xpath = "//input[@class='limit-input ']")
+    @FindBy(xpath = "//input[@class='limit-input ' or starts-with(@data-testid, 'limit-line-input-value-')]")
     private WebElementFacade InputLimitLineValue;
     @FindBy(xpath = "//img[@alt='save-line']")
     private WebElementFacade SaveLimitLineValue;
@@ -724,6 +724,8 @@ public class DocumentCreateNewPageObject extends PageObject {
 
     @FindBy(xpath = "//div[@data-testid='auth-scope-preview-main-container']//div[contains(@data-testid,'auth-line-preview-root-')]")
     private List<WebElementFacade> AuthLinePreviewRows;
+    @FindBy(xpath = "(//*[@data-testid='multiselect-text-field-input'])[2]")
+    private WebElementFacade ProductFamilyDropDown;
 
 
     public void selectDates(DataTable dataTable) {
@@ -2119,12 +2121,75 @@ public class DocumentCreateNewPageObject extends PageObject {
         closeDropDown.click();
     }
 
+//    public void clickEditProductFamily(DataTable table) {
+//        EditProductFamilyValues.waitUntilVisible();
+//        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", EditProductFamilyValues);
+//
+//        EditProductFamilyValues.waitUntilClickable().click();
+//        withAction().pause(Duration.ofSeconds(1)).build().perform();
+//        ProductFamilyDropDown.click();
+//        withAction().pause(Duration.ofSeconds(1)).build().perform();
+//        toggleProductFamilyCheckboxesToMatch(table);
+//
+//        try {
+//            closeDropDown.waitUntilClickable().click();
+//        } catch (Exception e) {
+//            getJavascriptExecutorFacade().executeScript("arguments[0].click();", closeDropDown);
+//        }
+//    }
+
     public void clickEditProductFamily(DataTable table) {
+        log.info("Clicking Edit for Product Family...");
+
+        // 1. Scroll and click the Edit icon on the grid
+        EditProductFamilyValues.waitUntilVisible();
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", EditProductFamilyValues);
+        try {
+            EditProductFamilyValues.waitUntilClickable().click();
+        } catch (Exception e) {
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", EditProductFamilyValues);
+        }
         withAction().pause(Duration.ofSeconds(1)).build().perform();
-        EditProductFamilyValues.click();
+
+        // 2. Focus the dropdown input and force it open
+        ProductFamilyDropDown.waitUntilPresent(); // Use present instead of visible in case it's visually hidden
+
+        try {
+            ProductFamilyDropDown.waitUntilClickable().click();
+            ProductFamilyDropDown.sendKeys(Keys.ARROW_DOWN);
+        } catch (Exception e) {
+            log.info("Native click or sendKeys blocked. Falling back to JS Click and Action Keys.");
+
+            // Force the click via JS
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", ProductFamilyDropDown);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+
+            // Because the JS click put the browser's focus on the dropdown wrapper,
+            // we can safely send the ARROW_DOWN key directly to the active window focus!
+            withAction().sendKeys(Keys.ARROW_DOWN).build().perform();
+        }
+
+        withAction().pause(Duration.ofSeconds(2)).build().perform(); // Wait for list to render
+
+        // 3. Automatically uncheck old values, check new values
         toggleProductFamilyCheckboxesToMatch(table);
-        closeDropDown.click();
+
+        // 4. Close the dropdown gracefully
+        try {
+            withAction().sendKeys(Keys.ESCAPE).build().perform(); // Use action escape for the same reason
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+        } catch (Exception e) {
+            log.warn("Escape key failed on dropdown");
+        }
+
+        try {
+            if (closeDropDown.isPresent() && closeDropDown.isCurrentlyVisible()) {
+                closeDropDown.waitUntilClickable().click();
+            }
+        } catch (Exception e) {
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", closeDropDown);
+        }
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
 
     public void clickEditProductFamily_DF(DataTable table) {
@@ -2994,17 +3059,45 @@ public class DocumentCreateNewPageObject extends PageObject {
 //        Assert.assertEquals(expectedDate,CurrentReturnTime_On_UTC.getText().split(",")[0]);
     }
 
-    public void EditLimitLine(String LimitValue) {
-        for (WebElementFacade eachLimitLine : EditLimitLine) {
-            eachLimitLine.click();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            InputLimitLineValue.click();
-            if (!InputLimitLineValue.getAttribute("value").equalsIgnoreCase("$0")) {
-                InputLimitLineValue.clear();
+//    public void EditLimitLine(String LimitValue) {
+//        for (WebElementFacade eachLimitLine : EditLimitLine) {
+//            eachLimitLine.click();
+//            withAction().pause(Duration.ofSeconds(2)).build().perform();
+//            InputLimitLineValue.click();
+//            if (!InputLimitLineValue.getAttribute("value").equalsIgnoreCase("$0")) {
+//                InputLimitLineValue.clear();
+//            }
+//            InputLimitLineValue.sendKeys(LimitValue);
+//            withAction().pause(Duration.ofSeconds(2)).build().perform();
+//            SaveLimitLineValue.click();
+//        }
+//    }
+
+    @FindBy(xpath = "//input[contains(@class, 'limit-input') or starts-with(@data-testid, 'limit-line-input-value-') or contains(@placeholder, 'Limit value')]")
+    private List<WebElementFacade> inlineLimitValueInputs;
+
+    public void EditLimitLine(String limitValue) {
+        log.info("Editing Limit Lines inline to: " + limitValue);
+
+        for (WebElementFacade input : inlineLimitValueInputs) {
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", input);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+
+            try {
+                input.waitUntilClickable().click();
+            } catch (Exception e) {
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", input);
             }
-            InputLimitLineValue.sendKeys(LimitValue);
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            SaveLimitLineValue.click();
+
+            input.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE, limitValue, Keys.TAB);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+            try {
+                if (SaveLimitLineValue.isCurrentlyVisible()) {
+                    getJavascriptExecutorFacade().executeScript("arguments[0].click();", SaveLimitLineValue);
+                    withAction().pause(Duration.ofSeconds(1)).build().perform();
+                }
+            } catch (Exception ignored) {}
         }
     }
 

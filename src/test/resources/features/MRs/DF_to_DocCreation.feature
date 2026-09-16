@@ -197,7 +197,7 @@ Scenario: User creates an Approved EDN from DocumentFramework
     Then User enable the Limit line and validate the same
     Then User clicks on limit line edit icon and enters value
         |9999999|
-    And User click on save icon for limit line
+#    And User click on save icon for limit line
     Then User clicks on Next button
     Then User Final Preview & Submit the Document
     Then Users click on Commit button on the following functionality is not supported pop-up

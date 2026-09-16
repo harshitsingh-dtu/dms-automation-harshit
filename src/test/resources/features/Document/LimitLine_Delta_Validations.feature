@@ -78,23 +78,25 @@ Scenario: Verify that application throws validation when FX-Cash is select for L
     Then User clicks on Save As Draft button
     Then User validates the message
       |Limit scope updated successfully|
-    Then User clicks on edit icon
     Then User edit the Product family for DF
       |Product Family   |
       | Cash            |
       | Volatility      |
-      | Bullion         |
-    And User click on save icon for limit line for DF
+    And User clicks on Save As Draft button
     Then User validates the message
       |Delta and product family selection is invalid|
     Then User clicks on Delete icon for limit line
     Then User clicks on Save As Draft button
-    Then User validates the message
+    Then User validates the toast message
       |Limit scope updated successfully|
 
     @TC_03
   Scenario: Verify that application throws validation when FX-Cash is select for Limit line -DF Copy
     Given User is on Document Framework Page
+    Given User resets DF document
+      | docTypeId | 7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
+      | pbLeiId   | 254900SLCV8KI86BHL86                 |
+      | ebLeiId   | 2221001Z5K01CX8YWZ14                 |
     And user will select Column Values on Document Framework screen
       |Column Name         |value                |
       |Lifecycle status    |Approved             |
@@ -167,18 +169,15 @@ Scenario: Verify that application throws validation when FX-Cash is select for L
     Then User clicks on Save As Draft button
     Then User validates the message
       |Limit scope updated successfully|
-    Then User clicks on edit icon
     Then User edit the Product family for DF
       |Product Family   |
       | Cash            |
       | Volatility      |
-      | Bullion         |
-    And User click on save icon for limit line for DF
     Then User validates the message
       |Delta and product family selection is invalid|
     Then User clicks on Delete icon for limit line
     Then User clicks on Save As Draft button
-    Then User validates the message
+    Then User validates the toast message
       |Limit scope updated successfully|
 
   @ResetData @DFCopyReset
@@ -254,18 +253,17 @@ Scenario: Verify that application throws validation when FX-Cash is select for L
   Then User clicks on Save As Draft button
   Then User validates the message
     |Limit scope updated successfully|
-  Then User clicks on edit icon
   Then User edit the Product family
     |Product Family   |
     | Cash            |
     | Volatility      |
-    | Bullion         |
-  And User click on save icon for limit line for DF
+#  And User click on save icon for limit line for DF
+  And User clicks on Save As Draft button
   Then User validates the message
     |Delta and product family selection is invalid|
   Then User clicks on Delete icon for limit line
   Then User clicks on Save As Draft button
-  Then User validates the message
+  Then User validates the toast message
     |Limit scope updated successfully|
 
 
@@ -335,18 +333,19 @@ Scenario: Verify that application throws validation when FX-Cash is select for L
     Then User clicks on Save As Draft button
     Then User validates the message
       |Limit scope updated successfully|
-    Then User clicks on edit icon
+#    Then User clicks on edit icon
     Then User edit the Product family
       |Product Family   |
       | Cash            |
       | Volatility      |
       | Bullion         |
-    And User click on save icon for limit line for DF
+#    And User click on save icon for limit line for DF
+    And User clicks on Save As Draft button
     Then User validates the message
       |Delta and product family selection is invalid|
     Then User clicks on Delete icon for limit line
     Then User clicks on Save As Draft button
-    Then User validates the message
+    Then User validates the toast message
       |Limit scope updated successfully|
 
   @ResetData @4WayCopyReset
