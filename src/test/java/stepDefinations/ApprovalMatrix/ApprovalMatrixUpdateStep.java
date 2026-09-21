@@ -82,6 +82,10 @@ public class ApprovalMatrixUpdateStep extends PageObject {
     public void user_ensures_sequence_column_is_added(String sequenceLabel){
         approvalMatrixUpdatePageObject.ensureSequenceColumnExists(sequenceLabel);
     }
+    @And("user selects the Sequential approval order if not already selected")
+    public void userSelectsSequentialApprovalOrder() {
+        approvalMatrixUpdatePageObject.selectSequentialRadioIfNotSelected();
+    }
 
     @Then("user will select document action and approval groups on DF")
     public void user_will_select_document_action_and_approval_groups_on_DF(DataTable table){

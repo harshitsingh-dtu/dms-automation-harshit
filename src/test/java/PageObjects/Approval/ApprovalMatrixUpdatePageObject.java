@@ -78,7 +78,9 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
     private WebElementFacade AddNewColumnButton;
     @FindBy(xpath = "//button[normalize-space()='+ Add Sequence Column']")
     private WebElementFacade AddSequenceColumnButton;
-
+    @FindBy(xpath = "//input[@value='SEQUENTIAL']")
+    private WebElementFacade sequentialRadioInput;
+    @FindBy(xpath = "//label[@data-testid='radio-sequential']")
     private final String ACTION_ROW_DROPDOWN = "//td[normalize-space()='New Document']/following-sibling::td//input";
     private final String Clear_approval_group = "//td[normalize-space()='Edit Approval Workflow']/following-sibling::td//button[@title='Clear']";
 
@@ -160,6 +162,42 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
 
         boolean nowExists = !getDriver().findElements(By.xpath(sequenceHeaderXpath)).isEmpty();
         Assert.assertTrue("'" + sequenceLabel + "' column was not present and could not be added.", nowExists);
+    }
+
+    private WebElementFacade sequentialRadioLabel;
+    public void selectSequentialRadioIfNotSelected() {
+        sequentialRadioLabel.waitUntilVisible();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", sequentialRadioLabel);
+        withAction().pause(Duration.ofMillis(500)).build().perform();
+        boolean isSelected = !sequentialRadioLabel.findElements(By.xpath(".//span[contains(@class, 'Mui-checked')]")).isEmpty();
+
+        if (!isSelected) {
+            log.info("Sequential radio button is not selected. Clicking to select it.");
+            try {
+
+                sequentialRadioLabel.waitUntilClickable().click();
+            } catch (Exception e) {
+
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", sequentialRadioLabel);
+            }
+
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+            try {
+                if (Confirm_button.withTimeoutOf(Duration.ofSeconds(3)).isCurrentlyVisible()) {
+                    log.info("Confirmation pop-up appeared. Clicking Confirm.");
+                    Confirm_button.waitUntilClickable().click();
+                    withAction().pause(Duration.ofSeconds(2)).build().perform();
+                }
+            } catch (Exception e) {
+                log.info("No confirmation pop-up appeared after clicking Sequential.");
+            }
+            boolean isSelectedAfter = !sequentialRadioLabel.findElements(By.xpath(".//span[contains(@class, 'Mui-checked')]")).isEmpty();
+            Assert.assertTrue("Failed to select Sequential radio button", isSelectedAfter);
+            log.info("Successfully selected Sequential radio button.");
+        } else {
+            log.info("Sequential radio button is already selected. No action taken.");
+        }
     }
 
     public void DocumentActionandapprovalgroupUpdate(DataTable table) {

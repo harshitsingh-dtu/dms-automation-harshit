@@ -109,6 +109,8 @@ Feature: To Validate the User Ids present in the track for DN
     Then User clicks on close button
     Then User clicks on edit icon
     Then User clicks on Auth Scope Tab
+    Then Clicks on DF Auth scope Expand All button if Expand is visible
+    Then User deletes all the auth Lines if available
     Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family | Product |
       | FX          | Cash           | Future  |

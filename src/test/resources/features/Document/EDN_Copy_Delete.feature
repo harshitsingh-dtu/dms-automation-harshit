@@ -19,6 +19,7 @@ Feature: Validate Client is removed from DN edits
 #      | PB-1 Legal Entity Name  |
 #      | Client-1 Legal Entity Name   |
 #      | EB-1 Legal Entity Name     |
+    And User unselects the Show only latest version checkbox if it is selected
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
@@ -109,6 +110,7 @@ Feature: Validate Client is removed from DN edits
     And User select the LEIs
       |Client 1         |3G Fund, L.P.          |
     Then User clicks on Next button
+    Then User waits for 2 seconds
     Then User validates the toast message
       |Document already exists with this combination|
 

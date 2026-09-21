@@ -471,36 +471,35 @@ public class QueryBuilderPageObject extends PageObject {
         String tenorValue = dataTable.get("Tenor Value");
         String tenorType = dataTable.get("Tenor");
         if (productFamily != null && !productFamily.isEmpty()) {
-            auth_ProductFamily_DN.waitUntilClickable();
-            withAction().moveToElement(auth_ProductFamily_DN).click().sendKeys(productFamily).build().perform();
+            auth_ProductFamily_DN.waitUntilClickable().click();
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            auth_ProductFamily_DN.sendKeys(org.openqa.selenium.Keys.chord(org.openqa.selenium.Keys.CONTROL, "a"), productFamily);
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             WebElementFacade familyOption = findVisibleDropdownOption_DN(productFamily);
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", familyOption);
             familyOption.waitUntilClickable().click();
-            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
         }
-
         if (product != null && !product.isEmpty()) {
             String[] splitValuesArray = product.split(",");
+            auth_Product_DN.waitUntilClickable().click();
+            withAction().pause(Duration.ofMillis(500)).build().perform();
 
             for (String eachValue : splitValuesArray) {
                 String trimmedValue = eachValue.trim();
-
-                auth_Product_DN.waitUntilClickable();
-                withAction().moveToElement(auth_Product_DN).click().sendKeys(trimmedValue).build().perform();
+                auth_Product_DN.sendKeys(org.openqa.selenium.Keys.chord(org.openqa.selenium.Keys.CONTROL, "a"), trimmedValue);
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 WebElementFacade option = findVisibleDropdownOption_DN(trimmedValue);
                 getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", option);
                 option.waitUntilClickable().click();
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
             }
-
-            withAction().sendKeys(Keys.ESCAPE).build().perform();
+            withAction().sendKeys(org.openqa.selenium.Keys.ESCAPE).build().perform();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
         }
         if (tenorValue != null && !tenorValue.isEmpty()) {
-            auth_TenorValue_DN.waitUntilVisible().clear();
-            withAction().moveToElement(auth_TenorValue_DN).click().sendKeys(tenorValue).build().perform();
+            auth_TenorValue_DN.waitUntilVisible().click();
+            auth_TenorValue_DN.sendKeys(org.openqa.selenium.Keys.chord(org.openqa.selenium.Keys.CONTROL, "a"), tenorValue);
             withAction().pause(Duration.ofSeconds(1)).build().perform();
         }
         if (tenorType != null && !tenorType.isEmpty()) {

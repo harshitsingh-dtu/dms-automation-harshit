@@ -675,7 +675,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade DocumentDropDown_btn;
     @FindBy(xpath = "//button[text()='Commit']")
     private WebElementFacade popup_Commit_btn;
-    @FindBy(xpath = "//button[@aria-label='Approve']")
+    @FindBy(xpath = "(//button[@data-testid='action-buttons-trigger-approve'])[1]")
     private WebElementFacade ApproveBtn_approvalGrp;
     @FindBy(xpath = "//button[text()=\"Approval Workflow\"]")
     private WebElementFacade Approval_Workflow_tab_4Way;
@@ -724,8 +724,8 @@ public class DocumentCreateNewPageObject extends PageObject {
 
     @FindBy(xpath = "//div[@data-testid='auth-scope-preview-main-container']//div[contains(@data-testid,'auth-line-preview-root-')]")
     private List<WebElementFacade> AuthLinePreviewRows;
-    @FindBy(xpath = "(//*[@data-testid='multiselect-text-field-input'])[2]")
-    private WebElementFacade ProductFamilyDropDown;
+    @FindBy(xpath = "//div[@data-testid='doc-flow-interactive-tabs-container']//button[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='limit scope']")
+    private WebElementFacade limitScopeTab;
 
 
     public void selectDates(DataTable dataTable) {
@@ -3102,16 +3102,24 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
     public void EnableLimitLine() {
-        int listSize = EnableLimitLine.size();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        String rowSwitchesXPath = "//tbody//tr//*[contains(@class,'MuiSwitch-root')]//input[@type='checkbox']";
+        int listSize = getDriver().findElements(By.xpath(rowSwitchesXPath)).size();
+        if (listSize == 0) {
+            log.warn("No limit lines were found in the table body to enable.");
+        }
         for (int i = 0; i < listSize; i++) {
             boolean success = false;
             int retries = 0;
             while (!success && retries < 3) {
                 try {
-                    WebElement element = getDriver().findElements(By.xpath("//*[contains(@class,'MuiSwitch-root')]//input[@type='checkbox']")).get(i);
-                    evaluateJavascript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
-                    withAction().pause(Duration.ofSeconds(1)).build().perform();
-                    evaluateJavascript("arguments[0].click();", element);
+                    WebElement element = getDriver().findElements(By.xpath(rowSwitchesXPath)).get(i);
+
+                    if (!element.isSelected()) {
+                        evaluateJavascript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
+                        withAction().pause(Duration.ofMillis(500)).build().perform();
+                        evaluateJavascript("arguments[0].click();", element);
+                    }
                     success = true;
                 } catch (StaleElementReferenceException | IndexOutOfBoundsException e) {
                     retries++;
@@ -4042,4 +4050,9 @@ public class DocumentCreateNewPageObject extends PageObject {
                 .filter(s -> !s.isEmpty())
                 .collect(Collectors.toList());
     }
+
+    public void clickLimitScopeTab() {
+        limitScopeTab.waitUntilClickable().click();
+    }
+
 }

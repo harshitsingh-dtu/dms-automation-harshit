@@ -34,6 +34,7 @@ public class DocumentSingleEditStep extends PageObject {
         documentPageObject.clickMenuButton();
         documentPageObject.clickDocumentTab();
         documentPageObject.verifyDocumentText();
+        documentPageObject.unselectShowOnlyLatestVersion();
     }
     @Given("^User clicks on All documents in side menu$")
     public void user_clicks_on_all_document_screen(){

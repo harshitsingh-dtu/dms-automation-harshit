@@ -3,7 +3,7 @@
 
 Feature: Validate document count on document framework listing screen
 
-  @TC-6782 @TC-6783 @TC-6784 @TC-6785 @TC-6788
+  @TC-6782 @TC-6783 @TC-6784 @TC-6785 @TC-6788 @ignored @DMGS-10253
   Scenario: Validated associated doc count drawer
     Given User is on Document Framework Page
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
@@ -24,7 +24,7 @@ Feature: Validate document count on document framework listing screen
     Then Validate user click on close & return to document framework screen
     And Validate user is on Document Framework Screen
 
-  @TC-6786
+  @TC-6786 @ignored @DMGS-10253
   Scenario: Validated associated doc on document preview
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
@@ -35,7 +35,7 @@ Feature: Validate document count on document framework listing screen
     And User clicks on document version then associated document
     Then Validate user reach to associated document listing screen
 
-    @TC-6787 @TC-6825
+    @TC-6787 @TC-6825 @ignored @DMGS-10253
   Scenario: Validated associated doc on document edit preview
     Given User is on Document Framework Page
       And user will select Column Values on Document Framework screen

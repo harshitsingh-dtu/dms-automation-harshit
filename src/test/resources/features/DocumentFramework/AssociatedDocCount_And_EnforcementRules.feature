@@ -113,10 +113,11 @@ Scenario: Validate Enforcement Rule on DF edit
       |EB-1 Legal Entity Name        |3G Fund, L.P.        |
       |Client-1 Legal Entity Name    |3G Fund, L.P.        |
     Then User clicks on edit icon
-    And User waits for 10 seconds
-    And User will select action type for edit
-      | Action type |
-      | EDIT LIMIT  |
-    And User will click on Submit Button
+#    And User waits for 10 seconds
+#    And User will select action type for edit
+#      | Action type |
+#      | EDIT LIMIT  |
+#    And User will click on Submit Button
     And User waits for 5 seconds
+    Then User clicks on Limit Scope Tab DN
     Then User enable the Limit line and validate the same

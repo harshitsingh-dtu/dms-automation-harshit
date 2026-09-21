@@ -41,11 +41,12 @@ Feature: To validate the Tenor configuration in 4 Way
       | Years      |
     Then User clicks on Add Auth Line
     Then User click on Tenor Configuration
-    Then user select tenor value and auth tenor for "FX Tenor" product
+     Then user select tenor value and auth tenor for "Overall Tenor" product
       | 10 | Business Days |
     Then User click on save tenor button
-    Then User validates the message
-      | Tenor changes as specified will be applied to the Authorisation Scope in the document. Please confirm? |
+    Then User validates text is visible
+      |Text                      |
+      |Tenor changes as specified will be applied to the Authorisation Scope in the document. Please confirm?|
     Then User clicks on confirm button
     Then User will validate the tenor value and auth value
       | FX Cash Future | 10 | Business Days |
@@ -61,7 +62,7 @@ Feature: To validate the Tenor configuration in 4 Way
     Then User will validate the tenor value and auth value
       | FX Cash Future | 6 | Months |
     Then User click on Tenor Configuration
-    Then user select tenor value and auth tenor for "FX Tenor" product
+     Then user select tenor value and auth tenor for "Overall Tenor" product
       | 5 | Business Days |
     Then User click on save tenor button
     Then User clicks on confirm button
@@ -86,7 +87,8 @@ Feature: To validate the Tenor configuration in 4 Way
       | 1 | Years |
     Then User clicks on clear all button
     Then User clicks on Cancel button of tenor config popup
-    Then User deletes all the auth Lines
+    Then Clicks on DF Auth scope Expand All button if Expand is visible
+    Then User deletes all the auth Lines if available
     Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family | Product                                                                |
       | FX          | Bullion        | Bullion Vanilla Options,Bullion Exotic Options,Bullion Spot or Forward |

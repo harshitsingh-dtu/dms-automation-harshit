@@ -34,6 +34,12 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     @Given("User is on Document Framework Page")
     public void user_is_on_document_Framework_page() {
         DocumentFrameworkPageObject.navigateToDocumentFrameWorkScreen();
+        DocumentFrameworkPageObject.unselectShowOnlyLatestVersionDF();
+    }
+
+    @And("^User unselects the Show only latest version checkbox on DF screen if it is selected$")
+    public void userUnselectsShowOnlyLatestVersionCheckboxOnDF() {
+        DocumentFrameworkPageObject.unselectShowOnlyLatestVersionDF();
     }
     @And("User validates DocType column is removed from DF Dashboard")
     public void Validate_Doc_Type_Column_Removal_DF_Dashboard() {

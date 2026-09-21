@@ -18,6 +18,7 @@ public class DocumentTrackPageStep extends PageObject {
         documentPageObject.clickMenuButton();
         documentPageObject.clickDocumentTab();
         documentPageObject.verifyDocumentText();
+        documentPageObject.unselectShowOnlyLatestVersion();
     }
     @Then("User will search the document to be track")
     public void user_will_search_the_document_to_be_track(DataTable table) {

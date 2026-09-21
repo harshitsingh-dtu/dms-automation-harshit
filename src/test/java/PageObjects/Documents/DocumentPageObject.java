@@ -224,6 +224,10 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade unsupportedFuncPopupHeading;
     @FindBy(xpath = "//p[contains(@data-testid, 'confirmation-popup-message')]")
     private WebElementFacade unsupportedFuncPopupMessage;
+    @FindBy(xpath = "//label[@class='checkbox-label' and @data-testid='latest-version-label']//input[@type='checkbox']")
+    private WebElementFacade latestVersionCheckboxInput;
+    @FindBy(xpath = "//label[@class='checkbox-label' and @data-testid='latest-version-label']")
+    private WebElementFacade latestVersionCheckboxLabel;
 
     public void checkTitle() {
         try {
@@ -814,6 +818,22 @@ public class DocumentPageObject extends PageObject {
                 "Popup Message mismatch. Expected: [" + expectedMessage + "] but found: [" + actualMessage + "]",
                 actualMessage.equalsIgnoreCase(expectedMessage)
         );
+    }
+
+    public void unselectShowOnlyLatestVersion() {
+        try {
+            latestVersionCheckboxLabel.withTimeoutOf(Duration.ofSeconds(5)).waitUntilPresent();
+            if (latestVersionCheckboxInput.isSelected()) {
+                log.info("'Show only latest version' checkbox is currently SELECTED. Unselecting it now.");
+
+                latestVersionCheckboxLabel.waitUntilClickable().click();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+            } else {
+                log.info("'Show only latest version' checkbox is already UNSELECTED. Skipping action.");
+            }
+        } catch (Exception e) {
+            log.error("Failed to interact with 'Show only latest version' checkbox: " + e.getMessage());
+        }
     }
 }
 

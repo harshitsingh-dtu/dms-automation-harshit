@@ -404,6 +404,10 @@ public class DocumentFrameworkPageObject extends PageObject {
 
     @FindBy(xpath = "//table[@data-testid='doc-table-element']//tbody//tr[1]//td[starts-with(@data-testid,'table-cell-documentCount-')]")
     private WebElementFacade DocCount_Row;
+    @FindBy(xpath = "//label[@class='checkbox-label-df' and @data-testid='latest-version-label-df']//input[@type='checkbox']")
+    private WebElementFacade latestVersionCheckboxInputDF;
+    @FindBy(xpath = "//label[@class='checkbox-label-df' and @data-testid='latest-version-label-df']")
+    private WebElementFacade latestVersionCheckboxLabelDF;
 
     public void filterAndSelectColumnValues_DF(DataTable table) {
         withAction().pause(Duration.ofSeconds(4)).build().perform();
@@ -1289,6 +1293,27 @@ public class DocumentFrameworkPageObject extends PageObject {
         return fallbackErrorBubble.withTimeoutOf(java.time.Duration.ofSeconds(20))
                 .waitUntilVisible()
                 .getText();
+    }
+    public void unselectShowOnlyLatestVersionDF() {
+        try {
+            // Wait for the label area to be present on screen
+            latestVersionCheckboxLabelDF.withTimeoutOf(Duration.ofSeconds(5)).waitUntilPresent();
+
+            // Check if the underlying input element is selected
+            if (latestVersionCheckboxInputDF.isSelected()) {
+                log.info("'Show only latest version' checkbox on DF screen is currently SELECTED. Unselecting it now.");
+
+                // Click the label to toggle the checkbox off
+                latestVersionCheckboxLabelDF.waitUntilClickable().click();
+
+                // Pause to allow the table data to refresh
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+            } else {
+                log.info("'Show only latest version' checkbox on DF screen is already UNSELECTED. Skipping action.");
+            }
+        } catch (Exception e) {
+            log.error("Failed to interact with 'Show only latest version' checkbox on DF screen: " + e.getMessage());
+        }
     }
 
 }

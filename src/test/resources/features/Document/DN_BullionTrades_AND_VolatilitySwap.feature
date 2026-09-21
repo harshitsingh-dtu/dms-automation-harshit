@@ -147,6 +147,25 @@ Feature: Validating Bullion Trades & Volatility Swap (Dataset is getting created
       |Document Version ID|
       | DN-|
     And User clicks on Auth Scope Tab
+    Then Clicks on DF Auth scope Expand All button if Expand is visible
+    Then User deletes all the auth Lines if available
+    Then User clicks select All in Auth Scope for Bullion Product Family
+      | Asset Class | Product Family | Product                 |
+      | FX          | Bullion        | Bullion Vanilla Options |
+    Then User DeSelects Bullion Product family and validate
+    Then User clicks select All in Auth Scope for Bullion Product Family
+      | Asset Class | Product Family | Product                 |
+      | FX          | Bullion        | Bullion Vanilla Options |
+    And User clicks on Add Auth Line
+    And User validates the Auth line is added
+      | Asset Class | Product Family  | Product                  |
+      | FX          | Bullion         | Bullion Vanilla Options  |
+    And User enables all Auth Lines
+    Then User clicks on Next Button on Auth Scope
+    And User validates the message
+      |Auth scope saved successfully|
+    Then User clicks on Auth Scope Tab
+    Then Clicks on DF Auth scope Expand All button if Expand is visible
     And User deletes the lines created
     And User clicks on Save As Draft button
     Then User validates the message

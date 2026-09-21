@@ -1898,4 +1898,9 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.validateAttributesForAuthLine(authLineName, table);
     }
 
+    @Then("^User clicks on Limit Scope Tab DN$")
+    public void userClicksOnLimitScopeTabDN() {
+        documentCreateNewPageObject.clickLimitScopeTab();
+    }
+
 }

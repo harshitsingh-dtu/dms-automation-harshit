@@ -108,6 +108,11 @@ public class DocumentPageStep extends PageObject {
         documentPageObject.checkifallcolumns();
     }
 
+    @And("^User unselects the Show only latest version checkbox if it is selected$")
+    public void userUnselectsShowOnlyLatestVersionCheckbox() {
+        documentPageObject.unselectShowOnlyLatestVersion();
+    }
+
     @And("^User can see the track button on the document screen$")
     public void user_can_see_the_track_button_on_the_document_screen() {
         Assert.assertTrue(documentPageObject.getTrack_col().isVisible());
