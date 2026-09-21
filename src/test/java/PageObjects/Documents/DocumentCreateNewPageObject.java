@@ -1973,7 +1973,9 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
     public void clickOnExpandIconForAuthLine(String AuthLine) {
-        WebElement AuthLineExpandIcon = getDriver().findElement(By.xpath("//span[translate(normalize-space(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '" + AuthLine.toLowerCase() + "']//../../../following-sibling::div//*[local-name()='svg']"));
+        By xpath = By.xpath("//span[translate(normalize-space(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '" + AuthLine.toLowerCase() + "']//../../../following-sibling::div//*[local-name()='svg']");
+        withTimeoutOf(Duration.ofSeconds(15)).waitFor(xpath);
+        WebElement AuthLineExpandIcon = getDriver().findElement(xpath);
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", AuthLineExpandIcon);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         AuthLineExpandIcon.click();
@@ -1981,7 +1983,9 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
     public void clickOnExpandIconForAuthLineFor4Way(String AuthLine) {
-        WebElement AuthLineExpandIcon = getDriver().findElement(By.xpath("//span[translate(normalize-space(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '" + AuthLine.toLowerCase() + "']/ancestor::div[@class='accordion-summary']/parent::div/following-sibling::div//*[local-name()='svg']"));
+        By xpath = By.xpath("//span[translate(normalize-space(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '" + AuthLine.toLowerCase() + "']/ancestor::div[@class='accordion-summary']/parent::div/following-sibling::div//*[local-name()='svg']");
+        withTimeoutOf(Duration.ofSeconds(15)).waitFor(xpath);
+        WebElement AuthLineExpandIcon = getDriver().findElement(xpath);
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", AuthLineExpandIcon);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         AuthLineExpandIcon.click();

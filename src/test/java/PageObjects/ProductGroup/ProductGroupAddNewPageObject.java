@@ -78,6 +78,10 @@ public class ProductGroupAddNewPageObject extends PageObject {
     private WebElementFacade EditCurrencyForAuthLines;
     @FindBy(xpath = "(//img[@title='Edit'])[2]")
     private WebElementFacade EditCurrencyForCopiedAuthLines;
+    @FindBy(xpath = "(//img[@title='Edit'])[1]")
+    private WebElementFacade EditRowForAuthLines;
+    @FindBy(xpath = "(//img[@title='Edit'])[2]")
+    private WebElementFacade EditRowForCopiedAuthLines;
     @FindBy(xpath = "(//img[@title='Delete'])[2]")
     private WebElementFacade DeleteCopiedLine;
     @FindBy(xpath = "//button[@disabled and text()='Add Auth Line']")

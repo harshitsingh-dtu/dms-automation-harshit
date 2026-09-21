@@ -640,7 +640,7 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User clicks on Auth Scope Tab")
     public void user_click_on_Auth_Scope() {
-        documentCreateNewPageObject.getAuthScope_tab().waitUntilVisible();
+        documentCreateNewPageObject.getAuthScope_tab().withTimeoutOf(Duration.ofSeconds(30)).waitUntilVisible();
         getJavascriptExecutorFacade().executeScript(
                 "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",
                 documentCreateNewPageObject.getAuthScope_tab()
