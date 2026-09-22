@@ -84,6 +84,10 @@ public class Hooks extends PageObject {
     @FindBy(xpath = "//div[contains(@class,'sidebar-icon')]")
     private WebElementFacade sidebarIcon;
 
+    // NEW: Cookie Pop-up Accept Button (Using ID and Text from DOM)
+    @FindBy(xpath = "//button[@id='ketch-banner-button-primary' or normalize-space()='Accept All Cookies']")
+    private WebElementFacade acceptAllCookiesBtn;
+
     // =========================================================
     // STATIC FIELDS
     // volatile added: prevents stale reads in parallel test runs
@@ -91,6 +95,7 @@ public class Hooks extends PageObject {
     static WebDriver driver;
     static volatile boolean cookiesResult = false;
     private static boolean globalSetupDone = false;
+
     @Before(value = "not @PureApi", order = 1)
     public static void globalSetup() {
         if (!globalSetupDone) {
@@ -140,14 +145,14 @@ public class Hooks extends PageObject {
     @Before(value = "@ConfigureApprovalMatrix", order = 3)
     public void configureMatrixHook() {
         log.info("Hook Triggered: Automatically configuring matrix...");
-        
+
         // 1. Navigate to Approval Matrix listing
         approvalMatrixPageObject.navigateToApprovalMatrixListingScreen();
-        
+
         // 1.5. Search for the specific matrix on the listing screen
         try {
             log.info("Searching for Approval Matrix for OSTTRA INDIA SERVICES PRIVATE LIMITED PB DN...");
-            
+
             // Select LEI
             WebElementFacade selectLEI = approvalMatrixPageObject.getSelectLEI();
             selectLEI.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible();
@@ -186,7 +191,7 @@ public class Hooks extends PageObject {
             // Validate that we found it
             WebElementFacade searchedMatrix = approvalMatrixPageObject.getSearchedMatrix();
             searchedMatrix.waitUntilVisible();
-            org.junit.Assert.assertTrue("Approval matrix search failed: expected OSTTRA INDIA SERVICES PRIVATE LIMITED", 
+            org.junit.Assert.assertTrue("Approval matrix search failed: expected OSTTRA INDIA SERVICES PRIVATE LIMITED",
                     searchedMatrix.getText().trim().equalsIgnoreCase("OSTTRA INDIA SERVICES PRIVATE LIMITED"));
         } catch (Exception e) {
             log.error("Failed to filter and search Approval Matrix: " + e.getMessage(), e);
@@ -200,7 +205,7 @@ public class Hooks extends PageObject {
         // 3. Perform the matrix checks on the Update screen
         boolean isAllConfigured = true;
         String groupName = "Automation_OT_ApprovalGroup_DN_Osttra";
-        
+
         // Resolve group name if needed
         String resolvedGroup = PageObjects.Approval.ApprovalgroupCreatePageObject.getGeneratedGroupName(groupName);
         if (resolvedGroup != null) {
@@ -208,11 +213,11 @@ public class Hooks extends PageObject {
         }
 
         String[] actionsList = {
-            "New Document", "Edit Approval Workflow", "Edit Enforcement Rules", 
-            "Edit Document Terms", "Remove Currency", "Remove Products", 
-            "Terminate Document", "Apply USP Rider", "Edit Document"
+                "New Document", "Edit Approval Workflow", "Edit Enforcement Rules",
+                "Edit Document Terms", "Remove Currency", "Remove Products",
+                "Terminate Document", "Apply USP Rider", "Edit Document"
         };
-        
+
         for (String actionName : actionsList) {
             String xpath = "//td[normalize-space()='" + actionName + "']/following-sibling::td//input";
             try {
@@ -221,7 +226,7 @@ public class Hooks extends PageObject {
                 org.openqa.selenium.WebElement labelElement = getDriver().findElement(By.xpath(labelXpath));
                 ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({block: 'center'});", labelElement);
                 withAction().pause(Duration.ofMillis(200)).build().perform();
-                
+
                 WebElementFacade el = find(By.xpath(xpath));
                 String actualGroup = el.getAttribute("value").trim();
                 if (!actualGroup.equalsIgnoreCase(groupName)) {
@@ -235,13 +240,13 @@ public class Hooks extends PageObject {
                 break;
             }
         }
-        
+
         if (isAllConfigured) {
             log.info("Approval Matrix is ALREADY configured with approval group '" + groupName + "' for all actions. Navigating back to listing screen...");
             approvalMatrixPageObject.navigateToApprovalMatrixListingScreen();
             return;
         }
-        
+
         log.info("Approval Matrix is NOT fully configured. Initiating configuration steps...");
         approvalMatrixUpdatePageObject.getUpdate_approval_matrix_header_text().withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible();
 
@@ -318,6 +323,9 @@ public class Hooks extends PageObject {
             log.info("Login Attempt: " + attempts);
 
             try {
+
+                // 1. Handle Cookie Popup immediately to prevent element interception
+                acceptCookiesIfPresent();
                 // Wait for the username field to be ready for interaction
                 username.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible().waitUntilClickable();
                 username.click();
@@ -362,7 +370,7 @@ public class Hooks extends PageObject {
                         log.warn("TOTP window ending in " + secondsRemaining + "s - waiting for next window.");
                         withAction().pause(Duration.ofSeconds(secondsRemaining + 1)).build().perform();
                     }
-                // Generate 6-digit MFA code and submit
+                    // Generate 6-digit MFA code and submit
                     TotpCode.sendKeys(getTOTPCode(configfileReader.getDataFromConfigFile("secretKey")));
                     submit.waitUntilClickable().click();
                 }
@@ -401,6 +409,21 @@ public class Hooks extends PageObject {
             org.junit.Assert.fail("Failed to login securely after " + retryCount + " attempts.");
         }
     }
+
+    // Helper method to catch and clear the cookie banner overlay
+    private void acceptCookiesIfPresent() {
+        try {
+            if (acceptAllCookiesBtn.withTimeoutOf(Duration.ofSeconds(5)).isCurrentlyVisible()) {
+                log.info("Cookie popup detected. Clicking 'Accept All Cookies'...");
+                acceptAllCookiesBtn.waitUntilClickable().click();
+                // Brief pause to allow the modal overlay to fully fade out
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+            }
+        } catch (Exception e) {
+            log.info("Cookie popup did not appear, proceeding with login workflow.");
+        }
+    }
+
     // Decodes the Secret Key and generates a valid 6-digit TOTP code
     private String getTOTPCode(String secretKey) {
         Base32 base32 = new Base32();
@@ -456,6 +479,7 @@ public class Hooks extends PageObject {
             }
         }
     }
+
     //deleteStaleCookieFile
     // Deletes the local cookie file to ensure a clean login for the first test of a build
     private void deleteStaleCookieFile() {
@@ -469,6 +493,7 @@ public class Hooks extends PageObject {
             log.warn("deleteStaleCookieFile: could not delete - " + e.getMessage());
         }
     }
+
     // Checks current URL and DOM to detect if the session has been kicked out to a logout/login page
     private boolean isOnLogoutPage() {
         try {
@@ -499,6 +524,7 @@ public class Hooks extends PageObject {
             return false;
         }
     }
+
     // Navigates from the logout screen back to the SSO login form to allow re-entry
     private void recoverFromLogoutPage() {
         try {
