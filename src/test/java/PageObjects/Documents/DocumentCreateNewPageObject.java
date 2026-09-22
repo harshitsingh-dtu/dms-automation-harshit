@@ -726,6 +726,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private List<WebElementFacade> AuthLinePreviewRows;
     @FindBy(xpath = "//div[@data-testid='doc-flow-interactive-tabs-container']//button[translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='limit scope']")
     private WebElementFacade limitScopeTab;
+    @FindBy(xpath = "(//*[@data-testid='multiselect-text-field-input'])[2]")
+    private WebElementFacade ProductFamilyDropDown;
 
 
     public void selectDates(DataTable dataTable) {
