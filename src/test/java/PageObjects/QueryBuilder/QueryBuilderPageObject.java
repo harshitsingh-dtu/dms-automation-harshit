@@ -252,22 +252,48 @@ public class QueryBuilderPageObject extends PageObject {
         }
     }
     public void AddEdit_multiple_queryblock_details(DataTable table) {
+        // Clear out any existing query blocks first to prevent session-persistence conflicts
+        int existingBlocksCount = getDriver().findElements(By.xpath("//div[@class='query-builder-rule']")).size();
+        for (int i = 0; i < existingBlocksCount; i++) {
+            try {
+                WebElement deleteBtn = getDriver().findElement(By.xpath("//div[@class='qb-actions']//*[name()='svg'][1]"));
+                evaluateJavascript("arguments[0].click();", deleteBtn);
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+            } catch (Exception e) {
+                // Ignore if cannot click
+            }
+        }
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         int block = 1;
 
         for (Map<String, String> row : data) {
             AddEdit_Documentfield.waitUntilVisible();
             WebElementFacade fieldInput = find(By.xpath("//div[@class='query-builder-rule'][" + block + "]//input[@placeholder='Select field']"));
-            withAction().moveToElement(fieldInput).click().sendKeys(row.get("field")).pause(Duration.ofSeconds(1)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            fieldInput.click();
+            fieldInput.sendKeys(row.get("field"));
+            waitABit(1000);
+            fieldInput.sendKeys(Keys.ARROW_DOWN, Keys.RETURN);
+            waitABit(1000);
+
             AddEdit_Documentoperator.waitUntilVisible();
             WebElementFacade operatorInput = find(By.xpath("//div[@class='query-builder-rule'][" + block + "]//input[@placeholder='Operators']"));
-            withAction().moveToElement(operatorInput).click().sendKeys(row.get("operator")).pause(Duration.ofSeconds(1)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            operatorInput.click();
+            operatorInput.sendKeys(row.get("operator"));
+            waitABit(1000);
+            operatorInput.sendKeys(Keys.ARROW_DOWN, Keys.RETURN);
+            waitABit(1000);
+
             if (row.get("field").toUpperCase().contains("ID")) {
                 WebElementFacade valueInput = find(By.xpath("//div[@class='query-builder-rule'][" + block + "]//div[3]//input"));
-                withAction().moveToElement(valueInput).click().sendKeys(row.get("value")).pause(Duration.ofSeconds(1)).build().perform();
+                valueInput.click();
+                valueInput.sendKeys(row.get("value"));
+                waitABit(1000);
             } else {
                 WebElementFacade valueInput = find(By.xpath("//div[@class='query-builder-rule'][" + block + "]//div[3]//input"));
-                withAction().moveToElement(valueInput).click().sendKeys(row.get("value")).pause(Duration.ofSeconds(1)).build().perform();
+                valueInput.click();
+                valueInput.sendKeys(row.get("value"));
+                waitABit(1000);
+
                 String targetedValue = row.get("value").trim();
                 String caseInsensitiveXpath = "//div[@role='presentation']//*[translate(normalize-space(text()), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')='"
                         + targetedValue.toUpperCase() + "']";
@@ -278,14 +304,19 @@ public class QueryBuilderPageObject extends PageObject {
                     evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", valueOnListingScreen);
                     evaluateJavascript("arguments[0].click();", valueOnListingScreen);
                 }
-                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                waitABit(1000);
             }
             if (row.get("condition").equalsIgnoreCase("and")) {
                 add_queryblock.click();
                 block++;
             } else if (row.get("condition").equalsIgnoreCase("or")) {
                 add_queryblock.click();
-                withAction().moveToElement(find(By.xpath("//div[@role='group'][" + block + "]//button[text()='OR']"))).click().build().perform();
+                WebElementFacade orBtn = find(By.xpath("//div[@role='group'][" + block + "]//button[text()='OR']"));
+                try {
+                    orBtn.click();
+                } catch (Exception clickEx) {
+                    evaluateJavascript("arguments[0].click();", orBtn);
+                }
                 block++;
             } else {
                 log.info("Query blocks added successfully.");
@@ -471,35 +502,36 @@ public class QueryBuilderPageObject extends PageObject {
         String tenorValue = dataTable.get("Tenor Value");
         String tenorType = dataTable.get("Tenor");
         if (productFamily != null && !productFamily.isEmpty()) {
-            auth_ProductFamily_DN.waitUntilClickable().click();
-            withAction().pause(Duration.ofMillis(500)).build().perform();
-            auth_ProductFamily_DN.sendKeys(org.openqa.selenium.Keys.chord(org.openqa.selenium.Keys.CONTROL, "a"), productFamily);
+            auth_ProductFamily_DN.waitUntilClickable();
+            withAction().moveToElement(auth_ProductFamily_DN).click().sendKeys(productFamily).build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
             WebElementFacade familyOption = findVisibleDropdownOption_DN(productFamily);
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", familyOption);
             familyOption.waitUntilClickable().click();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
         }
+
         if (product != null && !product.isEmpty()) {
             String[] splitValuesArray = product.split(",");
-            auth_Product_DN.waitUntilClickable().click();
-            withAction().pause(Duration.ofMillis(500)).build().perform();
 
             for (String eachValue : splitValuesArray) {
                 String trimmedValue = eachValue.trim();
-                auth_Product_DN.sendKeys(org.openqa.selenium.Keys.chord(org.openqa.selenium.Keys.CONTROL, "a"), trimmedValue);
+
+                auth_Product_DN.waitUntilClickable();
+                withAction().moveToElement(auth_Product_DN).click().sendKeys(trimmedValue).build().perform();
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
                 WebElementFacade option = findVisibleDropdownOption_DN(trimmedValue);
                 getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", option);
                 option.waitUntilClickable().click();
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
             }
-            withAction().sendKeys(org.openqa.selenium.Keys.ESCAPE).build().perform();
+
+            withAction().sendKeys(Keys.ESCAPE).build().perform();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
         }
         if (tenorValue != null && !tenorValue.isEmpty()) {
-            auth_TenorValue_DN.waitUntilVisible().click();
-            auth_TenorValue_DN.sendKeys(org.openqa.selenium.Keys.chord(org.openqa.selenium.Keys.CONTROL, "a"), tenorValue);
+            auth_TenorValue_DN.waitUntilVisible().clear();
+            withAction().moveToElement(auth_TenorValue_DN).click().sendKeys(tenorValue).build().perform();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
         }
         if (tenorType != null && !tenorType.isEmpty()) {

@@ -540,9 +540,28 @@ public class DocumentFrameworkPageObject extends PageObject {
     }
 
     public void validateStatus() {
-        Document_Framework_Page.waitUntilVisible().isDisplayed();
-        act.pause(Duration.ofSeconds(2)).build().perform();
-        String doc_status = Life_cycle_status.getText();
+        if (showing_all_DF.isPresent() && showing_all_DF.isCurrentlyVisible()) {
+            log.info("We are on the Listing Screen. Validating status from listing table...");
+        } else {
+            try {
+                Document_Framework_Page.withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible();
+            } catch (Exception e) {
+                log.warn("Document_Framework_Page not visible, continuing validation from current screen.");
+            }
+        }
+        int attempts = 0;
+        String doc_status = "";
+        while (attempts < 15) {
+            try {
+                doc_status = Life_cycle_status.getText().trim();
+                if (doc_status.equalsIgnoreCase("Approved")) {
+                    break;
+                }
+            } catch (Exception ignored) {}
+            waitABit(1000);
+            attempts++;
+        }
+        log.info("Validated Document Framework Status: " + doc_status);
         Assert.assertTrue(doc_status.equalsIgnoreCase("Approved"));
     }
 

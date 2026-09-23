@@ -352,4 +352,21 @@ public class ApiIntegrationPageObject extends PageObject {
             throw new RuntimeException(e);
         }
     }
+
+    public Response Limit_Scope_Cash_Non_cash(String docID, String docVersionID) throws IOException {
+        try {
+            String url = GET_LIMIT_SCOPE + docID + "/" + docVersionID;
+
+            Request request = new Request.Builder()
+                    .url(url)
+                    .post(getAPIBody("src/test/java/resources/DN_LimitScope2.json"))
+                    .addHeader("Authorization", "Bearer " + generateAuthToken())
+                    .addHeader("Content-Type", "application/json")
+                    .build();
+
+            return client.newCall(request).execute();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

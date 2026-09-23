@@ -1015,7 +1015,12 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getNDF_Checkbox_Enabled());
         withAction().pause(Duration.ofSeconds(1)).build().perform();
-        documentCreateNewPageObject.getNDF_Checkbox_Enabled().click();
+        try {
+            WebElement input = documentCreateNewPageObject.getNDF_Checkbox_Enabled().findElement(By.xpath(".//input"));
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].click();", input);
+        } catch (Exception e) {
+            documentCreateNewPageObject.getNDF_Checkbox_Enabled().click();
+        }
     }
 
     @Then("User verifies NDF Cleared Trades as true on Compare Screen")
@@ -1038,7 +1043,12 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getNDF_Checkbox_Enabled());
         withAction().pause(Duration.ofSeconds(1)).build().perform();
-        documentCreateNewPageObject.getNDF_Checkbox_Enabled().click();
+        try {
+            WebElement input = documentCreateNewPageObject.getNDF_Checkbox_Enabled().findElement(By.xpath(".//input"));
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].click();", input);
+        } catch (Exception e) {
+            documentCreateNewPageObject.getNDF_Checkbox_Enabled().click();
+        }
     }
 
     @Then("User disables the Limit line and validate the same")
@@ -1553,14 +1563,14 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("Verify NDF Cleared Trades checkbox is set to True in EDN Preview")
     public void Validate_NDF_cleared_trade_True() {
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getNDF_Checkbox_True_Preview().withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible();
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getNDF_Checkbox_True_Preview());
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(documentCreateNewPageObject.getNDF_Checkbox_True_Preview().isDisplayed());
     }
     @Then("Verify NDF Cleared Trades checkbox is set to False")
     public void Validate_NDF_cleared_trade_False() {
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getNDF_Checkbox_False_Preview().withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible();
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getNDF_Checkbox_False_Preview());
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(documentCreateNewPageObject.getNDF_Checkbox_False_Preview().isDisplayed());
@@ -1568,14 +1578,14 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("Verify NDF Cleared Trades checkbox is set to true for View as PDF")
     public void Validate_NDF_cleared_trade_True_PDF() {
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getNDF_Checkbox_True_ViewPDF().withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible();
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getNDF_Checkbox_True_ViewPDF());
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(documentCreateNewPageObject.getNDF_Checkbox_True_ViewPDF().isDisplayed());
     }
     @Then("Verify NDF Cleared Trades checkbox is set to False for View as PDF")
     public void Validate_NDF_cleared_trade_False_PDF() {
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.getNDF_Checkbox_False_ViewPDF().withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible();
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getNDF_Checkbox_False_ViewPDF());
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(documentCreateNewPageObject.getNDF_Checkbox_False_ViewPDF().isDisplayed());
@@ -1898,9 +1908,10 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.validateAttributesForAuthLine(authLineName, table);
     }
 
-    @Then("^User clicks on Limit Scope Tab DN$")
-    public void userClicksOnLimitScopeTabDN() {
-        documentCreateNewPageObject.clickLimitScopeTab();
+    @Then("User enable the Limit line where Cash is not present")
+    public void user_enable_Limit_line_where_Cash_is_not_present() {
+        documentCreateNewPageObject.EnableLimitLineWithoutCash();
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 
 }

@@ -56,4 +56,8 @@ public class ApiCall extends PageObject {
     public void generalTerms() throws IOException {
         apiIntegration.generalTerms_DN();
     }
+    @When("User adds Cash and Non-Cash LimitScope via API for Document or Document Framework")
+    public void DN_LimitScope2() throws IOException {
+        apiIntegration.Add_Cash_Non_cash_Limit_lines();
+    }
 }

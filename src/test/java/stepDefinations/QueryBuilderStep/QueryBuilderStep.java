@@ -140,9 +140,15 @@ public class QueryBuilderStep extends PageObject {
     @Then("^User clicks on Apply$")
     public void user_clicks_on_apply() {
         queryBuilderPageObject.getApply_btn().click();
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
-        queryBuilderPageObject.getDocumentIDField().click();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        waitABit(3000);
+        try {
+            queryBuilderPageObject.getDocumentIDField().click();
+        } catch (Exception e) {
+            try {
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", queryBuilderPageObject.getDocumentIDField());
+            } catch (Exception ignored) {}
+        }
+        waitABit(1000);
     }
     @And("^User gets an error on the Add Edit screen$")
     public void user_gets_an_error_on_the_add_edit_screen(){

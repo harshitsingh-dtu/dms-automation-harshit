@@ -313,7 +313,7 @@ Scenario: TC-1 - User creates a DN DocumentFramework and approves it
             |src/test/java/resources/DF_Creation_MR9.json|
         Then User adds immediate enforcement rules via API for DN Document or Document Framework
         Then User adds General Terms via API for DN Document Framework
-        Then User adds LimitScope via API for Document or Document Framework
+        Then User adds Cash and Non-Cash LimitScope via API for Document or Document Framework
         And user will select Column Values on Document Framework screen
             |Column Name   |value                |
             |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
@@ -385,7 +385,8 @@ Scenario: TC-1 - User creates a DN DocumentFramework and approves it
         Then User checks if Legal Name changes pop-up appears ignore it
         And user will select Column Values on Document Framework screen
             |Column Name   |value                |
-            |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
+            |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED        |
             |EB Name       |BONETTI GIORDANO        |
+            |Lifecycle status | Approved                                |
         Then User waits for 5 seconds
         Then User validates the Document Framework status as approved

@@ -82,4 +82,10 @@ public class ApiIntegrationMapper extends PageObject {
         Response response = apiIntegration.generalTerms_DN(docData.getDocumentId(),docData.getDocumentVersionId());
         Assert.assertEquals(200,response.code());
     }
+
+    public void Add_Cash_Non_cash_Limit_lines() throws IOException {
+        Response response = apiIntegration.Limit_Scope_Cash_Non_cash(docData.getDocumentId(),docData.getDocumentVersionId());
+        Assert.assertEquals(200,response.code());
+        System.out.println(response.toString());
+    }
 }

@@ -141,7 +141,8 @@ public void columnText_search(DataTable columns) {
         specificCheckbox.withTimeoutOf(Duration.ofSeconds(10)).waitUntilPresent();
 
         // 5. Evaluate and perform action
-        if (specificCheckbox.isSelected()) {
+        boolean isAlreadyChecked = specificCheckbox.isSelected() || (Boolean) evaluateJavascript("return arguments[0].checked || (arguments[0].parentElement && (arguments[0].parentElement.classList.contains('Mui-checked') || arguments[0].parentElement.classList.contains('checked')));", specificCheckbox);
+        if (isAlreadyChecked) {
             // If it's already checked, clear the search and move to the next item
             if(clickOnCrossIcon.isCurrentlyVisible()){
                 clickOnCrossIcon.click();
@@ -515,18 +516,77 @@ public void columnText_search(DataTable columns) {
             String value = row.get("value");
             log.info("Applying filter on column '{}' with value '{}'", columnName, value);
             try {
-                String inputXPath = "//th[contains(., '" + columnName + "')]//input";
-                WebElement filterInput = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(inputXPath)));
-                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", filterInput);
+                String lowerCaseColumnName = columnName.toLowerCase().trim();
+                String headerXpath = "//th[descendant::*[translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerCaseColumnName + "']] | //th[contains(translate(@data-testid, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerCaseColumnName + "')]";
+                WebElement columnHeader = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(headerXpath)));
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", columnHeader);
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                WebElement filterInput = wait.until(ExpectedConditions.elementToBeClickable(columnHeader.findElement(By.xpath(".//input"))));
                 filterInput.click();
                 filterInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
                 withAction().pause(Duration.ofMillis(500)).build().perform();
                 filterInput.sendKeys(value);
                 filterInput.sendKeys(Keys.SPACE, Keys.BACK_SPACE);
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
-                String optionXPath = "//li[@role='option' and contains(., '" + value + "')] | //div[@role='presentation']//*[contains(text(), '" + value + "')]";
-                WebElement option = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(optionXPath)));
-                option.click();
+                String[] candidateXPaths = {
+                    "//li[@role='option' and contains(., '" + value + "')]",
+                    "//div[@role='presentation']//*[contains(., '" + value + "')]",
+                    "//*[contains(@class, 'MuiAutocomplete-option') and contains(., '" + value + "')]",
+                    "//*[contains(@class, 'MuiMenuItem') and contains(., '" + value + "')]",
+                    "//li[contains(., '" + value + "')]",
+                    "//*[contains(text(), '" + value + "')]"
+                };
+
+                WebElement option = null;
+                for (String xpath : candidateXPaths) {
+                    try {
+                        option = getDriver().findElement(By.xpath(xpath));
+                        if (option != null && option.isDisplayed()) {
+                            log.info("Found list option using XPath: " + xpath);
+                            break;
+                        }
+                    } catch (Exception ignored) {}
+                }
+
+                if (option == null) {
+                    // Fallback to waiting for original xpath if none are visible immediately
+                    String optionXPath = "//li[@role='option' and contains(., '" + value + "')] | //div[@role='presentation']//*[contains(text(), '" + value + "')]";
+                    option = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(optionXPath)));
+                }
+
+                try {
+                    getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", option);
+                    withAction().pause(Duration.ofMillis(500)).build().perform();
+                } catch (Exception ignored) {}
+
+                boolean clicked = false;
+                try {
+                    List<WebElement> checkboxes = option.findElements(By.xpath(".//input[@type='checkbox'] | .//*[contains(@class,'MuiCheckbox-root')] | .//*[local-name()='svg' and contains(@class,'MuiSvgIcon')]"));
+                    if (!checkboxes.isEmpty()) {
+                        for (WebElement cb : checkboxes) {
+                            try {
+                                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", cb);
+                                cb.click();
+                                clicked = true;
+                                log.info("Successfully clicked inner checkbox/svg element.");
+                                break;
+                            } catch (Exception clickEx) {
+                                getJavascriptExecutorFacade().executeScript("arguments[0].click();", cb);
+                                clicked = true;
+                                log.info("Successfully JS-clicked inner checkbox/svg element.");
+                                break;
+                            }
+                        }
+                    }
+                } catch (Exception ignored) {}
+
+                if (!clicked) {
+                    try {
+                        option.click();
+                    } catch (Exception clickEx) {
+                        getJavascriptExecutorFacade().executeScript("arguments[0].click();", option);
+                    }
+                }
                 getDriver().switchTo().activeElement().sendKeys(Keys.ESCAPE);
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
             } catch (Exception e) {

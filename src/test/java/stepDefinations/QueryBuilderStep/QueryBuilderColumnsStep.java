@@ -42,7 +42,7 @@ public class QueryBuilderColumnsStep extends PageObject {
     }
     @And("user will select Column Values on Document listing screen")
     public void user_will_select_LEIsfor_the_filter(DataTable columns){
-        queryBuilderColumnsPageObject.verifyColumn(columns);
+        queryBuilderColumnsPageObject.verifyColumnNew(columns);
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", queryBuilderColumnsPageObject.getDocumentTitle());
     }
 
@@ -155,4 +155,13 @@ public class QueryBuilderColumnsStep extends PageObject {
     @Then("User Verifies The Credit Link Sync Status")
     public void validateCLSyncStatus () {
         queryBuilderColumnsPageObject.creditLinkCLSyncStatusValidation();
-    }}
+    }
+
+    @And("User clears all listing column filters")
+    public void clearAllListingFilters() {
+        getJavascriptExecutorFacade().executeScript(
+            "document.querySelectorAll('.MuiAutocomplete-clearIndicator').forEach(btn => btn.click());"
+        );
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+    }
+}

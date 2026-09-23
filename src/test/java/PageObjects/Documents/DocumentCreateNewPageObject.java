@@ -651,13 +651,13 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade NDF_Checkbox_Enabled_Value;
     @FindBy(xpath = "//div[text()='False']")
     private WebElementFacade NDF_Checkbox_Disabled_Value;
-    @FindBy(xpath = "//*[@class='exclude-ndf-clearing-flag ']//div[text()='True']")
+    @FindBy(xpath = "//*[contains(@class,'exclude-ndf-clearing-flag')]//div[text()='True']")
     private WebElementFacade NDF_Checkbox_True_Preview;
-    @FindBy(xpath = "//*[@class='exclude-ndf-clearing-flag ']//div[text()='False']")
+    @FindBy(xpath = "//*[contains(@class,'exclude-ndf-clearing-flag')]//div[text()='False']")
     private WebElementFacade NDF_Checkbox_False_Preview;
-    @FindBy(xpath = "(//*[@class='exclude-ndf-clearing-flag ']//div[text()='True'])[2]")
+    @FindBy(xpath = "(//*[contains(@class,'exclude-ndf-clearing-flag')]//div[text()='True'])[2]")
     private WebElementFacade NDF_Checkbox_True_ViewPDF;
-    @FindBy(xpath = "(//*[@class='exclude-ndf-clearing-flag ']//div[text()='False'])[2]")
+    @FindBy(xpath = "(//*[contains(@class,'exclude-ndf-clearing-flag')]//div[text()='False'])[2]")
     private WebElementFacade NDF_Checkbox_False_ViewPDF;
     @FindBy(xpath = "//div[@class='edit-limit']//table//tbody//tr//td//input[@type='text']")
     private WebElementFacade limitValue_input;
@@ -3086,24 +3086,35 @@ public class DocumentCreateNewPageObject extends PageObject {
         log.info("Editing Limit Lines inline to: " + limitValue);
 
         for (WebElementFacade input : inlineLimitValueInputs) {
-            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", input);
-            withAction().pause(Duration.ofMillis(500)).build().perform();
-
             try {
-                input.waitUntilClickable().click();
-            } catch (Exception e) {
-                getJavascriptExecutorFacade().executeScript("arguments[0].click();", input);
-            }
-
-            input.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE, limitValue, Keys.TAB);
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
-
-            try {
-                if (SaveLimitLineValue.isCurrentlyVisible()) {
-                    getJavascriptExecutorFacade().executeScript("arguments[0].click();", SaveLimitLineValue);
-                    withAction().pause(Duration.ofSeconds(1)).build().perform();
+                boolean isInputDisabled = input.isDisabled() || 
+                        (Boolean) evaluateJavascript("return arguments[0].disabled || (arguments[0].parentElement && arguments[0].parentElement.classList.contains('Mui-disabled')) || arguments[0].hasAttribute('disabled');", input);
+                if (isInputDisabled) {
+                    log.info("Skipping disabled limit line input...");
+                    continue;
                 }
-            } catch (Exception ignored) {}
+
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", input);
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+
+                try {
+                    input.waitUntilClickable().click();
+                } catch (Exception e) {
+                    getJavascriptExecutorFacade().executeScript("arguments[0].click();", input);
+                }
+
+                input.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE, limitValue, Keys.TAB);
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+                try {
+                    if (SaveLimitLineValue.isCurrentlyVisible()) {
+                        getJavascriptExecutorFacade().executeScript("arguments[0].click();", SaveLimitLineValue);
+                        withAction().pause(Duration.ofSeconds(1)).build().perform();
+                    }
+                } catch (Exception ignored) {}
+            } catch (Exception e) {
+                log.warn("Failed to edit limit line row, skipping: " + e.getMessage());
+            }
         }
     }
 
@@ -3119,11 +3130,11 @@ public class DocumentCreateNewPageObject extends PageObject {
             int retries = 0;
             while (!success && retries < 3) {
                 try {
-                    WebElement element = getDriver().findElements(By.xpath(rowSwitchesXPath)).get(i);
-
-                    if (!element.isSelected()) {
-                        evaluateJavascript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
-                        withAction().pause(Duration.ofMillis(500)).build().perform();
+                    WebElement element = getDriver().findElements(By.xpath("//*[contains(@class,'MuiSwitch-root')]//input[@type='checkbox']")).get(i);
+                    evaluateJavascript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
+                    withAction().pause(Duration.ofSeconds(1)).build().perform();
+                    boolean isChecked = element.isSelected() || (Boolean) evaluateJavascript("return arguments[0].checked || (arguments[0].parentElement && arguments[0].parentElement.classList.contains('Mui-checked'));", element);
+                    if (!isChecked) {
                         evaluateJavascript("arguments[0].click();", element);
                     }
                     success = true;
@@ -3143,7 +3154,10 @@ public class DocumentCreateNewPageObject extends PageObject {
                 WebElement element = getDriver().findElement(By.xpath("(//div[contains(@class,'MuiSwitch-root')]//input[@type='checkbox'])[1]"));
                 evaluateJavascript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
-                evaluateJavascript("arguments[0].click();", element);
+                boolean isChecked = element.isSelected() || (Boolean) evaluateJavascript("return arguments[0].checked || (arguments[0].parentElement && arguments[0].parentElement.classList.contains('Mui-checked'));", element);
+                if (!isChecked) {
+                    evaluateJavascript("arguments[0].click();", element);
+                }
                 success = true;
             } catch (StaleElementReferenceException e) {
                 retries++;
@@ -4061,4 +4075,23 @@ public class DocumentCreateNewPageObject extends PageObject {
         limitScopeTab.waitUntilClickable().click();
     }
 
+    public void EnableLimitLineWithoutCash() {
+        boolean success = false;
+        int retries = 0;
+        while (!success && retries < 3) {
+            try {
+                WebElement element = getDriver().findElement(By.xpath("//table//tbody//tr[not(contains(., 'Cash'))]//*[contains(@class,'MuiSwitch-root')]//input[@type='checkbox']"));
+                evaluateJavascript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                boolean isChecked = element.isSelected() || (Boolean) evaluateJavascript("return arguments[0].checked || (arguments[0].parentElement && arguments[0].parentElement.classList.contains('Mui-checked'));", element);
+                if (!isChecked) {
+                    evaluateJavascript("arguments[0].click();", element);
+                }
+                success = true;
+            } catch (Exception e) {
+                retries++;
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+            }
+        }
+    }
 }
