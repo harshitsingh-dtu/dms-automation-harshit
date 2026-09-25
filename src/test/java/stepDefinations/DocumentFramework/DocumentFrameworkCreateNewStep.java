@@ -327,7 +327,13 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     public void No_Rejection_Reason_in_preview() {
         Assert.assertFalse(DocumentFrameworkPageObject.NoRejectionReasonInDFPreview());
     }
-
+    @Then("User validates that NO LifeCycle status of DF")
+    public void user_validates_that_no_life_cycle_status_of_df(io.cucumber.datatable.DataTable dataTable) {
+        Assert.assertFalse(
+                "The unwanted LifeCycle status was found on the screen, but it should not be there.",
+                DocumentFrameworkPageObject.NoLifeCycleStatus(dataTable)
+        );
+    }
     @And("User clicks on Preview of DF")
     public void click_on_DF_preview() {
         Assert.assertTrue(DocumentFrameworkPageObject.getDF_on_listingScreen().isVisible());
@@ -387,6 +393,15 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     public void approval_Workflow_DN() {
         Assert.assertTrue(DocumentFrameworkPageObject.getApprovalWF_for_DN_Preview().waitUntilVisible().isVisible());
     }
+    @And("^User selects the PB on behalf of EB checkbox on DF$")
+    public void user_selects_pb_on_behalf_of_eb_checkbox_on_df() {
+        DocumentFrameworkPageObject.selectPbOnBehalfOfEb();
+    }
+
+    @Then("^User clicks on Approval Workflow for DN Scope Tab$")
+    public void user_clicks_on_approval_workflow_for_dn_scope_tab() {
+        DocumentFrameworkPageObject.clickApprovalWorkflowForDNTab();
+    }
 
     @And("User validates the tabs of approval Wokflow for DN")
     public void approval_Workflow_DN_tabs() {
@@ -411,9 +426,13 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
 
     @And("User validates ISDA dates is visible and select random date")
     public void generalTerms_ISDADate() {
+        getJavascriptExecutorFacade().executeScript(
+                "arguments[0].scrollIntoView({block: 'center'});",
+                DocumentFrameworkPageObject.getMSDA_text()
+        );
         DocumentFrameworkPageObject.getMSDA_text().shouldBeVisible();
-        DocumentFrameworkPageObject.getMSDA_date_input().click();
-        DocumentFrameworkPageObject.getDate_selection().click();
+        DocumentFrameworkPageObject.getMSDA_date_input().waitUntilClickable().click();
+        DocumentFrameworkPageObject.getDate_selection().waitUntilClickable().click();
     }
 
     @And("User validates MasterAgreement dates is visible and select random date")
@@ -425,16 +444,26 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
 
     @And("User validates MasterAgreement dates is visible and select random date in DF")
     public void generalTerms_MasterAgreementDF() {
+        getJavascriptExecutorFacade().executeScript(
+                "arguments[0].scrollIntoView({block: 'center'});",
+                DocumentFrameworkPageObject.getMasterGiveUp_textDF()
+        );
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getMasterGiveUp_textDF().waitUntilVisible().isVisible());
-        DocumentFrameworkPageObject.getMasterGiveUp_date_input().click();
-        DocumentFrameworkPageObject.getDate_selection().click();
+        DocumentFrameworkPageObject.getMasterGiveUp_date_input().waitUntilClickable().click();
+        DocumentFrameworkPageObject.getDate_selection().waitUntilClickable().click();
     }
 
     @And("User validates EMTA dates is visible and select random date")
     public void generalTerms_EMTA() {
+        getJavascriptExecutorFacade().executeScript(
+                "arguments[0].scrollIntoView({block: 'center'});",
+                DocumentFrameworkPageObject.getEMTA_text()
+        );
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getEMTA_text().waitUntilVisible().isVisible());
-        DocumentFrameworkPageObject.getEMTA_date_input().click();
-        DocumentFrameworkPageObject.getDate_selection().click();
+        DocumentFrameworkPageObject.getEMTA_date_input().waitUntilClickable().click();
+        DocumentFrameworkPageObject.getDate_selection().waitUntilClickable().click();
     }
 
     @And("User validates EMTA dates is visible and deselect random date")
@@ -446,9 +475,17 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
 
     @And("User validates the Dates in preview screen")
     public void generalTerms_dates() {
-        Assert.assertTrue(DocumentFrameworkPageObject.getEMTA_text().waitUntilVisible().isVisible());
-        Assert.assertTrue(DocumentFrameworkPageObject.getMasterGiveUp_text().waitUntilVisible().isVisible());
-        Assert.assertTrue(DocumentFrameworkPageObject.getMSDA_text().waitUntilVisible().isVisible());
+        getJavascriptExecutorFacade().executeScript(
+                "arguments[0].scrollIntoView({block: 'center'});",
+                DocumentFrameworkPageObject.getEMTA_text_inPreview()
+        );
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        Assert.assertTrue("EMTA is missing from preview",
+                DocumentFrameworkPageObject.getEMTA_text_inPreview().waitUntilVisible().isVisible());
+        Assert.assertTrue("Master Agreement Give-Up is missing from preview",
+                DocumentFrameworkPageObject.getMasterGiveUp_text_inPreview().waitUntilVisible().isVisible());
+        Assert.assertTrue("Master Agreement ISDA is missing from preview",
+                DocumentFrameworkPageObject.getMSDA_text_inPreview().waitUntilVisible().isVisible());
     }
 
     @When("User validates the Dates in Preview in DF in view as PDF")
@@ -461,7 +498,10 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
 
     @And("User validates select date is visible")
     public void selectDate_isVisible() {
-        Assert.assertTrue(DocumentFrameworkPageObject.getSelectDatetext().isDisplayed());
+        Assert.assertTrue(
+                "Placeholder 'Select Date' is not visible",
+                DocumentFrameworkPageObject.getSelectDatetext().waitUntilVisible().isDisplayed()
+        );
     }
 
     @And("User validates the Auth Scope")
@@ -909,6 +949,41 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
     @And("User validates the unsupported functionality popup message for CreditLink")
     public void userValidatesUnsupportedFunctionalityPopup(DataTable dataTable) {
         DocumentPageObject.validateUnsupportedFunctionalityPopup(dataTable);
+    }
+    @And("User selects dates for General Terms if they are not already selected")
+    public void selectDatesIfNotSelected() {
+        checkAndSelectDate(
+                DocumentFrameworkPageObject.getMSDA_text_New(),
+                DocumentFrameworkPageObject.getMSDA_date_input_New(),
+                "Master Agreement ISDA"
+        );
+        checkAndSelectDate(
+                DocumentFrameworkPageObject.getMasterGiveUp_text_New(),
+                DocumentFrameworkPageObject.getMasterGiveUp_date_input_New(),
+                "Master Agreement Give-Up"
+        );
+        checkAndSelectDate(
+                DocumentFrameworkPageObject.getEMTA_text_New(),
+                DocumentFrameworkPageObject.getEMTA_date_input_New(),
+                "EMTA"
+        );
+    }
+
+    private void checkAndSelectDate(WebElementFacade label, WebElementFacade input, String fieldName) {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", label);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        input.waitUntilPresent();
+        String currentValue = input.getAttribute("value");
+        if (currentValue == null || currentValue.trim().isEmpty()) {
+            log.info(fieldName + " date is empty. Selecting a random date...");
+            input.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            DocumentFrameworkPageObject.getDate_selection().waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+        } else {
+            log.info(fieldName + " already has a date selected: " + currentValue + ". Skipping selection.");
+        }
     }
 }
 

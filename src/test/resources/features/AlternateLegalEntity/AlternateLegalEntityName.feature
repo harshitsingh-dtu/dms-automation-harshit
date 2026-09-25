@@ -9,26 +9,26 @@ Scenario: Validate all the Alternate Legal Entity Screen Elements
     Then Validate User is on Alternate Legal Entity names Screen
     Then User searches for the LEI in the search bar
       |update screen search lei|
-      |HSBC HOLDINGS PLC|
+      |SBC Bold 2 Agri & FoodTech 2326 B.V.|
     And User validates data
       | Data               |
       | LEI                |
       |Legal entity name   |
-      |MLU0ZO3ML4LN2LL2TL39|
+      |724500G6ZKT5TRY3ZM16|
     Then User clicks on update button
     Then User validates user is on Organisation information screen
     Then User searches for the LEI in the search bar
       |update screen search lei|
-      |HSBC HOLDINGS PLC             |
+      |SBC Bold 2 Agri & FoodTech 2326 B.V.             |
     And User validates data
       | Data                |
       | LEI                 |
-      | HSBC HOLDINGS PLC   |
-      | MLU0ZO3ML4LN2LL2TL39|
+      | SBC Bold 2 Agri & FoodTech 2326 B.V.   |
+      | 724500G6ZKT5TRY3ZM16|
     Then User clicks on versions button
     And User validates data
       | Data               |
-      |MLU0ZO3ML4LN2LL2TL39|
+      |724500G6ZKT5TRY3ZM16|
 
   @TC-7897 @TC-7900
   Scenario: Verify User is able to update the name of the org
@@ -36,7 +36,7 @@ Scenario: Validate all the Alternate Legal Entity Screen Elements
     Then Validate User is on Alternate Legal Entity names Screen
     Then User searches for the LEI in the search bar
       |update screen search lei   |
-      |HSBC HOLDINGS PLC       |
+      |SBC Bold 2 Agri & FoodTech 2326 B.V.       |
     Then User clicks on update button
     Then User clicks on versions button
     Then User click on Add new button
@@ -211,7 +211,7 @@ Scenario: Validate all the Alternate Legal Entity Screen Elements
     Then User click on Add new button
     And User enters new Alternate name and Comments
       |New Alternate Name    |Comments        |
-      |HSBC HOLDINGS PLC  | Resetting Data |
+      |SBC Bold 2 Agri & FoodTech 2326 B.V.  | Resetting Data |
     Then Clicks on Submit Button
     Then User validates text is visible
       |Text                      |

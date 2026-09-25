@@ -36,6 +36,7 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(10)).build().perform();
         documentPageObject.clickMenuButton();
         documentPageObject.clickDocumentTab();
+        documentPageObject.unselectShowOnlyLatestVersion();
     }
 
     @Given("User is on Document Page Again")
@@ -776,9 +777,12 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @Then("User validates Bullion Trades in Preview")
     public void BullionTrades_inPreview() {
-        Assert.assertTrue(documentCreateNewPageObject.getBullionTrade_includeMetals().isPresent());
-        Assert.assertTrue(documentCreateNewPageObject.getBullionTrade_excludeMetals().isPresent());
-        Assert.assertTrue(documentCreateNewPageObject.getBullionTrade_OnlyMetals().isPresent());
+        Assert.assertTrue("Include Metals should be visible",
+                documentCreateNewPageObject.getBullionTrade_includeMetals().waitUntilVisible().isVisible());
+        Assert.assertTrue("Exclude Metals should be visible",
+                documentCreateNewPageObject.getBullionTrade_excludeMetals().waitUntilVisible().isVisible());
+        Assert.assertTrue("Only Metals should be visible",
+                documentCreateNewPageObject.getBullionTrade_OnlyMetals().waitUntilVisible().isVisible());
     }
 
     @Then("User will input Calculation Type")
@@ -1688,6 +1692,12 @@ public class DocumentCreateNewPageStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         documentCreateNewPageObject.getApproveBtn_approvalGrp().click();
     }
+    @And("^Clicks on Approve Button for approval Group on DF screen$")
+    public void clickOnApproveButtonOnDFScreen() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentCreateNewPageObject.clickApproveButtonOnDFScreen();
+    }
+
     @And("Click on Approve button of popup")
     public void clickOnApproveButtonOfPopup() {
         documentCreateNewPageObject.startContinuousToastInterceptor();

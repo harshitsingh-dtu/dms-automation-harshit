@@ -18,7 +18,7 @@ import java.util.List;
 public class DMGS_8977_PageObject extends PageObject {
     ProductGroupAddNewPageObject productGroupAddNewPageObject;
     // Allowed Currencies drop-down / field locators
-    @FindBy(xpath = "//*[@data-testid='copy-document-checkboxes-box']/label/input")
+    @FindBy(xpath = "//div[@data-testid='new-document-currencies-checkbox-group']//input[@type='checkbox']")
     private List<WebElementFacade> AllowedCurrenciesCheckbox;
 
     @FindBy(xpath = "//*[text()='Allowed Currencies' or text()='Allowed currencies']/following::div[1]")
@@ -40,44 +40,77 @@ public class DMGS_8977_PageObject extends PageObject {
     @FindBy(xpath = "//button[text()='Add Auth Line' or text()='Add Auth line']")
     private WebElementFacade addAuthLineButton;
 
-    // Allowed currencies read-only / locked checks during COPY operations
-    @FindBy(xpath = "//*[text()='Allowed Currencies' or text()='Allowed currencies']/following::input[@disabled or @readonly][1] | //*[text()='Allowed Currencies' or text()='Allowed currencies']/following::div[contains(@class, 'disabled') or @aria-disabled='true'][1]")
-    private WebElementFacade allowedCurrenciesLockedField;
-
     /**
      * Standard dropdown selection for Allowed Currencies
      */
     public void selectAllowedCurrencies(String option) {
         log.info("Selecting Allowed Currencies: {}", option);
         try {
-            boolean isFieldVisible = false;
-            try {
-                isFieldVisible = find(By.xpath("//*[text()='Allowed Currencies' or text()='Allowed currencies']")).withTimeoutOf(Duration.ofSeconds(1)).isCurrentlyVisible();
-            } catch (Exception e) {
-                isFieldVisible = false;
+            // Locate the exact checkboxes and their parent container
+            WebElementFacade container = find(By.xpath("//div[@data-testid='new-document-currencies-checkbox-group']"));
+            WebElementFacade fxCheckbox = find(By.xpath("//div[@data-testid='new-document-currencies-checkbox-group']//label[contains(.,'FX')]//input"));
+            WebElementFacade bullionCheckbox = find(By.xpath("//div[@data-testid='new-document-currencies-checkbox-group']//label[contains(.,'Bullion')]//input"));
+            // SCROLL LOGIC: Scroll the screen UP so the container is in the center of the view
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", container);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            fxCheckbox.withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible();
+            // Explicitly set the boolean states rather than blindly clicking.
+            // Using JS click to avoid any sticky header overlay interception.
+            if (option.equalsIgnoreCase("FX")) {
+                if (!fxCheckbox.isSelected()) getJavascriptExecutorFacade().executeScript("arguments[0].click();", fxCheckbox);
+                if (bullionCheckbox.isSelected()) getJavascriptExecutorFacade().executeScript("arguments[0].click();", bullionCheckbox);
+            } else if (option.equalsIgnoreCase("Bullion")) {
+                if (fxCheckbox.isSelected()) getJavascriptExecutorFacade().executeScript("arguments[0].click();", fxCheckbox);
+                if (!bullionCheckbox.isSelected()) getJavascriptExecutorFacade().executeScript("arguments[0].click();", bullionCheckbox);
+            } else if (option.equalsIgnoreCase("Both")) {
+                if (!fxCheckbox.isSelected()) getJavascriptExecutorFacade().executeScript("arguments[0].click();", fxCheckbox);
+                if (!bullionCheckbox.isSelected()) getJavascriptExecutorFacade().executeScript("arguments[0].click();", bullionCheckbox);
             }
 
-            if (!isFieldVisible) {
-                log.info("Allowed Currencies field is not currently visible on the screen. Skipping selection.");
-                return;
-            }
-
-            if(option.equalsIgnoreCase("FX"))
-            {
-                WebElement checkbox = find(By.xpath("//*[contains(text(),'Bullion')]")).withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible();
-                checkbox.click();
-                withAction().pause(Duration.ofSeconds(2)).build().perform();
-            }
-            else if(option.equalsIgnoreCase("Bullion"))
-            {
-                WebElement checkbox = find(By.xpath("//*[contains(text(),'FX')]")).withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible();
-                checkbox.click();
-                withAction().pause(Duration.ofSeconds(2)).build().perform();
-            }
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
         } catch (Exception e) {
             log.warn("Allowed Currencies Checkbox threw exception ", e);
         }
     }
+
+//    // Allowed currencies read-only / locked checks during COPY operations
+//    @FindBy(xpath = "//*[text()='Allowed Currencies' or text()='Allowed currencies']/following::input[@disabled or @readonly][1] | //*[text()='Allowed Currencies' or text()='Allowed currencies']/following::div[contains(@class, 'disabled') or @aria-disabled='true'][1]")
+//    private WebElementFacade allowedCurrenciesLockedField;
+//
+//    /**
+//     * Standard dropdown selection for Allowed Currencies
+//     */
+//    public void selectAllowedCurrencies(String option) {
+//        log.info("Selecting Allowed Currencies: {}", option);
+//        try {
+//            boolean isFieldVisible = false;
+//            try {
+//                isFieldVisible = find(By.xpath("//*[text()='Allowed Currencies' or text()='Allowed currencies']")).withTimeoutOf(Duration.ofSeconds(1)).isCurrentlyVisible();
+//            } catch (Exception e) {
+//                isFieldVisible = false;
+//            }
+//
+//            if (!isFieldVisible) {
+//                log.info("Allowed Currencies field is not currently visible on the screen. Skipping selection.");
+//                return;
+//            }
+//
+//            if(option.equalsIgnoreCase("FX"))
+//            {
+//                WebElement checkbox = find(By.xpath("//*[contains(text(),'Bullion')]")).withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible();
+//                checkbox.click();
+//                withAction().pause(Duration.ofSeconds(2)).build().perform();
+//            }
+//            else if(option.equalsIgnoreCase("Bullion"))
+//            {
+//                WebElement checkbox = find(By.xpath("//*[contains(text(),'FX')]")).withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible();
+//                checkbox.click();
+//                withAction().pause(Duration.ofSeconds(2)).build().perform();
+//            }
+//        } catch (Exception e) {
+//            log.warn("Allowed Currencies Checkbox threw exception ", e);
+//        }
+//    }
 
     /**
      * Verifies if the Allowed Currencies dropdown/field is locked (disabled or read-only)

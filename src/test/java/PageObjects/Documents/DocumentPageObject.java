@@ -455,21 +455,28 @@ public class DocumentPageObject extends PageObject {
                 actingAsValue = "";
             }
 
-            withAction().pause(Duration.ofSeconds(4)).build().perform();
-            actingAs_selectContainer.waitUntilVisible();
-            getJavascriptExecutorFacade().executeScript("arguments[0].click();", actingAs_selectContainer);
+            // Wait for the modal to fully render
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-            confirmation_pop_up_actingas.waitUntilPresent().waitUntilEnabled();
 
-            withAction().sendKeys(actingAsValue)
-                    .pause(Duration.ofSeconds(2))
-                    .sendKeys(Keys.ARROW_DOWN, Keys.ENTER)
-                    .build()
-                    .perform();
-            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            // 1. Wait for the hidden input to be present
+            confirmation_pop_up_actingas.waitUntilPresent();
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", confirmation_pop_up_actingas);
+
+            // 2. Click the input directly, clear it, type, wait for the list to filter, and press ENTER
+            withAction().moveToElement(confirmation_pop_up_actingas).click()
+                    .keyDown(Keys.CONTROL).sendKeys("a").keyUp(Keys.CONTROL).sendKeys(Keys.BACK_SPACE)
+                    .pause(Duration.ofMillis(500))
+                    .sendKeys(actingAsValue)
+                    .pause(Duration.ofSeconds(2)) // Crucial wait for the React dropdown list to filter
+                    .sendKeys(Keys.ENTER)
+                    .build().perform();
+
+            log.info("Successfully selected Acting As in Terminate popup: " + actingAsValue);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+
         } catch (Exception e) {
             log.error("Unable to select acting as: " + e.getMessage(), e);
-            Assert.fail();
+            Assert.fail("Failed to select Acting As in the Terminate popup: " + e.getMessage());
         }
     }
 

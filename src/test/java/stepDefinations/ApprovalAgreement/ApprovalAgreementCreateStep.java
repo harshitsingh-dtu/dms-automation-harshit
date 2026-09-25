@@ -197,10 +197,28 @@ public class ApprovalAgreementCreateStep extends PageObject {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(approvalAgreementCreatePageObject.validateDate());
     }
+
     @And("^User validates the updated org name is coming for approval agreement$")
     public void validateOrgNameUSPRider(List<String> LEIName) {
-        Assert.assertTrue(getDriver().findElement(By.xpath("//*[text()='"+LEIName.get(0)+"']")).isDisplayed());
+        String expectedName = LEIName.get(0);
+
+        // 1. Call the page object method to apply the filter and refresh the table
+        approvalAgreementCreatePageObject.applyPBFilterAndRefresh(expectedName);
+
+        // 2. Validate the record is displayed
+        String dynamicXpath = "//*[contains(normalize-space(text()), '" + expectedName + "')]";
+        try {
+            boolean isDisplayed = find(By.xpath(dynamicXpath))
+                    .withTimeoutOf(Duration.ofSeconds(10))
+                    .waitUntilVisible()
+                    .isDisplayed();
+
+            Assert.assertTrue("The expected org name '" + expectedName + "' was not found on the screen.", isDisplayed);
+        } catch (Exception e) {
+            Assert.fail("Failed to find '" + expectedName + "'. The filter could not be applied. Error: " + e.getMessage());
+        }
     }
+
     @Then("User validates the below drop down values should NOT be displayed")
     public void user_validates_dropdown_values_should_not_be_displayed(DataTable table) {
         approvalAgreementCreatePageObject.validateDropdownValuesNotDisplayed(table);

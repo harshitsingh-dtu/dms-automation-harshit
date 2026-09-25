@@ -8,9 +8,9 @@ Scenario: User creates a 4way document, sent it to in-approval and enforce it
       | docTypeId         | 4dcb345e-4611-4a3c-931f-b5325c3df722 |
       | pb1LeiId          | 254900SLCV8KI86BHL86                 |
       | pb1OrgTypeKey     | 1                                    |
-      | pb2LeiId          | 6SHGI4ZSSLCXXQSBB395                 |
+      | pb2LeiId          | SLI1CVYMJ21DST0Q8K25                 |
       | pb2OrgTypeKey     | 1                                    |
-      | client1LeiId      | 6SHGI4ZSSLCXXQSBB395                 |
+      | client1LeiId      | SLI1CVYMJ21DST0Q8K25                 |
       | client1OrgTypeKey | 3                                    |
       | client2LeiId      | 254900SLCV8KI86BHL86                 |
       | client2OrgTypeKey | 3                                    |
@@ -36,9 +36,10 @@ Scenario: User creates a 4way document, sent it to in-approval and enforce it
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
-      |Client-1 Legal Entity Name    |CITIGROUP INC.       |
-      |PB-2 Legal Entity Name        |CITIGROUP INC.       |
+      |Client-1 Legal Entity Name    |ABSA BANK     |
+      |PB-2 Legal Entity Name        |ABSA BANK     |
       |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
+      |Document status               |Draft              |
     Then User clicks on edit icon
    # Then User will use drag and drop PB1 to approval Seq 1 in DF
   Then User will Drag participants and arrange them in approval sequence correspondence to their document action
@@ -74,8 +75,8 @@ Scenario: User creates a 4way document, sent it to in-approval and enforce it
   And user will select Column Values on Document listing screen
     |Column Name                   |value                |
     |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
-    |Client-1 Legal Entity Name    |CITIGROUP INC.       |
-    |PB-2 Legal Entity Name        |CITIGROUP INC.       |
+    |Client-1 Legal Entity Name    |ABSA BANK      |
+    |PB-2 Legal Entity Name        |ABSA BANK      |
     |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
     |Document status               |In-approval               |
     Then User approves the document
@@ -83,7 +84,6 @@ Scenario: User creates a 4way document, sent it to in-approval and enforce it
 
 @TC=2515 @TC=2522 @TC=2525 @TC=2526 @TC=2527 @TC-1751 @TC-2519 @TC-2521 @TC=2518 @TC=2520 @TC=2523 @TC=2524 @TC-7700
 Scenario: User copies the above document.
-
   Given User resets 4Way document
     | docTypeId         | 4dcb345e-4611-4a3c-931f-b5325c3df722 |
     | pb1LeiId          | 254900SLCV8KI86BHL86                 |
@@ -97,10 +97,10 @@ Scenario: User copies the above document.
     Given User is on Document Page
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
-      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
-      |Client-1 Legal Entity Name    |CITIGROUP INC.       |
-      |PB-2 Legal Entity Name        |CITIGROUP INC.       |
-      |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED|
+      |Client-1 Legal Entity Name    |ABSA BANK      |
+      |PB-2 Legal Entity Name        |ABSA BANK      |
+      |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED|
       |Document status               |Enforced               |
     Then User validates the Copy icon and clicks on it
     Then User select acting as
@@ -121,6 +121,7 @@ Scenario: User copies the above document.
 #    Then User validates the Document terms data
     Then User clicks on Auth Scope Tab
     #Then User validates Auth Scope data|
+  Then Clicks on DF Auth scope Expand All button
   Then user validate the Auth Scope data
     | Asset Class | Product Family | Product         | Currencies Deliverable | Tenor  |
     | FX          | Volatility     | Volatility Swap | AED                     | 3Years |
@@ -136,14 +137,14 @@ Scenario: User copies the above document.
     Then user will select Column Values on Document listing screen
       |Column Name                   |value                |
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
-      |Client-1 Legal Entity Name    |CITIGROUP INC.       |
-      |PB-2 Legal Entity Name        |CITIGROUP INC.       |
+      |Client-1 Legal Entity Name    |ABSA BANK      |
+      |PB-2 Legal Entity Name        |ABSA BANK      |
       |Client-2 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
       |Document status              |Enforced               |
     And User clicks on Terminate button
     Then User will select Acting as on the terminate confirmation pop up
       |acting as|
-      |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED|
     Then User will click on Submit Button
     Then User validates the notification for Document Termination
     Then User refreshes the browser
@@ -157,7 +158,7 @@ Scenario: User copies the above document.
     And User clicks on Terminate button
      Then User will select Acting as on the terminate confirmation pop up
       |acting as|
-      |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED|
     Then User will click on Submit Button
     Then User validates the notification for Document Termination
     Then User waits for some time, refreshes the page
@@ -183,7 +184,7 @@ Scenario: User copies the above document.
       | 4 Way         | PB        |
     Then User select parties as PrimeBroker1, Client1, PrimeBroker2 and Client2
       | Prime Broker 1 | Clients 1    | Prime Broker 2 |Clients 2     |
-      |OSTTRA INDIA SERVICES PRIVATE LIMITED |OSTTRA INDIA SERVICES PRIVATE LIMITED        |CITIC Capital China Partners III, L.P. |CITIC Capital China Partners III, L.P. |
+      |OSTTRA INDIA SERVICES PRIVATE LIMITED|OSTTRA INDIA SERVICES PRIVATE LIMITED|CITIC Capital China Partners III, L.P.|CITIC Capital China Partners III, L.P. |
     Then User clicks on Next button
   #    Then User will use drag and drop PB1 to approval Seq 1 in DF
   #    Then User clicks on Next button
@@ -230,13 +231,15 @@ Scenario: User copies the above document.
     Given User is on the all document screen
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
-      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |Client-1 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |PB-2 Legal Entity Name        |CITIC Capital China Partners III, L.P.      |
-      |Client-2 Legal Entity Name    |CITIC Capital China Partners III, L.P.      |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED|
+      |Client-1 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED|
+      |PB-2 Legal Entity Name        |CITIC Capital China Partners III, L.P.|
+      |Client-2 Legal Entity Name    |CITIC Capital China Partners III, L.P.|
     Then User clicks on edit icon
     Then User waits for 5 seconds
     And User clicks on Auth Scope Tab
+    Then Clicks on DF Auth scope Expand All button
+    Then User deletes all the auth Lines if available
     Then User clicks select All in Auth Scope Product Family
       | Asset Class | Product Family | Product       |
       | FX          | Select All     | Variance Swap |
@@ -290,7 +293,9 @@ Scenario: User copies the above document.
     Then User clicks on edit icon
     Then User waits for 5 seconds
     And User clicks on Auth Scope Tab
-    Then User deletes all the auth Lines
+    Then Clicks on DF Auth scope Expand All button if Expand is visible
+    Then User deletes all the auth Lines if available
+    #Then User deletes all the auth Lines
     Then User clicks select All in Auth Scope Product
       | Asset Class | Product Family        | Product       |
       | FX          | Select All            | Select All    |
@@ -340,15 +345,16 @@ Scenario: User copies the above document.
   Scenario: Removing added lines from EDN
     Given User is on the all document screen
     And user will select Column Values on Document listing screen
-      |Column Name                   |value                                       |
-      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED       |
-      |Client-1 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED       |
-      |PB-2 Legal Entity Name        |CITIC Capital China Partners III, L.P.      |
-      |Client-2 Legal Entity Name    |CITIC Capital China Partners III, L.P.      |
+      |Column Name                   |value                                |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED|
+      |Client-1 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED|
+      |PB-2 Legal Entity Name        |CITIC Capital China Partners III, L.P.|
+      |Client-2 Legal Entity Name    |CITIC Capital China Partners III, L.P.|
     Then User clicks on edit icon
     Then User waits for 5 seconds
     And User clicks on Auth Scope Tab
-    Then User deletes all the auth Lines
+    Then Clicks on DF Auth scope Expand All button if Expand is visible
+    Then User deletes all the auth Lines if available
     Then User clicks on Save As Draft button
     And User validates the message
       |Auth scope saved successfully|
@@ -367,8 +373,8 @@ Scenario: User copies the above document.
     And User performs multiple Add query block
       |field|operator|value|condition|
       |Document Status |= |Draft |AND|
-      |PB-1 Legal Entity Name |= |OSTTRA INDIA SERVICES PRIVATE LIMITED |AND|
-      |PB-2 Legal Entity Name |= |CITIC Capital China Partners III, L.P. |AND|
+      |PB-1 Legal Entity Name |= |OSTTRA INDIA SERVICES PRIVATE LIMITED|AND|
+      |PB-2 Legal Entity Name |= |CITIC Capital China Partners III, L.P.|AND|
       |Bullion Trades |= |Only Metals |null|
 #      |Product Family    |= | Exotic Options |null|
     Then User clicks on save and apply
@@ -394,7 +400,6 @@ Scenario: User copies the above document.
 
   @Sanity @fixed
   Scenario: Validate delete functionality for 4 Way
-
     Given User resets 4Way document
       | docTypeId         | 4dcb345e-4611-4a3c-931f-b5325c3df722 |
       | pb1LeiId          | 254900SLCV8KI86BHL86                 |

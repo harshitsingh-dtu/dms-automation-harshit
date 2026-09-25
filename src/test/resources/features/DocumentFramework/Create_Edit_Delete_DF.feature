@@ -5,6 +5,10 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
 
   @TC=6599 @TC=6574 @TC=6576 @TC=6599 @TC=6602 @TC=6969 @TC=6973 @TC=7050
   Scenario: User creates a DN DocumentFramework and approves it
+    Given User resets DF document
+      | docTypeId |7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
+      | pbLeiId   |254900SLCV8KI86BHL86|
+      | ebLeiId   |254900CRWU5C1N5WSP26|
     Given User is on Document Framework Page
     Then User creates a document framework through API
       |Payload path|
@@ -14,8 +18,8 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
     Then User adds LimitScope via API for Document or Document Framework
     And user will select Column Values on Document Framework screen
       |Column Name   |value             |
-      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED             |
-      |EB Name       |A1 Fund SPC       |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED|
+      |EB Name       |A1 Fund SPC|
     Then User clicks on edit icon
     Then User will use drag and drop PB1 to approval Seq 1 in DF
     Then User clicks on Next button
@@ -36,6 +40,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
       |COP|
       |CRC|
       |ISK|
+    And click on the submit button on pop up screen
 #      And User will submit the changes
       And User enables Tenor
     * User will input Auth Tenor value
@@ -52,7 +57,12 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
       |Column Name   |value                |
       |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
       |EB Name       |A1 Fund SPC      |
-#    Then User approves the document
+    Then User approves the document
+    And user will select Column Values on Document Framework screen
+      |Column Name   |value                |
+      |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
+      |EB Name       |A1 Fund SPC      |
+      |Lifecycle status |Approved|
     Then User validates the Document Framework status as approved
     And User is able to see the Terminate button
     Then User clicks on the download button
@@ -73,6 +83,9 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
     And User will select acting as for edit document
       |acting as|
       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+    And User will select action type for edit
+      | Action type |
+      |Edit Document Framework|
     And User will click on Submit Button
     And User clicks on Auth Scope Tab
     Then User Add Asset Class, Product Family, Product to the Auth Scope
@@ -92,6 +105,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
       |CRC|
       |ISK|
 #      And User will submit the changes
+      And click on the submit button on pop up screen
       And User enables Tenor
     * User will input Auth Tenor value
       | Auth Value |
@@ -106,8 +120,9 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
     And user will select Column Values on Document Framework screen
       |Column Name   |value                |
       |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
-      |EB Name       |A1 Fund SPC      |
-      |Lifecycle status       |Approved      |
+      |EB Name       |A1 Fund SPC|
+      |Lifecycle status       |Approved|
+    And User unselects the Show only latest version checkbox on DF screen if it is selected
     Then User validates the Document Framework status as approved
     And User is able to see the Terminate button
     And User clicks on Terminate button
@@ -115,6 +130,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
 #    And User will click on delete icon from action column for the document
 #    And User deletes the document created through API
     Then Click on notification bell icon
+    Then User waits for 2 seconds
     And User is able to check the notification for terminated DF
 
   @TC=6744
@@ -125,6 +141,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
       |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
       |EB Name             |A1 Fund SPC          |
       |Lifecycle status    |Terminated           |
+    Then User waits for 2 seconds
     Then User validates the Approval Workflow for DN in the preview on DF listing screen
 
   @Sanity @fixed

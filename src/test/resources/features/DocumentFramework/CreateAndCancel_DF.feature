@@ -5,11 +5,11 @@ Feature: Workflow for Create and Cancel Document FrameWork
 
   @TC=6737 @TC=6738 @TC=6739 @US=DMGS-3690 @TC_01
   Scenario: Verify the screen of Approval workflow for DF
+    Given User is on Document Framework Page
     Given User resets DF document
       | docTypeId | 7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
       | pbLeiId   |549300ZLVED0VPNQPO73                 |
       | ebLeiId   |254900SLCV8KI86BHL86                 |
-    Given User is on Document Framework Page
 #    And User select the LEIs
 #      | Prime Broker 1   |  3G Fund, L.P.                          |
 #      | EB 1             |  OSTTRA INDIA SERVICES PRIVATE LIMITED  |
@@ -31,7 +31,7 @@ Feature: Workflow for Create and Cancel Document FrameWork
     Then User will Drag participants and arrange them in approval sequence correspondence to their document action
       |Participants      |Document_Action           |Approval_sequence|
       |Prime Broker - 1  |New Document              |1                |
-      |Prime Broker - 1  |Edit Document             |1                |
+      |Prime Broker - 1  |Edit Approval Workflow    |1                |
 #    Then User validates the message
 #      |Participant already exists|
     And User clicks on Save As Draft button
@@ -40,7 +40,7 @@ Feature: Workflow for Create and Cancel Document FrameWork
     Then User validates the data in approval Workflow
       |Participants      |Document_Action           |Approval_sequence|
       |Prime Broker - 1  |New Document              |1                |
-      |Prime Broker - 1  |Edit Document             |1                |
+      |Prime Broker - 1  |Edit Approval Workflow             |1                |
     Then User clicks on Next button
     And User validates the enforcement screen
     And User will select Enforcement rule for new document for amendment and for termination
@@ -93,6 +93,13 @@ Feature: Workflow for Create and Cancel Document FrameWork
     Then Now user will enter email in email pop up for lite user.
       |Enter Email 1            |
       |surbhi.singh2@osttra.com |
+    Then User validates the toast message
+      |There is no signed Approval Agreement between PB and EB. Either remove EB as an approver or select the PB on Behalf of EB flag to no|
+    Then User clicks on Approval Workflow for DN Scope Tab
+    And User selects the PB on behalf of EB checkbox on DF
+    And User clicks on Save As Draft button
+    Then User clicks on Preview & Submit tab
+    Then User Final Preview & Submit the Document
     Then User validates the Document approved message
       |Document is In-approval|
 

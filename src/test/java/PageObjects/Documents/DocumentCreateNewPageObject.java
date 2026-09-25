@@ -168,12 +168,12 @@ public class DocumentCreateNewPageObject extends PageObject {
     @FindBy(xpath = "(//button[text()='USP Rider'])[1]")
     private WebElementFacade USPRider_tab;
 
-    @FindBy(xpath = "//td[text()='Include Metals']")
+    @FindBy(xpath = "//td[translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = 'include metals']")
     private WebElementFacade BullionTrade_includeMetals;
-    @FindBy(xpath = "//td[text()='Only Metals']")
-    private WebElementFacade BullionTrade_OnlyMetals;
-    @FindBy(xpath = "//td[text()='exclude metals']")
+    @FindBy(xpath = "//td[translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = 'exclude metals']")
     private WebElementFacade BullionTrade_excludeMetals;
+    @FindBy(xpath = "//td[translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = 'only metals']")
+    private WebElementFacade BullionTrade_OnlyMetals;
 
     @FindBy(xpath = "//div[@class='action-div']/img")
     private WebElementFacade Save_Icon;
@@ -460,7 +460,7 @@ public class DocumentCreateNewPageObject extends PageObject {
 //    private WebElementFacade DN_doc_Listing_screen;
     @FindBy(xpath = "//table[@class='doc-table']/tbody/tr/td[1][starts-with(normalize-space(.),'DN-')]")
     private WebElementFacade DN_doc_Listing_screen;
-    @FindBy(xpath = "//td[text()='4 Way']")
+    @FindBy(xpath = "//td[contains(., '4 Way')]")
     private WebElementFacade Way4_doc_Listing_screen;
     @FindBy(xpath = "//*[text()='Document type']//parent::div//div[2]//div[@class='info-label hsize']")
     private WebElementFacade docType_Edit;
@@ -728,6 +728,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade limitScopeTab;
     @FindBy(xpath = "(//*[@data-testid='multiselect-text-field-input'])[2]")
     private WebElementFacade ProductFamilyDropDown;
+    @FindBy(xpath = "//td[contains(@data-testid, 'table-cell-action-DF')]//button[@aria-label='Approve']")
+    private WebElementFacade approveBtn_DFScreen;
 
 
     public void selectDates(DataTable dataTable) {
@@ -2346,17 +2348,33 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
     }
 
-    public void copyLimitLine(DataTable ExcludeCLS) {
-        List<Map<String, String>> data = ExcludeCLS.asMaps(String.class, String.class);
-        Map<String, String> dataTable_map = data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
+    public void copyLimitLine(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> dataTable = data.get(0);
+
         try {
-            limitValue_tab_copy.waitUntilVisible().click();
-            typeInto(limitValue_tab_copy, dataTable.get("Limit Value"));
-            withAction().moveToElement(BullionTradeCopied).click().sendKeys(dataTable.get("Bullion Trades")).pause(Duration.ofSeconds(3)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            String lastLimitXpath = "//tbody[@data-testid='limit-line-table-body']//tr[last()]//td[contains(@class, 'limit-cell-limitValue')]//input";
+            WebElementFacade lastLimitInput = find(By.xpath(lastLimitXpath)).waitUntilPresent().waitUntilClickable();
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", lastLimitInput);
+            lastLimitInput.click();
+            lastLimitInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            lastLimitInput.type(dataTable.get("Limit Value"));
+            String lastBullionXpath = "//tbody[@data-testid='limit-line-table-body']//tr[last()]//td[contains(@class, 'limit-cell-bullionTrades')]//input";
+            WebElementFacade lastBullionInput = find(By.xpath(lastBullionXpath)).waitUntilPresent().waitUntilClickable();
+            lastBullionInput.click();
+            lastBullionInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            lastBullionInput.sendKeys(dataTable.get("Bullion Trades"));
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            lastBullionInput.sendKeys(Keys.ARROW_DOWN, Keys.ENTER);
+            log.info("Successfully updated the copied limit line (last row) with new values.");
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+
         } catch (Exception e) {
-            log.error("Unable to input Exclude CLS-->" + e);
-            Assert.fail();
+            log.error("Unable to update copied limit line --> " + e.getMessage());
+            Assert.fail("Failed to update copied limit line: " + e.getMessage());
         }
     }
 
@@ -2446,16 +2464,31 @@ public class DocumentCreateNewPageObject extends PageObject {
     public void validateLimitScope() {
         try {
             ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
-            Assert.assertTrue(AuthScoperow.isVisible());
-            Assert.assertEquals("DSL", Auth_cal_type.getText());
-            Assert.assertEquals("$ 999,999,999", Auth_Limit_Val.getText());
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+            // 1. Locate the first row of the Limit Scope table robustly
+            String rowXpath = "//tbody[contains(@class, 'MuiTableBody')]//tr[1] | //tbody[@data-testid='limit-line-table-body']//tr[1]";
+            WebElementFacade limitRow = find(By.xpath(rowXpath));
+
+            Assert.assertTrue("Limit Scope table row is not visible.", limitRow.isVisible());
+
+            // 2. Fetch Calculation Type from the 1st column's input
+            WebElementFacade calTypeInput = limitRow.find(By.xpath(".//td[1]//input"));
+            String actualCalType = calTypeInput.getAttribute("value").trim();
+
+            Assert.assertEquals("Calculation Type mismatch in Limit Scope!", "DSL", actualCalType);
+
+            // 3. Fetch Limit Value from the 2nd column's input
+            WebElementFacade limitValueInput = limitRow.find(By.xpath(".//td[2]//input"));
+            String actualLimitValue = limitValueInput.getAttribute("value").trim();
+
+            Assert.assertTrue("Limit Value mismatch! Found: " + actualLimitValue, actualLimitValue.contains("999,999,999"));
 
         } catch (Exception e) {
-            log.info("Approval Workflow value validation failed--> " + e);
-            Assert.fail();
+            log.error("Limit Scope value validation failed --> " + e.getMessage());
+            Assert.fail("Limit Scope validation failed: " + e.getMessage());
         }
     }
-
     public void validateEmailText() {
         act.pause(Duration.ofSeconds(2)).build().perform();
         String lite_text = lite_email_text.getText();
@@ -4073,6 +4106,11 @@ public class DocumentCreateNewPageObject extends PageObject {
 
     public void clickLimitScopeTab() {
         limitScopeTab.waitUntilClickable().click();
+    }
+    public void clickApproveButtonOnDFScreen() {
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", approveBtn_DFScreen);
+        approveBtn_DFScreen.withTimeoutOf(Duration.ofSeconds(10)).waitUntilClickable().click();
+        log.info("Successfully clicked the Approve button on the DF listing screen.");
     }
 
     public void EnableLimitLineWithoutCash() {

@@ -120,7 +120,7 @@ Feature: Validate Client is removed from DN edits
       | docTypeId   |2bf00cd5-9056-41a1-a44d-5eb7a555010d |
       | pbLeiId     |254900SLCV8KI86BHL86                 |
       | ebLeiId     |6SHGI4ZSSLCXXQSBB395                 |
-      | clientLeiId |254900SLCV8KI86BHL86                 |
+      | clientLeiId |506700WVOT6I208I1422                 |
     Given User will go to Document screen
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
@@ -133,13 +133,13 @@ Feature: Validate Client is removed from DN edits
       | Acting As |
       | PB        |
     And User select the LEIs
-      |Client 1         |OSTTRA INDIA SERVICES PRIVATE LIMITED   |
+      |Client 1         |Anapier AG in Liquidation   |
     Then User clicks on Next button
     Then User validates the toast message
       |Document copied successfully|
     And User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
-    #Then Users click on Commit button on the following functionality is not supported pop-up
+    Then Users click on Commit button on the following functionality is not supported pop-up
     Then User waits for some time, refreshes the page and validates the status
 
   @TC=6938 @TC=6939

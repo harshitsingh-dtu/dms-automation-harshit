@@ -40,7 +40,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade Document_Framework_tab;
     @FindBy(xpath = "//button[text()='+ Create new Document Framework']")
     private WebElementFacade Create_New_DF;
-    @FindBy(xpath = "//div/div[text()='Document Framework (DF)']")
+    @FindBy(xpath = "//div[@data-testid='restriction-title' and contains(text(), 'Document Frameworks (DF)')]")
     private WebElementFacade Document_Framework_Page;
     @FindBy(xpath = "//div[text()='Create Document Framework']")
     private WebElementFacade Renaming_on_DF_createScreen;
@@ -70,7 +70,6 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade Life_cycle_status;
     @FindBy(xpath = "//div[@class='flex align-center justify-center pointer sidebar-icon']")
     private WebElementFacade menu_btn;
-
     @FindBy(xpath = "//*[text()='Associated doc count']")
     private WebElementFacade DF_AssociatedDocCount;
     @FindBy(xpath = "//button[@class='link document-count']")
@@ -103,7 +102,6 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade AssociatedDoc_VersionID_Value;
     @FindBy(xpath = "//table[@class='custom-batch-table']//tbody//tr[1]//td[1]")
     private WebElementFacade AssociatedDoc_Value;
-
     @FindBy(xpath = "//th[@data-testid='doc-table-th-docType' or text()='Doc type']")
     private WebElementFacade DocType_OnDF_Dashboard;
     @FindBy(xpath = "//*[@data-testid='column-label-dnmMaId']")
@@ -144,10 +142,8 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade DF_on_listingScreen;
     @FindBy(xpath = "//div[@role='presentation']")
     private WebElementFacade Actingtype_NoOptions;
-
     @FindBy(xpath = "//*[contains(text(),'DF-')]")
     private WebElementFacade DF_existsOn_listingScreen;
-
     @FindBy(xpath = "//span[text()='Life cycle status:']")
     private WebElementFacade LifeCycleStatusInPreviewVisible;
     @FindBy(xpath = "//span[text()='Life cycle status:']/parent::p")
@@ -178,7 +174,6 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade ExecutingBroker1;
     @FindBy(xpath = "//*[contains(text(),'DF-')]")
     private WebElementFacade DF_Value;
-
     @FindBy(xpath = "//*[text()='Enforcement Rules for DN']")
     private WebElementFacade EnforcementRule_for_DN_Preview;
     @FindBy(xpath = "//*[text()='General Terms']")
@@ -189,7 +184,6 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade LimitScope_for_DN_Preview;
     @FindBy(xpath = "//div[@class='preview-wrapper']//button[text()='Approval Workflow for Document Framework']")
     private WebElementFacade approvalWorkflowForDF_Preview_Submit_Tab;
-
     @FindBy(xpath = "//div[text()='Rejection Reason']")
     private WebElementFacade RejectionReasonVisible;
     @FindBy(xpath = "//button[text()='Close']")
@@ -202,7 +196,6 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade Copy_DF;
     @FindBy(xpath = "//div[@class='card']/*[name()='svg']")
     private WebElementFacade Delete_ApprovalWorkflow;
-
     @FindBy(xpath = "//label[@for='Immediate2']")
     private WebElementFacade forAmendment_immediateRadio;
     @FindBy(xpath = "//label[@for='Immediate1']")
@@ -229,30 +222,29 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade valuefor_fortermination_Schedule;
     @FindBy(xpath = "//div[contains(@class, 'rule-container')][3]//input[@placeholder='Duration']")
     private WebElementFacade Durationfor_fortermination_Schedule;
-
     @FindBy(xpath = "(//div[@class='list'])[1]/span")
     private WebElementFacade approved_DF_Notification;
     @FindBy(xpath = "(//div[@class='list'])[2]/span")
     private WebElementFacade Draft_DF_Notification;
     @FindBy(xpath = "//div[text()='Master Agreement ISDA']")
     private WebElementFacade MSDA_text;
-    @FindBy(xpath = "//div[text()='Master Agreement ISDA']/..//input[@class='date-range-picker']")
+    @FindBy(xpath = "//input[@data-testid='documentation-date-range-input-maIsda']")
     private WebElementFacade MSDA_date_input;
     @FindBy(xpath = "(//div[@class='react-datepicker__week'])[1]")
     private WebElementFacade date_selection;
     @FindBy(xpath = "//div[text()='Master Agreement Give-Up']")
     private WebElementFacade MasterGiveUp_text;
-    @FindBy(xpath = "//div[text()='Master Agreement Give-up']")
+    @FindBy(xpath = "//div[contains(normalize-space(), 'Master Agreement Give-up')]")
     private WebElementFacade MasterGiveUp_textDF;
-    @FindBy(xpath = "//div[text()='Master Agreement Give-up']/..//input[@class='date-range-picker']")
+    @FindBy(xpath = "//div[contains(normalize-space(), 'Master Agreement Give-up')]/parent::*//input")
     private WebElementFacade MasterGiveUp_date_input;
-    @FindBy(xpath = "//div[text()='EMTA']")
+    @FindBy(xpath = "//div[contains(normalize-space(), 'EMTA')]")
     private WebElementFacade EMTA_text;
-    @FindBy(xpath = "//div[text()='EMTA']/..//input[@class='date-range-picker']")
+    @FindBy(xpath = "//input[@data-testid='documentation-date-range-input-emta']")
     private WebElementFacade EMTA_date_input;
-    @FindBy(xpath = "//div[text()='EMTA']/..//*[@data-testid='CloseIcon']")
+    @FindBy(xpath = "//div[contains(normalize-space(), 'EMTA')]/parent::*//*[@data-testid='CloseIcon']")
     private WebElementFacade DeselectIcon;
-    @FindBy(xpath = "//input[@value='Select Date']")
+    @FindBy(xpath = "//input[@placeholder='Select Date']")
     private WebElementFacade selectDatetext;
     @FindBy(xpath = "//div[@role='alert']")
     private WebElementFacade toastMessage_alert;
@@ -262,45 +254,34 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade MasterGiveUp_text_inPDF;
     @FindBy(xpath = "(//div[text()='Master Agreement ISDA'])[2]")
     private WebElementFacade ISDA_text_inPDF;
-
     @FindBy(xpath = "//img[@alt='Delete']")
     private WebElementFacade DeleteIcon;
-
     @FindBy(xpath = "//button[text()='No']")
     private WebElementFacade NoButton;
-
     @FindBy(xpath = "//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'scope change preview')]")
     private WebElementFacade ScopeChangePreview;
-
     @FindBy(xpath = "(//button[text()='Auth Scope'])[3]//span")
     private WebElementFacade AuthScopeDisabled;
-
     @FindBy(xpath = "(//button[text()='Limit Scope'])[3]")
     private WebElementFacade LimitScopeInScopeChange;
-
     @FindBy(xpath = "//div[@class='impact-limit-button']//button[@disabled]")
     private WebElementFacade ImpactedDocs_LimitScope;
-
     @FindBy(xpath = "//div[@class='impact-limit-button']//button")
     private WebElementFacade EnabledImpactedDocs_LimitScope;
     @FindBy(xpath = "//div[@class='impact-limit-button']//button")
     private WebElementFacade EnabledImpactedDocs_AuthScope;
-
     @FindBy(xpath = "//th[text()='Document ID']//input")
     private WebElementFacade Document_ID;
-
     @FindBy(xpath = "//tbody//td[2]/button")
     private WebElementFacade Document_Version_ID_Value;
     @FindBy(xpath = "//*[text()='Confirm']")
     private WebElementFacade Confirm;
-
     ArrayList<String> documentVersionIDList = new ArrayList<>();
     @FindBy(xpath = "//table[@class='custom-batch-table']//tbody//td[2]")
     List<WebElementFacade> DocVersionIDs;
     HashMap<String, String> documentVersionID_statusList = new HashMap<>();
     @FindBy(xpath = "//span[@id='version']/strong")
     WebElementFacade DocVersionIDs_inImpactedScopeDocs;
-
     @FindBy(xpath = "//*[@data-testid='ExpandMoreIcon']/..")
     private WebElementFacade ExpandButton;
     @FindBy(xpath = "//div[@class='enable-switch ']")
@@ -321,93 +302,85 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade documentterminate;
     @FindBy(xpath = "//button[text()='Yes']")
     private WebElementFacade yesButton;
-
     @FindBy(xpath = "//label[contains(.,'Up')]//input[@name='checkbox']")
     private WebElementFacade TouchDirection_Up;
-
     @FindBy(xpath = "//label[contains(text(), 'Down')]/input[@name='checkbox']")
     private WebElementFacade TouchDirection_Down;
-
     @FindBy(xpath = "//label[contains(., 'Put')]/input[@name='checkbox']")
     private WebElementFacade ContractType_Put;
-
     @FindBy(xpath = "//label[contains(., 'Call')]/input[@name='checkbox']")
     private WebElementFacade ContractType_Call;
     @FindBy(xpath = "//tr//th[1]")
     private WebElementFacade FirstPosition_Column;
-
     @FindBy(xpath = "//div[@role='button' and @aria-label='Need help?']")
     private WebElementFacade needHelpButton;
-
     @FindBy(xpath = "//textarea[@placeholder='Enter your question here']")
     private WebElementFacade chatInputArea;
-
     @FindBy(xpath = "//button[@aria-label='submit question']")
     private WebElementFacade submitQuestionButton;
-
     @FindBy(xpath = "//button[contains(@class, 'o-digital-assistant-faq')]")
     private WebElementFacade suggestedQuestionChips;
-
     // 2. Contact Support Link
     @FindBy(xpath = "//a[contains(@class, 'o-subtle-action') and text()='Contact support']")
     private WebElementFacade contactSupportLink;
-
     // 3. Disclaimer Text
     @FindBy(xpath = "//span[contains(text(), 'Answers are generated')]")
     private WebElementFacade disclaimerText;
-
     @FindBy(xpath = "//section[contains(@class, 'o-digital-assistant-response')]//p")
     private WebElementFacade botResponseText;
-
     @FindBy(xpath = "//label[contains(., 'Subject')]/following::input[1]")
     private WebElementFacade contactSupportSubjectInput;
-
     @FindBy(xpath = "//label[contains(., 'Description')]/following::textarea[1]")
     private WebElementFacade contactSupportDescriptionArea;
-
     // Using text contains for the buttons and labels
     @FindBy(xpath = "//button[contains(., 'Send')]")
     private WebElementFacade sendButton;
-
     @FindBy(xpath = "//button[contains(., 'Back')]")
     private WebElementFacade backButton;
-
     @FindBy(xpath = "//*[contains(text(), 'A confirmation email will be sent')]")
     private WebElementFacade confirmationEmailText;
-
     @FindBy(xpath = "//h3[text()='Contact support']")
     private WebElementFacade contactSupportTitle;
-
     @FindBy(xpath = "//h3[text()='Need help?']")
     private WebElementFacade needHelpTitle;
-
     @FindBy(xpath = "//*[text()='Your message has been sent!']")
     private WebElementFacade successMessageTitle;
-
     @FindBy(xpath = "//*[contains(text(), 'Thank you for contacting support')]")
     private WebElementFacade successMessageBody;
-
     @FindBy(xpath = "//button[contains(., 'Ask another question')]")
     private WebElementFacade askAnotherQuestionButton;
-
     @FindBy(xpath = "//button[contains(., 'Close')]")
     private WebElementFacade closeChatBotButton;
-
     @FindBy(xpath = "//*[text()='Beta']")
     private WebElementFacade betaTag;
-
     @FindBy(xpath = "(//section[contains(@class, 'o-digital-assistant-response')]//p)[last()]")
     private WebElementFacade latestBotResponseBubble;
-
     @FindBy(xpath = "//*[contains(text(), \"We can't find an answer to your question\")]")
     private WebElementFacade fallbackErrorBubble;
-
     @FindBy(xpath = "//table[@data-testid='doc-table-element']//tbody//tr[1]//td[starts-with(@data-testid,'table-cell-documentCount-')]")
     private WebElementFacade DocCount_Row;
     @FindBy(xpath = "//label[@class='checkbox-label-df' and @data-testid='latest-version-label-df']//input[@type='checkbox']")
     private WebElementFacade latestVersionCheckboxInputDF;
     @FindBy(xpath = "//label[@class='checkbox-label-df' and @data-testid='latest-version-label-df']")
     private WebElementFacade latestVersionCheckboxLabelDF;
+    @FindBy(xpath = "//div[@data-testid='gt-info-label-master-agreement-isda']")
+    private WebElementFacade MSDA_text_inPreview;
+    @FindBy(xpath = "//div[@data-testid='gt-info-label-master-agreement-give-up']")
+    private WebElementFacade MasterGiveUp_text_inPreview;
+    @FindBy(xpath = "//div[@data-testid='gt-info-label-emta']")
+    private WebElementFacade EMTA_text_inPreview;
+    @FindBy(xpath = "//div[@data-testid='documentation-date-label-maIsda']")
+    private WebElementFacade MSDA_text_New;
+    @FindBy(xpath = "//input[@data-testid='documentation-date-range-input-maIsda']")
+    private WebElementFacade MSDA_date_input_New;
+    @FindBy(xpath = "//div[@data-testid='documentation-date-label-maGiveup']")
+    private WebElementFacade MasterGiveUp_text_New;
+    @FindBy(xpath = "//input[@data-testid='documentation-date-range-input-maGiveup']")
+    private WebElementFacade MasterGiveUp_date_input_New;
+    @FindBy(xpath = "//div[@data-testid='documentation-date-label-emta']")
+    private WebElementFacade EMTA_text_New;
+    @FindBy(xpath = "//input[@data-testid='documentation-date-range-input-emta']")
+    private WebElementFacade EMTA_date_input_New;
 
     public void filterAndSelectColumnValues_DF(DataTable table) {
         withAction().pause(Duration.ofSeconds(4)).build().perform();
@@ -435,58 +408,52 @@ public class DocumentFrameworkPageObject extends PageObject {
                 WebElementFacade filterOnListingScreen = columnHeader.find(By.xpath(".//input"));
                 filterOnListingScreen.waitUntilClickable();
 
+                // Focus the input field
                 evaluateJavascript("arguments[0].click();", filterOnListingScreen);
-
-                // Use Ctrl+A / Backspace for a cleaner wipe of existing values like "Draft"
-                filterOnListingScreen.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
                 withAction().pause(Duration.ofMillis(500)).build().perform();
 
-                // 4. Fill in the values
                 String columnNameUpper = columnName.toUpperCase();
+
                 // Route PB, EB, Client, AND Lifecycle Status to the Dropdown logic
                 if (columnNameUpper.contains("PB") || columnNameUpper.contains("EB") || columnNameUpper.contains("CLIENT") || columnNameUpper.contains("STATUS") || columnNameUpper.contains("LIFECYCLE")) {
 
-                    if (filterValue.equalsIgnoreCase("A1 Fund SPC")) {
-                        filterOnListingScreen.type(filterValue);
-                        find(By.xpath("//div[@role='presentation']")).withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible();
-                        withAction().sendKeys(Keys.ARROW_DOWN).sendKeys(Keys.RETURN).build().perform();
-                    } else {
-                        filterOnListingScreen.type(filterValue);
-                        withAction().pause(Duration.ofSeconds(4)).build().perform();
+                    // CRITICAL FIX: Overwrite existing text immediately to prevent lingering characters
+                    filterOnListingScreen.sendKeys(Keys.chord(Keys.CONTROL, "a"), filterValue);
+                    withAction().pause(Duration.ofSeconds(4)).build().perform();
 
-                        String lowerValue = filterValue.toLowerCase();
-                        List<WebElementFacade> options = findAll(By.xpath(
-                                "//div[@role='presentation']//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')] | " +
-                                        "//li[@role='option' and contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')]"
-                        ));
+                    String lowerValue = filterValue.toLowerCase();
+                    List<WebElementFacade> options = findAll(By.xpath(
+                            "//div[@role='presentation']//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')] | " +
+                                    "//li[@role='option' and contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerValue + "')]"
+                    ));
 
-                        WebElementFacade exactMatch = null;
-                        for (WebElementFacade option : options) {
-                            String optionText = option.getText().replaceAll("\\s+", " ").trim();
-                            String compareValue = filterValue.replaceAll("\\s+", " ").trim();
-                            if (optionText.equalsIgnoreCase(compareValue)) {
-                                exactMatch = option;
-                                break;
-                            }
-                        }
-
-                        if (exactMatch != null) {
-                            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", exactMatch);
-                            try {
-                                exactMatch.click();
-                            } catch (Exception e) {
-                                getJavascriptExecutorFacade().executeScript("arguments[0].click();", exactMatch);
-                            }
-                            log.info("Successfully selected exact match: " + filterValue);
-                        } else {
-                            log.error("No exact match found for '{}'. Available options: {}", filterValue,
-                                    options.stream().map(o -> o.getText().trim()).collect(java.util.stream.Collectors.toList()));
-                            Assert.fail("Dropdown exact match not found for: '" + filterValue + "'");
+                    WebElementFacade exactMatch = null;
+                    for (WebElementFacade option : options) {
+                        String optionText = option.getText().replaceAll("\\s+", " ").trim();
+                        String compareValue = filterValue.replaceAll("\\s+", " ").trim();
+                        if (optionText.equalsIgnoreCase(compareValue)) {
+                            exactMatch = option;
+                            break;
                         }
                     }
+
+                    if (exactMatch != null) {
+                        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", exactMatch);
+                        try {
+                            exactMatch.click();
+                        } catch (Exception e) {
+                            getJavascriptExecutorFacade().executeScript("arguments[0].click();", exactMatch);
+                        }
+                        log.info("Successfully selected exact match: " + filterValue);
+                    } else {
+                        log.error("No exact match found for '{}'. Available options: {}", filterValue,
+                                options.stream().map(o -> o.getText().trim()).collect(java.util.stream.Collectors.toList()));
+                        Assert.fail("Dropdown exact match not found for: '" + filterValue + "'");
+                    }
+
                 } else {
                     // For standard text inputs
-                    filterOnListingScreen.type(filterValue);
+                    filterOnListingScreen.sendKeys(Keys.chord(Keys.CONTROL, "a"), filterValue);
                     withAction().pause(Duration.ofSeconds(3)).build().perform();
                     withAction().sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
                 }
@@ -500,7 +467,6 @@ public class DocumentFrameworkPageObject extends PageObject {
             }
         }
     }
-
     public void clearfilter(DataTable table) {
         withAction().pause(Duration.ofSeconds(4)).build().perform();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -1333,6 +1299,23 @@ public class DocumentFrameworkPageObject extends PageObject {
         } catch (Exception e) {
             log.error("Failed to interact with 'Show only latest version' checkbox on DF screen: " + e.getMessage());
         }
+    }
+
+    public void selectPbOnBehalfOfEb() {
+        WebElementFacade checkboxInput = find(By.xpath("//div[contains(@class, 'pb-eb-checkbox-wrapper')]//input[@type='checkbox']"));
+        WebElementFacade checkboxLabel = find(By.xpath("//div[contains(@class, 'pb-eb-checkbox-wrapper')]//label[contains(@class, 'csm_checkbox')]"));
+        checkboxInput.waitUntilPresent();
+        if (!checkboxInput.isSelected()) {
+            checkboxLabel.waitUntilClickable().click();
+            System.out.println("PB on behalf of EB checkbox was not selected. Clicking it now.");
+        } else {
+            System.out.println("PB on behalf of EB checkbox is already selected.");
+        }
+    }
+    public void clickApprovalWorkflowForDNTab() {
+        WebElementFacade dnWorkflowTab = find(By.xpath("//button[@role='tab' and contains(., 'Approval Workflow for DN')]"));
+        dnWorkflowTab.waitUntilClickable().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform(); // Optional brief pause to let UI render
     }
 
 }

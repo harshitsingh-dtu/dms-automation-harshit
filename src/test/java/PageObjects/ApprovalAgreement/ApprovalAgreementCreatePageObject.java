@@ -363,4 +363,35 @@ public class ApprovalAgreementCreatePageObject extends PageObject {
             withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
         }
     }
+
+    public void applyPBFilterAndRefresh(String expectedName) {
+        try {
+            // 1. Locate the PB legal entity name input box
+            WebElementFacade pbFilterInput = find(By.xpath("//th[contains(., 'PB legal entity name')]//input"));
+
+            // 2. Click, clear, and type the expected name
+            pbFilterInput.waitUntilClickable().click();
+            pbFilterInput.clear();
+            pbFilterInput.sendKeys(expectedName);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+            // 3. Attempt to click the dropdown list option that appears
+            try {
+                WebElementFacade dropdownOption = find(By.xpath("//li[@role='option' and contains(normalize-space(.), '" + expectedName + "')]"));
+                dropdownOption.waitUntilClickable().click();
+            } catch (Exception e) {
+                // If the list option isn't found, try pressing ENTER as a fallback
+                pbFilterInput.sendKeys(Keys.ENTER);
+            }
+
+            // 4. Click outside the box (clicking the main body) to force the UI to apply the filter
+            find(By.xpath("//body")).click();
+
+            // Pause to let the table network call complete
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+
+        } catch (Exception e) {
+            System.out.println("Warning: Manual filter workaround failed: " + e.getMessage());
+        }
+    }
 }
