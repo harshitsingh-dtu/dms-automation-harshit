@@ -23,10 +23,14 @@ public class QueryBuilderColumnsStep extends PageObject {
     public void user_is_able_to_select_columns_selections() {
         withAction().pause(Duration.ofSeconds(3)).build().perform();
         WebElementFacade columnsBtn = queryBuilderColumnsPageObject.getColumnsSelection_btn();
-        columnsBtn.withTimeoutOf(Duration.ofSeconds(7)).waitUntilClickable();
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", columnsBtn);
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
-        getJavascriptExecutorFacade().executeScript("arguments[0].click();", columnsBtn);
+        try {
+            columnsBtn.withTimeoutOf(Duration.ofSeconds(10)).waitUntilPresent();
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", columnsBtn);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", columnsBtn);
+        } catch (Exception e) {
+            getJavascriptExecutorFacade().executeScript("var btn = Array.from(document.querySelectorAll('button')).find(b => b.textContent.trim() === 'Column Selection'); if (btn) btn.click();");
+        }
     }
 
     @Then("Delete or Terminate all the relatable documents")

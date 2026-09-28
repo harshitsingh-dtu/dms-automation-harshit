@@ -473,25 +473,103 @@ public class QueryBuilderPageObject extends PageObject {
 
     public void AddAuthScopeValuesInAdvanceFilters(DataTable table){
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Map<String, String> dataTable_map = data.get(0);
-        HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
-        withAction().moveToElement(auth_ProductFamily).click().sendKeys(dataTable.get("Product Family")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
-        if(dataTable.containsKey("Product"))
-        {
-            String[] splitValuesArray = dataTable.get("Product").split(",");
-            auth_Product.waitUntilVisible();
-            evaluateJavascript("arguments[0].click();", auth_Product);
+        Map<String, String> dataTable = data.get(0);
+
+        String productFamily = dataTable.get("Product Family");
+        String product = dataTable.get("Product");
+        String tenorValue = dataTable.get("Tenor Value");
+        String tenorType = dataTable.get("Tenor");
+
+        // 1. Select Product Family
+        if (productFamily != null && !productFamily.isEmpty()) {
+            WebElement familyInput = find(By.xpath("//input[@id='product-family-select' or @placeholder='Select family' or contains(@placeholder, 'family') or contains(@placeholder, 'Family')]"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", familyInput);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            familyInput.click();
+            familyInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            familyInput.sendKeys(productFamily);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            try {
+                WebElementFacade familyOption = findVisibleDropdownOption_DN(productFamily);
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", familyOption);
+                familyOption.waitUntilClickable().click();
+            } catch (Exception e) {
+                familyInput.sendKeys(Keys.ARROW_DOWN, Keys.RETURN);
+            }
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }
+
+        // 2. Select Product
+        if (product != null && !product.isEmpty()) {
+            String[] splitValuesArray = product.split(",");
+            WebElement productInput = find(By.xpath("//input[@id='product-select' or @placeholder='Select product' or contains(@placeholder, 'product') or contains(@placeholder, 'Product')]"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", productInput);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+
             for (String eachValue : splitValuesArray) {
-                WebElement eachValueElement = getDriver().findElement(By.xpath("//li/span[contains(text(),'"+eachValue+"')]"));
-                evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", eachValueElement);
-                evaluateJavascript("arguments[0].click();", eachValueElement);
+                String trimmedValue = eachValue.trim();
+                productInput.click();
+                productInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+                productInput.sendKeys(trimmedValue);
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                try {
+                    WebElementFacade option = findVisibleDropdownOption_DN(trimmedValue);
+                    getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", option);
+                    option.waitUntilClickable().click();
+                } catch (Exception e) {
+                    productInput.sendKeys(Keys.ARROW_DOWN, Keys.RETURN);
+                }
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
             }
+            withAction().sendKeys(Keys.ESCAPE).build().perform();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
         }
-        withAction().moveToElement(auth_Tenor).click().sendKeys(dataTable.get("Tenor Value")).pause(Duration.ofSeconds(2)).build().perform();
-        evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", auth_Tenor);
-        evaluateJavascript("arguments[0].click();", auth_Tenor);
-        auth_Tenor.sendKeys(dataTable.get("Tenor Value"), Keys.ARROW_DOWN, Keys.RETURN);
+
+        // 3. Enter Tenor Value
+        if (tenorValue != null && !tenorValue.isEmpty()) {
+            WebElement tenorValueInput = find(By.xpath("//input[@id='value-select' or @placeholder='Enter value' or contains(@placeholder, 'value') or contains(@placeholder, 'Value')]"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", tenorValueInput);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            tenorValueInput.click();
+            tenorValueInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            tenorValueInput.sendKeys(tenorValue);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+        }
+
+        // 4. Select Tenor
+        if (tenorType != null && !tenorType.isEmpty()) {
+            WebElement tenorSelectInput = find(By.xpath("//input[@id='auth-tenor-select' or @placeholder='Select tenor' or contains(@placeholder, 'tenor') or contains(@placeholder, 'Tenor')]"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", tenorSelectInput);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            tenorSelectInput.click();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            try {
+                WebElementFacade tenorOption = findVisibleDropdownOption_DN(tenorType);
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", tenorOption);
+                tenorOption.waitUntilClickable().click();
+            } catch (Exception e) {
+                tenorSelectInput.sendKeys(tenorType, Keys.ARROW_DOWN, Keys.RETURN);
+            }
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+        }
+
+        // 5. Apply Filters if button is visible
+        try {
+            List<WebElement> applyBtns = getDriver().findElements(By.xpath("//button[text()='Apply filters' or text()='Apply']"));
+            for (WebElement btn : applyBtns) {
+                if (btn.isDisplayed()) {
+                    getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", btn);
+                    withAction().pause(Duration.ofMillis(500)).build().perform();
+                    btn.click();
+                    log.info("Clicked Apply Filters on Advance Filters screen.");
+                    withAction().pause(Duration.ofSeconds(3)).build().perform();
+                    break;
+                }
+            }
+        } catch (Exception ignored) {}
     }
     public void reliablyAddAuthScopeValues(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -544,7 +622,10 @@ public class QueryBuilderPageObject extends PageObject {
         }
     }
     private WebElementFacade findVisibleDropdownOption_DN(String value) {
-        String xpath = "//li[@role='option' and contains(normalize-space(.), '" + value + "')]";
+        String xpath = "//li[@role='option' and contains(normalize-space(.), '" + value + "')] | " +
+                      "//li[contains(normalize-space(.), '" + value + "')] | " +
+                      "//div[@role='presentation']//*[contains(normalize-space(text()), '" + value + "')] | " +
+                      "//span[contains(text(), '" + value + "')]";
         List<WebElementFacade> candidates = findAll(By.xpath(xpath));
         for (WebElementFacade candidate : candidates) {
             if (candidate.isCurrentlyVisible()) {

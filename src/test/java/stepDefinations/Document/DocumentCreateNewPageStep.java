@@ -664,8 +664,15 @@ public class DocumentCreateNewPageStep extends PageObject {
     }
     @Then("User clicks on copy icon for lines to be copied")
     public void user_copy_AuthLines() {
-        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getCopy_AuthLine());
-        documentCreateNewPageObject.getCopy_AuthLine().waitUntilVisible().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        WebElementFacade copyBtn = documentCreateNewPageObject.getCopy_AuthLine();
+        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", copyBtn);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        try {
+            copyBtn.waitUntilVisible().click();
+        } catch (Exception e) {
+            ((JavascriptExecutor)getDriver()).executeScript("arguments[0].click();", copyBtn);
+        }
     }
     @Then("User clicks on copy icon for lines to be copied for DF")
     public void user_copy_AuthLines_DF() {
@@ -705,6 +712,11 @@ public class DocumentCreateNewPageStep extends PageObject {
     @Then("User clicks on Expand Icon for \"([^\"]*)\" for 4Way$")
     public void user_click_Expand_Icon_ForAuthLinesfor4way(String AuthLine) {
         documentCreateNewPageObject.clickOnExpandIconForAuthLineFor4Way(AuthLine);
+    }
+    @Then("^(?:User clicks on Expand Icon for parent \"([^\"]*)\" for 4Way|User expands parent \"([^\"]*)\" for 4Way|User expands parent \"([^\"]*)\" in Auth Scope)$")
+    public void user_click_Expand_Icon_ForParent_for4way(String p1, String p2, String p3) {
+        String parentName = p1 != null ? p1 : (p2 != null ? p2 : p3);
+        documentCreateNewPageObject.clickOnExpandParentFor4Way(parentName);
     }
     @Then("User selects the Touch direction for \"([^\"]*)\"$")
     public void user_selectTouchDirection_ForAuthLines(String AuthLine , DataTable table) {
@@ -1424,10 +1436,19 @@ public class DocumentCreateNewPageStep extends PageObject {
 
     @And("User clicks on document version ID on Dashboard")
     public void clickOnDocument(){
-        documentCreateNewPageObject.getDocumentLink().waitUntilVisible();
-        documentCreateNewPageObject.getDocumentLink().click();
         withAction().pause(Duration.ofSeconds(2)).build().perform();
+        try {
+            WebElementFacade link = documentCreateNewPageObject.getDocumentLink();
+            link.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible();
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", link);
+            link.click();
+        } catch (Exception e) {
+            WebElement btn = getDriver().findElement(By.xpath("//tbody/tr[1]//button[contains(text(), '4W-') or contains(text(), 'DF-') or contains(text(), 'DN-')] | //tbody/tr[1]//button"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", btn);
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", btn);
         }
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
 
     @And("User clicks on document version ID on Batch Details Dashboard")
     public void clickOnBatchDetailsDocument(){

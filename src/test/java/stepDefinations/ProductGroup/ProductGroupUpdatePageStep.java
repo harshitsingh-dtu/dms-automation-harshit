@@ -97,4 +97,9 @@ public class ProductGroupUpdatePageStep extends PageObject {
     public void userDeletesTheFollowingProductGroupIfExists(DataTable table) {
         productGroupUpdatePageObject.deleteProductGroupIfExists(table);
     }
+
+    @Then("^(?:Clicks on CollapseAll button|User clicks on Collapse all)$")
+    public void clicks_on_collapse_all_button() {
+        productGroupUpdatePageObject.clickCollapseAll_btn();
+    }
 }

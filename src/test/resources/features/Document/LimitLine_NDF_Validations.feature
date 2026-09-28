@@ -168,6 +168,7 @@ Feature: Validate Exclude NDF Clear Trades Checkbox for EDN
     Then User checks the NDF Cleared Trades checkbox
     Then User Final Preview & Submit the Document
     Then User checks if Legal Name changes pop-up appears ignore it
+    Then Users click on Commit button on the following functionality is not supported pop-up
     Then User waits for 5 seconds
     Given User is on the all document screen
     And User will click on the Add Edit query button
@@ -320,6 +321,7 @@ Feature: Validate Exclude NDF Clear Trades Checkbox for EDN
     Then User enable the Limit line and validate the same
     Then User Final Preview & Submit the Document
     Then User checks if Legal Name changes pop-up appears ignore it
+    Then Users click on Commit button on the following functionality is not supported pop-up
     Then User waits for 5 seconds
     Given User is on the all document screen
     And User will click on the Add Edit query button

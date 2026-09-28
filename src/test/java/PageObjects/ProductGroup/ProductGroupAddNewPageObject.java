@@ -74,9 +74,9 @@ public class ProductGroupAddNewPageObject extends PageObject {
     private List<WebElementFacade> NumberOfAuthLines;
     @FindBy(xpath = "//span[text()='Bullion']")
     private List<WebElementFacade> BullionAuthLines;
-    @FindBy(xpath = "(//img[@title='Edit'])[1]")
+    @FindBy(xpath = "(//img[@title='Edit' or @alt='edit-line'])[1]")
     private WebElementFacade EditCurrencyForAuthLines;
-    @FindBy(xpath = "(//img[@title='Edit'])[2]")
+    @FindBy(xpath = "(//img[@title='Edit' or @alt='edit-line'])[2]")
     private WebElementFacade EditCurrencyForCopiedAuthLines;
     @FindBy(xpath = "(//img[@title='Edit'])[1]")
     private WebElementFacade EditRowForAuthLines;

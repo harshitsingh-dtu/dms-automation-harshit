@@ -138,7 +138,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade ActingAs_Input_ONEDIT_POPUP;
     @FindBy(xpath = "//label[text()='Action type']/following::input")
     private WebElementFacade Actingtype_Input_ONEDIT_POPUP;
-    @FindBy(xpath = "//table[@class='doc-table']//tbody//tr[1]/td[2]/button")
+    @FindBy(xpath = "//table[@class='doc-table']//tbody//tr[1]//button[contains(text(), '4W-') or contains(text(), 'DF-') or contains(text(), 'DN-')] | //table[@class='doc-table']//tbody//tr[1]/td[2]/button | //table[@class='doc-table']//tbody//tr[1]//button[@aria-label='Preview' or @title='Preview' or contains(@class,'preview')] | //table[@class='doc-table']//tbody//tr[1]//td[contains(@class,'version')]//button | //table[@class='doc-table']//tbody//tr[1]/td[2]/div")
     private WebElementFacade DF_on_listingScreen;
     @FindBy(xpath = "//div[@role='presentation']")
     private WebElementFacade Actingtype_NoOptions;

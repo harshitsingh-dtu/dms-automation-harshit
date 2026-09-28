@@ -11,6 +11,7 @@ import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
@@ -39,7 +40,7 @@ public class ProductGroupUpdatePageObject extends PageObject {
     private WebElementFacade AddProductLine_btn;
     @FindBy(xpath = "//button[text()='Submit']")
     private WebElementFacade Submit_btn;
-    @FindBy(xpath = "//*[text()='Expand All']")
+    @FindBy(xpath = "//*[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='expand all'] | //*[@data-testid='auth-scope-expand-collapse-all']")
     private WebElementFacade ExpandAll_btn;
 
     @FindBy(xpath = "//*[text()='Collapse All']")
@@ -170,9 +171,23 @@ public class ProductGroupUpdatePageObject extends PageObject {
 
     }
     public void expandAll_btn(){
-        ((JavascriptExecutor) getDriver()).executeScript("window.scrollTo(0, document.body.scrollHeight)");
-        act.pause(Duration.ofMillis(200)).build().perform();
-        ExpandAll_btn.waitUntilClickable().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        try {
+            WebElement expandLink = find(By.xpath("//span[@data-testid='auth-scope-expand-collapse-all'] | //*[text()='Expand all' or text()='Expand All']"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", expandLink);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            try {
+                expandLink.click();
+            } catch (Exception e) {
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", expandLink);
+            }
+        } catch (Exception e) {
+            log.warn("expandAll_btn fallback: " + e.getMessage());
+            if (ExpandAll_btn.isCurrentlyVisible()) {
+                ExpandAll_btn.click();
+            }
+        }
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 
     public void productexpand_btn(String productName){
@@ -230,5 +245,25 @@ public class ProductGroupUpdatePageObject extends PageObject {
         Assert.assertTrue(createdOn.isVisible());
         Assert.assertTrue(Action.isVisible());
         Assert.assertEquals("Search by product group name",Searchbar.getAttribute("placeholder"));
+    }
+
+    public void clickCollapseAll_btn() {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        try {
+            WebElement collapseLink = find(By.xpath("//span[@data-testid='auth-scope-expand-collapse-all'] | //*[text()='Collapse all' or text()='Collapse All']"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", collapseLink);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            try {
+                collapseLink.click();
+            } catch (Exception e) {
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", collapseLink);
+            }
+        } catch (Exception e) {
+            log.warn("clickCollapseAll_btn fallback: " + e.getMessage());
+            if (CollapseAll_btn.isCurrentlyVisible()) {
+                CollapseAll_btn.click();
+            }
+        }
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 }

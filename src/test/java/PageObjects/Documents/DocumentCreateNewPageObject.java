@@ -35,7 +35,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade createNewDocument;
     @FindBy(xpath = "(//button[@aria-label='Edit'])[1]")
     private WebElementFacade editDocument;
-    @FindBy(xpath = "//tbody/tr/td[2]//button")
+    @FindBy(xpath = "//tbody/tr[1]//button[contains(text(), '4W-') or contains(text(), 'DF-') or contains(text(), 'DN-')] | //tbody/tr[1]//button[@aria-label='Preview' or contains(@class,'preview') or contains(@class,'version')] | //tbody/tr[1]/td[2]//button | //tbody/tr/td[2]//button")
     private WebElementFacade documentLink;
     @FindBy(xpath = "//*[@placeholder='Select Doc type']")
     private WebElementFacade selectDocType;
@@ -411,7 +411,7 @@ public class DocumentCreateNewPageObject extends PageObject {
 
     @FindBy(xpath = "//div[text()='No Data']")
     private WebElementFacade currency_nodata;
-    @FindBy(xpath = "//img[@title='Copy']")//img[@alt='copy-line']
+    @FindBy(xpath = "//img[@title='Copy' or @alt='copy-line' or @alt='Copy'] | //*[@data-testid='ContentCopyIcon']")
     private WebElementFacade Copy_AuthLine;
     @FindBy(xpath = "//img[@alt='copy-line']")
     private WebElementFacade Copy_AuthLineDF;
@@ -896,9 +896,13 @@ public class DocumentCreateNewPageObject extends PageObject {
             selectDocType.waitUntilVisible();
             withAction().moveToElement(selectDocType).click().sendKeys(Keys.BACK_SPACE).build().perform();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-            typeInto(selectDocType, dataTable.get("Document Type"));
-            String DocType = DropDown.replace("@placeholder@", dataTable.get("Document Type"));
-            getDriver().findElement(By.xpath(DocType)).click();
+            String docTypeStr = dataTable.get("Document Type").trim();
+            typeInto(selectDocType, docTypeStr);
+            String docTypeNormalized = docTypeStr.replace(" ", "");
+            String docTypeXpath = "//p[translate(normalize-space(.), ' ', '')='" + docTypeNormalized + "' or text()='" + docTypeStr + "'] | " +
+                                  "//div[@role='presentation']//*[translate(normalize-space(.), ' ', '')='" + docTypeNormalized + "'] | " +
+                                  "//li[contains(translate(normalize-space(.), ' ', ''), '" + docTypeNormalized.toLowerCase() + "')]";
+            getDriver().findElement(By.xpath(docTypeXpath)).click();
         } catch (Exception e) {
             log.info("Unable to select Document type-->" + e);
             Assert.fail();
@@ -1078,11 +1082,28 @@ public class DocumentCreateNewPageObject extends PageObject {
                     // even when another field (e.g. EB-1) already has the identical LEI text selected.
                     String key;
                     switch (LeiType) {
-                        case "Prime Broker 1": key = "PB1"; break;
-                        case "Prime Broker 2": key = "PB2"; break;
-                        case "Client 1": key = "Client1"; break;
-                        case "Client 2": key = "Client2"; break;
-                        case "EB 1": key = "EB1"; break;
+                        case "Prime Broker 1":
+                        case "PB-1":
+                        case "PB-1 Legal Entity Name":
+                        case "PB 1":
+                            key = "PB1"; break;
+                        case "Prime Broker 2":
+                        case "PB-2":
+                        case "PB-2 Legal Entity Name":
+                        case "PB 2":
+                            key = "PB2"; break;
+                        case "Client 1":
+                        case "Client-1":
+                        case "Client-1 Legal Entity Name":
+                            key = "Client1"; break;
+                        case "Client 2":
+                        case "Client-2":
+                        case "Client-2 Legal Entity Name":
+                            key = "Client2"; break;
+                        case "EB 1":
+                        case "EB-1":
+                        case "EB-1 Legal Entity Name":
+                            key = "EB1"; break;
                         default:
                             log.info("Unknown LEI type: " + LeiType);
                             continue;
@@ -1986,14 +2007,104 @@ public class DocumentCreateNewPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
 
+    private void safeClickElement(WebElement element) {
+        try {
+            element.click();
+        } catch (Exception e) {
+            getJavascriptExecutorFacade().executeScript(
+                "if (arguments[0].parentElement && typeof arguments[0].parentElement.click === 'function') { arguments[0].parentElement.click(); } " +
+                "else if (typeof arguments[0].click === 'function') { arguments[0].click(); } " +
+                "else { arguments[0].dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window })); }",
+                element
+            );
+        }
+    }
+
+    public void clickOnExpandParentFor4Way(String parentName) {
+        String lowerParent = parentName.trim().toLowerCase();
+        log.info("Expanding parent on Auth Scope by clicking text: '{}'", parentName);
+
+        String searchKeyword;
+        if (lowerParent.contains("vanilla options")) {
+            searchKeyword = "vanilla options";
+        } else if (lowerParent.contains("exotic options")) {
+            searchKeyword = "exotic options";
+        } else if (lowerParent.contains("cash")) {
+            searchKeyword = "cash";
+        } else {
+            searchKeyword = lowerParent;
+        }
+
+        String textXpath = "//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + searchKeyword + "') and not(self::script) and not(self::style)]";
+
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+        try {
+            List<WebElement> candidates = getDriver().findElements(By.xpath(textXpath));
+            WebElement textElement = null;
+            for (WebElement el : candidates) {
+                if (el.isDisplayed()) {
+                    textElement = el;
+                }
+            }
+
+            if (textElement == null) {
+                textElement = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(textXpath)));
+            }
+
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", textElement);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            safeClickElement(textElement);
+            log.info("Successfully clicked text element for parent: '{}'", parentName);
+        } catch (Exception ex) {
+            log.error("Failed to click parent text for '{}': {}", parentName, ex.getMessage());
+            Assert.fail("Failed to click parent text: " + parentName + " | " + ex.getMessage());
+        }
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+
     public void clickOnExpandIconForAuthLineFor4Way(String AuthLine) {
-        By xpath = By.xpath("//span[translate(normalize-space(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = '" + AuthLine.toLowerCase() + "']/ancestor::div[@class='accordion-summary']/parent::div/following-sibling::div//*[local-name()='svg']");
-        withTimeoutOf(Duration.ofSeconds(15)).waitFor(xpath);
-        WebElement AuthLineExpandIcon = getDriver().findElement(xpath);
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", AuthLineExpandIcon);
+        String lowerAuthLine = AuthLine.trim().toLowerCase();
+
+        if (lowerAuthLine.equals("fx vanilla options") || lowerAuthLine.equals("fx exotic options") || lowerAuthLine.equals("fx cash") ||
+            lowerAuthLine.equals("vanilla options") || lowerAuthLine.equals("exotic options")) {
+            clickOnExpandParentFor4Way(AuthLine);
+            return;
+        }
+
+        String productKeyword;
+        if (lowerAuthLine.contains("vanilla option")) {
+            productKeyword = "vanilla option";
+        } else if (lowerAuthLine.contains("single barrier digital")) {
+            productKeyword = "single barrier digital";
+        } else if (lowerAuthLine.contains("one touch")) {
+            productKeyword = "one touch";
+        } else {
+            String[] parts = lowerAuthLine.split("\\s+");
+            productKeyword = parts[parts.length - 1];
+        }
+
+        log.info("Expanding child product line: '{}' (search keyword: '{}')", AuthLine, productKeyword);
+
+        String childTextXpath = "(//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + productKeyword + "') and not(self::script) and not(self::style)])[last()]";
+
+        String childChevronXpath = childTextXpath + "/ancestor::div[1]/following-sibling::div//*[local-name()='svg' and @data-testid='ArrowForwardIosSharpIcon'] | " +
+                                  childTextXpath + "/following::*[local-name()='svg' and @data-testid='ArrowForwardIosSharpIcon'][1] | " +
+                                  childTextXpath + "/ancestor::div[contains(@class, 'accordion')][1]//*[local-name()='svg' and @data-testid='ArrowForwardIosSharpIcon']";
+
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+        WebElement chevron;
+        try {
+            chevron = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(childChevronXpath)));
+        } catch (Exception e) {
+            String fallbackXpath = "(//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + productKeyword + "')])[last()]/following::*[local-name()='svg'][1]";
+            chevron = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(fallbackXpath)));
+        }
+
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", chevron);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
-        AuthLineExpandIcon.click();
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        safeClickElement(chevron);
+        log.info("Successfully clicked child expand chevron for '{}'", AuthLine);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 
     public void clickOnOneExpandIcon() {
@@ -3438,31 +3549,71 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
     public boolean validateAttributeIsSelected(DataTable table) {
-        boolean tenorRow = false;
+        boolean allSelected = true;
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(5));
         for (Map<String, String> selectedAttribute : data) {
+            String attr = selectedAttribute.get("Attributes").trim();
+            String xpath = "//*[text()='" + attr + "']//input | " +
+                           "//*[normalize-space(text())='" + attr + "']/ancestor::label//input | " +
+                           "//*[normalize-space(text())='" + attr + "']/..//input | " +
+                           "//label[contains(., '" + attr + "')]//input";
 
-            WebElement attribute = getDriver().findElement(By.xpath("//*[text()='" + selectedAttribute.get("Attributes") + "']//input"));
+            WebElement attribute;
+            try {
+                attribute = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(xpath)));
+            } catch (Exception ex) {
+                attribute = getDriver().findElement(By.xpath(xpath));
+            }
+
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", attribute);
             withAction().pause(Duration.ofSeconds(1)).build().perform();
 
-            tenorRow = attribute.isSelected();
+            boolean isSel = attribute.isSelected() || 
+                            "true".equalsIgnoreCase(attribute.getAttribute("checked")) ||
+                            (Boolean) evaluateJavascript("return arguments[0].checked || (arguments[0].parentElement && arguments[0].parentElement.classList.contains('Mui-checked'));", attribute);
+
+            log.info("Attribute '{}' selection status: {}", attr, isSel);
+            if (!isSel) {
+                log.error("Validation failed: Attribute '{}' is UNCHECKED, but was expected to be SELECTED!", attr);
+                allSelected = false;
+            }
         }
-        return tenorRow;
+        return allSelected;
     }
 
     public boolean validateAttributeIsNOTSelected(DataTable table) {
-        boolean tenorRow = true;
+        boolean anySelected = false;
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(5));
         for (Map<String, String> selectedAttribute : data) {
+            String attr = selectedAttribute.get("Attributes").trim();
+            String xpath = "//*[text()='" + attr + "']//input | " +
+                           "//*[normalize-space(text())='" + attr + "']/ancestor::label//input | " +
+                           "//*[normalize-space(text())='" + attr + "']/..//input | " +
+                           "//label[contains(., '" + attr + "')]//input";
 
-            WebElement attribute = getDriver().findElement(By.xpath("//*[text()='" + selectedAttribute.get("Attributes") + "']//input"));
+            WebElement attribute;
+            try {
+                attribute = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(xpath)));
+            } catch (Exception ex) {
+                attribute = getDriver().findElement(By.xpath(xpath));
+            }
+
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", attribute);
             withAction().pause(Duration.ofSeconds(1)).build().perform();
 
-            tenorRow = attribute.isSelected();
+            boolean isSel = attribute.isSelected() || 
+                            "true".equalsIgnoreCase(attribute.getAttribute("checked")) ||
+                            (Boolean) evaluateJavascript("return arguments[0].checked || (arguments[0].parentElement && arguments[0].parentElement.classList.contains('Mui-checked'));", attribute);
+
+            log.info("Attribute '{}' checking NOT selected, actual isSelected: {}", attr, isSel);
+            if (isSel) {
+                log.error("Validation failed: Attribute '{}' is CHECKED, but was expected to be UNCHECKED!", attr);
+                anySelected = true;
+            }
         }
-        return tenorRow;
+        return anySelected;
     }
 
     public void clickSelectLimitValueInBulkEdit(DataTable LimitValue) {
@@ -3499,30 +3650,122 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
     public void selectTouchdirection(String AuthLine, DataTable dataTable) {
-        Map<String, String> data = dataTable.asMaps(String.class, String.class).get(0);
-        String direction = data.get("Touch Direction").trim();
-        WebElement UpDirection = getDriver().findElement(By.xpath("//span[normalize-space()='" + AuthLine + "']//ancestor::div[@role='button']/following-sibling::div//label[contains(.,'Up')]//input[@name='checkbox']"));
-        WebElement DownDirection = getDriver().findElement(By.xpath("//span[normalize-space()='" + AuthLine + "']//ancestor::div[@role='button']/following-sibling::div//label[contains(text(), 'Down')]/input[@name='checkbox']"));
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", UpDirection);
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
-        if (direction.equalsIgnoreCase("Up")) {
-            UpDirection.click();
+        String lowerAuthLine = AuthLine.trim().toLowerCase();
+        String productKeyword;
+        if (lowerAuthLine.contains("vanilla option")) {
+            productKeyword = "vanilla option";
+        } else if (lowerAuthLine.contains("single barrier digital")) {
+            productKeyword = "single barrier digital";
+        } else if (lowerAuthLine.contains("one touch")) {
+            productKeyword = "one touch";
         } else {
-            DownDirection.click();
+            String[] parts = lowerAuthLine.split("\\s+");
+            productKeyword = parts[parts.length - 1];
+        }
+
+        List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+        for (Map<String, String> row : data) {
+            String direction = row.get("Touch Direction").trim();
+            String lowerDir = direction.toLowerCase();
+
+            String targetLabelXpath = "(//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + productKeyword + "') and not(self::script)])[last()]" +
+                                      "/following::label[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerDir + "')][1]";
+
+            WebElement label;
+            try {
+                label = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(targetLabelXpath)));
+            } catch (Exception e) {
+                String fallbackXpath = "//span[normalize-space()='" + AuthLine + "']//ancestor::div[@role='button']/following-sibling::div//label[contains(.,'" + direction + "')]";
+                label = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(fallbackXpath)));
+            }
+
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", label);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+
+            WebElement input;
+            try {
+                input = label.findElement(By.xpath(".//input"));
+            } catch (Exception ex) {
+                input = label;
+            }
+
+            boolean isChecked = input.isSelected() || 
+                                "true".equalsIgnoreCase(input.getAttribute("checked")) ||
+                                (Boolean) evaluateJavascript("return arguments[0].checked || (arguments[0].parentElement && arguments[0].parentElement.classList.contains('Mui-checked'));", input);
+
+            if (!isChecked) {
+                try {
+                    label.click();
+                } catch (Exception clickEx) {
+                    getJavascriptExecutorFacade().executeScript("arguments[0].click();", label);
+                }
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+                boolean stillNotChecked = !input.isSelected() && !"true".equalsIgnoreCase(input.getAttribute("checked"));
+                if (stillNotChecked) {
+                    getJavascriptExecutorFacade().executeScript("arguments[0].click();", input);
+                }
+            }
         }
     }
 
     public void selectContractType(String AuthLine, DataTable dataTable) {
-        Map<String, String> data = dataTable.asMaps(String.class, String.class).get(0);
-        String direction = data.get("Contract Type").trim();
-        WebElement CallContract = getDriver().findElement(By.xpath("//span[normalize-space()='" + AuthLine + "']//ancestor::div[@role='button']/following-sibling::div//label[contains(.,'Call')]//input[@name='checkbox']"));
-        WebElement PutContract = getDriver().findElement(By.xpath("//span[normalize-space()='" + AuthLine + "']//ancestor::div[@role='button']/following-sibling::div//label[contains(text(), 'Put')]/input[@name='checkbox']"));
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", CallContract);
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
-        if (direction.equalsIgnoreCase("Call")) {
-            CallContract.click();
+        String lowerAuthLine = AuthLine.trim().toLowerCase();
+        String productKeyword;
+        if (lowerAuthLine.contains("vanilla option")) {
+            productKeyword = "vanilla option";
+        } else if (lowerAuthLine.contains("single barrier digital")) {
+            productKeyword = "single barrier digital";
+        } else if (lowerAuthLine.contains("one touch")) {
+            productKeyword = "one touch";
         } else {
-            PutContract.click();
+            String[] parts = lowerAuthLine.split("\\s+");
+            productKeyword = parts[parts.length - 1];
+        }
+
+        List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+        for (Map<String, String> row : data) {
+            String contractType = row.get("Contract Type").trim();
+            String lowerContract = contractType.toLowerCase();
+
+            String targetLabelXpath = "(//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + productKeyword + "') and not(self::script)])[last()]" +
+                                      "/following::label[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerContract + "')][1]";
+
+            WebElement label;
+            try {
+                label = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(targetLabelXpath)));
+            } catch (Exception e) {
+                String fallbackXpath = "//span[normalize-space()='" + AuthLine + "']//ancestor::div[@role='button']/following-sibling::div//label[contains(.,'" + contractType + "')]";
+                label = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(fallbackXpath)));
+            }
+
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", label);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+
+            WebElement input;
+            try {
+                input = label.findElement(By.xpath(".//input"));
+            } catch (Exception ex) {
+                input = label;
+            }
+
+            boolean isChecked = input.isSelected() || 
+                                "true".equalsIgnoreCase(input.getAttribute("checked")) ||
+                                (Boolean) evaluateJavascript("return arguments[0].checked || (arguments[0].parentElement && arguments[0].parentElement.classList.contains('Mui-checked'));", input);
+
+            if (!isChecked) {
+                try {
+                    label.click();
+                } catch (Exception clickEx) {
+                    getJavascriptExecutorFacade().executeScript("arguments[0].click();", label);
+                }
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+                boolean stillNotChecked = !input.isSelected() && !"true".equalsIgnoreCase(input.getAttribute("checked"));
+                if (stillNotChecked) {
+                    getJavascriptExecutorFacade().executeScript("arguments[0].click();", input);
+                }
+            }
         }
     }
 

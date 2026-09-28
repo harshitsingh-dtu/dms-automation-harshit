@@ -12,6 +12,7 @@ import net.serenitybdd.core.pages.WebElementFacade;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.junit.Assert;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import java.time.Duration;
 import java.time.LocalDate;
@@ -283,7 +284,13 @@ public class ProductGroupCreatePageObject extends PageObject {
     public static List<String> generatedProductGroupNames = new ArrayList<>();
 
     public void clickCreateProductGroup(){
-        createProductGroup.waitUntilClickable().click();
+        try {
+            createProductGroup.withTimeoutOf(Duration.ofSeconds(15)).waitUntilClickable().click();
+        } catch (Exception e) {
+            WebElement btn = getDriver().findElement(By.xpath("//button[contains(text(),'Create Product Group')]"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", btn);
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", btn);
+        }
     }
     public void productGroupName(DataTable productgroupname){
        StringBuilder random =  DocumentTemplateCreatePageObject.randomStringGenerator();
@@ -330,9 +337,19 @@ public class ProductGroupCreatePageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
-            SelectProductFamily.click();
-            act.moveToElement(SelectProductFamily).click().sendKeys(dataTable.get("Product Family")).pause(Duration.ofSeconds(5)).build().perform();
-            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            SelectProductFamily.waitUntilClickable().click();
+            SelectProductFamily.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+            withAction().pause(Duration.ofMillis(300)).build().perform();
+            try {
+                WebElement clearBtn = getDriver().findElement(By.xpath("//div[contains(@data-testid, 'product-family')]//button[@title='Clear'] | //button[@title='Clear']"));
+                if (clearBtn.isDisplayed()) {
+                    clearBtn.click();
+                }
+            } catch (Exception ignored) {}
+            SelectProductFamily.sendKeys(dataTable.get("Product Family"));
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            SelectProductFamily.sendKeys(Keys.ARROW_DOWN, Keys.RETURN);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
         }catch (Exception e){
             log.error("Unable to input product family-->"+e);
             Assert.fail();
@@ -343,9 +360,19 @@ public class ProductGroupCreatePageObject extends PageObject {
         Map<String,String> dataTable_map= data.get(0);
         HashMap<String, String> dataTable = Maps.newHashMap(dataTable_map);
         try{
-            SelectProduct.click();
-            act.moveToElement(SelectProduct).click().sendKeys(dataTable.get("Product")).pause(Duration.ofSeconds(5)).build().perform();
-            act.sendKeys(Keys.ARROW_DOWN,Keys.RETURN).build().perform();
+            SelectProduct.waitUntilClickable().click();
+            SelectProduct.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+            withAction().pause(Duration.ofMillis(300)).build().perform();
+            try {
+                WebElement clearBtn = getDriver().findElement(By.xpath("//div[contains(@data-testid, 'product')]//button[@title='Clear'] | //button[@title='Clear']"));
+                if (clearBtn.isDisplayed()) {
+                    clearBtn.click();
+                }
+            } catch (Exception ignored) {}
+            SelectProduct.sendKeys(dataTable.get("Product"));
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            SelectProduct.sendKeys(Keys.ARROW_DOWN, Keys.RETURN);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
         }catch (Exception e){
             log.error("Unable to select Product-->"+e);
             Assert.fail();

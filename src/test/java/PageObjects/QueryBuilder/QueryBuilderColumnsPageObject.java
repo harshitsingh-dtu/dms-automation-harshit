@@ -528,66 +528,58 @@ public void columnText_search(DataTable columns) {
                 filterInput.sendKeys(value);
                 filterInput.sendKeys(Keys.SPACE, Keys.BACK_SPACE);
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
-                String[] candidateXPaths = {
-                    "//li[@role='option' and contains(., '" + value + "')]",
-                    "//div[@role='presentation']//*[contains(., '" + value + "')]",
-                    "//*[contains(@class, 'MuiAutocomplete-option') and contains(., '" + value + "')]",
-                    "//*[contains(@class, 'MuiMenuItem') and contains(., '" + value + "')]",
-                    "//li[contains(., '" + value + "')]",
-                    "//*[contains(text(), '" + value + "')]"
-                };
 
-                WebElement option = null;
-                for (String xpath : candidateXPaths) {
+                String lowerVal = value.trim().toLowerCase();
+                String combinedXPath = "//li[@role='option' and contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerVal + "')] | " +
+                                       "//div[@role='presentation']//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerVal + "')] | " +
+                                       "//*[contains(@class, 'MuiAutocomplete-option') and contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerVal + "')]";
+
+                try {
+                    WebDriverWait shortWait = new WebDriverWait(getDriver(), Duration.ofSeconds(5));
+                    WebElement option = shortWait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(combinedXPath)));
+
                     try {
-                        option = getDriver().findElement(By.xpath(xpath));
-                        if (option != null && option.isDisplayed()) {
-                            log.info("Found list option using XPath: " + xpath);
+                        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", option);
+                        withAction().pause(Duration.ofMillis(500)).build().perform();
+                    } catch (Exception ignored) {}
+
+                    try {
+                        List<WebElement> inputs = option.findElements(By.xpath(".//input[@type='checkbox']"));
+                        if (!inputs.isEmpty() && !inputs.get(0).isSelected()) {
+                            try {
+                                inputs.get(0).click();
+                            } catch (Exception e) {
+                                getJavascriptExecutorFacade().executeScript("arguments[0].click();", inputs.get(0));
+                            }
+                        } else {
+                            option.click();
+                        }
+                    } catch (Exception clickEx) {
+                        getJavascriptExecutorFacade().executeScript("arguments[0].dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));", option);
+                    }
+                } catch (Exception findOptionEx) {
+                    log.warn("Option not found via xpath, falling back to keyboard ARROW_DOWN + ENTER for value '{}'", value);
+                    filterInput.sendKeys(Keys.ARROW_DOWN, Keys.ENTER);
+                }
+
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                boolean closedViaButton = false;
+                try {
+                    List<WebElement> closeBtns = getDriver().findElements(By.xpath("//button[@title='Close']"));
+                    for (WebElement cb : closeBtns) {
+                        if (cb.isDisplayed()) {
+                            cb.click();
+                            closedViaButton = true;
                             break;
                         }
+                    }
+                } catch (Exception ignored) {}
+
+                if (!closedViaButton) {
+                    try {
+                        withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
                     } catch (Exception ignored) {}
                 }
-
-                if (option == null) {
-                    // Fallback to waiting for original xpath if none are visible immediately
-                    String optionXPath = "//li[@role='option' and contains(., '" + value + "')] | //div[@role='presentation']//*[contains(text(), '" + value + "')]";
-                    option = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(optionXPath)));
-                }
-
-                try {
-                    getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", option);
-                    withAction().pause(Duration.ofMillis(500)).build().perform();
-                } catch (Exception ignored) {}
-
-                boolean clicked = false;
-                try {
-                    List<WebElement> checkboxes = option.findElements(By.xpath(".//input[@type='checkbox'] | .//*[contains(@class,'MuiCheckbox-root')] | .//*[local-name()='svg' and contains(@class,'MuiSvgIcon')]"));
-                    if (!checkboxes.isEmpty()) {
-                        for (WebElement cb : checkboxes) {
-                            try {
-                                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", cb);
-                                cb.click();
-                                clicked = true;
-                                log.info("Successfully clicked inner checkbox/svg element.");
-                                break;
-                            } catch (Exception clickEx) {
-                                getJavascriptExecutorFacade().executeScript("arguments[0].click();", cb);
-                                clicked = true;
-                                log.info("Successfully JS-clicked inner checkbox/svg element.");
-                                break;
-                            }
-                        }
-                    }
-                } catch (Exception ignored) {}
-
-                if (!clicked) {
-                    try {
-                        option.click();
-                    } catch (Exception clickEx) {
-                        getJavascriptExecutorFacade().executeScript("arguments[0].click();", option);
-                    }
-                }
-                getDriver().switchTo().activeElement().sendKeys(Keys.ESCAPE);
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
             } catch (Exception e) {
                 log.error("Failed to filter column '{}'. Error: {}", columnName, e.getMessage());

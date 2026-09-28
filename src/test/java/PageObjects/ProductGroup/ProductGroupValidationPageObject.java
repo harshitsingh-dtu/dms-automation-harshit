@@ -33,8 +33,13 @@ public class ProductGroupValidationPageObject extends PageObject {
     private WebElementFacade action;
 
     public void clickProductGroupTab(){
-        groupAndTemplate_tab.waitUntilClickable().click();
-        productGroup_tab.waitUntilClickable().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        if (!productGroup_tab.isCurrentlyVisible()) {
+            groupAndTemplate_tab.withTimeoutOf(Duration.ofSeconds(10)).waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+        }
+        productGroup_tab.withTimeoutOf(Duration.ofSeconds(10)).waitUntilClickable().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
     public void verifyProductGroupText(){
         try {
