@@ -11,6 +11,11 @@ Feature: Validate one time data exists or not
       | group name                           | organisation name   | doc type | LEI's          | org type | user |
       |Automation_OT_ApprovalGroup_DN_Osttra | OSTTRA INDIA SERVICES PRIVATE LIMITED              | DN       | OSTTRA INDIA SERVICES PRIVATE LIMITED  | PB       |hsbc.test1@testsso.osttra.com|
 
+  Scenario: User creates an approval group exist or not for DN -PB(Barclay org)
+    Given Check required approval group exist or not
+      | group name                           | organisation name   | doc type | LEI's          | org type | user |
+      | Automation_Approval_Barclays         | BARCLAYS PLC | DN       | BARCLAYS PLC  | PB       |nonadminautomationuser1@yopmail.com |
+
   Scenario: User creates an approval group exist or not for DN - EB
     Given Check required approval group exist or not
       | group name       | organisation name                      | doc type | LEI's          | org type | user |
@@ -20,6 +25,11 @@ Feature: Validate one time data exists or not
     Given Check required approval matrix exist or not
       |Select LEI    |doc type filter| org type filter |organisation name|LEI filter| Document Action    | approval groups |
       |OSTTRA INDIA SERVICES PRIVATE LIMITED        |     DN	       |PB	           |OSTTRA INDIA SERVICES PRIVATE LIMITED            |OSTTRA INDIA SERVICES PRIVATE LIMITED | New Document       | Automation_OT_ApprovalGroup_DN_Osttra|
+
+  Scenario: User creates an approval matrix & check if already exist for DN - PB(Barclays)
+    Given Check required approval matrix exist or not
+      |Select LEI    |doc type filter| org type filter |organisation name|LEI filter| Document Action    | approval groups |
+      |BARCLAYS PLC        |     DN	       |PB	           |BARCLAYS PLC            |BARCLAYS PLC | New Document       | Automation_Approval_Barclays |
 
   Scenario: User creates an approval matrix & check if already exist for DN- EB
     Given Check required approval matrix exist or not

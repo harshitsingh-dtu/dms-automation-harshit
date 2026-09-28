@@ -487,7 +487,7 @@ public class DocumentSingleEditStep extends PageObject {
     @Then("User validates the previous approved version is expired")
     public void validatePreviousVersionExpired() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-       Assert.assertEquals("Expired",documentSingleEditPageObject.previousVersionExpired()); ;
+       Assert.assertEquals("Expired",documentSingleEditPageObject.previousVersionExpired());
     }
 
     @Then("User validates the Document Framework approved successfully notification")
@@ -507,5 +507,15 @@ public class DocumentSingleEditStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(documentSingleEditPageObject.ClientNotVisible());
     }
+    @Then("User enters dynamic alternate IDs for Client and EB")
+    public void user_enters_the_following_alternate_ids() {
+        documentSingleEditPageObject.enterAlternateId();
+    }
 
-}
+    @And("User click on the Save button for edit alternate id")
+
+    public void userClickOnTheSaveButton() {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        documentSingleEditPageObject.clickSaveButton();
+    }
+    }

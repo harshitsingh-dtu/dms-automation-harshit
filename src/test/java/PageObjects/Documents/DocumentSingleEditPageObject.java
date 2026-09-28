@@ -118,8 +118,12 @@ public class DocumentSingleEditPageObject extends PageObject {
     private WebElementFacade EB_disabled;
     @FindBy(xpath ="(//*[text()='Client - 1'])[2]")
     private WebElementFacade Client_1;
+    @FindBy(xpath ="(//div[@data-testid='edit-model-dialog'])[last()]")
+    private WebElementFacade activeModalContainer;
+    @FindBy(xpath ="(//button[contains(@class, 'MuiButton-root') and text()='Save'])[last()]")
+    private WebElementFacade saveButton;
 
-    public boolean waitForPageOpen() {
+   public boolean waitForPageOpen() {
         return waitForCondition().withTimeout(Duration.ofSeconds(30)).pollingEvery(Duration.ofSeconds(500)).ignoring(Exception.class).until((ExpectedCondition<Boolean>) input -> evaluateJavascript("return typeof jQuery === 'undefined' || $.active == 0;").equals(true));
     }
 
@@ -137,7 +141,7 @@ public class DocumentSingleEditPageObject extends PageObject {
                 }
             }
         } catch (Exception e) {
-            log.error("Unable to verify edit button functionality");
+            log.error("Unable to verify edit button functionality", e);
             Assert.fail();
         }
 
@@ -234,7 +238,7 @@ public class DocumentSingleEditPageObject extends PageObject {
             withAction().pause(Duration.ofSeconds(10)).build().perform();
         } catch (Exception e) {
             log.error("Unable to click on Submit " + e);
-            Assert.fail();
+            Assert.fail("Unable to click on Submit " + e);
         }
     }
     public void Validate_Add_currency_in_AuthScope(List<String> updated_currencyList) {
@@ -353,9 +357,36 @@ public class DocumentSingleEditPageObject extends PageObject {
         try {
             Client_1.isDisplayed();
             return false;
-             }
-        catch (NoSuchElementException e) {
+        } catch (NoSuchElementException e) {
             return true;
         }
+    }
+    public void enterAlternateId() {
+        waitFor(activeModalContainer);
+        String randomClientAltId = String.valueOf((int)(Math.random() * 900000) + 100000);
+        String randomEbAltId     = String.valueOf((int)(Math.random() * 900000) + 100000);
+
+        log.info("Entering dynamic Client Alt ID: " + randomClientAltId + " and EB Alt ID: " + randomEbAltId);
+
+        // 2. Locate elements using your exact XPaths
+        WebElement nativeClientField = getDriver().findElement(
+                By.xpath("(//div[@data-testid='edit-model-dialog'])[last()]//input[@placeholder='Enter Client Alternate ID']")
+        );
+
+        WebElement nativeEbField = getDriver().findElement(
+                By.xpath("(//div[@data-testid='edit-model-dialog'])[last()]//input[@placeholder='Enter EB Alternate ID']")
+        );
+
+        // 3. Clear existing values and type the dynamic IDs
+        nativeClientField.clear();
+        nativeClientField.sendKeys(randomClientAltId);
+
+        nativeEbField.clear();
+        nativeEbField.sendKeys(randomEbAltId);
+    }
+
+    public void clickSaveButton () {
+        waitFor(saveButton);
+        $(saveButton).click();
     }
 }

@@ -10,6 +10,7 @@ Feature: Workflow of DN PushNotifications for organisations
     Then User searches the Organisation
       |search_orgname |
       | BARCLAYS PLC  |
+    #And User click toggle button for DN Push Notification
     And User click toggle button for DN Push Notification to enable
     And User validates the message
       |DN push notifications enabled for BARCLAYS PLC|

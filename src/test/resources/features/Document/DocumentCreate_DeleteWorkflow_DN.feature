@@ -256,6 +256,7 @@ Feature: Workflow for Delete Document
       And Click on Submit
       Then User validates the Document approved message
         |Document is terminated|
+  Then User validate that doc status has been changed to terminated
 
     @Sanity @fixed
     Scenario: Validate delete functionality for DN

@@ -32,7 +32,8 @@ public class DocumentDeletePageObject extends PageObject {
     private WebElementFacade delete_Status;
     @FindBy(xpath = "//div[contains(text(),'Document is deleted')]")
     private WebElementFacade delete_notification;
-
+    @FindBy(xpath = "//span[contains(@data-testid, 'cell-status-') and text()='Terminated']")
+    private WebElementFacade docStatus_Terminated;
 
     public void searchDocument(DataTable DocumentName){
         List<Map<String, String>> data = DocumentName.asMaps(String.class, String.class);

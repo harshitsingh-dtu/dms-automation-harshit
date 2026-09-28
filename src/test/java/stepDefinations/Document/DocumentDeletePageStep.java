@@ -30,5 +30,10 @@ public class DocumentDeletePageStep extends PageObject {
         Assert.assertTrue(documentDeletePageObject.getDelete_notification().isVisible());
         withAction().pause(Duration.ofSeconds(4)).build().perform();
     }
+    @Then("User validate that doc status has been changed to terminated")
+    public void userValidateThatDocStatusHasBeenChangedToTerminated() {
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
+        Assert.assertTrue(documentDeletePageObject.getDocStatus_Terminated().isVisible());
+    }
 
 }
