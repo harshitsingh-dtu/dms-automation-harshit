@@ -71,10 +71,10 @@ Feature: To Validate the User Ids present in the track for 4Way
       | Client-2 Legal Entity Name | CITIGROUP INC.                        |
       |Document Status               |Draft               |
     Then User clicks on edit icon
+    Then User clicks on Next button
     And User will select Enforcement rule for new document for amendment and for termination
       | For new document | For amendment |
       | Immediate        | Immediate     |
-    Then User clicks on Next button
     Then User clicks on Auth Scope Tab
     Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family | Product |

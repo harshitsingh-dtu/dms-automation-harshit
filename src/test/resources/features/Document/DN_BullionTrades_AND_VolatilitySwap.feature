@@ -3,6 +3,16 @@
 
 Feature: Validating Bullion Trades & Volatility Swap (Dataset is getting created by MR - DF to DocCreation)
 
+  Scenario:User creates a draft document for testcases.
+    Given User resets DN document
+      | docTypeId   | 2bf00cd5-9056-41a1-a44d-5eb7a555010d |
+      | pbLeiId     | 254900SLCV8KI86BHL86                 |
+      | ebLeiId     | 6SHGI4ZSSLCXXQSBB395                 |
+      | clientLeiId | 6SHGI4ZSSLCXXQSBB395                 |
+    When User creates a document through API
+      |Payload path|
+      |src/test/java/resources/DocCreation_MR1.json|
+
   @TC=6257
   Scenario: Validate Bullion products can be specified separately when creating a DN or 4 Ways agreement.
     Given User is on the all document screen

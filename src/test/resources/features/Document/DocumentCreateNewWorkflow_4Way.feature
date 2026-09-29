@@ -238,7 +238,7 @@ Scenario: User copies the above document.
     Then User clicks on edit icon
     Then User waits for 5 seconds
     And User clicks on Auth Scope Tab
-    Then Clicks on DF Auth scope Expand All button
+    Then Clicks on DF Auth scope Expand All button if Expand is visible
     Then User deletes all the auth Lines if available
     Then User clicks select All in Auth Scope Product Family
       | Asset Class | Product Family | Product       |

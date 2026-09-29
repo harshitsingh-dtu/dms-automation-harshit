@@ -97,6 +97,7 @@ Feature: To Validate the User Ids present in the track for DN
       | Client 1       | CITIGROUP INC.                        |
     Then User clicks on Next button
     Then User clicks on Cancel button
+    Given User will go to Document screen
     And user will select Column Values on Document listing screen
       | Column Name                | value                                 |
       | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
@@ -123,6 +124,9 @@ Feature: To Validate the User Ids present in the track for DN
     Then User clicks on Next button
     And User clicks on Preview & Submit tab
     And User clicks on submit for approval button
+    Then Users click on Commit button on the following functionality is not supported pop-up
+    Then User validates the Document approved message
+      | Document is In-approval |
 
   Scenario: Validate when same user present in different approval group
     Given User will go to Document screen

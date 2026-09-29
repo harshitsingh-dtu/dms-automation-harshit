@@ -166,23 +166,19 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
 
     private WebElementFacade sequentialRadioLabel;
     public void selectSequentialRadioIfNotSelected() {
-        sequentialRadioLabel.waitUntilVisible();
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", sequentialRadioLabel);
+        WebElementFacade dynamicSequentialLabel = find(By.xpath("//label[@data-testid='radio-sequential']"));
+        dynamicSequentialLabel.waitUntilVisible();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", dynamicSequentialLabel);
         withAction().pause(Duration.ofMillis(500)).build().perform();
-        boolean isSelected = !sequentialRadioLabel.findElements(By.xpath(".//span[contains(@class, 'Mui-checked')]")).isEmpty();
-
+        boolean isSelected = !dynamicSequentialLabel.findElements(By.xpath(".//span[contains(@class, 'Mui-checked')]")).isEmpty();
         if (!isSelected) {
             log.info("Sequential radio button is not selected. Clicking to select it.");
             try {
-
-                sequentialRadioLabel.waitUntilClickable().click();
+                dynamicSequentialLabel.waitUntilClickable().click();
             } catch (Exception e) {
-
-                getJavascriptExecutorFacade().executeScript("arguments[0].click();", sequentialRadioLabel);
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", dynamicSequentialLabel);
             }
-
             withAction().pause(Duration.ofSeconds(2)).build().perform();
-
             try {
                 if (Confirm_button.withTimeoutOf(Duration.ofSeconds(3)).isCurrentlyVisible()) {
                     log.info("Confirmation pop-up appeared. Clicking Confirm.");
@@ -192,7 +188,7 @@ public class ApprovalMatrixUpdatePageObject extends PageObject {
             } catch (Exception e) {
                 log.info("No confirmation pop-up appeared after clicking Sequential.");
             }
-            boolean isSelectedAfter = !sequentialRadioLabel.findElements(By.xpath(".//span[contains(@class, 'Mui-checked')]")).isEmpty();
+            boolean isSelectedAfter = !dynamicSequentialLabel.findElements(By.xpath(".//span[contains(@class, 'Mui-checked')]")).isEmpty();
             Assert.assertTrue("Failed to select Sequential radio button", isSelectedAfter);
             log.info("Successfully selected Sequential radio button.");
         } else {

@@ -3198,15 +3198,41 @@ public class DocumentCreateNewPageObject extends PageObject {
 
     public void validateDocumentData() {
         Calendar cal = Calendar.getInstance();
-        SimpleDateFormat dateFormat = new SimpleDateFormat("d MMMM yyyy");
-        String expectedDate = dateFormat.format(cal.getTime());
-//        withAction().moveToElement(Last_Updated_On_LocalMove).build().perform();
-        Assert.assertEquals(expectedDate, Last_Updated_On_Local.getText().split(",")[0]);
-        Assert.assertEquals(expectedDate, Last_Updated_On_UTC.getText().split(",")[0]);
-        Assert.assertEquals(expectedDate, FirstIssueDate.getText());
-        Assert.assertEquals(expectedDate, CurrentIssueDate.getText());
-        Assert.assertEquals(expectedDate, CurrentReturnTime_On_Local.getText().split(",")[0]);
-//        Assert.assertEquals(expectedDate,CurrentReturnTime_On_UTC.getText().split(",")[0]);
+        SimpleDateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy");
+        String expectedDate = dateFormat.format(cal.getTime()); // Example: "09/29/2026"
+
+        try {
+            // Wait for the table body to render
+            find(By.xpath("//tbody[@data-testid='doc-table-tbody']")).waitUntilVisible();
+            // 1. Last Updated On (Local Time)
+            WebElementFacade lastUpdatedLocal = find(By.xpath("//span[contains(@data-testid, 'cell-default-updatedOnLocal-')]"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", lastUpdatedLocal);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            String actualLastUpdatedLocal = lastUpdatedLocal.getAttribute("textContent").trim().split(",")[0].trim();
+            Assert.assertEquals("Last Updated On (Local Time) mismatch", expectedDate, actualLastUpdatedLocal);
+            // 2. Last Updated On (UTC Time)
+            WebElementFacade lastUpdatedUTC = find(By.xpath("//span[contains(@data-testid, 'cell-default-updatedOnUtc-')]"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", lastUpdatedUTC);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            String actualLastUpdatedUTC = lastUpdatedUTC.getAttribute("textContent").trim().split(",")[0].trim();
+            Assert.assertEquals("Last Updated On (UTC Time) mismatch", expectedDate, actualLastUpdatedUTC);
+            // 3. Created On (UTC Time)
+            WebElementFacade createdOnUTC = find(By.xpath("//span[contains(@data-testid, 'cell-default-createdOnUtc-')]"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", createdOnUTC);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            String actualCreatedOnUTC = createdOnUTC.getAttribute("textContent").trim().split(",")[0].trim();
+            Assert.assertEquals("Created On (UTC Time) mismatch", expectedDate, actualCreatedOnUTC);
+            // 4. Created On (Local Time)
+            WebElementFacade createdOnLocal = find(By.xpath("//span[contains(@data-testid, 'cell-default-createdOnLocal-')]"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", createdOnLocal);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            String actualCreatedOnLocal = createdOnLocal.getAttribute("textContent").trim().split(",")[0].trim();
+            Assert.assertEquals("Created On (Local Time) mismatch", expectedDate, actualCreatedOnLocal);
+            log.info("Successfully validated all Dashboard Dates against expected date: " + expectedDate);
+        } catch (Exception e) {
+            log.error("Failed to extract or validate date columns on the Dashboard. Error: " + e.getMessage());
+            Assert.fail("Date validation failed: " + e.getMessage());
+        }
     }
 
 //    public void EditLimitLine(String LimitValue) {

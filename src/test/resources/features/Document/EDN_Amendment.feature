@@ -770,7 +770,7 @@ Feature: Workflow for DN/DF Amendment Documents
     Then User clicks on Next button
   And User will select Enforcement rule for new document for amendment and for termination
   |For new document   |For amendment      |value      |Duration |
-  |Immediate          |Schedule           |random     |Minutes  |
+  |Immediate          |Schedule           |1     |Minutes  |
     Then User clicks on Next button
     Then User clicks on Auth Scope Tab
     Then User Add Asset Class, Product Family, Product to the Auth Scope
@@ -869,9 +869,28 @@ Feature: Workflow for DN/DF Amendment Documents
     Then User clicks on Next button
     Then User clicks on Preview & Submit tab
     Then User clicks on submit for approval button
+    Then Users click on Commit button on the following functionality is not supported pop-up
+    Then User validates the Document approved message
+      | Document is In-approval |
     Then click on Approve button on DN
     Then User is on Document Page Again
-    Then User waits for some time, refreshes the page
+    And user will select Column Values on Document listing screen
+      | Column Name                | value                                 |
+      | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | EB-1 Legal Entity Name     | Enbridge Pipelines (Ozark) L.L.C.     |
+      | Client-1 Legal Entity Name | Koudenburg B.V.                       |
+      |Document status               |Enforced               |
+    Then User clicks on edit icon
+    And User will select action type for edit
+      | Action type |
+      | Edit Limit  |
+    Then User will click on submit
+    And User will input Limit Value on Edit Limit screen
+      | Limit Value |
+      | 12345       |
+    Then User clicks on Preview & Submit tab
+    Then User clicks on submit for approval button
+    Then Users click on Commit button on the following functionality is not supported pop-up
     And user will select Column Values on Document listing screen
       | Column Name                | value                                 |
       | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
@@ -879,7 +898,7 @@ Feature: Workflow for DN/DF Amendment Documents
       | Client-1 Legal Entity Name | Koudenburg B.V.                       |
     And User validates the document status
       | status   |
-      | Approved |
+      |Approved|
     Then User is on Document Framework Page Again
     And user will select Column Values on Document Framework screen
       | Column Name | value                                 |
