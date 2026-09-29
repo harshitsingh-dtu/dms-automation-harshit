@@ -356,7 +356,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade LimitLine_Delete_Icon;
     @FindBy(xpath = "//input[@placeholder='Select Template']")
     private WebElementFacade select_temp_input_box;
-    @FindBy(xpath = "//*[text()='Document is terminated']")
+    @FindBy(xpath = "//div[contains(normalize-space(.), 'Document is terminated')]")
     private WebElementFacade Doc_terminated_Notification;
     @FindBy(xpath = " //div[text()='Template Preview']")
     private WebElementFacade temp_preview;

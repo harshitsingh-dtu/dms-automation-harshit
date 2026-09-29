@@ -15,13 +15,13 @@ Feature: Impact on Draft DN When DF is Draft/in-approval/Approved/Rejected/Expir
       | Lifecycle status    |
     And user will select Column Values on Document Framework screen
       |Column Name      |value                                 |
-      |PB Name          |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |PB Name          |Osttra India Services Private Limited |
       |EB Name          |3G Fund, L.P.                         |
       |Lifecycle status |Approved                              |
     Then User clicks on edit icon
     And User will select acting as LEIs for edit
       | Acting as                             |
-      | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | Osttra India Services Private Limited |
     And User will click on Submit Button
     Then User adds General Terms via API for DN Document Framework
     And User clicks on General Terms Tab
@@ -42,7 +42,7 @@ Scenario: Validate General Terms date on associated DN
       | EB-1 Legal Entity Name     |
     And user will select Column Values on Document listing screen
       |Column Name                   |value               |
-      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
+      |PB-1 Legal Entity Name        |Osttra India Services Private Limited               |
       |EB-1 Legal Entity Name        |3G Fund, L.P.       |
       |Client-1 Legal Entity Name    |3G Fund, L.P.       |
       |Document Status               |Draft               |
@@ -58,13 +58,13 @@ Scenario: Validate General Terms date on associated DN
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
         |Column Name                |value                |
-        |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+        |PB Name       |Osttra India Services Private Limited |
         |EB Name       |3G Fund, L.P.        |
         |Lifecycle status           |Approved       |
     Then User clicks on edit icon
     And User will select acting as LEIs for edit
       | Acting as            |
-      | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | Osttra India Services Private Limited |
     And User will click on Submit Button
     Then User will Drag participants and arrange them in approval sequence correspondence to their document action
       |Participants      |Document_Action           |Approval_sequence|
@@ -91,7 +91,7 @@ Scenario: Validate General Terms date on associated DN
     And User clicks on Submit for Scope Change Preview
     And user will select Column Values on Document Framework screen
       |Column Name   |value                |
-      |PB Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
+      |PB Name        |Osttra India Services Private Limited               |
       |EB Name        |3G Fund, L.P.        |
       |Lifecycle status    |In-Approval    |
     And User validates the DF on listing screen
@@ -107,7 +107,7 @@ Scenario: Validate General Terms date on associated DN
       | EB-1 Legal Entity Name     |
     And user will select Column Values on Document listing screen
       |Column Name                   |value               |
-      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
+      |PB-1 Legal Entity Name        |Osttra India Services Private Limited               |
       |EB-1 Legal Entity Name        |3G Fund, L.P.       |
       |Client-1 Legal Entity Name    |3G Fund, L.P.       |
       |Document Status               |Draft               |
@@ -136,7 +136,7 @@ Scenario: Validate General Terms date on associated DN
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name         |value                |
-      |PB Name              |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |PB Name              |Osttra India Services Private Limited |
       |EB Name              |3G Fund, L.P.        |
       |Lifecycle status    |Approved             |
     And User fetches the document version ID
@@ -158,14 +158,14 @@ Scenario: Validate General Terms date on associated DN
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name         |value                                   |
-      |PB Name              |OSTTRA INDIA SERVICES PRIVATE LIMITED   |
+      |PB Name              |Osttra India Services Private Limited   |
       |EB Name              |3G Fund, L.P.                           |
       |Lifecycle status    |Approved                                |
     And User fetches the document version ID
     Then User clicks on All documents in side menu
     And user will select Column Values on Document listing screen
       |Column Name                   |value               |
-      |PB-1 Legal Entity Name           |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
+      |PB-1 Legal Entity Name           |Osttra India Services Private Limited               |
       |EB-1 Legal Entity Name        |3G Fund, L.P.       |
       |Client-1 Legal Entity Name    |3G Fund, L.P.       |
       |Document Status               |Draft               |
@@ -188,20 +188,23 @@ Scenario: Validate General Terms date on associated DN
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name         |value                |
-      |PB Name              |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
+      |PB Name              |Osttra India Services Private Limited               |
       |EB Name              |3G Fund, L.P.        |
       |Lifecycle status    |Approved             |
     Then User clicks on edit icon
     And User will select acting as LEIs for edit
       | Acting as            |
-      | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      | Osttra India Services Private Limited |
+    And User will select action type for edit
+      | Action type |
+      |Edit Document Framework|
     And User will click on Submit Button
     And User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
     And User clicks on Submit for Scope Change Preview
     And user will select Column Values on Document Framework screen
       |Column Name   |value                |
-      |PB Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
+      |PB Name        |Osttra India Services Private Limited               |
       |EB Name        |3G Fund, L.P.        |
       |Lifecycle status    |In-Approval    |
     And User validates the DF on listing screen
@@ -214,7 +217,7 @@ Scenario: Validate General Terms date on associated DN
     Then User clicks on All documents in side menu
     And user will select Column Values on Document listing screen
       |Column Name                   |value               |
-      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
+      |PB-1 Legal Entity Name        |Osttra India Services Private Limited               |
       |EB-1 Legal Entity Name        |3G Fund, L.P.       |
       |Client-1 Legal Entity Name    |3G Fund, L.P.       |
       |Document Status               |Draft               |
@@ -228,7 +231,7 @@ Scenario: Validate General Terms date on associated DN
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name         |value                |
-      |PB Name              |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
+      |PB Name              |Osttra India Services Private Limited               |
       |EB Name              |3G Fund, L.P.        |
       |Lifecycle status    |Expired              |
     Then User validates the Approval Workflow for DN in the preview on DF listing screen
@@ -238,7 +241,7 @@ Scenario: verify that approval workflow for DN should be imported on doc creatio
     Given User is on the all document screen
     And user will select Column Values on Document listing screen
       |Column Name                   |value               |
-      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
+      |PB-1 Legal Entity Name        |Osttra India Services Private Limited   |
       |EB-1 Legal Entity Name        |3G Fund, L.P.       |
       |Client-1 Legal Entity Name    |3G Fund, L.P.       |
       |Document Status               |Draft               |

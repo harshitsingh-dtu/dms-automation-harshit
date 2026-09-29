@@ -79,6 +79,33 @@ public class SecondaryUserLogin {
 
         try {
             incognitoDriver.get(configfileReader.getDataFromConfigFile("webdriver.base.url"));
+            
+            // --- START: Added logic to handle cookie consent ---
+            try {
+                // Wait for the banner container to be visible first, identified from the error log.
+                WebDriverWait cookieWait = new WebDriverWait(incognitoDriver, Duration.ofSeconds(10));
+                WebElement bannerContainer = cookieWait.until(ExpectedConditions.visibilityOfElementLocated(By.id("ketch-banner-content")));
+                
+                // Now find the button within the banner. This is a more reliable approach.
+                // Looking for a button with text like 'Accept', 'Agree', 'Allow'.
+                WebElement cookieButton = bannerContainer.findElement(By.xpath(
+                    ".//button[contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'accept')] | " +
+                    ".//button[contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'agree')] | " +
+                    ".//button[contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'allow')]"
+                ));
+
+                System.out.println("Cookie consent button found within 'ketch-banner-content'. Clicking it now.");
+                cookieButton.click();
+                // Add a short pause to allow the banner to animate and disappear.
+                Thread.sleep(1000); 
+                
+            } catch (Exception e) {
+                System.out.println("Cookie consent banner ('ketch-banner-content') not found or button not clickable within 10 seconds. Continuing with login...");
+                // Log the actual exception for better debugging
+                System.out.println("Cookie Exception Details: " + e.getMessage());
+            }
+            // --- END: Added logic to handle cookie consent ---
+
             WebElement usernameBox = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//input[@placeholder='Enter email address']")));
             usernameBox.click();
             usernameBox.sendKeys(username);

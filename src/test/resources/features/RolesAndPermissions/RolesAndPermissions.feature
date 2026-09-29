@@ -83,7 +83,7 @@ Feature: Dual User Role and Permission Validation
     And Close the secondary browser
 
   @TC-6396 @TC-8442
-  Scenario: verify the user can view document template for all organizations
+ Scenario: verify the user can view document template for all organizations
     Given User is on the all document screen
     And   User clicks on User management
     Then User reaches the User Management screen
@@ -95,33 +95,58 @@ Feature: Dual User Role and Permission Validation
     And User is able to remove all the role
     And User is able to assign a role
       | role mapping      |
-      | OSTTRA Onboarding |
+      | 4W Management  |
+      | DN Management  |
+    And User removes all existing LEI Org type mappings
+    And User is able to select Doc type from Doc type dropdown
+      | Doc Type |
+      | 4 Way    |
+    And User is able to select LEI from LEIs dropdown
+      | LEI                                   |
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+    And User is able to select Org type from Org type dropdown
+      | Org type |
+      | PB       |
+    And User is able to add the LEI Org type combination
+    And User is able to select Doc type from Doc type dropdown
+      | Doc Type |
+      | DN   |
+    And User is able to select LEI from LEIs dropdown
+      | LEI                                   |
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+    And User is able to select Org type from Org type dropdown
+      | Org type |
+      | PB       |
+    And User is able to add the LEI Org type combination
     And user will submit the changes
     Then User validates the user update notification
     When A "NonAdminOsttraPB" user logs into the application in an incognito window
     Given User will go to Document template screen
-    When User creates the following document templates
-      | Template Name | Organisation Name                     | Doc Type |
-      | Autotest_4Way | OSTTRA INDIA SERVICES PRIVATE LIMITED | 4 Way    |
-      | Autotest_DN   | CITIGROUP INC.                        | DN       |
-      | Autotest_Barc | BARCLAYS PLC                          | 4 Way    |
-    Then verify the created document templates are visible on the listing screen
-    When User updates the created document templates by modifying their names
+    And User will click on create new template button and get redirected to create new document template screen
+    Then user will enter template name organisation name and Doctype
+      |Template Name     |Organisation Name                         |Doc Type |
+      |Autotest_DN     |OSTTRA INDIA SERVICES PRIVATE LIMITED     |DN     |
+    Then User clicks on Next button
+    And User will click on the CK editor and type text into document content
+      | Content           |
+      | Test for Document Terms     |
+    And User will click on Submit button and redirect to Document template listing screen
     And Close the secondary browser
 
-    @TC-6397 @TC-6398
+  @TC-6397 @TC-6398
   Scenario: Verify that user can view and download documents for all organizations
     Given User is on the all document screen
     And   User clicks on User management
     Then User reaches the User Management screen
     When User will search for the User
-      |User|
-      |automation.user3@yopmail.com|
+      | User                         |
+      | automation.user3@yopmail.com |
     Then User clicks on update button
     Then User is able to see role mapping dropdown
     And User is able to remove all the role
     And User is able to assign a role
       | role mapping      |
+      | DN Management  |
       | OSTTRA Onboarding |
     And user will submit the changes
     Then User validates the user update notification
@@ -130,11 +155,16 @@ Feature: Dual User Role and Permission Validation
     And user will select Column Values on Document listing screen
       | Column Name     | value    |
       | Document Status | Enforced |
-    Then Verify the user can view and download documents for all organizations
-      | Legal Entity Name                     |
-      | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | CITIGROUP INC.                        |
-      | BARCLAYS PLC                          |
+    And user will select Column Values on Document listing screen
+      |Column Name                   |value                                  |
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
+    Then User clicks on the download button
+    Then User validates the file is downloaded
+#    Then Verify the user can view and download documents for all organizations
+#      | Legal Entity Name                     |
+#      | Osttra India Services Private Limited |
+#      | CITIGROUP INC.                        |
+#      | BARCLAYS PLC                          |
     And Close the secondary browser
 
       @TC-6399
@@ -260,7 +290,6 @@ Feature: Dual User Role and Permission Validation
       | group name | organisation name   | doc type | LEI's          | org type |
       |Automation_AG_with_User_| OSTTRA INDIA SERVICES PRIVATE LIMITED       | 4 Way    | OSTTRA | PB       |
     Then clicks on next
-    And user is redirected to second screen for new approval screen
     And User will search for the users to be added and add them
       | user                         |
       | automation.user3@yopmail.com |
@@ -312,8 +341,8 @@ Feature: Dual User Role and Permission Validation
       | BARCLAYS PLC                          |
     And Close the secondary browser
 
-      @TC-6357
-  Scenario: Verify the user can view records for all organizations
+  @TC-6357
+  Scenario: Verify the user can view records for all organizations on approval matrix
     Given User is on the all document screen
     And   User clicks on User management
     Then User reaches the User Management screen

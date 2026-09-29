@@ -23,7 +23,7 @@ public class SecondaryUserSteps {
     WebDriver secondDriver;
     @When("^The secondary user navigates to the document listing screen$")
     public void The_secondary_user_navigates_to_the_document_listing_screen() {
-        WebDriverWait wait = new WebDriverWait(secondDriver, Duration.ofSeconds(15));
+        WebDriverWait wait = new WebDriverWait(secondDriver, Duration.ofSeconds(20));
 
         try {
             wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//*[contains(text(), 'Pending Approval')] | //button[contains(., 'Columns Selection')]")));

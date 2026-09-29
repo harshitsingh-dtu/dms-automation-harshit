@@ -277,7 +277,7 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
       Given User is on Document Page
       And user will select Column Values on Document listing screen
         |Column Name                  |value                                 |
-        |PB-1 Legal Entity Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+        |PB-1 Legal Entity Name       |Osttra India Services Private Limited |
         |EB-1 Legal Entity Name       |Osttra Group Ltd.                     |
         |Client-1 Legal Entity Name   |3G Fund, L.P.                         |
         |Document Status              |Draft                                 |
@@ -286,9 +286,10 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
         |Document is deleted|
       Then user will select Column Values on Document listing screen
         |Column Name                  |value                                 |
-        |PB-1 Legal Entity Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+        |PB-1 Legal Entity Name       |Osttra India Services Private Limited |
         |EB-1 Legal Entity Name       |Osttra Group Ltd.                     |
         |Client-1 Legal Entity Name   |3G Fund, L.P.                         |
         |Document Status              |Enforced                              |
       Then User clicks on Terminate button
+      And Click on Submit
       Then User validates the notification for Document Termination

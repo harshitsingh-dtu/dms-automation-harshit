@@ -9,7 +9,7 @@ Feature: Impact on EDN on addition/Deletion of new Limit/AuthLines in DF, where 
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name         |value                                 |
-      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |PB Name             |Osttra India Services Private Limited |
       |EB Name             |ACE URBAN RACE PRIVATE LIMITED        |
       |Lifecycle status    |Approved                              |
     Then User clicks on edit icon

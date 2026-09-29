@@ -161,10 +161,27 @@ public class ApprovalgroupPageObject extends PageObject {
     public static int rowCount;
 
     public void navigateToApprovalgrpScreen() {
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
-        navigation_btn.waitUntilVisible().click();
-        groupstemplate_btn.waitUntilPresent().click();
-        approvalgroup_btn.waitUntilPresent().click();
+        try {
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            navigation_btn.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            groupstemplate_btn.waitUntilClickable().click();
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            approvalgroup_btn.waitUntilClickable().click();
+        } catch (Exception e) {
+            log.error("Failed to navigate to Approval Group screen: " + e.getMessage());
+            // Fallback to JavaScript clicks
+            try {
+                evaluateJavascript("arguments[0].click();", navigation_btn);
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                evaluateJavascript("arguments[0].click();", groupstemplate_btn);
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                evaluateJavascript("arguments[0].click();", approvalgroup_btn);
+            } catch (Exception jsException) {
+                log.error("JavaScript click fallback also failed: " + jsException.getMessage());
+                Assert.fail("Could not navigate to Approval Group screen.");
+            }
+        }
     }
     public void navigateToApprovalGrpScreen() {
         navigateToApprovalGroupScreen();

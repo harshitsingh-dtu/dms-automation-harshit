@@ -20,6 +20,9 @@ Feature: Adding Currency via currency group in Auth line should be reflected on 
       |Lifecycle status |Draft                                 |
     Then User clicks on edit icon
     And User clicks on Auth Scope Tab
+#Then Clicks on DF Auth scope Expand All button
+    Then Clicks on DF Auth scope Expand All button if Expand is visible
+    Then User deletes all the auth Lines if available
     Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family | Product |
       | FX          | Cash           | Future  |
@@ -30,13 +33,6 @@ Feature: Adding Currency via currency group in Auth line should be reflected on 
     Then User clicks on Add Auth Line
     Then User validates the currency group name is displayed on Auth line
       | Automation_OT_currencyGroup |
-    Then User Add Asset Class, Product Family, Product to the Auth Scope
-      | Asset Class | Product Family | Product |
-      | FX          | Cash           | Future  |
-    And Click on + Add currencies
-    Then User selects the currency group in AuthScope
-      |Automation_OT_currencyGroup|
-    And User will submit the changes
     Then User clicks on Add Auth Line
     Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family    | Product         |
@@ -63,6 +59,7 @@ Feature: Adding Currency via currency group in Auth line should be reflected on 
       |Lifecycle status |Draft                                 |
     Then User clicks on edit icon
     Then User clicks on Auth Scope Tab
+    Then Clicks on DF Auth scope Expand All button if Expand is visible
     Then User deletes all the auth Lines
     Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family | Product |
@@ -100,10 +97,11 @@ Feature: Adding Currency via currency group in Auth line should be reflected on 
       |Lifecycle status |Draft                                 |
     Then User clicks on edit icon
     Then User clicks on Auth Scope Tab
-    Then User Add Asset Class, Product Family, Product to the Auth Scope
-      | Asset Class | Product Family | Product |
-      | FX          | Cash           | Future  |
-    And Click on + Add currencies
+    Then Clicks on DF Auth scope Expand All button if Expand is visible
+    #Then User Add Asset Class, Product Family, Product to the Auth Scope
+    #  | Asset Class | Product Family | Product |
+    #  | FX          | Cash           | Future  |
+    #And Click on + Add currencies
     Then User edits the currencies for the auth line
       |Auth line                          | Add Currencies  | Remove currencies |
       |FX Cash Future                     | AOA             | BBD               |
@@ -148,9 +146,8 @@ Feature: Adding Currency via currency group in Auth line should be reflected on 
       |Lifecycle status |Draft                                 |
     Then User clicks on edit icon
     Then User clicks on Auth Scope Tab
+    Then Clicks on DF Auth scope Expand All button if Expand is visible
     Then User deletes all the auth Lines
     Then User clicks on Save As Draft button
     And User validates the message
       |Auth scope saved successfully|
-
-

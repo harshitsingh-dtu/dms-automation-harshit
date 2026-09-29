@@ -790,8 +790,7 @@ public void columnText_search(DataTable columns) {
             // Filter out empty rows or "no record" rows
             if (row.isCurrentlyVisible() && !row.getText().toLowerCase().contains("no record")) {
                 // The XPath targets both button and icon variants for the download action
-                WebElementFacade downloadBtn = row.findBy(By.xpath(".//button[contains(@class,'download')]|.//i[contains(@class,'download')]|.//button[contains(.,'Download')]"));
-
+                WebElementFacade downloadBtn = row.findBy(By.xpath(".//button[@data-testid='download-btn'] | .//*[local-name()='svg' and @data-testid='DownloadIcon'] | .//button[contains(@class,'download-container')]"));
                 if (downloadBtn.isPresent() && downloadBtn.isCurrentlyVisible()) {
                     // Scroll the download button into view to ensure it's clickable
                     getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'end' });", downloadBtn);

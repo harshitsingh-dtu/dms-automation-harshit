@@ -435,12 +435,15 @@ public class OrgManagementPageObject extends PageObject {
     private void toggleStatusFlow(String orgName, String targetStatus) {
         log.info("Toggling '{}' to status: {}", orgName, targetStatus);
 
-        String updateBtnXPath = "//tr[contains(., '" + orgName + "')]//button[contains(., 'Update')]";
+        String updateBtnXPath = "//tr[contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '"
+                + orgName.trim().toLowerCase() + "')]//button[contains(normalize-space(.), 'Update')]";
         WebElementFacade updateBtn = $(By.xpath(updateBtnXPath)).waitUntilPresent();
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center' });", updateBtn);
         getJavascriptExecutorFacade().executeScript("arguments[0].click();", updateBtn);
         withAction().pause(Duration.ofSeconds(3)).build().perform();
-        String pbToggleXPath = "//td[@data-testid='switch-cell-988400E8JLGRF86IFT72-PBStatus']//input[@type='checkbox']";
+        String pbToggleXPath = "//td[contains(@data-testid, 'switch-cell') or contains(@data-testid, 'Status')]//input[@type='checkbox'] "
+                + "| //div[contains(@class, 'modal') or contains(@class, 'dialog')]//input[@type='checkbox'] "
+                + "| //input[@type='checkbox' or @role='switch']";
         WebElementFacade pbToggle = $(By.xpath(pbToggleXPath)).waitUntilPresent();
 
         String currentStatusText = pbToggle.getText().trim();

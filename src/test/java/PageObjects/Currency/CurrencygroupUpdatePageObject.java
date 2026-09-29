@@ -539,7 +539,15 @@ public void selectAndValidateCurrencies(List<String> currencyList) {
         List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
 
         for (Map<String, String> row : data) {
-            String editIconXpath = "//tr[.//span[normalize-space(text())='" + row.get("Auth line").trim() + "'] or .//div[normalize-space(text())='" + row.get("Auth line").trim() + "']]//img[@title='Edit' or @alt='Edit' or contains(@class,'edit')] | //div[contains(@class,'accordion') or contains(@class,'row')][.//span[normalize-space(text())='" + row.get("Auth line").trim() + "']]//img[@title='Edit']";
+            String authLineStr = row.get("Auth line").trim();
+            String[] keywords = authLineStr.split("\\s+");
+            StringBuilder conditions = new StringBuilder();
+            for (String word : keywords) {
+                conditions.append("[contains(., '").append(word).append("')]");
+            }
+            
+            String editIconXpath = "//tr" + conditions + "//img[@title='Edit' or @alt='Edit' or contains(@class,'edit')] | //div[contains(@class,'accordion') or contains(@class,'row')]" + conditions + "//img[@title='Edit' or @alt='Edit' or contains(@class,'edit')]";
+            
             try {
                 WebElementFacade editIcon = find(By.xpath(editIconXpath));
                 getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", editIcon);
@@ -587,8 +595,8 @@ public void selectAndValidateCurrencies(List<String> currencyList) {
                     currency = currency.trim();
                     log.info("Removing currency: " + currency);
 
-                    searchRemoveCurrency.waitUntilVisible().clear();
-                    searchRemoveCurrency.type(currency);
+                    searchSelectCurrency.waitUntilVisible().clear();
+                    searchSelectCurrency.type(currency);
                     withAction().pause(Duration.ofSeconds(3)).build().perform();
 
                     String removeXpath = "//*[contains(@class,'card card-select') and contains(., '" + currency + "')] | //*[contains(@class,'card card-select')]//span[normalize-space(text())='" + currency + "']";
