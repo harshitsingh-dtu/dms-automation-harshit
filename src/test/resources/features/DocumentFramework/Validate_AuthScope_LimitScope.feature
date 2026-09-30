@@ -39,6 +39,7 @@ Feature: Validate Auth Scope Tab and Limit Scope tabs Document Framework
     |EUR-XAU|
   And User will click on Submit Button
   And User clicks on Save As Draft button
+  Then Clicks on DF Auth scope Expand All button if Expand is visible
   And User clicks on copy icon for lines to be copied
   And User deletes the lines created
   And User validates No Lines are there
