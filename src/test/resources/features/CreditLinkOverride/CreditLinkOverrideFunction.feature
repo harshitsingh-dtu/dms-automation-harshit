@@ -136,11 +136,10 @@ Feature: Validating Creditlink Override Functionality
     And User enables all Auth Lines
     And User clicks on Next button
     Then User enable the Limit line and validate the same
-    Then User clicks on limit line edit icon and enters value
-      | 123456789 |
     Then User clicks on Next button
     Then User validates the message
       | Limit scope updated successfully |
+    Then User clicks on Next button
     And User clicks on Preview & Submit tab
     And User clicks on submit for approval button
     Then Users click on Commit button on the following functionality is not supported pop-up
@@ -183,15 +182,17 @@ Feature: Validating Creditlink Override Functionality
       | Client-1 Legal Entity Name | CITIGROUP INC.                        |
       | Document Status            | Enforced                              |
     Then User clicks on edit icon
+    And User will select acting as LEIs for edit
+      | Acting as                             |
+      | OSTTRA INDIA SERVICES PRIVATE LIMITED |
     And User will select action type for edit
       | Action type |
       | Edit Limit  |
     Then User will click on submit
     And User will input Limit Value on Edit Limit screen
       | Limit Value |
-      | 1           |
+      | 10000000000           |
     Then User clicks on submit for approval button for Edit Limit
-    Then Users click on Commit button on the following functionality is not supported pop-up
     And User validates the message
       | Limit scope updated successfully |
     Then User validates the Document approved message

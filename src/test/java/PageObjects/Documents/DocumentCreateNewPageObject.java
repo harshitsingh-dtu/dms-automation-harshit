@@ -3289,8 +3289,38 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
     public void EnableLimitLine() {
+        try {
+            // Check if 'Include all limit lines' master switch exists and is not already checked
+            List<WebElement> masterSwitches = getDriver().findElements(By.xpath(
+                "//*[normalize-space(text())='Include all limit lines']/ancestor::*[self::label or self::div or contains(@class,'switch')][1]//input[@type='checkbox'] " +
+                "| //*[normalize-space(text())='Include all limit lines']/following::input[@type='checkbox'][1]"
+            ));
+
+            if (!masterSwitches.isEmpty()) {
+                WebElement master = masterSwitches.get(0);
+                boolean isMasterChecked = (Boolean) evaluateJavascript(
+                    "return arguments[0].checked === true || !!arguments[0].closest('.MuiSwitch-root, .MuiSwitch-switchBase, span')?.classList.contains('Mui-checked');",
+                    master
+                );
+                if (!isMasterChecked) {
+                    evaluateJavascript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", master);
+                    withAction().pause(Duration.ofSeconds(1)).build().perform();
+                    evaluateJavascript("arguments[0].click();", master);
+                    withAction().pause(Duration.ofSeconds(2)).build().perform();
+                    log.info("[DEBUG] 'Include all limit lines' master switch clicked to enable.");
+                    return;
+                } else {
+                    log.info("[DEBUG] 'Include all limit lines' is already checked.");
+                    return;
+                }
+            }
+        } catch (Exception e) {
+            log.warn("[DEBUG] Error checking master 'Include all limit lines' switch: " + e.getMessage());
+        }
+
+        // Fallback: If no master switch, enable any unchecked limit line switches individually without double-clicking
         withAction().pause(Duration.ofSeconds(3)).build().perform();
-        String rowSwitchesXPath = "//tbody//tr//*[contains(@class,'MuiSwitch-root')]//input[@type='checkbox']";
+        String rowSwitchesXPath = "//tbody//tr//*[contains(@class,'MuiSwitch-root')]//input[@type='checkbox'] | //table//tr//div[contains(@class,'enable-switch')]//input[@type='checkbox']";
         int listSize = getDriver().findElements(By.xpath(rowSwitchesXPath)).size();
         if (listSize == 0) {
             log.warn("No limit lines were found in the table body to enable.");
@@ -3300,12 +3330,17 @@ public class DocumentCreateNewPageObject extends PageObject {
             int retries = 0;
             while (!success && retries < 3) {
                 try {
-                    WebElement element = getDriver().findElements(By.xpath("//*[contains(@class,'MuiSwitch-root')]//input[@type='checkbox']")).get(i);
+                    WebElement element = getDriver().findElements(By.xpath(rowSwitchesXPath)).get(i);
                     evaluateJavascript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
                     withAction().pause(Duration.ofSeconds(1)).build().perform();
-                    boolean isChecked = element.isSelected() || (Boolean) evaluateJavascript("return arguments[0].checked || (arguments[0].parentElement && arguments[0].parentElement.classList.contains('Mui-checked'));", element);
+                    boolean isChecked = element.isSelected() || (Boolean) evaluateJavascript(
+                        "return arguments[0].checked || (arguments[0].parentElement && arguments[0].parentElement.classList.contains('Mui-checked'));",
+                        element
+                    );
                     if (!isChecked) {
                         evaluateJavascript("arguments[0].click();", element);
+                        withAction().pause(Duration.ofSeconds(1)).build().perform();
+                        log.info("[DEBUG] Toggled unchecked limit line switch to enabled.");
                     }
                     success = true;
                 } catch (StaleElementReferenceException | IndexOutOfBoundsException e) {

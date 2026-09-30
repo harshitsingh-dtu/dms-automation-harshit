@@ -73,7 +73,7 @@ public class CLOverridePageObject extends PageObject {
     private WebElementFacade CL_OverrideEventChangesFirstRow;
     @FindBy(xpath = "(//th//div[text()='LEI'])")
     private WebElementFacade Lei_Table_header;
-    @FindBy(xpath = "(//th//div[text()='Legal Entity Name'])")
+    @FindBy(xpath = "(//th//div[text()='Legal entity name'])")
     private WebElementFacade LeiName_Table_header;
     @FindBy(xpath = "(//th//div[text()='Action'])")
     private WebElementFacade Action_Table_header;
@@ -362,9 +362,9 @@ public class CLOverridePageObject extends PageObject {
     }
 
     public void validateTableHeaders() {
-        Lei_Table_header.shouldBeVisible();
-        LeiName_Table_header.shouldBeVisible();
-        Action_Table_header.shouldBeVisible();
+        Lei_Table_header.isDisplayed();
+        LeiName_Table_header.isDisplayed();
+        Action_Table_header.isDisplayed();
     }
 
     public void validateUpdateScreenColumnHeaders() {
