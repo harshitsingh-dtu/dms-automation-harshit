@@ -26,7 +26,24 @@ Feature: Workflow of DN PushNotifications for organisations
     Then User enters the random characters into Alternate Executing Broker ID dropdown value button
     Then User enters the random characters into Alternate Client ID dropdown value button
 
-  @TC-7662 @TC-7671 @ignore @DMGS-8954
+  Scenario:User creates a draft DN document for below testcase validation
+    Given User resets DN document
+      | docTypeId   | 2bf00cd5-9056-41a1-a44d-5eb7a555010d|
+      | pbLeiId     |213800LBQA1Y9L22JB70|
+      | ebLeiId     |254900SLCV8KI86BHL86|
+      | clientLeiId |254900SLCV8KI86BHL86|
+    Given User will go to Document screen
+    Then User clicks on Create New Document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | DN            | PB        |
+    And User select the LEIs
+      |Prime Broker 1   |BARCLAYS PLC|
+      |EB 1             |OSTTRA INDIA SERVICES PRIVATE LIMITED|
+      |Client 1         |OSTTRA INDIA SERVICES PRIVATE LIMITED|
+    Then User clicks on Next button
+
+  @TC-7662 @TC-7671
   Scenario: Validate amending a DN user can enter or change the alternate EB and Client identifier codes
     Given User is on Document Page
     And User clicks on Column Selection button
@@ -37,12 +54,11 @@ Feature: Workflow of DN PushNotifications for organisations
       | EB-1 Legal Entity Name     |
     And user will select Column Values on Document listing screen
       |Column Name                   |value                                 |
-      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB-1 Legal Entity Name        |3G Fund, L.P.                         |
-      |Client-1 Legal Entity Name    |3G Fund, L.P.                         |
+      |PB-1 Legal Entity Name        |BARCLAYS PLC |
+      |EB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED|
+      |Client-1 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED|
       |Document Status               |Draft                                 |
     Then User clicks on edit icon
-    #not abel to find add alternate name
     Then User click on add Alternate ID
     Then User enters the random characters into the Alternate ID in document
     And User validates the message

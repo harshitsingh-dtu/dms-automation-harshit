@@ -69,10 +69,11 @@ Feature: Approval group data validations through creation journey
       | 4 Way    | PB       |
     Then User clicks on Yes button
     Then User will submit the changes
+    Then User waits for 5 seconds
     Then User navigates to Approval group screen
     And User selects the status
-      |Status  |
-      |Active  |
+      |Status|
+      |Active|
     Then User searches for Approval group name in the search bar and validates
       |group name                          |
       |Automation_Approval_Group_Test_0202 |

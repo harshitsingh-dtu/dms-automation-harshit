@@ -2,6 +2,16 @@
 @US=DMGS-9631 @US=DMGS-9636 @US=DMGS-9660
 Feature: UI/UX Clarity and Single-Action Clear for Currencies and Currency Pairs Selection (DMGS-9631 & DMGS-9636)
 
+  Scenario:User creates a draft document for below testcase validation.
+    Given User resets DN document
+      | docTypeId   | 2bf00cd5-9056-41a1-a44d-5eb7a555010d |
+      | pbLeiId     | 254900SLCV8KI86BHL86                 |
+      | ebLeiId     | 6SHGI4ZSSLCXXQSBB395                 |
+      | clientLeiId | 6SHGI4ZSSLCXXQSBB395                 |
+    When User creates a document through API
+      |Payload path|
+      |src/test/java/resources/DocCreation_MR1.json|
+
   @DMGS-9631 @DMGS-9636 @DocumentFramework @TC-9631-01 @TC-9636-01 @TC-9631-02 @TC-9636-02
   Scenario: Verify currency selection clarity and single-action clear when adding authorization lines for Document Framework (DF)
     Given User is on Document Framework Page
@@ -80,6 +90,23 @@ Feature: UI/UX Clarity and Single-Action Clear for Currencies and Currency Pairs
 
   @DMGS-9631 @DMGS-9636 @FourWays @TC-9631-04 @TC-9636-04
   Scenario: Verify currency selection clarity and single-action clear when creating/amending authorization lines for 4 Ways Agreement
+    Given User resets 4Way document
+      | docTypeId         | 4dcb345e-4611-4a3c-931f-b5325c3df722 |
+      | pb1LeiId          | 254900SLCV8KI86BHL86               |
+      | pb1OrgTypeKey     | 1                                    |
+      | pb2LeiId          | 6SHGI4ZSSLCXXQSBB395                 |
+      | pb2OrgTypeKey     | 1                                    |
+      | client1LeiId      | 254900SLCV8KI86BHL86                 |
+      | client1OrgTypeKey | 3                                    |
+      | client2LeiId      | 6SHGI4ZSSLCXXQSBB395                |
+      | client2OrgTypeKey | 3                                    |
+    Given User will go to Document screen
+    Then User creates a document through API
+      |Payload path|
+      |src/test/java/resources/DocCreation3_4way.json|
+    Then User adds immediate enforcement rules via API for 4way Document or Document Framework
+    Then User adds General Terms via API for 4way Document
+    Then User adds LimitScope via API for Document or Document Framework
     Given User will go to Document screen
     And User will search for column, selects it if not already selected and validates the same on Document listing screen
       | Column Name                |

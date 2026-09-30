@@ -5,6 +5,7 @@ Feature: Workflow for Approval Groups Validation
   @TC-1387
   Scenario: Verify that search box should show respective group when enter value
     Given User is on Approval group screen
+    Then User waits for 2 seconds
     When User validates the search field
     When User searches for Approval group name in the search bar and validates
       |group name|

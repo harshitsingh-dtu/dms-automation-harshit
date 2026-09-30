@@ -507,62 +507,158 @@ public void columnText_search(DataTable columns) {
             throw e;
         }
     }
+/////////////////////////old filter only handle case insensitive cases we will remove this code one below  new code worksfine///////////////
+//    public void verifyColumnNew(DataTable columns) {
+//        List<Map<String, String>> data = columns.asMaps(String.class, String.class);
+//        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(15));
+//        for (Map<String, String> row : data) {
+//            String columnName = row.get("Column Name");
+//            String value = row.get("value");
+//            log.info("Applying filter on column '{}' with value '{}'", columnName, value);
+//            try {
+//                String lowerCaseColumnName = columnName.toLowerCase().trim();
+//                String headerXpath = "//th[descendant::*[translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerCaseColumnName + "']] | //th[contains(translate(@data-testid, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerCaseColumnName + "')]";
+//                WebElement columnHeader = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(headerXpath)));
+//                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", columnHeader);
+//                withAction().pause(Duration.ofSeconds(1)).build().perform();
+//                WebElement filterInput = wait.until(ExpectedConditions.elementToBeClickable(columnHeader.findElement(By.xpath(".//input"))));
+//                filterInput.click();
+//                filterInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+//                withAction().pause(Duration.ofMillis(500)).build().perform();
+//                filterInput.sendKeys(value);
+//                filterInput.sendKeys(Keys.SPACE, Keys.BACK_SPACE);
+//                withAction().pause(Duration.ofSeconds(2)).build().perform();
+//
+//                String lowerVal = value.trim().toLowerCase();
+//                String combinedXPath = "//li[@role='option' and contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerVal + "')] | " +
+//                                       "//div[@role='presentation']//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerVal + "')] | " +
+//                                       "//*[contains(@class, 'MuiAutocomplete-option') and contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerVal + "')]";
+//
+//                try {
+//                    WebDriverWait shortWait = new WebDriverWait(getDriver(), Duration.ofSeconds(5));
+//                    WebElement option = shortWait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(combinedXPath)));
+//
+//                    try {
+//                        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", option);
+//                        withAction().pause(Duration.ofMillis(500)).build().perform();
+//                    } catch (Exception ignored) {}
+//
+//                    try {
+//                        List<WebElement> inputs = option.findElements(By.xpath(".//input[@type='checkbox']"));
+//                        if (!inputs.isEmpty() && !inputs.get(0).isSelected()) {
+//                            try {
+//                                inputs.get(0).click();
+//                            } catch (Exception e) {
+//                                getJavascriptExecutorFacade().executeScript("arguments[0].click();", inputs.get(0));
+//                            }
+//                        } else {
+//                            option.click();
+//                        }
+//                    } catch (Exception clickEx) {
+//                        getJavascriptExecutorFacade().executeScript("arguments[0].dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));", option);
+//                    }
+//                } catch (Exception findOptionEx) {
+//                    log.warn("Option not found via xpath, falling back to keyboard ARROW_DOWN + ENTER for value '{}'", value);
+//                    filterInput.sendKeys(Keys.ARROW_DOWN, Keys.ENTER);
+//                }
+//
+//                withAction().pause(Duration.ofSeconds(1)).build().perform();
+//                boolean closedViaButton = false;
+//                try {
+//                    List<WebElement> closeBtns = getDriver().findElements(By.xpath("//button[@title='Close']"));
+//                    for (WebElement cb : closeBtns) {
+//                        if (cb.isDisplayed()) {
+//                            cb.click();
+//                            closedViaButton = true;
+//                            break;
+//                        }
+//                    }
+//                } catch (Exception ignored) {}
+//
+//                if (!closedViaButton) {
+//                    try {
+//                        withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
+//                    } catch (Exception ignored) {}
+//                }
+//                withAction().pause(Duration.ofSeconds(2)).build().perform();
+//            } catch (Exception e) {
+//                log.error("Failed to filter column '{}'. Error: {}", columnName, e.getMessage());
+//                org.junit.Assert.fail("Failed to apply filter on Document listing screen.");
+//            }
+//        }
+//    }
+/// ///////////////////////////////////////////////////
 
     public void verifyColumnNew(DataTable columns) {
         List<Map<String, String>> data = columns.asMaps(String.class, String.class);
         WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(15));
+
         for (Map<String, String> row : data) {
             String columnName = row.get("Column Name");
-            String value = row.get("value");
+            String value = row.get("value").trim();
             log.info("Applying filter on column '{}' with value '{}'", columnName, value);
+
             try {
+                // 1. Locate and Scroll to the Column Header
                 String lowerCaseColumnName = columnName.toLowerCase().trim();
                 String headerXpath = "//th[descendant::*[translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerCaseColumnName + "']] | //th[contains(translate(@data-testid, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerCaseColumnName + "')]";
+
                 WebElement columnHeader = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(headerXpath)));
                 getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", columnHeader);
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+                // 2. Open Filter and Type Value
                 WebElement filterInput = wait.until(ExpectedConditions.elementToBeClickable(columnHeader.findElement(By.xpath(".//input"))));
                 filterInput.click();
                 filterInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
                 withAction().pause(Duration.ofMillis(500)).build().perform();
+
                 filterInput.sendKeys(value);
                 filterInput.sendKeys(Keys.SPACE, Keys.BACK_SPACE);
-                withAction().pause(Duration.ofSeconds(2)).build().perform();
+                withAction().pause(Duration.ofSeconds(3)).build().perform(); // Wait for React to render the dropdown
 
-                String lowerVal = value.trim().toLowerCase();
-                String combinedXPath = "//li[@role='option' and contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerVal + "')] | " +
-                                       "//div[@role='presentation']//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerVal + "')] | " +
-                                       "//*[contains(@class, 'MuiAutocomplete-option') and contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerVal + "')]";
+                // 3. EXACT TEXT MATCH LOGIC (Bypasses MUI Span trickery)
+                List<WebElement> allOptions = getDriver().findElements(By.xpath("//li[@role='option'] | //div[@role='presentation']//li"));
+                WebElement exactMatchOption = null;
 
-                try {
-                    WebDriverWait shortWait = new WebDriverWait(getDriver(), Duration.ofSeconds(5));
-                    WebElement option = shortWait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(combinedXPath)));
-
-                    try {
-                        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", option);
-                        withAction().pause(Duration.ofMillis(500)).build().perform();
-                    } catch (Exception ignored) {}
-
-                    try {
-                        List<WebElement> inputs = option.findElements(By.xpath(".//input[@type='checkbox']"));
-                        if (!inputs.isEmpty() && !inputs.get(0).isSelected()) {
-                            try {
-                                inputs.get(0).click();
-                            } catch (Exception e) {
-                                getJavascriptExecutorFacade().executeScript("arguments[0].click();", inputs.get(0));
-                            }
-                        } else {
-                            option.click();
-                        }
-                    } catch (Exception clickEx) {
-                        getJavascriptExecutorFacade().executeScript("arguments[0].dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));", option);
+                for (WebElement opt : allOptions) {
+                    // .getText() strips out all HTML tags and returns exactly what a human sees
+                    String visibleText = opt.getText().replaceAll("\\n", " ").trim();
+                    if (visibleText.equalsIgnoreCase(value)) {
+                        exactMatchOption = opt;
+                        log.info("Found EXACT dropdown match for: " + visibleText);
+                        break;
                     }
-                } catch (Exception findOptionEx) {
-                    log.warn("Option not found via xpath, falling back to keyboard ARROW_DOWN + ENTER for value '{}'", value);
+                }
+
+                // 4. Click the Exact Match
+                if (exactMatchOption != null) {
+                    getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", exactMatchOption);
+                    withAction().pause(Duration.ofMillis(500)).build().perform();
+
+                    // Prioritize clicking the actual checkbox inside the option, otherwise click the row
+                    List<WebElement> checkboxes = exactMatchOption.findElements(By.xpath(".//input[@type='checkbox'] | .//*[contains(@class,'MuiCheckbox-root')] | .//*[local-name()='svg']"));
+                    if (!checkboxes.isEmpty()) {
+                        try {
+                            checkboxes.get(0).click();
+                        } catch (Exception e) {
+                            getJavascriptExecutorFacade().executeScript("arguments[0].click();", checkboxes.get(0));
+                        }
+                    } else {
+                        try {
+                            exactMatchOption.click();
+                        } catch (Exception e) {
+                            getJavascriptExecutorFacade().executeScript("arguments[0].click();", exactMatchOption);
+                        }
+                    }
+                } else {
+                    log.warn("Exact match not found. Falling back to ARROW_DOWN + ENTER for text input fields.");
                     filterInput.sendKeys(Keys.ARROW_DOWN, Keys.ENTER);
                 }
 
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+                // 5. Close the dropdown safely
                 boolean closedViaButton = false;
                 try {
                     List<WebElement> closeBtns = getDriver().findElements(By.xpath("//button[@title='Close']"));
@@ -581,6 +677,7 @@ public void columnText_search(DataTable columns) {
                     } catch (Exception ignored) {}
                 }
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
+
             } catch (Exception e) {
                 log.error("Failed to filter column '{}'. Error: {}", columnName, e.getMessage());
                 org.junit.Assert.fail("Failed to apply filter on Document listing screen.");

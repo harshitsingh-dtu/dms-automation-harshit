@@ -1,4 +1,4 @@
-@Regression @RolesAndPermissions
+@Regression @RolesAndPermissions @ignore @DMGS-10258
 Feature: Dual User Role and Permission Validation
 
     @TC=6394

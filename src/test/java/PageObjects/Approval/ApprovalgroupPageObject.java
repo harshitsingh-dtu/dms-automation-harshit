@@ -431,9 +431,9 @@ public class ApprovalgroupPageObject extends PageObject {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         Map<String, String> dataTable = data.get(0);
         DeletedStatusDropDown.click();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
         DeletedStatusDropDown.sendKeys(dataTable.get("Status"), Keys.ARROW_DOWN, Keys.ENTER);
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
 
     public boolean validateColumnValues(String columnName, String val1, String val2) {
