@@ -1644,7 +1644,12 @@ public class DocumentCreateNewPageStep extends PageObject {
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getSpotValueDropDown());
         documentCreateNewPageObject.getSpotValueDropDown().click();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
-        Assert.assertTrue(documentCreateNewPageObject.getDropDownValues().getText().equalsIgnoreCase("Calendar Days\nBusiness Days"));
+        String dropdownText = documentCreateNewPageObject.getDropDownValues().getText();
+        try {
+            getDriver().switchTo().activeElement().sendKeys(Keys.ESCAPE);
+        } catch (Exception ignored) {}
+        Assert.assertTrue("Dropdown text did not contain Calendar Days and Business Days. Actual: " + dropdownText,
+                dropdownText.toLowerCase().contains("calendar days") && dropdownText.toLowerCase().contains("business days"));
 
     }
 
@@ -1653,6 +1658,7 @@ public class DocumentCreateNewPageStep extends PageObject {
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getTenorValueInput());
         documentCreateNewPageObject.getTenorValueInput().click();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getTenorValueInput().sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
         documentCreateNewPageObject.getTenorValueInput().sendKeys(TenorValue);
         withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
@@ -1661,6 +1667,7 @@ public class DocumentCreateNewPageStep extends PageObject {
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", documentCreateNewPageObject.getTenorDays());
         documentCreateNewPageObject.getTenorDays().click();
         withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentCreateNewPageObject.getTenorDays().sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
         documentCreateNewPageObject.getTenorDays().sendKeys(TenorDays);
         withAction().sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
         withAction().pause(Duration.ofSeconds(1)).build().perform();

@@ -380,6 +380,35 @@ Scenario: TC-1 - User creates a DN DocumentFramework and approves it
             | Auth Tenor |
             | Business Days      |
         And User clicks on Add Auth Line
+        Then User Add Asset Class, Product Family, Product to the Auth Scope
+            | Asset Class | Product Family | Product |
+            | FX          | Cash           | Spot    |
+        And Click on + Add currencies
+        And User will search for the currency and select them
+            |currency list|
+            |AED|
+            |BHD|
+        And User will submit the changes
+        And User will select tenor in Auth Tenor
+            | Auth Tenor    |
+            | Spot-only     |
+        And User clicks on Add Auth Line
+        Then User Add Asset Class, Product Family, Product to the Auth Scope
+            | Asset Class | Product Family | Product |
+            | FX          | Cash           | Spot    |
+        And Click on + Add currencies
+        And User will search for the currency and select them
+            |currency list|
+            |CAD|
+            |CHF|
+        And User will submit the changes
+        And User will select tenor in Auth Tenor
+            | Auth Tenor         |
+            | Business Days      |
+        And User will input Auth Tenor value
+            | Auth Value |
+            | 365        |
+        And User clicks on Add Auth Line
         Then User clicks on Next button
         Then User Final Preview & Submit the Document
         Then User checks if Legal Name changes pop-up appears ignore it

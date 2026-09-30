@@ -95,7 +95,7 @@ Feature: Validate Exclude NDF Clear Trades Checkbox for EDN
       |Client-1 Legal Entity Name    |3G Fund, L.P.       |
       |Document Status               |Draft               |
     Then User deletes the document if it exists
-    Then User validates the message
+    Then User validates the toast message
       |Document is deleted|
 
   @TC-08 @TC-13 @TC-14
@@ -210,10 +210,13 @@ Feature: Validate Exclude NDF Clear Trades Checkbox for EDN
       |Exclude NDF Cleared Trades  |=       |True         |AND      |
       |Document Type               |=       |DN           |AND      |
       |Document Status             |=       |Draft        |AND      |
+      |PB-1 legal entity name      |=       |OSTTRA INDIA SERVICES PRIVATE LIMITED   |AND      |
+      |EB-1 legal entity name      |=       |BONETTI GIORDANO   |AND      |
       |Client-1 Legal Entity Name  |=       |AmstelVisie B.V.  |null     |
     Then User clicks on Apply
+    And User waits for 3 seconds
     Then User deletes the document if it exists
-    Then User validates the message
+    Then User validates the toast message
     |Document is deleted|
 
   @TC_09
@@ -232,7 +235,10 @@ Feature: Validate Exclude NDF Clear Trades Checkbox for EDN
       |field                       |operator|value        |condition|
       |Exclude NDF Cleared Trades  |=       |True         |AND      |
       |Document Type               |=       |DN           |AND      |
-      |Document Status             |=       |Enforced     |null     |
+      |Document Status             |=       |Enforced     |AND     |
+      |PB-1 legal entity name      |=       |OSTTRA INDIA SERVICES PRIVATE LIMITED   |AND      |
+      |EB-1 legal entity name      |=       |BONETTI GIORDANO   |AND      |
+      |Client-1 legal entity name  |=       |3G Fund, L.P.      |null     |
     Then User clicks on Apply
     And User waits for 3 seconds
     Then User validates the Copy icon and clicks on it
@@ -254,6 +260,8 @@ Feature: Validate Exclude NDF Clear Trades Checkbox for EDN
       |Exclude NDF Cleared Trades  |=       |True         |AND      |
       |Document Type               |=       |DN           |AND      |
       |Document Status             |=       |Draft        |AND      |
+      |PB-1 legal entity name      |=       |OSTTRA INDIA SERVICES PRIVATE LIMITED   |AND      |
+      |EB-1 legal entity name      |=       |BONETTI GIORDANO   |AND      |
       |Client-1 Legal Entity Name  |=       |AmstelVisie B.V. |null     |
     Then User clicks on Apply
     Then User waits for 3 seconds
@@ -265,7 +273,7 @@ Feature: Validate Exclude NDF Clear Trades Checkbox for EDN
       |True                       |
 
   @ResetData
-  Scenario: Deleting the above created DN using copy functionality - NDF trades are included
+  Scenario: Deleting the above DN created for validating NDF trades values across credit limits when comparing DN - Included
     Given User is on the all document screen
     And User will click on the Add Edit query button
     And User will be redirected to Add Edit query screen
@@ -275,10 +283,13 @@ Feature: Validate Exclude NDF Clear Trades Checkbox for EDN
       |Exclude NDF Cleared Trades  |=       |True         |AND      |
       |Document Type               |=       |DN           |AND      |
       |Document Status             |=       |Draft        |AND      |
+      |PB-1 legal entity name      |=       |OSTTRA INDIA SERVICES PRIVATE LIMITED   |AND      |
+      |EB-1 legal entity name      |=       |BONETTI GIORDANO   |AND      |
       |Client-1 Legal Entity Name  |=       |AmstelVisie B.V.  |null     |
     Then User clicks on Apply
+    And User waits for 3 seconds
     Then User deletes the document if it exists
-    Then User validates the message
+    Then User validates the toast message
       |Document is deleted|
 
   @TC_11
@@ -331,7 +342,10 @@ Feature: Validate Exclude NDF Clear Trades Checkbox for EDN
       |field                       |operator|value        |condition|
       |Exclude NDF Cleared Trades  |=       |False        |AND      |
       |Document Type               |=       |DN           |AND      |
-      |Document Status             |=       |Enforced     |null     |
+      |Document Status             |=       |Enforced     |AND     |
+      |PB-1 legal entity name      |=       |OSTTRA INDIA SERVICES PRIVATE LIMITED   |AND      |
+      |EB-1 legal entity name      |=       |BONETTI GIORDANO   |AND      |
+      |Client-1 Legal Entity Name  |=       |3G Fund, L.P.  |null     |
     Then User clicks on Apply
     And User waits for 3 seconds
     Then User validates the Copy icon and clicks on it
@@ -396,5 +410,5 @@ Feature: Validate Exclude NDF Clear Trades Checkbox for EDN
     Then User clicks on Apply
     And User waits for 3 seconds
     Then User deletes the document if it exists
-    Then User validates the message
+    Then User validates the toast message
       |Document is deleted|

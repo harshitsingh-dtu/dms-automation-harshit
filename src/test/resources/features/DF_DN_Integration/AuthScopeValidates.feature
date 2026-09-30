@@ -129,5 +129,5 @@ Feature: Edit/Copy/Delete Auth Lines in an EDN
       |Client-1 Legal Entity Name    |3G Fund, L.P.       |
       |Document Status               |Draft               |
     Then User deletes the document if it exists
-    Then User validates the message
+    Then User validates the toast message
       |Document is deleted|

@@ -107,6 +107,7 @@ public class DocumentSingleEditStep extends PageObject {
                         clicked = true;
                     }
                     if (clicked && documentPageObject.getYES_Btn_confirm_delete_document().isVisible()) {
+                        documentCreateNewPageObject.startContinuousToastInterceptor();
                         documentPageObject.getYES_Btn_confirm_delete_document().waitUntilClickable().click();
                         withAction().pause(Duration.ofSeconds(2)).build().perform();
                         documentPageObject.getTrack_screen_norecordfound().isVisible();

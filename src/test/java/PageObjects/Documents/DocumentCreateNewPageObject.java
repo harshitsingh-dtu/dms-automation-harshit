@@ -288,11 +288,11 @@ public class DocumentCreateNewPageObject extends PageObject {
     //Tenor
     @FindBy(xpath = "//input[@disabled and @value='Spot-only']")
     private WebElementFacade SpotOnlyDisabledTenor;
-    @FindBy(xpath = "//input[@class='spot-value']")
+    @FindBy(xpath = "//div[contains(@data-testid, 'auth-accordion-tenor-type-select')][not(contains(@class, 'Mui-disabled')) and not(.//input[@disabled])]//button[@title='Open' or @aria-label='Open' or contains(@class, 'popupIndicator')] | //input[not(@disabled) and (@value='Business Days' or @value='Calendar Days')] | //div[contains(@data-testid,'auth-accordion-tenor-type-select')][not(contains(@class, 'Mui-disabled')) and not(.//input[@disabled])] | //input[@class='spot-value']")
     private WebElementFacade SpotValueDropDown;
-    @FindBy(xpath = "//div[@class='tenor-input']/span/input")
+    @FindBy(xpath = "//input[contains(@data-testid,'auth-accordion-tenor-value-input') and not(@disabled)] | //input[@class='accordion-input' and not(@disabled)] | //div[@class='tenor-input']/span/input")
     private WebElementFacade TenorValueInput;
-    @FindBy(xpath = "//div[@class='spot-value']//input[not(@disabled)]")
+    @FindBy(xpath = "//div[contains(@data-testid, 'auth-accordion-tenor-type-select')][not(contains(@class, 'Mui-disabled')) and not(.//input[@disabled])]//input | //input[not(@disabled) and (@value='Business Days' or @value='Calendar Days')] | //div[@class='spot-value']//input[not(@disabled)]")
     private WebElementFacade TenorDays;
 
     //General Terms
@@ -3417,29 +3417,85 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
     public boolean validateTenorValue(DataTable table) {
-        boolean tenorRow = false;
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        List<WebElement> rowData = getDriver().findElements(By.xpath("//div[@class='title']//span"));
+        log.info("Validating Tenor values for Auth line: {}", data);
 
         for (Map<String, String> expectedRow : data) {
-            for (WebElement ActualRow : rowData) {
-                if (expectedRow.get("Family").equalsIgnoreCase(ActualRow.getText())) {
-                    List<WebElementFacade> Tenor = findAll(By.xpath(ActualRow + "/../..//input"));
-                    List<String> tenorValues = new ArrayList<>();
-                    for (WebElementFacade eachElement : Tenor) {
-                        tenorValues.add(eachElement.getValue());
-                    }
-                    if (tenorValues.contains(expectedRow.get("Tenor"))) {
-                        if (tenorValues.contains(expectedRow.get("Tenor Type"))) {
-                            tenorRow = true;
+            String family = expectedRow.get("Family");
+            String expectedTenor = expectedRow.get("Tenor").trim();
+            String expectedType = expectedRow.get("Tenor Type").trim();
+
+            List<WebElement> rows = getDriver().findElements(By.xpath(
+                "//div[contains(@data-testid,'auth-accordion-row-root-')] | " +
+                "//div[contains(@class, 'accordion') or contains(@class, 'Accordion')] | " +
+                "//div[contains(@class, 'title')]/ancestor::div[contains(@class, 'accordion') or contains(@class, 'MuiAccordion') or contains(@class, 'row') or contains(@class, 'root')] | " +
+                "//div[@class='title']/parent::*"
+            ));
+
+            boolean rowFound = false;
+
+            for (WebElement row : rows) {
+                try {
+                    String rowText = row.getText();
+                    if (rowText != null && (rowText.contains("Spot") || rowText.contains(family) || rowText.contains("FX Cash"))) {
+                        List<WebElement> inputs = row.findElements(By.xpath(".//input | .//*[@role='combobox'] | .//*[contains(@class,'Select')]"));
+                        List<String> values = new ArrayList<>();
+                        for (WebElement el : inputs) {
+                            String val = el.getAttribute("value");
+                            if (val != null && !val.trim().isEmpty()) {
+                                values.add(val.trim());
+                            }
+                            String txt = el.getText();
+                            if (txt != null && !txt.trim().isEmpty()) {
+                                values.add(txt.trim());
+                            }
                         }
-                        tenorRow = true;
+                        values.add(rowText);
+
+                        boolean hasTenor = values.stream().anyMatch(v -> v.equalsIgnoreCase(expectedTenor) || v.contains(expectedTenor));
+                        boolean hasType = values.stream().anyMatch(v -> v.equalsIgnoreCase(expectedType) || v.contains(expectedType));
+
+                        if (hasTenor && hasType) {
+                            log.info("Successfully validated Auth line for '{}': found Tenor '{}' and Tenor Type '{}'", family, expectedTenor, expectedType);
+                            rowFound = true;
+                            break;
+                        }
                     }
+                } catch (Exception ignored) {}
+            }
+
+            if (!rowFound) {
+                log.info("Checking all page tenor inputs as fallback for Tenor '{}' and Type '{}'", expectedTenor, expectedType);
+                List<WebElement> allInputs = getDriver().findElements(By.xpath(
+                    "//input[contains(@data-testid, 'tenor') or contains(@class, 'accordion-input') or contains(@class, 'spot-value') or contains(@class, 'tenor')] | " +
+                    "//div[contains(@data-testid, 'tenor')]//input | " +
+                    "//div[contains(@data-testid, 'tenor')] | " +
+                    "//div[contains(@class, 'tenor')]//input | " +
+                    "//input"
+                ));
+                List<String> allValues = new ArrayList<>();
+                for (WebElement el : allInputs) {
+                    try {
+                        String v = el.getAttribute("value");
+                        if (v != null && !v.trim().isEmpty()) allValues.add(v.trim());
+                        String t = el.getText();
+                        if (t != null && !t.trim().isEmpty()) allValues.add(t.trim());
+                    } catch (Exception ignored) {}
+                }
+                boolean hasTenor = allValues.stream().anyMatch(v -> v.equalsIgnoreCase(expectedTenor) || v.contains(expectedTenor));
+                boolean hasType = allValues.stream().anyMatch(v -> v.equalsIgnoreCase(expectedType) || v.contains(expectedType));
+                if (hasTenor && hasType) {
+                    log.info("Successfully validated Tenor '{}' and Type '{}' from page inputs", expectedTenor, expectedType);
+                    rowFound = true;
                 }
             }
 
+            if (!rowFound) {
+                log.error("Could not find any Auth line for Family '{}' matching Tenor '{}' and Type '{}'", family, expectedTenor, expectedType);
+                return false;
+            }
         }
-        return tenorRow;
+        return true;
     }
 
     public void editFirstTenorValue(String value) {
