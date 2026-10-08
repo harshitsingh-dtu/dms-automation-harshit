@@ -58,6 +58,9 @@ Feature: No-change versioning and approval bypass rules for DN and 4-Ways agreem
     And User will select acting as LEIs for edit
       | Acting as                             |
       | OSTTRA INDIA SERVICES PRIVATE LIMITED |
+    And User will select action type for edit
+      | Action type |
+      |Edit Document Framework|
     And User will click on Submit Button
     Then User clicks on Next button
     Then User clicks on Preview & Submit tab
@@ -105,7 +108,8 @@ Feature: No-change versioning and approval bypass rules for DN and 4-Ways agreem
     Then User validates the message
       |Limit scope updated successfully|
     Then User Final Preview & Submit the Document
-    Then User clicks on ignore button for name change
+    Then Users click on Commit button on the following functionality is not supported pop-up
+    #Then User clicks on ignore button for name change
     Then User validates the Document approved message
       |Document is In-approval|
 
@@ -138,7 +142,8 @@ Feature: No-change versioning and approval bypass rules for DN and 4-Ways agreem
     Then User clicks on Next button
     Then User clicks on Preview & Submit tab
     Then User clicks on submit for approval button
-    Then User clicks on ignore button for name change
+    Then Users click on Commit button on the following functionality is not supported pop-up
+    #Then User clicks on ignore button for name change
     Then User validates the message
     |No amendments have been applied, please make changes if required|
 
@@ -164,9 +169,10 @@ Feature: No-change versioning and approval bypass rules for DN and 4-Ways agreem
     Then User deletes all the auth Lines in Remove Products action
     Then User clicks on Reset Current Changes button
     Then User clicks on Preview & Submit tab
-    Then User clicks on ignore button for name change
     Then User clicks on submit for approval button
-    Then User validates the message
+    #Then User clicks on ignore button for name change
+    Then Users click on Commit button on the following functionality is not supported pop-up
+    Then User validates the toast message
       |No amendments have been applied, please make changes if required|
 
   @TC_06
@@ -187,14 +193,19 @@ Feature: No-change versioning and approval bypass rules for DN and 4-Ways agreem
       | Edit Limit Increase |
     And click on the submit button on the edit pop up screen
     Then User clicks on Limit Scope
-#    Then User enable the Limit line and validate the same
-    Then User clicks on edit icon for limit line
-    Then User clicks on limit line edit icon and enters value
-      | 999 999,999 |
+    #Then User clicks on edit icon for limit line
+#    Then User clicks on limit line edit icon and enters value
+#      | 999 999,999 |
+    And User will enter the Limit Value on Limit screen
+      | Limit Value |
+      |999 999,99|
     Then User clicks on Preview & Submit tab
     Then User clicks on submit for approval button
-    Then User clicks on ignore button for name change
-    Then User validates the message
+    #Then User clicks on ignore button for name change
+    Then Users click on Commit button on the following functionality is not supported pop-up
+#    Then User validates the message
+#      |No amendments have been applied, please make changes if required|
+    Then User validates the toast message
       |No amendments have been applied, please make changes if required|
 
  @DataCreation

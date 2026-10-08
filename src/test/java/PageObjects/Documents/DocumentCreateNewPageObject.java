@@ -730,6 +730,36 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade ProductFamilyDropDown;
     @FindBy(xpath = "//td[contains(@data-testid, 'table-cell-action-DF')]//button[@aria-label='Approve']")
     private WebElementFacade approveBtn_DFScreen;
+    @FindBy(xpath = "//th[@data-testid='limit-line-table-header-cell-calculationType']")
+    private WebElementFacade newHeaderCalculationType;
+    @FindBy(xpath = "//th[@data-testid='limit-line-table-header-cell-limitValue']")
+    private WebElementFacade newHeaderLimitValue;
+    @FindBy(xpath = "//th[@data-testid='limit-line-table-header-cell-nettingType']")
+    private WebElementFacade newHeaderNettingType;
+    @FindBy(xpath = "//th[@data-testid='limit-line-table-header-cell-bullionTrades']")
+    private WebElementFacade newHeaderBullionTrades;
+    @FindBy(xpath = "//th[@data-testid='limit-line-table-header-cell-delta']")
+    private WebElementFacade newHeaderDelta;
+    @FindBy(xpath = "//th[@data-testid='limit-line-table-header-cell-productFamily']")
+    private WebElementFacade newHeaderProductFamily;
+    @FindBy(xpath = "//th[@data-testid='limit-line-table-header-cell-excludeCLS']")
+    private WebElementFacade newHeaderExcludeCLS;
+    @FindBy(xpath = "//th[@data-testid='limit-line-table-header-cell-isEnabled']")
+    private WebElementFacade newHeaderIncludeLimitLine;
+
+    public void validateNewLimitScopeHeaders() {
+        log.info("Validating new UI Limit Scope table headers using data-testids...");
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue("Calculation type header is missing", newHeaderCalculationType.isVisible());
+        Assert.assertTrue("Limit value header is missing", newHeaderLimitValue.isVisible());
+        Assert.assertTrue("Netting type header is missing", newHeaderNettingType.isVisible());
+        Assert.assertTrue("Bullion trades header is missing", newHeaderBullionTrades.isVisible());
+        Assert.assertTrue("Delta header is missing", newHeaderDelta.isVisible());
+        Assert.assertTrue("Product family header is missing", newHeaderProductFamily.isVisible());
+        Assert.assertTrue("Exclude CLS header is missing", newHeaderExcludeCLS.isVisible());
+        Assert.assertTrue("Include limit line header is missing", newHeaderIncludeLimitLine.isVisible());
+        log.info("Successfully validated all New UI Limit Scope table headers.");
+    }
 
 
     public void selectDates(DataTable dataTable) {
@@ -4490,6 +4520,22 @@ public class DocumentCreateNewPageObject extends PageObject {
                 retries++;
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
             }
+        }
+    }
+
+    @FindBy(xpath = "//input[contains(@class, 'limit-input')]")
+    private WebElementFacade limitValueInput;
+    public void clearAndEnterLimitValue(String newValue) {
+        try {
+            limitValueInput.waitUntilVisible().waitUntilClickable();
+            limitValueInput.click();
+            limitValueInput.sendKeys(org.openqa.selenium.Keys.chord(org.openqa.selenium.Keys.CONTROL, "a"), org.openqa.selenium.Keys.BACK_SPACE);
+            withAction().pause(java.time.Duration.ofMillis(500)).build().perform();
+            limitValueInput.sendKeys(newValue);
+            log.info("Successfully cleared and entered new limit value: " + newValue);
+        } catch (Exception e) {
+            log.error("Failed to enter Limit Value -> " + e.getMessage());
+            org.junit.Assert.fail("Could not enter Limit Value: " + e.getMessage());
         }
     }
 }

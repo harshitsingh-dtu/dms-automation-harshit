@@ -112,9 +112,9 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade document_tab;
     @FindBy(xpath = "//button[text()='Approval Workflow for Document Framework']")
     private WebElementFacade approvalWorkflowForDF_btn;
-    @FindBy(xpath = "//td[contains(text(),'New Document Framework')]")
+    @FindBy(xpath = "//td[@data-testid='drag-table-action-name-1' or contains(text(),'New Document Framework')]")
     private WebElementFacade NewDF_tab;
-    @FindBy(xpath = "//td[contains(text(),'Edit Document Framework')]")
+    @FindBy(xpath = "//td[@data-testid='drag-table-action-name-9' or contains(text(),'Edit Document Framework')]")
     private WebElementFacade EditDF_tab;
     @FindBy(xpath = "//div[@class='dragBox']//div[contains(text(),'Prime Broker - 1')]")
     private WebElementFacade PB1_participant;
@@ -124,7 +124,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade approvalSeq1;
     @FindBy(xpath = "//div[@data-testid='drop-cell-placeholder-1-seq-1']")
     private WebElementFacade dropCellPlaceholder_NewDocument_Seq1;
-    @FindBy(xpath = "//td[text()='Edit Document Framework']/..//td[2]/div[1]/div")
+    @FindBy(xpath = "//div[@data-testid='drop-cell-placeholder-9-seq-1']")
     private WebElementFacade approvalSeq2;
     @FindBy(xpath = "//td[text()='Edit Document']/..//td[2]/div[1]/div")
     private WebElementFacade editDocumentAW;
@@ -566,14 +566,23 @@ public class DocumentFrameworkPageObject extends PageObject {
         act.pause(Duration.ofSeconds(3)).build().perform();
     }
 
-    public void selectApprovalWorkflowPB1ToSeq2() {
-        approvalWorkflowForDF_btn.waitUntilPresent();
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", approvalSeq2);
-        getJavascriptExecutorFacade().executeScript("window.scrollBy(0,100)");
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-        act.dragAndDrop(PB1_participant, approvalSeq2);
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-    }
+public void selectApprovalWorkflowPB1ToSeq2() {
+    getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", approvalSeq2);
+    getJavascriptExecutorFacade().executeScript("window.scrollBy(20,-20)");
+    String script =
+            "function simulateDragAndDrop(source, destination) {\n" +
+                    "    const dataTransfer = new DataTransfer();\n" +
+                    "    const dragStartEvent = new DragEvent('dragstart', {bubbles: true, cancelable: true, dataTransfer: dataTransfer});\n" +
+                    "    source.dispatchEvent(dragStartEvent);\n" +
+                    "    const dropEvent = new DragEvent('drop', {bubbles: true, cancelable: true, dataTransfer: dataTransfer});\n" +
+                    "    destination.dispatchEvent(dropEvent);\n" +
+                    "    const dragEndEvent = new DragEvent('dragend', {bubbles: true, cancelable: true, dataTransfer: dataTransfer});\n" +
+                    "    source.dispatchEvent(dragEndEvent);\n" +
+                    "}\n" +
+                    "simulateDragAndDrop(arguments[0], arguments[1]);";
+    getJavascriptExecutorFacade().executeScript(script, PB1_participant, approvalSeq2);
+    withAction().pause(Duration.ofSeconds(2)).build().perform();
+}
 
     public void enterRejectionReason(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);

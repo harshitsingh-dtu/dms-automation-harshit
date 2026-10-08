@@ -39,15 +39,17 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentPageObject.unselectShowOnlyLatestVersion();
     }
 
-    @Given("User is on Document Page Again")
-    public void user_is_on_document_page_Again() {
-        WebDriver driver = net.thucydides.core.webdriver.ThucydidesWebDriverSupport.getDriver();
-        setDriver(driver);
-        documentPageObject.setDriver(driver);
-        withAction().pause(Duration.ofSeconds(10)).build().perform();
-        documentPageObject.clickMenuButton();
-        documentPageObject.clickDocumentTabAgain();
-    }
+@Given("User is on Document Page Again")
+public void user_is_on_document_page_Again() {
+    WebDriver driver = net.thucydides.core.webdriver.ThucydidesWebDriverSupport.getDriver();
+    setDriver(driver);
+    documentPageObject.setDriver(driver);
+    withAction().pause(Duration.ofSeconds(3)).build().perform();
+    documentPageObject.clickMenuButton();
+    WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(6));
+    wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//*[@data-testid='submenu-link-All documents']")));
+    documentPageObject.clickDocumentTab();
+}
 
     @Then("Verify Approval Workflow is not copied")
     public void verifyApprovalWorkflowIsNotCopied() {
@@ -151,6 +153,10 @@ public class DocumentCreateNewPageStep extends PageObject {
         Assert.assertTrue(documentCreateNewPageObject.getProductfamilyHeader().isVisible());
         Assert.assertTrue(documentCreateNewPageObject.getExcludeCLSHeader().isVisible());
         Assert.assertTrue(documentCreateNewPageObject.getActionHeader().isVisible());
+    }
+    @And("User validates the Limit Scope table headers in the new UI")
+    public void user_validates_limit_scope_headers_new_ui() {
+        documentCreateNewPageObject.validateNewLimitScopeHeaders();
     }
 
     @Then("User select document type,acting as")
@@ -1084,6 +1090,14 @@ public class DocumentCreateNewPageStep extends PageObject {
         documentCreateNewPageObject.EditLimitLine(LimitValue);
     }
 
+    @And("User will enter the Limit Value on Limit screen")
+    public void user_will_enter_limit_value_on_limit_screen(io.cucumber.datatable.DataTable dataTable) {
+        // Parse the DataTable to get the value passed in the feature file
+        java.util.List<java.util.Map<String, String>> data = dataTable.asMaps(String.class, String.class);
+        String limitValue = data.get(0).get("Limit Value");
+        // Call the page object method
+        documentCreateNewPageObject.clearAndEnterLimitValue(limitValue);
+    }
     @Then("User validates the Copy icon and clicks on it")
     public void user_validates_and_clicks_on_Copy_icon() {
         documentCreateNewPageObject.clickCopyIcon();

@@ -132,9 +132,10 @@ Feature: To validate the Tenor configuration in 4 Way
       | Client-2 Legal Entity Name | CITIGROUP INC.                        |
       | Document Status            | Draft                                 |
     Then User clicks on edit icon
-    Then User waits for 10 seconds
     Then User clicks on Auth Scope Tab
-    Then User deletes all the auth Lines
+    Then Clicks on DF Auth scope Expand All button if Expand is visible
+    Then User deletes all the auth Lines if available
+#    Then User deletes all the auth Lines
     Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family                 | Product                      |
       | FX          | Cash,Volatility,Exotic Options | Future,Volatility Swap,Asian |

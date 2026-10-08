@@ -14,7 +14,7 @@ Feature: Validating Creditlink Override Functionality
     Then User validates the CL override Page
     And User searches for the LEI in the search bar
       | update screen search lei       |
-      | ABC ARBITRAGE ASSET MANAGEMENT |
+      | GOLDMAN SACHS INTERNATIONAL |
     Then User clicks on update button
     Then User will select the Doc type for CL Overrride
       | Doc Type |
@@ -35,7 +35,7 @@ Feature: Validating Creditlink Override Functionality
     Then User validates the CL override Page
     And User searches for the LEI in the search bar
       | update screen search lei       |
-      | ABC ARBITRAGE ASSET MANAGEMENT |
+      | GOLDMAN SACHS INTERNATIONAL |
     Then User clicks on update button
     Then User will select the Doc type for CL Overrride
       | Doc Type |
@@ -55,7 +55,7 @@ Feature: Validating Creditlink Override Functionality
     Then User validates the CL override Page
     And User searches for the LEI in the search bar
       | update screen search lei       |
-      | ABC ARBITRAGE ASSET MANAGEMENT |
+      | GOLDMAN SACHS INTERNATIONAL |
     Then User clicks on update button
     Then User will select the Doc type for CL Overrride
       | Doc Type |
@@ -70,7 +70,7 @@ Feature: Validating Creditlink Override Functionality
     Then User validates the CL override Page
     And User searches for the LEI in the search bar
       | update screen search lei       |
-      | ABC ARBITRAGE ASSET MANAGEMENT |
+      | GOLDMAN SACHS INTERNATIONAL |
     Then User clicks on update button
     Then User will select the Doc type for CL Overrride
       | Doc Type |
@@ -92,7 +92,7 @@ Feature: Validating Creditlink Override Functionality
     Then User validates column Lei, Legal Entity Name and Action columns are present
     And User searches for the LEI in the search bar
       | update screen search lei       |
-      | ABC ARBITRAGE ASSET MANAGEMENT |
+      | GOLDMAN SACHS INTERNATIONAL |
     Then User clicks on update button
     And User validates column Organisation Id and name, active users, total users
     Then User clicks on Cancel button
@@ -100,6 +100,11 @@ Feature: Validating Creditlink Override Functionality
 #    TC-09, TC-10, TC-11 are partially automated as we cannot verify them in ODC through automation scripts
   @TC=09
   Scenario: Verify that User can create a document after updating Override Id
+    Given User resets DN document
+      | docTypeId   | 2bf00cd5-9056-41a1-a44d-5eb7a555010d |
+      | pbLeiId     | 254900SLCV8KI86BHL86                 |
+      | ebLeiId     | 984500FF08A0VDFA6976                 |
+      | clientLeiId | 6SHGI4ZSSLCXXQSBB395                 |
     Given User is on the CL override screen
     Then User validates the CL override Page
     And User searches for the LEI in the search bar

@@ -38,7 +38,18 @@ Feature: Validating workflow for Single Edit Documents
     Then User clicks on Next button
     Then User validates Document terms screen
     Then User clicks on Limit Scope
-    And User will be able to See all the Information like all dropdowns and buttons
+    #And User will be able to See all the Information like all dropdowns and buttons
+    And User validates the Limit Scope table headers in the new UI
+
+  Scenario:User creates a draft document for below testcases.
+    Given User resets DN document
+      | docTypeId   | 2bf00cd5-9056-41a1-a44d-5eb7a555010d |
+      | pbLeiId     | 254900SLCV8KI86BHL86                 |
+      | ebLeiId     | 7JIRH9K3XRCRM50HTR80                 |
+      | clientLeiId | 549300ZLVED0VPNQPO73                 |
+    When User creates a document through API
+      |Payload path|
+      |src/test/java/resources/DocCreation_MR4.json|
 
   @TC=6897 @TC=6898 @TC=6771 @TC=6940
   Scenario: Verify the enforcement screen functionality for a draft DN
@@ -46,7 +57,7 @@ Feature: Validating workflow for Single Edit Documents
     And user will select Column Values on Document listing screen
       |Column Name                   |value                                 |
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB-1 Legal Entity Name        |3G Fund, L.P.                         |
+      |EB-1 Legal Entity Name        |Enbridge Pipelines (Ozark) L.L.C.                        |
       |Client-1 Legal Entity Name    |3G Fund, L.P.                         |
       |Document Status               |Draft                                 |
     Then User clicks on edit icon
@@ -65,7 +76,7 @@ Feature: Validating workflow for Single Edit Documents
     And user will select Column Values on Document listing screen
       |Column Name                   |value                |
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
-      |EB-1 Legal Entity Name        |3G Fund, L.P.        |
+      |EB-1 Legal Entity Name        |Enbridge Pipelines (Ozark) L.L.C.        |
       |Client-1 Legal Entity Name    |3G Fund, L.P.        |
       |Document Status               |Draft                |
     Then User clicks on edit icon

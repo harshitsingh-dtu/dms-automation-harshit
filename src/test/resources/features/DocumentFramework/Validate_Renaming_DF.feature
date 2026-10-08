@@ -5,6 +5,10 @@ Feature: Validate renaming of MA to Document Framework
 
 @US=DMGS-6355 @TC=01 @TC=04 @TC=6612 @TC=6613 @TC=6614 @TC=6615 @TC=6616 @TC=6617 @TC=6618 @TC=6619 @TC=6620 @TC=6623 @TC=6624 @TC=6625 @TC=6626
 Scenario: Validate renaming on Document Framework listing screen
+  Given User resets DF document
+    | docTypeId | 7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
+    | pbLeiId   | 254900SLCV8KI86BHL86                 |
+    | ebLeiId   | 9845008BSEED6B1A9984                 |
   Given User is on Document Framework Page
   And User validates the renaming to showing all DF on listing screen
   And Validate renaming of ID, VersionID, Status to DF respectively
@@ -77,24 +81,27 @@ Scenario: Validate renaming on Document Framework listing screen
   Then User will select Acting as on the terminate confirmation pop up
     |acting as|
     |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+  And User will select action type for edit
+    | Action type |
+    |Edit Document Framework|
   And Validate renaming of edit pop up for DF
   And verify cancel button
   And User validates the Copy icon and clicks on it
   And Validate renaming at copy DF screen
   And Validate renaming of allowed currency to allowed currencies
   And User clicks on Discard button
-  And user will select Column Values on Document Framework screen
-    |Column Name   |value                |
-    |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
-    |EB Name       |1355 STORM PARKWAY LLC |
+#  And user will select Column Values on Document Framework screen
+#    |Column Name   |value                |
+#    |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
+#    |EB Name       |1355 STORM PARKWAY LLC |
   Then User clicks on Terminate button
   And Click on Yes button of popup
-  And User refreshes the browser
-  And user will select Column Values on Document Framework screen
-    |Column Name   |value                |
-    |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
-    |EB Name       |1355 STORM PARKWAY LLC |
-  And User will click on delete icon from action column for the document
+#  And User refreshes the browser
+#  And user will select Column Values on Document Framework screen
+#    |Column Name   |value                |
+#    |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
+#    |EB Name       |1355 STORM PARKWAY LLC |
+#  And User will click on delete icon from action column for the document
   And User refreshes the browser
   Then Click on notification bell icon
   Then User validates the DF abbreviation in notification

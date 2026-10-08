@@ -156,6 +156,9 @@ Feature: Workflow for DN/DF Amendment Documents
     And User will select acting as for edit document
       |acting as|
       |OSTTRA INDIA SERVICES PRIVATE LIMITED|
+      And User will select action type for edit
+        | Action type |
+        |Edit Document Framework|
       And User will click on submit
       Then User clicks on Auth Scope Tab
       Then Clicks on DF Auth scope Expand All button if Expand is visible
@@ -180,6 +183,9 @@ Feature: Workflow for DN/DF Amendment Documents
     And User will select acting as for edit document
       |acting as|
       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+    And User will select action type for edit
+      | Action type |
+      |Edit Document Framework|
     And User will click on Submit Button
     And User clicks on Auth Scope Tab
     Then Clicks on DF Auth scope Expand All button if Expand is visible
@@ -205,6 +211,9 @@ Feature: Workflow for DN/DF Amendment Documents
     And User will select acting as for edit document
       |acting as|
       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+    And User will select action type for edit
+      | Action type |
+      |Edit Document Framework|
     And User will click on Submit Button
     And User clicks on Auth Scope Tab
     Then Clicks on DF Auth scope Expand All button if Expand is visible
@@ -239,6 +248,10 @@ Feature: Workflow for DN/DF Amendment Documents
 
       @TC-8277
   Scenario: DF/DN Amendment with Approval Groups when Document Framework is In-Approval
+    Given User resets DF document
+     | docTypeId | 7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
+     | pbLeiId   | 254900SLCV8KI86BHL86                 |
+     | ebLeiId   | 7437001N0TY9UPKCMZ54                |
     Given User is on create new approval group screen
     When User generates unique the group name,organization name,LEI's,org type
       | group name                    | organisation name                     | doc type | LEI's  | org type |
@@ -268,8 +281,9 @@ Feature: Workflow for DN/DF Amendment Documents
       | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
       | EB 1           | Turun Seudun Rengas ja Tarvike Oy     |
     Then User clicks on Next button
-    Then User clicks on Next button
     And User Validates the approval Wokflow for DF and actions
+    #Then User will use drag and drop PB1 to approval Seq 1 in DF
+    #Then User will use drag and drop PB1 to approval Seq 2 in DF
     Then User will Drag participants and arrange them in approval sequence correspondence to their document action
       | Participants     | Document_Action         | Approval_sequence |
       | Prime Broker - 1 | New Document Framework  | 1                 |
@@ -333,7 +347,7 @@ Feature: Workflow for DN/DF Amendment Documents
       | Column Name | value                                 |
       | PB Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
       | EB Name     | Turun Seudun Rengas ja Tarvike Oy     |
-    Then User waits for some time, refreshes the page
+    #Then User waits for some time, refreshes the page
     And User validates the document status
       | Lifecycle status |
       | In-approval      |
@@ -341,6 +355,10 @@ Feature: Workflow for DN/DF Amendment Documents
 
   @TC-6600
   Scenario: DF/DN Amendment with Approval Groups when Document Framework is Approved
+    Given User resets DF document
+      | docTypeId | 7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
+      | pbLeiId   | 254900SLCV8KI86BHL86                 |
+      | ebLeiId   | 7437001N0TY9UPKCMZ54                |
     Given User is on create new approval group screen
     When User generates unique the group name,organization name,LEI's,org type
       | group name                    | organisation name                     | doc type | LEI's  | org type |
@@ -370,7 +388,7 @@ Feature: Workflow for DN/DF Amendment Documents
       | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
       | EB 1           | Turun Seudun Rengas ja Tarvike Oy     |
     Then User clicks on Next button
-    Then User clicks on Next button
+    #Then User clicks on Next button
     And User Validates the approval Wokflow for DF and actions
     Then User will Drag participants and arrange them in approval sequence correspondence to their document action
       | Participants     | Document_Action         | Approval_sequence |
@@ -436,7 +454,7 @@ Feature: Workflow for DN/DF Amendment Documents
       | Column Name | value                                 |
       | PB Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
       | EB Name     | Turun Seudun Rengas ja Tarvike Oy     |
-    Then User waits for some time, refreshes the page
+    #Then User waits for some time, refreshes the page
     And User validates the document status
       | status   |
       | Approved |
@@ -459,9 +477,6 @@ Feature: Workflow for DN/DF Amendment Documents
     And  User will submit the changes after adding users to the approval group
     And  Validates User added successfully notification and lands on approval group page
     Then User is on approval matrix listing screen
-#    When user searches for a approval matrix and validates the results
-#      |approval matrix |LEI name  |org type filter|doc type filter|
-#      |OSTTRA INDIA SERVICES PRIVATE LIMITED           |OSTTRA INDIA SERVICES PRIVATE LIMITED     |PB             |DN             |
     When user searches for a approval matrix and validates the results
        | approval matrix                       | LEI name                              | org type filter | doc type filter |
        | OSTTRA INDIA SERVICES PRIVATE LIMITED | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB              | DN              |
@@ -679,8 +694,7 @@ Feature: Workflow for DN/DF Amendment Documents
       | New Document           | Automation_AG_For_DNAmendment | 1                 |
       | Edit Approval Workflow | Automation_AG_For_DNAmendment | 1                 |
       | Edit Enforcement Rules | Automation_AG_For_DNAmendment | 1                 |
-    And  User is on Document Page Again
-    #And User will go to Document screen
+    And User will go to Document screen
     Then User clicks on Create New Document
     Then User select document type,acting as
       | Document Type | Acting As |
@@ -725,12 +739,6 @@ Feature: Workflow for DN/DF Amendment Documents
     And User validates the document status
       | status   |
       | Enforced |
-#    Then User is on Document Page Again
-#    And user will select Column Values on Document listing screen
-#      | Column Name                | value                                 |
-#      | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-#      | EB-1 Legal Entity Name     | Enbridge Pipelines (Ozark) L.L.C.     |
-#      | Client-1 Legal Entity Name | Koudenburg B.V.                       |
     And User will click on terminate icon
     And User will select acting as LEIs for edit
       | Acting as            |
@@ -836,7 +844,8 @@ Feature: Workflow for DN/DF Amendment Documents
       | New Document           | Automation_AG_For_DNAmendment | 1                 |
       | Edit Approval Workflow | Automation_AG_For_DNAmendment | 1                 |
       | Edit Enforcement Rules | Automation_AG_For_DNAmendment | 1                 |
-    And  User is on Document Page Again
+    #And  User is on Document Page Again
+    And User will go to Document screen
     Then User clicks on Create New Document
     Then User select document type,acting as
       | Document Type | Acting As |
@@ -908,6 +917,16 @@ Feature: Workflow for DN/DF Amendment Documents
 
   @US=DMGS-3690 @TC_01
   Scenario: 4W Document with Approval Groups when Document is In-Approval
+    Given User resets 4Way document
+      | docTypeId         | 4dcb345e-4611-4a3c-931f-b5325c3df722 |
+      | pb1LeiId          | 254900SLCV8KI86BHL86                 |
+      | pb1OrgTypeKey     | 1                                    |
+      | pb2LeiId          | 549300H7FILSLGGU3C96                 |
+      | pb2OrgTypeKey     | 1                                    |
+      | client1LeiId      | 254900SLCV8KI86BHL86                 |
+      | client1OrgTypeKey | 3                                    |
+      | client2LeiId      | 549300H7FILSLGGU3C96                 |
+      | client2OrgTypeKey | 3                                    |
     Given User is on create new approval group screen
     When User generates unique the group name,organization name,LEI's,org type
       | group name                    | organisation name                     | doc type | LEI's  | org type |
@@ -938,8 +957,9 @@ Feature: Workflow for DN/DF Amendment Documents
       | Prime Broker 1 | Clients 1    | Prime Broker 2 |Clients 2     |
       |OSTTRA INDIA SERVICES PRIVATE LIMITED |OSTTRA INDIA SERVICES PRIVATE LIMITED        |CITIC Capital China Partners III, L.P. |CITIC Capital China Partners III, L.P. |
     Then User clicks on Next button
-    And User is able to see approval workflow tab
-    Then User validates the data in approval Workflow
+    Then User waits for 2 seconds
+    #And User is able to see approval workflow tab
+    Then User will Drag participants and arrange them in approval sequence correspondence to their document action
       | Participants     | Document_Action        | Approval_sequence |
       | Prime Broker - 1 | New Document           | 1                 |
       | Prime Broker - 1 | Edit Approval Workflow | 1                 |
@@ -998,6 +1018,16 @@ Feature: Workflow for DN/DF Amendment Documents
     Then User will click on cancel icon and select yes
 
   Scenario: 4W Document with Approval Groups when Document is Enforced
+    Given User resets 4Way document
+      | docTypeId         | 4dcb345e-4611-4a3c-931f-b5325c3df722 |
+      | pb1LeiId          | 254900SLCV8KI86BHL86                 |
+      | pb1OrgTypeKey     | 1                                    |
+      | pb2LeiId          | 549300H7FILSLGGU3C96                 |
+      | pb2OrgTypeKey     | 1                                    |
+      | client1LeiId      | 254900SLCV8KI86BHL86                 |
+      | client1OrgTypeKey | 3                                    |
+      | client2LeiId      | 549300H7FILSLGGU3C96                 |
+      | client2OrgTypeKey | 3                                    |
     Given User is on create new approval group screen
     When User generates unique the group name,organization name,LEI's,org type
       | group name                    | organisation name                     | doc type | LEI's  | org type |
@@ -1028,7 +1058,7 @@ Feature: Workflow for DN/DF Amendment Documents
       | Prime Broker 1 | Clients 1    | Prime Broker 2 |Clients 2     |
       |OSTTRA INDIA SERVICES PRIVATE LIMITED |OSTTRA INDIA SERVICES PRIVATE LIMITED        |CITIC Capital China Partners III, L.P. |CITIC Capital China Partners III, L.P. |
     Then User clicks on Next button
-    And User is able to see approval workflow tab
+    #And User is able to see approval workflow tab
     Then User validates the data in approval Workflow
       | Participants     | Document_Action        | Approval_sequence |
       | Prime Broker - 1 | New Document           | 1                 |

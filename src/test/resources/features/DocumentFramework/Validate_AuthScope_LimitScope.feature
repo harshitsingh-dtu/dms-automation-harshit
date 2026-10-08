@@ -5,6 +5,11 @@ Feature: Validate Auth Scope Tab and Limit Scope tabs Document Framework
 
 @TC=6270 @TC=6273 @TC=6274 @TC=6275 @TC-6276 @TC-6278 @TC-6279 @TC-6280 @TC-6281 @TC-6282 @TC-6283 @TC-6284
   Scenario: Validate Auth Scope Tab on Document Framework
+  Given User is on Document Framework Page
+  Given User resets DF document
+    | docTypeId | 7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
+    | pbLeiId   | 254900SLCV8KI86BHL86                 |
+    | ebLeiId   | 9845008BSEED6B1A9984                 |
     Given User is on Document Framework Page
     And Click on create New Document Framework button
     Then User select acting as

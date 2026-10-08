@@ -178,6 +178,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
 
     @Then("^User will use drag and drop PB1 to approval Seq 2 in DF$")
     public void drag_PB1_to_seq2() {
+        withAction().pause(Duration.ofSeconds(5)).build().perform();
         DocumentFrameworkPageObject.selectApprovalWorkflowPB1ToSeq2();
     }
 

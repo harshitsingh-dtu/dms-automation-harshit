@@ -108,7 +108,7 @@ dms_1468PageObject.search_for_lei_id_or_name_that_does_not_belong_to_doc_type_se
 
     @When("Click on Org type Status for Bulk Update to Lite")
     public void clickOnOrgTypeStatusForBulkUpdateToLite(List<String>list) {
-
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
             dms_1468PageObject.bulk_LEI_changeStatusTo_Lite(list);
 
     }
@@ -123,9 +123,20 @@ dms_1468PageObject.search_for_lei_id_or_name_that_does_not_belong_to_doc_type_se
         dms_1468PageObject.search_random_LEIid();
     }
 
-    @And("Change the Status for an Org")
-    public void clickOnOrgTypeStatusForIndividualLEIToLite(List<String > list) {
-        dms_1468PageObject.LEI_changeStatusTo_Lite(list);
+//    @And("Change the Status for an Org")
+//    public void clickOnOrgTypeStatusForIndividualLEIToLite(List<String > list) {
+//        dms_1468PageObject.LEI_changeStatusTo_Lite(list);
+//    }
+
+    @And("Change the Status for an Org to {word}")
+    public void clickOnOrgTypeStatusForIndividualLEI(String targetStatus, List<String> list) {
+        if (targetStatus.equalsIgnoreCase("Lite")) {
+            dms_1468PageObject.LEI_changeStatusTo_Lite(list);
+        } else if (targetStatus.equalsIgnoreCase("Online")) {
+            dms_1468PageObject.LEI_changeStatusTo_Online(list);
+        } else {
+            Assert.fail("Invalid target status provided: " + targetStatus);
+        }
     }
 
     @And("Click on LEI name on organisation update screen")

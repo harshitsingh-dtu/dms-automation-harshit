@@ -110,7 +110,7 @@ Feature: Validate Client is removed from DN edits
     And User select the LEIs
       |Client 1         |3G Fund, L.P.          |
     Then User clicks on Next button
-    Then User waits for 2 seconds
+   # Then User waits for 2 seconds
     Then User validates the toast message
       |Document already exists with this combination|
 

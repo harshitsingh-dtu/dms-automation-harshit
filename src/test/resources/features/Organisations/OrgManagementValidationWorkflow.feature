@@ -120,9 +120,8 @@ Feature: Workflow of Organization Management Validation
       | Field   |
       | Address |
 
-
   @TC1652 @TC=7578    @TC-1639  @TC-1639 @TC1635 @TC=7582 @TC-7557   @TC1642 @TC=7580 @TC-1640 @TC-2707
-  Scenario Outline: Verify User is able to change org type st atus to Lite for Bulk
+  Scenario Outline: Verify User is able to change org type status to Lite for Bulk
     Given User will reach the Organization section
     When User searches the Organisation
       | search_orgname |
@@ -155,21 +154,20 @@ Feature: Workflow of Organization Management Validation
     And User is on the update screen
     And Set <Documenttype> doc type in update organization
     And Search for random LEI on organisation update screen
-    And Change the Status for an Org
+    And Change the Status for an Org to <ChangeStatus>
       | org type |
       | <org>    |
 
     Examples:
-      | Scenario                                     | org    | Documenttype |
-      | Validate Online to Lite for PB for DN        | PB     | DN           |
-      | Validate Online to Lite for EB for DN        | EB     | DN           |
-      | Validate Online to Lite for Client for DN    | Client | DN           |
-      | Validate Lite to Online for PB for DN        | PB     | DN           |
-      | Validate Lite to Online for EB for DN        | EB     | DN           |
-      | Validate Lite to Online for Client for DN    | Client | DN           |
-      | Validate Online to Lite for PB for 4-Way     | PB     | 4 Way        |
-      | Validate Online to Lite for Client for 4-Way | Client | 4 Way        |
-      | Validate Lite to Online for PB for 4-Way     | PB     | 4 Way        |
-      | Validate Lite to Online for Client for DN    | Client | 4 Way        |
-
+      | Scenario                                     | org    | Documenttype | ChangeStatus |
+      | Validate Online to Lite for PB for DN        | PB     | DN           | Lite         |
+      | Validate Online to Lite for EB for DN        | EB     | DN           | Lite         |
+      | Validate Online to Lite for Client for DN    | Client | DN           | Lite         |
+      | Validate Lite to Online for PB for DN        | PB     | DN           | Online       |
+      | Validate Lite to Online for EB for DN        | EB     | DN           | Online       |
+      | Validate Lite to Online for Client for DN    | Client | DN           | Online       |
+      | Validate Online to Lite for PB for 4-Way     | PB     | 4 Way        | Lite         |
+      | Validate Online to Lite for Client for 4-Way | Client | 4 Way        | Lite         |
+      | Validate Lite to Online for PB for 4-Way     | PB     | 4 Way        | Online       |
+      | Validate Lite to Online for Client for DN    | Client | 4 Way        | Online       |
 
