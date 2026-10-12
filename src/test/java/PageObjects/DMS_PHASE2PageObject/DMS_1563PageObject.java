@@ -37,13 +37,13 @@ public class DMS_1563PageObject extends PageObject {
     @FindBy(xpath="//div[@class='flex space-between flex-gap']//img[@alt='menu-drag-icon']")
     private WebElementFacade navigation_btn;
 
-    @FindBy(xpath ="//div[text()='Groups & template']")
+    @FindBy(xpath ="//div[@data-testid='menu-category-name' and normalize-space()='Groups & templates']")
     private WebElementFacade groupsTemplate_btn;
 
-    @FindBy(xpath="//div[text()='Approval Group']")
+    @FindBy(xpath="//a[@data-testid='submenu-link-Approval groups']")
     private WebElementFacade approvalGroup_btn;
 
-    @FindBy(xpath="//div[text()='Approval Matrix']")
+    @FindBy(xpath="//a[@data-testid='submenu-link-Approval matrices']")
     private WebElementFacade approvalMatrix_btn;
 
     @FindBy(xpath = "//input[@placeholder='Select Org Type']")

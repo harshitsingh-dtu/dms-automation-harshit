@@ -19,10 +19,10 @@ public class DMS_2202PageObject extends PageObject {
     @FindBy(xpath="//div[@class='flex align-center justify-center pointer sidebar-icon']")
     private WebElementFacade navigation_btn;
 
-    @FindBy(xpath ="//div[normalize-space()='Groups & template']")
+    @FindBy(xpath ="//div[@data-testid='menu-category-name' and normalize-space()='Groups & templates']")
     private WebElementFacade groupsTemplate_btn;
 
-    @FindBy(xpath ="//div[text()='USP Rider']")
+    @FindBy(xpath ="//a[@data-testid='submenu-link-USP Riders']")
     private WebElementFacade uspRiderTemplate_btn;
 
     @FindBy(xpath = "//button[text()='Update']")

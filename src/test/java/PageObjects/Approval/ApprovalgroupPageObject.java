@@ -27,10 +27,10 @@ public class ApprovalgroupPageObject extends PageObject {
     Actions act = new Actions(getDriver());
     ConfigFileReader configFileReader = new ConfigFileReader();
 
-    @FindBy(xpath = "//div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")
+    @FindBy(xpath = "//div[contains(@class,'sidebar-icon')] | //div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")
     private WebElementFacade navigation_btn;
 
-    @FindBy(xpath = "//div[text()='Approval Group']")
+    @FindBy(xpath = "//a[@data-testid='submenu-link-Approval groups']")
     private WebElementFacade approvalgroup_btn;
 
     @FindBy(xpath = "//div[@class='title']")
@@ -107,7 +107,7 @@ public class ApprovalgroupPageObject extends PageObject {
     @FindBy(xpath = "//table[@class='csm_standard_table undefined']//child::td[1]")
     private WebElementFacade searchedresult_grpname;
 
-    @FindBy(xpath = "//div[normalize-space()='Groups & template']")
+    @FindBy(xpath = "//div[@data-testid='menu-category-name' and normalize-space()='Groups & templates']")
     private WebElementFacade groupstemplate_btn;
 
     @FindBy(xpath = "//input[@placeholder='Select LEIs']")
@@ -140,7 +140,7 @@ public class ApprovalgroupPageObject extends PageObject {
     private WebElementFacade approvalGroupHeading;
     @FindBy(xpath = "//div[contains(text(),'There are approval matrices in-flight using this Approval Group and it cannot be deleted currently')]")
     private WebElementFacade approvalGroupDeletionWarning;
-    @FindBy(xpath = "//div[normalize-space()='Groups & template']")
+    @FindBy(xpath = "//div[@data-testid='menu-category-name' and normalize-space()='Groups & templates']")
     private WebElementFacade groupsTemplate_btn;
     @FindBy(xpath = "(//*[name()='svg' and contains(@class,'approved')])[1]")
     private WebElementFacade First_Approved;
@@ -162,25 +162,53 @@ public class ApprovalgroupPageObject extends PageObject {
 
     public void navigateToApprovalgrpScreen() {
         try {
+            if (createapproval_btn.isCurrentlyVisible()) {
+                log.info("Already on Approval groups screen.");
+                return;
+            }
+
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+            boolean isSidebarOpen = false;
+            try {
+                Object openClass = evaluateJavascript("return document.querySelector('.sidebar-wrapper') ? document.querySelector('.sidebar-wrapper').classList.contains('openSidebar') : false;");
+                isSidebarOpen = Boolean.parseBoolean(String.valueOf(openClass));
+            } catch (Exception ignored) {}
+
+            if (!isSidebarOpen) {
+                navigation_btn.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible();
+                try {
+                    navigation_btn.click();
+                } catch (Exception e) {
+                    evaluateJavascript("arguments[0].click();", navigation_btn);
+                }
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+            }
+
+            if (!approvalgroup_btn.isCurrentlyVisible()) {
+                try {
+                    groupstemplate_btn.withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible();
+                    try {
+                        groupstemplate_btn.click();
+                    } catch (Exception e) {
+                        evaluateJavascript("arguments[0].click();", groupstemplate_btn);
+                    }
+                    withAction().pause(Duration.ofSeconds(1)).build().perform();
+                } catch (Exception e) {
+                    log.info("Groups & template menu item click: " + e.getMessage());
+                }
+            }
+
+            approvalgroup_btn.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible();
+            try {
+                approvalgroup_btn.click();
+            } catch (Exception e) {
+                evaluateJavascript("arguments[0].click();", approvalgroup_btn);
+            }
             withAction().pause(Duration.ofSeconds(3)).build().perform();
-            navigation_btn.waitUntilClickable().click();
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
-            groupstemplate_btn.waitUntilClickable().click();
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
-            approvalgroup_btn.waitUntilClickable().click();
         } catch (Exception e) {
             log.error("Failed to navigate to Approval Group screen: " + e.getMessage());
-            // Fallback to JavaScript clicks
-            try {
-                evaluateJavascript("arguments[0].click();", navigation_btn);
-                withAction().pause(Duration.ofSeconds(1)).build().perform();
-                evaluateJavascript("arguments[0].click();", groupstemplate_btn);
-                withAction().pause(Duration.ofSeconds(1)).build().perform();
-                evaluateJavascript("arguments[0].click();", approvalgroup_btn);
-            } catch (Exception jsException) {
-                log.error("JavaScript click fallback also failed: " + jsException.getMessage());
-                Assert.fail("Could not navigate to Approval Group screen.");
-            }
+            Assert.fail("Could not navigate to Approval Group screen: " + e.getMessage());
         }
     }
     public void navigateToApprovalGrpScreen() {

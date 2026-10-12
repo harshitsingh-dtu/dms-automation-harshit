@@ -31,7 +31,7 @@ public class DMS_2203PageObject extends PageObject {
     private WebElementFacade result_checkbox;
     @FindBy(xpath = "//button[text()='Apply']")
     private WebElementFacade Apply_button;
-    @FindBy(xpath = "//th[text()='USP Rider Status']//input")
+    @FindBy(xpath = "//th[@data-testid='doc-table-th-uspStatus']//input")
     private WebElementFacade USPRider_Column_Input;
     @FindBy(xpath = "//p[@class='MuiTypography-root MuiTypography-body1 css-9l3uo3']")
     private WebElementFacade filteredUSPRider;

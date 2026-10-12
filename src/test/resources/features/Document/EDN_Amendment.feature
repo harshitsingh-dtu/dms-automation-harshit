@@ -249,13 +249,13 @@ Feature: Workflow for DN/DF Amendment Documents
       @TC-8277
   Scenario: DF/DN Amendment with Approval Groups when Document Framework is In-Approval
     Given User resets DF document
-     | docTypeId | 7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
-     | pbLeiId   | 254900SLCV8KI86BHL86                 |
-     | ebLeiId   | 7437001N0TY9UPKCMZ54                |
+      | docTypeId | 7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
+      | pbLeiId   | 254900SLCV8KI86BHL86                 |
+      | ebLeiId   | 7437001N0TY9UPKCMZ54                 |
     Given User is on create new approval group screen
     When User generates unique the group name,organization name,LEI's,org type
       | group name                    | organisation name                     | doc type | LEI's  | org type |
-      | Automation_AG_For_DNAmendment | OSTTRA INDIA SERVICES PRIVATE LIMITED | DN       | OSTTRA | PB       |
+      | Automation_AG_For_DNAmendment | OSTTRA INDIA SERVICES PRIVATE LIMITED | DN       | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
     Then clicks on next
     And user is redirected to update approval group screen
     And User will search for the users to be added and add them
@@ -298,7 +298,6 @@ Feature: Workflow for DN/DF Amendment Documents
     And User will select Enforcement rule for new document for amendment and for termination
       |For new document   |For amendment      |
       |Immediate          |Immediate          |
-    Then User clicks on Next button
     Then User clicks on Auth Scope Tab
     Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family | Product |
@@ -347,7 +346,7 @@ Feature: Workflow for DN/DF Amendment Documents
       | Column Name | value                                 |
       | PB Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
       | EB Name     | Turun Seudun Rengas ja Tarvike Oy     |
-    #Then User waits for some time, refreshes the page
+      | Lifecycle status     |  In-approval     |
     And User validates the document status
       | Lifecycle status |
       | In-approval      |
@@ -358,11 +357,11 @@ Feature: Workflow for DN/DF Amendment Documents
     Given User resets DF document
       | docTypeId | 7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
       | pbLeiId   | 254900SLCV8KI86BHL86                 |
-      | ebLeiId   | 7437001N0TY9UPKCMZ54                |
+      | ebLeiId   | 7437001N0TY9UPKCMZ54                 |
     Given User is on create new approval group screen
     When User generates unique the group name,organization name,LEI's,org type
       | group name                    | organisation name                     | doc type | LEI's  | org type |
-      | Automation_AG_For_DNAmendment | OSTTRA INDIA SERVICES PRIVATE LIMITED | DN       | OSTTRA | PB       |
+      | Automation_AG_For_DNAmendment | OSTTRA INDIA SERVICES PRIVATE LIMITED | DN       | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
     Then clicks on next
     And user is redirected to update approval group screen
     And User will search for the users to be added and add them
@@ -379,7 +378,9 @@ Feature: Workflow for DN/DF Amendment Documents
       | Document Action | approval groups               | Approval Sequence |
       | New Document    | Automation_AG_For_DNAmendment | 1                 |
       | Edit Document   | Automation_AG_For_DNAmendment | 1                 |
-    Then User is on Document Framework Page
+    Then User will click on Submit Button
+    And user will click on Submit button of confirmation pop-up
+    Given User is on Document Framework Page
     And Click on create New Document Framework button
     Then User select acting as
       | Acting As |
@@ -388,7 +389,7 @@ Feature: Workflow for DN/DF Amendment Documents
       | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
       | EB 1           | Turun Seudun Rengas ja Tarvike Oy     |
     Then User clicks on Next button
-    #Then User clicks on Next button
+
     And User Validates the approval Wokflow for DF and actions
     Then User will Drag participants and arrange them in approval sequence correspondence to their document action
       | Participants     | Document_Action         | Approval_sequence |
@@ -404,7 +405,6 @@ Feature: Workflow for DN/DF Amendment Documents
     And User will select Enforcement rule for new document for amendment and for termination
       |For new document   |For amendment      |
       |Immediate          |Immediate          |
-    Then User clicks on Next button
     Then User clicks on Auth Scope Tab
     Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family | Product |
@@ -448,13 +448,17 @@ Feature: Workflow for DN/DF Amendment Documents
     And User clicks on Save As Draft button
     Then User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
-    Then click on Approve button on DN
     Then User is on Document Framework Page Again
     And user will select Column Values on Document Framework screen
       | Column Name | value                                 |
       | PB Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
       | EB Name     | Turun Seudun Rengas ja Tarvike Oy     |
-    #Then User waits for some time, refreshes the page
+      | Lifecycle status     |  In-approval     |
+    Then click on Approve button on DN
+    Then User waits for 5 seconds
+    And user will select Column Values on Document Framework screen
+      | Column Name | value                                 |
+      | Lifecycle status     | Approved     |
     And User validates the document status
       | status   |
       | Approved |
@@ -915,7 +919,7 @@ Feature: Workflow for DN/DF Amendment Documents
       | EB Name     | Enbridge Pipelines (Ozark) L.L.C.     |
     Then User will click on terminate icon and select yes
 
-  @US=DMGS-3690 @TC_01
+  @US=DMGS-3690 @TC_01 @TC_4W_InApproval
   Scenario: 4W Document with Approval Groups when Document is In-Approval
     Given User resets 4Way document
       | docTypeId         | 4dcb345e-4611-4a3c-931f-b5325c3df722 |
@@ -930,7 +934,7 @@ Feature: Workflow for DN/DF Amendment Documents
     Given User is on create new approval group screen
     When User generates unique the group name,organization name,LEI's,org type
       | group name                    | organisation name                     | doc type | LEI's  | org type |
-      | Automation_AG_For_DNAmendment | OSTTRA INDIA SERVICES PRIVATE LIMITED | 4 Way    | OSTTRA | PB       |
+      | Automation_AG_For_DNAmendment | OSTTRA INDIA SERVICES PRIVATE LIMITED | 4 Way    | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
     Then clicks on next
     And user is redirected to update approval group screen
     And User will search for the users to be added and add them
@@ -958,8 +962,13 @@ Feature: Workflow for DN/DF Amendment Documents
       |OSTTRA INDIA SERVICES PRIVATE LIMITED |OSTTRA INDIA SERVICES PRIVATE LIMITED        |CITIC Capital China Partners III, L.P. |CITIC Capital China Partners III, L.P. |
     Then User clicks on Next button
     Then User waits for 2 seconds
-    #And User is able to see approval workflow tab
     Then User will Drag participants and arrange them in approval sequence correspondence to their document action
+      | Participants     | Document_Action        | Approval_sequence |
+      | Prime Broker - 1 | New Document           | 1                 |
+      | Prime Broker - 1 | Edit Approval Workflow | 1                 |
+      | Prime Broker - 1 | Edit Enforcement Rules | 1                 |
+    Then User waits for 5 seconds
+    Then User validates the data in approval Workflow
       | Participants     | Document_Action        | Approval_sequence |
       | Prime Broker - 1 | New Document           | 1                 |
       | Prime Broker - 1 | Edit Approval Workflow | 1                 |
@@ -979,7 +988,6 @@ Feature: Workflow for DN/DF Amendment Documents
       | Years      |
     And User clicks on Add Auth Line
     And User clicks on Next button
-    And User clicks on Limit Scope
     And User will input Calculation Type
       |Calculation Type|
       |DSL|
@@ -1004,6 +1012,7 @@ Feature: Workflow for DN/DF Amendment Documents
     Then User clicks on Next button
     Then User clicks on Preview & Submit tab
     Then User clicks on submit for approval button
+    Then User waits for 5 seconds
     Then User is on Document Page Again
     And user will select Column Values on Document listing screen
       | Column Name                | value                                  |
@@ -1011,7 +1020,7 @@ Feature: Workflow for DN/DF Amendment Documents
       | Client-1 Legal Entity Name | OSTTRA INDIA SERVICES PRIVATE LIMITED  |
       | PB-2 Legal Entity Name     | CITIC Capital China Partners III, L.P. |
       | Client-2 Legal Entity Name | CITIC Capital China Partners III, L.P. |
-    Then User waits for some time, refreshes the page
+      | Document status       |In-approval  |
     And User validates the document status
       |status       |
       |In-approval  |

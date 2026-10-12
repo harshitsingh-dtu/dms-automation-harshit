@@ -24,16 +24,16 @@ public class DMS_1523PageObject extends PageObject {
     @FindBy(xpath="//div[@class='flex align-center justify-center pointer sidebar-icon']//img[@alt='menu-drag-icon']")
     private WebElementFacade navigation_btn;
 
-    @FindBy(xpath ="//div[normalize-space()='Groups & template']")
+    @FindBy(xpath = "//div[@data-testid='menu-category-name' and contains(., 'Groups & template')]")
     private WebElementFacade groupsTemplate_btn;
 
-    @FindBy(xpath="//div[text()='Groups & template']//following::div[text()='Approval Matrix']")
+    @FindBy(xpath = "//a[@data-testid='submenu-link-Approval matrices']")
     private WebElementFacade approvalMatrix_btn;
 
-    @FindBy(xpath = "//div[text()='Groups & template']//following::div[text()='Document Template']")
+    @FindBy(xpath = "//a[@data-testid='submenu-link-Document templates']")
     private WebElementFacade documenttemplate_btn;
 
-    @FindBy(xpath = "//div[text()='Approval matrix']")
+    @FindBy(xpath = "//div[@data-testid='matrix-title']")
     private WebElementFacade approvalMatrix_txt;
 
     @FindBy(xpath = "//div[text()='Document templates']")

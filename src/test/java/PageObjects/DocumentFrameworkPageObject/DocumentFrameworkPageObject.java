@@ -36,7 +36,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade YesButtonDelete;
     @FindBy(xpath = "//button[text()='Yes']")
     private WebElementFacade YesButton;
-    @FindBy(xpath = "//a/div[text()='Document Framework']")
+    @FindBy(xpath = "//a[@data-testid='submenu-link-Document Frameworks']")
     private WebElementFacade Document_Framework_tab;
     @FindBy(xpath = "//button[text()='+ Create new Document Framework']")
     private WebElementFacade Create_New_DF;
@@ -68,7 +68,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade DF_Abbreviation_VersionID;
     @FindBy(xpath = "//table[@class='doc-table']//tbody//tr//td[3]//span")
     private WebElementFacade Life_cycle_status;
-    @FindBy(xpath = "//div[@class='flex align-center justify-center pointer sidebar-icon']")
+    @FindBy(xpath = "//div[contains(@class,'sidebar-icon')] | //div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")
     private WebElementFacade menu_btn;
     @FindBy(xpath = "//*[text()='Associated doc count']")
     private WebElementFacade DF_AssociatedDocCount;
@@ -108,7 +108,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade DNM_MA_ID_DF_Dashboard;
     @FindBy(xpath = "//*[@data-testid='column-label-dnmMaMainId']")
     private WebElementFacade DNM_MAIN_ID_DF_Dashboard;
-    @FindBy(xpath = "//div[normalize-space()='Document']")
+    @FindBy(xpath = "//div[@data-testid='menu-category-name' and normalize-space()='Document']")
     private WebElementFacade document_tab;
     @FindBy(xpath = "//button[text()='Approval Workflow for Document Framework']")
     private WebElementFacade approvalWorkflowForDF_btn;
@@ -1145,19 +1145,46 @@ public void selectApprovalWorkflowPB1ToSeq2() {
 
     public void navigateToDocumentFrameWorkScreen() {
         try {
-            withAction().pause(Duration.ofSeconds(15)).build().perform();
-            menu_btn.waitUntilClickable().click();
-            if (Document_Framework_tab.isVisible()) {
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+
+            boolean isSidebarOpen = false;
+            try {
+                Object openClass = evaluateJavascript("return document.querySelector('.sidebar-wrapper') ? document.querySelector('.sidebar-wrapper').classList.contains('openSidebar') : false;");
+                isSidebarOpen = Boolean.parseBoolean(String.valueOf(openClass));
+            } catch (Exception ignored) {}
+
+            if (!isSidebarOpen) {
+                menu_btn.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible();
+                try {
+                    menu_btn.click();
+                } catch (Exception e) {
+                    evaluateJavascript("arguments[0].click();", menu_btn);
+                }
                 withAction().pause(Duration.ofSeconds(2)).build().perform();
-                Document_Framework_tab.waitUntilClickable().click();
-            } else {
-                document_tab.waitUntilVisible().click();
-                withAction().pause(Duration.ofSeconds(1)).build().perform();
-                Document_Framework_tab.waitUntilClickable().click();
-                withAction().pause(Duration.ofSeconds(3)).build().perform();
             }
+
+            if (!Document_Framework_tab.isCurrentlyVisible()) {
+                try {
+                    document_tab.withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible();
+                    try {
+                        document_tab.click();
+                    } catch (Exception e) {
+                        evaluateJavascript("arguments[0].click();", document_tab);
+                    }
+                    withAction().pause(Duration.ofSeconds(2)).build().perform();
+                } catch (Exception ignored) {}
+            }
+
+            Document_Framework_tab.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible();
+            try {
+                Document_Framework_tab.click();
+            } catch (Exception clickEx) {
+                log.warn("Standard click failed for Document Framework tab, trying JS click: " + clickEx.getMessage());
+                evaluateJavascript("arguments[0].click();", Document_Framework_tab);
+            }
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
         } catch (Exception e) {
-            log.error("Not able to reach the approval group screen -->" + e);
+            log.error("Not able to reach the Document FrameWork page -->" + e);
             Assert.fail();
         }
     }

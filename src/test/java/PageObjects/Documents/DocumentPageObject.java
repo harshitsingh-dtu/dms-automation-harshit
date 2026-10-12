@@ -206,9 +206,9 @@ public class DocumentPageObject extends PageObject {
     private WebElementFacade ShowLatestVersion;
     @FindBy(xpath = "//h4[text()='Limit Scope']/following-sibling::div[contains(@class, 'btn-clear')]")
     private WebElementFacade clear_btn_AdFiler;
-    @FindBy(xpath = "//*[text()='Groups & template']")
+    @FindBy(xpath = "//div[@data-testid='menu-category-name' and normalize-space()='Groups & templates']")
     private WebElementFacade groupAndTemplate_tab;
-    @FindBy(xpath = "//*[text()='Document Template']")
+    @FindBy(xpath = "//a[@data-testid='submenu-link-Document templates']")
     private WebElementFacade document_template_tab;
     @FindBy(xpath = "//span[normalize-space()='Initiator']")
     private WebElementFacade initiatorHeading;
@@ -277,8 +277,17 @@ public class DocumentPageObject extends PageObject {
 
     public void clickDocumentTabAgain() {
         try {
-            document_tab.waitUntilPresent().click();
-            allDocument_tab.waitUntilClickable().click();
+            if (!findAll(By.xpath("//div[contains(.,'Document')]/following-sibling::*[local-name()='svg' and @data-testid='arrow-up']")).isEmpty() ||
+                allDocument_tab.isCurrentlyVisible()) {
+                log.info("Document category already expanded");
+            } else {
+                document_tab.waitUntilClickable().click();
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+            }
+
+            allDocument_tab.waitUntilClickable();
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", allDocument_tab);
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
         } catch (Exception e) {
             log.error("Unable to click document tab-->" + e);
             Assert.fail();

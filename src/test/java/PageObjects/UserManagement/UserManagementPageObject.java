@@ -117,7 +117,7 @@ public class UserManagementPageObject extends PageObject {
     private WebElementFacade noRecordFound_text;
     @FindBy(xpath = "//*[contains(translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'create new user')]")
     private WebElementFacade CreateNewUser;
-    @FindBy(xpath = "//input[@placeholder='Select Role']")
+    @FindBy(xpath = "//input[@placeholder='Select Roles']")
     private WebElementFacade searchRole;
     @FindBy(xpath = "//div[contains(@class, 'enable-switch')]//span[contains(@class, 'MuiTypography')]")
     private WebElementFacade status_text;
@@ -355,7 +355,7 @@ public class UserManagementPageObject extends PageObject {
             // Strategy 3: Input retains typed text AND listbox has no options
             String inputValue = (String) getJavascriptExecutorFacade().executeScript(
                     "var el = document.querySelector('[data-testid=\"role-multiselect\"] input');" +
-                            "if (!el) el = document.querySelector('input[placeholder=\"Select Role\"]');" +
+                            "if (!el) el = document.querySelector('input[placeholder=\"Select Roles\"]');" +
                             "return el ? el.value.trim() : '';"
             );
             boolean listboxHasOptions = (Boolean) getJavascriptExecutorFacade().executeScript(

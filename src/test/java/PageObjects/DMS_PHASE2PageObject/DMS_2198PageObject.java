@@ -39,9 +39,9 @@ public class DMS_2198PageObject extends PageObject {
     @FindBy(xpath = "//input[@placeholder=\"Select Doc type\"]")
     private WebElementFacade selectDocType;
 
-    @FindBy(xpath = "//div[normalize-space()='Document']")
+    @FindBy(xpath = "//div[@data-testid='menu-category-name' and normalize-space()='Document']")
     private WebElementFacade document_tab;
-    @FindBy(xpath = "//*[text()='All documents']")
+    @FindBy(xpath = "//a[@data-testid='submenu-link-All documents']")
     private WebElementFacade allDocument_tab;
     @FindBy(xpath = "//div[contains(@class,'sidebar-icon')]")
     private WebElementFacade menu_btn;
@@ -49,13 +49,13 @@ public class DMS_2198PageObject extends PageObject {
     @FindBy(xpath = "//div[contains(@class,'sidebar-icon')]")
     private WebElementFacade navigation_btn;
 
-    @FindBy(xpath = "//div[text()='Groups & template']")
+    @FindBy(xpath = "//div[@data-testid='menu-category-name' and normalize-space()='Groups & templates']")
     private WebElementFacade groupsAndTemplate;
 
-    @FindBy(xpath = "//div[text()='USP Rider']")
+    @FindBy(xpath = "//a[@data-testid='submenu-link-USP Riders']")
     private WebElementFacade USPRiderTemplate;
 
-    @FindBy(xpath = "//div[text()='Showing all USP Rider']")
+    @FindBy(xpath = "//div[text()='Showing all USP Riders']")
     private WebElementFacade USPRiderTemplate_screen;
 
     @FindBy(xpath = "//button[text()='+ Create New USP Rider']")
@@ -91,10 +91,10 @@ public class DMS_2198PageObject extends PageObject {
     @FindBy(xpath = "//th[text()='Covered PB counterparty/Class of covered PB counterparties']")
     private WebElementFacade firstColumn_text;
 
-    @FindBy(xpath = "//div[text()= 'Search & add fund']")
+    @FindBy(xpath = "//*[@data-testid='fund-drawer-multi-select'] | //div[text()='Search & add funds']")
     private WebElementFacade searchAndAddFund;
 
-    @FindBy(xpath = "//div[text()='Search & add fund']")
+    @FindBy(xpath = "//*[@data-testid='fund-drawer-multi-select'] | //div[text()='Search & add funds']")
     private WebElementFacade searchAndAddFund2;
 
     @FindBy(xpath = "//th[text()='Agreed in writing to (x) oral disclosure of pre-trade mid and basic METs and (y) disclosure for multiple swaps as described in CFTC Rule 23.402(f)']")

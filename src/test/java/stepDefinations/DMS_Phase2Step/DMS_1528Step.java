@@ -116,6 +116,7 @@ public class DMS_1528Step extends PageObject {
     public void user_will_click_on_submit_button_and_redirect_to_document_template_listing_screen() {
         // Fixed: ElementClickInterceptedError - Using JS click
         dms1528PageObject.clickSubmit_btn_JS();
+        dms1528PageObject.getDocumenttemplate_text().withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible();
         Assert.assertTrue(dms1528PageObject.getDocumenttemplate_text().isVisible());
         getJavascriptExecutorFacade().executeScript("window.scrollBy(0, -100)");
     }

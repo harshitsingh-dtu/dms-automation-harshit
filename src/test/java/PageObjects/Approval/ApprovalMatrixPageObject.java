@@ -73,19 +73,19 @@ public class ApprovalMatrixPageObject extends PageObject {
 
     @FindBy(xpath = "//th[6]")
     private WebElementFacade action_col;
-    @FindBy(xpath="//div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    @FindBy(xpath="//div[contains(@class,'sidebar-icon')] | //div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")
     private WebElementFacade navigation_btn;
-    @FindBy(xpath="//div[text()='Approval Matrix']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
+    @FindBy(xpath = "//a[@data-testid='submenu-link-Approval matrices']")
     private WebElementFacade approvalMatrix_btn;
     @FindBy(xpath = "//tr[1]//td[1]")
     private WebElementFacade searchedMatrix;
     @FindBy(xpath = "//div[text()='No Record Found']")
     private WebElementFacade noRecordFound_txt;
-    @FindBy(xpath ="//div[normalize-space()='Groups & template']")
+    @FindBy(xpath = "//div[@data-testid='menu-category-name' and normalize-space()='Groups & templates']")
     private WebElementFacade groupstemplate_btn;
-    @FindBy(xpath = "//div[text()='Update approval matrix']")
+    @FindBy(xpath = "//div[text()='Update approval matrix' or text()='Update approval matrices']")
     private WebElementFacade UpdateApprovalMatrix;
-    @FindBy(xpath = "//*[contains(text(),'Showing all approval matrix')]")
+    @FindBy(xpath = "//*[contains(text(),'Showing all approval matrices')]")
     private WebElementFacade ApprovalMatrixScreen;
     @FindBy(xpath = "//div[contains(text(),'User not present for approval')]")
     private WebElementFacade approvalGroupWarningMessage;
@@ -113,68 +113,57 @@ public class ApprovalMatrixPageObject extends PageObject {
     }
 
     public void navigateToApprovalMatrixListingScreen(){
-        if (create_btn.isPresent() && create_btn.isCurrentlyVisible()) {
-            log.info("Already on Approval Matrix screen (Create button visible).");
-            return;
-        }
-        try {
-            navigation_btn.withTimeoutOf(Duration.ofSeconds(20)).waitUntilVisible().click();
-            groupstemplate_btn.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible().click();
-            approvalMatrix_btn.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible().click();
-            create_btn.withTimeoutOf(Duration.ofSeconds(30)).waitUntilVisible();
-            log.info("Successfully navigated to Approval Matrix screen.");
-        } catch (Exception e) {
-            getDriver().navigate().refresh();
-            try {
-                navigation_btn.withTimeoutOf(Duration.ofSeconds(20)).waitUntilVisible().click();
-                groupstemplate_btn.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible().click();
-                approvalMatrix_btn.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible().click();
-                create_btn.withTimeoutOf(Duration.ofSeconds(30)).waitUntilVisible();
-                log.info("Successfully navigated to Approval Matrix screen after retry.");
-            } catch (Exception retryException) {
-                log.error("Navigation failed after retry. Error: " + retryException.getMessage());
-                Assert.fail("Failed to navigate to Approval Matrix Listing screen: " + retryException.getMessage());
-            }
-        }
+        navigateToApprovalMatrixScreen();
+        create_btn.withTimeoutOf(Duration.ofSeconds(30)).waitUntilVisible();
     }
     public void navigateToApprovalMatrixScreen(){
         try {
+            if (create_btn.isCurrentlyVisible()) {
+                log.info("Already on Approval Matrix screen.");
+                return;
+            }
+
             log.info("Navigating to Approval Matrix screen...");
-            getDriver().navigate().refresh();
-            withAction().pause(Duration.ofSeconds(5)).build().perform();
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
 
-            // Click navigation menu button
-            navigation_btn.withTimeoutOf(Duration.ofSeconds(20)).waitUntilVisible();
+            boolean isSidebarOpen = false;
             try {
-                navigation_btn.click();
-            } catch (Exception e) {
-                ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", navigation_btn);
-            }
+                Object openClass = ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("return document.querySelector('.sidebar-wrapper') ? document.querySelector('.sidebar-wrapper').classList.contains('openSidebar') : false;");
+                isSidebarOpen = Boolean.parseBoolean(String.valueOf(openClass));
+            } catch (Exception ignored) {}
 
-            // Click Groups & Template - sometimes mandatory to expand menu
-            try {
-                groupstemplate_btn.withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible();
+            if (!isSidebarOpen) {
+                navigation_btn.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible();
                 try {
-                    groupstemplate_btn.click();
+                    navigation_btn.click();
                 } catch (Exception e) {
-                    ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", groupstemplate_btn);
+                    ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", navigation_btn);
                 }
-            } catch (Exception e) {
-                log.info("Groups & template menu item not clickable or already expanded: " + e.getMessage());
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
             }
 
-            // Click Approval Matrix button
+            if (!approvalMatrix_btn.isCurrentlyVisible()) {
+                try {
+                    groupstemplate_btn.withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible();
+                    try {
+                        groupstemplate_btn.click();
+                    } catch (Exception e) {
+                        ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", groupstemplate_btn);
+                    }
+                    withAction().pause(Duration.ofSeconds(1)).build().perform();
+                } catch (Exception e) {
+                    log.info("Groups & template menu item not clickable or already expanded: " + e.getMessage());
+                }
+            }
+
             approvalMatrix_btn.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible();
             try {
                 approvalMatrix_btn.click();
             } catch (Exception e) {
                 ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", approvalMatrix_btn);
             }
-            
-            // Wait for page title with a generous timeout
-            log.info("Waiting for Approval Matrix page title...");
-            approvalMatrix_txt.withTimeoutOf(Duration.ofSeconds(20)).waitUntilVisible();
-            
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
+
         } catch (Exception e) {
             log.error("Not able to reach the approval matrix screen -->"+e);
             Assert.fail("Failed to navigate to Approval Matrix screen: " + e.getMessage());

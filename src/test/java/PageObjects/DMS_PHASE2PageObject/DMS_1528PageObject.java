@@ -31,7 +31,7 @@ public class DMS_1528PageObject extends PageObject {
     //Document template screen
     @FindBy(xpath = "//button[text()='+ Create New Template']")
     private WebElementFacade Create_New_Template_Btn;
-    @FindBy(xpath = "//div[text()='Document templates']")
+    @FindBy(xpath = "//div[@data-testid='template-title'] | //*[normalize-space()='Document templates' or contains(text(),'Document templates')] | //p[contains(text(),'Showing all document templates')]")
     private WebElementFacade Documenttemplate_text;
 
     //Create new Document template Screen

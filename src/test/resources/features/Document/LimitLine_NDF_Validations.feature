@@ -95,7 +95,7 @@ Feature: Validate Exclude NDF Clear Trades Checkbox for EDN
       |Client-1 Legal Entity Name    |3G Fund, L.P.       |
       |Document Status               |Draft               |
     Then User deletes the document if it exists
-    Then User validates the toast message
+    Then User validates the pop-up message
       |Document is deleted|
 
   @TC-08 @TC-13 @TC-14
@@ -216,7 +216,7 @@ Feature: Validate Exclude NDF Clear Trades Checkbox for EDN
     Then User clicks on Apply
     And User waits for 3 seconds
     Then User deletes the document if it exists
-    Then User validates the toast message
+    Then User validates the pop-up message
     |Document is deleted|
 
   @TC_09
@@ -289,7 +289,7 @@ Feature: Validate Exclude NDF Clear Trades Checkbox for EDN
     Then User clicks on Apply
     And User waits for 3 seconds
     Then User deletes the document if it exists
-    Then User validates the toast message
+    Then User validates the pop-up message
       |Document is deleted|
 
   @TC_11
@@ -410,5 +410,5 @@ Feature: Validate Exclude NDF Clear Trades Checkbox for EDN
     Then User clicks on Apply
     And User waits for 3 seconds
     Then User deletes the document if it exists
-    Then User validates the toast message
+    Then User validates the pop-up message
       |Document is deleted|

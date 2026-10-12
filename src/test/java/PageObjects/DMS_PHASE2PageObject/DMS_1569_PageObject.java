@@ -245,7 +245,7 @@ public class DMS_1569_PageObject extends PageObject
 
     @FindBy(xpath = "//div[@class='dms-role-list']")
     private WebElementFacade selectedRoles;
-    @FindBy(xpath ="//input[@placeholder='Select Role']")
+    @FindBy(xpath ="//input[@placeholder='Select Roles']")
     private WebElementFacade  roleMapping;
 
 

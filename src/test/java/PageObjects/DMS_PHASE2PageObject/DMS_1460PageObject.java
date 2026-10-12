@@ -74,10 +74,10 @@ public class DMS_1460PageObject extends PageObject {
     @FindBy(xpath="//div[text()='User information']")
     private WebElementFacade user_infoText;
 
-    @FindBy(xpath="//h5[text()='Role mapping']")
+    @FindBy(xpath="//h5[text()='Roles mapping']")
     private WebElementFacade roleMapping_text;
 
-    @FindBy(xpath="//input[@placeholder='Select Role']")
+    @FindBy(xpath="//input[@placeholder='Select Roles']")
     private WebElementFacade selectRole;
 
     @FindBy(xpath="//div[@class='role-list']")

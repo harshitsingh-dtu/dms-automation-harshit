@@ -15,7 +15,7 @@ import java.util.List;
 public class DMS_1549_PageObject extends PageObject {
     @FindBy(xpath = "//div[@role='presentation']")
     private WebElementFacade rolemapping_dropdown_list;
-    @FindBy(xpath ="//input[@placeholder='Select Role']")
+    @FindBy(xpath ="//input[@placeholder='Select Roles']")
     private WebElementFacade  roleMapping;
     @FindBy(xpath = "//div[@class='profile-icon']")
     private WebElementFacade Profileicon;

@@ -23,6 +23,24 @@ public class DocumentResetPageObject extends PageObject {
         return null;
     }
 
+    private void cleanupDocumentById(String documentId) {
+        try {
+            String cleanBatchItemSql = String.format(
+                    "DELETE FROM odc_doc.batch_item WHERE doc_version_id IN (" +
+                            "  SELECT id FROM odc_doc.document_version WHERE document_id::text = '%s'" +
+                            ")",
+                    documentId
+            );
+            dbQuery.executeStoredProcedure(cleanBatchItemSql);
+            log.info("Cleaned up referencing batch_item records for document_id={}", documentId);
+        } catch (Exception e) {
+            log.warn("Pre-cleanup of batch_item for document_id={} skipped or failed: {}", documentId, e.getMessage());
+        }
+
+        String call = String.format("CALL odc_doc.cleanup_document_by_id('%s')", documentId);
+        dbQuery.executeStoredProcedure(call);
+    }
+
 
     // =========================================================
     // DN — CHECK + RESET
@@ -86,8 +104,7 @@ public class DocumentResetPageObject extends PageObject {
         }
 
         log.info("DN document found. document_id={} — deleting...", documentId);
-        String call = String.format("CALL odc_doc.cleanup_document_by_id('%s')", documentId);
-        dbQuery.executeStoredProcedure(call);
+        cleanupDocumentById(documentId);
         log.info("DN document deleted successfully. document_id={}", documentId);
         log.info("=== DN RESET COMPLETE ===");
     }
@@ -148,8 +165,7 @@ public class DocumentResetPageObject extends PageObject {
             for (Map<String, Object> childDn : childDns) {
                 String childDnId = (String) childDn.get("document_id");
                 log.info("DF: Deleting child DN document_id={}", childDnId);
-                String childCall = String.format("CALL odc_doc.cleanup_document_by_id('%s')", childDnId);
-                dbQuery.executeStoredProcedure(childCall);
+                cleanupDocumentById(childDnId);
                 log.info("DF: Child DN deleted. document_id={}", childDnId);
             }
         } else {
@@ -158,8 +174,7 @@ public class DocumentResetPageObject extends PageObject {
 
         // Step 2: Delete DF document
         log.info("DF: Deleting main DF document...");
-        String call = String.format("CALL odc_doc.cleanup_document_by_id('%s')", documentId);
-        dbQuery.executeStoredProcedure(call);
+        cleanupDocumentById(documentId);
         log.info("DF document (and linked child DNs) deleted successfully. document_id={}", documentId);
         log.info("=== DF RESET COMPLETE ===");
     }
@@ -224,8 +239,7 @@ public class DocumentResetPageObject extends PageObject {
         }
 
         log.info("4WAY document found. document_id={} — deleting...", documentId);
-        String call = String.format("CALL odc_doc.cleanup_document_by_id('%s')", documentId);
-        dbQuery.executeStoredProcedure(call);
+        cleanupDocumentById(documentId);
         log.info("4WAY document deleted successfully. document_id={}", documentId);
         log.info("=== 4WAY RESET COMPLETE ===");
     }

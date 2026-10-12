@@ -11,9 +11,9 @@ import java.time.Duration;
 @Slf4j
 @Data
 public class ProductGroupValidationPageObject extends PageObject {
-    @FindBy(xpath = "//*[text()='Groups & template']")
+    @FindBy(xpath = "//div[@data-testid='menu-category-name' and normalize-space()='Groups & templates']")
     private WebElementFacade groupAndTemplate_tab;
-    @FindBy(xpath = "//*[text()='Product Group']")
+    @FindBy(xpath = "//a[@data-testid='submenu-link-Product groups']")
     private WebElementFacade productGroup_tab;
     @FindBy(xpath = "//div[@class='heading' or text()='Product groups']")
     private WebElementFacade productGroup_text;

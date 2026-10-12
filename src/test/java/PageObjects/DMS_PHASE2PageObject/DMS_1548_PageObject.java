@@ -28,7 +28,7 @@ public class DMS_1548_PageObject extends PageObject {
     ApprovalGroupPermissionsPageObject approvalGroupPermissionsPageObject;
     @FindBy(xpath = "//ul[@role='listbox']")
     private WebElementFacade Roles_list_from_role_mapping_dropdown;
-    @FindBy(xpath = "//input[@placeholder='Select Role']")
+    @FindBy(xpath = "//input[@placeholder='Select Roles']")
     private WebElementFacade roleMapping;
     @FindBy(xpath = "//input[@placeholder='Search by product name']")
     private WebElementFacade productGroupSearch_bar;
@@ -67,9 +67,9 @@ public class DMS_1548_PageObject extends PageObject {
     @FindBy(xpath = "//div[@class='flex align-center justify-center pointer sidebar-icon']")
 //Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade navigation_btn;
-    @FindBy(xpath = "//*[text()='Groups & template']")
+    @FindBy(xpath = "//div[@data-testid='menu-category-name' and normalize-space()='Groups & templates']")
     private WebElementFacade groupAndTemplate_tab;
-    @FindBy(xpath = "//div[text()='Currencies Group']")
+    @FindBy(xpath = "//a[@data-testid='submenu-link-Currencies groups']")
     private WebElementFacade Currencies_group_tab;
     @FindBy(xpath = "//button[text()='+ Create New Group']")
     private WebElementFacade Create_new_group_btn;
@@ -99,11 +99,11 @@ public class DMS_1548_PageObject extends PageObject {
     private List<WebElementFacade> org_names_user_Management_listing_screen;
     @FindBy(xpath = "//tr//td[2]")
     private List<WebElementFacade> org_names_organisations_Management_listing_screen;
-    @FindBy(xpath = "//div[text()='Approval Group']")
+    @FindBy(xpath = "//a[@data-testid='submenu-link-Approval groups']")
     private WebElementFacade Approval_group_tab;
-    @FindBy(xpath = "//div[text()='Approval Matrix']")
+    @FindBy(xpath = "//a[@data-testid='submenu-link-Approval matrices']")
     private WebElementFacade Approval_matrix_tab;
-    @FindBy(xpath = "//div[text()='Document Template']")
+    @FindBy(xpath = "//a[@data-testid='submenu-link-Document templates']")
     private WebElementFacade Document_template_tab;
     @FindBy(xpath = "//tbody/tr")
     private List<WebElementFacade> list_of_docs_on_listing_screen;
@@ -161,7 +161,7 @@ public class DMS_1548_PageObject extends PageObject {
     private List<WebElementFacade> org_names_on_Approval_Matrix_listing_screen;
     @FindBy(xpath = "//tr//td[2]")
     private List<WebElementFacade> org_names_on_Document_Template_listing_screen;
-    @FindBy(xpath = "//div[text()='USP Rider Template']")
+    @FindBy(xpath = "//a[@data-testid='submenu-link-USP Riders']")
     private WebElementFacade USP_rider_Template_tab;
     @FindBy(xpath = "//img[@alt='delete-line']")
     private List<WebElementFacade> Product_line_delete_btn;

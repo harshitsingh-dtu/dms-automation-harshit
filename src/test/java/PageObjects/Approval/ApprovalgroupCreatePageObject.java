@@ -34,7 +34,7 @@ import java.util.NoSuchElementException;
 public class ApprovalgroupCreatePageObject extends PageObject {
     Actions act=new Actions(getDriver());
     ConfigFileReader configFileReader=new ConfigFileReader();
-    @FindBy(xpath = "//button[text()='+ Create Approval Group']")
+    @FindBy(xpath = "//button[normalize-space()='+ Create Approval Group']")
     private WebElementFacade createnew_btn;
     @FindBy(xpath = "//button[text()='Next']")
     private WebElementFacade next_btn;
@@ -76,10 +76,18 @@ public class ApprovalgroupCreatePageObject extends PageObject {
     }
 
     public void clickcreatenew_btn(){
-        try {createnew_btn.waitUntilClickable();
-            createnew_btn.click();}
-        catch (NoSuchElementException e){log.error("Create new button not found -->"+e);
-            Assert.fail();}
+        try {
+            createnew_btn.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible();
+            try {
+                createnew_btn.click();
+            } catch (Exception e) {
+                evaluateJavascript("arguments[0].click();", createnew_btn);
+            }
+        }
+        catch (Exception e){
+            log.error("Create new button not found -->"+e);
+            Assert.fail();
+        }
     }
     public void user_fills_the_group_name(DataTable groupname){
         List<Map<String, String>> data = groupname.asMaps(String.class, String.class);

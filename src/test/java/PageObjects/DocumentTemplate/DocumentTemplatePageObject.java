@@ -20,9 +20,9 @@ import java.util.Map;
 public class DocumentTemplatePageObject extends PageObject {
     Actions act=new Actions(getDriver());
 
-    @FindBy(xpath = "//*[text()='Groups & template']")
+    @FindBy(xpath = "//div[@data-testid='menu-category-name' and normalize-space()='Groups & templates']")
     private WebElementFacade groupAndTemplate_tab;
-    @FindBy(xpath = "//*[text()='Document Template']")
+    @FindBy(xpath = "//a[@data-testid='submenu-link-Document templates']")
     private WebElementFacade document_template_tab;
     @FindBy(xpath = "//*[contains(text(),'Document templates')]")
     private WebElementFacade document_template_text;

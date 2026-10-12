@@ -44,7 +44,7 @@ public class Approval_groups_matrix_PageObject extends PageObject {
     @FindBy(xpath = "//div[text()='No Record Found']")
     private WebElementFacade noRecordFound_text;
 
-    @FindBy(xpath = "//div[text()='Approval matrix']")
+    @FindBy(xpath = "//div[@data-testid='matrix-title'] | //*[normalize-space()='Approval matrices']")
     private WebElementFacade approvalMatrix_title;
 
     @FindBy(xpath="//button[text()='+ Create Approval Matrix']")

@@ -33,7 +33,7 @@ public class DMS_1553PageObject extends PageObject {
 ////Roles Section
     @FindBy(xpath = "//div[@class='dms-role-list']")
     private WebElementFacade selectedRoles;
-    @FindBy(xpath ="//input[@placeholder='Select Role']")
+    @FindBy(xpath ="//input[@placeholder='Select Roles']")
     private WebElementFacade  roleMapping_Input;
     @FindBy(xpath = "//button[text()='Yes']")
     private WebElementFacade yesbuttonOnpopup;

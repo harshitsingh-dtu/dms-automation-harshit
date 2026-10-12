@@ -16,7 +16,7 @@ import java.util.WeakHashMap;
 public class DMS_1549_As_a_user_I_should_be_able_to_assign_a_role_to_any_Org_user_on_DocType_levelPageObject extends PageObject {
     @FindBy(xpath = "//div[@role='presentation']")
     private WebElementFacade rolemapping_dropdown_list;
-    @FindBy(xpath ="//input[@placeholder='Select Role']")
+    @FindBy(xpath ="//input[@placeholder='Select Roles']")
     private WebElementFacade  roleMapping;
     @FindBy(xpath = "//div[@class='profile-icon']")
     private WebElementFacade Profileicon;

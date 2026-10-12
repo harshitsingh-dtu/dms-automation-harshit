@@ -24,11 +24,11 @@ import static net.serenitybdd.core.di.SerenityInfrastructure.getEnvironmentVaria
 public class DocumentCountPageObject extends PageObject {
     Actions act=new Actions(getDriver());
 
-    @FindBy(xpath = "//a/div[text()='Document Framework']")
+    @FindBy(xpath = "//a[@data-testid='submenu-link-Document Frameworks']")
     private WebElementFacade Document_Framework_tab;
     @FindBy(xpath = "//button[text()='+ Create new Document Framework']")
     private WebElementFacade Create_New_DF;
-    @FindBy(xpath = "//div/div[text()='Document Framework']")
+    @FindBy(xpath = "//div[@data-testid='restriction-title'] | //*[contains(text(), 'Document Framework')]")
     private WebElementFacade Document_Framework_Page;
     @FindBy(xpath = "//div[text()='Create Document Framework']")
     private WebElementFacade Renaming_on_DF_createScreen;
@@ -51,7 +51,7 @@ public class DocumentCountPageObject extends PageObject {
 
     @FindBy(xpath = "//table[@class='doc-table']//tbody//tr//td[3]//span")
     private WebElementFacade status;
-    @FindBy(xpath = "//div[normalize-space()='Document']")
+    @FindBy(xpath = "//div[@data-testid='menu-category-name' and normalize-space()='Document']")
     private WebElementFacade document_tab;
     @FindBy(xpath = "//button[text()='Approval Workflow for Document Framework']")
     private WebElementFacade approvalWorkflowForDF_btn;

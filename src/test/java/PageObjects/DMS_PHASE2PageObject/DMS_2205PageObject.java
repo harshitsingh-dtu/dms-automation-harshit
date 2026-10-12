@@ -26,7 +26,7 @@ public class DMS_2205PageObject extends PageObject {
     @FindBy(xpath = "//img[@alt='Download']")
     private WebElementFacade downloadIcon_documentScreen;
 
-    @FindBy(xpath = "//th[text()='USP Rider Status']//input")
+    @FindBy(xpath = "//th[@data-testid='doc-table-th-uspStatus']//input")
     private WebElementFacade uspRiderStatus_input;
 
     @FindBy(xpath = "//button[text()='USP rider']")

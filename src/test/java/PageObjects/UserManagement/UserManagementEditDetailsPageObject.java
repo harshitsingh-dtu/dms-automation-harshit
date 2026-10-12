@@ -50,10 +50,10 @@ public class UserManagementEditDetailsPageObject extends PageObject {
     @FindBy(xpath ="//div[@class='enable-switch ']")
     private WebElementFacade  active_btn;
 
-    @FindBy(xpath ="//input[@placeholder='Select Role']")
+    @FindBy(xpath ="//input[@placeholder='Select Roles']")
     private WebElementFacade  roleMapping;
 
-    @FindBy(xpath ="//input[@placeholder='Select Role']")
+    @FindBy(xpath ="//input[@placeholder='Select Roles']")
     private WebElementFacade  roleMapping1;
 
     @FindBy(xpath ="//button[normalize-space()='Cancel']")
@@ -61,7 +61,7 @@ public class UserManagementEditDetailsPageObject extends PageObject {
 
     @FindBy(xpath ="//button[normalize-space()='Submit']")
     private WebElementFacade   submit_btn;
-    @FindBy(xpath ="//input[@placeholder='Select Role']")
+    @FindBy(xpath ="//input[@placeholder='Select Roles']")
     private WebElementFacade   rolemappingDropbox;
     @FindBy(xpath = "//div[@class='lei-org-table-container']//td//button[@class='cross-btn']")
     private WebElementFacade remove_btn;

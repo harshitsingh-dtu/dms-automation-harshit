@@ -21,7 +21,7 @@ import java.util.*;
 @Data
 public class DMS_2204_PageObject extends PageObject
 {
-    @FindBy(xpath = "//div[text()='USP Rider']")
+    @FindBy(xpath = "//a[@data-testid='submenu-link-USP Riders']")
     private WebElementFacade USP_rider_Template_tab;
     @FindBy(xpath = "//div[@class='usp-title']")
     private WebElementFacade usp_title;

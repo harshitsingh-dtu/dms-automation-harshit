@@ -57,9 +57,9 @@ public class ProductGroupCreatePageObject extends PageObject {
     private WebElementFacade alert_popUp;
     @FindBy(xpath="//div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")//Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade navigation_btn;
-    @FindBy(xpath ="//div[normalize-space()='Groups & template']")
+    @FindBy(xpath ="//div[@data-testid='menu-category-name' and normalize-space()='Groups & templates']")
     private WebElementFacade groupstemplate_btn;
-    @FindBy(xpath ="//div[text()='Product Group']")//div[text()='Currencies Group']
+    @FindBy(xpath ="//a[@data-testid='submenu-link-Product groups']")//div[text()='Currencies Group']
     private WebElementFacade ProductGrp_Btn;
     @FindBy(xpath = "//button[@class='button' and @data-testid='delete-button']//img[@alt='delete-line']")
     private WebElementFacade ProductLine_Delete_Btn;

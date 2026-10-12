@@ -84,7 +84,7 @@ public class DMS_2201PageObject extends PageObject {
     @FindBy(xpath="//label[@class='clause_checkbox']")
     private WebElementFacade wordClause_checkbox;
 
-    @FindBy(xpath="//div[@class='custom-multi-lebel-select-container fund-select cs-single']")
+    @FindBy(xpath="//*[@data-testid='fund-drawer-multi-select'] | //div[text()='Search & add funds']")
     private WebElementFacade searchAndAddFund;
 
     @FindBy(xpath = "//button[text()='Add']")

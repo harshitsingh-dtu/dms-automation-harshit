@@ -33,7 +33,7 @@ public class Bulk_Edit_Document_Doc_type_DN_PageObject extends PageObject
     private WebElementFacade bulk_action_Reject_btn;
     @FindBy(xpath = "//li[text()='Terminate']")
     private WebElementFacade bulk_action_Terminate_btn;
-    @FindBy(xpath = "//input[@placeholder='Select Role']")
+    @FindBy(xpath = "//input[@placeholder='Select Roles']")
     private WebElementFacade search_role_input;
     @FindBy(xpath = "//*[@data-testid='CheckBoxIcon']")
     private WebElementFacade searched_Result_checkbox;
@@ -47,7 +47,7 @@ public class Bulk_Edit_Document_Doc_type_DN_PageObject extends PageObject
     private WebElementFacade Confirmation_alert_popup_yes_btn;
     @FindBy(xpath = "//div[@class='dms-role-list']")
     private WebElementFacade selectedRoles;
-    @FindBy(xpath ="//input[@placeholder='Select Role']")
+    @FindBy(xpath ="//input[@placeholder='Select Roles']")
     private WebElementFacade  roleMapping;
     @FindBy(xpath = "//button[text()='Submit']")
     private WebElementFacade Submit_btn;

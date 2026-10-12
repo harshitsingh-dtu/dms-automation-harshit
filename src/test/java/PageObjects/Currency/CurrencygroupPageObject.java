@@ -33,9 +33,9 @@ public class CurrencygroupPageObject extends PageObject {
 //Rule-2: Go to every page in an app. & identify all elements using @findBy, @findBys & @findAll annotations & store them in specific java class in POM
     private WebElementFacade navigation_btn;
 
-    @FindBy(xpath = "//div[text()='Currencies Group']")//div[text()='Currencies Group']
+    @FindBy(xpath = "//a[@data-testid='submenu-link-Currencies groups']")
     private WebElementFacade currencygrp_btn;//button[text()='Currencies groups']
-    @FindBy(xpath = "//div[normalize-space()='Groups & template']")
+    @FindBy(xpath = "//div[@data-testid='menu-category-name' and normalize-space()='Groups & templates']")
     private WebElementFacade groupstemplate_btn;
 
     @FindBy(xpath = "//div[@class='content-header']//p")

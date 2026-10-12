@@ -48,7 +48,7 @@ public class DMS_1767PageObject extends PageObject {
     @FindBy(xpath="//button[text()='Request to create new document']")
     private WebElementFacade requestDocumentCreation_btn;
 
-    @FindBy(xpath = "//input[@placeholder='Select Role']")
+    @FindBy(xpath = "//input[@placeholder='Select Roles']")
     private WebElementFacade roleMapping;
 
     @FindBy(xpath = "//div[@role='dialog']")

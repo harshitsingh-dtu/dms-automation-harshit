@@ -23,10 +23,10 @@ public class DMS_1491PageObject extends PageObject {
     @FindBy(xpath="//div[@class='flex align-center justify-center pointer sidebar-icon']")
     private WebElementFacade navigation_btn;
 
-    @FindBy(xpath ="//div[normalize-space()='Groups & template']")
+    @FindBy(xpath ="//div[@data-testid='menu-category-name' and normalize-space()='Groups & templates']")
     private WebElementFacade groupsTemplate_btn;
 
-    @FindBy(xpath="//div[text()='Approval Group']")
+    @FindBy(xpath="//a[@data-testid='submenu-link-Approval groups']")
     private WebElementFacade approvalGroup_btn;
 
     @FindBy(xpath="//div[text()='Approval groups']")

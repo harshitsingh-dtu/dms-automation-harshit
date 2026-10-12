@@ -90,7 +90,7 @@ public class DMS_2026PageObject extends PageObject {
     @FindBy(xpath = "//button[text()='Edit']")
     private WebElementFacade editButton;
 
-    @FindBy(xpath = "//div[text()='Search & add fund']")
+    @FindBy(xpath = "//*[@data-testid='fund-drawer-multi-select'] | //div[text()='Search & add funds']")
     private WebElementFacade search_addFund;
 
     @FindBy(xpath = "//div[@role='listbox']")
