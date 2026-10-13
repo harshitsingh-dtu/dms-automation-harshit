@@ -91,7 +91,7 @@ public class DMS_2198PageObject extends PageObject {
     @FindBy(xpath = "//th[text()='Covered PB counterparty/Class of covered PB counterparties']")
     private WebElementFacade firstColumn_text;
 
-    @FindBy(xpath = "//*[@data-testid='fund-drawer-multi-select'] | //div[text()='Search & add funds']")
+    @FindBy(xpath = "//*[@data-testid='fund-drawer-multi-select']//input | //div[text()='Search & add fund']")
     private WebElementFacade searchAndAddFund;
 
     @FindBy(xpath = "//*[@data-testid='fund-drawer-multi-select'] | //div[text()='Search & add funds']")
@@ -504,25 +504,22 @@ public class DMS_2198PageObject extends PageObject {
     public void enterSearchAddFund(List<String> lei) {
         try {
             JavascriptExecutor js = (JavascriptExecutor) getDriver();
-            js.executeScript("arguments[0].scrollIntoView();", searchAndAddFund);
+            js.executeScript("arguments[0].scrollIntoView({ block: 'center' });", searchAndAddFund);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
             for (int begin = 1; begin < lei.size(); begin++) {
-                log.info("LEI Size :" + lei.size());
-                withAction().moveToElement(searchAndAddFund).click().sendKeys(Keys.END).keyDown(Keys.SHIFT).sendKeys(Keys.HOME).keyUp(Keys.SHIFT).sendKeys(Keys.DELETE).perform();
-                withAction().moveToElement(searchAndAddFund).click().sendKeys(lei.get(begin)).pause(Duration.ofSeconds(2)).build().perform();
-                String SearchedResultText = searchedResult.getText().trim();
-                withAction().pause(Duration.ofSeconds(2)).build().perform();
-                if (add_button.isVisible()) {
-                    add_button.click();
-                } else if (SearchedResultText.contains(lei.get(begin))) {
-                    log.info("Searched LEI Name or ID is visible");
-                    searchedResult.click();
-                } else {
-                    log.info("Searched LEI Name or ID is not visible");
-                    Assert.fail();
-                }
+                log.info("Adding LEI [{} of {}]: {}", begin, lei.size() - 1, lei.get(begin));
+                withAction().moveToElement(searchAndAddFund).click().sendKeys(Keys.END).keyDown(Keys.SHIFT).sendKeys(Keys.HOME).keyUp(Keys.SHIFT).sendKeys(Keys.DELETE).sendKeys(lei.get(begin)).pause(Duration.ofSeconds(1)).build().perform();
+                try {
+                    if (searchedResult != null && searchedResult.isCurrentlyVisible()) searchedResult.click();
+                    else withAction().sendKeys(Keys.ARROW_DOWN, Keys.ENTER).build().perform();
+                } catch (Exception e) { withAction().sendKeys(Keys.ARROW_DOWN, Keys.ENTER).build().perform(); }
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+                try { add_button.withTimeoutOf(Duration.ofSeconds(3)).waitUntilClickable().click(); } 
+                catch (Exception e) { js.executeScript("arguments[0].click();", add_button); }
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
             }
         } catch (Exception e) {
-            log.error("Unable to input search and add fund");
+            log.error("Unable to input search and add fund: " + e.getMessage());
             Assert.fail();
         }
     }

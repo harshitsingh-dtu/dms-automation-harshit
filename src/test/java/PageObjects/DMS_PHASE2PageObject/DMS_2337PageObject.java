@@ -10,6 +10,7 @@ import net.serenitybdd.core.pages.WebElementFacade;
 import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
@@ -26,7 +27,7 @@ public class DMS_2337PageObject extends PageObject
 
     @FindBy(xpath = "(//input[@placeholder=\"Search\"])[2]")
     private WebElementFacade inputDocumentversionID;
-    @FindBy(xpath = "//*[@id=\"scroll-container\"]/div/div/div/table/tbody/tr/td[3]")
+    @FindBy(xpath = "//tr[.//a[contains(.,'New Update')] or td[contains(.,'New Update')]]//td[3]")
     private WebElementFacade documentversionID;
     @FindBy(xpath = "//button[text()='Close']")
     private WebElementFacade closebutton;
@@ -57,15 +58,15 @@ public class DMS_2337PageObject extends PageObject
     private WebElementFacade impacted_doc_screen_doc_ID_column;
     @FindBy(xpath = "//div[@class='impacted-subheading']//following::th[text()='Version ID']")
     private WebElementFacade impacted_doc_screen_doc_Version_ID_column;
-    @FindBy(xpath = "//div[@class='impacted-subheading']//following::th[text()='Doc Type']")
+    @FindBy(xpath = "//div[@class='impacted-subheading']//following::th[text()='Doc type']")
     private WebElementFacade impacted_doc_screen_doc_type_column;
-    @FindBy(xpath = "//div[@class='impacted-subheading']//following::th[text()='USP Template ID']")
+    @FindBy(xpath = "//div[@class='impacted-subheading']//following::th[text()='USP template ID']")
     private WebElementFacade impacted_doc_screen_USP_template_ID_column;
-    @FindBy(xpath = "//div[@class='impacted-subheading']//following::th[text()='USP Update Status']")
+    @FindBy(xpath = "//div[@class='impacted-subheading']//following::th[text()='USP update status']")
     private WebElementFacade impacted_doc_screen_USP_Update_Status_column;
-    @FindBy(xpath = "//div[@class='impacted-subheading']//following::th[text()='Last Updated On']")
+    @FindBy(xpath = "//div[@class='impacted-subheading']//following::th[text()='Last updated on']")
     private WebElementFacade impacted_doc_screen_Last_Updated_On_column;
-    @FindBy(xpath = "//div[@class='impacted-subheading']//following::th[text()='Doc Status']")
+    @FindBy(xpath = "//div[@class='impacted-subheading']//following::th[text()='Doc status']")
     private WebElementFacade impacted_doc_screen_doc_status_column;
 
     @FindBy(xpath = "//div[@class='impacted-subheading']//following::button[text()='Close']")
@@ -471,15 +472,48 @@ public class DMS_2337PageObject extends PageObject
     }
 
     public void getverisonID() {
-        String versionID = documentversionID.getText().trim();
-        closebutton.click();
-        withAction().pause(Duration.ofSeconds(10)).build().perform();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        try {
+            if (impacted_doc_screen_search_box.isCurrentlyVisible()) {
+                impacted_doc_screen_search_box.click();
+                impacted_doc_screen_search_box.clear();
+                impacted_doc_screen_search_box.sendKeys("4W-");
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+            }
+            try {
+                WebElement uspStatusDropdown = getDriver().findElement(By.xpath("//input[@placeholder='Select USP status']"));
+                if (uspStatusDropdown.isDisplayed()) {
+                    uspStatusDropdown.click();
+                    withAction().pause(Duration.ofMillis(500)).build().perform();
+                    WebElement newUpdateOption = getDriver().findElement(By.xpath("//span[normalize-space()='New Update'] | //li[contains(.,'New Update')]"));
+                    newUpdateOption.click();
+                    withAction().pause(Duration.ofSeconds(1)).build().perform();
+                }
+            } catch (Exception ignored) {}
+        } catch (Exception e) {
+            log.warn("Could not filter on impacted documents screen: " + e.getMessage());
+        }
+
+        String versionID = null;
+        for (int i = 0; i < list_USP_update_status_impacted_document_screen.size(); i++) {
+            if (list_USP_update_status_impacted_document_screen.get(i).getText().trim().contains("New Update")) {
+                versionID = list_doc_version_IDs_impacted_document_screen.get(i).getText().trim();
+                break;
+            }
+        }
+        if (versionID == null) versionID = !list_doc_version_IDs_impacted_document_screen.isEmpty() ? list_doc_version_IDs_impacted_document_screen.get(0).getText().trim() : documentversionID.getText().trim();
+
+        closebutton.waitUntilClickable().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         documentPageObject.clickMenuButton();
         documentPageObject.clickDocumentTab();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        documentPageObject.unselectShowOnlyLatestVersion();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        inputDocumentversionID.waitUntilVisible().click();
+        inputDocumentversionID.sendKeys(versionID);
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        withAction().moveToElement(inputDocumentversionID).click().sendKeys(versionID).build().perform();
-        withAction().pause(Duration.ofSeconds(4)).build().perform();
-        documentPageObject.getDocumentedit_btn().click();
-        withAction().pause(Duration.ofSeconds(7)).build().perform();
+        documentPageObject.getDocumentedit_btn().waitUntilVisible().waitUntilClickable().click();
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
 }

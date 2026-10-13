@@ -195,7 +195,12 @@ public class DocumentSingleEditPageObject extends PageObject {
 
     public void select_Actingas(List<String> actingas) {
         try {
-            withAction().moveToElement(actingAs_input).click().pause(Duration.ofSeconds(2)).sendKeys(actingas.get(1), Keys.ENTER).pause(Duration.ofSeconds(2)).build().perform();
+            actingAs_input.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible();
+            withAction().moveToElement(actingAs_input).click().pause(Duration.ofSeconds(1)).sendKeys(actingas.get(1), Keys.ARROW_DOWN, Keys.ENTER).pause(Duration.ofSeconds(1)).build().perform();
+            try {
+                List<WebElement> options = getDriver().findElements(By.xpath("//div[contains(@class,'-option') or contains(@class,'select__option')]"));
+                if (!options.isEmpty() && options.get(0).isDisplayed()) options.get(0).click();
+            } catch (Exception ignored) {}
         } catch (Exception e) {
             log.error("Unable to select Acting As" + e);
             Assert.fail();

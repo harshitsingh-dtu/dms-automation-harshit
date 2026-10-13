@@ -232,7 +232,78 @@ Feature: Validation of USP rider creation
 
   @TC-2596 @TC-2594 @TC-5912
   Scenario:Verify USP rider update functionality - Enforced Document
-    Given Click on USP rider template tab under Groups & Template tab
+    Given User resets 4Way document
+      | docTypeId         | 4dcb345e-4611-4a3c-931f-b5325c3df722 |
+      | pb1LeiId          | 254900SLCV8KI86BHL86                 |
+      | pb1OrgTypeKey     | 1                                    |
+      | pb2LeiId          | 6SHGI4ZSSLCXXQSBB395                 |
+      | pb2OrgTypeKey     | 1                                    |
+      | client1LeiId      | 6SHGI4ZSSLCXXQSBB395                 |
+      | client1OrgTypeKey | 3                                    |
+      | client2LeiId      | 8156005B759FA9AD8345                 |
+      | client2OrgTypeKey | 3                                    |
+    Then User clears all listing column filters
+    Then User clicks on Create New Document
+    Then User select document type,acting as
+      | Document Type   | Acting As |
+      | 4 Way            | PB        |
+    And User select the LEIs
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
+      |Client-1 Legal Entity Name    |CITIGROUP INC.       |
+      |PB-2 Legal Entity Name        |CITIGROUP INC.         |
+      |Client-2 Legal Entity Name    |BONETTI GIORDANO          |
+    Then User clicks on Next button
+    Then User waits for 5 seconds
+    Then User clicks on Next button
+    And User will select Enforcement rule for new document for amendment and for termination
+      |For new document   |For amendment      |
+      |Immediate          |Immediate          |
+    Then User clicks on Auth Scope Tab
+    Then User Add Asset Class, Product Family, Product to the Auth Scope
+      | Asset Class | Product Family | Product |
+      | FX          | Cash           | Spot    |
+    And Click on + Add currencies
+    And User will search for the currency and select them
+      |currency list|
+      |AED|
+    And User will submit the changes
+    Then User will select tenor in Auth Tenor
+      | Auth Tenor         |
+      | Calendar Days      |
+    Then User will input Auth Tenor value
+      | Auth Value |
+      | 100        |
+    And User clicks on Add Auth Line
+    And User clicks on Limit Scope
+    And User will input Calculation Type
+      | Calculation Type |
+      | DSL              |
+    And User will input Limit Value
+      | Limit Value     |
+      | 4444 |
+    And User will input Netting Type
+      | Netting Type |
+      | Greater L/S  |
+    Then User will input Product family
+      | Product Family |
+      | Exotic Options |
+    Then User will input Delta
+      | Delta |
+      | Yes   |
+    Then User enter Bullion Trades in Limit Scope
+      | Exclude Metals |
+    Then User will input Exclude CLS from calculation
+      | Exclude CLS |
+      | Yes         |
+    Then User clicks on Add Limit button
+    Then User clicks on Next button
+    Then User tick the USP Rider checkbox
+    Then User selects the USP Rider and enter the date
+    Then User Final Preview & Submit the Document
+    Then User checks if Legal Name changes pop-up appears ignore it
+    Then User waits for 3 seconds
+    Then User is on the all document screen
+    Then Click on USP rider template tab under Groups & Template tab
     Then Select doc type on USP listing screen
     |filters|
     |4 Way|
@@ -245,7 +316,7 @@ Feature: Validation of USP rider creation
     And Select Document version ID & apply filter on document listing screen
     And User select Acting as in the edit pop up screen
       | acting as |
-      | citigroup |
+      | Osttra India Services Private Limited |
     And User select Action type in the edit pop up screen
       |action type|
       |Edit document|
@@ -260,13 +331,19 @@ Feature: Validation of USP rider creation
       | Document Type  |
       | PB-1 Legal Entity Name  |
       | Client-1 Legal Entity Name   |
+      | PB-2 Legal Entity Name  |
+      | Client-2 Legal Entity Name   |
     And user will select Column Values on Document listing screen
       |Column Name            |value                                  |
       |Document Type          |4 Way                                  |
-      |PB-1 Legal Entity Name |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
-      |Client-1 Legal Entity Name |CITIGROUP INC.                     |
-      |Document Status               |Draft                           |
-
+      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
+      |Client-1 Legal Entity Name    |CITIGROUP INC.       |
+      |PB-2 Legal Entity Name        |CITIGROUP INC.       |
+      |Client-2 Legal Entity Name    |BONETTI GIORDANO     |
+      |Document Status               |Draft                |
+    And User deletes the document if it exists
+    Then User validates the pop-up message
+    |Document is deleted|
 
   @TC-2591
   Scenario:Verify USP rider update functionality

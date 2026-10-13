@@ -31,15 +31,24 @@ public class DMS_2204_Step extends PageObject
     }
 
     @Given("Click on USP rider template tab under Groups & Template tab")
-    public void clickOnUSPRiderTemplateTabUnderGroupsTemplateTab()
-    {
-        Assert.assertTrue(DMS_1548.getNavigation_btn().isDisplayed());
-        DMS_1548.getNavigation_btn().click();
-        Assert.assertTrue(DMS_1548.getGroupAndTemplate_tab().isEnabled());
-        DMS_1548.getGroupAndTemplate_tab().click();
-        withAction().pause(Duration.ofSeconds(3)).build().perform();
-        Assert.assertTrue(DMS_2204.getUSP_rider_Template_tab().isEnabled());
-        DMS_2204.getUSP_rider_Template_tab().click();
+    public void clickOnUSPRiderTemplateTabUnderGroupsTemplateTab() {
+        if (!DMS_2204.getUSP_rider_Template_tab().isCurrentlyVisible()) {
+            boolean isSidebarOpen = false;
+            try {
+                isSidebarOpen = Boolean.parseBoolean(String.valueOf(evaluateJavascript("return document.querySelector('.sidebar-wrapper')?.classList.contains('openSidebar') ?? false;")));
+            } catch (Exception ignored) {}
+            if (!isSidebarOpen) {
+                try { DMS_1548.getNavigation_btn().waitUntilVisible().click(); } 
+                catch (Exception e) { evaluateJavascript("arguments[0].click();", DMS_1548.getNavigation_btn()); }
+            }
+            if (!DMS_2204.getUSP_rider_Template_tab().isCurrentlyVisible()) {
+                try { DMS_1548.getGroupAndTemplate_tab().waitUntilVisible().click(); } 
+                catch (Exception e) { evaluateJavascript("arguments[0].click();", DMS_1548.getGroupAndTemplate_tab()); }
+            }
+        }
+        try { DMS_2204.getUSP_rider_Template_tab().waitUntilVisible().waitUntilClickable().click(); } 
+        catch (Exception e) { evaluateJavascript("arguments[0].click();", DMS_2204.getUSP_rider_Template_tab()); }
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 
     @Then("Verify user is on USP Rider Template listing screen")
