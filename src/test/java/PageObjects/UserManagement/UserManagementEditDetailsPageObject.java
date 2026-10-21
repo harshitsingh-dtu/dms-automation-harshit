@@ -433,6 +433,88 @@ public class UserManagementEditDetailsPageObject extends PageObject {
             Assert.fail();
         }
     }
+    public void removeLeiMappingIfExists(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        Map<String, String> row = data.get(0);
+        String orgLei = row.get("Org LEI").trim();
+        String docType = row.get("Doc Type").trim();
+        String orgType = row.get("Org type").trim();
+        log.info("Pre-condition: Checking for existing mapping to remove - LEI=[{}], Doc=[{}], Org=[{}]", orgLei, docType, orgType);
+        boolean mappingWasDeletedAndSubmitted = false;
+        try {
+            WebElementFacade specificSearchLEI = find(By.xpath("//div[contains(@class, 'search-filters-container')]//input[@placeholder='Search by LEI name']"));
+            WebElementFacade specificSearchDocType = find(By.xpath("//div[contains(@class, 'search-filters-container')]//div[@data-testid='doc-type-select']//input"));
+            WebElementFacade specificSearchOrgType = find(By.xpath("//div[contains(@class, 'search-filters-container')]//div[@data-testid='org-type-select']//input"));
+            // --- LEI FIELD INTERACTION ---
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", specificSearchLEI);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            try { specificSearchLEI.waitUntilClickable().click(); }
+            catch (Exception e) { getJavascriptExecutorFacade().executeScript("arguments[0].click();", specificSearchLEI); }
+            specificSearchLEI.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            specificSearchLEI.sendKeys(orgLei);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            // --- DOC TYPE FIELD INTERACTION ---
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", specificSearchDocType);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            try { specificSearchDocType.waitUntilClickable().click(); }
+            catch (Exception e) { getJavascriptExecutorFacade().executeScript("arguments[0].click();", specificSearchDocType); }
+            specificSearchDocType.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            specificSearchDocType.sendKeys(docType);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            specificSearchDocType.sendKeys(Keys.ARROW_DOWN, Keys.RETURN);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            // --- ORG TYPE FIELD INTERACTION ---
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", specificSearchOrgType);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            try { specificSearchOrgType.waitUntilClickable().click(); }
+            catch (Exception e) { getJavascriptExecutorFacade().executeScript("arguments[0].click();", specificSearchOrgType); }
+            specificSearchOrgType.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            specificSearchOrgType.sendKeys(orgType);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            specificSearchOrgType.sendKeys(Keys.ARROW_DOWN, Keys.RETURN);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            // --- DELETION LOGIC ---
+            if (remove_btn.isCurrentlyVisible()) {
+                log.info("Mapping found. Deleting and submitting...");
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", remove_btn);
+
+                confirmation_YES_btn.withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible().click();
+                withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+                clickSubmit_btn();
+                mappingWasDeletedAndSubmitted = true;
+                log.info("Existing mapping successfully deleted and saved.");
+                // If needed, reopen the modal for next steps here:
+                // editDetails_btn_listing.waitUntilClickable().click();
+                // withAction().pause(Duration.ofSeconds(3)).build().perform();
+            } else {
+                log.info("Mapping not found. No cleanup needed.");
+            }
+
+        } catch (Exception e) {
+            log.error("Failed during pre-condition mapping check: " + e.getMessage());
+        } finally {
+            if (!mappingWasDeletedAndSubmitted) {
+                try {
+                    WebElementFacade specificSearchLEI = find(By.xpath("//div[contains(@class, 'search-filters-container')]//input[@placeholder='Search by LEI name']"));
+                    specificSearchLEI.click();
+                    specificSearchLEI.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+
+                    List<WebElementFacade> clearIcons = findAll(By.xpath("//div[contains(@class, 'search-filters-container')]//button[@title='Clear' or @aria-label='Clear'] | //div[contains(@class, 'search-filters-container')]//*[local-name()='svg' and (@data-testid='CloseIcon' or @class='close')]"));
+                    for (WebElementFacade icon : clearIcons) {
+                        if (icon.isCurrentlyVisible()) {
+                            getJavascriptExecutorFacade().executeScript("arguments[0].click();", icon);
+                            withAction().pause(Duration.ofMillis(500)).build().perform();
+                        }
+                    }
+                } catch (Exception ignored) { }
+            }
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+        }
+    }
 
     public void setSearch_addedOrgType(DataTable orgtype) {
         List<Map<String, String>> data = orgtype.asMaps(String.class, String.class);
@@ -741,6 +823,36 @@ public class UserManagementEditDetailsPageObject extends PageObject {
                 log.error("Failed during action: '{}' for org '{}'. Exact Error: {}", currentAction, orgName, e.getMessage());
                 org.junit.Assert.fail("Failed during: " + currentAction + " | Org: " + orgName);
             }
+        }
+    }
+    /**
+     * Smart Precondition Method: Attempts to add a mapping.
+     * If it already exists (alert popup appears), it safely skips the submit button.
+     * If it is new, it clicks submit to save the baseline data.
+     */
+    public void ensureUserMappingExists(io.cucumber.datatable.DataTable table) {
+        log.info("Ensuring User Mapping exists for precondition...");
+        // 1. Fill the dropdowns using your existing methods
+        doctype(table);
+        searchLEI(table);
+        searchOrgType(table);
+        // 2. Click Add Button
+        add_btn();
+        // 3. Smart Check: Did the 'Mapping already exists' warning appear?
+        boolean alreadyExists = false;
+        try {
+            // Wait briefly to see if the duplicate mapping alert pops up
+            if (getAlert_popup().withTimeoutOf(Duration.ofSeconds(3)).isCurrentlyVisible()) {
+                alreadyExists = true;
+                log.info("Precondition met: Mapping ALREADY EXISTS. Skipping final submit.");
+            }
+        } catch (Exception ignored) {
+            // No alert appeared, meaning the mapping is new and was added to the grid
+        }
+        if (!alreadyExists) {
+            log.info("Mapping did not exist. Added successfully to grid. Submitting changes to backend...");
+            clickSubmit_btn();
+            withAction().pause(Duration.ofSeconds(4)).build().perform();
         }
     }
 

@@ -63,6 +63,10 @@ Feature: User Story DMGS-8977 - Allowed Currencies & Authorization Scope Verific
 
   @ApprovedDF
   Scenario: Creating Approved DF for EDN - with Bullion Only
+    Given User resets DF document
+      | docTypeId | 7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
+      | pbLeiId   | 549300GXSVRXIMB3OR62                 |
+      | ebLeiId   | 254900SLCV8KI86BHL86                 |
     Given User is on Document Framework Page
     And Click on create New Document Framework button
     And validate the document type value as DN

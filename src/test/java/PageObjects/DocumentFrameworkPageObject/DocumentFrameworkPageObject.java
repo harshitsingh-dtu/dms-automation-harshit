@@ -230,7 +230,8 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade MSDA_text;
     @FindBy(xpath = "//input[@data-testid='documentation-date-range-input-maIsda']")
     private WebElementFacade MSDA_date_input;
-    @FindBy(xpath = "(//div[@class='react-datepicker__week'])[1]")
+    // Targets the FIRST available, unselected, valid day inside the open React DatePicker pop-up
+    @FindBy(xpath = "(//div[contains(@class,'react-datepicker__day') and @role='option' and not(contains(@class,'outside-month')) and not(contains(@class,'selected'))])[1]")
     private WebElementFacade date_selection;
     @FindBy(xpath = "//div[text()='Master Agreement Give-Up']")
     private WebElementFacade MasterGiveUp_text;
@@ -244,7 +245,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade EMTA_date_input;
     @FindBy(xpath = "//div[contains(normalize-space(), 'EMTA')]/parent::*//*[@data-testid='CloseIcon']")
     private WebElementFacade DeselectIcon;
-    @FindBy(xpath = "//input[@placeholder='Select Date']")
+    @FindBy(xpath = "//input[@value='Select Date' or @placeholder='Select Date']")
     private WebElementFacade selectDatetext;
     @FindBy(xpath = "//div[@role='alert']")
     private WebElementFacade toastMessage_alert;
@@ -343,9 +344,9 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade contactSupportTitle;
     @FindBy(xpath = "//h3[text()='Need help?']")
     private WebElementFacade needHelpTitle;
-    @FindBy(xpath = "//*[text()='Your message has been sent!']")
+    @FindBy(xpath = "//h3[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'your message has been sent')]")
     private WebElementFacade successMessageTitle;
-    @FindBy(xpath = "//*[contains(text(), 'Thank you for contacting support')]")
+    @FindBy(xpath = "//p[contains(normalize-space(.), 'Thank you for contacting support')]")
     private WebElementFacade successMessageBody;
     @FindBy(xpath = "//button[contains(., 'Ask another question')]")
     private WebElementFacade askAnotherQuestionButton;

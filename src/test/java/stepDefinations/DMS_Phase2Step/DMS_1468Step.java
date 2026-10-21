@@ -122,6 +122,11 @@ dms_1468PageObject.search_for_lei_id_or_name_that_does_not_belong_to_doc_type_se
     public void searchForRandomLEIOnOrganisationUpdateScreen() {
         dms_1468PageObject.search_random_LEIid();
     }
+    @And("^Search for specific LEI on organisation update screen$")
+    public void searchForSpecificLEIOnOrganisation(List<String> leiList) {
+        // leiList.get(0) extracts the first row from your data table
+        dms_1468PageObject.search_specific_LEIid(leiList.get(0).trim());
+    }
 
 //    @And("Change the Status for an Org")
 //    public void clickOnOrgTypeStatusForIndividualLEIToLite(List<String > list) {
@@ -167,6 +172,11 @@ dms_1468PageObject.search_for_lei_id_or_name_that_does_not_belong_to_doc_type_se
 //        dms_1468PageObject.getConfirmation_yes_btn().isVisible();
         dms_1468PageObject.getConfirmation_no_btn().isVisible();
         dms_1468PageObject.getConfirmation_no_btn().click();
+    }
+
+    @And("User ensures the baseline status for the following Orgs is {word}")
+    public void userEnsuresTheBaselineStatusForTheFollowingOrgsIs(String targetState, io.cucumber.datatable.DataTable table) {
+        dms_1468PageObject.setupBaselineDataState(table, targetState);
     }
 
     @And("Validate successful update message")

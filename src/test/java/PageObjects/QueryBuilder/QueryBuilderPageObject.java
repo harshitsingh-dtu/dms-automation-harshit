@@ -251,6 +251,136 @@ public class QueryBuilderPageObject extends PageObject {
             log.error("Unable to make query"+e);
         }
     }
+
+    //below code handle the date picker as well as simple text filter it is a advance version of above code//
+    public void AddEdit_queryblock_details_DynamicLoop(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        int block = 1;
+
+        for (Map<String, String> row : data) {
+            String field = row.get("field").trim();
+            String operator = row.get("operator").trim();
+            String value = row.get("value").trim();
+            String condition = row.get("condition");
+
+            log.info("Processing dynamic query block " + block + " | Field: " + field + " | Operator: " + operator + " | Value: " + value);
+
+            String currentBlockBaseXpath = "(//div[contains(@class, 'query-builder-rule')])[" + block + "]";
+
+            // 1. Fill Field (Targeting placeholder specifically)
+            WebElementFacade fieldInput = find(By.xpath(currentBlockBaseXpath + "//input[@placeholder='Select field' or contains(@data-testid, 'qb-field')]"));
+            fieldInput.waitUntilClickable().click();
+            fieldInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+            fieldInput.sendKeys(field);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            fieldInput.sendKeys(Keys.ARROW_DOWN, Keys.RETURN);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+
+            // 2. Fill Operator (Targeting placeholder="Operators" as seen in your screenshot)
+            WebElementFacade operatorInput = find(By.xpath(currentBlockBaseXpath + "//input[@placeholder='Operators' or contains(@data-testid, 'qb-operator')]"));
+            operatorInput.waitUntilClickable().click();
+            operatorInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+            operatorInput.sendKeys(operator);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            operatorInput.sendKeys(Keys.ARROW_DOWN, Keys.RETURN);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+
+            // --- DYNAMIC FIELD ROUTING ---
+            boolean isDateField = field.toLowerCase().contains("date") || field.toLowerCase().contains("time") || field.toLowerCase().contains("created on");
+            boolean isTextInput = field.toLowerCase().contains("id") || field.toLowerCase().contains("name") || field.toLowerCase().contains("limit value") || field.toLowerCase().contains("comment");
+
+            // 3a. Handle Date Pickers
+            if (isDateField || value.equalsIgnoreCase("Current Date")) {
+                WebElementFacade dateInput = find(By.xpath(currentBlockBaseXpath + "//div[contains(@class, 'csm_date_range')]//input | " + currentBlockBaseXpath + "//input[contains(@class, 'date-range-picker')]"));
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", dateInput);
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+
+                try {
+                    dateInput.waitUntilClickable().click();
+                } catch (Exception e) {
+                    evaluateJavascript("arguments[0].click();", dateInput);
+                }
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+
+                if (value.equalsIgnoreCase("Current Date")) {
+                    WebElementFacade todayDate = find(By.xpath("//div[contains(@class, 'react-datepicker__day--today') and not(contains(@class, 'outside-month'))]"));
+                    try {
+                        todayDate.waitUntilClickable().click();
+                    } catch (Exception e) {
+                        evaluateJavascript("arguments[0].click();", todayDate);
+                    }
+                } else {
+                    dateInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+                    dateInput.sendKeys(value);
+                    dateInput.sendKeys(Keys.ENTER);
+                }
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+
+                // 3b. Handle Plain Text Inputs
+            } else if (isTextInput) {
+                WebElementFacade valueInput = find(By.xpath(currentBlockBaseXpath + "//input[@placeholder='Enter value'] | " + currentBlockBaseXpath + "//div[contains(@class, 'qb-value')]//input"));
+                valueInput.click();
+                valueInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+                valueInput.sendKeys(value);
+                valueInput.sendKeys(Keys.TAB);
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+
+                // 3c. Handle Searchable Dropdowns (Comboboxes)
+            } else {
+                WebElementFacade valueInput = find(By.xpath(currentBlockBaseXpath + "//input[@placeholder='Select value'] | " + currentBlockBaseXpath + "//div[contains(@class, 'qb-value')]//input"));
+                valueInput.click();
+                valueInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+                valueInput.sendKeys(value);
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+                String caseInsensitiveXpath = "//div[@role='presentation']//*[translate(normalize-space(text()), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')='"
+                        + value.toUpperCase() + "'] | //li[@role='option' and translate(normalize-space(text()), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')='" + value.toUpperCase() + "']";
+
+                List<WebElementFacade> dropdownOptions = findAll(By.xpath(caseInsensitiveXpath));
+
+                if (!dropdownOptions.isEmpty()) {
+                    WebElementFacade optionToSelect = dropdownOptions.stream().filter(WebElementFacade::isCurrentlyVisible).findFirst().orElse(dropdownOptions.get(0));
+                    try {
+                        optionToSelect.waitUntilClickable().click();
+                    } catch (Exception e) {
+                        evaluateJavascript("arguments[0].scrollIntoView({block: 'center'});", optionToSelect);
+                        evaluateJavascript("arguments[0].click();", optionToSelect);
+                    }
+                } else {
+                    log.warn("Exact dropdown text not found. Using keyboard fallback for: " + value);
+                    valueInput.sendKeys(Keys.ARROW_DOWN, Keys.ENTER);
+                }
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+            }
+
+            // 4. Handle Condition (AND / OR)
+            if (condition != null && !condition.trim().isEmpty() && !condition.equalsIgnoreCase("null")) {
+
+                // Targets the + SVG icon within the specific qb-actions div of the current block
+                WebElementFacade addRuleBtn = find(By.xpath(currentBlockBaseXpath + "//div[contains(@class, 'qb-actions')]//*[name()='svg'][last()]"));
+
+                try {
+                    addRuleBtn.waitUntilClickable().click();
+                } catch (Exception e) {
+                    evaluateJavascript("arguments[0].click();", addRuleBtn);
+                }
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+                if (condition.equalsIgnoreCase("OR")) {
+                    WebElementFacade orBtn = find(By.xpath("(//div[@role='group'])[" + block + "]//button[normalize-space(text())='OR']"));
+                    try {
+                        orBtn.click();
+                    } catch (Exception clickEx) {
+                        evaluateJavascript("arguments[0].click();", orBtn);
+                    }
+                    withAction().pause(Duration.ofMillis(500)).build().perform();
+                }
+
+                block++;
+            }
+        }
+    }
+
     public void AddEdit_multiple_queryblock_details(DataTable table) {
         // Clear out any existing query blocks first to prevent session-persistence conflicts
         int existingBlocksCount = getDriver().findElements(By.xpath("//div[@class='query-builder-rule']")).size();
@@ -579,48 +709,135 @@ public class QueryBuilderPageObject extends PageObject {
         String product = dataTable.get("Product");
         String tenorValue = dataTable.get("Tenor Value");
         String tenorType = dataTable.get("Tenor");
+
+        // 1. Product Family
         if (productFamily != null && !productFamily.isEmpty()) {
-            auth_ProductFamily_DN.waitUntilClickable();
-            withAction().moveToElement(auth_ProductFamily_DN).click().sendKeys(productFamily).build().perform();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            WebElementFacade familyOption = findVisibleDropdownOption_DN(productFamily);
-            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", familyOption);
-            familyOption.waitUntilClickable().click();
-            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            log.info("Selecting Product Family: " + productFamily);
+            clearAndTypeFast(auth_ProductFamily_DN, productFamily);
+
+            // Look specifically inside the Product Family dropdown list
+            selectOptionByListboxId("product-family-select-listbox", productFamily);
+
+            // Close the dropdown explicitly
+            getDriver().switchTo().activeElement().sendKeys(Keys.ESCAPE);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
         }
 
+        // 2. Product (Multi-select)
         if (product != null && !product.isEmpty()) {
             String[] splitValuesArray = product.split(",");
 
             for (String eachValue : splitValuesArray) {
                 String trimmedValue = eachValue.trim();
+                log.info("Selecting Product: " + trimmedValue);
 
-                auth_Product_DN.waitUntilClickable();
-                withAction().moveToElement(auth_Product_DN).click().sendKeys(trimmedValue).build().perform();
-                withAction().pause(Duration.ofSeconds(2)).build().perform();
-                WebElementFacade option = findVisibleDropdownOption_DN(trimmedValue);
-                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", option);
-                option.waitUntilClickable().click();
+                clearAndTypeFast(auth_Product_DN, trimmedValue);
+
+                // Look specifically inside the Product dropdown list
+                selectOptionByListboxId("product-select-listbox", trimmedValue);
+
+                // Close the dropdown explicitly
+                getDriver().switchTo().activeElement().sendKeys(Keys.ESCAPE);
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
             }
+        }
 
-            withAction().sendKeys(Keys.ESCAPE).build().perform();
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
-        }
+        // 3. Tenor Value (Just a standard text field)
         if (tenorValue != null && !tenorValue.isEmpty()) {
-            auth_TenorValue_DN.waitUntilVisible().clear();
-            withAction().moveToElement(auth_TenorValue_DN).click().sendKeys(tenorValue).build().perform();
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            log.info("Entering Tenor Value: " + tenorValue);
+            clearAndTypeFast(auth_TenorValue_DN, tenorValue);
         }
+
+        // 4. Tenor Type
         if (tenorType != null && !tenorType.isEmpty()) {
-            auth_SelectTenor_DN.waitUntilClickable().click();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            WebElementFacade tenorOption = findVisibleDropdownOption_DN(tenorType);
-            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", tenorOption);
-            tenorOption.waitUntilClickable().click();
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            log.info("Selecting Tenor Type: " + tenorType);
+            clearAndTypeFast(auth_SelectTenor_DN, tenorType);
+
+            // Look specifically inside the Tenor dropdown list
+            selectOptionByListboxId("auth-tenor-select-listbox", tenorType);
         }
     }
+
+    // --- HELPER 1: Fast Clear & Bulk Type ---
+    private void clearAndTypeFast(WebElementFacade input, String text) {
+        input.waitUntilClickable().click();
+        withAction().pause(Duration.ofMillis(500)).build().perform();
+
+        // Safely wipe the field using JavaScript (Avoids the Windows "Ctrl+A" letter 'a' bug)
+        getJavascriptExecutorFacade().executeScript(
+                "arguments[0].value = '';" +
+                        "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));" +
+                        "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));", input);
+        withAction().pause(Duration.ofMillis(500)).build().perform();
+
+        // Fast bulk typing just like your old code
+        input.sendKeys(text);
+
+        // Quick React wake-up to trigger dropdown rendering instantly
+        withAction().pause(Duration.ofMillis(200)).build().perform();
+        input.sendKeys(Keys.SPACE, Keys.BACK_SPACE);
+        withAction().pause(Duration.ofSeconds(2)).build().perform(); // Brief wait for API fetch
+    }
+
+    // --- HELPER 2: Strictly Targeted Dropdown Selection ---
+    private void selectOptionByListboxId(String listboxId, String value) {
+        // Scopes the search STRICTLY to the open MUI Listbox UI element
+        String optionXpath = "//ul[@id='" + listboxId + "']//li[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + value.toLowerCase() + "')]";
+
+        List<WebElementFacade> options = findAll(By.xpath(optionXpath));
+        if (options.isEmpty()) {
+            Assert.fail("Unable to find visible option in dropdown '" + listboxId + "' for value: " + value);
+        }
+
+        WebElementFacade option = options.get(0);
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", option);
+        withAction().pause(Duration.ofMillis(500)).build().perform();
+
+        // Prioritize clicking the checkbox if it exists, otherwise click the row
+        List<WebElementFacade> checkboxes = option.thenFindAll(By.xpath(".//input[@type='checkbox'] | .//*[local-name()='svg']"));
+
+        if (!checkboxes.isEmpty()) {
+            WebElementFacade checkbox = checkboxes.get(0);
+
+            // Verify if it is already checked
+            boolean isChecked = checkbox.isSelected() ||
+                    "true".equalsIgnoreCase(checkbox.getAttribute("checked")) ||
+                    (Boolean) evaluateJavascript("return arguments[0].checked || (arguments[0].parentElement && arguments[0].parentElement.classList.contains('Mui-checked'));", checkbox);
+
+            if (!isChecked) {
+                try {
+                    checkbox.click();
+                } catch (Exception e) {
+                    getJavascriptExecutorFacade().executeScript("arguments[0].click();", checkbox);
+                }
+            }
+        } else {
+            // Standard dropdown option without a checkbox
+            try {
+                option.waitUntilClickable().click();
+            } catch (Exception e) {
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", option);
+            }
+        }
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+
+    private WebElementFacade findVisibleAuthScopeOption(String value) {
+        String xpath = "//li[@role='option' and contains(normalize-space(.), '" + value + "')] | " +
+                "//li[contains(normalize-space(.), '" + value + "')] | " +
+                "//div[@role='presentation']//*[contains(normalize-space(text()), '" + value + "')] | " +
+                "//span[contains(text(), '" + value + "')]";
+        List<WebElementFacade> candidates = findAll(By.xpath(xpath));
+        for (WebElementFacade candidate : candidates) {
+            if (candidate.isCurrentlyVisible()) {
+                return candidate;
+            }
+        }
+        Assert.fail("Unable to find a visible Auth Scope option for value: " + value);
+        return null;
+    }
+
+
     private WebElementFacade findVisibleDropdownOption_DN(String value) {
         String xpath = "//li[@role='option' and contains(normalize-space(.), '" + value + "')] | " +
                       "//li[contains(normalize-space(.), '" + value + "')] | " +

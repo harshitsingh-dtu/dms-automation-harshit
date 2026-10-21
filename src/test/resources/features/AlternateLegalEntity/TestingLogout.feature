@@ -9,26 +9,26 @@ Scenario: Validate all the approval agreement Screen Elements
     Then Validate User is on Alternate Legal Entity names Screen
     Then User searches for the LEI in the search bar
       |update screen search lei|
-      |BNP PARIBAS|
+      |NATWEST GROUP PLC|
     And User validates data
       | Data               |
       | LEI                |
-      |Legal Entity Name   |
-      |2763TSAJ0VP4CVMFM028|
+      |Legal entity name   |
+      |2138005O9XJIJN4JPN90|
     Then User clicks on update button
     Then User validates user is on Organisation information screen
     Then User searches for the LEI in the search bar
       |update screen search lei|
-      |BNP PARIBAS             |
+      |NATWEST GROUP PLC            |
     And User validates data
       | Data                |
       | LEI                 |
-      | BNP PARIBAS         |
-      | 2763TSAJ0VP4CVMFM028|
+      | NATWEST GROUP PLC         |
+      | 2138005O9XJIJN4JPN90|
     Then User clicks on versions button
     And User validates data
       | Data               |
-      |2763TSAJ0VP4CVMFM028|
+      |2138005O9XJIJN4JPN90|
 
   @TC-7897 @TC-7900
   Scenario: Verify User is able to update the name of the org
@@ -36,7 +36,7 @@ Scenario: Validate all the approval agreement Screen Elements
     Then Validate User is on Alternate Legal Entity names Screen
     Then User searches for the LEI in the search bar
       |update screen search lei   |
-      |LEBE INVEST AS 1                   |
+      |NATWEST GROUP PLC                   |
     Then User clicks on update button
     Then User clicks on versions button
     Then User click on Add new button
@@ -184,8 +184,8 @@ Scenario: Validate all the approval agreement Screen Elements
     And Clicks on Create New Template button
     And User will select doc type on Create USP Template screen
     And User will select PB and client dropdown on Create USP Template screen
-      |PB Name                               |Client Name   |
-      |OSTTRA INDIA SERVICES PRIVATE LIMITED |Testing LEI   |
+      |PB Name     |Client Name   |
+      |Testing LEI |OSTTRA INDIA SERVICES PRIVATE LIMITED|
     Then User validates the updated name is coming for USP Rider
       |Testing LEI|
 
@@ -219,7 +219,7 @@ Scenario: Validate all the approval agreement Screen Elements
     Then User click on Add new button
     And User enters new Alternate name and Comments
       |New Alternate Name|Comments        |
-      |LEBE INVEST AS 1           | Resetting Data |
+      |NATWEST GROUP PLC           | Resetting Data |
     Then Clicks on Submit Button
     Then User validates text is visible
       |Text                      |

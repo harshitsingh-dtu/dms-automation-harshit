@@ -43,35 +43,85 @@ public class DMGS_8977_PageObject extends PageObject {
     /**
      * Standard dropdown selection for Allowed Currencies
      */
+//    public void selectAllowedCurrencies(String option) {
+//        log.info("Selecting Allowed Currencies: {}", option);
+//        try {
+//            // Locate the exact checkboxes and their parent container
+//            WebElementFacade container = find(By.xpath("//div[@data-testid='new-document-currencies-checkbox-group']"));
+//            WebElementFacade fxCheckbox = find(By.xpath("//div[@data-testid='new-document-currencies-checkbox-group']//label[contains(.,'FX')]//input"));
+//            WebElementFacade bullionCheckbox = find(By.xpath("//div[@data-testid='new-document-currencies-checkbox-group']//label[contains(.,'Bullion')]//input"));
+//            // SCROLL LOGIC: Scroll the screen UP so the container is in the center of the view
+//            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", container);
+//            withAction().pause(Duration.ofSeconds(1)).build().perform();
+//            fxCheckbox.withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible();
+//            // Explicitly set the boolean states rather than blindly clicking.
+//            // Using JS click to avoid any sticky header overlay interception.
+//            if (option.equalsIgnoreCase("FX")) {
+//                if (!fxCheckbox.isSelected()) getJavascriptExecutorFacade().executeScript("arguments[0].click();", fxCheckbox);
+//                if (bullionCheckbox.isSelected()) getJavascriptExecutorFacade().executeScript("arguments[0].click();", bullionCheckbox);
+//            } else if (option.equalsIgnoreCase("Bullion")) {
+//                if (fxCheckbox.isSelected()) getJavascriptExecutorFacade().executeScript("arguments[0].click();", fxCheckbox);
+//                if (!bullionCheckbox.isSelected()) getJavascriptExecutorFacade().executeScript("arguments[0].click();", bullionCheckbox);
+//            } else if (option.equalsIgnoreCase("Both")) {
+//                if (!fxCheckbox.isSelected()) getJavascriptExecutorFacade().executeScript("arguments[0].click();", fxCheckbox);
+//                if (!bullionCheckbox.isSelected()) getJavascriptExecutorFacade().executeScript("arguments[0].click();", bullionCheckbox);
+//            }
+//
+//            withAction().pause(Duration.ofSeconds(2)).build().perform();
+//        } catch (Exception e) {
+//            log.warn("Allowed Currencies Checkbox threw exception ", e);
+//        }
+//    }
+///   ////////////above code can we remove once this automation work fine//////////
+    /**
+     * Intelligently selects or unselects FX and Bullion based on the requested state.
+     */
     public void selectAllowedCurrencies(String option) {
-        log.info("Selecting Allowed Currencies: {}", option);
+        log.info("Intelligently setting Allowed Currencies to strictly: " + option);
         try {
-            // Locate the exact checkboxes and their parent container
-            WebElementFacade container = find(By.xpath("//div[@data-testid='new-document-currencies-checkbox-group']"));
-            WebElementFacade fxCheckbox = find(By.xpath("//div[@data-testid='new-document-currencies-checkbox-group']//label[contains(.,'FX')]//input"));
-            WebElementFacade bullionCheckbox = find(By.xpath("//div[@data-testid='new-document-currencies-checkbox-group']//label[contains(.,'Bullion')]//input"));
-            // SCROLL LOGIC: Scroll the screen UP so the container is in the center of the view
+            // Using contains() on data-testid to handle dynamic prefixes (new-document vs new-restriction)
+            WebElementFacade container = find(By.xpath("//div[contains(@data-testid, '-currencies-checkbox-group')]"));
+            WebElementFacade fxCheckbox = find(By.xpath("//div[contains(@data-testid, '-currencies-checkbox-group')]//label[contains(.,'FX')]//input"));
+            WebElementFacade bullionCheckbox = find(By.xpath("//div[contains(@data-testid, '-currencies-checkbox-group')]//label[contains(.,'Bullion')]//input"));
+
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", container);
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             fxCheckbox.withTimeoutOf(Duration.ofSeconds(5)).waitUntilVisible();
-            // Explicitly set the boolean states rather than blindly clicking.
-            // Using JS click to avoid any sticky header overlay interception.
-            if (option.equalsIgnoreCase("FX")) {
-                if (!fxCheckbox.isSelected()) getJavascriptExecutorFacade().executeScript("arguments[0].click();", fxCheckbox);
-                if (bullionCheckbox.isSelected()) getJavascriptExecutorFacade().executeScript("arguments[0].click();", bullionCheckbox);
-            } else if (option.equalsIgnoreCase("Bullion")) {
-                if (fxCheckbox.isSelected()) getJavascriptExecutorFacade().executeScript("arguments[0].click();", fxCheckbox);
-                if (!bullionCheckbox.isSelected()) getJavascriptExecutorFacade().executeScript("arguments[0].click();", bullionCheckbox);
-            } else if (option.equalsIgnoreCase("Both")) {
-                if (!fxCheckbox.isSelected()) getJavascriptExecutorFacade().executeScript("arguments[0].click();", fxCheckbox);
-                if (!bullionCheckbox.isSelected()) getJavascriptExecutorFacade().executeScript("arguments[0].click();", bullionCheckbox);
+
+            // 1. Determine the exact desired target state based on the feature file input
+            boolean targetFx = option.equalsIgnoreCase("FX") || option.equalsIgnoreCase("Both");
+            boolean targetBullion = option.equalsIgnoreCase("Bullion") || option.equalsIgnoreCase("Both");
+
+            // 2. Read the actual current state directly from the browser DOM using JavaScript
+            boolean isFxCurrentlyChecked = (Boolean) evaluateJavascript("return arguments[0].checked === true;", fxCheckbox);
+            boolean isBullionCurrentlyChecked = (Boolean) evaluateJavascript("return arguments[0].checked === true;", bullionCheckbox);
+
+            log.info("Current UI State -> FX checked: {}, Bullion checked: {}", isFxCurrentlyChecked, isBullionCurrentlyChecked);
+            log.info("Target State     -> FX checked: {}, Bullion checked: {}", targetFx, targetBullion);
+
+            // 3. Toggle FX only if its current state doesn't match our target state
+            if (isFxCurrentlyChecked != targetFx) {
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", fxCheckbox);
+                log.info("Toggled FX checkbox.");
+                withAction().pause(Duration.ofMillis(500)).build().perform();
             }
 
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            // 4. Toggle Bullion only if its current state doesn't match our target state
+            if (isBullionCurrentlyChecked != targetBullion) {
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", bullionCheckbox);
+                log.info("Toggled Bullion checkbox.");
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+            }
+
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+
         } catch (Exception e) {
-            log.warn("Allowed Currencies Checkbox threw exception ", e);
+            log.error("Allowed Currencies Checkbox threw exception: ", e);
+            Assert.fail("Failed to intelligently set allowed currencies: " + e.getMessage());
         }
     }
+
+
 
 //    // Allowed currencies read-only / locked checks during COPY operations
 //    @FindBy(xpath = "//*[text()='Allowed Currencies' or text()='Allowed currencies']/following::input[@disabled or @readonly][1] | //*[text()='Allowed Currencies' or text()='Allowed currencies']/following::div[contains(@class, 'disabled') or @aria-disabled='true'][1]")

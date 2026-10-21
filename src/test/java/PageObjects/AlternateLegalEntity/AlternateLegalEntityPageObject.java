@@ -77,30 +77,64 @@ public class AlternateLegalEntityPageObject extends PageObject {
         }
     }
 
-    public void validateValuesInHistory(DataTable table)
-    {
-        Calendar cal= Calendar.getInstance();
-        // Create a SimpleDateFormat object with the desired format
-        SimpleDateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy");
-        // Use the format() method to convert the Calendar date to a string
-        String currentExpectedDate = dateFormat.format(cal.getTime());
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        for(Map<String,String> DataTable : data)
-        {
-            String alternateNameRow = "(//td[text()='"+DataTable.get("Alternate Legal entity Name")+"'])[1]";
-            WebElement alternateLEIName = getDriver().findElement(By.xpath(alternateNameRow));
-            Assert.assertTrue(alternateLEIName.isDisplayed());
-            WebElement updatedBy = getDriver().findElement(By.xpath(alternateNameRow+"/following-sibling::td[1]"));
-            Assert.assertEquals(DataTable.get("Updated By"),updatedBy.getText());
-            WebElement currentActualDateLocalTime = getDriver().findElement(By.xpath(alternateNameRow+"/following-sibling::td[2]"));
-            String[] DateAndTimeLocal = currentActualDateLocalTime.getText().split(",");
-            Assert.assertEquals(currentExpectedDate,DateAndTimeLocal[0]);
-            WebElement currentActualDateUTCTime = getDriver().findElement(By.xpath(alternateNameRow+"/following-sibling::td[3]"));
-            String[] DateAndTimeUTC = currentActualDateUTCTime.getText().split(",");
-            Assert.assertEquals(currentExpectedDate,DateAndTimeUTC[0]);
+//    public void validateValuesInHistory(DataTable table)
+//    {
+//        Calendar cal= Calendar.getInstance();
+//        // Create a SimpleDateFormat object with the desired format
+//        SimpleDateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy");
+//        // Use the format() method to convert the Calendar date to a string
+//        String currentExpectedDate = dateFormat.format(cal.getTime());
+//        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+//        for(Map<String,String> DataTable : data)
+//        {
+//            String alternateNameRow = "(//td[text()='"+DataTable.get("Alternate Legal entity Name")+"'])[1]";
+//            WebElement alternateLEIName = getDriver().findElement(By.xpath(alternateNameRow));
+//            Assert.assertTrue(alternateLEIName.isDisplayed());
+//            WebElement updatedBy = getDriver().findElement(By.xpath(alternateNameRow+"/following-sibling::td[1]"));
+//            Assert.assertEquals(DataTable.get("Updated By"),updatedBy.getText());
+//            WebElement currentActualDateLocalTime = getDriver().findElement(By.xpath(alternateNameRow+"/following-sibling::td[2]"));
+//            String[] DateAndTimeLocal = currentActualDateLocalTime.getText().split(",");
+//            Assert.assertEquals(currentExpectedDate,DateAndTimeLocal[0]);
+//            WebElement currentActualDateUTCTime = getDriver().findElement(By.xpath(alternateNameRow+"/following-sibling::td[3]"));
+//            String[] DateAndTimeUTC = currentActualDateUTCTime.getText().split(",");
+//            Assert.assertEquals(currentExpectedDate,DateAndTimeUTC[0]);
+//
+//        }
+//    }
+public void validateValuesInHistory(DataTable table)
+{
+    // 1. Calculate Expected Local Date
+    Calendar localCal = Calendar.getInstance();
+    SimpleDateFormat localDateFormat = new SimpleDateFormat("MM/dd/yyyy");
+    String expectedLocalDate = localDateFormat.format(localCal.getTime());
 
-        }
+    // 2. Calculate Expected UTC Date
+    Calendar utcCal = Calendar.getInstance(java.util.TimeZone.getTimeZone("UTC"));
+    SimpleDateFormat utcDateFormat = new SimpleDateFormat("MM/dd/yyyy");
+    utcDateFormat.setTimeZone(java.util.TimeZone.getTimeZone("UTC"));
+    String expectedUTCDate = utcDateFormat.format(utcCal.getTime());
+
+    List<Map<String, String>> data = table.asMaps(String.class, String.class);
+    for(Map<String,String> DataTable : data)
+    {
+        String alternateNameRow = "(//td[text()='"+DataTable.get("Alternate Legal entity Name")+"'])[1]";
+        WebElement alternateLEIName = getDriver().findElement(By.xpath(alternateNameRow));
+        Assert.assertTrue("Alternate LEI Name not displayed", alternateLEIName.isDisplayed());
+
+        WebElement updatedBy = getDriver().findElement(By.xpath(alternateNameRow+"/following-sibling::td[1]"));
+        Assert.assertEquals(DataTable.get("Updated By"), updatedBy.getText().trim());
+
+        // Validate Local Time Column
+        WebElement currentActualDateLocalTime = getDriver().findElement(By.xpath(alternateNameRow+"/following-sibling::td[2]"));
+        String[] DateAndTimeLocal = currentActualDateLocalTime.getText().split(",");
+        Assert.assertEquals("Local date mismatch", expectedLocalDate, DateAndTimeLocal[0].trim());
+
+        // Validate UTC Time Column
+        WebElement currentActualDateUTCTime = getDriver().findElement(By.xpath(alternateNameRow+"/following-sibling::td[3]"));
+        String[] DateAndTimeUTC = currentActualDateUTCTime.getText().split(",");
+        Assert.assertEquals("UTC date mismatch", expectedUTCDate, DateAndTimeUTC[0].trim());
     }
+}
 
     public void validate_Updated_LEIName_InDocument(DataTable table)
     {

@@ -143,7 +143,7 @@ Feature: Exotic Options Touch Direction Validation
 
   @document_type=DN
   Scenario: Exotic Options Touch Direction Validation for DN
-
+      Scenario: Reset DN document
     Given User resets DN document
       | docTypeId   | 2bf00cd5-9056-41a1-a44d-5eb7a555010d |
       | pbLeiId     | 254900SLCV8KI86BHL86                 |

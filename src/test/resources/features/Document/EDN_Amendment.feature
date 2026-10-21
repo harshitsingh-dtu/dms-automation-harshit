@@ -676,28 +676,29 @@ Feature: Workflow for DN/DF Amendment Documents
     And User clicks on Save As Draft button
     Then User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
-    Then User is on create new approval group screen
-    When User generates unique the group name,organization name,LEI's,org type
-      | group name                    | organisation name                     | doc type | LEI's  | org type |
-      | Automation_AG_For_DNAmendment | OSTTRA INDIA SERVICES PRIVATE LIMITED | DN        | OSTTRA | PB       |
-    Then clicks on next
-    Then User waits for 2 seconds
-    And user is redirected to update approval group screen
-    And User will search for the users to be added and add them
-      |user|
-      |hsbc.test1@testsso.osttra.com|
-    And  User will submit the changes after adding users to the approval group
-    And  Validates User added successfully notification and lands on approval group page
-    Then user is on approval matrix listing screen
-    When user searches for a approval matrix and validates the results
-      |approval matrix |LEI name  |org type filter|doc type filter|
-      |OSTTRA INDIA SERVICES PRIVATE LIMITED           |OSTTRA INDIA SERVICES PRIVATE LIMITED     |PB             |DN             |
-    And user clicks on the update button
-    Then user will select document action and approval groups
-      | Document Action        | approval groups               | Approval Sequence |
-      | New Document           | Automation_AG_For_DNAmendment | 1                 |
-      | Edit Approval Workflow | Automation_AG_For_DNAmendment | 1                 |
-      | Edit Enforcement Rules | Automation_AG_For_DNAmendment | 1                 |
+#    Then User is on create new approval group screen
+#    When User generates unique the group name,organization name,LEI's,org type
+#      | group name                    | organisation name                     | doc type | LEI's  | org type |
+#      | Automation_AG_For_DNAmendment | OSTTRA INDIA SERVICES PRIVATE LIMITED | DN        | OSTTRA | PB       |
+#    Then clicks on next
+#    Then User waits for 2 seconds
+#    And user is redirected to update approval group screen
+#    And User will search for the users to be added and add them
+#      |user|
+#      |hsbc.test1@testsso.osttra.com|
+#    And  User will submit the changes after adding users to the approval group
+#    And  Validates User added successfully notification and lands on approval group page
+#    Then user is on approval matrix listing screen
+#    When user searches for a approval matrix and validates the results
+#      |approval matrix |LEI name  |org type filter|doc type filter|
+#      |OSTTRA INDIA SERVICES PRIVATE LIMITED           |OSTTRA INDIA SERVICES PRIVATE LIMITED     |PB             |DN             |
+#    And user clicks on the update button
+#    Then user will select document action and approval groups
+#      | Document Action        | approval groups               | Approval Sequence |
+#      | New Document           | Automation_AG_For_DNAmendment | 1                 |
+#      | Edit Approval Workflow | Automation_AG_For_DNAmendment | 1                 |
+#      | Edit Enforcement Rules | Automation_AG_For_DNAmendment | 1                 |
+
     And User will go to Document screen
     Then User clicks on Create New Document
     Then User select document type,acting as
@@ -931,27 +932,27 @@ Feature: Workflow for DN/DF Amendment Documents
       | client1OrgTypeKey | 3                                    |
       | client2LeiId      | 549300H7FILSLGGU3C96                 |
       | client2OrgTypeKey | 3                                    |
-    Given User is on create new approval group screen
-    When User generates unique the group name,organization name,LEI's,org type
-      | group name                    | organisation name                     | doc type | LEI's  | org type |
-      | Automation_AG_For_DNAmendment | OSTTRA INDIA SERVICES PRIVATE LIMITED | 4 Way    | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
-    Then clicks on next
-    And user is redirected to update approval group screen
-    And User will search for the users to be added and add them
-      |user|
-      |hsbc.test1@testsso.osttra.com|
-    And  User will submit the changes after adding users to the approval group
-    And  Validates User added successfully notification and lands on approval group page
-    Then user navigates to approval matrix screen
-    When user searches for a approval matrix and validates the results
-      | approval matrix                       | LEI name                              | org type filter | doc type filter |
-      | OSTTRA INDIA SERVICES PRIVATE LIMITED | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB              | 4 Way           |
-    And user clicks on the update button
-    Then user will select document action and approval groups on DF
-      | Document Action        | approval groups               | Approval Sequence |
-      | New Document           | Automation_AG_For_DNAmendment | 1                 |
-      | Edit Approval Workflow | Automation_AG_For_DNAmendment | 1                 |
-      | Edit Enforcement Rules | Automation_AG_For_DNAmendment | 1                 |
+#    Given User is on create new approval group screen
+#    When User generates unique the group name,organization name,LEI's,org type
+#      | group name                    | organisation name                     | doc type | LEI's  | org type |
+#      | Automation_AG_For_DNAmendment | OSTTRA INDIA SERVICES PRIVATE LIMITED | 4 Way    | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB       |
+#    Then clicks on next
+#    And user is redirected to update approval group screen
+#    And User will search for the users to be added and add them
+#      |user|
+#      |hsbc.test1@testsso.osttra.com|
+#    And  User will submit the changes after adding users to the approval group
+#    And  Validates User added successfully notification and lands on approval group page
+#    Then user navigates to approval matrix screen
+#    When user searches for a approval matrix and validates the results
+#      | approval matrix                       | LEI name                              | org type filter | doc type filter |
+#      | OSTTRA INDIA SERVICES PRIVATE LIMITED | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB              | 4 Way           |
+#    And user clicks on the update button
+#    Then user will select document action and approval groups on DF
+#      | Document Action        | approval groups               | Approval Sequence |
+#      | New Document           | Automation_AG_For_DNAmendment | 1                 |
+#      | Edit Approval Workflow | Automation_AG_For_DNAmendment | 1                 |
+#      | Edit Enforcement Rules | Automation_AG_For_DNAmendment | 1                 |
     And  User is on Document Page
     Then User clicks on Create New Document
     Then User select document type,acting as
@@ -1037,27 +1038,27 @@ Feature: Workflow for DN/DF Amendment Documents
       | client1OrgTypeKey | 3                                    |
       | client2LeiId      | 549300H7FILSLGGU3C96                 |
       | client2OrgTypeKey | 3                                    |
-    Given User is on create new approval group screen
-    When User generates unique the group name,organization name,LEI's,org type
-      | group name                    | organisation name                     | doc type | LEI's  | org type |
-      | Automation_AG_For_DNAmendment | OSTTRA INDIA SERVICES PRIVATE LIMITED | 4 Way    | OSTTRA | PB       |
-    Then clicks on next
-    And user is redirected to update approval group screen
-    And User will search for the users to be added and add them
-      |user|
-      |hsbc.test1@testsso.osttra.com|
-    And  User will submit the changes after adding users to the approval group
-    And  Validates User added successfully notification and lands on approval group page
-    Then user navigates to approval matrix screen
-    When user searches for a approval matrix and validates the results
-      | approval matrix                       | LEI name                              | org type filter | doc type filter |
-      | OSTTRA INDIA SERVICES PRIVATE LIMITED | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB              | 4 Way           |
-    And user clicks on the update button
-    Then user will select document action and approval groups on DF
-      | Document Action        | approval groups               | Approval Sequence |
-      | New Document           | Automation_AG_For_DNAmendment | 1                 |
-      | Edit Approval Workflow | Automation_AG_For_DNAmendment | 1                 |
-      | Edit Enforcement Rules | Automation_AG_For_DNAmendment | 1                 |
+#    Given User is on create new approval group screen
+#    When User generates unique the group name,organization name,LEI's,org type
+#      | group name                    | organisation name                     | doc type | LEI's  | org type |
+#      | Automation_AG_For_DNAmendment | OSTTRA INDIA SERVICES PRIVATE LIMITED | 4 Way    | OSTTRA | PB       |
+#    Then clicks on next
+#    And user is redirected to update approval group screen
+#    And User will search for the users to be added and add them
+#      |user|
+#      |hsbc.test1@testsso.osttra.com|
+#    And  User will submit the changes after adding users to the approval group
+#    And  Validates User added successfully notification and lands on approval group page
+#    Then user navigates to approval matrix screen
+#    When user searches for a approval matrix and validates the results
+#      | approval matrix                       | LEI name                              | org type filter | doc type filter |
+#      | OSTTRA INDIA SERVICES PRIVATE LIMITED | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB              | 4 Way           |
+#    And user clicks on the update button
+#    Then user will select document action and approval groups on DF
+#      | Document Action        | approval groups               | Approval Sequence |
+#      | New Document           | Automation_AG_For_DNAmendment | 1                 |
+#      | Edit Approval Workflow | Automation_AG_For_DNAmendment | 1                 |
+#      | Edit Enforcement Rules | Automation_AG_For_DNAmendment | 1                 |
     And  User is on Document Page
     Then User clicks on Create New Document
     Then User select document type,acting as

@@ -104,6 +104,10 @@ public class DocumentTemplateCreateStep extends PageObject {
     public void user_will_click_on_the_ck_editor_and_type_text_into_document_content(DataTable table) {
         documentTemplateCreatePageObject.typetextintoCKEditordocumentcontent(table);
     }
+    @And("User clears and updates the CK editor content")
+    public void user_clears_and_updates_the_ck_editor_content(DataTable table) {
+        documentTemplateCreatePageObject.clearAndTypeTextIntoCKEditor(table);
+    }
     @And("^User validates the Document terms data$")
     public void user_validates_Document_terms(String DocumentTerms) {
         Assert.assertTrue(documentTemplateCreatePageObject.validateDocumentTerms(DocumentTerms));

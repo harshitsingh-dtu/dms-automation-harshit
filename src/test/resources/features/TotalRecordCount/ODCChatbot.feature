@@ -47,6 +47,7 @@ Feature: Documentation Centre Chatbot Assistance
     And User fill in the Contact Support form with Subject "Test Subject" and Description "Test Description"
     And User click the Send button on the Contact Support form
     Then The message sent success screen should load successfully
+    Then User waits for 5 seconds
 
   Scenario: Verify Ask Another Question button returns to main chat
     Given User will go to Document screen

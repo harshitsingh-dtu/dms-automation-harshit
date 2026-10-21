@@ -54,7 +54,7 @@ public class ApprovalgroupCreatePageObject extends PageObject {
     private WebElementFacade approvalGroupName;
     @FindBy(xpath = "//button[text()='Cancel']")
     private WebElementFacade cancel_btn;
-    @FindBy(xpath = "//div[text()='Approval groups']")
+    @FindBy(xpath = "//*[normalize-space(text())='Approval groups' or contains(@data-testid, 'content-header')]")
     private WebElementFacade approvalGroupPage;
     @FindBy(xpath = "//div[text()='Group name already exists.']")
     private WebElementFacade alert_approval_group_exists;
@@ -116,12 +116,34 @@ public class ApprovalgroupCreatePageObject extends PageObject {
         catch (Exception e){log.error("user is unable to input the group name -->"+e);
             Assert.fail();}
     }
+//    public String validates_group_name(List<String> approvalgroup){
+//        approvalGroupPage.waitUntilVisible();
+//        Searchbar.waitUntilClickable().type(approvalgroup.get(1)+randomStr);
+//        approvalGroupName.waitUntilVisible();
+//        act.pause(Duration.ofSeconds(3)).build().perform();
+//        return(approvalgroup.get(1)+randomStr);
+//    }
+
+    //below the advance version of above code once automation stable we can remvoe above code.
     public String validates_group_name(List<String> approvalgroup){
-        approvalGroupPage.waitUntilVisible();
-        Searchbar.waitUntilClickable().type(approvalgroup.get(1)+randomStr);
+        // 1. Wait for a reliable, interactive element instead of brittle header text
+        Searchbar.waitUntilVisible();
+        String baseName = approvalgroup.get(1).trim();
+        // 2. Fetch the EXACT dynamic name generated during the creation step
+        String exactGroupName = net.serenitybdd.core.Serenity.sessionVariableCalled("STORED_APPROVAL_GROUP_NAME");
+        // Failsafe fallback just in case the session variable isn't found
+        if (exactGroupName == null || exactGroupName.isEmpty()) {
+            exactGroupName = baseName + (randomStr != null ? randomStr.toString() : "");
+        }
+        log.info("Validating and searching for group name: " + exactGroupName);
+        // 3. Perform the search
+        Searchbar.waitUntilClickable().click();
+        Searchbar.clear();
+        Searchbar.sendKeys(exactGroupName);
+        // 4. Wait for the table to filter down to our specific row
         approvalGroupName.waitUntilVisible();
-        act.pause(Duration.ofSeconds(3)).build().perform();
-        return(approvalgroup.get(1)+randomStr);
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        return exactGroupName;
     }
 
     public void user_fills_the_organization_name(DataTable table){

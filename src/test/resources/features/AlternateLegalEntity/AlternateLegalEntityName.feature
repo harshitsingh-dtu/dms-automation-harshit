@@ -9,26 +9,26 @@ Scenario: Validate all the Alternate Legal Entity Screen Elements
     Then Validate User is on Alternate Legal Entity names Screen
     Then User searches for the LEI in the search bar
       |update screen search lei|
-      |SBC Bold 2 Agri & FoodTech 2326 B.V.|
+      |FIRSTRAND BANK|
     And User validates data
       | Data               |
       | LEI                |
       |Legal entity name   |
-      |724500G6ZKT5TRY3ZM16|
+      |ZAYQDKTCATIXF9OQY690|
     Then User clicks on update button
     Then User validates user is on Organisation information screen
     Then User searches for the LEI in the search bar
       |update screen search lei|
-      |SBC Bold 2 Agri & FoodTech 2326 B.V.             |
+      |FIRSTRAND BANK         |
     And User validates data
       | Data                |
       | LEI                 |
-      | SBC Bold 2 Agri & FoodTech 2326 B.V.   |
-      | 724500G6ZKT5TRY3ZM16|
+      | FIRSTRAND BANK   |
+      | ZAYQDKTCATIXF9OQY690|
     Then User clicks on versions button
     And User validates data
       | Data               |
-      |724500G6ZKT5TRY3ZM16|
+      |ZAYQDKTCATIXF9OQY690|
 
   @TC-7897 @TC-7900
   Scenario: Verify User is able to update the name of the org
@@ -36,7 +36,7 @@ Scenario: Validate all the Alternate Legal Entity Screen Elements
     Then Validate User is on Alternate Legal Entity names Screen
     Then User searches for the LEI in the search bar
       |update screen search lei   |
-      |SBC Bold 2 Agri & FoodTech 2326 B.V.       |
+      |FIRSTRAND BANK       |
     Then User clicks on update button
     Then User clicks on versions button
     Then User click on Add new button
@@ -211,7 +211,7 @@ Scenario: Validate all the Alternate Legal Entity Screen Elements
     Then User click on Add new button
     And User enters new Alternate name and Comments
       |New Alternate Name    |Comments        |
-      |SBC Bold 2 Agri & FoodTech 2326 B.V.  | Resetting Data |
+      |FIRSTRAND BANK  | Resetting Data |
     Then Clicks on Submit Button
     Then User validates text is visible
       |Text                      |

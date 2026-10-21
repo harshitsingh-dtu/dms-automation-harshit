@@ -69,6 +69,7 @@ Feature: No-change versioning and approval bypass rules for DN and 4-Ways agreem
     Then User validates the toast message
       |Document is Approved|
 
+
   @DN_DataCreation
   Scenario: User creates an EDN and it goes into in-approval
     Given User resets DN document

@@ -42,6 +42,16 @@ Feature: Validating 4way Amendment Scenarios
 
   @TC-2528
   Scenario: Validate preview of user edited & copied details in document - 4 way
+    Given User resets 4Way document
+      | docTypeId         | 4dcb345e-4611-4a3c-931f-b5325c3df722 |
+      | pb1LeiId          | 254900SLCV8KI86BHL86                |
+      | pb1OrgTypeKey     | 1                                    |
+      | pb2LeiId          | 724500SKJBPCQP9YV662                 |
+      | pb2OrgTypeKey     | 1                                    |
+      | client1LeiId      | 9845008BSEED6B1A9984                 |
+      | client1OrgTypeKey | 3                                    |
+      | client2LeiId      | 6SHGI4ZSSLCXXQSBB395                |
+      | client2OrgTypeKey | 3                                    |
     Given User is on Document Page
     And user will select Column Values on Document listing screen
       | Column Name     | value    |
@@ -58,7 +68,7 @@ Feature: Validating 4way Amendment Scenarios
       | Client 2       | CITIGROUP INC.                        |
     Then User clicks on Next button
     Then User clicks on Limit Scope
-    And User clicks on edit icon
+    #And User clicks on edit icon
     And User clicks on Delete icon for limit line
     And User will input Calculation Type
       | Calculation Type |
@@ -84,7 +94,10 @@ Feature: Validating 4way Amendment Scenarios
     And User clicks on Save As Draft button
     Then User clicks on Preview & Submit tab
     And User clicks on Limit Scope Tab in Final Preview
-    And User validates the limit line
+#    And User validates the limit line
+#      | Calculation Type | Limit Value     | Netting Type | Bullion trades | Delta | Product Family | Exclude CLS |
+#      | DSL              | 999999999999999 | Greater L/S  | Exclude Metals | Yes   | Exotic Options | Yes         |
+    And User validates the limit line on Final Preview screen
       | Calculation Type | Limit Value     | Netting Type | Bullion trades | Delta | Product Family | Exclude CLS |
       | DSL              | 999999999999999 | Greater L/S  | Exclude Metals | Yes   | Exotic Options | Yes         |
     Then User clicks on Cancel button

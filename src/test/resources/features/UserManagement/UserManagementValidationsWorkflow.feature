@@ -131,9 +131,16 @@ Feature: User Management validation workflows for listing screen
       |automation.user1@yopmail.com|
     Then User clicks on update button
     Then User can see role mapping,LEI,Org type actions
-    Then User will search for LEI org type and remove it on the user management service edit screen
+    Then User removes the existing LEI mapping if present
       | Org LEI                               |Doc Type| Org type |
       | OSTTRA INDIA SERVICES PRIVATE LIMITED |DN      | PB       |
+    Then User waits for 3 seconds
+    Given User is on the User onboarding screen
+    When User will search for the User
+      |User|
+      |automation.user1@yopmail.com|
+    Then User clicks on update button
+    Then User can see role mapping,LEI,Org type actions
     And User is able to select Doc type from Doc type dropdown
       |Doc Type|
       |DN|
@@ -145,6 +152,7 @@ Feature: User Management validation workflows for listing screen
       |PB|
     And User is able to add the LEI Org type combination
     And user will submit the changes
+    Then User waits for 1 seconds
     Then User validates the user update notification
     And User reaches the User Management screen
 

@@ -432,8 +432,12 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
                 DocumentFrameworkPageObject.getMSDA_text()
         );
         DocumentFrameworkPageObject.getMSDA_text().shouldBeVisible();
+        // Open Calendar
         DocumentFrameworkPageObject.getMSDA_date_input().waitUntilClickable().click();
+        withAction().pause(Duration.ofMillis(500)).build().perform();
+        // Select new date
         DocumentFrameworkPageObject.getDate_selection().waitUntilClickable().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
 
     @And("User validates MasterAgreement dates is visible and select random date")
@@ -451,8 +455,14 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         );
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getMasterGiveUp_textDF().waitUntilVisible().isVisible());
+
+        // Open Calendar
         DocumentFrameworkPageObject.getMasterGiveUp_date_input().waitUntilClickable().click();
+        withAction().pause(Duration.ofMillis(500)).build().perform();
+
+        // Select new date
         DocumentFrameworkPageObject.getDate_selection().waitUntilClickable().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
 
     @And("User validates EMTA dates is visible and select random date")
@@ -463,8 +473,14 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         );
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.getEMTA_text().waitUntilVisible().isVisible());
+
+        // Open Calendar
         DocumentFrameworkPageObject.getEMTA_date_input().waitUntilClickable().click();
+        withAction().pause(Duration.ofMillis(500)).build().perform();
+
+        // Select new date
         DocumentFrameworkPageObject.getDate_selection().waitUntilClickable().click();
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
 
     @And("User validates EMTA dates is visible and deselect random date")
@@ -895,6 +911,7 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
 
     @Then("The message sent success screen should load successfully")
     public void theMessageSentSuccessScreenShouldLoadSuccessfully() {
+        DocumentFrameworkPageObject.withAction().pause(Duration.ofSeconds(3)).build().perform();
         Assert.assertTrue(
                 "Expected the success screen to load, but elements are missing!",
                 DocumentFrameworkPageObject.isMessageSentSuccessUIVisible()
@@ -975,13 +992,22 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
         input.waitUntilPresent();
         String currentValue = input.getAttribute("value");
-        if (currentValue == null || currentValue.trim().isEmpty()) {
+        // FIX: Explicitly check if the value is the default "Select Date" text
+        if (currentValue == null || currentValue.trim().isEmpty() || currentValue.trim().equalsIgnoreCase("Select Date")) {
             log.info(fieldName + " date is empty. Selecting a random date...");
-            input.waitUntilClickable().click();
+            try {
+                input.waitUntilClickable().click();
+            } catch (Exception e) {
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", input);
+            }
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            DocumentFrameworkPageObject.getDate_selection().waitUntilClickable().click();
+            try {
+                DocumentFrameworkPageObject.getDate_selection().waitUntilClickable().click();
+            } catch (Exception e) {
+                // Fallback to JS click if the calendar overlay blocks standard clicks
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", DocumentFrameworkPageObject.getDate_selection());
+            }
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-
         } else {
             log.info(fieldName + " already has a date selected: " + currentValue + ". Skipping selection.");
         }

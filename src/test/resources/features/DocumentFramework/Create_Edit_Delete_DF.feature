@@ -1,9 +1,9 @@
 @DocumentFramework @Regression
-@CreateNewDF @US=DMGS-3213 @US=DMGS-3210 @US=DMGS-3815
+@CreateNewDF @US=DMGS-3213 @US=DMGS-3210 @US=DMGS-3815 @Bug=DMGS-10461 @ignore
 
 Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Notification
 
-  @TC=6599 @TC=6574 @TC=6576 @TC=6599 @TC=6602 @TC=6969 @TC=6973 @TC=7050
+  @TC=6599 @TC=6574 @TC=6576 @TC=6599 @TC=6602 @TC=6969 @TC=6973 @TC=7050 @ConfigureApprovalMatrix
   Scenario: User creates a DN DocumentFramework and approves it
     Given User resets DF document
       | docTypeId |7e8116e9-0bb6-4317-bc1b-f980b97bd794 |

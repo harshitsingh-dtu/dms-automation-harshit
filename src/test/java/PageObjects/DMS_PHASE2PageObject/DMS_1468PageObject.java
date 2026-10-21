@@ -15,6 +15,7 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.Map;
 
 @Data
 @Slf4j
@@ -342,6 +343,13 @@ public void click_on_random_Organisation_Update_button(){
     public void search_random_LEIid(){
         int list_item=random.nextInt(LEIid_list_onUpdatescreen.size());
         withAction().moveToElement(search_LEI_onUpdatescreen).click().sendKeys(LEIid_list_onUpdatescreen.get(list_item).getText()).pause(Duration.ofSeconds(4)).build().perform();
+    }
+
+    public void search_specific_LEIid(String leiId) {
+        log.info("Searching for specific LEI: " + leiId);
+        search_LEI_onUpdatescreen.waitUntilClickable();
+        search_LEI_onUpdatescreen.clear();
+        withAction().moveToElement(search_LEI_onUpdatescreen).click().sendKeys(leiId).pause(Duration.ofSeconds(3)).build().perform();
     }
 //public void clickSubmit()
 //{
@@ -878,4 +886,81 @@ public void bulk_update_sidewindow_toOnline(List<String> list){
         }
     }
 
+
+    /**
+     * Loops through multiple roles to set up baseline test data in one batch
+     */
+    public void setupBaselineDataState(io.cucumber.datatable.DataTable table, String requiredState) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+
+        for (Map<String, String> row : data) {
+            String role = row.get("org type").trim();
+            log.info("--- Data Setup: Checking baseline state for " + role + " ---");
+
+            String roleSuffix = "";
+            if (role.equalsIgnoreCase("PB")) roleSuffix = "PBStatus";
+            else if (role.equalsIgnoreCase("EB")) roleSuffix = "EBStatus";
+            else if (role.equalsIgnoreCase("Client")) roleSuffix = "ClientStatus";
+
+            String cellXpath = "//td[contains(@data-testid, '" + roleSuffix + "')]";
+            WebElementFacade cellElement = find(By.xpath(cellXpath));
+            cellElement.waitUntilVisible();
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });", cellElement);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+            WebElementFacade stateLabel = cellElement.find(By.xpath(".//span[contains(@class, 'MuiTypography-root')] | .//label"));
+            String currentState = stateLabel.getText().trim();
+
+            if (currentState.equalsIgnoreCase(requiredState)) {
+                log.info("Precondition met: " + role + " is already " + requiredState + ". No reset needed.");
+                continue; // Skip to the next role in the loop
+            }
+
+            log.info("Setting precondition: Toggling " + role + " from " + currentState + " to " + requiredState);
+            clickMuiSwitchSafely(cellElement);
+
+            try {
+                if (confirmation_yes_btn.withTimeoutOf(Duration.ofSeconds(2)).isCurrentlyVisible()) {
+                    getJavascriptExecutorFacade().executeScript("arguments[0].click();", confirmation_yes_btn);
+                }
+            } catch (Exception ignored) {}
+
+            clickSubmit();
+            validateSuccess();
+            withAction().pause(Duration.ofSeconds(4)).build().perform(); // Wait for React to settle before moving to the next role
+        }
+        log.info("--- Data Setup Complete ---");
+    }
+    /**
+     * Helper to safely execute a native/JS click directly on the hidden MUI Checkbox
+     */
+    private void clickMuiSwitchSafely(WebElementFacade cellElement) {
+        try {
+            // Priority 1: JS Click directly on the hidden <input type="checkbox">.
+            WebElement checkbox = cellElement.findElement(org.openqa.selenium.By.xpath(".//input[@type='checkbox']"));
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", checkbox);
+        } catch (Exception e) {
+            // Priority 2: Native click on the wrapping MuiSwitch root span
+            try {
+                WebElement switchRoot = cellElement.findElement(org.openqa.selenium.By.xpath(".//span[contains(@class, 'MuiSwitch-root')]"));
+                withAction().moveToElement(switchRoot).click().build().perform();
+            } catch (Exception ex) {
+                // Priority 3: Fallback to the cell
+                cellElement.waitUntilClickable().click();
+            }
+        }
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+    }
+
+    /**
+     * Helper to accept the popup if it renders
+     */
+    private void acceptConfirmationPopup() {
+        try {
+            if (confirmation_yes_btn.withTimeoutOf(Duration.ofSeconds(2)).isCurrentlyVisible()) {
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", confirmation_yes_btn);
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+            }
+        } catch (Exception ignored) {}
+    }
 }

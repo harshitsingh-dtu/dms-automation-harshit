@@ -91,7 +91,7 @@ public class DMS_2198PageObject extends PageObject {
     @FindBy(xpath = "//th[text()='Covered PB counterparty/Class of covered PB counterparties']")
     private WebElementFacade firstColumn_text;
 
-    @FindBy(xpath = "//*[@data-testid='fund-drawer-multi-select']//input | //div[text()='Search & add fund']")
+    @FindBy(xpath = "//*[@data-testid='fund-drawer-multi-select'] | //div[text()='Search & add funds']")
     private WebElementFacade searchAndAddFund;
 
     @FindBy(xpath = "//*[@data-testid='fund-drawer-multi-select'] | //div[text()='Search & add funds']")

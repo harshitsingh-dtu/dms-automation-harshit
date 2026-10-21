@@ -1,4 +1,4 @@
-@DF_DNIntegration @Regression
+@DF_DNIntegration @Regression @rerun
  @Limit_AuthScope_with_In_Approval_EDN
 @US=DMGS-3806 @US=DMGS-3815
 

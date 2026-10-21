@@ -135,7 +135,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade authTenorValue4W;
     @FindBy(xpath = "//input[@class='tenor-input error' and @type = 'text']")
     private WebElementFacade authTenorValue4Werror;
-    @FindBy(xpath = "//input[@class='accordion-input']")
+    @FindBy(xpath = "//input[contains(@class, 'accordion-input')] | //input[contains(@data-testid, 'auth-accordion-tenor-value-input')]")
     private WebElementFacade EditTenorValue;
     @FindBy(xpath = "//input[@class='accordion-input']")
     private WebElementFacade EditTenorValueonDF;
@@ -360,7 +360,6 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade Doc_terminated_Notification;
     @FindBy(xpath = " //div[text()='Template Preview']")
     private WebElementFacade temp_preview;
-
     @FindBy(xpath = " //p[text()='Approval Workflow']")
     private WebElementFacade approval_workflow;
     @FindBy(xpath = "//*[text()='Prime Broker - 1']")
@@ -373,6 +372,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade document_term;
     @FindBy(xpath = "//*[text()='testing']")
     private WebElementFacade document_term_templateData;
+    @FindBy(xpath = "//*[text()='Test for Document Terms']")
+    private WebElementFacade document_term_templateDataAfterCodeReset;
     @FindBy(xpath = "//div[@class='header-name']")
     private WebElementFacade edit_document;
 
@@ -2730,7 +2731,13 @@ public class DocumentCreateNewPageObject extends PageObject {
             approval_workflow.waitUntilVisible();
             approval_workflow.click();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            approval_workflow_template_data.isDisplayed();
+//            Below line is commented out becuase Document template update workflows data reset
+//            approval_workflow_template_data.isDisplayed();
+
+            // Validate "No data found." is displayed in the Approval Workflow accordion
+            WebElementFacade noDataFoundMessage = find(By.xpath("//div[@data-testid='approval-workflow-accordion-details-empty']"));
+            Assert.assertTrue("The 'No data found.' message is not visible in Approval Workflow", noDataFoundMessage.isCurrentlyVisible());
+            Assert.assertEquals("Text mismatch in Approval Workflow", "No data found.", noDataFoundMessage.getText().trim());
             approval_workflow.click();
         } catch (Exception e) {
             log.error("Unable to open Approval workflow -->" + e);
@@ -2755,7 +2762,8 @@ public class DocumentCreateNewPageObject extends PageObject {
             document_term.waitUntilVisible();
             document_term.click();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            document_term_templateData.isDisplayed();
+//          document_term_templateData.isDisplayed();
+            document_term_templateDataAfterCodeReset.isDisplayed();
             document_term.click();
         } catch (Exception e) {
             log.error("Unable to open Document Terms workflow -->" + e);
@@ -3107,6 +3115,49 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
     }
 
+    public void validateLimitLine4Way(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+        for (Map<String, String> dataTable : data) {
+            log.info("Validating 4-Way Limit Line row...");
+
+            // Start building a dynamic XPath strictly scoped to the limit-line table body
+            StringBuilder dynamicXpath = new StringBuilder("//tbody[@data-testid='limit-line-table-body']//tr");
+
+            for (Map.Entry<String, String> entry : dataTable.entrySet()) {
+                String expectedValue = entry.getValue();
+                if (expectedValue != null && !expectedValue.trim().isEmpty()) {
+                    expectedValue = expectedValue.trim();
+
+                    // For modern MUI tables, the value could be rendered as text in a div/span
+                    // OR stored dynamically in the 'value' attribute of an input field.
+                    // This XPath checks BOTH conditions simultaneously within the row's child cells.
+                    dynamicXpath.append("[.//td[contains(normalize-space(.), '")
+                            .append(expectedValue)
+                            .append("') or .//input[contains(@value, '")
+                            .append(expectedValue)
+                            .append("')]]]");
+                }
+            }
+
+            try {
+                WebElementFacade limitRow = find(By.xpath(dynamicXpath.toString()));
+
+                // Scroll into view to ensure it's rendered properly
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", limitRow);
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+
+                Assert.assertTrue("Limit line matching the provided criteria was not found or displayed.", limitRow.isCurrentlyVisible());
+                log.info("Successfully validated 4-Way Limit Line row.");
+
+            } catch (Exception e) {
+                log.error("Failed to find Limit Line using XPath: " + dynamicXpath.toString());
+                Assert.fail("4-Way Limit line matching the criteria was not found: " + e.getMessage());
+            }
+        }
+    }
+
     public void validateLimitLineDeleted(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         withAction().pause(Duration.ofSeconds(2)).build().perform();
@@ -3122,6 +3173,45 @@ public class DocumentCreateNewPageObject extends PageObject {
             }
         } catch (NoSuchElementException e) {
             throw new RuntimeException(e);
+        }
+    }
+
+    public void validateLimitLineOnFinalPreview(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        for (Map<String, String> dataTable : data) {
+            log.info("Validating Limit Line on Final Preview with data: " + dataTable);
+            StringBuilder dynamicXpath = new StringBuilder("//div[contains(@class, 'limitscope-preview')]//table//tbody//tr");
+            for (Map.Entry<String, String> entry : dataTable.entrySet()) {
+                String key = entry.getKey();
+                String expectedValue = entry.getValue();
+                if (expectedValue != null && !expectedValue.trim().isEmpty()) {
+                    expectedValue = expectedValue.trim();
+                    if (key.equalsIgnoreCase("Limit Value")) {
+                        String cleanExpected = expectedValue.replace(",", "").replace("$", "").trim();
+                        dynamicXpath.append("[.//td[contains(translate(normalize-space(.), '$, ', ''), '")
+                                .append(cleanExpected)
+                                .append("')]]");
+                    } else {
+                        // Standard matching for other columns like DSL, Exotic Options, etc.
+                        dynamicXpath.append("[.//td[contains(normalize-space(.), '")
+                                .append(expectedValue)
+                                .append("')]]");
+                    }
+                }
+            }
+
+            try {
+                WebElementFacade limitRow = find(By.xpath(dynamicXpath.toString()));
+                // Scroll to the row to ensure it's visible
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", limitRow);
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                Assert.assertTrue("Limit line was not displayed in Final Preview.", limitRow.isCurrentlyVisible());
+                log.info("Successfully validated Limit Line row on Final Preview.");
+            } catch (Exception e) {
+                log.error("Failed to find Limit Line on Final Preview using XPath: " + dynamicXpath.toString());
+                Assert.fail("Limit line matching criteria was not found on Final Preview. " + e.getMessage());
+            }
         }
     }
 
@@ -3386,7 +3476,7 @@ public class DocumentCreateNewPageObject extends PageObject {
         int retries = 0;
         while (!success && retries < 3) {
             try {
-                WebElement element = getDriver().findElement(By.xpath("(//div[contains(@class,'MuiSwitch-root')]//input[@type='checkbox'])[1]"));
+                WebElement element = getDriver().findElement(By.xpath("//tbody[@data-testid='limit-line-table-body']//tr[1]//input[@type='checkbox']"));
                 evaluateJavascript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
                 boolean isChecked = element.isSelected() || (Boolean) evaluateJavascript("return arguments[0].checked || (arguments[0].parentElement && arguments[0].parentElement.classList.contains('Mui-checked'));", element);

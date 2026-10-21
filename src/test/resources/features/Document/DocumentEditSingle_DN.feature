@@ -73,14 +73,32 @@ Feature: Validating workflow for Single Edit Documents
   @TC=6925 @TC=6926 @TC=6927 @TC=6928 @TC=6929 @TC=6936 @TC=6860
   Scenario: Validate visibility of window period for Auth line
     Given User is on the all document screen
-    And user will select Column Values on Document listing screen
-      |Column Name                   |value                |
-      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
-      |EB-1 Legal Entity Name        |Enbridge Pipelines (Ozark) L.L.C.        |
-      |Client-1 Legal Entity Name    |3G Fund, L.P.        |
-      |Document Status               |Draft                |
-    Then User clicks on edit icon
-    And User clicks on Auth Scope Tab
+    Given User resets DN document
+      | docTypeId   | 2bf00cd5-9056-41a1-a44d-5eb7a555010d |
+      | pbLeiId     | 254900SLCV8KI86BHL86                 |
+      | ebLeiId     | 506700B3ZA956GIX6Q24                 |
+      | clientLeiId | 724500Q59D1FS2E4PI53                 |
+    Given User will go to Document screen
+    Then User clicks on Create New Document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | DN            | PB        |
+    And User select the LEIs
+      |Prime Broker 1   |OSTTRA INDIA SERVICES PRIVATE LIMITED      |
+      |EB 1             |Bank of China Limited, Geneva branch       |
+      |Client 1         |Koudenburg B.V.                            |
+    Then User clicks on Next button
+    Then User validates the toast message
+      | Document Created |
+    Then User clicks on Auth Scope Tab
+#    And user will select Column Values on Document listing screen
+#      |Column Name                   |value                |
+#      |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED                |
+#      |EB-1 Legal Entity Name        |Enbridge Pipelines (Ozark) L.L.C.        |
+#      |Client-1 Legal Entity Name    |3G Fund, L.P.        |
+#      |Document Status               |Draft                |
+#    Then User clicks on edit icon
+#    And User clicks on Auth Scope Tab
     And Validate following field is not displayed
       |Field    |
       |Auth Tenor    |

@@ -232,9 +232,12 @@ Feature: Validating 4way Continually saving data when applying agreement amendme
       | Asset Class | Product Family  | Product          |
       | FX          | Volatility      | Volatility Swap  |
     Then User clicks on Next button
-    And User validates the limit line
-      | Calculation Type|Netting Type  | Bullion trades| Delta  |Product Family     |
-      | DSL             |Greater L/S   | Exclude Metals|  Yes   | Exotic Options    |
+#    And User validates the limit line
+#      | Calculation Type|Netting Type  | Bullion trades| Delta  |Product Family     |
+#      | DSL             |Greater L/S   | Exclude Metals|  Yes   | Exotic Options    |
+    And User validates the limit line for 4way doc
+      | Calculation Type | Netting Type | Bullion trades | Delta | Product Family |
+      | DSL              | Greater L/S  | Exclude Metals | Yes   | Exotic Options |
     Then User clicks on Next button
     Then User will click on USP Rider tab in document edit
     Then User tick the USP Rider checkbox

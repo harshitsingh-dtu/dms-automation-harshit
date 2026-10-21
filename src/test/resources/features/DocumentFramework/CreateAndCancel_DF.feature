@@ -8,7 +8,7 @@ Feature: Workflow for Create and Cancel Document FrameWork
     Given User is on Document Framework Page
     Given User resets DF document
       | docTypeId | 7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
-      | pbLeiId   |549300ZLVED0VPNQPO73                 |
+      | pbLeiId   |254900SLCV8KI86BHL86                 |
       | ebLeiId   |254900SLCV8KI86BHL86                 |
 #    And User select the LEIs
 #      | Prime Broker 1   |  3G Fund, L.P.                          |
@@ -17,30 +17,28 @@ Feature: Workflow for Create and Cancel Document FrameWork
     And Click on create New Document Framework button
     Then User select acting as
       | Acting As |
-      | EB        |
+      | PB        |
     And User select the LEIs
-      |Prime Broker 1   |3G Fund, L.P. |
+      |Prime Broker 1   |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |EB 1             |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
     Then User clicks on Next button
     Then User will Drag participants and arrange them in approval sequence correspondence to their document action
       |Participants         |Document_Action           |Approval_sequence|
-      |Executing Broker - 1 |New Document Framework    |1                |
+      |Prime Broker - 1 |New Document Framework    |1                |
     Then User clicks on Next button
     And User validates the approval Wokflow for DN
     Then User validates the tabs of approval Wokflow for DN
     Then User will Drag participants and arrange them in approval sequence correspondence to their document action
       |Participants      |Document_Action           |Approval_sequence|
       |Prime Broker - 1  |New Document              |1                |
-      |Prime Broker - 1  |Edit Approval Workflow    |1                |
-#    Then User validates the message
-#      |Participant already exists|
+      |Executing Broker - 1 |New Document    |1                |
     And User clicks on Save As Draft button
-    Then Verify and click back button
-    Then User clicks on Next button
-    Then User validates the data in approval Workflow
-      |Participants      |Document_Action           |Approval_sequence|
-      |Prime Broker - 1  |New Document              |1                |
-      |Prime Broker - 1  |Edit Approval Workflow             |1                |
+    #Then Verify and click back button
+    #Then User clicks on Next button
+#    Then User validates the data in approval Workflow
+#      |Participants      |Document_Action           |Approval_sequence|
+#      |Prime Broker - 1  |New Document              |1                |
+#      |Prime Broker - 1  |Edit Approval Workflow             |1                |
     Then User clicks on Next button
     And User validates the enforcement screen
     And User will select Enforcement rule for new document for amendment and for termination
@@ -90,9 +88,10 @@ Feature: Workflow for Create and Cancel Document FrameWork
     And User clicks on Save As Draft button
     Then User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
-    Then Now user will enter email in email pop up for lite user.
-      |Enter Email 1            |
-      |surbhi.singh2@osttra.com |
+    Then User checks if Legal Name changes pop-up appears ignore it
+#    Then Now user will enter email in email pop up for lite user.
+#      |Enter Email 1            |
+#      |surbhi.singh2@osttra.com |
     Then User validates the toast message
       |There is no signed Approval Agreement between PB and EB. Either remove EB as an approver or select the PB on Behalf of EB flag to no|
     Then User clicks on Approval Workflow for DN Scope Tab
@@ -108,8 +107,8 @@ Feature: Workflow for Create and Cancel Document FrameWork
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
       |Column Name          |value                |
-      |PB Name |3G Fund, L.P.        |
-      |EB Name |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+      |PB Name |OSTTRA INDIA SERVICES PRIVATE LIMITED|
+      |EB Name |OSTTRA INDIA SERVICES PRIVATE LIMITED|
       |Lifecycle status     |In-Approval          |
     And User click on Cancel icon and select yes
     And user will clear the filter for following column

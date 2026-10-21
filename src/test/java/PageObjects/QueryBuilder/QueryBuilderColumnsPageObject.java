@@ -589,6 +589,123 @@ public void columnText_search(DataTable columns) {
 //    }
 /// ///////////////////////////////////////////////////
 
+//public void verifyColumnNew(DataTable columns) {
+//    List<Map<String, String>> data = columns.asMaps(String.class, String.class);
+//    WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(15));
+//
+//    for (Map<String, String> row : data) {
+//        String columnName = row.get("Column Name");
+//        String value = row.get("value").trim();
+//        log.info("Applying filter on column '{}' with value '{}'", columnName, value);
+//
+//        try {
+//            String lowerCaseColumnName = columnName.toLowerCase().trim();
+//            String headerXpath = "//th[descendant::*[translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerCaseColumnName + "']] | //th[contains(translate(@data-testid, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerCaseColumnName + "')]";
+//
+//            WebElement columnHeader = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(headerXpath)));
+//            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", columnHeader);
+//            withAction().pause(Duration.ofSeconds(1)).build().perform();
+//            //CLEAR PREVIOUS SELECTION
+//            try {
+//                List<WebElement> clearIcons = columnHeader.findElements(By.xpath(".//*[local-name()='svg' and (@data-testid='CancelIcon' or @data-testid='CloseIcon' or contains(@class, 'clear'))] | .//button[@title='Clear'] | .//div[contains(@class, 'endAdornment')]//button"));
+//                for (WebElement clearIcon : clearIcons) {
+//                    if (clearIcon.isDisplayed()) {
+//                        log.info("Found existing value. Clearing previous filter for: " + columnName);
+//                        // Using JS click to bypass any UI overlays
+//                        getJavascriptExecutorFacade().executeScript("arguments[0].click();", clearIcon);
+//                        withAction().pause(Duration.ofSeconds(1)).build().perform();
+//                        break;
+//                    }
+//                }
+//            } catch (Exception ignored) {
+//                // Ignore if clear icon isn't found, meaning the field is already empty
+//            }
+//
+//            // 3. Open Filter and Type Value safely
+//            WebElement filterInput = wait.until(ExpectedConditions.elementToBeClickable(columnHeader.findElement(By.xpath(".//input"))));
+//
+//            try {
+//                filterInput.click();
+//            } catch (Exception e) {
+//                getJavascriptExecutorFacade().executeScript("arguments[0].click();", filterInput); // JS fallback bypasses overlays
+//            }
+//
+//            // Backup text clearing using keyboard commands
+//            filterInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+//            withAction().pause(Duration.ofMillis(500)).build().perform();
+//
+//            filterInput.sendKeys(value);
+//            filterInput.sendKeys(Keys.SPACE, Keys.BACK_SPACE);
+//            withAction().pause(Duration.ofSeconds(3)).build().perform(); // Wait for React to render the dropdown
+//            // 4. EXACT TEXT MATCH LOGIC
+//            List<WebElement> allOptions = getDriver().findElements(By.xpath("//li[@role='option'] | //div[@role='presentation']//li"));
+//            WebElement exactMatchOption = null;
+//
+//            for (WebElement opt : allOptions) {
+//                String visibleText = opt.getText().replaceAll("\\n", " ").trim();
+//                if (visibleText.equalsIgnoreCase(value)) {
+//                    exactMatchOption = opt;
+//                    log.info("Found EXACT dropdown match for: " + visibleText);
+//                    break;
+//                }
+//            }
+//
+//            // 5. Click the Exact Match
+//            if (exactMatchOption != null) {
+//                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", exactMatchOption);
+//                withAction().pause(Duration.ofMillis(500)).build().perform();
+//
+//                // Prioritize clicking the actual checkbox inside the option, otherwise click the row
+//                List<WebElement> checkboxes = exactMatchOption.findElements(By.xpath(".//input[@type='checkbox'] | .//*[contains(@class,'MuiCheckbox-root')] | .//*[local-name()='svg']"));
+//                if (!checkboxes.isEmpty()) {
+//                    try {
+//                        checkboxes.get(0).click();
+//                    } catch (Exception e) {
+//                        getJavascriptExecutorFacade().executeScript("arguments[0].click();", checkboxes.get(0));
+//                    }
+//                } else {
+//                    try {
+//                        exactMatchOption.click();
+//                    } catch (Exception e) {
+//                        getJavascriptExecutorFacade().executeScript("arguments[0].click();", exactMatchOption);
+//                    }
+//                }
+//            } else {
+//                log.warn("Exact match not found. Falling back to ARROW_DOWN + ENTER for text input fields.");
+//                filterInput.sendKeys(Keys.ARROW_DOWN, Keys.ENTER);
+//            }
+//
+//            withAction().pause(Duration.ofSeconds(1)).build().perform();
+//
+//            // 6. Close the dropdown safely
+//            boolean closedViaButton = false;
+//            try {
+//                List<WebElement> closeBtns = getDriver().findElements(By.xpath("//button[@title='Close']"));
+//                for (WebElement cb : closeBtns) {
+//                    if (cb.isDisplayed()) {
+//                        cb.click();
+//                        closedViaButton = true;
+//                        break;
+//                    }
+//                }
+//            } catch (Exception ignored) {}
+//
+//            if (!closedViaButton) {
+//                try {
+//                    withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
+//                } catch (Exception ignored) {}
+//            }
+//            withAction().pause(Duration.ofSeconds(2)).build().perform();
+//
+//        } catch (Exception e) {
+//            log.error("Failed to filter column '{}'. Error: {}", columnName, e.getMessage());
+//            org.junit.Assert.fail("Failed to apply filter on Document listing screen.");
+//        }
+//    }
+//}
+
+//////////////we can remove above two method once our report works perfectly introduce this new code becuase above code not work in case of 4w is removw 'w'
+/// because of this wrong doc clicked//////////////////
 public void verifyColumnNew(DataTable columns) {
     List<Map<String, String>> data = columns.asMaps(String.class, String.class);
     WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(15));
@@ -605,96 +722,105 @@ public void verifyColumnNew(DataTable columns) {
             WebElement columnHeader = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(headerXpath)));
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", columnHeader);
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            //CLEAR PREVIOUS SELECTION
+
+            // 1. CLEAR PREVIOUS SELECTION
             try {
                 List<WebElement> clearIcons = columnHeader.findElements(By.xpath(".//*[local-name()='svg' and (@data-testid='CancelIcon' or @data-testid='CloseIcon' or contains(@class, 'clear'))] | .//button[@title='Clear'] | .//div[contains(@class, 'endAdornment')]//button"));
                 for (WebElement clearIcon : clearIcons) {
                     if (clearIcon.isDisplayed()) {
                         log.info("Found existing value. Clearing previous filter for: " + columnName);
-                        // Using JS click to bypass any UI overlays
                         getJavascriptExecutorFacade().executeScript("arguments[0].click();", clearIcon);
                         withAction().pause(Duration.ofSeconds(1)).build().perform();
                         break;
                     }
                 }
-            } catch (Exception ignored) {
-                // Ignore if clear icon isn't found, meaning the field is already empty
-            }
+            } catch (Exception ignored) { }
 
-            // 3. Open Filter and Type Value safely
+            // 2. Open Filter and Type Value safely
             WebElement filterInput = wait.until(ExpectedConditions.elementToBeClickable(columnHeader.findElement(By.xpath(".//input"))));
 
             try {
                 filterInput.click();
             } catch (Exception e) {
-                getJavascriptExecutorFacade().executeScript("arguments[0].click();", filterInput); // JS fallback bypasses overlays
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", filterInput);
             }
 
-            // Backup text clearing using keyboard commands
             filterInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
             withAction().pause(Duration.ofMillis(500)).build().perform();
 
-            filterInput.sendKeys(value);
-            filterInput.sendKeys(Keys.SPACE, Keys.BACK_SPACE);
-            withAction().pause(Duration.ofSeconds(3)).build().perform(); // Wait for React to render the dropdown
-            // 4. EXACT TEXT MATCH LOGIC
-            List<WebElement> allOptions = getDriver().findElements(By.xpath("//li[@role='option'] | //div[@role='presentation']//li"));
-            WebElement exactMatchOption = null;
+            // 3. IDENTIFY IF IT IS A DROPDOWN OR A STANDARD TEXT FIELD
+            // ADDED 'PHYSICALLY' TO THE REGEX TO FIX THE BULLION COLUMN ISSUE WITHOUT BREAKING OTHERS
+            boolean isDropdown = columnName.toUpperCase().matches(".*(PB|EB|CLIENT|STATUS|LIFECYCLE|TYPE|CURRENC|PHYSICALLY.*).*");
 
-            for (WebElement opt : allOptions) {
-                String visibleText = opt.getText().replaceAll("\\n", " ").trim();
-                if (visibleText.equalsIgnoreCase(value)) {
-                    exactMatchOption = opt;
-                    log.info("Found EXACT dropdown match for: " + visibleText);
-                    break;
-                }
-            }
+            if (isDropdown) {
+                // --- DROPDOWN LOGIC (e.g. Document Status) ---
+                filterInput.sendKeys(value);
 
-            // 5. Click the Exact Match
-            if (exactMatchOption != null) {
-                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", exactMatchOption);
+                // Crucial wait before sending SPACE/BACKSPACE to prevent React swallowing the last character
                 withAction().pause(Duration.ofMillis(500)).build().perform();
+                filterInput.sendKeys(Keys.SPACE, Keys.BACK_SPACE);
+                withAction().pause(Duration.ofSeconds(3)).build().perform(); // Wait for React to render the dropdown
 
-                // Prioritize clicking the actual checkbox inside the option, otherwise click the row
-                List<WebElement> checkboxes = exactMatchOption.findElements(By.xpath(".//input[@type='checkbox'] | .//*[contains(@class,'MuiCheckbox-root')] | .//*[local-name()='svg']"));
-                if (!checkboxes.isEmpty()) {
-                    try {
-                        checkboxes.get(0).click();
-                    } catch (Exception e) {
-                        getJavascriptExecutorFacade().executeScript("arguments[0].click();", checkboxes.get(0));
-                    }
-                } else {
-                    try {
-                        exactMatchOption.click();
-                    } catch (Exception e) {
-                        getJavascriptExecutorFacade().executeScript("arguments[0].click();", exactMatchOption);
-                    }
-                }
-            } else {
-                log.warn("Exact match not found. Falling back to ARROW_DOWN + ENTER for text input fields.");
-                filterInput.sendKeys(Keys.ARROW_DOWN, Keys.ENTER);
-            }
+                List<WebElement> allOptions = getDriver().findElements(By.xpath("//li[@role='option'] | //div[@role='presentation']//li"));
+                WebElement exactMatchOption = null;
 
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
-
-            // 6. Close the dropdown safely
-            boolean closedViaButton = false;
-            try {
-                List<WebElement> closeBtns = getDriver().findElements(By.xpath("//button[@title='Close']"));
-                for (WebElement cb : closeBtns) {
-                    if (cb.isDisplayed()) {
-                        cb.click();
-                        closedViaButton = true;
+                for (WebElement opt : allOptions) {
+                    String visibleText = opt.getText().replaceAll("\\n", " ").trim();
+                    if (visibleText.equalsIgnoreCase(value)) {
+                        exactMatchOption = opt;
+                        log.info("Found EXACT dropdown match for: " + visibleText);
                         break;
                     }
                 }
-            } catch (Exception ignored) {}
 
-            if (!closedViaButton) {
+                if (exactMatchOption != null) {
+                    getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", exactMatchOption);
+                    withAction().pause(Duration.ofMillis(500)).build().perform();
+
+                    List<WebElement> checkboxes = exactMatchOption.findElements(By.xpath(".//input[@type='checkbox'] | .//*[contains(@class,'MuiCheckbox-root')] | .//*[local-name()='svg']"));
+                    if (!checkboxes.isEmpty()) {
+                        try { checkboxes.get(0).click(); } catch (Exception e) { getJavascriptExecutorFacade().executeScript("arguments[0].click();", checkboxes.get(0)); }
+                    } else {
+                        try { exactMatchOption.click(); } catch (Exception e) { getJavascriptExecutorFacade().executeScript("arguments[0].click();", exactMatchOption); }
+                    }
+                } else {
+                    log.warn("Exact match not found. Falling back to ARROW_DOWN + ENTER");
+                    filterInput.sendKeys(Keys.ARROW_DOWN, Keys.ENTER);
+                }
+
+                // Close the dropdown safely
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                boolean closedViaButton = false;
                 try {
-                    withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
+                    List<WebElement> closeBtns = getDriver().findElements(By.xpath("//button[@title='Close']"));
+                    for (WebElement cb : closeBtns) {
+                        if (cb.isDisplayed()) {
+                            cb.click();
+                            closedViaButton = true;
+                            break;
+                        }
+                    }
                 } catch (Exception ignored) {}
+
+                if (!closedViaButton) {
+                    try {
+                        withAction().keyDown(Keys.SHIFT).sendKeys(Keys.TAB).keyUp(Keys.SHIFT).build().perform();
+                    } catch (Exception ignored) {}
+                }
+
+            } else {
+                // --- SIMPLE TEXT INPUT LOGIC (e.g. Document ID) ---
+                // Safely type character-by-character so React records every single keystroke perfectly
+                for (char c : value.toCharArray()) {
+                    filterInput.sendKeys(String.valueOf(c));
+                    withAction().pause(Duration.ofMillis(100)).build().perform();
+                }
+                withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+                // No dropdown to close, just hit ENTER to trigger the API search
+                filterInput.sendKeys(Keys.ENTER);
             }
+
             withAction().pause(Duration.ofSeconds(2)).build().perform();
 
         } catch (Exception e) {

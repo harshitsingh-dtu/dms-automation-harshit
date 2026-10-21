@@ -60,6 +60,10 @@ public class UserManagementEditDetailsValidationStep {
     public void user_will_search_for_lei_org_type_and_remove_it_on_the_user_management_service_edit_screen(DataTable table)  {
         userManagementEditDetailsPageObject.remove_LEIOrgtype(table);
     }
+    @Then("User removes the existing LEI mapping if present")
+    public void userRemovesExistingLeiMappingIfPresent(DataTable dataTable) {
+        userManagementEditDetailsPageObject.removeLeiMappingIfExists(dataTable);
+    }
     @Then("User should observe no changes")
     public void user_should_observe_no_changes(){
 

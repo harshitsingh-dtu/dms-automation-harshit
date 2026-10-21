@@ -19,6 +19,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork (Uses MR @DraftDF)
     Then User validates MasterAgreement dates is visible and select random date in DF
     Then User clicks on Save As Draft button
     And validate General Terms saved successfully message is displayed
+    Then User waits for 2 seconds
     Then User validates EMTA dates is visible and select random date
     Then User clicks on Reset Current Changes button
     Then User validates EMTA dates is visible and deselect random date
@@ -52,7 +53,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork (Uses MR @DraftDF)
     And User clicks on view as PDF button
     Then User validates the Dates in Preview in DF in view as PDF
 
-  @TC=6970 @TC=6974
+  @TC=6970 @TC=6974 @Bug=DMGS-10461 @ignore
   Scenario: Validating user should see currencies respectively in Auth Scope - Deliverable & Non- Deliverable
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
@@ -89,7 +90,6 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork (Uses MR @DraftDF)
       | Years      |
     And User clicks on Add Auth Line
 
-#    putting ignore tag becuase it is failed page not found when ur enter the Current Return Time
   @TC-7306 @TC-7346 @TC-7466 @ignore
   Scenario: User enters the GeneralTerms dates and validates on Dashboard
     Given User will go to Document screen

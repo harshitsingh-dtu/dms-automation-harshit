@@ -188,6 +188,10 @@ public class QueryBuilderStep extends PageObject {
     public void user_performs_multiple_add_query_block(DataTable table) {
         queryBuilderPageObject.AddEdit_multiple_queryblock_details(table);
     }
+    @And("^User dynamically selects multiple field operators and date picker filter$")
+    public void user_dynamically_selects_multiple_field_operators_and_date_picker_filter(DataTable table) {
+        queryBuilderPageObject.AddEdit_queryblock_details_DynamicLoop(table);
+    }
 
     @And("^User performs multiple Add query block for DN$")
     public void user_performs_multiple_add_query_block_DN(DataTable table) {

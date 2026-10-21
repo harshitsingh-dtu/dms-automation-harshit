@@ -95,6 +95,10 @@ Feature: Workflow for Approval Groups and Approval Matrix Amendments in 4 Way
       | approval matrix                       | LEI name                              | org type filter | doc type filter |
       | OSTTRA INDIA SERVICES PRIVATE LIMITED | OSTTRA INDIA SERVICES PRIVATE LIMITED | PB              | 4 Way           |
     Then user clicks on the update button
+    And user selects the Sequential approval order if not already selected
+    And User waits for 3 seconds
+    Then user ensures "Sequence 2" column is added in Approval Matrix
+
     Then user will select document action and approval groups
       | Document Action | approval groups                 | Approval Sequence |
       | New Document    | Automation_AG_with_User_TBD_02  | 1                 |

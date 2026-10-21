@@ -185,6 +185,11 @@ public class UserManagementWorkflowStep extends PageObject {
         userManagementEditDetailsPageObject.searchLEI(table);
     }
 
+    @And("User ensures the following LEI Org type mapping exists")
+    public void user_ensures_the_following_lei_org_type_mapping_exists(DataTable table) {
+        userManagementEditDetailsPageObject.ensureUserMappingExists(table);
+    }
+
     @And("^User is able to select Org type from Org type dropdown$")
     public void user_is_able_to_select_org_type_from_org_type_dropdown(DataTable table)  {
         userManagementEditDetailsPageObject.searchOrgType(table);

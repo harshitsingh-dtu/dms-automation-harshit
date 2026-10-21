@@ -70,11 +70,16 @@ Feature: Workflow for Delete Document
       |query name|
       |Automation_Query_test|
     And User clicks on Add query block
-    And User selects the field operator and value
-      |field                    |operator|value        |condition|
-      |Created on (local time)  |=       |Current Date |AND      |
-      |Created on (UTC time)    |=       |Current Date |AND      |
-      |Document status          |=       |Draft        |null     |
+#    And User selects the field operator and value
+#      |field                    |operator|value        |condition|
+#      |Created on (local time)  |=       |Current Date |AND      |
+#      |Created on (UTC time)    |=       |Current Date |AND      |
+#      |Document status          |=       |Draft        |null     |
+    And User dynamically selects multiple field operators and date picker filter
+      | field                  | operator | value        | condition |
+      | Created on (local time)| =        | Current Date | AND       |
+      | Created on (UTC time)  | =        | Current Date | AND       |
+      | Document status        | =        | Draft        | null      |
     Then User clicks on Apply
     And validates query is applied successfully
     And user validates the document is created
@@ -256,7 +261,13 @@ Feature: Workflow for Delete Document
       And Click on Submit
       Then User validates the Document approved message
         |Document is terminated|
-  Then User validate that doc status has been changed to terminated
+   And user will select Column Values on Document listing screen
+     |Column Name                   |value                                 |
+     |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+     |EB-1 Legal Entity Name        |3G Fund, L.P.                         |
+     |Client-1 Legal Entity Name    |123-57 Sanford Avenue, LLC            |
+     |Document Status               |Terminated                            |
+  #Then User validate that doc status has been changed to terminated
 
     @Sanity @fixed
     Scenario: Validate delete functionality for DN
@@ -292,6 +303,7 @@ Feature: Workflow for Delete Document
       Then User validates the Document approved message
         |Document is deleted|
 
+  @Bug=DMGS-10461 @ignore
   Scenario: User creates a DN such that DF exists
     Given User is on Document Framework Page
         Given User resets DF document

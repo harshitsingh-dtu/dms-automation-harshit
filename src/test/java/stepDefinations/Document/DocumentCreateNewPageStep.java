@@ -1475,6 +1475,14 @@ public void user_is_on_document_page_Again() {
     public void User_validates_LimitLine(DataTable table){
         documentCreateNewPageObject.validateLimitLine(table);
     }
+    @And("User validates the limit line for 4way doc")
+    public void user_validates_limit_line_4way(DataTable table) {
+        documentCreateNewPageObject.validateLimitLine4Way(table);
+    }
+    @And("User validates the limit line on Final Preview screen")
+    public void User_validates_LimitLine_On_FinalPreview(DataTable table){
+        documentCreateNewPageObject.validateLimitLineOnFinalPreview(table);
+    }
     @And("User validates the limit line is deleted")
     public void User_validates_LimitLine_deleted(DataTable table){
         documentCreateNewPageObject.validateLimitLineDeleted(table);
@@ -1714,6 +1722,7 @@ public void user_is_on_document_page_Again() {
     @Then("User is on document listing screen again")
     public void navigate_to_doc_screen() {
         documentCreateNewPageObject.getOnDocumentScreen();
+        documentPageObject.unselectShowOnlyLatestVersion();
     }
     @And("Click on Commit button of popup if it appears")
     public void clickOnCommitButtonOfPopup() {

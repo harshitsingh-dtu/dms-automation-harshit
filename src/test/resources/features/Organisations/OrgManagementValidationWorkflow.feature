@@ -128,6 +128,7 @@ Feature: Workflow of Organization Management Validation
       | GLOBAL YIELD    |
     And User is on the update screen
     And Set <Documenttype> doc type in update organization
+    Then User waits for 1 seconds
     Then Click on Org type Status for Bulk Update to <ChangeStatus>
       | org type |
       | <org>    |
@@ -145,6 +146,21 @@ Feature: Workflow of Organization Management Validation
       | Validate Bulk Update Lite to Online for PB for 4-Way     | PB     | 4 Way        | Online       |
       | Validate Bulk Update Lite to Online for Client for DN    | Client | 4 Way        | Online       |
 
+  @DataSetup @TC_Precondition
+  Scenario: Data Setup Precondition - Reset all baseline organization statuses to Online
+    Given User will reach the Organization section
+    When User searches the Organisation
+      | search_orgname |
+      | GLOBAL YIELD   |
+    And User is on the update screen
+    And Set DN doc type in update organization
+    And Search for random LEI on organisation update screen
+    And User ensures the baseline status for the following Orgs is Online
+      | org type |
+      | PB       |
+      | EB       |
+      | Client   |
+
   @TC1652 @TC=7578  @TC1653
   Scenario Outline: Verify User is able to change org type status to Lite for an individual LEI for DN doc type
     Given User will reach the Organization section
@@ -153,7 +169,10 @@ Feature: Workflow of Organization Management Validation
       | GLOBAL YIELD    |
     And User is on the update screen
     And Set <Documenttype> doc type in update organization
-    And Search for random LEI on organisation update screen
+    #And Search for random LEI on organisation update screen
+    And Search for specific LEI on organisation update screen
+      | GLOBAL YIELD |
+    #Then User waits for 1 seconds
     And Change the Status for an Org to <ChangeStatus>
       | org type |
       | <org>    |

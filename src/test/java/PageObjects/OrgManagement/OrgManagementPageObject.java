@@ -514,14 +514,14 @@ public class OrgManagementPageObject extends PageObject {
             log.info("Toggle already Enabled. Disabling first, then re-enabling to capture 'enabled for' message.");
             // Click 1: disable (fires 'disabled for' toast - irrelevant to this validation)
             DNPushNotifications_button.waitUntilClickable().click();
-            withAction().pause(Duration.ofSeconds(3)).build().perform();
+            withAction().pause(Duration.ofSeconds(5)).build().perform();
             // Click 2: re-enable (fires 'enabled for' toast - this is what the scenario validates)
             DNPushNotifications_button.waitUntilClickable().click();
             withAction().pause(Duration.ofSeconds(2)).build().perform();
         } else {
             // Already Disabled: single click enables it directly
             DNPushNotifications_button.waitUntilClickable().click();
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            withAction().pause(Duration.ofSeconds(3)).build().perform();
         }
     }
     /**

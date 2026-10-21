@@ -3,6 +3,23 @@
 
 Feature: Associated Doc Count & Enforcement Rule validation
 
+  Scenario:User creates a draft DN document for validation of TC=7093
+    Given User resets DN document
+      | docTypeId   | 2bf00cd5-9056-41a1-a44d-5eb7a555010d|
+      | pbLeiId     |213800LBQA1Y9L22JB70|
+      | ebLeiId     |549300ZLVED0VPNQPO73|
+      | clientLeiId |549300ZLVED0VPNQPO73|
+    Given User will go to Document screen
+    Then User clicks on Create New Document
+    Then User select document type,acting as
+      | Document Type | Acting As |
+      | DN            | PB        |
+    And User select the LEIs
+      |Prime Broker 1   |Osttra India Services Private Limited|
+      |EB 1             |3G Fund, L.P.|
+      |Client 1         |3G Fund, L.P.|
+    Then User clicks on Next button
+
 #  Created by MR - @DocumentFrameworkCreation2
 @TC=6782 @TC=6783 @TC=6784 @TC=6785
   Scenario: Validate Associated Doc Count page, column values, search functionality
@@ -119,5 +136,6 @@ Scenario: Validate Enforcement Rule on DF edit
 #      | EDIT LIMIT  |
 #    And User will click on Submit Button
     And User waits for 5 seconds
-    Then User clicks on Limit Scope Tab DN
+    #Then User clicks on Limit Scope Tab DN
+    Then User clicks on Limit Scope
     Then User enable the Limit line and validate the same

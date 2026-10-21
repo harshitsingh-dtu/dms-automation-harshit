@@ -1,6 +1,7 @@
 package stepDefinations.UserManagementStep; // Change this to your actual package
 
 import Utilities.SecondaryUserLogin;
+import io.cucumber.java.After;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;

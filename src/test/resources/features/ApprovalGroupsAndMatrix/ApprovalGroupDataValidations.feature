@@ -44,6 +44,19 @@ Feature: Approval group data validations through creation journey
     Then User validates the message
       |Approval group deleted successfully|
 
+  @DataSetup @UserMappingPrecondition
+  Scenario: Data Setup Precondition - Ensure specific User Mapping exists
+    Given User is on the User onboarding screen
+    Then User will search for the User
+      | User                          |
+      | hsbc.test3@testsso.osttra.com |
+    Then user clicks on the update button
+    # This single smart step handles DocType, LEI, OrgType, Add, and Submit dynamically!
+    And User ensures the following LEI Org type mapping exists
+      | Doc Type | LEI          | Org type |
+      | 4 Way    | BARCLAYS PLC | PB       |
+    Then User waits for 7 seconds
+
   @TC=1724
   Scenario: verify no of user in Approval group when user LEI Org type mapping is removed
     Given User is on create new approval group screen
@@ -71,6 +84,7 @@ Feature: Approval group data validations through creation journey
     Then User will submit the changes
     Then User waits for 5 seconds
     Then User navigates to Approval group screen
+    Then User waits for 3 seconds
     And User selects the status
       |Status|
       |Active|

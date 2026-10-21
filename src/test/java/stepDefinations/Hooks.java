@@ -327,6 +327,7 @@ public class Hooks extends PageObject {
                 // 1. Handle Cookie Popup immediately to prevent element interception
                 acceptCookiesIfPresent();
                 // Wait for the username field to be ready for interaction
+                Thread.sleep(15);
                 username.withTimeoutOf(Duration.ofSeconds(15)).waitUntilVisible().waitUntilClickable();
                 username.click();
                 // Clear existing values via JavaScript to prevent autocomplete interference

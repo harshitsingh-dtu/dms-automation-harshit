@@ -5,6 +5,10 @@ Feature: Notifications for Document FrameWork actions
 
 @TC=6573 @TC=6575
 Scenario: Validate if restriction is created and in Draft state then the in app notification is send
+  Given User resets DF document
+    | docTypeId | 7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
+    | pbLeiId   | 254900SLCV8KI86BHL86                 |
+    | ebLeiId   | 5493008PI3RG83GCLT79                |
   Given User is on Document Framework Page
   And Click on create New Document Framework button
   And validate the document type value as DN
@@ -78,6 +82,9 @@ Scenario: Validate if restriction is created and in Draft state then the in app 
     And User will select acting as for edit document
       |acting as|
       |OSTTRA INDIA SERVICES PRIVATE LIMITED |
+    And User will select action type for edit
+      | Action type |
+      |Edit Document Framework|
     And User will click on Submit Button
     And User clicks on Next button
     And User Final Preview & Submit the Document
@@ -138,17 +145,17 @@ Scenario: Validate if restriction is created and in Draft state then the in app 
     Then User validates the Auth Scope
     Then User validates the limit scope
 
-  @Resetting_Data
-  Scenario: Resetting the above data
-      Given User is on Document Framework Page
-      And user will select Column Values on Document Framework screen
-        |Column Name   |value                |
-        |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED   |
-        |EB Name       |3243575 CANADA INC.  |
-    And user selects the lifecycle status filter value for DF
-      |lifeCycle status|
-      |Draft        |
-      And User will click on delete icon from action column for the document
+#  @Resetting_Data
+#  Scenario: Resetting the above data
+#      Given User is on Document Framework Page
+#      And user will select Column Values on Document Framework screen
+#        |Column Name   |value                |
+#        |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED   |
+#        |EB Name       |3243575 CANADA INC.  |
+#    And user selects the lifecycle status filter value for DF
+#      |lifeCycle status|
+#      |Draft        |
+#      And User will click on delete icon from action column for the document
 
   @Resetting_Data
   Scenario: Resetting the above data by Terminate

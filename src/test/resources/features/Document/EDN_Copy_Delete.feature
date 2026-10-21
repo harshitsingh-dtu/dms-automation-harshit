@@ -110,9 +110,11 @@ Feature: Validate Client is removed from DN edits
     And User select the LEIs
       |Client 1         |3G Fund, L.P.          |
     Then User clicks on Next button
-   # Then User waits for 2 seconds
-    Then User validates the toast message
+    Then User validates the message
       |Document already exists with this combination|
+   # Then User waits for 2 seconds
+#    Then User validates the toast message
+#      |Document already exists with this combination|
 
   @TC=7142 @TC-7144
   Scenario: Validate the copy functionality for DN

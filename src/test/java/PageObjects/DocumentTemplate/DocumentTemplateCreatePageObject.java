@@ -343,6 +343,51 @@ public class DocumentTemplateCreatePageObject extends PageObject {
         Ck_editor.sendKeys(dataTable.get("Content"));
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
+
+    public void clearAndTypeTextIntoCKEditor(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        String contentToType = data.get(0).get("Content");
+
+        try {
+            // 1. Create a NEW inline locator using data-testid, leaving your existing @FindBy untouched
+            WebElementFacade specificCkEditor = find(By.xpath("//div[@data-testid='ck-wrapper-reactive-mount-node']//div[contains(@class, 'ck-editor__editable')]"));
+
+            // 2. Ensure editor is present and scroll into view
+            specificCkEditor.withTimeoutOf(Duration.ofSeconds(10)).waitUntilPresent();
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", specificCkEditor);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+            // 3. Click to focus inside the editor
+            try {
+                specificCkEditor.waitUntilClickable().click();
+            } catch (Exception e) {
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", specificCkEditor);
+            }
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+
+            // 4. Clear existing text safely
+            // Send Keys.END to ensure the cursor is active inside the text node
+            specificCkEditor.sendKeys(Keys.END);
+            withAction().pause(Duration.ofMillis(200)).build().perform();
+
+            // Select All (Ctrl+A) and Delete
+            String selectAll = Keys.chord(Keys.CONTROL, "a");
+            specificCkEditor.sendKeys(selectAll);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            specificCkEditor.sendKeys(Keys.BACK_SPACE);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+
+            // 5. Type new content
+            specificCkEditor.sendKeys(contentToType);
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+            log.info("Successfully cleared CK Editor and typed new content: " + contentToType);
+
+        } catch (Exception e) {
+            log.error("Failed to clear and type text into CK Editor. Error: " + e.getMessage());
+            Assert.fail("Unable to interact with CK Editor: " + e.getMessage());
+        }
+    }
     public boolean validateDocumentTerms(String DocumentTerms) {
         try {
             documentTermText.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible();

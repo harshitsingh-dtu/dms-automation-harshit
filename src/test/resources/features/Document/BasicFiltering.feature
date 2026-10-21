@@ -223,6 +223,10 @@ Feature: Workflow for Basic filtering of Document page
   @US=DMGS-5909 @TC-8071
   Scenario: Validate Query filter for Client-2 Funds
     Given User is on Document Page
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+      | Column Name|
+      |Client-1 funds|
+      |Client-2 funds|
     And User will click on the Add Edit query button
     And User will be redirected to Add Edit query screen
     When User gives the unique query name on Add Edit screen
