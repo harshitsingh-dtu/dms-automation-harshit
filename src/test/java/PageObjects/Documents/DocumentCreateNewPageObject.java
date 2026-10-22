@@ -3412,7 +3412,7 @@ public class DocumentCreateNewPageObject extends PageObject {
 
         for (WebElementFacade input : inlineLimitValueInputs) {
             try {
-                boolean isInputDisabled = input.isDisabled() || 
+                boolean isInputDisabled = input.isDisabled() ||
                         (Boolean) evaluateJavascript("return arguments[0].disabled || (arguments[0].parentElement && arguments[0].parentElement.classList.contains('Mui-disabled')) || arguments[0].hasAttribute('disabled');", input);
                 if (isInputDisabled) {
                     log.info("Skipping disabled limit line input...");
@@ -3816,7 +3816,7 @@ public class DocumentCreateNewPageObject extends PageObject {
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", attribute);
             withAction().pause(Duration.ofSeconds(1)).build().perform();
 
-            boolean isSel = attribute.isSelected() || 
+            boolean isSel = attribute.isSelected() ||
                             "true".equalsIgnoreCase(attribute.getAttribute("checked")) ||
                             (Boolean) evaluateJavascript("return arguments[0].checked || (arguments[0].parentElement && arguments[0].parentElement.classList.contains('Mui-checked'));", attribute);
 
@@ -3850,7 +3850,7 @@ public class DocumentCreateNewPageObject extends PageObject {
             getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", attribute);
             withAction().pause(Duration.ofSeconds(1)).build().perform();
 
-            boolean isSel = attribute.isSelected() || 
+            boolean isSel = attribute.isSelected() ||
                             "true".equalsIgnoreCase(attribute.getAttribute("checked")) ||
                             (Boolean) evaluateJavascript("return arguments[0].checked || (arguments[0].parentElement && arguments[0].parentElement.classList.contains('Mui-checked'));", attribute);
 
@@ -3937,7 +3937,7 @@ public class DocumentCreateNewPageObject extends PageObject {
                 input = label;
             }
 
-            boolean isChecked = input.isSelected() || 
+            boolean isChecked = input.isSelected() ||
                                 "true".equalsIgnoreCase(input.getAttribute("checked")) ||
                                 (Boolean) evaluateJavascript("return arguments[0].checked || (arguments[0].parentElement && arguments[0].parentElement.classList.contains('Mui-checked'));", input);
 
@@ -3997,7 +3997,7 @@ public class DocumentCreateNewPageObject extends PageObject {
                 input = label;
             }
 
-            boolean isChecked = input.isSelected() || 
+            boolean isChecked = input.isSelected() ||
                                 "true".equalsIgnoreCase(input.getAttribute("checked")) ||
                                 (Boolean) evaluateJavascript("return arguments[0].checked || (arguments[0].parentElement && arguments[0].parentElement.classList.contains('Mui-checked'));", input);
 

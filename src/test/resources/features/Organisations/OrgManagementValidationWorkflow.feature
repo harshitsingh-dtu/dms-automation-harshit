@@ -104,6 +104,7 @@ Feature: Workflow of Organization Management Validation
       | DN       |
     Then Search for random LEI on organisation update screen
     And Click on LEI name on organisation update screen
+    And User waits for 3 seconds
     Then Validate side window elements on organisation update screen
 
   @TC=7392 @TC=7394

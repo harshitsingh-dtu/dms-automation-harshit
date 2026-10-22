@@ -80,7 +80,7 @@ public class DocumentTemplateCreatePageObject extends PageObject {
     private WebElementFacade Ck_editor;
     @FindBy(xpath = "//button[text()=\"Submit\"]")
     private WebElementFacade submit_btn;
-    @FindBy(xpath = "//button[text()=\"Save as Draft\"]")
+    @FindBy(xpath = "//button[text()='Save as Draft' or text()='Save As Draft' or normalize-space()='Save as Draft']")
     private WebElementFacade saveAsDraft_btn;
     @FindBy(xpath = "//*[@class='ck ck-editor__main']//p")
     private WebElementFacade documentTermText;

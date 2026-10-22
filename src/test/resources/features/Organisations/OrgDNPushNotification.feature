@@ -12,7 +12,7 @@ Feature: Workflow of DN PushNotifications for organisations
       | BARCLAYS PLC  |
     #And User click toggle button for DN Push Notification
     And User click toggle button for DN Push Notification to enable
-    And User validates the message
+    And User validates the toast message
       |DN push notifications enabled for BARCLAYS PLC|
     Then User is on Document Page
     And User clicks on Create New Document

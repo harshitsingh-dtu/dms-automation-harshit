@@ -133,7 +133,8 @@ public void columnText_search(DataTable columns) {
 
         // 3. Bulletproof Checkbox XPath
         // Finds the text span (case-insensitive), moves up to the label wrapper, and grabs the input inside
-        String dynamicCheckboxXpath = "//span[translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerCaseColumnName + "']/ancestor::label//input";
+        String dynamicCheckboxXpath = "//span[translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='" + lowerCaseColumnName + "']/ancestor::label//input "
+                + "| //span[contains(translate(normalize-space(text()), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerCaseColumnName + "')]/ancestor::label//input";
 
         WebElementFacade specificCheckbox = find(By.xpath(dynamicCheckboxXpath));
 

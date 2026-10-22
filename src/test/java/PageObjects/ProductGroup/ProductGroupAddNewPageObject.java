@@ -438,14 +438,10 @@ public void enableAllAuthLines() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 }
-public void DeleteAll_AuthLines() {
-    for(WebElementFacade deleteButton : Delete_AuthLine)
-    {
-        ((JavascriptExecutor)getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", deleteButton);
-        deleteButton.waitUntilClickable().click();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    public void DeleteAll_AuthLines() {
+        clickAuthScopeExpandAllIfVisible();
+        DeleteAll_AuthLines_IfAvailable();
     }
-}
 
     public void DeleteAll_AuthLines_IfAvailable(){
         List<WebElementFacade> deleteIcons = Delete_AuthLine;

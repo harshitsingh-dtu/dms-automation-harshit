@@ -62,7 +62,7 @@ Feature: Validate Client is removed from DN edits
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |EB-1 Legal Entity Name        |ACE URBAN RACE PRIVATE LIMITED        |
       |Client-1 Legal Entity Name    |ACE URBAN RACE PRIVATE LIMITED        |
-      |Document Status              |Enforced                           |
+      |Document Status               |Enforced                              |
     #Then click on Approve button
     Then User clicks on edit icon
     And User will clear Selecting As filter
@@ -94,7 +94,7 @@ Feature: Validate Client is removed from DN edits
       |PB-1 Legal Entity Name        |OSTTRA INDIA SERVICES PRIVATE LIMITED |
       |EB-1 Legal Entity Name        |CITIGROUP INC.       |
       |Client-1 Legal Entity Name    |3G Fund, L.P.        |
-      |Document Status              |Enforced             |
+      |Document Status               |Enforced             |
     Then User validates the Copy icon and clicks on it
     Then User select acting as
       | Acting As |

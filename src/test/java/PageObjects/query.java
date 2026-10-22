@@ -34,7 +34,7 @@ public class query extends PageObject {
         try {
             // Load the PostgreSQL JDBC driver
             Class.forName("org.postgresql.Driver");
-            
+            DriverManager.setLoginTimeout(3);
             try (Connection conn = DriverManager.getConnection(url, user, password);
                  Statement stmt = conn.createStatement();
                  ResultSet rs = stmt.executeQuery(sqlQuery)) {
@@ -75,6 +75,7 @@ public class query extends PageObject {
         log.info("Executing stored procedure: " + procedureCall);
         try {
             Class.forName("org.postgresql.Driver");
+            DriverManager.setLoginTimeout(3);
             try (Connection conn = DriverManager.getConnection(url, user, password);
                  Statement stmt  = conn.createStatement()) {
                 stmt.execute(procedureCall);
