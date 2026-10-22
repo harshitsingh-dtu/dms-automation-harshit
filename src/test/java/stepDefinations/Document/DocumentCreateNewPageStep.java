@@ -949,6 +949,10 @@ public void user_is_on_document_page_Again() {
         documentCreateNewPageObject.getSubmitForApprovalButton().click();
         withAction().pause(Duration.ofSeconds(3)).build().perform();
     }
+    @And("User clicks on submit for approval button on Scope Change Preview screen")
+    public void click_submit_approval_scope_change_preview() {
+        documentCreateNewPageObject.clickSubmitForApprovalOnScopeChange();
+    }
 
     @Then("User clicks on submit for approval button for Edit Limit")
     public void submit_for_approval_for_edit_limit() {

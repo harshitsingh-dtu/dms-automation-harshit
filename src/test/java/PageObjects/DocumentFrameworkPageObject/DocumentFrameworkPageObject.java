@@ -271,7 +271,9 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade EnabledImpactedDocs_LimitScope;
     @FindBy(xpath = "//div[@class='impact-limit-button']//button")
     private WebElementFacade EnabledImpactedDocs_AuthScope;
-    @FindBy(xpath = "//th[text()='Document ID']//input")
+//    @FindBy(xpath = "//th[text()='Document ID']//input")
+//    private WebElementFacade Document_ID;
+    @FindBy(xpath = "//th[@data-testid='doc-table-th-documentId']//input | //th[descendant::*[normalize-space(text())='Document ID']]//input")
     private WebElementFacade Document_ID;
     @FindBy(xpath = "//tbody//td[2]/button")
     private WebElementFacade Document_Version_ID_Value;
@@ -382,6 +384,8 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade EMTA_text_New;
     @FindBy(xpath = "//input[@data-testid='documentation-date-range-input-emta']")
     private WebElementFacade EMTA_date_input_New;
+    @FindBy(xpath = "//button[@data-testid='impacted-limits-confirm-btn']")
+    private WebElementFacade confirmBtnImpactedDocs;
 
     public void filterAndSelectColumnValues_DF(DataTable table) {
         withAction().pause(Duration.ofSeconds(4)).build().perform();
@@ -1029,17 +1033,27 @@ public void selectApprovalWorkflowPB1ToSeq2() {
     }
 
     public void searchDocumentID() {
-        for (String docVersionID : documentVersionIDList) {
+        for (String docVersionID : documentVersionIDList) { // e.g., stored as "DN-492761-A-001"
             Document_ID.waitUntilVisible();
             Document_ID.click();
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            Document_ID.clear();
+            // Clear safely
+            Document_ID.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
             withAction().pause(Duration.ofSeconds(1)).build().perform();
-            String[] docID = docVersionID.split("-0");
-            Document_ID.sendKeys(docID[0]);
+            // Dynamically extract the base ID (e.g., "DN-492761-A")
+            String baseDocumentId = docVersionID.substring(0, docVersionID.lastIndexOf("-"));
+            // Search using the base Document ID
+            Document_ID.sendKeys(baseDocumentId);
             withAction().pause(Duration.ofSeconds(3)).build().perform();
             DocumentPageObject.getShowLatestVersion().click();
-            Assert.assertEquals(docVersionID, Document_Version_ID_Value.getText());
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            // Dynamically calculate the expected NEW version (001 -> 002)
+            int oldVersionNum = Integer.parseInt(docVersionID.substring(docVersionID.lastIndexOf("-") + 1));
+            String expectedLatestVersion = String.format("%s-%03d", baseDocumentId, oldVersionNum + 1);
+            String actualUIValue = Document_Version_ID_Value.getText().trim();
+            log.info("Stored old version: " + docVersionID + " | Expected latest version: " + expectedLatestVersion + " | Actual UI: " + actualUIValue);
+            // Assert that the UI correctly displays the new 002 version
+            Assert.assertEquals("The latest version ID did not match the expected incremented version!", expectedLatestVersion, actualUIValue);
         }
     }
 
@@ -1353,6 +1367,26 @@ public void selectApprovalWorkflowPB1ToSeq2() {
         WebElementFacade dnWorkflowTab = find(By.xpath("//button[@role='tab' and contains(., 'Approval Workflow for DN')]"));
         dnWorkflowTab.waitUntilClickable().click();
         withAction().pause(Duration.ofSeconds(1)).build().perform(); // Optional brief pause to let UI render
+    }
+
+
+    public void clickConfirmOnImpactedDocs() {
+        log.info("Attempting to click Confirm button on Impacted Documents tab...");
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+        confirmBtnImpactedDocs.waitUntilPresent();
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", confirmBtnImpactedDocs);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        try {
+            // Attempt standard click first
+            confirmBtnImpactedDocs.waitUntilClickable().click();
+            log.info("Successfully clicked Confirm button natively.");
+        } catch (Exception e) {
+            log.info("Standard click intercepted (likely by chatbot). Falling back to JavaScript click.");
+            // Bypass overlapping elements like the chatbot bubble
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", confirmBtnImpactedDocs);
+        }
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 
 }

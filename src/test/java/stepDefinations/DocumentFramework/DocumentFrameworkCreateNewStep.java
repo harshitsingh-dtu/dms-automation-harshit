@@ -752,6 +752,12 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         DocumentFrameworkPageObject.getConfirm().click();
     }
 
+    @And("User clicks on confirm button on impacted documents tab")
+    public void user_clicks_on_confirm_button_on_impacted_documents_tab() {
+        DocumentFrameworkPageObject.clickConfirmOnImpactedDocs();
+        documentCreateNewPageObject.startContinuousToastInterceptor();
+    }
+
     @And("User clicks on Expand button in Scope Change Preview Tab")
     public void click_expandButtonInScopeChangePreview() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();

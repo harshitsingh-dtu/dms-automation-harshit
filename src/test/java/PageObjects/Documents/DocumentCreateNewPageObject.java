@@ -747,6 +747,8 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade newHeaderExcludeCLS;
     @FindBy(xpath = "//th[@data-testid='limit-line-table-header-cell-isEnabled']")
     private WebElementFacade newHeaderIncludeLimitLine;
+    @FindBy(xpath = "//button[@data-testid='scope-change-preview-submit-btn']")
+    private WebElementFacade submitForApprovalScopeChangeBtn;
 
     public void validateNewLimitScopeHeaders() {
         log.info("Validating new UI Limit Scope table headers using data-testids...");
@@ -4637,5 +4639,24 @@ public class DocumentCreateNewPageObject extends PageObject {
             log.error("Failed to enter Limit Value -> " + e.getMessage());
             org.junit.Assert.fail("Could not enter Limit Value: " + e.getMessage());
         }
+    }
+
+    public void clickSubmitForApprovalOnScopeChange() {
+        log.info("Attempting to click 'Submit For Approval' on Scope Change Preview screen...");
+        submitForApprovalScopeChangeBtn.withTimeoutOf(Duration.ofSeconds(10)).waitUntilPresent();
+        // Scroll the button into the center of the view
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", submitForApprovalScopeChangeBtn);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        try {
+            // Attempt standard click
+            submitForApprovalScopeChangeBtn.waitUntilClickable().click();
+            log.info("Successfully clicked 'Submit For Approval' button natively.");
+        } catch (Exception e) {
+            log.info("Standard click intercepted. Falling back to JavaScript click.");
+            // Bypass overlapping elements (like the chatbot bubble) using JS click
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", submitForApprovalScopeChangeBtn);
+        }
+
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 }
