@@ -1,9 +1,9 @@
 @DocumentFramework @Regression
-@CreateNewDF @US=DMGS-3213 @US=DMGS-3210 @US=DMGS-3815 @Bug=DMGS-10461 @ignore
+@CreateNewDF @US=DMGS-3213 @US=DMGS-3210 @US=DMGS-3815
 
 Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Notification
 
-  @TC=6599 @TC=6574 @TC=6576 @TC=6599 @TC=6602 @TC=6969 @TC=6973 @TC=7050 @ConfigureApprovalMatrix
+  @TC=6599 @TC=6574 @TC=6576 @TC=6599 @TC=6602 @TC=6969 @TC=6973 @TC=7050 @ConfigureApprovalMatrix @ignore @Bug=DMGS-10461
   Scenario: User creates a DN DocumentFramework and approves it
     Given User resets DF document
       | docTypeId |7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
@@ -71,7 +71,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
     Then User is able to check the notification for approved DF
 #    Then User will check the notification for in approval DF
 
-  @TC=6971 @TC=6975
+  @TC=6971 @TC=6975 @ignore @Bug=DMGS-10461
   Scenario: User Edits & Terminated the DF and validates deliverable & non-deliverable
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen
@@ -133,7 +133,7 @@ Feature: Workflow for Create,Edit,Delete Document FrameWork & validating the Not
     Then User waits for 2 seconds
     And User is able to check the notification for terminated DF
 
-  @TC=6744
+  @TC=6744 @ignore @Bug=DMGS-10461
   Scenario: Validate the approval workflow for DN in Terminated DF
     Given User is on Document Framework Page
     And user will select Column Values on Document Framework screen

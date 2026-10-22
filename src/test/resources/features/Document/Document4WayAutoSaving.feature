@@ -11,11 +11,10 @@ Feature: Validating 4way Continually saving data when applying agreement amendme
       | pb1OrgTypeKey     | 1                                    |
       | pb2LeiId          | 724500SKJBPCQP9YV662                 |
       | pb2OrgTypeKey     | 1                                    |
-      | client1LeiId      | 969500A5K697NXKXL917                 |
+      | client1LeiId      | 6SHGI4ZSSLCXXQSBB395                 |
       | client1OrgTypeKey | 3                                    |
-      | client2LeiId      | 6SHGI4ZSSLCXXQSBB395                 |
+      | client2LeiId      | 969500A5K697NXKXL917                 |
       | client2OrgTypeKey | 3                                    |
-
     Given User is on Document Page
     Then User will click on Create new document
     Then User select document type,acting as
@@ -23,9 +22,9 @@ Feature: Validating 4way Continually saving data when applying agreement amendme
       | 4 Way         | PB        |
     And User select the LEIs
       | Prime Broker 1 | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | Client 1       | 07 GALOIS                              |
+      | Client 1       | CITIGROUP INC.                        |
       | Prime Broker 2 | Xenophon B.V.                         |
-      | Client 2       | CITIGROUP INC.                        |
+      | Client 2       | 07 GALOIS                             |
     Then User clicks on Next button
     Then User will Drag participants and arrange them in approval sequence correspondence to their document action
       |Participants      |Document_Action           |Approval_sequence|
@@ -36,7 +35,7 @@ Feature: Validating 4way Continually saving data when applying agreement amendme
     And Verify and click back button
     Then User will Drag participants and arrange them in approval sequence correspondence to their document action
       |Participants      |Document_Action           |Approval_sequence|
-      |Client - 1  |New Document              |2                |
+      |Client - 2  |New Document              |2                |
     Then User clicks on Next button
     Then User validates the message
       |Approval matrix for Lei 07 GALOIS does not contain any approval group for action New Document|
@@ -87,9 +86,9 @@ Feature: Validating 4way Continually saving data when applying agreement amendme
     And user will select Column Values on Document listing screen
       | Column Name                | value                                 |
       | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | Client-1 Legal Entity Name | 07 GALOIS                             |
+      | Client-1 Legal Entity Name | CITIGROUP INC.                        |
       | PB-2 Legal Entity Name     | Xenophon B.V.                         |
-      | Client-2 Legal Entity Name | CITIGROUP INC.                        |
+      | Client-2 Legal Entity Name | 07 GALOIS                             |
       | Document Status            | Draft                                 |
     Then User clicks on edit icon
     Then User clicks on Limit Scope
@@ -147,9 +146,9 @@ Feature: Validating 4way Continually saving data when applying agreement amendme
     And user will select Column Values on Document listing screen
       | Column Name                | value                                 |
       | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | Client-1 Legal Entity Name | 07 GALOIS                             |
+      | Client-1 Legal Entity Name | CITIGROUP INC.                        |
       | PB-2 Legal Entity Name     | Xenophon B.V.                         |
-      | Client-2 Legal Entity Name | CITIGROUP INC.                        |
+      | Client-2 Legal Entity Name | 07 GALOIS                             |
       | Document Status            | Draft                                 |
     Then User clicks on edit icon
     Then User will Drag participants and arrange them in approval sequence correspondence to their document action
@@ -248,7 +247,7 @@ Feature: Validating 4way Continually saving data when applying agreement amendme
     And User clicks on view as PDF button
     And User validates Enforcement rule data
       |For new document   |For amendment      |value      |Duration |
-      |Immediate          |Schedule           |2          |Hours    |
+      |Immediate          |Schedule           |1          |Hours    |
     And User validates the Document terms data in view as PDF
       |Test for Document Terms|
     And User validates Auth Scope Data in view as PDF
@@ -268,9 +267,9 @@ Feature: Validating 4way Continually saving data when applying agreement amendme
     And user will select Column Values on Document listing screen
       | Column Name                | value                                 |
       | PB-1 Legal Entity Name     | OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | Client-1 Legal Entity Name | 07 GALOIS                             |
+      | Client-1 Legal Entity Name | CITIGROUP INC.                        |
       | PB-2 Legal Entity Name     | Xenophon B.V.                         |
-      | Client-2 Legal Entity Name | CITIGROUP INC.                        |
+      | Client-2 Legal Entity Name | 07 GALOIS                             |
       | Document Status            | Draft                                 |
     And User click on delete button
     Then User validates the Document approved message

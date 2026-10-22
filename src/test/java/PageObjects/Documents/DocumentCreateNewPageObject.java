@@ -105,7 +105,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade Enforced_schedule1;
     @FindBy(xpath = "//*[contains(@id, 'Scheduled2')]")
     private WebElementFacade Enforced_schedule2;
-    @FindBy(xpath = "//p[@class='ck-placeholder']")
+    @FindBy(xpath = "//div[contains(@class, 'ck-editor__editable')] | //div[contains(@class, 'ck-content')] | //div[@role='textbox'] | //p[@class='ck-placeholder']")
     private WebElementFacade textboxDocumentTerms;
     @FindBy(xpath = "//button[text()='Document terms']")
     private WebElementFacade DocumentTermsDocTemplate;
@@ -2343,11 +2343,45 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
     public void clickEditProductFamily_DF(DataTable table) {
+        log.info("Clicking Edit for Product Family (DF)...");
+        EditProductFamilyValues_DF.waitUntilVisible();
         getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", EditProductFamilyValues_DF);
+        try {
+            EditProductFamilyValues_DF.waitUntilClickable().click();
+        } catch (Exception e) {
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", EditProductFamilyValues_DF);
+        }
         withAction().pause(Duration.ofSeconds(1)).build().perform();
-        EditProductFamilyValues_DF.click();
+
+        // Open the dropdown list
+        if (ProductFamilyDropDown.isPresent()) {
+            try {
+                ProductFamilyDropDown.waitUntilClickable().click();
+                ProductFamilyDropDown.sendKeys(Keys.ARROW_DOWN);
+            } catch (Exception e) {
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", ProductFamilyDropDown);
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+                withAction().sendKeys(Keys.ARROW_DOWN).build().perform();
+            }
+        } else {
+            withAction().sendKeys(Keys.ARROW_DOWN).build().perform();
+        }
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+        // Toggle checkboxes to match table (selects Cash, unchecks Exotic Options)
         toggleProductFamilyCheckboxesToMatch(table);
-        closeDropDown.click();
+
+        // Close dropdown
+        try {
+            if (closeDropDown.isPresent() && closeDropDown.isCurrentlyVisible()) {
+                closeDropDown.waitUntilClickable().click();
+            } else {
+                withAction().sendKeys(Keys.TAB).build().perform();
+            }
+        } catch (Exception e) {
+            withAction().sendKeys(Keys.TAB).build().perform();
+        }
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
     public void editLimitScopeProductFamily(DataTable table) {
         // 1. Extract data from Cucumber DataTable
@@ -3100,16 +3134,17 @@ public class DocumentCreateNewPageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
 
         for (Map<String, String> dataTable : data) {
-            StringBuilder dynamicXpath = new StringBuilder("//tr");
+            StringBuilder dynamicXpath = new StringBuilder("//tbody[contains(@class, 'MuiTableBody') or @data-testid='limit-line-table-body']//tr");
             for (Map.Entry<String, String> entry : dataTable.entrySet()) {
                 String expectedValue = entry.getValue();
                 if (expectedValue != null && !expectedValue.trim().isEmpty()) {
-                    dynamicXpath.append("[.//td[contains(normalize-space(.), '")
-                            .append(expectedValue.trim())
-                            .append("')]]");
+                    String val = expectedValue.trim();
+                    dynamicXpath.append("[.//td[contains(normalize-space(.), '").append(val)
+                            .append("') or .//input[contains(@value, '").append(val).append("')]]]");
                 }
             }
-            WebElement limitRow = getDriver().findElement(By.xpath(dynamicXpath.toString()));
+            WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+            WebElement limitRow = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(dynamicXpath.toString())));
             ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", limitRow);
             org.junit.Assert.assertTrue("Limit line matching the provided criteria was not found or displayed.", limitRow.isDisplayed());
         }
@@ -3654,43 +3689,18 @@ public class DocumentCreateNewPageObject extends PageObject {
     }
 
     public void editFirstTenorValue(String value) {
-        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
-        String tenorInputXpath = "//input[@class='accordion-input']";
         try {
-            wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(tenorInputXpath)));
-            List<WebElement> allTenorInputs = getDriver().findElements(By.xpath(tenorInputXpath));
-            if (!allTenorInputs.isEmpty()) {
-                WebElement firstTenorInput = allTenorInputs.get(0);
-
-                getJavascriptExecutorFacade().executeScript(
-                        "arguments[0].scrollIntoView({ block: 'center', inline: 'center' });",
-                        firstTenorInput
-                );
-                withAction().pause(Duration.ofMillis(500)).build().perform();
-
-                firstTenorInput.click();
-                withAction().pause(Duration.ofMillis(200)).build().perform();
-                getJavascriptExecutorFacade().executeScript(
-                        "var input = arguments[0];" +
-                                "var nativeInputValueSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;" +
-                                "nativeInputValueSetter.call(input, '');" +
-                                "input.dispatchEvent(new Event('input', { bubbles: true }));",
-                        firstTenorInput
-                );
-                withAction().pause(Duration.ofMillis(300)).build().perform();
-                withAction()
-                        .moveToElement(firstTenorInput)
-                        .sendKeys(value)
-                        .pause(Duration.ofMillis(500))
-                        .build()
-                        .perform();
-                log.info("Successfully updated the first Tenor value to: " + value);
-            } else {
-                Assert.fail("No Tenor input fields were found on the screen.");
-            }
+            WebElement input = waitFor(ExpectedConditions.elementToBeClickable(
+                    By.xpath("//input[contains(@data-testid, 'auth-accordion-tenor-value-input') and not(@disabled)] | //input[@class='accordion-input' and not(@disabled)]")));
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", input);
+            input.click();
+            withAction().pause(Duration.ofMillis(300)).build().perform();
+            input.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE, value, Keys.TAB);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+            log.info("Successfully updated the first Tenor value to: " + value);
         } catch (Exception e) {
             log.error("Failed to edit the first Tenor value: " + e.getMessage());
-            Assert.fail("Could not edit Auth Tenor value.");
+            Assert.fail("Could not edit Auth Tenor value: " + e.getMessage());
         }
     }
 

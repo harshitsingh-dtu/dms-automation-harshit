@@ -91,7 +91,7 @@ public class DMS_2198PageObject extends PageObject {
     @FindBy(xpath = "//th[text()='Covered PB counterparty/Class of covered PB counterparties']")
     private WebElementFacade firstColumn_text;
 
-    @FindBy(xpath = "//*[@data-testid='fund-drawer-multi-select'] | //div[text()='Search & add funds']")
+    @FindBy(xpath = "//*[@data-testid='fund-drawer-multi-select']//input | //div[text()='Search & add fund']")
     private WebElementFacade searchAndAddFund;
 
     @FindBy(xpath = "//*[@data-testid='fund-drawer-multi-select'] | //div[text()='Search & add funds']")
@@ -921,7 +921,7 @@ public class DMS_2198PageObject extends PageObject {
             withAction().pause(Duration.ofSeconds(1)).build().perform();
             selectUSP_Client.waitUntilClickable();
             Assert.assertTrue(selectUSP_Client.isVisible());
-            withAction().moveToElement(selectUSP_Client).click().sendKeys(dataTable.get("Client Name")).pause(Duration.ofSeconds(2)).sendKeys(Keys.ARROW_DOWN, Keys.ENTER).build().perform();
+            withAction().moveToElement(selectUSP_Client).click().sendKeys(dataTable.get("Client Name")).pause(Duration.ofSeconds(4)).sendKeys(Keys.ARROW_DOWN, Keys.ENTER).build().perform();
         } catch (Exception e) {
             log.error("Unable to input PB Name-->" + e);
             Assert.fail();

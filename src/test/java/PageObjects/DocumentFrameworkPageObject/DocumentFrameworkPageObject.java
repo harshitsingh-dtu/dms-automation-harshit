@@ -202,9 +202,9 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade forNewDocument_immediateRadio;
     @FindBy(xpath = "//label[@for='Scheduled1']")
     private WebElementFacade fornewdocument_ScheduleRadio;
-    @FindBy(xpath = "//div[contains(@class, 'rule-container')][1]//input[@type='number']")
+    @FindBy(xpath = "//div[contains(@class, 'rule-container')][1]//input[contains(@class, 'duration-value') or @type='number'] | (//input[contains(@class, 'duration-value')])[1]")
     private WebElementFacade valuefor_fornewdocument_Schedule;
-    @FindBy(xpath = "//div[contains(@class, 'rule-container')][1]//input[@placeholder='Duration']")
+    @FindBy(xpath = "//div[contains(@class, 'rule-container')][1]//input[@placeholder='Duration'] | (//input[@placeholder='Duration'])[1]")
     private WebElementFacade Durationfor_fornewdocument_Schedule;
     @FindBy(xpath = "//label[@for='Immediate2']")
     private WebElementFacade foramendment_immediateRadio;
@@ -218,9 +218,9 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade fortermination_immediateRadio;
     @FindBy(xpath = "//label[@for='Scheduled3']")
     private WebElementFacade fortermination_ScheduleRadio;
-    @FindBy(xpath = "//div[contains(@class, 'rule-container')][3]//input[@type='number']")
+    @FindBy(xpath = "//div[contains(@class, 'rule-container')][3]//input[contains(@class, 'duration-value') or @type='number'] | (//input[contains(@class, 'duration-value')])[3]")
     private WebElementFacade valuefor_fortermination_Schedule;
-    @FindBy(xpath = "//div[contains(@class, 'rule-container')][3]//input[@placeholder='Duration']")
+    @FindBy(xpath = "//div[contains(@class, 'rule-container')][3]//input[@placeholder='Duration'] | (//input[@placeholder='Duration'])[3]")
     private WebElementFacade Durationfor_fortermination_Schedule;
     @FindBy(xpath = "(//div[@class='list'])[1]/span")
     private WebElementFacade approved_DF_Notification;

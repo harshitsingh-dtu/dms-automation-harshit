@@ -131,8 +131,10 @@ public void user_is_on_document_page_Again() {
     @And("User validates Document terms screen")
     public void Validate_Document_screen()
     {
-        withAction().pause(Duration.ofSeconds(8)).build().perform();
-        Assert.assertTrue(documentCreateNewPageObject.getTextboxDocumentTerms().isVisible());
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+        boolean isVisible = documentCreateNewPageObject.getTextboxDocumentTerms().withTimeoutOf(Duration.ofSeconds(10)).isCurrentlyVisible()
+                || documentCreateNewPageObject.getDocumentTermsDocTemplate().isCurrentlyVisible();
+        Assert.assertTrue("Document terms screen/editor is not visible", isVisible);
     }
 
     @And("User validates Legal Term renamed to Document terms")

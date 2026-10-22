@@ -79,6 +79,10 @@ Feature: Validate one time data exists or not
     And User will select PB and client dropdown on Create USP Template screen
       |PB Name                               |Client Name   |
       |OSTTRA INDIA SERVICES PRIVATE LIMITED |CITIGROUP INC.|
+    And User will enter PB Contact on Create USP Template screen
+      |Contact|
+      |76543210|
+    And User will insert word clause on Create USP Template screen
     And User will enter LEI in search and add fund
       |Lei|
       |Automation_test|

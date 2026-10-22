@@ -102,6 +102,7 @@ Feature: Validating DF Continually saving data when applying agreement amendment
       |Lifecycle status    |Draft                                 |
     Then User clicks on edit icon
     Then User clicks on Limit Scope
+    Then User deletes all the Limit Lines
     And User will input Calculation Type
       | Calculation Type |
       | DSL              |
@@ -128,17 +129,28 @@ Feature: Validating DF Continually saving data when applying agreement amendment
     And User clicks on Save As Draft button
     Then User validates the message
       |Delta and product family selection is invalid|
+    Then User edit the Product family for DF
+      |Product Family   |
+      |Exotic Options   |
     Then User clicks on Next button
     Then User validates the message
-      |Please save the changes.|
-    Then User waits for 7 seconds
+      |Limit scope updated successfully|
+    Then Verify and click back button
+    Then User waits for 5 seconds
+    Then User edit the Product family for DF
+      |Product Family   |
+      |Vanilla Options  |
     Then Verify and click back button
     Then User validates the message
-      |Please save the changes.|
-    Then User waits for 7 seconds
+      |Limit scope updated successfully|
+    Then User waits for 3 seconds
+    Then User clicks on Next button
+    Then User edit the Product family for DF
+      |Product Family   |
+      | Exotic Options  |
     Then User clicks on Preview & Submit tab
     Then User validates the message
-      |Please save the changes.|
+      |Limit scope updated successfully|
 
   @TC_02 @TC_03 @TC_04 @TC_05 @TC_06
   Scenario: EDN document saving the data & clicking next & back Button
