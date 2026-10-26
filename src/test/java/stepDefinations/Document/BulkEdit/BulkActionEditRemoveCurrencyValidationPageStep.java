@@ -196,5 +196,13 @@ public class BulkActionEditRemoveCurrencyValidationPageStep extends PageObject
         bulkActionEditRemoveCurrencyPageObject.VerifySequence(table);
     }
 
+    @Then("The Show only latest version checkbox should be checked by default")
+    public void verify_show_latest_version_checked_by_default() {
+        bulkActionEditRemoveCurrencyPageObject.verifyShowLatestVersionIsCheckedByDefault();
+    }
+    @Then("The bottom bar total records and selected count elements should be visible")
+    public void verify_bottom_bar_elements_visible() {
+        bulkActionEditRemoveCurrencyPageObject.verifyBottomBarElementsAreVisible();
+    }
 
 }

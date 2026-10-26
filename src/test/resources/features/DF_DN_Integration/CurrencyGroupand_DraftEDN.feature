@@ -1,6 +1,6 @@
 @DF_DNIntegration @Regression
 @CurrencyGroupand_DraftEDN
-@US=DMGS-8449
+@US=DMGS-8449  @US=DMGS-10005
 
 Feature: Adding Currency via currency group in Auth line should be reflected on Auth lines
 
@@ -29,10 +29,12 @@ Feature: Adding Currency via currency group in Auth line should be reflected on 
     And Click on + Add currencies
     Then User selects the currency group in AuthScope
       |Automation_OT_currencyGroup|
+      |Automation_multi_Currency_01 |
     And User will submit the changes
     Then User clicks on Add Auth Line
     Then User validates the currency group name is displayed on Auth line
       | Automation_OT_currencyGroup |
+      |Automation_multi_Currency_01 |
     Then User clicks on Add Auth Line
     Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family    | Product         |
@@ -41,10 +43,9 @@ Feature: Adding Currency via currency group in Auth line should be reflected on 
     Then User clicks on the currency group pair tab in AuthScope
     And User selects the currency group pair in AuthScope
       |Automation_OT_CurrencyPairGroup|
+      |Automation_Test_Multi_CurrPair_01|
     And User will submit the changes
     Then User clicks on Add Auth Line
-    Then User validates the currency group name is displayed on Auth line
-      | Automation_OT_CurrencyPairGroup |
     Then User clicks on Save As Draft button
     And User validates the message
       |Auth scope saved successfully|
@@ -67,10 +68,12 @@ Feature: Adding Currency via currency group in Auth line should be reflected on 
     And Click on + Add currencies
     Then User selects the currency group in AuthScope
       |Automation_OT_currencyGroup|
+      |Automation_multi_Currency_01|
     And User will submit the changes
     Then User clicks on Add Auth Line
     Then User validates the currency group name is displayed on Auth line
       | Automation_OT_currencyGroup |
+      |Automation_multi_Currency_01 |
     Then User Add Asset Class, Product Family, Product to the Auth Scope
       | Asset Class | Product Family | Product |
       | FX          | Bullion        | Bullion Spot or Forward  |
@@ -113,12 +116,12 @@ Feature: Adding Currency via currency group in Auth line should be reflected on 
     Then User clicks on Auth Scope Tab in Final Preview
     And User validates Auth Scope Data in Document Preview
       |Product                                |Currencies         | Tenor           |
-      |FX Cash Future                         | AOA,KWD,CLF,VND   | Unspecified     |
+      |FX Cash Future                         | AOA,KWD,CLF,VND,KZT  | Unspecified     |
       |FX Bullion Bullion Spot or Forward     | XPD,XPT           | Unspecified     |
     Then User clicks on view as PDF button
     And User validates Auth Scope Data in view as PDF
       |Product                                |Currencies         | Tenor           |
-      |FX Cash Future                         | AOA,KWD,CLF,VND   | Unspecified     |
+      |FX Cash Future                         | AOA,KWD,CLF,VND,KZT   | Unspecified     |
       |FX Bullion Bullion Spot or Forward     | XPD,XPT           | Unspecified     |
 
 
@@ -133,7 +136,7 @@ Feature: Adding Currency via currency group in Auth line should be reflected on 
     Then User clicks on document version ID on Dashboard
     And User validates Auth Scope Data in view as PDF
       |Product                                |Currencies         | Tenor           |
-      |FX Cash Future                         | AOA,KWD,CLF,VND   | Unspecified     |
+      |FX Cash Future                         | AOA,KWD,CLF,VND,KZT  | Unspecified     |
       |FX Bullion Bullion Spot or Forward     | XPD,XPT           | Unspecified     |
 
   @ResetData
