@@ -1,4 +1,6 @@
-@Regression @Document @DMGS-10108
+#@Regression @Document @DMGS-10108
+#  USer story delayed/ yet to be developed
+
 Feature: DMGS-10108 - Refactor Dashboard Dropdown Filters to Support Cascading Logic and Option Pinning
 
   Background:
