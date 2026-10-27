@@ -15,6 +15,8 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -116,29 +118,48 @@ public class CurrencygroupUpdatePageObject extends PageObject {
         searchedCurrency.waitUntilVisible();
     }
 
+    public void search_for_the_currency_and_select_them(DataTable table) {
+        List<Map<String, String>> items = table.width() > 1 ? table.asMaps(String.class, String.class) : new ArrayList<>();
+        List<String> singleList = table.width() == 1 ? table.asList(String.class) : Collections.emptyList();
+        int count = table.width() > 1 ? items.size() : singleList.size() - 1;
+
+        for (int i = 0; i < count; i++) {
+            String currency = table.width() > 1 ? items.get(i).get("currency list").trim() : singleList.get(i + 1).trim();
+            String type = (table.width() > 1 && items.get(i).get("Settlement Type") != null) ? items.get(i).get("Settlement Type").trim() : "";
+            selectSingleCurrency(currency, type);
+        }
+    }
+
     public void search_for_the_currency_and_select_them(List<String> selectcurrencyList) {
-        for (int begin = 1; begin < selectcurrencyList.size(); begin++) {
-            String currencyName = selectcurrencyList.get(begin);
+        for (int i = 1; i < selectcurrencyList.size(); i++) {
+            selectSingleCurrency(selectcurrencyList.get(i).trim(), "");
+        }
+    }
 
-            searchSelectCurrency.waitUntilVisible();
-            searchSelectCurrency.clear();
-            searchSelectCurrency.type(currencyName);
-            withAction().pause(Duration.ofSeconds(4)).build().perform();
+    private void selectSingleCurrency(String currencyName, String settlementType) {
+        if (currencyName.isEmpty()) return;
 
-            String xpath = "//button[contains(@class, 'card')]//span[normalize-space(text())='" + currencyName + "']";
-            List<WebElementFacade> occurrences = findAll(By.xpath(xpath));
+        searchSelectCurrency.waitUntilVisible().clear();
+        searchSelectCurrency.type(currencyName);
+        withAction().pause(Duration.ofSeconds(4)).build().perform();
 
-            if (occurrences.isEmpty()) {
-                log.info("No currency cards found for: " + currencyName);
-            } else {
-                for (WebElementFacade occurrence : occurrences) {
-                    if (occurrence.isCurrentlyVisible()) {
-                        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", occurrence);
-                        withAction().pause(Duration.ofSeconds(1)).build().perform();
-                        occurrence.waitUntilClickable().click();
-                        log.info("Clicked on currency occurrence for: " + currencyName);
-                        withAction().pause(Duration.ofSeconds(1)).build().perform();
-                    }
+        String xpath = settlementType.equalsIgnoreCase("Deliverable")
+                ? "//div[contains(@data-testid,'left-currency-accordion-details-Deliverable')]//button[contains(@class, 'card')]//span[normalize-space(text())='" + currencyName + "']"
+                : settlementType.equalsIgnoreCase("Non-Deliverable") || settlementType.equalsIgnoreCase("Non Deliverable")
+                ? "//div[contains(@data-testid,'left-currency-accordion-details-Non Deliverable')]//button[contains(@class, 'card')]//span[normalize-space(text())='" + currencyName + "']"
+                : "//button[contains(@class, 'card')]//span[normalize-space(text())='" + currencyName + "']";
+
+        List<WebElementFacade> occurrences = findAll(By.xpath(xpath));
+        if (occurrences.isEmpty()) {
+            log.info("No currency cards found for: " + currencyName);
+        } else {
+            for (WebElementFacade occurrence : occurrences) {
+                if (occurrence.isCurrentlyVisible()) {
+                    getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", occurrence);
+                    withAction().pause(Duration.ofSeconds(1)).build().perform();
+                    occurrence.waitUntilClickable().click();
+                    log.info("Clicked on currency: " + currencyName + (settlementType.isEmpty() ? "" : " [" + settlementType + "]"));
+                    withAction().pause(Duration.ofSeconds(1)).build().perform();
                 }
             }
         }

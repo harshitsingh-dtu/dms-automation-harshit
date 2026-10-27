@@ -1,7 +1,7 @@
 @DF_DN_Creation @document_type=DN
 @API @Global_MRs
 
-Feature: Create EDNs in In-approved/Apprved state for DFs
+Feature: Create EDNs in In-approved/Approved state for DFs
 
 @DocumentFrameworkCreation3
 #  failing due to DMGS-5901
@@ -67,6 +67,7 @@ Scenario:User creates this DF for DF-DN Integration
   And User clicks on Add Auth Line
   Then User clicks on Next button
   Then User Final Preview & Submit the Document
+  Then User checks if Legal Name changes pop-up appears ignore it
   And user will select Column Values on Document Framework screen
     |Column Name   |value                |
     |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
@@ -103,6 +104,8 @@ Scenario: User creates an In-Approval EDN from DocumentFramework
   Then User validates the message
     |Limit scope updated successfully|
   Then User Final Preview & Submit the Document
+  Then Click on Commit button of popup if it appears
+  Then User checks if Legal Name changes pop-up appears ignore it
   Then User validates the Document approved message
     |Document is In-approval|
 
@@ -132,7 +135,8 @@ Scenario: User creates an Enforced EDN from DocumentFramework
     Then User validates the message
       |Limit scope updated successfully|
     Then User Final Preview & Submit the Document
-    Then Users click on Commit button on the following functionality is not supported pop-up
+    Then Click on Commit button of popup if it appears
+    Then User checks if Legal Name changes pop-up appears ignore it
     Then User validates the Document approved message
       |Document is Approved|
 
@@ -192,6 +196,12 @@ Scenario: User creates an Enforced EDN from DocumentFramework
     And User clicks on Save As Draft button
     Then User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
+    Then User checks if Legal Name changes pop-up appears ignore it
+    Then user will select Column Values on Document Framework screen
+      | Column Name          | value                        |
+      | PB name | BARCLAYS PLC                              |
+      | EB name | OSTTRA INDIA SERVICES PRIVATE LIMITED     |
+      | Lifecycle status     | Approved                     |
     Then User validates the Document Framework status as approved
 
 @DMGS-8954
@@ -217,13 +227,12 @@ Scenario: User creates an Enforced EDN from DocumentFramework
     Then User enable the Limit line and validate the same
     Then User clicks on limit line edit icon and enters value
       |99999999|
-      |9999999|
-    And User click on save icon for limit line
     Then User clicks on Next button
     Then User validates the message
       |Limit scope updated successfully|
     Then User Final Preview & Submit the Document
     Then Users click on Commit button on the following functionality is not supported pop-up
+    Then User checks if Legal Name changes pop-up appears ignore it
     Then User validates the Document approved message
       |Document is Approved|
 
@@ -288,7 +297,9 @@ Scenario: User creates an Enforced EDN from DocumentFramework
     And User clicks on Save As Draft button
     Then User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
-    Then User validates the Document Framework status as approved
+    Then User checks if Legal Name changes pop-up appears ignore it
+    Then User validates the Document approved message
+      |Document is Approved|
 
   @DMGS-8954
   Scenario: User created  In-approval DN to validate edit alternate id action type for In-approval doc|
@@ -312,11 +323,12 @@ Scenario: User creates an Enforced EDN from DocumentFramework
       | Asset Class | Product Family | Product         |
       | FX          | Volatility     | Volatility Swap |
     And User clicks on Add Auth Line
-      Then User enables all Auth Lines
+    Then User enables all Auth Lines
     And User clicks on Next button
     Then User enable the Limit line and validate the same
     Then User clicks on Next button
     Then User clicks on Preview & Submit tab
     Then User clicks on submit for approval button
+    Then User checks if Legal Name changes pop-up appears ignore it
     Then User validates the Document approved message
       |Document is In-approval|

@@ -242,7 +242,7 @@ public class DocumentCreateNewPageObject extends PageObject {
     private WebElementFacade cancel_btn;
     @FindBy(xpath = "(//button[normalize-space()='Cancel'])[2]")
     private WebElementFacade cancel_btn_popup;
-    @FindBy(xpath = "//table[@class='doc-table']//tbody//tr//td[3]//span")
+    @FindBy(xpath = "//tbody//tr[1]//span[contains(@class, 'batch-status') or starts-with(@data-testid, 'cell-status-')]")
     private WebElementFacade status;
     @FindBy(xpath = "//div[@class='title']")
     private WebElementFacade AuthLines01;//div[@class='title'][1]/span

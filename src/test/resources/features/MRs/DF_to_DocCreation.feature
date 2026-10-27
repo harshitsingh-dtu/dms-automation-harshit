@@ -62,6 +62,7 @@ Scenario: TC-1 - User creates a DN DocumentFramework and approves it
         |Column Name   |value                |
         |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
         |EB Name       |CITIGROUP INC.       |
+        |Lifecycle status    |Approved           |
     Then User validates the Document Framework status as approved
 
 @DraftEDN
@@ -114,11 +115,10 @@ Scenario: TC-2 - User creates another DN DocumentFramework and approves it
         | FX          | Cash           | Spot    |
     And Click on + Add currencies
     And User will search for the currency and select them
-        |currency list|
-        |AED|
-        |AOA|
+        |currency list| Settlement Type |
+        |AED|                   |
+        |AOA|  Deliverable      |
     And User will submit the changes
-    And User enables Tenor
     * User will select tenor in Auth Tenor
         | Auth Tenor    |
         | Spot-only     |
@@ -128,11 +128,10 @@ Scenario: TC-2 - User creates another DN DocumentFramework and approves it
         | FX          | Cash           | Spot    |
     And Click on + Add currencies
     And User will search for the currency and select them
-        |currency list|
-        |CLF|
-        |CRC|
+        |currency list| Settlement Type |
+        |CLF| Deliverable      |
+        |CRC| Deliverable      |
     And User will submit the changes
-    And User enables Tenor
     * User will select tenor in Auth Tenor
         | Auth Tenor         |
         | Calendar Days      |
@@ -151,7 +150,6 @@ Scenario: TC-2 - User creates another DN DocumentFramework and approves it
         |XPD|
         |XPT|
     And User will submit the changes
-    And User enables Tenor
     * User will input Auth Tenor value
         | Auth Value |
         | 10          |
@@ -165,6 +163,7 @@ Scenario: TC-2 - User creates another DN DocumentFramework and approves it
         |Column Name   |value                |
         |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED               |
         |EB Name       |3G Fund, L.P.        |
+        |Lifecycle status    |Approved       |
     Then User validates the Document Framework status as approved
 
 @DraftDocument2
@@ -184,6 +183,14 @@ Scenario: User creates an Approved EDN from DocumentFramework
     When User creates a document through API
         |Payload path|
         |src/test/java/resources/DocCreation_MR3.json|
+    Then user will select Column Values on Document Framework screen
+    |Column Name   |value                |
+    |PB-1 Legal Entity Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED  |
+    |EB-1 Legal Entity Name       |3G Fund, L.P.                          |
+    |Client-1 Legal Entity Name   |ACE URBAN RACE PRIVATE LIMITED         |
+    |Document Status    |Draft       |
+    Then User clicks on edit icon
+    And User clicks on Auth Scope Tab
     Then User Add Asset Class, Product Family, Product to the Auth Scope
         | Asset Class | Product Family | Product |
         | FX          | Exotic Options | Double Barrier |
@@ -218,9 +225,8 @@ Scenario: Creating Draft DF
     Then User clicks on Next button
     Then User clicks on Cancel button
 
-
 @DocumentFrameworkCreation4
-Scenario: TC-1 - User creates a DN DocumentFramework and approves it
+Scenario: TC-2 - User creates a DN DocumentFramework and approves it
     Given User is on Document Framework Page
     Then User creates a document framework through API
         |Payload path|
@@ -274,7 +280,7 @@ Scenario: TC-1 - User creates a DN DocumentFramework and approves it
     And User clicks on Add Auth Line
     Then User clicks on Next button
     Then User validates the message
-        |Limit scope updated successfully|
+        |Auth scope saved successfully|
     And User clicks on Limit Scope
     And User will input Calculation Type
         |Calculation Type|
@@ -303,6 +309,7 @@ Scenario: TC-1 - User creates a DN DocumentFramework and approves it
         |Column Name   |value                                        |
         |PB Name       |OSTTRA INDIA SERVICES PRIVATE LIMITED        |
         |EB Name       |Osttra Group Ltd.                            |
+        |Lifecycle status  |Approved    |
     Then User validates the Document Framework status as approved
 
     @TC3-Test
@@ -419,7 +426,6 @@ Scenario: TC-1 - User creates a DN DocumentFramework and approves it
             |Lifecycle status | Approved                                |
         Then User waits for 5 seconds
         Then User validates the Document Framework status as approved
-
 
   @MR=TC4-Test
   Scenario: TC-4 - User creates another DN DocumentFramework with different LIE and approves it

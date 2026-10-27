@@ -66,7 +66,7 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade DF_Abbreviation_ID;
     @FindBy(xpath = "(//button[contains(normalize-space(.), 'DF-')])[1]")
     private WebElementFacade DF_Abbreviation_VersionID;
-    @FindBy(xpath = "//table[@class='doc-table']//tbody//tr//td[3]//span")
+    @FindBy(xpath = "//tbody//tr[1]//span[contains(@class, 'batch-status') or starts-with(@data-testid, 'cell-status-')]")
     private WebElementFacade Life_cycle_status;
     @FindBy(xpath = "//div[contains(@class,'sidebar-icon')] | //div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")
     private WebElementFacade menu_btn;

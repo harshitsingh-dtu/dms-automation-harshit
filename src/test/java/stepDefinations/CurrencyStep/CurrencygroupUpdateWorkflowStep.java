@@ -37,8 +37,8 @@ public class CurrencygroupUpdateWorkflowStep extends PageObject {
     }
 
     @Then("User will search for the currency and select them")
-    public void user_will_search_for_the_currency_and_select_them(List<String> selectcurrencyList){
-        currencygroupUpdatePageObject.search_for_the_currency_and_select_them(selectcurrencyList);
+    public void user_will_search_for_the_currency_and_select_them(DataTable table){
+        currencygroupUpdatePageObject.search_for_the_currency_and_select_them(table);
     }
 
     @Then("User will search for the currency and select them for DF AuthScreen")

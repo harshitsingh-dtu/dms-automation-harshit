@@ -138,4 +138,21 @@ Feature: Workflow for Create New 4 way Draft Document
     Then User clicks on Next button
     And User clicks on Preview & Submit tab
     Then User Final Preview & Submit the Document
-    Then User waits for some time, refreshes the page and validates the status
+    Then User waits for 3 seconds
+    And User will search for column, selects it if not already selected and validates the same on Document listing screen
+        | Column Name                |
+        | PB-1 Legal Entity Name     |
+        | PB-2 Legal Entity Name     |
+        | Client-1 Legal Entity Name |
+        | Client-2 Legal Entity Name |
+        | Document Status            |
+    And user will select Column Values on Document listing screen
+        |Column Name                   |value                                      |
+        |PB-1 Legal Entity Name        |BARCLAYS PLC                               |
+        |Client-1 Legal Entity Name    |OSTTRA INDIA SERVICES PRIVATE LIMITED      |
+        |PB-2 Legal Entity Name        |CITIC Capital China Partners III, L.P.     |
+        |Client-2 Legal Entity Name    |CITIC Capital China Partners III, L.P.     |
+        |Document Status               |Enforced                                   |
+    Then User validates the document status
+      | status |
+      | Enforced  |
