@@ -519,4 +519,9 @@ public class DocumentSingleEditStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         documentSingleEditPageObject.clickSaveButton();
     }
+
+    @And("User navigates to screen {string} under menu {string}")
+    public void user_navigates_to_screen_under_menu(String screenName, String parentMenu) {
+        documentSingleEditPageObject.navigateDynamicSidebar(screenName, parentMenu);
+    }
     }

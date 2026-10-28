@@ -1,5 +1,6 @@
 package stepDefinations.GeneralFeatures;
 
+import PageObjects.DocumentFrameworkPageObject.DocumentFrameworkPageObject;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import net.serenitybdd.core.pages.PageObject;
@@ -41,6 +42,10 @@ public class HeaderSection extends PageObject {
     public void userClicksOn(String text) {
         HeaderSection.clickOnTExt(text);
     }
+    @And("User clicks on the profile menu")
+    public void user_clicks_on_profile_menu() {
+        HeaderSection.clickProfileMenu();
+    }
 
     @And("Verify mail and web are hyperlinks")
     public void verifyMailAndWebAreHyperlinks() {
@@ -61,5 +66,14 @@ public class HeaderSection extends PageObject {
     @And("Verify the email mentioned is hyperlink")
     public void verifyTheEmailMentionedIsHyperlink() {
         Assert.assertEquals(HeaderSection.getSupportEmail().getTagName(),"a");
+    }
+
+    @Then("User verifies the screen header is {string}")
+    public void user_verifies_the_screen_header_is(String expectedHeader) {
+        HeaderSection.verifyScreenHeader(expectedHeader);
+    }
+    @Then("User verifies the popup modal header is {string} and closes it")
+    public void user_verifies_the_popup_modal_header_is_and_closes_it(String expectedHeader) {
+        HeaderSection.verifyPopupHeaderAndClose(expectedHeader);
     }
 }

@@ -394,4 +394,89 @@ public class DocumentSingleEditPageObject extends PageObject {
         waitFor(saveButton);
         $(saveButton).click();
     }
+
+    public void navigateDynamicSidebar(String screenNameRaw, String parentMenuRaw) {
+        String screenName = screenNameRaw.trim();
+        String parentMenu = parentMenuRaw.trim();
+        log.info("Navigating to screen: '" + screenName + "' under parent menu: '" + parentMenu + "'");
+
+        // 1. Ensure Sidebar is Open
+        WebElementFacade sidebarWrapper = find(By.xpath("//div[contains(@class, 'sidebar-wrapper') or @data-testid='sidebar-wrapper']"));
+        if (sidebarWrapper.isPresent() && !sidebarWrapper.getAttribute("class").contains("openSidebar")) {
+            log.info("Sidebar is CLOSED. Opening hamburger menu...");
+            WebElementFacade menuBtn = find(By.xpath("//div[contains(@class,'sidebar-icon')] | //img[@alt='menu-drag-icon'] | //div[@data-testid='header-sidebar-wrapper']//img"));
+            try {
+                menuBtn.waitUntilClickable().click();
+            } catch (Exception e) {
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", menuBtn);
+            }
+            withAction().pause(Duration.ofSeconds(2)).build().perform();
+        }
+
+        // 2. Expand Parent Menu (If applicable)
+        if (!parentMenu.equalsIgnoreCase("None") && !parentMenu.isEmpty()) {
+            // Locate the parent toggle container exactly by its text
+            String parentXpath = "//div[@data-testid='submenu-toggle' and .//*[normalize-space(text())='" + parentMenu + "']]";
+            List<WebElementFacade> parents = findAll(By.xpath(parentXpath));
+
+            if (!parents.isEmpty()) {
+                WebElementFacade parentElement = parents.get(0);
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", parentElement);
+                withAction().pause(Duration.ofMillis(300)).build().perform();
+
+                // Check if it is collapsed (arrow-down icon is present inside this parent)
+                boolean isCollapsed = !parentElement.findElements(By.xpath(".//*[@data-testid='arrow-down']")).isEmpty();
+
+                if (isCollapsed) {
+                    log.info("Parent menu '" + parentMenu + "' is collapsed. Clicking to expand...");
+                    try {
+                        parentElement.click();
+                    } catch (Exception e) {
+                        getJavascriptExecutorFacade().executeScript("arguments[0].click();", parentElement);
+                    }
+                    withAction().pause(Duration.ofSeconds(1)).build().perform(); // Wait for slide-down animation
+                } else {
+                    log.info("Parent menu '" + parentMenu + "' is already expanded.");
+                }
+            } else {
+                log.warn("Could not find parent menu: '" + parentMenu + "' in the DOM.");
+            }
+        }
+
+        // 3. Locate & Click Target Screen
+        // Escaped quotes to safely handle names like "Resync DN's to CreditLink"
+        String targetXpath = "//a[contains(@data-testid, \"" + screenName + "\")] | " +
+                "//a[.//div[normalize-space(text())=\"" + screenName + "\"]] | " +
+                "//a[@data-testid=\"submenu-link-" + screenName + "\"]";
+
+        WebElementFacade targetLink = find(By.xpath(targetXpath));
+        Assert.assertTrue("Assertion Failed: Menu item '" + screenName + "' is not present in the DOM.", targetLink.isPresent());
+
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", targetLink);
+        withAction().pause(Duration.ofMillis(500)).build().perform();
+
+        try {
+            targetLink.waitUntilClickable().click();
+            log.info("Successfully clicked navigation link for: " + screenName);
+        } catch (Exception e) {
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", targetLink);
+            log.info("Successfully clicked navigation link (via JS fallback) for: " + screenName);
+        }
+
+        // 4. Validate Navigation Success (The Check)
+        withAction().pause(Duration.ofSeconds(3)).build().perform(); // Wait for page routing
+
+        // Re-locate the element to avoid StaleElementReferenceException after page load
+        WebElementFacade activeLinkValidation = find(By.xpath(targetXpath));
+
+        boolean isNowActive = activeLinkValidation.getAttribute("class").contains("active") ||
+                "page".equals(activeLinkValidation.getAttribute("aria-current"));
+
+        // Hard assertion: If it's not active, fail the test immediately
+        //when you click a menu item and successfully navigate to that screen, the application visually highlights that link to show it is the currently active page
+        Assert.assertTrue("Navigation Validation Failed: The screen '" + screenName + "' did not load or become active.", isNowActive);
+
+        log.info("Validation Passed: Successfully navigated to and verified the '" + screenName + "' screen.");
+    }
+
 }
