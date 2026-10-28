@@ -1,4 +1,4 @@
-@Regression @Document @DMGS-10292
+@Regression @Document @DMGS-10292 
 Feature: DMGS-10292 - Validate Total Record Count for Non-Admin User After Applying Query Filter
 
   Background:

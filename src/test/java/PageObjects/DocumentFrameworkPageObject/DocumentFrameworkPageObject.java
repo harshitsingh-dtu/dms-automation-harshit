@@ -386,6 +386,12 @@ public class DocumentFrameworkPageObject extends PageObject {
     private WebElementFacade EMTA_date_input_New;
     @FindBy(xpath = "//button[@data-testid='impacted-limits-confirm-btn']")
     private WebElementFacade confirmBtnImpactedDocs;
+    @FindBy(xpath = "//button[@data-testid='scope-change-preview-impact-documents-btn']")
+    private WebElementFacade ImpactedDocumentsButton;
+    @FindBy(xpath = "//button[contains(normalize-space(.), 'Impacted Auth Scope Docs')]")
+    private WebElementFacade ImpactedAuthScopeDocsButton;
+    @FindBy(xpath = "//button[contains(normalize-space(.), 'Impacted Limit Scope Docs')]")
+    private WebElementFacade ImpactedLimitScopeDocsButton;
 
     public void filterAndSelectColumnValues_DF(DataTable table) {
         withAction().pause(Duration.ofSeconds(4)).build().perform();
@@ -1024,13 +1030,25 @@ public void selectApprovalWorkflowPB1ToSeq2() {
         System.out.println("Document Version ID" + documentVersionIDList);
     }
 
-    public void storeDocumentVersionIDAndStatus() {
-        for (WebElementFacade docVersionID : DocVersionIDs) {
-            WebElement EDNstatus = getDriver().findElement(By.xpath(docVersionID + "/following-sibling::td[4]"));
-            documentVersionID_statusList.put(EDNstatus.getText(), docVersionID.getText());
-        }
-        System.out.println("Maps" + documentVersionID_statusList);
+//    public void storeDocumentVersionIDAndStatus() {
+//        for (WebElementFacade docVersionID : DocVersionIDs) {
+//            WebElement EDNstatus = getDriver().findElement(By.xpath(docVersionID + "/following-sibling::td[4]"));
+//            documentVersionID_statusList.put(EDNstatus.getText(), docVersionID.getText());
+//        }
+//        System.out.println("Maps" + documentVersionID_statusList);
+//    }
+public void storeDocumentVersionIDAndStatus() {
+    // Clear the map first to prevent stale data carry-over between test iterations
+    documentVersionID_statusList.clear();
+
+    for (WebElementFacade docVersionID : DocVersionIDs) {
+        WebElement EDNstatus = docVersionID.findElement(By.xpath("./following-sibling::td[4]"));
+        String versionIdText = docVersionID.getText().trim();
+        String statusText = EDNstatus.getText().trim();
+        documentVersionID_statusList.put(statusText, versionIdText);
     }
+    log.info("Stored Document Version IDs and Statuses: " + documentVersionID_statusList);
+}
 
     public void searchDocumentID() {
         for (String docVersionID : documentVersionIDList) { // e.g., stored as "DN-492761-A-001"
@@ -1069,6 +1087,38 @@ public void selectApprovalWorkflowPB1ToSeq2() {
             }
         }
         return result;
+    }
+
+    public boolean validateDocumentOnImpactedDocs(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        String expectedStatusRaw = data.get(0).get("Status").trim();
+        String expectedStatusNormalized = expectedStatusRaw.replace("-", "_").toLowerCase();
+        log.info("Validating document on Impacted Documents with status: " + expectedStatusRaw);
+        String statusCellXpath = "//div[@data-testid='scope-impacted-docs-drawer']//table[@data-testid='associated-dn-custom-table']//tbody//tr//td[contains(@data-testid, '-status') or position()=last()]";
+        try {
+            WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+            wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(statusCellXpath)));
+            List<WebElementFacade> statusCells = findAll(By.xpath(statusCellXpath));
+            if (statusCells.isEmpty()) {
+                log.error("No status cells found in the Impacted Documents table.");
+                return false;
+            }
+            boolean isStatusFound = false;
+            for (WebElementFacade cell : statusCells) {
+                String actualStatus = cell.getText().trim().toLowerCase();
+                if (actualStatus.equals(expectedStatusNormalized) || actualStatus.contains(expectedStatusNormalized)) {
+                    getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", cell);
+                    withAction().pause(Duration.ofMillis(500)).build().perform();
+                    log.info("Validation passed! Found document with status: " + cell.getText().trim());
+                    isStatusFound = true;
+                    break;
+                }
+            }
+            return isStatusFound;
+        } catch (Exception e) {
+            log.error("Failed to validate Impacted Documents table. Error: " + e.getMessage());
+            return false;
+        }
     }
 
     public void enableAuthLines() {

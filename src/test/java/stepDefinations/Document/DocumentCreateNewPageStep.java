@@ -1749,6 +1749,11 @@ public void user_is_on_document_page_Again() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         documentCreateNewPageObject.getApproveBtn_approvalGrp().click();
     }
+
+    @And("User verify that Clicks on Approve Button for approval Group not displayed")
+    public void verifyApproveButtonNotDisplayed() {
+        documentCreateNewPageObject.verifyApproveBtnApprovalGrpNotDisplayed();
+    }
     @And("^Clicks on Approve Button for approval Group on DF screen$")
     public void clickOnApproveButtonOnDFScreen() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();

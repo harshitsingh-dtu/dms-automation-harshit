@@ -128,6 +128,7 @@ Feature: To Validate the User Ids present in the track for DN
     Then User validates the Document approved message
       | Document is In-approval |
 
+  @DMGS-10024
   Scenario: Validate when same user present in different approval group
     Given User will go to Document screen
     And user will select Column Values on Document listing screen
@@ -141,13 +142,8 @@ Feature: To Validate the User Ids present in the track for DN
       | Approval Group   |
       | Automation_AG_01 |
     And Click on Approve button of popup
-    And Clicks on Approve Button for approval Group
-    And User will select approval group for approval
-      | Approval Group   |
-      | Automation_AG_02 |
-    And Click on Approve button of popup
-    Then User validates the toast message
-      |You have approved this agreement already during this approval cycle and cannot approve it again|
+    And User verify that Clicks on Approve Button for approval Group not displayed
+
 
 #  @TC-01 @TC-03 @TC-04 @TC-06 @TC-09 @TC-12 @TC-15 @US-DMGS-8276 @ignore
 #  Scenario: To Validate the userIds on DN

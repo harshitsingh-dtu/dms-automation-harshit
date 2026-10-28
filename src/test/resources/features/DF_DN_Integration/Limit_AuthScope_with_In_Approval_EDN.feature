@@ -275,9 +275,12 @@ Scenario: User validates deleting the auth/limit line should show in-approval DN
     Then User clicks on edit icon
     Then User Final Preview & Submit the Document
     Then User clicks on the Impacted Documents button
-    And User validates the document is displayed
-      |Status        |
-      |In-approval   |
+#    And User validates the document is displayed
+#      |Status        |
+#      |In-approval   |
+  And User validates the document is displayed on Impacted Documents
+    | Status      |
+    | In-approval |
     Then User clicks on close button
     Then User clicks on the Impacted Auth Scope Docs button
     And User validates the document is displayed

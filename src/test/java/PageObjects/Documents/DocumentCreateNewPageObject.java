@@ -3131,24 +3131,60 @@ public class DocumentCreateNewPageObject extends PageObject {
         return result;
     }
 
+//    public void validateLimitLine(DataTable table) {
+//        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+//        withAction().pause(Duration.ofSeconds(2)).build().perform();
+//
+//        for (Map<String, String> dataTable : data) {
+//            StringBuilder dynamicXpath = new StringBuilder("//tbody[contains(@class, 'MuiTableBody') or @data-testid='limit-line-table-body']//tr");
+//            for (Map.Entry<String, String> entry : dataTable.entrySet()) {
+//                String expectedValue = entry.getValue();
+//                if (expectedValue != null && !expectedValue.trim().isEmpty()) {
+//                    String val = expectedValue.trim();
+//                    dynamicXpath.append("[.//td[contains(normalize-space(.), '").append(val)
+//                            .append("') or .//input[contains(@value, '").append(val).append("')]]]");
+//                }
+//            }
+//            WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+//            WebElement limitRow = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(dynamicXpath.toString())));
+//            ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", limitRow);
+//            org.junit.Assert.assertTrue("Limit line matching the provided criteria was not found or displayed.", limitRow.isDisplayed());
+//        }
+//    }
+
     public void validateLimitLine(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         withAction().pause(Duration.ofSeconds(2)).build().perform();
 
         for (Map<String, String> dataTable : data) {
-            StringBuilder dynamicXpath = new StringBuilder("//tbody[contains(@class, 'MuiTableBody') or @data-testid='limit-line-table-body']//tr");
+            // Broadened Base XPath:
+            // Now safely matches MUI tables (Creation/Edit) AND standard tables (Preview/View screens)
+            StringBuilder dynamicXpath = new StringBuilder("//tbody[contains(@class, 'MuiTableBody') or @data-testid='limit-line-table-body' or parent::table[contains(@class, 'csm_standard_table')] or ancestor::div[contains(@class, 'limitscope-preview')]]//tr");
+
             for (Map.Entry<String, String> entry : dataTable.entrySet()) {
                 String expectedValue = entry.getValue();
                 if (expectedValue != null && !expectedValue.trim().isEmpty()) {
-                    String val = expectedValue.trim();
-                    dynamicXpath.append("[.//td[contains(normalize-space(.), '").append(val)
-                            .append("') or .//input[contains(@value, '").append(val).append("')]]]");
+                    // Convert the expected value from the feature file to lowercase
+                    String valLower = expectedValue.trim().toLowerCase();
+
+                    // Case-insensitive XPath for both text content and input values
+                    dynamicXpath.append("[.//td[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '")
+                            .append(valLower)
+                            .append("') or .//input[contains(translate(@value, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '")
+                            .append(valLower).append("')]]]");
                 }
             }
-            WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
-            WebElement limitRow = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(dynamicXpath.toString())));
-            ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", limitRow);
-            org.junit.Assert.assertTrue("Limit line matching the provided criteria was not found or displayed.", limitRow.isDisplayed());
+
+            try {
+                WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+                WebElement limitRow = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(dynamicXpath.toString())));
+                ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", limitRow);
+                org.junit.Assert.assertTrue("Limit line matching the provided criteria was not found or displayed.", limitRow.isDisplayed());
+                log.info("Successfully validated limit line row containing: " + dataTable.values());
+            } catch (Exception e) {
+                log.error("Failed to find Limit Line using universal XPath: " + dynamicXpath.toString());
+                Assert.fail("Limit line matching the criteria " + dataTable.values() + " was not found. Error: " + e.getMessage());
+            }
         }
     }
 
@@ -4658,5 +4694,19 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
 
         withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+
+    public void verifyApproveBtnApprovalGrpNotDisplayed() {
+        log.info("Verifying that Approve button for approval group is NOT displayed...");
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+        boolean isDisplayed = false;
+        try {
+            isDisplayed = ApproveBtn_approvalGrp.isCurrentlyVisible();
+        } catch (Exception e) {
+            isDisplayed = false;
+        }
+        Assert.assertFalse("Validation Failed: Approve button is displayed on the screen when it should NOT be.", isDisplayed);
+        log.info("Validation Passed: Approve button is confirmed as NOT displayed.");
     }
 }

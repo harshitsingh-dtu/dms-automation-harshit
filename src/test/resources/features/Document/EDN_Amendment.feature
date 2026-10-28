@@ -822,7 +822,7 @@ Feature: Workflow for DN/DF Amendment Documents
     Then User clicks on edit icon
     And User will select action type for edit
       | Action type |
-      | Edit Limit  |
+      | Edit Limit Increase  |
     Then User will click on submit
     And User will input Limit Value on Edit Limit screen
       | Limit Value |

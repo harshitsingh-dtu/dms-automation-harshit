@@ -716,10 +716,25 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         DocumentFrameworkPageObject.getEnabledImpactedDocs_AuthScope().click();
     }
 
+//    @And("User clicks on the Impacted Documents button")
+//    public void ClickImpactedDocs() {
+//        withAction().pause(Duration.ofSeconds(2)).build().perform();
+//        DocumentFrameworkPageObject.getEnabledImpactedDocs_LimitScope().click();
+//    }
     @And("User clicks on the Impacted Documents button")
     public void ClickImpactedDocs() {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
-        DocumentFrameworkPageObject.getEnabledImpactedDocs_LimitScope().click();
+
+        WebElementFacade impactBtn = DocumentFrameworkPageObject.getImpactedDocumentsButton();
+        impactBtn.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible();
+
+        try {
+            impactBtn.waitUntilClickable().click();
+        } catch (Exception e) {
+            log.info("Standard click failed or intercepted. Falling back to JavaScript click.");
+            // Call getJavascriptExecutorFacade() directly since this Step class extends PageObject
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", impactBtn);
+        }
     }
 
     @And("User validates the document is displayed")
@@ -727,6 +742,14 @@ public class DocumentFrameworkCreateNewStep extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         Assert.assertTrue(DocumentFrameworkPageObject.validateDocumentDisplayed(table));
     }
+
+    @And("User validates the document is displayed on Impacted Documents")
+    public void validateDocumentDisplayedOnImpactedDocs(DataTable table) {
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+        Assert.assertTrue("Document with expected status was not found on the Impacted Documents screen.",
+                DocumentFrameworkPageObject.validateDocumentOnImpactedDocs(table));
+    }
+
 
     @And("User stores the Document Version IDs")
     public void saves_DocVersion_ID() {

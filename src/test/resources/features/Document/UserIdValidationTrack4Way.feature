@@ -116,6 +116,7 @@ Feature: To Validate the User Ids present in the track for 4Way
     Then User clicks on Preview & Submit tab
     And User clicks on submit for approval button
 
+  @DMGS-10024
   Scenario: To Validate Error msg when same userIds Approval Groups on 4way
     Given User will go to Document screen
     And user will select Column Values on Document listing screen
@@ -130,13 +131,7 @@ Feature: To Validate the User Ids present in the track for 4Way
       | Approval Group   |
       | Automation_AG_03 |
     And Click on Approve button of popup
-    And Clicks on Approve Button for approval Group
-    And User will select approval group for approval
-      | Approval Group   |
-      | Automation_AG_04 |
-    And Click on Approve button of popup
-    Then User validates the toast message
-      |You have approved this agreement already during this approval cycle and cannot approve it again|
+    And User verify that Clicks on Approve Button for approval Group not displayed
 
     #requriment yet to be finalized updated -  same user is present in both apporval grp that why it failed at selecting Automation_AG_04
 #  @TC-01 @TC-03 @TC-04 @TC-06 @TC-09 @TC-12 @TC-15 @US-DMGS-8276 @ignore
