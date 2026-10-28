@@ -1,6 +1,5 @@
 @DFAutoSaving @Regression
-@US=DMGS-6373 @ignore
-  #puting ignore tag due to bug -due to approval matrix
+@US=DMGS-6373
 
 Feature: Validating DF Continually saving data when applying agreement amendments
 
@@ -9,7 +8,7 @@ Feature: Validating DF Continually saving data when applying agreement amendment
     Given User resets DF document
       | docTypeId |7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
       | pbLeiId   |254900SLCV8KI86BHL86|
-      | ebLeiId   |9845008BSEED6B1A9984|
+      | ebLeiId   |XKZZ2JZF41MRHTR1V493|
     Given User is on Document Framework Page
     And Click on create New Document Framework button
     Then User select acting as
@@ -17,7 +16,7 @@ Feature: Validating DF Continually saving data when applying agreement amendment
       | PB        |
     And User select the LEIs
       | Prime Broker 1   |  OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      | EB 1             |  1355 STORM PARKWAY LLC                |
+      | EB 1             |  CITIGROUP GLOBAL MARKETS LIMITED      |
     Then User clicks on Next button
     Then User will Drag participants and arrange them in approval sequence correspondence to their document action
       | Participants       | Document_Action        | Approval_sequence |
@@ -30,11 +29,11 @@ Feature: Validating DF Continually saving data when applying agreement amendment
       | Executing Broker - 1   | New Document           | 1                 |
     Then Verify and click back button
     Then User validates the message
-      |Approval Matrix Not Found for Lei Name : 1355 STORM PARKWAY LLC.|
+      |Approval Matrix Not Found for Lei Name : CITIGROUP GLOBAL MARKETS LIMITED |
     Then User waits for 7 seconds
     Then User clicks on Limit Scope
     Then User validates the message
-      |Approval Matrix Not Found for Lei Name : 1355 STORM PARKWAY LLC. |
+      |Approval Matrix Not Found for Lei Name : CITIGROUP GLOBAL MARKETS LIMITED |
     Then User waits for 5 seconds
     Then User deletes the data from approval workflow
     Then User clicks on Next button
@@ -98,7 +97,7 @@ Feature: Validating DF Continually saving data when applying agreement amendment
     Then user will select Column Values on Document Framework screen
       |Column Name         |value                                 |
       |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB Name             |1355 STORM PARKWAY LLC                |
+      |EB Name             |CITIGROUP GLOBAL MARKETS LIMITED      |
       |Lifecycle status    |Draft                                 |
     Then User clicks on edit icon
     Then User clicks on Limit Scope
@@ -158,7 +157,7 @@ Feature: Validating DF Continually saving data when applying agreement amendment
     Then user will select Column Values on Document Framework screen
       |Column Name         |value                                 |
       |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB Name             |1355 STORM PARKWAY LLC                |
+      |EB Name             |CITIGROUP GLOBAL MARKETS LIMITED      |
       |Lifecycle status    |Draft                                 |
     Then User clicks on edit icon
     And User clicks on General Terms Tab
@@ -168,6 +167,7 @@ Feature: Validating DF Continually saving data when applying agreement amendment
       |General terms saved successfully|
     Then User clicks on Next button
     Then User clicks on Limit Scope
+    Then User deletes all the Limit Lines
     And User will input Calculation Type
       | Calculation Type |
       | DSL              |
@@ -205,11 +205,7 @@ Feature: Validating DF Continually saving data when applying agreement amendment
   @ResetData
   Scenario: DF document data reset
     Given User is on Document Framework Page
-    Then user will select Column Values on Document Framework screen
-      |Column Name         |value                                 |
-      |PB Name             |OSTTRA INDIA SERVICES PRIVATE LIMITED |
-      |EB Name             |1355 STORM PARKWAY LLC                |
-      |Lifecycle status    |Draft                                 |
-    And User click on delete button
-    Then User validates the Document approved message
-      | Document is deleted |
+    Given User resets DF document
+      | docTypeId |7e8116e9-0bb6-4317-bc1b-f980b97bd794 |
+      | pbLeiId   |254900SLCV8KI86BHL86|
+      | ebLeiId   |XKZZ2JZF41MRHTR1V493|
