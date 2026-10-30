@@ -26,6 +26,9 @@ import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
+import org.openqa.selenium.support.ui.Select;
+import java.time.format.TextStyle;
+import java.util.Locale;
 
 @Slf4j
 @Data
@@ -3071,18 +3074,114 @@ public class DocumentCreateNewPageObject extends PageObject {
 
     public void EnterGeneralTerms(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        Calendar cal = Calendar.getInstance();
-        String date = String.valueOf(cal.get(Calendar.DATE));
-        for (Map<String, String> dataTable : data) {
-            WebElement element = getDriver().findElement(By.xpath("//*[text()='" + dataTable.get("Date") + "']/..//input"));
-//            WebElement element = getDriver().findElement(By.xpath("//div[contains(text(),'" + dataTable.get("Date") + "')]/..//input"));
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
-            element.click();
-            WebElement currentDate = getDriver().findElement(By.xpath("(//div[@class='react-datepicker__week']//div[text()='" + date + "'])[1]"));
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            currentDate.click();
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+
+        for (Map<String, String> row : data) {
+            String fieldName = row.get("Date").trim();
+            log.info("Setting current date for General Term: {}", fieldName);
+
+            String lowerField = fieldName.toLowerCase();
+
+            // Locate leaf label input node
+            String inputXpath = "(//*[not(*) and contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerField + "')]/ancestor::div[.//input][1]//input" +
+                    " | //*[not(*) and contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerField + "')]/..//input" +
+                    " | //*[not(*) and contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + lowerField + "')]/following::input[1]" +
+                    " | //*[normalize-space(text())='" + fieldName + "']/..//input)[1]";
+
+            WebElement inputField = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(inputXpath)));
+
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", inputField);
+            withAction().pause(Duration.ofMillis(300)).build().perform();
+
+            // 1. Clear existing value first so react-datepicker resets to today's month/year
+            try {
+                inputField.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+            } catch (Exception ignored) { }
+
+            // 2. Open the datepicker popup
+            try {
+                inputField.click();
+            } catch (Exception e) {
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", inputField);
+            }
+
+            By datePickerPopper = By.xpath("//div[contains(@class, 'react-datepicker')]");
+            boolean popperOpened = !findAll(datePickerPopper).isEmpty() && findAll(datePickerPopper).get(0).isCurrentlyVisible();
+
+            if (!popperOpened) {
+                try {
+                    WebElement calendarIcon = inputField.findElement(By.xpath("./following-sibling::*[name()='svg' or self::img] | ../*[name()='svg' or self::img] | ../..//*[name()='svg' or self::img]"));
+                    calendarIcon.click();
+                } catch (Exception ex) {
+                    getJavascriptExecutorFacade().executeScript("arguments[0].focus(); arguments[0].click();", inputField);
+                }
+            }
+
+            withAction().pause(Duration.ofMillis(400)).build().perform();
+
+            // 3. Ensure calendar is navigated to today's month/year and click today's cell
+            selectCurrentDateInOpenDatePicker();
         }
+    }
+
+    public void getCurrentDate() {
+        selectCurrentDateInOpenDatePicker();
+    }
+
+    private void selectCurrentDateInOpenDatePicker() {
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+
+        // 1. Get current date details
+        LocalDate today = LocalDate.now();
+        int currentDay = today.getDayOfMonth();
+        int currentYear = today.getYear();
+        int currentMonthNumber = today.getMonthValue(); // 1 to 12
+        String currentMonthName = today.getMonth().getDisplayName(TextStyle.FULL, Locale.ENGLISH); // e.g. "April"
+        String currentMonthShort = today.getMonth().getDisplayName(TextStyle.SHORT, Locale.ENGLISH); // e.g. "Apr"
+
+        // 2. Select Year from dropdown
+        WebElement yearDropdown = wait.until(ExpectedConditions.visibilityOfElementLocated(
+                By.xpath("//div[contains(@class, 'react-datepicker')]//select[1]")
+        ));
+        Select yearSelect = new Select(yearDropdown);
+        yearSelect.selectByVisibleText(String.valueOf(currentYear));
+        getJavascriptExecutorFacade().executeScript("arguments[0].dispatchEvent(new Event('change', { bubbles: true }));", yearDropdown);
+
+        withAction().pause(Duration.ofMillis(300)).build().perform();
+
+        // 3. Select Month from dropdown (matches Month Name or index)
+        WebElement monthDropdown = wait.until(ExpectedConditions.visibilityOfElementLocated(
+                By.xpath("//div[contains(@class, 'react-datepicker')]//select[2]")
+        ));
+        Select monthSelect = new Select(monthDropdown);
+        try {
+            monthSelect.selectByVisibleText(currentMonthName);
+        } catch (Exception e1) {
+            try {
+                monthSelect.selectByVisibleText(currentMonthShort);
+            } catch (Exception e2) {
+                // Fallback: 0-indexed month value (0 = January, 11 = December)
+                monthSelect.selectByValue(String.valueOf(currentMonthNumber - 1));
+            }
+        }
+        getJavascriptExecutorFacade().executeScript("arguments[0].dispatchEvent(new Event('change', { bubbles: true }));", monthDropdown);
+
+        withAction().pause(Duration.ofMillis(300)).build().perform();
+
+        // 4. Select the day from the calendar
+        String dayXpath = "(//div[contains(@class, 'react-datepicker')]//div[contains(@class, 'react-datepicker__day') " +
+                "and not(contains(@class, 'outside-month')) and text()='" + currentDay + "'])[1]";
+
+        WebElement dayElement = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(dayXpath)));
+        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", dayElement);
+
+        try {
+            dayElement.click();
+        } catch (Exception e) {
+            getJavascriptExecutorFacade().executeScript("arguments[0].click();", dayElement);
+        }
+
+        log.info("Selected Date: {} {}, {}", currentDay, currentMonthName, currentYear);
     }
 
     public boolean validateGeneralTerms(DataTable table) {
@@ -3110,21 +3209,34 @@ public class DocumentCreateNewPageObject extends PageObject {
 
     public boolean validateGeneralTermsOnDocumentPreview(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        boolean result = false;
-        Calendar cal = Calendar.getInstance();
-        String expectedDate = String.valueOf(cal.get(Calendar.DATE));
+        boolean result = true;
+
+        // Formats today's date to match the UI format (MM/dd/yyyy)
+        String todayDate = LocalDate.now().format(DateTimeFormatter.ofPattern("MM/dd/yyyy"));
+
         for (Map<String, String> dataTable : data) {
-            WebElement element = getDriver().findElement(By.xpath("//div[contains(text(),'" + dataTable.get("Date") + "')]//following-sibling::div"));
-            ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
-            if (dataTable.get("Value").equalsIgnoreCase("Current Date")) {
-                String[] actualDate = element.getText().split("-");
-                if (actualDate[2].equalsIgnoreCase(expectedDate)) {
-                    result = true;
+            String fieldName = dataTable.get("Date").trim();
+            String expectedValue = dataTable.get("Value").trim();
+
+            WebElement element = getDriver().findElement(
+                    By.xpath("//div[contains(text(),'" + fieldName + "')]//following-sibling::div")
+            );
+
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({ block: 'center', inline: 'center' });", element);
+            withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+            String actualDate = element.getText().trim();
+            log.info("Validating '{}' -> UI: '{}'", fieldName, actualDate);
+
+            if (expectedValue.equalsIgnoreCase("Current Date")) {
+                if (!actualDate.equals(todayDate)) {
+                    log.error("Date mismatch for '{}'! Expected today's date '{}', but got '{}'", fieldName, todayDate, actualDate);
+                    result = false;
                 }
             } else {
-                if (element.getText().equalsIgnoreCase(dataTable.get("Value"))) {
-                    result = true;
+                if (!actualDate.equalsIgnoreCase(expectedValue)) {
+                    log.error("Value mismatch for '{}'! Expected '{}', but got '{}'", fieldName, expectedValue, actualDate);
+                    result = false;
                 }
             }
         }
@@ -3363,15 +3475,6 @@ public class DocumentCreateNewPageObject extends PageObject {
         }
     }
 
-    public void getCurrentDate() {
-        LocalDate today = LocalDate.now();
-        Month currentMonth = today.getMonth();
-        int currentDate = today.getDayOfMonth();
-        WebElement currentDateInPicker = getDriver().findElement(By.xpath("//div[text()='" + currentDate + "']"));
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
-        withAction().moveToElement(currentDateInPicker).click().build().perform();
-        withAction().pause(Duration.ofSeconds(2)).build().perform();
-    }
 
     public boolean VerifyCurrentDate() {
         LocalDate today = LocalDate.now();
