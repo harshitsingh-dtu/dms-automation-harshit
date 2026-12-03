@@ -54,9 +54,19 @@ public class AuthScopeTemplateStep extends PageObject {
         authScopeTemplatePageObject.clickAddCurrencies();
     }
 
+    @And("Click on + Add currencies on popup")
+    public void click_on_add_currencies_on_popup() {
+        authScopeTemplatePageObject.clickAddCurrenciesOnPopup();
+    }
+
     @And("User searches and selects currencies on template screen")
     public void user_searches_and_selects_currencies_on_template_screen(List<String> currencies) {
         authScopeTemplatePageObject.selectCurrenciesAndSubmit(currencies);
+    }
+
+    @And("User clicks on Save button on currencies popup")
+    public void user_clicks_on_save_button_on_currencies_popup() {
+        authScopeTemplatePageObject.clickSaveOnCurrenciesPopup();
     }
 
     @And("User clicks on Add Auth Line on template screen")
@@ -72,6 +82,11 @@ public class AuthScopeTemplateStep extends PageObject {
     @And("User enters Tenor details for authorisation line on template screen")
     public void user_enters_tenor_details_on_template_screen(DataTable table) {
         authScopeTemplatePageObject.enterTenorDetailsForAuthLine(table);
+    }
+
+    @Then("User clicks on Submit button")
+    public void user_clicks_on_submit_button() {
+        authScopeTemplatePageObject.clickSubmitTemplate();
     }
 
     @And("User disables the active status toggle button beside Save As Draft")
@@ -167,10 +182,5 @@ public class AuthScopeTemplateStep extends PageObject {
     @And("User validates Auth line with optional tenor is not added")
     public void user_validates_auth_line_with_optional_tenor_is_not_added() {
         authScopeTemplatePageObject.validateAuthLineNotAdded();
-    }
-
-    @Then("User clicks on Submit button")
-    public void user_clicks_on_submit_button_template() {
-        authScopeTemplatePageObject.getSubmitTemplate_btn().waitUntilClickable().click();
     }
 }

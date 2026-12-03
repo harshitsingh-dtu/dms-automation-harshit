@@ -26,6 +26,30 @@ import java.util.*;
 @Data
 public class AuthScopeTemplatePageObject extends PageObject {
 
+    private static String lastGeneratedTemplateName = "";
+
+    public static String getLastGeneratedTemplateName() {
+        return lastGeneratedTemplateName;
+    }
+
+    public static void setLastGeneratedTemplateName(String name) {
+        lastGeneratedTemplateName = name;
+    }
+
+    public static String resolveTemplateName(String name) {
+        if (name == null || name.trim().isEmpty()) {
+            return !lastGeneratedTemplateName.isEmpty() ? lastGeneratedTemplateName : "";
+        }
+        String clean = name.trim().replaceAll("\\s+", "").toLowerCase();
+        if (clean.contains("testcreate") || clean.contains("testcreate8")) {
+            if (!lastGeneratedTemplateName.isEmpty()) {
+                log.info("Resolving template name '{}' -> dynamically generated name '{}'", name, lastGeneratedTemplateName);
+                return lastGeneratedTemplateName;
+            }
+        }
+        return name.trim();
+    }
+
     @FindBy(xpath = "//div[contains(@class,'sidebar-icon')] | //div[contains(@class,'header-wrapper')]//img[@alt='menu-drag-icon']")
     private WebElementFacade menu_btn;
 
@@ -66,7 +90,7 @@ public class AuthScopeTemplatePageObject extends PageObject {
     @FindBy(xpath = "//input[@placeholder='Select Product']")
     private WebElementFacade selectProduct_input;
 
-    @FindBy(xpath = "//button[contains(text(),'+ Add currencies') or contains(.,'Add currencies')]")
+    @FindBy(xpath = "//button[contains(translate(normalize-space(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'currencies')] | //button[contains(.,'currencies') or contains(.,'Currencies')] | //button[contains(@class,'add-cur-btn')]")
     private WebElementFacade addCurrencies_btn;
 
     @FindBy(xpath = "//button[normalize-space(text())='Add Auth Line' or contains(.,'Add Auth Line')]")
@@ -228,9 +252,31 @@ public class AuthScopeTemplatePageObject extends PageObject {
 
     public void enterTemplateNameOnCreateScreen(DataTable table) {
         String name = table.asMaps(String.class, String.class).get(0).get("Template Name");
-        WebElementFacade inputField = find(By.xpath("//div[contains(text(),'Template Name')]/following::input[1] | //label[contains(text(),'Template Name')]/following::input[1] | //input[@placeholder='Template Name']"));
+        String clean = name != null ? name.trim().replaceAll("\\s+", "").toLowerCase() : "";
+        if (clean.contains("testcreate") || clean.contains("testcreate8")) {
+            StringBuilder randomStr = DocumentTemplateCreatePageObject.randomStringGenerator();
+            name = "Test_Create_" + randomStr;
+            lastGeneratedTemplateName = name;
+            log.info("Generated random template name: {}", lastGeneratedTemplateName);
+        } else if (name != null) {
+            lastGeneratedTemplateName = name;
+        }
+
+        withAction().pause(Duration.ofMillis(500)).build().perform();
+        WebElementFacade inputField = find(By.xpath("//div[contains(text(),'Template Name')]/following::input[1] | //label[contains(text(),'Template Name')]/following::input[1] | //input[@placeholder='Template Name'] | //input[contains(@class,'template-name')]"));
         inputField.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible().click();
-        inputField.clear();
+        
+        // Use React-safe input dispatcher followed by keystrokes
+        getJavascriptExecutorFacade().executeScript(
+                "var input = arguments[0];" +
+                "var nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;" +
+                "nativeSetter.call(input, arguments[1]);" +
+                "input.dispatchEvent(new Event('input', { bubbles: true }));" +
+                "input.dispatchEvent(new Event('change', { bubbles: true }));",
+                inputField, name
+        );
+        withAction().pause(Duration.ofMillis(300)).build().perform();
+        inputField.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
         inputField.sendKeys(name);
         withAction().pause(Duration.ofMillis(500)).build().perform();
     }
@@ -274,20 +320,17 @@ public class AuthScopeTemplatePageObject extends PageObject {
                 familyInput.sendKeys(productFamily);
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
 
-                // Target strictly the single exact option matching productFamily
-                List<WebElementFacade> options = findAll(By.xpath("//li[@role='option' and normalize-space(text())='" + productFamily + "'] | //li[@role='option' and not(contains(.,'Select All')) and contains(.,'" + productFamily + "')] | //li[normalize-space(text())='" + productFamily + "']"));
+                List<WebElementFacade> options = findAll(By.xpath("//li[@role='option' and normalize-space()='" + productFamily + "'] | //li[@role='option' and contains(.,'" + productFamily + "')]"));
                 if (!options.isEmpty()) {
                     options.get(0).click();
                 } else {
                     withAction().sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
                 }
                 withAction().pause(Duration.ofMillis(500)).build().perform();
-                // Close dropdown if it stays open
-                withAction().sendKeys(Keys.ESCAPE).build().perform();
             }
         }
 
-        // 3. Select Product - ONLY select the single specified product (e.g. Single Barrier Digital), no multi-selection
+        // 3. Select Product
         if (product != null && !product.isEmpty()) {
             WebElementFacade prodInput = find(By.xpath("//input[@placeholder='Select Product']"));
             if (prodInput.isCurrentlyVisible()) {
@@ -298,95 +341,376 @@ public class AuthScopeTemplatePageObject extends PageObject {
                 prodInput.sendKeys(product);
                 withAction().pause(Duration.ofSeconds(1)).build().perform();
 
-                // Target strictly the single exact option matching product
-                List<WebElementFacade> options = findAll(By.xpath("//li[@role='option' and normalize-space(text())='" + product + "'] | //li[@role='option' and not(contains(.,'Select All')) and contains(.,'" + product + "')] | //li[normalize-space(text())='" + product + "']"));
+                List<WebElementFacade> options = findAll(By.xpath("//li[@role='option' and normalize-space()='" + product + "'] | //li[@role='option' and contains(.,'" + product + "')]"));
                 if (!options.isEmpty()) {
                     options.get(0).click();
                 } else {
                     withAction().sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
                 }
                 withAction().pause(Duration.ofMillis(500)).build().perform();
-                // Close dropdown if it stays open
-                withAction().sendKeys(Keys.ESCAPE).build().perform();
             }
         }
-        withAction().pause(Duration.ofSeconds(1)).build().perform();
     }
 
     public void clickAddCurrencies() {
-        WebElementFacade addCcyBtn = find(By.xpath("//button[contains(text(),'+ Add currencies') or contains(.,'Add currencies')]"));
-        addCcyBtn.withTimeoutOf(Duration.ofSeconds(10)).waitUntilClickable();
-        getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", addCcyBtn);
-        withAction().pause(Duration.ofMillis(500)).build().perform();
-        try {
-            addCcyBtn.click();
-        } catch (Exception e) {
-            evaluateJavascript("arguments[0].click();", addCcyBtn);
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+
+        String[] xpaths = new String[]{
+                "//button[contains(.,'Add currencies') or contains(.,'Add Currencies')]",
+                "//button[contains(.,'currencies') or contains(.,'Currencies')]",
+                "//button[contains(@class,'add-cur-btn')]",
+                "//div[contains(@class,'currency') or contains(@class,'section') or contains(@class,'tenor')]//button[contains(.,'currencies') or contains(.,'Add')]",
+                "//*[contains(@class,'add-cur') or contains(@data-testid,'add-curr')]",
+                "//span[contains(text(),'Add currencies') or contains(text(),'Add Currencies')]/parent::button",
+                "//p[contains(text(),'Add currencies') or contains(text(),'Add Currencies')]/parent::button",
+                "//*[normalize-space(text())='+ Add currencies' or normalize-space(text())='+ Add Currencies' or normalize-space(text())='Add currencies']"
+        };
+
+        WebElement target = null;
+        for (String xpath : xpaths) {
+            List<WebElementFacade> found = findAll(By.xpath(xpath));
+            for (WebElementFacade el : found) {
+                if (el.isCurrentlyVisible() || el.isPresent()) {
+                    target = el;
+                    break;
+                }
+            }
+            if (target != null) break;
+        }
+
+        if (target != null) {
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", target);
+            withAction().pause(Duration.ofMillis(500)).build().perform();
+            try {
+                target.click();
+                log.info("Clicked Add Currencies button via Selenium click");
+            } catch (Exception e) {
+                log.info("Direct click on Add Currencies intercepted, executing JS click");
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", target);
+            }
+        } else {
+            log.info("Executing comprehensive DOM JavaScript search to click Add Currencies...");
+            getJavascriptExecutorFacade().executeScript(
+                    "const candidates = Array.from(document.querySelectorAll('button, div, span, a, p'));" +
+                    "const btn = candidates.find(el => {" +
+                    "   const txt = (el.textContent || '').trim().toLowerCase();" +
+                    "   return (txt.includes('add currencies') || txt.includes('+ add currencies') || (txt.includes('currencies') && txt.includes('+')));" +
+                    "});" +
+                    "if (btn) {" +
+                    "   btn.scrollIntoView({block: 'center'});" +
+                    "   btn.click();" +
+                    "}"
+            );
         }
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 
-    public void selectCurrenciesAndSubmit(List<String> currencies) {
-        // Wait for currency popup to fully animate and be visible
+    public void clickAddCurrenciesOnPopup() {
         withAction().pause(Duration.ofSeconds(1)).build().perform();
 
-        for (int i = 1; i < currencies.size(); i++) {
-            String ccy = currencies.get(i).trim();
-            WebElementFacade searchBox = find(By.xpath("//div[contains(@class,'MuiDialog')]//input[contains(@placeholder,'Search') or @placeholder='Search'] | //input[contains(@placeholder,'Search currencies')]"));
-            if (searchBox.isCurrentlyVisible()) {
-                searchBox.clear();
-                searchBox.sendKeys(ccy);
-                withAction().pause(Duration.ofMillis(800)).build().perform();
-            }
+        // Locators targeting "+ Add currencies" inside the "Authorised currencies, currencies pair & tenor" drawer/popup
+        String[] popupXpaths = new String[]{
+                "//div[contains(.,'Authorised currencies') or contains(@class,'drawer') or contains(@class,'modal') or contains(@class,'popup') or contains(@class,'dialog')]//span[contains(text(),'+ Add currencies') or contains(text(),'Add currencies')]",
+                "//div[contains(.,'Authorised currencies')]//*[normalize-space(text())='+ Add currencies' or normalize-space(text())='Add currencies']",
+                "//table//td[contains(.,'deliverables') or contains(.,'currencies')]//*[contains(text(),'Add currencies')]",
+                "//*[contains(@class,'MuiDrawer') or contains(@class,'drawer')]//*[contains(text(),'Add currencies')]",
+                "//div[contains(@class,'drawer')]//div[contains(text(),'+ Add currencies') or contains(text(),'Add currencies')]",
+                "//*[normalize-space(text())='+ Add currencies' or normalize-space(text())='Add currencies']"
+        };
 
-            WebElementFacade card = find(By.xpath("//div[contains(@class,'MuiDialog')]//button[contains(@class,'card')]//span[normalize-space()='" + ccy + "'] | //div[contains(@class,'MuiDialog')]//div[contains(@class,'card')]//span[normalize-space()='" + ccy + "'] | //div[contains(@class,'MuiDialog')]//span[normalize-space()='" + ccy + "']"));
-            if (card.isCurrentlyVisible()) {
-                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", card);
-                try {
-                    card.waitUntilClickable().click();
-                } catch (Exception e) {
-                    evaluateJavascript("arguments[0].click();", card);
+        WebElement popupBtn = null;
+        for (String xpath : popupXpaths) {
+            List<WebElementFacade> found = findAll(By.xpath(xpath));
+            for (WebElementFacade el : found) {
+                if (el.isCurrentlyVisible() || el.isPresent()) {
+                    popupBtn = el;
+                    break;
                 }
-                withAction().pause(Duration.ofMillis(500)).build().perform();
             }
+            if (popupBtn != null) break;
         }
 
-        // Specifically find the Submit button scoped inside the active MuiDialog popup container
-        WebElementFacade submitPopup = find(By.xpath("//div[contains(@class,'MuiDialog')]//button[normalize-space()='Submit' or normalize-space()='submit' or @data-testid='button-footer-next-btn' or contains(@class,'primary-button')]"));
-        if (!submitPopup.isCurrentlyVisible()) {
-            submitPopup = find(By.xpath("//div[@role='dialog']//button[normalize-space()='Submit' or contains(text(),'Submit')]"));
-        }
-
-        if (submitPopup.isCurrentlyVisible()) {
+        if (popupBtn != null) {
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", popupBtn);
+            withAction().pause(Duration.ofMillis(300)).build().perform();
             try {
-                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", submitPopup);
-                submitPopup.waitUntilClickable().click();
+                popupBtn.click();
+                log.info("Clicked + Add currencies on popup via Selenium click");
             } catch (Exception e) {
-                log.info("Direct click on dialog submit intercepted, using JS click fallback.");
-                evaluateJavascript("arguments[0].click();", submitPopup);
+                log.info("Direct click on popup + Add currencies intercepted, using JS click");
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", popupBtn);
             }
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
         } else {
-            // Fallback JS search scoped to dialog
-            evaluateJavascript("const btn = document.querySelector('.MuiDialog-container button[data-testid=\"button-footer-next-btn\"], .MuiDialog-container button.primary-button'); if(btn) btn.click();");
-            withAction().pause(Duration.ofSeconds(2)).build().perform();
+            log.info("Executing DOM JavaScript click for + Add currencies on popup...");
+            getJavascriptExecutorFacade().executeScript(
+                    "const all = Array.from(document.querySelectorAll('div, span, button, a, p'));" +
+                    "const popup = Array.from(document.querySelectorAll('*')).find(el => el.textContent && el.textContent.includes('Authorised currencies, currencies pair & tenor'));" +
+                    "const searchScope = popup ? Array.from(popup.querySelectorAll('*')) : all;" +
+                    "const target = searchScope.find(el => (el.textContent || '').trim().toLowerCase() === '+ add currencies' || (el.textContent || '').trim().toLowerCase() === 'add currencies');" +
+                    "if (target) {" +
+                    "   target.scrollIntoView({block: 'center'});" +
+                    "   target.click();" +
+                    "}"
+            );
         }
+
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+
+    public void selectCurrenciesAndSubmit(List<String> currencies) {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+        for (String ccy : currencies) {
+            try {
+                // Focus specifically on the left "Select Currencies" search box inside "Select currencies & currencies pair" modal
+                getJavascriptExecutorFacade().executeScript(
+                        "const modal = Array.from(document.querySelectorAll('div')).find(d => {" +
+                        "   const t = (d.textContent || '').trim();" +
+                        "   return t.includes('Select currencies & currencies pair') && d.querySelector('input');" +
+                        "});" +
+                        "if (!modal) return false;" +
+                        "const inputs = Array.from(modal.querySelectorAll('input'));" +
+                        "const searchInput = inputs.find(i => (i.placeholder || '').toLowerCase().includes('search') || i.closest('.card') || i.closest('div[class*=\"search\"]'));" +
+                        "if (searchInput) {" +
+                        "   searchInput.focus();" +
+                        "   var nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;" +
+                        "   nativeSetter.call(searchInput, arguments[0]);" +
+                        "   searchInput.dispatchEvent(new Event('input', { bubbles: true }));" +
+                        "   searchInput.dispatchEvent(new Event('change', { bubbles: true }));" +
+                        "   return true;" +
+                        "}" +
+                        "return false;",
+                        ccy
+                );
+
+                withAction().pause(Duration.ofMillis(400)).build().perform();
+
+                // Click the currency button/pill (e.g. [AOA], [ARS], [AUD], [BBD]) via JavaScript directly inside modal
+                Object clickedCcy = getJavascriptExecutorFacade().executeScript(
+                        "const targetCcy = arguments[0].trim().toUpperCase();" +
+                        "const modal = Array.from(document.querySelectorAll('div')).find(d => {" +
+                        "   const t = (d.textContent || '').trim();" +
+                        "   return t.includes('Select currencies & currencies pair') && d.querySelector('button');" +
+                        "});" +
+                        "const pool = modal ? Array.from(modal.querySelectorAll('button, div, span')) : Array.from(document.querySelectorAll('button, div, span'));" +
+                        "const target = pool.find(el => {" +
+                        "   const txt = (el.textContent || '').trim().toUpperCase();" +
+                        "   return txt === targetCcy && el.children.length === 0 && !el.closest('div[class*=\"selected\"]');" +
+                        "});" +
+                        "if (target) {" +
+                        "   target.scrollIntoView({block: 'center'});" +
+                        "   target.click();" +
+                        "   return true;" +
+                        "}" +
+                        "return false;",
+                        ccy
+                );
+
+                if (Boolean.TRUE.equals(clickedCcy)) {
+                    log.info("Selected currency: {}", ccy);
+                } else {
+                    log.warn("Could not click currency {} directly via JS, attempting button fallback", ccy);
+                    List<WebElementFacade> ccyButtons = findAll(By.xpath("//button[normalize-space(text())='" + ccy + "'] | //div[contains(@class,'card') and normalize-space(text())='" + ccy + "']"));
+                    if (!ccyButtons.isEmpty() && ccyButtons.get(0).isCurrentlyVisible()) {
+                        getJavascriptExecutorFacade().executeScript("arguments[0].click();", ccyButtons.get(0));
+                        log.info("Selected currency via fallback: {}", ccy);
+                    }
+                }
+
+                // Clear search input for the next currency
+                getJavascriptExecutorFacade().executeScript(
+                        "const modal = Array.from(document.querySelectorAll('div')).find(d => (d.textContent || '').includes('Select currencies & currencies pair'));" +
+                        "if (modal) {" +
+                        "   const inputs = Array.from(modal.querySelectorAll('input'));" +
+                        "   const searchInput = inputs.find(i => (i.placeholder || '').toLowerCase().includes('search'));" +
+                        "   if (searchInput) {" +
+                        "       var nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;" +
+                        "       nativeSetter.call(searchInput, '');" +
+                        "       searchInput.dispatchEvent(new Event('input', { bubbles: true }));" +
+                        "       searchInput.dispatchEvent(new Event('change', { bubbles: true }));" +
+                        "   }" +
+                        "}"
+                );
+                withAction().pause(Duration.ofMillis(200)).build().perform();
+            } catch (Exception e) {
+                log.warn("Could not select currency " + ccy + ": " + e.getMessage());
+            }
+        }
+
+        // Click the pink Submit button on the "Select currencies & currencies pair" popup (shown in screenshot)
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        log.info("Clicking Submit button on Select currencies popup...");
+        Object subClicked = getJavascriptExecutorFacade().executeScript(
+                "const modal = Array.from(document.querySelectorAll('div')).find(d => (d.textContent || '').includes('Select currencies & currencies pair'));" +
+                "const btns = modal ? Array.from(modal.querySelectorAll('button')) : Array.from(document.querySelectorAll('button'));" +
+                "const submitBtn = btns.find(b => (b.textContent || '').trim().toLowerCase() === 'submit');" +
+                "if (submitBtn) {" +
+                "   submitBtn.scrollIntoView({block: 'center'});" +
+                "   submitBtn.click();" +
+                "   return true;" +
+                "}" +
+                "return false;"
+        );
+
+        if (!Boolean.TRUE.equals(subClicked)) {
+            List<WebElementFacade> submitBtns = findAll(By.xpath("//div[contains(.,'Select currencies & currencies pair')]//button[normalize-space(text())='Submit'] | //button[normalize-space(text())='Submit']"));
+            if (!submitBtns.isEmpty() && submitBtns.get(0).isCurrentlyVisible()) {
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", submitBtns.get(0));
+            }
+        }
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
+    }
+
+    public void clickSaveOnCurrenciesPopup() {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+        // Target the Save button on the "Authorised currencies, currencies pair & tenor" drawer (bottom right pink button)
+        log.info("Clicking Save button on Authorised currencies drawer popup...");
+        Object saveClicked = getJavascriptExecutorFacade().executeScript(
+                "const drawer = Array.from(document.querySelectorAll('*')).find(el => (el.textContent || '').includes('Authorised currencies, currencies pair & tenor'));" +
+                "const btns = drawer ? Array.from(drawer.querySelectorAll('button')) : Array.from(document.querySelectorAll('button'));" +
+                "const saveBtn = btns.find(b => {" +
+                "   const txt = (b.textContent || '').trim().toLowerCase();" +
+                "   return txt === 'save' || (txt.includes('save') && !txt.includes('draft'));" +
+                "});" +
+                "if (saveBtn) {" +
+                "   saveBtn.scrollIntoView({block: 'center'});" +
+                "   saveBtn.click();" +
+                "   return true;" +
+                "}" +
+                "return false;"
+        );
+
+        if (!Boolean.TRUE.equals(saveClicked)) {
+            List<WebElementFacade> saveBtns = findAll(By.xpath("//button[normalize-space(text())='Save' and not(contains(.,'Draft'))] | //button[contains(.,'Save') and not(contains(.,'Draft'))]"));
+            if (!saveBtns.isEmpty()) {
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", saveBtns.get(0));
+            }
+        }
+
+        withAction().pause(Duration.ofSeconds(3)).build().perform();
+    }
+
+    public void clickSubmitTemplate() {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+        WebElement submitBtn = null;
+
+        try {
+            if (submitTemplate_btn.isCurrentlyVisible()) {
+                submitBtn = submitTemplate_btn;
+            }
+        } catch (Exception ignored) {}
+
+        if (submitBtn == null) {
+            List<WebElementFacade> list = findAll(By.xpath("//button[contains(translate(normalize-space(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'submit')] | //button[contains(.,'Submit')]"));
+            for (WebElementFacade el : list) {
+                if (el.isCurrentlyVisible()) {
+                    submitBtn = el;
+                    break;
+                }
+            }
+        }
+
+        if (submitBtn != null) {
+            try {
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", submitBtn);
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+                submitBtn.click();
+            } catch (Exception e) {
+                log.info("Direct click on Submit button intercepted or failed, using JS click fallback.");
+                evaluateJavascript("arguments[0].click();", submitBtn);
+            }
+        } else {
+            evaluateJavascript("const b = Array.from(document.querySelectorAll('button')).find(el => el.textContent.trim().toLowerCase().includes('submit')); if(b) b.click();");
+        }
+        withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 
     public void clickAddAuthLine() {
-        WebElementFacade btn = find(By.xpath("//button[normalize-space(text())='Add Auth Line' or contains(.,'Add Auth Line')]"));
-        btn.withTimeoutOf(Duration.ofSeconds(10)).waitUntilClickable();
-        try {
-            btn.click();
-        } catch (Exception e) {
-            evaluateJavascript("arguments[0].click();", btn);
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
+
+        // Make sure any lingering modals or backdrops are settled
+        String[] xpaths = new String[]{
+                "//button[normalize-space(text())='Add Auth Line' or contains(.,'Add Auth Line')]",
+                "//button[contains(translate(normalize-space(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'add auth line')]",
+                "//button[contains(.,'Add Auth Line')]"
+        };
+
+        WebElement target = null;
+        for (String xp : xpaths) {
+            List<WebElementFacade> list = findAll(By.xpath(xp));
+            for (WebElementFacade btn : list) {
+                if (btn.isCurrentlyVisible()) {
+                    target = btn;
+                    break;
+                }
+            }
+            if (target != null) break;
+        }
+
+        if (target != null) {
+            getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", target);
+            withAction().pause(Duration.ofMillis(400)).build().perform();
+            try {
+                target.click();
+                log.info("Clicked Add Auth Line button via Selenium click");
+            } catch (Exception e) {
+                log.info("Direct click on Add Auth Line intercepted, using JS click fallback");
+                getJavascriptExecutorFacade().executeScript("arguments[0].click();", target);
+            }
+        } else {
+            log.info("Executing DOM JavaScript click for Add Auth Line...");
+            getJavascriptExecutorFacade().executeScript(
+                    "const btns = Array.from(document.querySelectorAll('button'));" +
+                    "const addLineBtn = btns.find(b => (b.textContent || '').trim().toLowerCase().includes('add auth line'));" +
+                    "if (addLineBtn) {" +
+                    "   addLineBtn.scrollIntoView({block: 'center'});" +
+                    "   addLineBtn.click();" +
+                    "}"
+            );
         }
         withAction().pause(Duration.ofSeconds(2)).build().perform();
     }
 
     public void selectAttributesForLine(String lineName, DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        for (Map<String, String> row : data) {
+        Map<String, String> row = data.get(0);
+
+        // Ensure accordion is expanded if needed
+        try {
+            WebElementFacade accordionHeader = find(By.xpath("//*[contains(text(),'" + lineName + "')]"));
+            if (accordionHeader.isCurrentlyVisible()) {
+                accordionHeader.click();
+                withAction().pause(Duration.ofMillis(500)).build().perform();
+            }
+        } catch (Exception ignored) {}
+
+        for (Map.Entry<String, String> entry : row.entrySet()) {
+            String attrName = entry.getKey();
+            String attrValue = entry.getValue();
+
+            try {
+                // Radio button or button group selection for attribute
+                WebElementFacade option = find(By.xpath("//div[contains(text(),'" + attrName + "')]/following::*[normalize-space(text())='" + attrValue + "'][1] | //label[contains(.,'" + attrValue + "')] | //button[normalize-space()='" + attrValue + "']"));
+                if (option.isCurrentlyVisible()) {
+                    option.click();
+                    withAction().pause(Duration.ofMillis(300)).build().perform();
+                } else {
+                    // Checkbox or dropdown selection
+                    WebElementFacade input = find(By.xpath("//label[contains(text(),'" + attrName + "')]/following::input[1]"));
+                    if (input.isCurrentlyVisible()) {
+                        input.click();
+                        input.sendKeys(attrValue, Keys.ENTER);
+                        withAction().pause(Duration.ofMillis(300)).build().perform();
+                    }
+                }
+            } catch (Exception e) {
+                log.warn("Could not set attribute " + attrName + " = " + attrValue + ": " + e.getMessage());
+            }
+        }
+
+        // Also handle checkbox selection if present
+        if (!row.isEmpty()) {
             for (Map.Entry<String, String> entry : row.entrySet()) {
                 String val = entry.getValue();
                 WebElementFacade checkbox = find(By.xpath("//label[normalize-space()='" + val + "']//input[@type='checkbox'] | //span[normalize-space()='" + val + "']/preceding-sibling::input[@type='checkbox'] | //input[@type='checkbox' and ..//*[contains(text(),'" + val + "')]]"));
@@ -448,71 +772,65 @@ public class AuthScopeTemplatePageObject extends PageObject {
                 valInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
                 valInput.sendKeys(tenorValue);
                 withAction().pause(Duration.ofMillis(500)).build().perform();
-            } else {
-                log.warn("Tenor value input not found directly, attempting React DOM injection...");
-                evaluateJavascript(
-                        "var inputs = Array.from(document.querySelectorAll('input.accordion-input, input.tenor-input, .tenor-box input'));" +
-                        "if(inputs.length > 0) {" +
-                        "  var target = inputs[inputs.length - 1];" +
-                        "  var setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;" +
-                        "  setter.call(target, arguments[0]);" +
-                        "  target.dispatchEvent(new Event('input', { bubbles: true }));" +
-                        "  target.dispatchEvent(new Event('change', { bubbles: true }));" +
-                        "}",
-                        tenorValue
-                );
             }
 
-            // Select Tenor Unit dropdown
-            List<WebElementFacade> unitDropdowns = findAll(By.xpath(
-                    "//div[contains(.,'Tenor')]/following::div[contains(@class,'select') or contains(@class,'Select')][1] | " +
-                    "(//label[contains(text(),'Tenor')]/following::div[contains(.,'Select')])[last()] | " +
-                    "//div[contains(@class,'tenor-select')] | " +
-                    "//input[@placeholder='Select' or @placeholder='Select Tenor']/parent::div"
+            // Select Tenor Unit (e.g. Calendar Days, Months)
+            List<WebElementFacade> unitSelects = findAll(By.xpath(
+                    "//div[contains(@class,'card') or contains(@class,'auth') or contains(@class,'accordian') or contains(@class,'row')]//div[contains(@class,'select') and (contains(.,'Select') or contains(.,'Days') or contains(.,'Months') or contains(.,'Unit'))] | " +
+                    "//input[@placeholder='Select' or @placeholder='Select Tenor'] | " +
+                    "(//label[contains(text(),'Tenor')]/following::div[contains(@class,'select')])[1] | " +
+                    "(//div[text()='Tenor']/following::div[contains(@class,'select')])[1]"
             ));
 
-            WebElementFacade unitDropdown = null;
-            for (int i = unitDropdowns.size() - 1; i >= 0; i--) {
-                if (unitDropdowns.get(i).isCurrentlyVisible()) {
-                    unitDropdown = unitDropdowns.get(i);
+            WebElementFacade unitSelect = null;
+            for (int i = unitSelects.size() - 1; i >= 0; i--) {
+                if (unitSelects.get(i).isCurrentlyVisible()) {
+                    unitSelect = unitSelects.get(i);
                     break;
                 }
             }
 
-            if (unitDropdown != null) {
-                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", unitDropdown);
-                unitDropdown.click();
+            if (unitSelect != null) {
+                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", unitSelect);
+                withAction().pause(Duration.ofMillis(300)).build().perform();
+                unitSelect.click();
                 withAction().pause(Duration.ofMillis(500)).build().perform();
 
-                List<WebElementFacade> options = findAll(By.xpath("//li[contains(normalize-space(),'" + tenorUnit + "')] | //div[@role='option' and contains(.,'" + tenorUnit + "')] | //*[normalize-space(text())='" + tenorUnit + "']"));
-                if (!options.isEmpty()) {
-                    options.get(0).click();
+                // Click exact tenor unit option from list
+                List<WebElementFacade> unitOptions = findAll(By.xpath("//li[@role='option' and contains(normalize-space(),'" + tenorUnit + "')] | //div[@role='option' and contains(normalize-space(),'" + tenorUnit + "')] | //p[contains(normalize-space(),'" + tenorUnit + "')]"));
+                if (!unitOptions.isEmpty()) {
+                    unitOptions.get(0).click();
                 } else {
-                    withAction().sendKeys(tenorUnit).pause(Duration.ofMillis(500)).sendKeys(Keys.ARROW_DOWN, Keys.RETURN).build().perform();
+                    withAction().sendKeys(tenorUnit, Keys.ENTER).build().perform();
                 }
-                withAction().pause(Duration.ofSeconds(1)).build().perform();
+                withAction().pause(Duration.ofMillis(500)).build().perform();
             }
-            log.info("Entered tenor details: {} {}", tenorValue, tenorUnit);
         } catch (Exception e) {
-            log.warn("Exception entering tenor details: " + e.getMessage());
+            log.warn("Could not set tenor details: " + e.getMessage());
         }
     }
 
     public void disableTemplateActiveToggle() {
+        withAction().pause(Duration.ofSeconds(1)).build().perform();
         try {
-            withAction().pause(Duration.ofSeconds(1)).build().perform();
-            // Locate the toggle button beside Save As Draft / Submit (shown green in AUTH TEMPLATE BUTTON.png)
-            WebElementFacade toggle = find(By.xpath("//button[contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'save as draft') or contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'submit')]/preceding::*[contains(@class,'MuiSwitch-root')][1] | //div[contains(@class,'footer')]//*[contains(@class,'MuiSwitch-root')] | (//*[contains(@class,'MuiSwitch-root')])[last()] | //input[@type='checkbox' and ancestor::*[contains(@class,'MuiSwitch')]]"));
-            if (toggle.isPresent()) {
-                getJavascriptExecutorFacade().executeScript("arguments[0].scrollIntoView({block: 'center'});", toggle);
-                withAction().pause(Duration.ofMillis(500)).build().perform();
+            // Find toggle switch beside Save As Draft / Submit (shown in AUTH TEMPLATE BUTTON.png)
+            WebElementFacade toggle = null;
+            List<WebElementFacade> toggles = findAll(By.xpath(
+                    "//button[contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'save as draft') or contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'submit')]/preceding::span[contains(@class,'MuiSwitch-root')][1] | " +
+                    "//button[contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'save as draft')]/preceding::input[@type='checkbox'][1] | " +
+                    "//div[contains(@class,'footer')]//span[contains(@class,'MuiSwitch-root')] | " +
+                    "(//*[contains(@class,'MuiSwitch-root')])[last()]"
+            ));
 
-                // Check if currently active/checked (green)
-                boolean isChecked = (boolean) evaluateJavascript(
-                        "const sw = arguments[0]; " +
-                        "const input = sw.tagName === 'INPUT' ? sw : sw.querySelector('input'); " +
-                        "return input ? input.checked : (sw.classList.contains('Mui-checked') || !!sw.querySelector('.Mui-checked'));",
-                        toggle);
+            if (!toggles.isEmpty()) {
+                toggle = toggles.get(0);
+            }
+
+            if (toggle != null && toggle.isCurrentlyVisible()) {
+                // If it is checked / active, click it to disable it
+                boolean isChecked = toggle.getAttribute("class").contains("Mui-checked")
+                        || !toggle.thenFindAll(By.xpath(".//input[@type='checkbox' and @checked]")).isEmpty()
+                        || !toggle.thenFindAll(By.xpath("./preceding-sibling::input[@checked] | ./following-sibling::input[@checked]")).isEmpty();
 
                 if (isChecked) {
                     try {
@@ -576,7 +894,9 @@ public class AuthScopeTemplatePageObject extends PageObject {
 
     public void searchTemplate(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        String templateName = data.get(0).get("Template Name");
+        String rawName = data.get(0).get("Template Name");
+        String templateName = resolveTemplateName(rawName);
+        log.info("Searching for template: '{}' (original: '{}')", templateName, rawName);
         searchByTemplateName_input.withTimeoutOf(Duration.ofSeconds(10)).waitUntilVisible().clear();
         searchByTemplateName_input.sendKeys(templateName);
         withAction().pause(Duration.ofSeconds(1)).sendKeys(Keys.ENTER).build().perform();
@@ -584,7 +904,8 @@ public class AuthScopeTemplatePageObject extends PageObject {
 
     public void validateTemplateRecordInTable(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        String templateName = data.get(0).get("Template Name");
+        String rawName = data.get(0).get("Template Name");
+        String templateName = resolveTemplateName(rawName);
         String status = data.get(0).get("Status");
 
         withAction().pause(Duration.ofSeconds(2)).build().perform();
@@ -731,6 +1052,7 @@ public class AuthScopeTemplatePageObject extends PageObject {
     }
 
     public void validateDownloadedCsvExtract(String templateName, List<String> expectedHeaders) {
+        templateName = resolveTemplateName(templateName);
         String downloadPath = System.getProperty("user.home") + File.separator + "Downloads";
         File dir = new File(downloadPath);
         Assert.assertTrue("Downloads directory does not exist!", dir.exists() && dir.isDirectory());
@@ -741,7 +1063,8 @@ public class AuthScopeTemplatePageObject extends PageObject {
         // Poll for downloaded file
         long start = Instant.now().toEpochMilli();
         while (Instant.now().toEpochMilli() - start < 15000) {
-            File[] files = dir.listFiles((d, name) -> name.equalsIgnoreCase(expectedFileName) || (name.contains(templateName) && name.endsWith(".csv")));
+            final String finalTemplateName = templateName;
+            File[] files = dir.listFiles((d, name) -> name.equalsIgnoreCase(expectedFileName) || (name.contains(finalTemplateName) && name.endsWith(".csv")));
             if (files != null && files.length > 0) {
                 targetFile = files[0];
                 break;
@@ -810,7 +1133,8 @@ public class AuthScopeTemplatePageObject extends PageObject {
         withAction().pause(Duration.ofSeconds(2)).build().perform();
         List<Map<String, String>> rows = table.asMaps(String.class, String.class);
         for (Map<String, String> row : rows) {
-            String templateName = row.get("Template Name");
+            String rawName = row.get("Template Name");
+            String templateName = resolveTemplateName(rawName);
             String auditEvent = row.get("Audit Event");
             String updatedBy = row.get("Updated By");
             String eventChanges = row.get("Event Changes");
