@@ -18,7 +18,7 @@ Feature: Create New Authorisation Scope Template
       | Auth scope template |
     When User enters template name on create screen
       | Template Name |
-      | TestFixed2   |
+      | TestFixed3   |
     And User selects Asset Class, Product Family, Product on template screen
       | Asset Class | Product Family | Product                 |
       | FX          | Exotic Options | Single Barrier Digital  |
